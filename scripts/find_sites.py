@@ -190,6 +190,9 @@ def main(argv=None):
         plat = ", ".join(p["platform"] for p in r["platforms"]) or r["status"]
         lines.append(f"| {r['name']} | {plat} | {r['careers_url'] or ''} |")
     text = "\n".join(lines) + "\n"
+    for r in results:      # one line per employer in the run log too (the log is readable where downloads are not)
+        print("FOUND " + json.dumps({k: r[k] for k in ("name", "domain", "kind", "province", "status", "careers_url",
+                                                      "found_on", "platforms")}, ensure_ascii=False), file=sys.stderr)
     if a.summary:
         Path(a.summary).write_text(text, encoding="utf-8")
     print(text)
