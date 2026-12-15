@@ -1,4 +1,4 @@
-# Handoff: where Job Finder stands (2026-12-15, Version 14)
+# Handoff: where Job Finder stands (2026-12-15, Version 14+)
 
 Read `CLAUDE.md` first (how to save, versions, no AI attribution, private data). This page is the state of the work and
 what is still open, so a new chat can pick up without the old conversation.
@@ -14,13 +14,19 @@ what is still open, so a new chat can pick up without the old conversation.
   The fit list (good fit / possible fit / gaps), Radar/Horizon, the Universe, the matcher and the profile were removed
   on 2026-12-14 at the owner's request (they remain in git history).
 - **Goal:** keep adding job sites so all jobs are in one place, read once a day.
-- Published to GitHub Pages, no passkey (removed 2026-12-15 at the owner's request; the jobs are public postings): https://jologuevarra555-hue.github.io/job-board/
+- Published to GitHub Pages, no passkey (removed 2026-12-15 at the owner's request; the jobs are public postings): https://jologuevarra555-hue.github.io/Job-board/ (GitHub renamed the repo `Job-board`)
 - Code: `pipeline/board.py` + `ui/board.*` (the board), `pipeline/sources/*` (one reader per site), `sources.json`
-  (the list of sites), `scripts/build_site.py` (builds the locked site).
+  (the list of sites), `scripts/build_site.py` (builds the site), `pipeline/trust.py` (scam/spam check).
 
 ## Workflows (GitHub Actions)
 - **Collect jobs:** once a day at 5:37 a.m. Edmonton time (changed from 4×/day on 2026-12-15 to stay inside the free
-  2,000 minutes a month of a private repo; minutes ran out on 2026-12-14). 25-minute limit.
+  2,000 minutes a month of a private repo; minutes ran out on 2026-12-14). 90-minute limit. Runs the unit tests first.
+  Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
+  and are read one after another, because Workday answers HTTP 429 when read at once.
+- **Find job sites** (`scripts/find_sites.py`, manual): checks `discover/candidates.json` (199 employers) and prints a
+  `FOUND {json}` line per employer with the hiring system it uses. With input `only=dump` it prints the pages listed in
+  `discover/dump_urls.txt` (gzip+base64 between DUMP-BEGIN/DUMP-END) so a chat can build a reader from real pages,
+  because chat sessions cannot reach most job sites.
 - **Publish site** runs after each collection. Needs no secrets.
 - **Auto merge chat branches** merges `chat/*` branches as "Build N" after the Python tests (~30 s now).
 - **Checks:** one quick browser check of the board (`e2e/board_check.py`, ~4 s) after app changes.
@@ -38,18 +44,35 @@ what is still open, so a new chat can pick up without the old conversation.
 | CAMH | `camh_oracle` | working: 48 jobs, full text (Oracle's public job data) |
 | Legislative Assembly of Alberta | `assembly_ab` | working; no openings on 2026-12-14, so a real job link has never been seen |
 | CFSEU-BC | `cfseu_wordpress` | working: the ordinary-pages fallback read 2 jobs on the first run in `job-board` (2026-12-15). |
-| Alberta Health Services | `ahs_careers` | reader built and tested on saved pages, **paused** (`"enabled": false`): the site answers HTTP 403 to the collector's honest program name. Owner decision pending. ~1,160 jobs. |
+| Alberta Health Services | `ahs_careers` | working: read with a browser User-Agent (`browser_identity`, owner's decision 2026-12-15; robots.txt still honoured). ~990 jobs, 500 postings a run. |
+| 21 Workday employers (TD, CIBC, Desjardins, Enbridge, TC Energy, Cenovus, ENMAX, Canadian Tire, AIMCo, WCB, NAIT, Bow Valley, UBC, McGill, uOttawa, Waterloo, Ajax, Milton, Whitby, Niagara Falls, Vernon) | `workday` | added 2026-12-15 |
+| 18 SuccessFactors employers (Toronto, Ottawa, Mississauga, London, Kitchener, Richmond Hill, Halton, Wood Buffalo, AGLC, Canada Post, Hydro One, Hydro-Québec, Rogers, Purolator, Deloitte, NorQuest, Guelph, U of T) | `sf_rmk` | added 2026-12-15 |
+| 13 Njoyn employers (Abbotsford, Vaughan, Oshawa, Airdrie, Fort Saskatchewan, Spruce Grove, Sturgeon County, St. John's, Saint John, Port Coquitlam, Prince Albert, Carleton, Queen's) | `njoyn` | added 2026-12-15 |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
 list is marked no longer listed (kept, not deleted); at most `max_pages_per_run` job pages per run, new jobs first.
 
+## Scam/spam check (`pipeline/trust.py`)
+- A source is shown only if its listing is https, it has `official_domain` in sources.json, and the listing host is that
+  domain or a known hiring system (Workday, SuccessFactors, Njoyn, …). Job links must be on the same trusted hosts
+  (`links_vetted_by_source` skips that for GC Jobs, which links to department sites).
+- A job asking the applicant to pay a fee, buy gift cards/crypto, cash a cheque, or talk on Telegram/WhatsApp is hidden
+  (listed under `hidden` in board.json). "Earn $X a day" or free-mail contact shows a "Check before applying" note.
+  All ~1,500 real jobs passed when it was built; keep patterns worded about the applicant to avoid false hits.
+
+## Next sites (from the finder)
+- Not yet added: RBC, BMO, Scotiabank, Home Hardware, U of A, U of C (not detected; check with dump mode); PeopleSoft
+  cities/boards (Winnipeg, Surrey, Durham, Niagara Region, Sudbury, Metro Vancouver, CBE, EPSB, McMaster, Western) need a
+  generic PeopleSoft reader; Dayforce, iCIMS, Phenom, Oracle HCM (`camh_oracle` may be reusable), BambooHR, JazzHR, UKG,
+  Jobvite readers; classic SuccessFactors (Canada Life, Cambridge, Peterborough, Regina, Saskatoon, Laurier).
+- Enbridge and TC Energy list US jobs too; a Canada-only filter may be wanted.
+
 ## Waiting on the owner (do not decide for them)
 1. **civicjobs.ca:** needs Firecrawl credits (~500–700 a month at once a day; more than the free credits). If approved,
    build a reader that reads the list daily and drops a civicjobs job when the same employer + title already comes from
    that employer's own site (the owner wants the original employer's copy kept).
-2. **AHS:** only browsers are answered. Firecrawl would cost ~3,500+ credits a month. The cheap way is to make the
-   collector present itself as a browser for AHS, which goes against the site's firewall. The owner's call; not done.
+2. **AHS:** decided 2026-12-15: read as a browser (done).
 3. **"Collect now" button:** the owner asked for a button in the app to run a collection, ideally on their own computer.
    Suggested plan: a button that starts the Collect jobs workflow (a GitHub token limited to running this repo's
    workflows, stored in the browser), plus GitHub's self-hosted runner on the owner's computer so button runs
