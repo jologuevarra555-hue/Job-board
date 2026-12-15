@@ -1,0 +1,165 @@
+"""Tests for scripts/save_data.py, using real (throwaway) git repositories on this machine, including a
+pretend GitHub. They prove the saving rules: only real changes, only allowed files, no ZIPs, safe retries.
+They say nothing about GitHub itself: only the first real workflow run shows that."""
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "save_data.py"
+spec = importlib.util.spec_from_file_location("save_data", SCRIPT)
+sd = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sd)
+
+ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+       "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+
+
+def run(cwd, *args):
+    r = subprocess.run(["git", *args], cwd=cwd, text=True, capture_output=True, env={**os.environ, **ENV})
+    assert r.returncode == 0, (args, r.stderr)
+    return r.stdout
+
+
+def write(repo, rel, obj):
+    p = Path(repo) / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(obj if isinstance(obj, str) else json.dumps(obj, indent=2) + "\n")
+
+
+RAW = "data/raw/vpd/postings.json"
+NORM = "data/normalized/jobs.json"
+MATCH = "data/matches.json"
+
+
+def raw_doc(titles=("A",), ts="2026-10-14T01:00:00+00:00"):
+    return {"retrieved_at": ts, "listing_sha256": ts,
+            "postings": [{"title": t, "last_seen": ts, "document_fetched_at": ts, "document_sha256": "x" + t}
+                         for t in titles]}
+
+
+class SaveData(unittest.TestCase):
+    def setUp(self):
+        os.environ.update(ENV)
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.remote = base / "remote.git"
+        run(base, "init", "--bare", "-b", "main", str(self.remote))
+        self.a = base / "runner"
+        run(base, "clone", str(self.remote), str(self.a))
+        run(self.a, "checkout", "-b", "main")
+        write(self.a, "pipeline/code.py", "print('hi')\n")
+        write(self.a, RAW, raw_doc())
+        write(self.a, NORM, {"generated_at": "t0", "jobs": []})
+        write(self.a, MATCH, {"generated_at": "t0", "evaluated_on": "2026-10-14", "matches": []})
+        run(self.a, "add", "-A")
+        run(self.a, "commit", "-m", "start")
+        run(self.a, "push", "-u", "origin", "main")
+        os.environ["GITHUB_REF_NAME"] = "main"
+
+    def tearDown(self):
+        os.environ.pop("GITHUB_REF_NAME", None)
+        self.tmp.cleanup()
+
+    def remote_files(self):
+        return set(run(self.remote, "ls-tree", "-r", "--name-only", "main").split())
+
+    def commits(self, repo=None):
+        return int(run(repo or self.a, "rev-list", "--count", "HEAD").strip())
+
+    def test_timestamp_only_changes_make_no_commit(self):
+        write(self.a, RAW, raw_doc(ts="2026-10-15T01:00:00+00:00"))
+        write(self.a, NORM, {"generated_at": "t1", "jobs": []})
+        write(self.a, MATCH, {"generated_at": "t1", "evaluated_on": "2026-10-15", "matches": []})
+        before = self.commits()
+        self.assertEqual(sd.save(self.a), 0)
+        self.assertEqual(self.commits(), before)
+        self.assertEqual(run(self.a, "status", "--porcelain").strip(), "")     # timestamp-only edits were put back
+
+    def test_real_change_commits_only_that_file(self):
+        write(self.a, RAW, raw_doc(titles=("A", "B"), ts="2026-10-15T01:00:00+00:00"))
+        write(self.a, NORM, {"generated_at": "t1", "jobs": []})                  # timestamp only
+        self.assertEqual(sd.save(self.a), 0)
+        changed = run(self.a, "show", "--name-only", "--format=", "HEAD").split()
+        self.assertEqual(changed, [RAW])
+        self.assertIn("[skip ci]", run(self.a, "log", "-1", "--format=%s"))
+        self.assertEqual(run(self.remote, "rev-parse", "main"), run(self.a, "rev-parse", "HEAD"))
+
+    def test_zips_and_other_files_are_never_committed(self):
+        write(self.a, "job-pipeline.zip", "PK fake")
+        write(self.a, "notes.txt", "scratch")
+        write(self.a, "pipeline/code.py", "print('edited')\n")
+        write(self.a, MATCH, {"generated_at": "t1", "evaluated_on": "2026-10-15", "matches": [{"title": "New"}]})
+        sd.save(self.a)
+        self.assertEqual(run(self.a, "show", "--name-only", "--format=", "HEAD").split(), [MATCH])
+        self.assertNotIn("job-pipeline.zip", self.remote_files())
+        self.assertNotIn("notes.txt", self.remote_files())
+        self.assertIn("job-pipeline.zip", run(self.a, "status", "--porcelain"))   # left untouched on disk
+
+    def test_new_output_file_is_committed(self):
+        write(self.a, "data/normalized/rejected.json", [{"job_key": "x"}])
+        sd.save(self.a)
+        self.assertIn("data/normalized/rejected.json", self.remote_files())
+
+    def test_dry_run_changes_nothing(self):
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        before = self.commits()
+        self.assertEqual(sd.save(self.a, dry_run=True), 0)
+        self.assertEqual(self.commits(), before)
+        self.assertIn(RAW, run(self.a, "status", "--porcelain"))
+        self.assertEqual(run(self.a, "diff", "--cached", "--name-only").strip(), "")
+
+    def test_push_rejected_because_someone_pushed_first(self):
+        b = Path(self.tmp.name) / "other"
+        run(self.tmp.name, "clone", str(self.remote), str(b))
+        write(b, "pipeline/code.py", "print('their change')\n")
+        write(b, "README.md", "hello\n")
+        run(b, "add", "-A")
+        run(b, "commit", "-m", "their work")
+        run(b, "push", "origin", "main")
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
+        files = self.remote_files()
+        self.assertIn("README.md", files)                                         # their work kept
+        self.assertEqual(run(self.remote, "show", "main:pipeline/code.py"), "print('their change')\n")
+        self.assertEqual([p["title"] for p in json.loads(run(self.remote, "show", f"main:{RAW}"))["postings"]], ["A", "B"])
+        self.assertEqual(run(self.remote, "rev-parse", "main"), run(self.a, "rev-parse", "HEAD"))
+
+    def test_clash_on_the_same_data_file_this_runs_files_win(self):
+        b = Path(self.tmp.name) / "other"
+        run(self.tmp.name, "clone", str(self.remote), str(b))
+        write(b, RAW, raw_doc(titles=("A", "THEIRS")))
+        write(b, "README.md", "hello\n")
+        run(b, "add", "-A")
+        run(b, "commit", "-m", "their data edit")
+        run(b, "push", "origin", "main")
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
+        self.assertEqual([p["title"] for p in json.loads(run(self.remote, "show", f"main:{RAW}"))["postings"]], ["A", "B"])
+        self.assertIn("README.md", self.remote_files())
+
+    def test_unreachable_remote_is_reported_not_hidden(self):
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        run(self.a, "remote", "set-url", "origin", str(Path(self.tmp.name) / "does-not-exist.git"))
+        with self.assertRaises(subprocess.CalledProcessError):                    # fetch fails: surfaced, not hidden
+            sd.save(self.a, sleep=lambda s: None)
+
+    def test_remote_already_has_identical_data(self):
+        b = Path(self.tmp.name) / "other"
+        run(self.tmp.name, "clone", str(self.remote), str(b))
+        write(b, RAW, raw_doc(titles=("A", "B")))
+        run(b, "add", "-A")
+        run(b, "commit", "-m", "same data")
+        run(b, "push", "origin", "main")
+        write(self.a, RAW, raw_doc(titles=("A", "B"), ts="2026-10-16T00:00:00+00:00"))
+        before = run(self.remote, "rev-parse", "main")
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
+        self.assertEqual(run(self.remote, "rev-parse", "main"), before)           # no extra commit
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

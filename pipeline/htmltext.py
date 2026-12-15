@@ -1,0 +1,35 @@
+"""HTML -> plain text with one line per block or line break. Standard library only."""
+from html.parser import HTMLParser
+
+
+class _Text(HTMLParser):
+    BLOCK = {"br", "p", "li", "div", "h1", "h2", "h3", "h4", "tr", "ul", "ol", "table"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+        if tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.skip:
+            self.skip -= 1
+        if tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def html_to_text(html: str) -> str:
+    p = _Text()
+    p.feed(html or "")
+    text = "".join(p.parts).replace("\xa0", " ").replace("​", "")
+    lines = [" ".join(l.split()) for l in text.splitlines()]
+    return "\n".join(l for l in lines if l)

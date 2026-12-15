@@ -1,0 +1,125 @@
+"""Quick browser check of the job board, the way it is published (about a minute).
+
+    python e2e/board_check.py              # needs: pip install playwright && python -m playwright install chromium
+
+Builds the site from the saved jobs (scripts/build_site.py, with a test passkey), serves it on this machine, and uses it in
+Chromium at desktop and phone sizes: no passkey, the list, search, the employer filter, opening a posting with its text, a
+posting without text, the back link and an old list.html#/job/ link. Screenshots and a summary go to e2e-output/.
+Exits 1 if any check fails."""
+import functools
+import http.server
+import importlib.util
+import os
+import sys
+import tempfile
+import threading
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "e2e-output"
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok), detail))
+    print(("ok   " if ok else "FAIL ") + name + (f"  ({detail})" if detail and not ok else ""), flush=True)
+
+
+def build_site(out: Path) -> dict:
+    spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.build(out)
+
+
+def serve(folder: Path):
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/"
+
+
+def wait_for_jobs(page):
+    page.wait_for_selector(".row", state="attached", timeout=20000)
+    check("no passkey is asked for", page.locator("input[type=password]").count() == 0)
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    OUT.mkdir(exist_ok=True)
+    site = Path(tempfile.mkdtemp()) / "site"
+    data = build_site(site)
+    httpd, base = serve(site)
+    # the page hides a job once its closing date has passed on the device's own clock, so pick jobs still open here
+    today = date.today().isoformat()
+    shown = [j for j in data["jobs"] if not j["closing_date"] or j["closing_date"] >= today]
+    with_text = next(j for j in shown if len(j["description"]) > 400 and (j["closing_date"] or "9") > today)
+    without = next((j for j in shown if not j["description"]), None)
+    word = with_text["title"].split()[0].lower()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(**({"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}))
+
+        # desktop
+        pg = browser.new_page(viewport={"width": 1280, "height": 900})
+        errors = []
+        pg.on("pageerror", lambda e: errors.append(str(e)))
+        pg.goto(base)
+        wait_for_jobs(pg)
+        rows = pg.locator(".row").count()
+        check("the list shows jobs", rows > 0, f"{rows} rows")
+        check("the header names every job and employer", f"{data['count']} open jobs from {len(data['sources'])} employers"
+              in pg.inner_text("#made"), pg.inner_text("#made"))
+        pg.fill("#q", word)
+        pg.wait_for_timeout(400)
+        titles = pg.locator(".row .t").all_inner_texts()
+        check("search finds the job by a word of its title", any(with_text["title"] in t for t in titles), word)
+        pg.fill("#q", "")
+        pg.select_option("#source", with_text["source"])
+        pg.wait_for_timeout(300)
+        n = sum(1 for j in shown if j["source"] == with_text["source"])
+        check("the employer filter shows that employer's jobs", pg.locator(".row").count() == min(n, 60),
+              f"{pg.locator('.row').count()} rows, {n} expected")
+        pg.select_option("#source", "")
+        pg.goto(base + "#/job/" + quote(with_text["key"], safe=""))
+        pg.wait_for_selector(".post h2")
+        check("a posting opens with its title", pg.inner_text(".post h2") == with_text["title"], pg.inner_text(".post h2"))
+        text = pg.inner_text(".post .text") if pg.locator(".post .text").count() else ""
+        check("the posting text is shown", len(text) > 300, f"{len(text)} characters")
+        check("there is a link to the employer site", pg.locator(".post a.btn.primary").get_attribute("href") == with_text["url"])
+        pg.screenshot(path=str(OUT / "board-desktop.png"))
+        if without:
+            pg.goto(base + "#/job/" + quote(without["key"], safe=""))
+            pg.wait_for_selector(".post h2")
+            check("a posting without text says so and links out", "can’t be shown here" in pg.inner_text(".post"))
+        check("no script errors", not errors, "; ".join(errors[:3]))
+
+        # phone, and an old list.html link
+        ph = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        ph.goto(base + "list.html#/job/" + quote(with_text["key"], safe=""))
+        wait_for_jobs(ph)
+        ph.wait_for_selector(".post h2")
+        check("an old list.html link opens its job on a phone", ph.inner_text(".post h2") == with_text["title"])
+        check("on a phone the list is hidden while reading", not ph.locator(".listcol").is_visible())
+        wide = ph.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+        check("nothing is wider than the phone screen", wide)
+        ph.screenshot(path=str(OUT / "board-phone-posting.png"))
+        ph.click(".back")
+        ph.wait_for_timeout(300)
+        check("the back link returns to the list", ph.locator(".listcol").is_visible())
+        ph.screenshot(path=str(OUT / "board-phone-list.png"))
+        browser.close()
+    httpd.shutdown()
+
+    failed = [r for r in results if not r[1]]
+    lines = [f"### Job board check: {len(results) - len(failed)} of {len(results)} passed", ""]
+    lines += [f"- {'✅' if ok else '❌'} {name}" + (f" ({detail})" if detail and not ok else "") for name, ok, detail in results]
+    (OUT / "board-summary.md").write_text("\n".join(lines) + "\n")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

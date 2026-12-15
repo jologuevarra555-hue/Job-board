@@ -1,0 +1,96 @@
+"""Fetching only: HTTP with timeouts, bounded retries, a size cap and a robots.txt check.
+Nothing here knows what a job posting is."""
+import functools
+import hashlib
+import time
+import urllib.robotparser
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from http.cookiejar import CookieJar
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
+
+AGENT = "job-pipeline"
+UA = f"{AGENT}/0.1 (personal job search; low volume)"
+RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+class FetchError(Exception):
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+
+
+@dataclass
+class Fetched:
+    url: str
+    final_url: str
+    status: int
+    content_type: str
+    body: bytes
+    sha256: str
+    fetched_at: str
+
+
+def utcnow() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, backoff=2.0, opener=None) -> Fetched:
+    """expect: None, 'html' or 'pdf'. A mismatch is an error, not a silent success.
+    opener: only for cookie_session(); everything else downloads without cookies, as before."""
+    for attempt in range(retries + 1):
+        try:
+            req = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with (opener.open(req, timeout=timeout) if opener else urlopen(req, timeout=timeout)) as r:
+                body = r.read(max_bytes + 1)
+                if len(body) > max_bytes:
+                    raise FetchError(f"{url}: response larger than {max_bytes} bytes")
+                got = Fetched(url, r.geturl(), r.status, r.headers.get_content_type(), body,
+                              hashlib.sha256(body).hexdigest(), utcnow())
+        except HTTPError as e:
+            if e.code in RETRY_STATUS and attempt < retries:
+                time.sleep(backoff * (attempt + 1))
+                continue
+            raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
+        except (URLError, TimeoutError, ConnectionError) as e:
+            if attempt < retries:
+                time.sleep(backoff * (attempt + 1))
+                continue
+            raise FetchError(f"{url}: {e}") from e
+        if expect == "pdf" and not got.body.startswith(b"%PDF-"):
+            raise FetchError(f"{url}: expected a PDF but got {got.content_type}")
+        if expect == "html" and "html" not in got.content_type:
+            raise FetchError(f"{url}: expected HTML but got {got.content_type}")
+        return got
+    raise FetchError(f"{url}: gave up")  # pragma: no cover
+
+
+def cookie_session():
+    """A fetch function that keeps cookies for one run, the way a browser does. Some sites (Oracle PeopleSoft, used by
+    the City of Calgary) answer a public job page with "You must have cookies enabled" without them. The cookies are
+    anonymous guest-session cookies held in memory only: nothing is saved, nothing is signed in to."""
+    return functools.partial(fetch, opener=build_opener(HTTPCookieProcessor(CookieJar())))
+
+
+_robots_cache: dict = {}
+
+
+def robots_allows(url, fetch_fn=fetch) -> bool:
+    """True if robots.txt permits our agent. A missing robots.txt (404) means allowed.
+    If robots.txt cannot be read for any other reason we raise, so nothing is fetched."""
+    s = urlsplit(url)
+    root = f"{s.scheme}://{s.netloc}"
+    if root not in _robots_cache:
+        parser = urllib.robotparser.RobotFileParser()
+        try:
+            got = fetch_fn(root + "/robots.txt", retries=1)
+            parser.parse(got.body.decode("utf-8", errors="replace").splitlines())
+        except FetchError as e:
+            if e.status in (404, 410):
+                parser.parse([])
+            else:
+                raise
+        _robots_cache[root] = parser
+    return _robots_cache[root].can_fetch(AGENT, url)

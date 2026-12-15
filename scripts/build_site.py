@@ -1,0 +1,97 @@
+"""Build the published copy of Job Finder (GitHub Pages), so it runs without a Codespace.
+
+    python scripts/build_site.py <output folder>
+
+The site is the job board (pipeline/board.py, ui/board.*): every open job from every employer, with its full posting text.
+
+    index.html              the job board
+    list.html               the same page, so older links (list.html#/job/...) still open their job
+    ui/                     the board's script and style
+    board.json              the jobs (public job postings; the site has no passkey since 2026-12-15)
+"""
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from pipeline.board import Refusal, build_board  # noqa: E402
+
+# The published pages load nothing from anywhere but the site itself.
+CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; '
+       'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\'; '
+       'base-uri \'none\'; form-action \'none\'">')
+UI_FILES = ("board.js", "board.css")
+# The server's addresses -> the published files (all at the top of the site). Most specific first.
+LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
+LEFTOVER = re.compile(r'(?:href|src)\s*[=:]\s*"/|fetch\("/(?!api/)|url\("/')
+PAGES = {   # published name: source page
+    "index.html": ROOT / "ui" / "board.html",
+    "list.html": ROOT / "ui" / "board.html",
+}
+
+
+def replace_once(text: str, old: str, new: str, name: str) -> str:
+    if text.count(old) != 1:
+        raise SystemExit(f"build_site: expected exactly one {old!r} in {name}; the page changed, update scripts/build_site.py")
+    return text.replace(old, new)
+
+
+def relink(text: str) -> str:
+    for old, new in LINKS:
+        text = text.replace(old, new)
+    return text
+
+
+def page(src: Path) -> str:
+    """One page, ready to publish: reads the jobs from board.json, with the site's CSP."""
+    s = relink(src.read_text(encoding="utf-8"))
+    s = replace_once(s, '<html lang="en">', '<html lang="en" data-board="board.json">', src.name)
+    return replace_once(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + CSP, src.name)
+
+
+def build(out: Path) -> dict:
+    try:
+        data = build_board(ROOT)
+    except Refusal as e:
+        raise SystemExit(f"build_site: {e}")
+
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "ui").mkdir(parents=True)
+    for name, src in PAGES.items():
+        (out / name).write_text(page(src), encoding="utf-8")
+    for name in UI_FILES:
+        dest = out / "ui" / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.suffix in (".js", ".css"):
+            text = relink((ROOT / "ui" / name).read_text(encoding="utf-8")).replace('url("ui/fonts/', 'url("fonts/')
+            dest.write_text(text, encoding="utf-8")
+        else:
+            shutil.copyfile(ROOT / "ui" / name, dest)
+    for f in [*out.glob("*.html"), *(out / "ui").glob("*.js"), *(out / "ui").glob("*.css")]:
+        bad = LEFTOVER.search(f.read_text(encoding="utf-8"))
+        if bad:
+            raise SystemExit(f"build_site: {f.relative_to(out)} still links to {bad.group(0)!r}, which breaks on GitHub Pages")
+    (out / ".nojekyll").write_text("")
+    (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    with open(out / "board.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    return data
+
+
+def main(argv):
+    if len(argv) not in (1, 2):           # an older workflow also passed a profile first; it is not read
+        print(__doc__.split("\n\n")[1])
+        return 2
+    data = build(Path(argv[-1]))
+    per = ", ".join(f"{s['name']} {s['count']}" for s in data["sources"])
+    print(f"Built the site: {data['count']} open jobs, {data['with_text']} with posting text ({per}), {data['made']} Edmonton time.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

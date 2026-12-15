@@ -1,0 +1,129 @@
+# Job Finder
+
+Collects public job postings from several employers' careers sites and shows them all in one place: a **job board** on
+GitHub Pages (no Codespace needed, no passkey). Every open job from every employer, with its full posting
+text, search, and filters by employer and location. Nothing is compared with a profile.
+
+## What is where
+
+    pipeline/               collecting and reading jobs (Python); board.py (the board's data); web.py (the board in a Codespace)
+    pipeline/sources/       one reader per careers site
+    ui/                     the job board (board.html, board.js, board.css)
+    data/                   collected jobs, written only by the Collect jobs workflow
+    scripts/                build_site.py (published site), start_web.sh, safe-push.sh, auto-merge.sh
+    tests/                  unit tests (no network)
+    e2e/board_check.py      a quick browser check of the published job board
+    docs/knowledge/         the project's Obsidian notes
+    .github/workflows/      Collect jobs, Publish site, Checks, Auto merge, Add a job site
+    sources.json            the employers that are collected
+    filters.toml            the keyword filter (data/matches.json) and the time zone that decides when a job has closed
+
+## The collectors
+
+    sources.json            which careers sites scheduled collection reads (Collect jobs)
+    pipeline/fetch.py       HTTP only: timeouts, retries, size cap, robots.txt
+    pipeline/sources/       one module per site: HTML/PDF in, plain data out (no network)
+    pipeline/run.py         ties them together; protects existing data when anything fails
+    pipeline/storage.py     atomic JSON/file writes
+    pipeline/cli.py         commands
+    tests/                  unit tests + the real-page fixture (created by the fixture command)
+    data/raw/<source>/      output: postings.json (and listing.latest.html, not committed)
+
+Run in a Codespace terminal, from the repo root:
+
+    pip install -r requirements.txt
+    python -m unittest discover -s tests -t . -v
+    python -m pipeline.cli fetch vpd-civilian --limit 2
+    python -m pipeline.cli fetch vpd-civilian
+    python -m pipeline.cli fixture vpd-civilian
+    python -m unittest discover -s tests -t . -v
+    python -m pipeline.cli fetch-enabled           every source not marked "enabled": false (what Collect jobs runs)
+
+Scheduled collection (the Collect jobs workflow) fetches every source in `sources.json` that is not marked
+`"enabled": false`. To add, pause or resume a source, change `sources.json` through a pull request; the workflow itself
+stays the same. A paused source is skipped, and the jobs already collected from it are kept.
+
+## Adding a careers site
+
+Many employers' job pages are hosted on a job-board service, or publish standard job data for search engines. Job
+Finder reads these without any new code:
+
+- **Greenhouse, Lever and Ashby** job boards (`pipeline/sources/job_board_api.py`), through each service's public job list.
+- **Any site whose job pages carry standard job data** (schema.org JobPosting, `pipeline/sources/schema_jobs.py`), found
+  through the careers page's links or the site's sitemap.
+
+To add one, from your phone or computer: on GitHub open **Actions → Add a job site → Run workflow**, paste the careers
+page address and the employer's name, and press **Run workflow**. It checks the site safely and, if sample jobs were read in full, opens a pull request adding it to `sources.json`. Merge the pull
+request, and the next Collect jobs run brings its jobs into the app. Sites on other platforms need their own reader: send the careers page address to
+Claude in a chat. On a computer the same thing is `python -m pipeline.add_source URL --name "Employer"`.
+
+The first time, GitHub may not let the workflow open the pull request itself; the run summary then gives a link that
+opens it in one tap. (Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" lets the
+workflow do it.)
+
+## Open it without a Codespace (GitHub Pages)
+
+The **Publish site** workflow (`.github/workflows/publish-site.yml`) runs after every Collect jobs run (once a day, early morning)
+and publishes the job board (`ui/board.*`, data from `pipeline/board.py`) to GitHub Pages:
+
+    https://jologuevarra555-hue.github.io/job-board/
+
+It lists every saved job that is still listed and not closed, from every enabled source in `sources.json`. Pick a job to
+read its full posting; **Open on employer site** goes to the original. A few postings have no text the app can read (pages an
+employer has taken down, for example): those say so and link to the employer site.
+
+City of Grande Prairie postings live only in its applicant portal (a JavaScript app), so they are read through
+[Firecrawl](https://firecrawl.dev) (`pipeline/firecrawl.py`). That needs a repository secret named `FIRECRAWL_API_KEY`
+(Settings > Secrets and variables > Actions) holding your Firecrawl API key. Each posting is read once and then again only
+after a week or when its closing date changes (one Firecrawl credit per page).
+
+If Firecrawl has no key, runs out of credits, or fails, [Scrapling](https://github.com/D4Vinci/Scrapling)
+(`pipeline/scrapling_fetch.py`) reads the posting instead, free, in a browser on GitHub's runner (Collect jobs installs it
+in the "Install the Scrapling backup" step). To check the backup works: **Actions > Collect jobs > Run workflow**, tick
+"Test the Scrapling backup". If neither can read a posting, the job still appears with the City's table details only.
+
+Large sites fill in over a few runs. GC Jobs (Government of Canada, about 460 jobs) and Alberta Health Services (over
+1,000) set `max_pages_per_run` in `sources.json`: each run opens at most that many job pages, new jobs first, and a job
+still waiting shows what the job list says (title, department, place, closing date, salary) until its page is read.
+Some GC Jobs postings are advertised on the department's own site; those are read from there (Firecrawl is used only
+when that page needs a browser), and their **Apply** link goes to that site.
+
+Alberta Health Services is paused (`"enabled": false`): its site answers Job Finder's collector with "403 Forbidden"
+because the collector says honestly that it is a program, not a browser. Its reader is ready if that changes.
+
+The site has no passkey (since 2026-12-15): the jobs are public postings, published as `board.json`.
+`list.html#/job/...` links still open their job.
+
+One-time setup, in the repository's **Settings**:
+
+1. **Secrets and variables > Actions**: `FIRECRAWL_API_KEY` (used by some job site readers; optional).
+2. **Pages > Build and deployment > Source**: "GitHub Actions".
+3. **Actions > Publish site > Run workflow** once (after that it runs by itself).
+
+    python scripts/build_site.py _site                     build the site by hand
+
+## The job board in a Codespace
+
+A Codespace is optional now. `.devcontainer/devcontainer.json` runs `scripts/start_web.sh` when the Codespace starts, which
+starts `python -m pipeline.web` (the same job board) on port 8000 unless it is already running. Its
+log is `/tmp/job-finder-web.log`. It reads the saved jobs, so pull `main` first to see the newest ones.
+
+    bash scripts/start_web.sh          start it by hand (does nothing if it is already running)
+
+After pulling a code update, restart it. This one line stops only this project's Job Finder (never other Python
+programs) and starts it again; it is safe to paste as a single line:
+
+    cd /workspaces/job-board && for p in $(pgrep -f 'pipeline\.web'); do c=$(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null); c=${c% }; if [ "$(readlink /proc/$p/cwd 2>/dev/null)" = "$PWD" ] && [[ "$c" =~ ^([^\ ]*/)?python3?\ -m\ pipeline\.web(\ --port\ [0-9]+)?$ ]]; then echo "Stopping this project's Job Finder (process $p)"; kill "$p"; fi; done; sleep 2; bash scripts/start_web.sh
+
+Keep port 8000 "Private" in the PORTS tab.
+
+## Checks
+
+Every change from a chat runs the unit tests before it is merged (Auto merge). After a merge that changes the app,
+**Checks** runs `e2e/board_check.py`: it builds the site from the saved jobs and uses the job board in Chromium at desktop
+and phone sizes (about two minutes on GitHub). It can also be run by hand from the Actions tab.
+
+## Working with several chats at once
+
+Every chat saves with `scripts/safe-push.sh "what changed"`, which pushes to its own `chat/...` branch. The Auto merge
+chat branches workflow merges those into `main` one at a time as `Build N`, after the Python tests pass. See `CLAUDE.md`.

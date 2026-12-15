@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.pyc
+data/raw/*/listing.latest.html
+private/
+*.zip
+e2e-output/
+local/

@@ -1,0 +1,103 @@
+name: Add a job site
+
+# Add a careers site from your phone or computer: Actions tab > "Add a job site" > Run workflow, paste the address of
+# the employer's careers page (or its job board), and press Run workflow.
+#
+# The site is checked first, safely (pipeline/check_site.py: public addresses only, robots.txt honoured, sample job
+# pages actually read). If the app can already read it (Greenhouse, Lever, Ashby, or any site whose job pages carry
+# standard job data), this opens a pull request that adds it to sources.json. Merge that pull request and the next
+# Collect jobs run brings its jobs into the app. Nothing is added to scheduled collection until you merge.
+# If the site needs its own reader, the run says so and changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Careers page address (for example https://jobs.lever.co/acme)"
+        required: true
+        type: string
+      name:
+        description: "Employer name, as you want it shown in the app"
+        required: true
+        type: string
+      location:
+        description: "Usual job location, used when a posting names none (optional, for example Calgary, AB)"
+        required: false
+        type: string
+
+permissions:
+  contents: write          # to push the branch with the sources.json change
+  pull-requests: write     # to open the pull request for you to approve
+
+concurrency:
+  group: add-site
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Check the site and add it to sources.json
+        id: add
+        env:                     # the inputs are passed as data, never pasted into the script
+          SITE_URL: ${{ inputs.url }}
+          SITE_NAME: ${{ inputs.name }}
+          SITE_LOCATION: ${{ inputs.location }}
+        run: |
+          set +e
+          python -m pipeline.add_source "$SITE_URL" --name "$SITE_NAME" --location "$SITE_LOCATION" \
+            --summary "$RUNNER_TEMP/summary.md" --entry-out "$RUNNER_TEMP/entry.json"
+          code=$?
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null
+          if [ $code -eq 0 ]; then
+            echo "id=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$RUNNER_TEMP/entry.json")" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::warning::The site was not added. The run summary says why."
+          exit 0
+
+      - name: Open a pull request
+        if: steps.add.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_ID: ${{ steps.add.outputs.id }}
+          SITE_NAME: ${{ inputs.name }}
+        run: |
+          branch="add-site/${SOURCE_ID}-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add sources.json
+          git commit -m "Add job site: ${SITE_NAME} (${SOURCE_ID})"
+          git push -u origin "$branch"
+          python - "$RUNNER_TEMP/body.md" <<'PY'
+          import json, os, sys
+          entry = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "entry.json")))
+          open(sys.argv[1], "w").write(
+              "Adds this site to scheduled collection (sources.json), after the automatic check read sample jobs in full.\n\n"
+              "```json\n" + json.dumps(entry, indent=2, ensure_ascii=False) + "\n```\n\n"
+              "Merge this pull request and the next Collect jobs run brings its jobs into the app. "
+              "Close it instead to add nothing.\n\nThe check's details are in the run summary of the Add a job site workflow.\n")
+          PY
+          if gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Add job site: ${SITE_NAME}" -f head="$branch" -f base="${GITHUB_REF_NAME}" \
+               -F body=@"$RUNNER_TEMP/body.md" --jq .html_url > "$RUNNER_TEMP/pr.txt"; then
+            echo "- Pull request: $(cat "$RUNNER_TEMP/pr.txt") (merge it to start collecting this site)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            link="https://github.com/${GITHUB_REPOSITORY}/compare/${GITHUB_REF_NAME}...${branch}?expand=1"
+            echo "- GitHub didn't let this workflow open the pull request itself (Settings > Actions > General >" \
+                 "\"Allow GitHub Actions to create and approve pull requests\" turns that on)." >> "$GITHUB_STEP_SUMMARY"
+            echo "- Open it here instead, then merge it: $link" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::Open the pull request here: $link"
+          fi

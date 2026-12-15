@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Runs on GitHub (see .github/workflows/auto-merge.yml). Also safe to run by hand.
+# Takes every branch named chat/* and merges it into main ONE AT A TIME:
+#   - gives each one the next Build number (highest "Build N" on main + 1)
+#   - runs the Python test suite on the merged result
+#   - a branch that conflicts, or that makes a test fail which passes on main, is left alone (nothing is lost)
+#     and the run turns red. Tests that main already fails (for example after new job data) don't block a branch;
+#     the run lists them so they get fixed.
+#   - merged branches are deleted
+# Because it handles ALL waiting branches in one go, it doesn't matter if GitHub skips
+# a queued run: the next run picks everything up.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+git config user.name  "jologuevarra555-hue"
+git config user.email "316733398+jologuevarra555-hue@users.noreply.github.com"
+
+failing_tests() { grep -E '^(FAIL|ERROR): ' "$1" | sed -E 's/^(FAIL|ERROR): //' | sort -u; }
+
+# Failing tests of main as it was before this run's merges (worked out once, only when needed).
+BASE_FOR=""
+main_failures() {
+  [ "$BASE_FOR" = "$START" ] && return 0
+  local W; W=$(mktemp -d)
+  git worktree add -q --detach "$W/main" "$START" || return 1
+  (cd "$W/main" && python3 -m unittest discover -s tests >/tmp/base.out 2>&1)
+  failing_tests /tmp/base.out >/tmp/base.fails
+  git worktree remove --force "$W/main"; rm -rf "$W"
+  BASE_FOR="$START"
+}
+
+checks() {
+  pip install -q -r requirements.txt >/tmp/pip.out 2>&1 || { tail -15 /tmp/pip.out; return 1; }   # a chat may have added a package
+  for f in ui/*.js scripts/*.js; do
+    [ -f "$f" ] || continue
+    node --check "$f" 2>/tmp/js.err || { cat /tmp/js.err; return 1; }
+  done
+  python3 -m unittest discover -s tests >/tmp/tests.out 2>&1 && return 0
+  failing_tests /tmp/tests.out >/tmp/branch.fails
+  [ -s /tmp/branch.fails ] || { tail -40 /tmp/tests.out; return 1; }     # the suite did not even run
+  main_failures || { tail -40 /tmp/tests.out; return 1; }
+  if comm -23 /tmp/branch.fails /tmp/base.fails | grep -q .; then
+    echo "Tests that pass on main but fail with this branch:"; comm -23 /tmp/branch.fails /tmp/base.fails | sed 's/^/  /'
+    tail -40 /tmp/tests.out; return 1
+  fi
+  echo "main already fails these tests (not caused by this branch, merging anyway; fix them in a chat):"
+  sed 's/^/  /' /tmp/branch.fails
+  MAIN_RED=1
+  return 0
+}
+
+MAIN_RED=""
+FAILED=""; DONE=""; MERGED=""
+for attempt in 1 2 3; do
+  git fetch -q --prune origin || exit 1
+  git checkout -q -B main origin/main || exit 1
+  START=$(git rev-parse HEAD)
+  BRANCHES=$(git for-each-ref --format='%(refname:short)' refs/remotes/origin/chat/ | sed 's#^origin/##' | sort)
+  [ -z "$BRANCHES" ] && { echo "Nothing waiting."; exit 0; }
+  DONE=""; FAILED=""; MERGED=""
+  for b in $BRANCHES; do
+    if [ "$(git rev-list --count HEAD..origin/$b)" = "0" ]; then DONE="$DONE $b"; continue; fi  # already in main
+    # the chat's own description: its newest commit that is not a merge (safe-push.sh merges main in after the wip commit)
+    SUBJ=$(git log -1 --no-merges --format=%s origin/main..origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
+    [ -n "$SUBJ" ] || SUBJ=$(git log -1 --format=%s origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
+    PREV=$(git rev-parse HEAD)
+    if ! git merge --squash origin/$b >/tmp/merge.out 2>&1; then
+      echo "CONFLICT in $b - left for its chat to fix"; git merge --abort 2>/dev/null; git reset -q --hard "$PREV"; FAILED="$FAILED $b"; continue
+    fi
+    if git diff --cached --quiet; then DONE="$DONE $b"; continue; fi   # nothing new
+    # The Actions token is not allowed to change workflow files, so those need the owner.
+    if git diff --cached --name-only | grep -q '^\.github/workflows/'; then
+      echo "$b changes .github/workflows/ - GitHub only lets the owner merge that (open a pull request). Branch kept."
+      git reset -q --hard "$PREV"; FAILED="$FAILED $b"; continue
+    fi
+    LAST=$(git log --format=%s | grep -io '^build [0-9]*' | grep -o '[0-9]*' | sort -n | tail -1)
+    N=$(( ${LAST:-0} + 1 ))
+    git commit -q -m "Build $N: $SUBJ" -m "From $b"        # safe-push.sh looks for this line to know its work is in main
+    if checks; then DONE="$DONE $b"; MERGED="$MERGED $b=$N"; echo "Merged $b as Build $N"
+    else echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; FAILED="$FAILED $b"; fi
+  done
+  if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then break; fi
+  if git push -q origin HEAD:main; then break; fi
+  echo "main moved while merging (try $attempt) - redoing on top of it"
+  [ "$attempt" = 3 ] && { echo "Could not push to main after 3 tries."; exit 1; }
+done
+
+# remove branches that are now inside main
+for b in $DONE; do git push -q origin --delete "$b" 2>/dev/null; done
+
+# Pushes made with the Actions token don't start other workflows, so ask "Publish site" to run
+# when the merged work touches the published page.
+if [ -n "$MERGED" ] && command -v gh >/dev/null \
+   && git diff --name-only "$START" HEAD | grep -qE '^(pipeline/|ui/|scripts/build_site\.py|filters\.toml)'; then
+  gh workflow run publish-site.yml --ref main >/dev/null 2>&1 && echo "Asked Publish site to run." || echo "Could not start Publish site (run it from the Actions tab)."
+fi
+# The browser checks (Chromium, Firefox, WebKit; checks.yml) take too long to hold up every chat, so they run after the
+# merge instead: a red "Checks" run on main is a warning to fix in a chat, not a block.
+if [ -n "$MERGED" ] && command -v gh >/dev/null \
+   && git diff --name-only "$START" HEAD | grep -qE '^(pipeline/|ui/|tests/|e2e/|requirements\.txt)'; then
+  gh workflow run checks.yml --ref main >/dev/null 2>&1 && echo "Asked Checks (browser checks) to run on main." || echo "Could not start Checks (run it from the Actions tab)."
+fi
+[ -n "$MAIN_RED" ] && echo "::warning::main has failing tests that were there before these merges (listed above). Fix them in a chat."
+if [ -n "$FAILED" ]; then echo "NOT MERGED:$FAILED"; exit 1; fi
+exit 0

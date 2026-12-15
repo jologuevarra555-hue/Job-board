@@ -1,0 +1,29 @@
+# YOUR FILTERS. Edit this file, then run:  python -m pipeline.filter_cli run
+# Changing it never re-downloads anything and never changes your saved postings.
+# Words are matched as whole words or phrases, in any capitalisation:
+# "analyst" matches "Crime Analyst" but not "analytics". Add both if you want both.
+# Lists look like ["one", "two"]. An empty list [] means "no rule".
+
+[keywords]
+include = ["analyst", "research", "crime", "intelligence", "public safety", "investigation", "policy", "community"]              # keep a job only if it contains at least one of these
+include_in = ["title", "description"]  # where to look for the words above
+exclude_title = []                     # drop a job if its TITLE contains one of these
+exclude_anywhere = []                  # drop a job if the title OR the posting text contains one of these
+# Example:  include = ["analyst", "clerk"]    exclude_title = ["intern", "director"]
+
+[location]
+include = []                           # keep only these places, e.g. ["Vancouver", "Remote"]
+exclude = []
+unknown = "keep"                       # job has no location: "keep" (marked unknown) or "drop"
+
+[employment]
+include = []                           # matched against the status and the page section,
+exclude = []                           # e.g. include = ["full-time", "permanent"]   exclude = ["casual"]
+unknown = "keep"                       # no employment type stated: "keep" (marked unknown) or "drop"
+
+[closing]
+expired = "drop"                       # closing date has passed: "drop" or "keep" (marked as passed)
+unknown = "keep"                       # NO closing date: "keep" (marked unknown, never treated as open) or "drop"
+timezone = "America/Vancouver"         # decides when a closing date has passed. Keep the LATEST of your employers' zones (Pacific):
+                                       # most postings give a date but no time, and this way they are never closed early
+include_not_listed = false             # jobs that vanished from the website: false = drop them

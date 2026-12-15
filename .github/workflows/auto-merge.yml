@@ -1,0 +1,42 @@
+name: Auto merge chat branches
+
+# Every chat saves its work to a branch named chat/... (scripts/safe-push.sh). This workflow
+# merges those branches into main one at a time, gives each the next Build number and runs the
+# Python tests first. A branch that conflicts or fails a test is kept and the run turns red.
+# See CLAUDE.md and scripts/auto-merge.sh.
+on:
+  push:
+    branches:
+      - "chat/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push the merge to main and delete merged chat branches
+  actions: write    # start "Publish site" after a merge (pushes by this token don't trigger it)
+
+# Only one merge at a time. A run that is waiting may be replaced by a newer one,
+# which is fine: each run merges EVERY waiting chat/* branch.
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Always run the script and checks from main, never from the chat branch that
+      # triggered this run, so a branch cannot rewrite the rules it is checked by.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Merge waiting chat branches into main
+        run: bash scripts/auto-merge.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

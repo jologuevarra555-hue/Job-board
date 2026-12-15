@@ -1,0 +1,168 @@
+"""Saving step shared by the collectors whose job list is spread over several pages or comes as data (CFSEU-BC, Legislative
+Assembly of Alberta, Alberta Health Services, CAMH, GC Jobs). Each of those modules reads its site and hands over:
+
+  rows   one dict per job on the job list, every page of it:
+           {"url", "job_id", "title", and whatever the list itself says: "location", "department", "category",
+            "employment_status", "salary_text", "closing_date", "closing_text", "posted_date", "application_url",
+            and "text" when the list already carries the whole posting (then no job page is opened)}
+  read   a function (row) -> {"title", "location", ..., "text", "application_url"} that opens and reads one job page;
+         it raises FetchError or ParseError.
+
+The rules are the ones html_pages.py uses for the other careers sites:
+ * The job list is the source of truth for "is it listed". A job missing from a list that was read in full is marked no
+   longer listed (kept, never deleted). If the list suddenly holds less than half the jobs of last time (and there were at
+   least 10), it is not trusted for that, and the run says why.
+ * A job page is opened when the job is new, when the saved copy is older than refresh_hours, when the list shows a new
+   closing date, or when the last attempt failed. At most max_pages job pages are opened in one run (sources.json
+   "max_pages_per_run"), oldest-needed first, so a large site fills in over a few runs instead of making one run too long.
+   A job waiting for its page shows what the list says until then.
+ * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed"."""
+import hashlib
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from ..fetch import FetchError, utcnow
+from ..storage import read_json, write_json_atomic
+
+MAX_CHARS = 60_000
+FIELDS = ("title", "category", "employment_status", "department", "classification", "location", "salary_text",
+          "posted_date", "closing_date", "closing_date_text")
+
+
+class ParseError(Exception):
+    pass
+
+
+def _age_hours(iso, now_iso):
+    try:
+        return (datetime.fromisoformat(now_iso) - datetime.fromisoformat(iso)) / timedelta(hours=1)
+    except (TypeError, ValueError):
+        return None
+
+
+def _structured(row: dict) -> dict:
+    st = {k: row.get(k) for k in FIELDS}
+    st["closing_date_text"] = row.get("closing_text") or row.get("closing_date_text")
+    st["source_job_id"] = row.get("job_id")
+    return st
+
+
+def _merge(old: dict, new: dict) -> dict:
+    """The job page's fields, with anything it leaves empty taken from the list."""
+    out = dict(old)
+    out.update({k: v for k, v in new.items() if v not in (None, "")})
+    return out
+
+
+def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, limit=None, parse_errors=(),
+         note=""):
+    """Saves this run's jobs and returns a RunResult. complete=False means the list may be missing some jobs (a page of
+    it failed): then nothing is marked no longer listed."""
+    from ..run import RunResult      # imported here to avoid a circular import
+    out_dir = Path(out_root) / "raw" / source["id"]
+    out_file = out_dir / "postings.json"
+    existing = read_json(out_file, default=None) or {}
+    old = {p["canonical_url"]: p for p in existing.get("postings", [])}
+    refresh = float(source.get("refresh_hours", 24))
+    max_pages = int(source.get("max_pages_per_run", 10_000))
+    now = utcnow()
+    before = existing.get("listing_count") or 0
+    trusted = complete and not (before >= 10 and len(rows) < before / 2)
+    errors_type = (FetchError, ParseError) + tuple(parse_errors)
+
+    todo = rows[:limit] if limit else rows
+    # which job pages to open this run: new jobs first, then the ones whose saved copy is oldest
+    def needs(r):
+        p = old.get(r["url"], {})
+        if r.get("text") or read is None:
+            return None
+        age = _age_hours(p.get("document_fetched_at"), now)
+        changed = (p.get("listing_row") or {}).get("closing_text") != r.get("closing_text")
+        if p.get("document_text") and not p.get("retrieval_error") and age is not None and age < refresh and not changed:
+            return None
+        return (0 if not p else 1 if p.get("retrieval_error") or changed else 2, -(age or 0))
+    queue = sorted((r for r in todo if needs(r) is not None), key=needs)
+    to_open = {r["url"] for r in queue[:max_pages]}
+    waiting = len(queue) - len(to_open)
+
+    records, opened, failed = {}, 0, 0
+    for r in todo:
+        url = r["url"]
+        prior = old.get(url, {})
+        st = _merge(prior.get("structured") or {}, _structured(r))
+        rec = {
+            "canonical_url": url, "source_job_id": r.get("job_id") or prior.get("source_job_id"),
+            "title": r.get("title") or prior.get("title"), "section": r.get("category") or r.get("department"),
+            "company": source["company"], "posting_url": url, "listing_url": source["url"],
+            "application_url": r.get("application_url") or prior.get("application_url"),
+            "first_seen": prior.get("first_seen", now), "last_seen": now, "listed_now": True,
+            "document_text": prior.get("document_text"), "document_sha256": prior.get("document_sha256"),
+            "document_pages": None, "document_fetched_at": prior.get("document_fetched_at"),
+            "retrieval_error": prior.get("retrieval_error"), "structured": st,
+            "listing_row": {"closing_text": r.get("closing_text")},
+        }
+        text = r.get("text")
+        if text is None and url in to_open:
+            opened += 1
+            try:
+                job = dict(read(r))
+                text = job.pop("text", None)
+                rec["application_url"] = job.pop("application_url", None) or rec["application_url"]
+                rec["title"] = job.get("title") or rec["title"]
+                rec["structured"] = _merge(st, job)
+                rec["retrieval_error"] = None if text else "the job page has no posting text"
+            except errors_type as e:
+                failed += 1
+                rec["retrieval_error"] = str(e)      # previous text, if any, is kept
+        if text:
+            text = text.strip()[:MAX_CHARS]
+            sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+            if sha != rec["document_sha256"] or not rec["document_fetched_at"]:
+                rec["document_fetched_at"] = now
+            rec.update(document_text=text, document_sha256=sha)
+            if r.get("text"):
+                rec["retrieval_error"] = None
+        elif not rec["document_text"] and not rec["retrieval_error"]:
+            rec["retrieval_error"] = "posting text not read yet"
+        records[url] = rec
+
+    kept = []
+    for url, prior in old.items():
+        if url in records:
+            continue
+        prior = dict(prior)
+        if trusted and not limit:
+            prior["listed_now"] = False          # left the job list: kept, not deleted
+        kept.append(prior)
+    postings = list(records.values()) + kept
+    write_json_atomic(out_file, {
+        "source_id": source["id"], "company": source["company"], "listing_url": source["url"],
+        "retrieved_at": now, "listing_sha256": listing_sha, "listing_count": len(rows) if trusted else before,
+        "postings": postings,
+    })
+    no_text = sum(1 for p in records.values() if not p["document_text"])
+    msg = f"{len(records)} postings listed, {opened} job pages read ({failed} failed), {no_text} still without text"
+    if waiting:
+        msg += f", {waiting} waiting for the next run (max_pages_per_run)"
+    msg += f", {sum(1 for p in postings if not p['listed_now'])} no longer listed."
+    if not complete:
+        msg += " Part of the job list could not be read, so nothing was marked as no longer listed."
+    elif not trusted:
+        msg += (f" WARNING: the list shows {len(rows)} jobs, less than half of the {before} listed last time, so nothing "
+                "was marked as no longer listed.")
+    return RunResult("ok", msg + (f" {note}" if note else ""), postings)
+
+
+def polite(get_fn, robots_fn, sleep, delay):
+    """A GET that checks robots.txt and waits `delay` seconds between requests."""
+    count = [0]
+
+    def get(url, **kw):
+        if not robots_fn(url):
+            raise FetchError(f"{url}: blocked by robots.txt")
+        if count[0]:
+            sleep(delay)
+        count[0] += 1
+        return get_fn(url, **kw)
+    get.count = count
+    return get

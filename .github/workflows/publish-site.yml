@@ -1,0 +1,65 @@
+name: Publish site
+
+# Publishes Job Finder to GitHub Pages so it opens without a Codespace.
+#
+# After every Collect jobs run (and whenever the page code changes, or you press Run workflow), this publishes the job
+# board: every open job from every employer, as board.json. No passkey: the jobs are public postings.
+#
+# Needs Settings > Pages > Source set to "GitHub Actions".
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Collect jobs"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "ui/**"
+      - "scripts/build_site.py"
+      - "filters.toml"
+      - ".github/workflows/publish-site.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the code (with the newest job data)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build the job board
+        run: python scripts/build_site.py _site | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

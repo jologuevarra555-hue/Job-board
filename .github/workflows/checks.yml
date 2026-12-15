@@ -1,0 +1,52 @@
+# One quick browser check of the job board: it builds the site, opens it in Chromium and
+# checks that no passkey is asked for, search, the employer filter, opening a posting with its full text, and the phone layout
+# (e2e/board_check.py). Nothing here reads private/, uses secrets or writes to the repository.
+#
+# The Python tests run before every merge in the Auto merge chat branches workflow. This check runs on pull requests
+# that change the app, and Auto merge starts it on main after a merge that touches the app, tests or e2e/.
+# Linux only, with a time limit, and a newer commit cancels the run still going for the same PR.
+name: Checks
+
+on:
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - "ui/**"
+      - "scripts/build_site.py"
+      - "e2e/**"
+      - "requirements.txt"
+      - ".github/workflows/checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  board-check:
+    name: Job board check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Check the job board in Chromium
+        run: python e2e/board_check.py
+      - name: Add the results to the run summary
+        if: always()
+        run: cat e2e-output/board-summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Keep screenshots and the report for 7 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: board-check
+          path: e2e-output/
+          retention-days: 7

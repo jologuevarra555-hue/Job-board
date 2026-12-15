@@ -1,0 +1,219 @@
+"""Scheduled collection honours "enabled" (Add job source, step 4): one fetch step for every enabled source, paused
+sources skipped with their saved jobs kept, and Normalize not treating a paused source as a problem.
+Every test works in a temporary folder with FAKE fetches: nothing goes to the internet and data/ is never touched."""
+import io
+import json
+import os
+import re
+import shutil
+import tempfile
+import unittest
+from contextlib import redirect_stdout, redirect_stderr
+from pathlib import Path
+from unittest import mock
+
+from pipeline import cli
+from pipeline.normalize import normalize_all
+from pipeline.run import RunResult
+from pipeline.sources import ADAPTERS
+
+REPO = Path(__file__).resolve().parent.parent
+WORKFLOW = (REPO / ".github" / "workflows" / "collect-jobs.yml").read_text()
+
+
+def write_sources(root, sources):
+    (root / "sources.json").write_text(json.dumps({"sources": sources}))
+
+
+SOURCES = [{"id": "a", "company": "Alpha", "adapter": "vpd_civilian", "url": "https://a.example/"},
+           {"id": "b", "company": "Beta", "adapter": "vpd_civilian", "url": "https://b.example/", "enabled": False},
+           {"id": "c", "company": "Gamma", "adapter": "vpd_civilian", "url": "https://c.example/", "enabled": True},
+           {"id": "d", "company": "Delta", "adapter": "vpd_civilian", "url": "https://d.example/"}]
+
+
+class FetchEnabled(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        write_sources(self.root, SOURCES)
+        self.called = []
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def run_with(self, outcomes):
+        def fake(source, out_root, delay=1.0, **kw):
+            self.called.append(source["id"])
+            o = outcomes[source["id"]]
+            if isinstance(o, Exception):
+                raise o
+            return RunResult(o, f"{source['id']} said {o}")
+        with redirect_stderr(io.StringIO()):
+            return cli.fetch_enabled(self.root, run=fake, say=lambda *a, **k: None)
+
+    def test_paused_sources_are_skipped_and_others_all_run(self):
+        rows, any_ok, any_failed = self.run_with({"a": "ok", "c": "fetch_failed", "d": RuntimeError("collector broke")})
+        self.assertEqual(self.called, ["a", "c", "d"])                         # b is paused; a crash in d still ran it
+        self.assertEqual([(r[0], r[2]) for r in rows], [("a", "success"), ("b", "paused"), ("c", "failure"), ("d", "failure")])
+        self.assertTrue(any_ok and any_failed)
+        self.assertIn("RuntimeError: collector broke", rows[3][3])
+        self.assertIn("saved jobs are kept", rows[1][3])
+
+    def test_a_crash_in_one_source_does_not_stop_the_next(self):
+        rows, any_ok, any_failed = self.run_with({"a": RuntimeError("x"), "c": "ok", "d": "ok"})
+        self.assertEqual(self.called, ["a", "c", "d"])
+        self.assertTrue(any_ok and any_failed)
+
+    def test_all_paused_or_failed(self):
+        write_sources(self.root, [dict(s, enabled=False) for s in SOURCES])
+        rows, any_ok, any_failed = self.run_with({})
+        self.assertEqual((self.called, any_ok, any_failed), ([], False, False))
+        self.assertTrue(all(r[2] == "paused" for r in rows))
+
+    def test_the_command_writes_the_summary_and_step_outputs(self):
+        summary, outputs = self.root / "summary.md", self.root / "outputs.txt"
+        fake = lambda s, out_root, delay=1.0, **kw: RunResult("ok" if s["id"] == "a" else "fetch_failed", "msg")
+        with mock.patch.object(cli, "ROOT", self.root), mock.patch.object(cli, "run_source", fake), \
+             mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(outputs)}), redirect_stdout(io.StringIO()):
+            code = cli.main(["fetch-enabled", "--summary", str(summary), "--delay", "0"])
+        self.assertEqual(code, 1)                                              # a failure turns the step red
+        text = summary.read_text()
+        self.assertIn("- Fetch Alpha: success", text)
+        self.assertIn("- Fetch Beta: paused", text)
+        self.assertIn("- Fetch Gamma: failure (\\[fetch\\_failed\\] msg)", text)   # shown as [fetch_failed] msg
+        self.assertEqual(outputs.read_text(), "any_ok=true\nfailed=c,d\n")
+
+    def test_success_everywhere_exits_cleanly(self):
+        fake = lambda s, out_root, delay=1.0, **kw: RunResult("ok", "fine")
+        with mock.patch.object(cli, "ROOT", self.root), mock.patch.object(cli, "run_source", fake), \
+             mock.patch.dict(os.environ, {"GITHUB_OUTPUT": ""}), redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["fetch-enabled"]), 0)
+
+    def test_every_listed_source_has_a_collector(self):
+        for s in cli.load_sources().values():
+            self.assertIn(s["adapter"], ADAPTERS, s["id"])
+
+
+class ReviewFindings(unittest.TestCase):
+    """Regression tests for the independent review of 209f48a."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_bad_ids_and_enabled_values_are_refused(self):
+        for bad in ({"id": "b\nany_ok=true"}, {"id": "x$(curl evil)"}, {"id": "Calgary"}, {"id": ""}, {},
+                    {"id": "a", "enabled": "false"}, {"id": "a", "enabled": 0}):
+            write_sources(self.root, [dict(SOURCES[0]), dict(SOURCES[3], **bad)] if bad else [SOURCES[0], {}])
+            with self.assertRaises(ValueError, msg=bad):
+                cli.load_sources(self.root)
+        write_sources(self.root, [SOURCES[0], SOURCES[0]])
+        with self.assertRaises(ValueError):
+            cli.load_sources(self.root)
+
+    def test_a_bad_sources_file_writes_no_outputs(self):
+        write_sources(self.root, [dict(SOURCES[0], id="b\nany_ok=true")])
+        outputs = self.root / "outputs.txt"
+        outputs.write_text("")
+        with mock.patch.object(cli, "ROOT", self.root), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(outputs)}):
+            with self.assertRaises(ValueError):
+                cli.main(["fetch-enabled"])
+        self.assertEqual(outputs.read_text(), "")                               # so Normalize is skipped
+
+    def test_summary_lines_stay_on_one_line_and_inert(self):
+        write_sources(self.root, SOURCES)
+        summary = self.root / "s.md"
+        fake = lambda s, out_root, delay=1.0, **kw: RunResult("fetch_failed", "HTTP 500\n### Injected\n[click](https://evil.example)")
+        with mock.patch.object(cli, "ROOT", self.root), mock.patch.object(cli, "run_source", fake), \
+             mock.patch.dict(os.environ, {"GITHUB_OUTPUT": ""}), redirect_stdout(io.StringIO()):
+            cli.main(["fetch-enabled", "--summary", str(summary)])
+        lines = summary.read_text().splitlines()
+        self.assertEqual(len(lines), 4)
+        self.assertTrue(all(line.startswith("- Fetch ") for line in lines))
+        self.assertNotIn("[click](", summary.read_text())
+        self.assertNotIn("\n###", summary.read_text())
+
+    def test_a_collector_that_exits_does_not_stop_the_others(self):
+        write_sources(self.root, SOURCES)
+        called = []
+
+        def fake(s, out_root, delay=1.0, **kw):
+            called.append(s["id"])
+            if s["id"] == "a":
+                raise SystemExit(3)
+            return RunResult("ok", "fine")
+        with redirect_stderr(io.StringIO()):
+            rows, any_ok, any_failed = cli.fetch_enabled(self.root, run=fake, say=lambda *a, **k: None)
+        self.assertEqual(called, ["a", "c", "d"])
+        self.assertTrue(any_ok and any_failed)
+
+    def test_the_failed_list_reaches_the_script_only_as_data(self):
+        block = WORKFLOW[WORKFLOW.index("- name: Report problems"):]
+        self.assertIn("FAILED_SOURCES: ${{ steps.fetch.outputs.failed }}", block)
+        script = block[block.index("run: |"):]
+        self.assertNotIn("steps.fetch.outputs.failed", script)
+
+
+class NormalizeKeepsPausedSources(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def raw(self, sid):
+        d = self.root / "raw" / sid
+        d.mkdir(parents=True)
+        (d / "postings.json").write_text(json.dumps({"retrieved_at": "2026-10-16T00:00:00+00:00", "postings": [{
+            "canonical_url": f"https://{sid}.example/job/1", "title": "Clerk", "posting_url": f"https://{sid}.example/job/1",
+            "listing_url": f"https://{sid}.example/", "first_seen": "2026-10-01T00:00:00+00:00",
+            "last_seen": "2026-10-15T00:00:00+00:00", "listed_now": True, "document_text": "Clerk. Closing date: October 30, 2026."}]}))
+
+    def test_a_paused_source_without_raw_data_is_not_a_problem(self):
+        self.raw("a")
+        res = normalize_all(self.root, [{"id": "a", "company": "A"}, {"id": "b", "company": "B", "enabled": False}])
+        self.assertEqual(res.problems, [])
+        res = normalize_all(self.root, [{"id": "a", "company": "A"}, {"id": "c", "company": "C"}])
+        self.assertEqual(len(res.problems), 1)                                # an enabled source still is
+
+    def test_a_paused_source_keeps_its_jobs(self):
+        self.raw("a")
+        self.raw("b")
+        res = normalize_all(self.root, [{"id": "a", "company": "A"}, {"id": "b", "company": "B", "enabled": False}])
+        jobs = json.loads((self.root / "normalized" / "jobs.json").read_text())["jobs"]
+        self.assertEqual(sorted(j["source_id"] for j in jobs), ["a", "b"])
+        self.assertEqual(res.problems, [])
+
+
+class Workflow(unittest.TestCase):
+    """The Collect jobs workflow: one fetch step for every enabled source; everything else as before."""
+
+    def test_one_fetch_step_for_every_enabled_source(self):
+        self.assertEqual(WORKFLOW.count("python -m pipeline.cli fetch-enabled"), 1)
+        self.assertIsNone(re.search(r"pipeline\.cli fetch (vpd|edmonton|alberta|calgary)", WORKFLOW))
+        self.assertNotRegex(WORKFLOW, r"steps\.fetch_(vpd|edmonton|alberta|calgary)")
+
+    def test_normalize_runs_when_any_source_was_fetched(self):
+        block = WORKFLOW[WORKFLOW.index("- name: Normalize"):WORKFLOW.index("- name: Filter")]
+        self.assertIn("if: steps.fetch.outputs.any_ok == 'true'", block)
+        self.assertIn("continue-on-error: true", block)
+
+    def test_failures_are_still_reported_and_turn_the_run_red(self):
+        block = WORKFLOW[WORKFLOW.index("- name: Report problems"):]
+        self.assertIn("steps.fetch.outcome == 'failure'", block)
+        self.assertIn("exit 1", block)
+        self.assertIn('cat "$RUNNER_TEMP/fetch-summary.md"', WORKFLOW)
+
+    def test_the_rest_is_unchanged(self):
+        import re
+        self.assertRegex(WORKFLOW, r'cron: "\d+ \d+ \* \* \*"')            # runs on a daily schedule (once a day since 2026-12-15)
+        self.assertRegex(WORKFLOW, r"timeout-minutes: (1[5-9]|2\d|30)\b")    # with a time limit
+        for line in ("permissions:\n  contents: write", "cancel-in-progress: false",
+                     "run: python -m unittest discover -s tests -t .", "run: python -m pipeline.cli normalize",
+                     "run: python -m pipeline.filter_cli run", "run: python scripts/save_data.py"):
+            self.assertIn(line, WORKFLOW, line)
+
+
+if __name__ == "__main__":
+    unittest.main()

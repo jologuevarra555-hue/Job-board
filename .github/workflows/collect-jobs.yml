@@ -1,0 +1,152 @@
+name: Collect jobs
+
+# Runs by itself four times a day in Edmonton time (7:00, 12:00, 19:00 and 00:00), and whenever you press
+# Run workflow in the Actions tab. The time zone is set on each schedule line, so GitHub handles daylight
+# saving itself and the local times stay the same all year. (Without it GitHub would use UTC.)
+# Scheduled runs always use the latest version of this file on the default branch.
+on:
+  workflow_dispatch:
+    inputs:
+      test_scrapling:
+        description: "Test the Scrapling backup: also read two City of Grande Prairie postings with Scrapling alone (nothing extra is saved)"
+        type: boolean
+        default: false
+  schedule:
+    # Once a day, early morning Edmonton time, so the board is fresh when the day starts (owner's choice, 2026-12-15:
+    # once a day keeps well inside the free GitHub Actions minutes as more job sites are added).
+    - cron: "37 5 * * *"
+      timezone: "America/Edmonton"
+
+# The only permission this workflow gets: to save the data files it produces.
+permissions:
+  contents: write
+
+# One run at a time. A second run waits for the first instead of racing it to write the same files.
+concurrency:
+  group: collect-jobs
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      # If the code itself is broken, stop here: nothing below runs and no data is touched.
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t .
+
+      # The fetch, normalize and filter steps never stop the job on their own. One step fetches every source in
+      # sources.json that is not marked "enabled": false, one after another. A failed (or crashed) source leaves its
+      # saved postings exactly as they were, the other sources still run, and every failure is reported at the end.
+      # A paused source is skipped and its saved jobs are kept. Adding, pausing or resuming a source only changes
+      # sources.json (through a pull request), never this file.
+      - name: Fetch enabled sources
+        id: fetch
+        continue-on-error: true
+        env:
+          # City of Grande Prairie postings are read through Firecrawl (pipeline/firecrawl.py). Without this secret
+          # those jobs keep the City's table details only. Given to this step alone, not to the tests.
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: python -m pipeline.cli fetch-enabled --summary "$RUNNER_TEMP/fetch-summary.md"
+
+      # The free backup reader for City of Grande Prairie postings (pipeline/scrapling_fetch.py): when Firecrawl could not
+      # read one (no key, no credits left, or it failed), install Scrapling and its browser and read that employer again.
+      # Installed only when needed, to keep each run short. If any of this fails, the saved data stays as it was.
+      - name: Check whether the Scrapling backup is needed
+        id: backup
+        continue-on-error: true
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          p = "data/raw/grandeprairie/postings.json"
+          posts = json.load(open(p)).get("postings", []) if os.path.exists(p) else []
+          unread = [x for x in posts if x.get("listed_now") and not x.get("document_text")
+                    and "HTTP 404" not in (x.get("retrieval_error") or "") and "HTTP 410" not in (x.get("retrieval_error") or "")]
+          test = "${{ github.event_name == 'workflow_dispatch' && inputs.test_scrapling }}" == "true"
+          print(f"needed={'true' if unread or test else 'false'}")
+          print(f"unread={len(unread)}")
+          PY
+
+      - name: Install the Scrapling backup
+        id: scrapling
+        if: steps.backup.outputs.needed == 'true'
+        continue-on-error: true
+        run: |
+          pip install "scrapling[fetchers]==0.5.4" "markdownify>=1.2.4"
+          python -m patchright install --with-deps chromium
+
+      - name: Test the Scrapling backup
+        if: github.event_name == 'workflow_dispatch' && inputs.test_scrapling && steps.scrapling.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pipeline.scrapling_fetch import main
+          jobs = json.load(open("data/normalized/jobs.json"))["jobs"]
+          urls = [j["posting_url"] for j in jobs if j["source_id"] == "grandeprairie" and j.get("listed_now")][:2]
+          sys.exit(main(urls))
+          PY
+
+      - name: Read City of Grande Prairie again with the backup
+        if: steps.backup.outputs.unread != '0' && steps.scrapling.outcome == 'success'
+        continue-on-error: true
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: python -m pipeline.cli fetch grandeprairie
+
+      - name: Normalize
+        id: normalize
+        if: steps.fetch.outputs.any_ok == 'true'
+        continue-on-error: true
+        run: python -m pipeline.cli normalize
+
+      # Runs even if a fetch failed: it only reads saved files and keeps "closed" dates up to date.
+      - name: Filter
+        id: filter
+        continue-on-error: true
+        run: python -m pipeline.filter_cli run
+
+      - name: Save changed data files
+        run: python scripts/save_data.py
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Collect jobs"
+            echo "- Triggered by: ${{ github.event_name }}"
+            cat "$RUNNER_TEMP/fetch-summary.md" 2>/dev/null || echo "- Fetch: ${{ steps.fetch.outcome }} (no per-source results were written)"
+            echo "- Normalize: ${{ steps.normalize.outcome }}"
+            echo "- Filter: ${{ steps.filter.outcome }}"
+            python - <<'PY'
+          import json, os
+          p = "data/matches.json"
+          if os.path.exists(p):
+              d = json.load(open(p))
+              c = d["counts"]
+              print(f"- Result: {c['matches']} matches, {c['excluded']} excluded, {c['normalized']} jobs in total (checked {d['evaluated_on']})")
+          PY
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Turns the job red if any pipeline step failed, so GitHub shows it and can email you.
+      - name: Report problems
+        if: steps.fetch.outcome == 'failure' || steps.normalize.outcome == 'failure' || steps.filter.outcome == 'failure'
+        env:
+          FAILED_SOURCES: ${{ steps.fetch.outputs.failed }}   # passed as data, never pasted into the script
+        run: |
+          if [ "${{ steps.fetch.outcome }}${{ steps.normalize.outcome }}${{ steps.filter.outcome }}" != "successsuccesssuccess" ]; then
+            echo "::error::A pipeline step failed (fetch: ${{ steps.fetch.outcome }}${FAILED_SOURCES:+, sources that failed: $FAILED_SOURCES}, normalize: ${{ steps.normalize.outcome }}, filter: ${{ steps.filter.outcome }}). Your saved data was kept. Open the failed step above for details."
+          fi
+          exit 1

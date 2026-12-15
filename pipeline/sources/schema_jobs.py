@@ -1,0 +1,311 @@
+"""Any careers site whose job pages carry standard job data (schema.org "JobPosting", the data careers sites publish
+so that search engines can show their jobs).
+
+How it works:
+ * The job pages are found in the site's sitemap ("sitemap_url") or, without one, as links on the careers page ("url").
+   Only addresses containing "job_path" (for example "/job/") count as job pages, so other pages are never read.
+ * Each job page is read once, and again only when the sitemap says it changed. Its JobPosting data gives the title,
+   dates, location, salary and the full posting text. A page without that data is reported, never guessed at.
+ * A job is closed only when its own closing date has passed or it leaves the list, as for the other sources.
+
+    {"id": "example", "company": "Example Org", "adapter": "schema_jobs", "url": "https://careers.example.org/",
+     "sitemap_url": "https://careers.example.org/sitemap.xml", "job_path": "/job/", "enabled": true}
+
+No HTTP happens in the parsing functions, only in fetch_source."""
+import hashlib
+import json
+import re
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..htmltext import html_to_text
+from ..storage import read_json, write_bytes_atomic, write_json_atomic
+from ..urls import absolute, canonical, same_site
+
+MAX_JOBS = 300            # more job pages than this means job_path matches too much: stop and say so
+MAX_SITEMAPS = 5          # a sitemap index is followed this many child sitemaps deep, no more
+MAX_CHARS = 60_000
+SKIP_WORDS = ("/apply", "login", "signin", "jobcart", "chatbot")
+LD_RE = re.compile(r"<script[^>]+type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
+HREF_RE = re.compile(r"<a\b[^>]*\bhref\s*=\s*[\"']([^\"'#]+)[\"']", re.I)
+
+
+class ParseError(Exception):
+    pass
+
+
+class ExtractError(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ finding the job pages
+def parse_sitemap(xml_text: str):
+    """([(url, lastmod or None)], [child sitemap urls]) from a sitemap or a sitemap index."""
+    try:
+        root = ET.fromstring(xml_text.strip().encode("utf-8"))
+    except ET.ParseError as e:
+        raise ParseError(f"sitemap is not valid XML: {e}") from e
+    pages, children = [], []
+    index = root.tag.split("}")[-1] == "sitemapindex"
+    for el in root:
+        loc = lastmod = None
+        for c in el:
+            name = c.tag.split("}")[-1]
+            if name == "loc":
+                loc = (c.text or "").strip()
+            elif name == "lastmod":
+                lastmod = (c.text or "").strip() or None
+        if loc:
+            (children if index else pages).append(loc if index else (loc, lastmod))
+    return pages, children
+
+
+def is_job_url(url: str, job_path: str, base: str) -> bool:
+    p = urlsplit(url)
+    path = (p.path + ("?" + p.query if p.query else "")).lower()
+    return (p.scheme in ("http", "https") and same_site(url, base) and job_path.lower() in path
+            and not any(w in path for w in SKIP_WORDS) and path.rstrip("/") != job_path.lower().rstrip("/"))
+
+
+def job_links(page_html: str, base_url: str, job_path: str) -> list:
+    """Job page links on a careers page: [canonical url], in page order, without repeats."""
+    out, seen = [], set()
+    for href in HREF_RE.findall(page_html or ""):
+        try:
+            u = canonical(absolute(base_url, href))
+        except ValueError:
+            continue
+        if u not in seen and is_job_url(u, job_path, base_url):
+            seen.add(u)
+            out.append(u)
+    return out
+
+
+def guess_job_path(urls) -> "str | None":
+    """The first path segment most job pages share ('/job/', '/jobs/', '/careers/job/' ...), or None."""
+    counts = {}
+    for u in urls:
+        parts = [x for x in urlsplit(u).path.split("/") if x]
+        for n in (1, 2):
+            if len(parts) > n and re.search(r"job|posting|vacanc|position|career|opening|requisition", parts[n - 1], re.I):
+                key = "/" + "/".join(parts[:n]) + "/"
+                counts[key] = counts.get(key, 0) + 1
+    return max(counts, key=lambda k: (counts[k], len(k))) if counts else None
+
+
+# ------------------------------------------------------------------ one job page
+def find_postings(page_html: str) -> list:
+    found = []
+
+    def walk(o):
+        if isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, dict):
+            t = o.get("@type")
+            if "JobPosting" in (t if isinstance(t, list) else [t]):
+                found.append(o)
+            for k in ("@graph", "itemListElement", "item", "mainEntity"):
+                if k in o:
+                    walk(o[k])
+
+    for block in LD_RE.findall(page_html or ""):
+        try:
+            walk(json.loads(block.strip(), strict=False))
+        except ValueError:
+            continue
+    return found
+
+
+def _s(v):
+    if isinstance(v, dict):
+        v = v.get("name") or v.get("value")
+    v = " ".join(str(v).split()) if v not in (None, "") else ""
+    return v or None
+
+
+def _place(loc):
+    if isinstance(loc, list):
+        got = [p for p in (_place(x) for x in loc) if p]
+        return "; ".join(dict.fromkeys(got)) or None
+    if not isinstance(loc, dict):
+        return _s(loc)
+    a = loc.get("address") or {}
+    if isinstance(a, str):
+        return _s(a)
+    region = a.get("addressRegion")
+    return ", ".join(x for x in (_s(a.get("addressLocality")), _s(region)) if x) or _s(loc.get("name"))
+
+
+def _salary(bs):
+    if not isinstance(bs, dict):
+        return _s(bs)
+    v = bs.get("value") if isinstance(bs.get("value"), dict) else {"value": bs.get("value")}
+    lo, hi, one = v.get("minValue"), v.get("maxValue"), v.get("value")
+    unit = str(v.get("unitText") or bs.get("unitText") or "").lower()
+    per = {"hour": "per hour", "year": "per year", "month": "per month", "week": "per week", "day": "per day"}.get(unit, "")
+    cur = bs.get("currency") or ""
+    money = lambda x: f"${x:,.2f}".replace(".00", "") if isinstance(x, (int, float)) else str(x)
+    if lo not in (None, "") and hi not in (None, ""):
+        txt = f"{money(lo)} to {money(hi)}"
+    elif one not in (None, "", {}):
+        txt = money(one)
+    else:
+        return None
+    return " ".join(x for x in (txt, cur if cur and cur != "CAD" else "", per) if x)
+
+
+def _date(v):
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", str(v or ""))
+    return m.group(1) if m else None
+
+
+def parse_job_page(page_html: str) -> dict:
+    """The job's fields from its JobPosting data. Raises ParseError when the page has none (reported as a retrieval
+    problem, never treated as 'the job closed')."""
+    posts = [p for p in find_postings(page_html) if _s(p.get("title"))]
+    if not posts:
+        raise ParseError("no job data (JobPosting) on the page")
+    j = posts[0]
+    text = html_to_text(j.get("description") or "")
+    for k in ("qualifications", "responsibilities", "educationRequirements", "experienceRequirements"):
+        extra = j.get(k)
+        if isinstance(extra, str) and extra.strip() and html_to_text(extra)[:80] not in text:
+            text += "\n" + html_to_text(extra)
+    ident = j.get("identifier")
+    org = j.get("hiringOrganization")
+    emp = j.get("employmentType")
+    return {
+        "source_job_id": _s(ident.get("value") if isinstance(ident, dict) else ident),
+        "title": _s(j.get("title")),
+        "category": _s(j.get("occupationalCategory") if isinstance(j.get("occupationalCategory"), str) else None),
+        "employment_status": ", ".join(str(e).replace("_", " ").title() for e in emp) if isinstance(emp, list)
+        else (_s(emp).replace("_", " ").title() if _s(emp) else None),
+        "department": _s(org.get("department")) if isinstance(org, dict) and org.get("department") else None,
+        "classification": None,
+        "location": _place(j.get("jobLocation")) or ("Remote" if j.get("jobLocationType") == "TELECOMMUTE" else None),
+        "salary_text": _salary(j.get("baseSalary")),
+        "posted_date": _date(j.get("datePosted")),
+        "closing_date": _date(j.get("validThrough")),
+        "closing_date_text": _s(j.get("validThrough")),
+        "application_url": _s(j.get("url")),
+        "text": text.strip()[:MAX_CHARS] or None,
+    }
+
+
+# ------------------------------------------------------------------ the fetch step
+def list_jobs(source, fetch_fn, robots_fn):
+    """[(url, lastmod or None)] of the job pages, and the bytes the list came from. Raises FetchError / ParseError."""
+    job_path = source.get("job_path") or "/job"
+    base = source["url"]
+    if source.get("sitemap_url"):
+        todo, pages, bodies = [source["sitemap_url"]], [], []
+        for _ in range(MAX_SITEMAPS + 1):
+            if not todo:
+                break
+            sm_url = todo.pop(0)
+            if not robots_fn(sm_url):
+                raise FetchError(f"robots.txt does not allow fetching {sm_url}")
+            sm = fetch_fn(sm_url)
+            bodies.append(sm.body)
+            got, children = parse_sitemap(sm.body.decode("utf-8", errors="replace"))
+            pages += got
+            todo += [c for c in children if same_site(c, sm_url)]
+        rows, seen = [], set()
+        for u, lastmod in pages:
+            cu = canonical(u)
+            if cu not in seen and is_job_url(cu, job_path, base):
+                seen.add(cu)
+                rows.append((cu, lastmod))
+        return rows, b"".join(bodies)
+    if not robots_fn(base):
+        raise FetchError(f"robots.txt does not allow fetching {base}")
+    page = fetch_fn(base, expect="html")
+    return [(u, None) for u in job_links(page.body.decode("utf-8", errors="replace"), page.final_url or base, job_path)], \
+        page.body
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
+                 sleep=time.sleep, limit=None, delay=1.0):
+    from ..run import RunResult      # imported here to avoid a circular import
+    out_dir = Path(out_root) / "raw" / source["id"]
+    out_file = out_dir / "postings.json"
+    existing = read_json(out_file, default=None) or {}
+    old = {p["canonical_url"]: p for p in existing.get("postings", [])}
+    kept_msg = f"Kept {len(old)} existing postings unchanged."
+    try:
+        entries, listing_body = list_jobs(source, fetch_fn, robots_fn)
+    except FetchError as e:
+        kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
+        return RunResult(kind, f"{e}. {kept_msg}")
+    except ParseError as e:
+        return RunResult("parse_failed", f"{e}. {kept_msg}")
+    if not entries:
+        return RunResult("no_postings_found", "No job pages were found. Not treating that as 'all closed'. " + kept_msg)
+    if len(entries) > MAX_JOBS:
+        return RunResult("parse_failed", f"{len(entries)} job pages found, more than the safety limit of {MAX_JOBS}: "
+                                         f'"job_path" may match more than job pages. Nothing was changed. {kept_msg}')
+    now, records, fetched_n = utcnow(), {}, 0
+    listed = {u for u, _ in entries}
+    for url, lastmod in entries[:limit] if limit else entries:
+        prior = old.get(url, {})
+        rec = {
+            "canonical_url": url, "source_job_id": prior.get("source_job_id"), "title": prior.get("title") or url,
+            "section": prior.get("section"), "company": source["company"], "posting_url": url,
+            "listing_url": source["url"], "application_url": prior.get("application_url"),
+            "first_seen": prior.get("first_seen", now), "last_seen": now, "listed_now": True,
+            "document_text": prior.get("document_text"), "document_sha256": prior.get("document_sha256"),
+            "document_pages": None, "document_fetched_at": prior.get("document_fetched_at"),
+            "retrieval_error": None, "sitemap_lastmod": prior.get("sitemap_lastmod"), "structured": prior.get("structured"),
+        }
+        unchanged = prior.get("structured") and not prior.get("retrieval_error") and \
+            (lastmod is None and source.get("sitemap_url") is None and prior.get("document_fetched_at", "")[:10] == now[:10]
+             or (lastmod is not None and prior.get("sitemap_lastmod") == lastmod))
+        if not unchanged:
+            page = None
+            try:
+                if not robots_fn(url):
+                    raise FetchError("blocked by robots.txt")
+                if fetched_n:
+                    sleep(delay)
+                fetched_n += 1
+                page = fetch_fn(url, expect="html")
+                job = parse_job_page(page.body.decode("utf-8", errors="replace"))
+                text = job.pop("text")
+                rec.update(source_job_id=job["source_job_id"], title=job["title"], section=job["category"],
+                           application_url=job["application_url"] or url, document_text=text,
+                           document_fetched_at=page.fetched_at, sitemap_lastmod=lastmod, structured=job,
+                           document_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest() if text else None)
+            except FetchError as e:
+                if e.status in (404, 410) and not prior:
+                    continue                      # gone before it was ever read: nothing worth a record
+                rec["retrieval_error"] = str(e)   # the previous data, if any, is kept above
+            except ParseError as e:
+                rec["retrieval_error"] = str(e)
+                if page is not None:
+                    name = re.sub(r"[^A-Za-z0-9_-]+", "_", urlsplit(url).path)[-80:] or "page"
+                    write_bytes_atomic(out_dir / "failed" / f"{name}.html", page.body)   # evidence to inspect
+            if not rec.get("structured"):
+                if not prior:
+                    continue                      # never read: no title, nothing to show
+        records[url] = rec
+    kept = []
+    for u, prior in old.items():
+        if u not in records:
+            prior = dict(prior)
+            if u not in listed:
+                prior["listed_now"] = False       # no longer listed: kept, not deleted
+            kept.append(prior)
+    postings = list(records.values()) + kept
+    if not any(p.get("structured") for p in postings):
+        return RunResult("parse_failed", f"{len(entries)} job pages found but none had readable job data "
+                                         f"(JobPosting). {kept_msg}")
+    write_json_atomic(out_file, {"source_id": source["id"], "company": source["company"], "listing_url": source["url"],
+                                 "retrieved_at": now, "listing_sha256": hashlib.sha256(listing_body).hexdigest(),
+                                 "postings": postings})
+    errors = sum(1 for p in records.values() if p["retrieval_error"])
+    return RunResult("ok", f"{len(records)} postings processed ({fetched_n} pages downloaded), {errors} with retrieval "
+                           f"problems, {sum(1 for p in postings if not p['listed_now'])} no longer listed.", postings)

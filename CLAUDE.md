@@ -1,0 +1,38 @@
+# Job Finder rules (shared by every chat session)
+
+This project is worked on by several chats at once. Keep them in sync.
+
+## Start every session
+- Run `git pull origin main` first (or start from a fresh clone), so you edit the newest files, not an old copy.
+
+## How to save (automatic; several chats never cancel each other)
+- Save ONLY with `scripts/safe-push.sh "what changed"`. Chats NEVER push to `main`.
+  No plain `git push`, no force-push, no `git reset` to an old copy. **No approval popup is needed; the owner wants this fully automatic.**
+- The script commits your work, merges the newest `main` into it, and pushes it to its own branch `chat/...`.
+  The GitHub Action `.github/workflows/auto-merge.yml` (script `scripts/auto-merge.sh`) then merges every waiting
+  `chat/*` branch into `main` one at a time, gives each the next `Build N` (highest `Build N` in the log + 1),
+  runs the Python test suite first, and deletes the chat branch once it is merged. A branch is only turned away for
+  tests it breaks; tests that already fail on `main` (often after new job data) are listed in the run, so fix them.
+- After a merge that touches the app, tests or `e2e/`, the Action also starts the job board check (`checks.yml`) on `main`.
+  They don't block merges; a red "Checks" run on `main` means something to fix in a chat.
+- If the script prints CONFLICT, another chat changed the same lines: keep BOTH sides' work, `git add` the file,
+  `git commit --no-edit`, and run the script again.
+- A branch that conflicts or fails a test stays on GitHub (a red run in the Actions tab). Fix it and run the script again.
+- Changes to `.github/workflows/` cannot be merged by the Action (GitHub does not allow its token to edit workflows).
+  Tell the owner; they merge those by hand.
+- Do not write "Build N" commit messages yourself; the server does it.
+- **Never overwrite a file with an older copy.** Other chats' work gets lost that way. Edit the current file in place.
+
+## Tell the owner the version (every chat, every time)
+- After every `scripts/safe-push.sh`, say in your reply: "Latest is Version N" (the number the script prints as
+  "latest is Build N"). If you did not push, check `git log origin/main --format=%s | grep -m1 '^Build'` and say the current latest.
+
+## Commits
+- Commit as `jologuevarra555-hue <316733398+jologuevarra555-hue@users.noreply.github.com>`
+  (`scripts/safe-push.sh` sets this with `git config user.name/user.email`).
+- **No AI attribution anywhere.** The owner wants the project to show only their name. Never add `Co-Authored-By`,
+  session-link trailers (`…-Session:`), "Generated with" or similar lines to commits, pull requests, issues or files.
+
+## Private data
+- Never commit `private/`, `local/`, or anything with personal details.
+- `data/` is written by the Collect jobs workflow; don't overwrite it unless asked.

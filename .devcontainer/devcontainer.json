@@ -1,0 +1,20 @@
+{
+  // Job Finder's Codespace. The image is GitHub's default Codespaces image, the same one this Codespace already uses,
+  // so the tools stay as they are. Changes here take effect after "Rebuild Container" (or in a new Codespace).
+  "name": "Job Finder",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+
+  // Once, when the container is (re)built: the two Python packages the collectors need.
+  "postCreateCommand": "pip install -r requirements.txt",
+
+  // Every time the Codespace starts or resumes, and every time a window connects: start the web page if it is not
+  // already running. The script never pulls code updates and never changes project files (see scripts/start_web.sh).
+  "postStartCommand": "bash scripts/start_web.sh",
+  "postAttachCommand": "bash scripts/start_web.sh",
+
+  // The page is served on port 8000. Codespaces forwards ports as Private by default; nothing here changes that.
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Job Finder", "onAutoForward": "silent" }
+  }
+}

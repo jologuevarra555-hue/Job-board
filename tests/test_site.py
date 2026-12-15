@@ -1,0 +1,51 @@
+"""The published site (scripts/build_site.py): the job board, every open job with its posting text, as board.json."""
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class PublishedSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build_site.py")
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.out = cls.tmp / "site"
+        cls.data = cls.mod.build(cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_pages_and_files(self):
+        for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "board.json"):
+            self.assertTrue((self.out / name).is_file(), name)
+        for gone in ("classic.html", "ui/universe.js", "ui/explore.js", "ui/locked.js", "results.lock.json"):
+            self.assertFalse((self.out / gone).exists(), gone)
+        self.assertEqual(sorted(p.name for p in self.out.rglob("*.json")), ["board.json"])
+        for page in ("index.html", "list.html"):
+            s = (self.out / page).read_text()
+            self.assertIn("Content-Security-Policy", s)
+            self.assertIn('name="robots" content="noindex', s)
+            self.assertIn('data-board="board.json"', s)
+            self.assertNotRegex(s, r'(?:href|src)="/')       # GitHub Pages serves the site under /<repo>/
+
+    def test_board_json_is_the_board_without_matching(self):
+        got = json.loads((self.out / "board.json").read_text(encoding="utf-8"))
+        self.assertEqual(got["kind"], "board")
+        self.assertEqual(got["count"], self.data["count"])
+        self.assertEqual([j["key"] for j in got["jobs"]], [j["key"] for j in self.data["jobs"]])
+        for j in got["jobs"]:
+            self.assertFalse({"tier", "essential", "relevance"} & set(j), j["key"])
+        self.assertGreater(got["with_text"], 0)
+        self.assertEqual(sum(s["count"] for s in got["sources"]), got["count"])
+
+
+if __name__ == "__main__":
+    unittest.main()

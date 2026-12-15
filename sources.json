@@ -1,0 +1,128 @@
+{
+  "sources": [
+    {
+      "id": "vpd-civilian",
+      "company": "Vancouver Police Department",
+      "adapter": "vpd_civilian",
+      "url": "https://vpd.ca/join-us/civilian-careers/",
+      "enabled": true,
+      "default_location": "Vancouver, BC"
+    },
+    {
+      "id": "edmonton",
+      "company": "City of Edmonton",
+      "adapter": "edmonton_phenom",
+      "url": "https://recruitment.edmonton.ca/search-results",
+      "sitemap_url": "https://recruitment.edmonton.ca/sitemap.xml",
+      "enabled": true,
+      "default_location": "Edmonton, AB"
+    },
+    {
+      "id": "alberta",
+      "company": "Government of Alberta",
+      "adapter": "goa_successfactors",
+      "url": "https://jobpostings.alberta.ca/search/",
+      "enabled": true,
+      "default_location": "Alberta",
+      "refresh_hours": 24
+    },
+    {
+      "id": "calgary",
+      "company": "City of Calgary",
+      "adapter": "calgary_peoplesoft",
+      "url": "https://www.calgary.ca/careers.html",
+      "enabled": true,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "bissell",
+      "company": "Bissell Centre",
+      "adapter": "bissell_wordpress",
+      "url": "https://bissellcentre.org/careers/",
+      "enabled": true,
+      "default_location": "Edmonton, AB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "strathcona",
+      "company": "Strathcona County",
+      "adapter": "strathcona_careers",
+      "url": "https://www.strathcona.ca/council-county/careers/",
+      "enabled": true,
+      "default_location": "Sherwood Park, AB",
+      "refresh_hours": 24,
+      "crawl_delay": 4
+    },
+    {
+      "id": "beaumont",
+      "company": "City of Beaumont",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://cityofbeaumont.applytojob.com/apply",
+      "enabled": true,
+      "default_location": "Beaumont, AB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "grandeprairie",
+      "company": "City of Grande Prairie",
+      "adapter": "grandeprairie_listing",
+      "url": "https://cityofgp.com/city-government/working-city/job-postings",
+      "enabled": true,
+      "default_location": "Grande Prairie, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cfseu",
+      "company": "CFSEU-BC (Combined Forces Special Enforcement Unit)",
+      "adapter": "cfseu_wordpress",
+      "url": "https://cfseu.bc.ca/category/civilian-jobs/",
+      "category_id": 764,
+      "enabled": true,
+      "default_location": "Surrey, BC",
+      "refresh_hours": 24
+    },
+    {
+      "id": "assembly",
+      "company": "Legislative Assembly of Alberta",
+      "adapter": "assembly_ab",
+      "url": "https://www.assembly.ab.ca/about/careers/current-opportunities",
+      "enabled": true,
+      "default_location": "Edmonton, AB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "ahs",
+      "company": "Alberta Health Services",
+      "adapter": "ahs_careers",
+      "url": "https://careers.albertahealthservices.ca/jobs/search/152196086",
+      "enabled": false,
+      "default_location": "Alberta",
+      "refresh_hours": 168,
+      "max_pages_per_run": 150,
+      "paused_because": "The AHS careers site refuses requests from Job Finder's collector (HTTP 403 for its honest robot name), so it is paused until the owner decides how to read it."
+    },
+    {
+      "id": "camh",
+      "company": "CAMH (Centre for Addiction and Mental Health)",
+      "adapter": "camh_oracle",
+      "url": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/jobs?mode=location",
+      "host": "iaemup.fa.ocs.oraclecloud.com",
+      "site_number": "CX_1",
+      "site_name": "CAMH",
+      "enabled": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 72
+    },
+    {
+      "id": "gcjobs",
+      "company": "Government of Canada (GC Jobs)",
+      "adapter": "gc_jobs",
+      "url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?tab=1&title=&locationsFilter=&departments=&officialLanguage=&referenceNumber=&selectionProcessNumber=",
+      "enabled": true,
+      "default_location": "Canada",
+      "refresh_hours": 168,
+      "max_pages_per_run": 100
+    }
+  ]
+}

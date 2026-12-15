@@ -1,0 +1,124 @@
+"""The job board: every saved job that is still listed and not closed, from every source, with its full posting text.
+
+This is all Job Finder shows: the published site (scripts/build_site.py) and the Codespace page (python -m pipeline.web).
+It reads data/normalized/jobs.json, which the Collect jobs workflow keeps up to date. No profile, no matching.
+"""
+import re
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .filtering import DEFAULTS, load_filters, today_in
+from .storage import read_json
+
+ROOT = Path(__file__).resolve().parent.parent
+DISPLAY_ZONE = "America/Edmonton"      # the owner's time zone: every time shown on screen is Edmonton time
+NAMES = {"vpd-civilian": "Vancouver Police (civilian)", "edmonton": "City of Edmonton", "alberta": "Government of Alberta",
+         "calgary": "City of Calgary", "bissell": "Bissell Centre", "strathcona": "Strathcona County",
+         "beaumont": "City of Beaumont", "grandeprairie": "City of Grande Prairie", "cfseu": "CFSEU-BC",
+         "assembly": "Legislative Assembly of Alberta", "ahs": "Alberta Health Services", "camh": "CAMH",
+         "gcjobs": "Government of Canada"}
+SOURCE_CITY = {"edmonton": "Edmonton", "vpd-civilian": "Vancouver", "calgary": "Calgary",   # one city per source
+               "bissell": "Edmonton", "strathcona": "Sherwood Park", "beaumont": "Beaumont", "grandeprairie": "Grande Prairie",
+               "cfseu": "Surrey", "assembly": "Edmonton", "camh": "Toronto"}
+VARIOUS = "Various / across Alberta"
+PROVINCES = {"AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU", "CANADA"}
+
+
+class Refusal(Exception):
+    pass
+
+
+def closing_zone(root) -> str:
+    """The zone filters.toml uses to decide when a closing date has passed, so a job is "closed" at the same moment
+    everywhere (the keyword filter and this board)."""
+    try:
+        return load_filters(Path(root) / "filters.toml")["closing"]["timezone"]
+    except Exception:
+        return DEFAULTS["closing"]["timezone"]
+
+
+def get_today(arg=None, root=ROOT) -> date:
+    if arg:
+        try:
+            return date.fromisoformat(arg)
+        except ValueError:
+            raise Refusal(f"'{arg}' is not a date. Use the form 2026-10-14.")
+    try:
+        return today_in(closing_zone(root))
+    except Exception:
+        return date.today()
+
+
+def split_places(loc: str, source: str = "") -> list:
+    """The towns a posting names, for the Location filter: 'Calgary, Edmonton or Red Deer' -> Calgary, Edmonton, Red Deer;
+    'TD Tower, 10088 102 Avenue NW, Edmonton' -> Edmonton; 'Various Locations across Alberta' -> 'Various / across Alberta'."""
+    if source in SOURCE_CITY:
+        return [SOURCE_CITY[source]]
+    loc = re.sub(r"\([^)]*\)?", " ", loc or "")
+    out = []
+    for b in re.split(r",|/|;|&|\bor\b|\band\b|\s[-–—]\s", loc):
+        b = re.sub(r"\s+(AB|BC|SK|MB|ON|QC|NB|NS|PE|NL|YT|NT|NU)\.?$", "", b.strip(" .")).strip()
+        if not b or re.search(r"\d", b) or b.upper() in PROVINCES or re.search(r"\b(building|tower|floor|office)\b", b, re.I):
+            continue
+        if re.search(r"\bvarious\b|\bremote\b|^alberta$|across alberta|^canada$", b, re.I):
+            b = VARIOUS
+        if len(b.split()) <= 4 and b not in out:
+            out.append(b)
+    return out or ([loc.strip()] if loc.strip() else [])
+
+
+def load_jobs(root: Path, today: date, jobs_file=None) -> list:
+    """Every saved job that is still listed and whose closing date has not passed."""
+    path = Path(jobs_file) if jobs_file else Path(root) / "data" / "normalized" / "jobs.json"
+    try:
+        norm = read_json(path, default=None)
+    except (ValueError, OSError) as e:
+        raise Refusal(f"{path} could not be read ({e}). Nothing was changed.")
+    if not norm:
+        raise Refusal("No saved jobs yet. Wait for the next Collect jobs run (or run it from the Actions tab).")
+    out = []
+    for j in norm["jobs"]:
+        if not j.get("listed_now", True):
+            continue
+        cd = j.get("closing_date")
+        if cd and date.fromisoformat(cd) < today:
+            continue
+        out.append(j)
+    return out
+
+
+def _text(v):
+    return v.strip() if isinstance(v, str) and v.strip() else ""
+
+
+def _job(j: dict) -> dict:
+    return {
+        "key": j["job_key"], "title": _text(j.get("title")) or "(no title)", "company": _text(j.get("company")),
+        "source": j.get("source_id") or "", "location": _text(j.get("location")),
+        "places": split_places(j.get("location") or "", j.get("source_id") or ""),
+        "employment": _text(j.get("employment_status")), "salary": _text(j.get("salary_text")),
+        "department": _text(j.get("division")), "closing_date": j.get("closing_date"),
+        "closing_text": _text(j.get("closing_date_text")), "first_seen": (j.get("first_seen") or "")[:10],
+        "url": j.get("posting_url") or "", "apply_url": j.get("application_url") or "",
+        "email": _text(j.get("application_email")), "description": _text(j.get("description")),
+    }
+
+
+def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
+    today = today or get_today(None, root)
+    out = [_job(j) for j in load_jobs(Path(root), today, jobs_file)]
+    out.sort(key=lambda x: (x["closing_date"] or "9999-12-31", x["title"].lower()))
+    counts = {}
+    for x in out:
+        counts[x["source"]] = counts.get(x["source"], 0) + 1
+    sources = read_json(Path(root) / "sources.json", default=None) or {}
+    enabled = [s["id"] for s in sources.get("sources", []) if s.get("enabled")]
+    ids = enabled + sorted(set(counts) - set(enabled))
+    return {
+        "kind": "board", "made": datetime.now(ZoneInfo(DISPLAY_ZONE)).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
+        "count": len(out), "with_text": sum(1 for x in out if x["description"]),
+        "sources": [{"id": s, "name": NAMES.get(s, s), "count": counts.get(s, 0)} for s in ids],
+        "locations": sorted({p for x in out for p in x["places"]}, key=lambda p: (p == VARIOUS, p)),
+        "jobs": out,
+    }

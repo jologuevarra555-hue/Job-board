@@ -1,0 +1,147 @@
+"""Stage 2: turn raw retrieved postings (data/raw/*/postings.json) into validated job records
+(data/normalized/jobs.json). Reads files only: no network, so it cannot fail because a site is down,
+and it never modifies the raw data.
+
+Safety rules:
+ * A source whose raw file is missing or unreadable keeps its previous normalized records.
+ * A record that fails validation is written to rejected.json, never silently dropped;
+   if an older valid version exists it is kept.
+ * jobs.json is rewritten only when its contents actually change.
+ * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
+import hashlib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .extract import check_fields, extract_fields
+from .fetch import utcnow
+from .storage import read_json, write_json_atomic
+from .validate import validate_job
+
+EXTRACTOR_VERSION = 2
+GAP_FIELDS = ("source_job_id", "employment_status", "location", "salary_text", "closing_date", "application_email")
+
+
+@dataclass
+class NormalizeResult:
+    total: int = 0
+    wrote: bool = False
+    problems: list = field(default_factory=list)
+    rejected: list = field(default_factory=list)
+
+
+def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
+    text = p.get("document_text") or None
+    st = p.get("structured")
+    if st:
+        # Sources that publish their fields as data (City of Edmonton): used as given, nothing is guessed from text.
+        fields = {"source_job_id": p.get("source_job_id"), "employment_status": st.get("employment_status"),
+                  "division": st.get("department"), "unit": st.get("classification"),
+                  "salary_text": st.get("salary_text"), "closing_date": st.get("closing_date"),
+                  "closing_date_text": st.get("closing_date_text"), "application_email": None,
+                  "document_location": st.get("location")}
+        by = {k: "structured" for k, v in fields.items() if v and k != "document_location"}
+    else:
+        fields, by = extract_fields(text)
+    location, basis = fields.pop("document_location"), None
+    if location:
+        basis = "structured" if st else "document"
+    elif source.get("default_location"):
+        location, basis = source["default_location"], "source_config"
+    warnings = []
+    if text is None:
+        warnings.append("no_document_text")
+    warnings.extend(f"check_{k}" for k in check_fields(fields))
+    if p.get("retrieval_error"):
+        warnings.append(f"retrieval_error: {p['retrieval_error']}")
+    job = {
+        "job_key": p["canonical_url"],
+        "source_id": source["id"],
+        "source_job_id": fields["source_job_id"],
+        "title": p["title"],
+        "company": source["company"],
+        "location": location,
+        "location_basis": basis,
+        "listing_section": p.get("section"),
+        "employment_status": fields["employment_status"],
+        "division": fields["division"],
+        "unit": fields["unit"],
+        "salary_text": fields["salary_text"],
+        "closing_date": fields["closing_date"],
+        "closing_date_text": fields["closing_date_text"],
+        "application_email": fields["application_email"],
+        "application_url": p.get("application_url"),
+        "posting_url": p["posting_url"],
+        "source_url": p["listing_url"],
+        "description": text,
+        "text_hash": hashlib.sha256(text.encode("utf-8")).hexdigest() if text else None,
+        "first_seen": p["first_seen"],
+        "last_seen": p["last_seen"],
+        "listed_now": bool(p.get("listed_now", True)),
+        "retrieved_at": p.get("document_fetched_at") or raw_meta.get("retrieved_at"),
+        "extracted_by": {**by, **({"location": basis} if basis else {})},
+        "extractor_version": EXTRACTOR_VERSION,
+    }
+    values = {**job, "location": location}
+    job["gaps"] = [k for k in GAP_FIELDS if not values.get(k)]
+    job["warnings"] = warnings
+    return job
+
+
+def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
+    root = Path(data_root)
+    out_file = root / "normalized" / "jobs.json"
+    existing_doc = read_json(out_file, default=None) or {}
+    existing = existing_doc.get("jobs", [])
+    by_key = {j["job_key"]: j for j in existing}
+    result = NormalizeResult()
+    fresh, ok_sources = [], set()
+
+    for src in sources:
+        try:
+            raw = read_json(root / "raw" / src["id"] / "postings.json", default=None)
+        except (ValueError, OSError) as e:
+            result.problems.append(f"{src['id']}: raw file unreadable ({e}). Kept its previous records.")
+            continue
+        if raw is None:
+            if src.get("enabled", True) is not False:   # a paused source that was never collected is not a problem
+                result.problems.append(f"{src['id']}: no raw data yet. Run the fetch command first.")
+            continue
+        built = []
+        for p in raw.get("postings", []):
+            try:
+                job = build_job(p, src, raw)
+                errors = validate_job(job)
+            except (KeyError, TypeError) as e:
+                job, errors = None, [f"raw record is missing {e}"]
+            if errors:
+                key = (p or {}).get("canonical_url")
+                result.rejected.append({"job_key": key, "source_id": src["id"], "errors": errors})
+                if key in by_key:
+                    built.append(by_key[key])      # keep the older valid version
+                continue
+            built.append(job)
+        ids = {}
+        for j in built:
+            if j["source_job_id"]:
+                ids.setdefault(j["source_job_id"], []).append(j)
+        for same in ids.values():
+            if len(same) > 1:
+                for j in same:
+                    w = "same_source_job_id_as_another_posting"
+                    if w not in j["warnings"]:
+                        j["warnings"].append(w)
+        fresh += built
+        ok_sources.add(src["id"])
+
+    retained = [j for j in existing if j["source_id"] not in ok_sources]
+    final = fresh + retained
+    result.total = len(final)
+    if final != existing:
+        write_json_atomic(out_file, {"generated_at": now(), "extractor_version": EXTRACTOR_VERSION, "jobs": final})
+        result.wrote = True
+    rej_file = root / "normalized" / "rejected.json"
+    old_rej = read_json(rej_file, default=None)
+    if result.rejected or old_rej:
+        if result.rejected != (old_rej or []):
+            write_json_atomic(rej_file, result.rejected)
+    return result
