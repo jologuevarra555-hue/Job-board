@@ -109,7 +109,7 @@
       "enabled": true,
       "default_location": "Alberta",
       "refresh_hours": 168,
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 500,
       "browser_identity": true,
       "browser_identity_note": "The site refuses the collector's honest robot name (HTTP 403), so it is read with an ordinary browser's name (owner's decision, 2026-12-15). robots.txt is still honoured.",
       "official_domain": "albertahealthservices.ca"
