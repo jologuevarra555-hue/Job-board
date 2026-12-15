@@ -1,0 +1,140 @@
+"""Njoyn careers sites (<client>.njoyn.com or clients.njoyn.com): City of Abbotsford, Vaughan, Oshawa, Airdrie, Fort
+Saskatchewan, Spruce Grove, St. John's, Saint John, Port Coquitlam, Prince Albert, Sturgeon County, Carleton, Queen's.
+
+Checked against real pages on 2026-12-15 (tests/fixtures/njoyn_*):
+ * the job list: <path>/xweb.asp?page=joblisting&CLID=<n>&lang=1 is one HTML table (#searchtable) with every open job:
+   the job number links to the job (Page=JobDetails&Jobid=J1226-0268&BRID=466579); the other columns (named in the table
+   head) are the title, category, job type, date posted and closing date;
+ * one job: <path>/xweb.asp?clid=<n>&Page=JobDetails&Jobid=<job>&BRID=<n>&lang=1 (without the session token the site
+   adds to its own links: the page opens the same). Its text has labelled lines: "Job Type:", "Salary:", "Date Posted:",
+   "Closing Date:", ...
+sources.json gives "url" (the job list address). No HTTP happens in the parse functions."""
+import re
+import time
+from datetime import datetime
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from bs4 import BeautifulSoup
+
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from ..htmltext import html_to_text
+from . import listed_jobs
+from .listed_jobs import ParseError
+from .sf_rmk import parse_date as long_date
+
+KEEP = ("ntkn", "clid", "page", "jobid", "brid", "lang")       # the parts of a job address that matter (no session token)
+LABELS = ("Job Number", "Job Title", "Job Type", "Job Category", "Department", "Number of Positions",
+          "Number Of Positions", "Date Posted", "Closing Date", "Salary", "Hours of work", "Union", "Physical Location",
+          "Location", "Subgroup")
+LABEL_RE = re.compile(r"(?m)^\s*(" + "|".join(re.escape(x) for x in LABELS) + r")\s*:\s*(.+?)\s*$")
+
+
+def _t(el):
+    return " ".join(el.get_text(" ").split()) if el else None
+
+
+def njoyn_date(s):
+    """'December 3, 2026' -> '2026-12-03'; '15/12/26' (day/month/year, as Njoyn writes it) -> '2026-12-15'."""
+    s = (s or "").strip()
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})", s)
+    if m:
+        d, mo, y = (int(x) for x in m.groups())
+        y = y + 2000 if y < 100 else y
+        try:
+            return datetime(y, mo, d).date().isoformat()
+        except ValueError:
+            return None
+    return long_date(s)
+
+
+def job_url(href: str, list_url: str) -> str:
+    """The job's address without the session token, in a fixed order (it identifies the job from run to run)."""
+    s = urlsplit(list_url)
+    h = urlsplit(href)
+    path = h.path if h.path.startswith("/") else s.path.rsplit("/", 1)[0] + "/" + h.path
+    q = {k.lower(): v for k, v in parse_qsl(h.query, keep_blank_values=True)}
+    parts = [(k if k != "jobid" else "Jobid", q[k]) for k in KEEP if k in q]
+    parts = [("Page", v) if k == "page" else (k, v) for k, v in parts]
+    return urlunsplit(("https", s.netloc, path, urlencode(parts), ""))
+
+
+def parse_listing(html: str, list_url: str) -> list:
+    soup = BeautifulSoup(html, "html.parser")
+    table = soup.select_one("#searchtable")
+    if table is None:
+        raise ParseError("the Njoyn job table (#searchtable) was not found: the site layout may have changed")
+    heads = [_t(th).lower() for th in table.select("thead th")]
+
+    def col(*names):
+        return next((i for i, h in enumerate(heads) if any(n in h for n in names)), None)
+    c_title, c_cat, c_type = col("title"), col("category"), col("job type")
+    c_dept, c_post, c_close = col("department"), col("posted", "posting"), col("closing")
+    rows = []
+    for tr in table.select("tbody tr"):
+        a = tr.select_one("a[href*='JobDetails'], a[href*='jobdetails']")
+        tds = tr.find_all("td")
+        if not a or not tds:
+            continue
+        url = job_url(a["href"], list_url)
+        q = {k.lower(): v for k, v in parse_qsl(urlsplit(url).query)}
+        cell = lambda i: _t(tds[i]) if i is not None and i < len(tds) else None   # noqa: E731
+        closing_text = cell(c_close)
+        rows.append({"url": url, "job_id": q.get("jobid"), "title": cell(c_title) or _t(a),
+                     "category": cell(c_cat), "employment_status": cell(c_type), "department": cell(c_dept),
+                     "posted_date": njoyn_date(cell(c_post)), "closing_date": njoyn_date(closing_text),
+                     "closing_text": closing_text})
+    return rows
+
+
+def parse_job_page(html: str, url: str) -> dict:
+    soup = BeautifulSoup(html, "html.parser")
+    for t in soup(["script", "style", "nav", "header", "footer", "noscript"]):
+        t.decompose()
+    boxes = soup.select(".njnPageSection, .NjnContentContainer, #njnMainContent, .njnContentContainer")
+    if not boxes:
+        raise ParseError("the Njoyn job text was not found: the site layout may have changed")
+    box = max(boxes, key=lambda b: len(b.get_text()))
+    for junk in box.select("#agreementsection, .njnbreadcrumb, .a2a_kit, .donotprint, #njnMenuContainer, "
+                            "#njnMobileMenuContainer, .njnMenuContainer"):
+        junk.decompose()
+    text = html_to_text(str(box))
+    text = re.sub(r"(?m)^\s*To display this page you need a browser with JavaScript support\.\s*$\n?", "", text).strip()
+    labels = {}
+    for k, v in LABEL_RE.findall(text):
+        labels.setdefault(k.lower(), v)
+    if not labels.get("job number") and not labels.get("job title"):
+        raise ParseError("the job's labelled lines (Job Number, Job Title) were not found: the layout may have changed")
+    closing = labels.get("closing date")
+    return {
+        "title": labels.get("job title"),
+        "employment_status": labels.get("job type"),
+        "category": labels.get("job category"),
+        "department": labels.get("department"),
+        "salary_text": labels.get("salary"),
+        "location": labels.get("physical location") or labels.get("location"),
+        "posted_date": njoyn_date(labels.get("date posted")),
+        "closing_date": njoyn_date(closing),
+        "closing_date_text": closing,
+        "text": text[:listed_jobs.MAX_CHARS] or None,
+    }
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
+                 limit=None, delay=1.0):
+    from ..run import RunResult
+    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 0))))
+    try:
+        page = get(source["url"], expect="html")
+        rows = parse_listing(page.body.decode("utf-8", errors="replace"), source["url"])
+    except (FetchError, ParseError) as e:
+        kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
+        return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+    if not rows:
+        return RunResult("no_postings_found", "The job list loaded but held no jobs. Not treating that as 'all closed'. "
+                                              "Saved postings were kept unchanged.")
+
+    def read(row):
+        p = get(row["url"], expect="html")
+        return parse_job_page(p.body.decode("utf-8", errors="replace"), row["url"])
+
+    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=page.sha256, complete=True, limit=limit)

@@ -1,0 +1,45 @@
+"""pipeline/sources/njoyn.py, checked on real Njoyn pages saved 2026-12-15 (Abbotsford, Vaughan, Carleton)."""
+import unittest
+from pathlib import Path
+
+from pipeline.sources import njoyn
+from pipeline.sources.listed_jobs import ParseError
+
+FX = Path(__file__).resolve().parent / "fixtures"
+ABB = "https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55227&lang=1"
+CARL = "https://carleton.njoyn.com/CL2/xweb/xweb.asp?page=joblisting&CLID=53443&lang=1"
+
+
+class Njoyn(unittest.TestCase):
+    def test_list(self):
+        rows = njoyn.parse_listing((FX / "njoyn_abbotsford_list.html").read_text(), ABB)
+        self.assertEqual(len(rows), 3)
+        r = rows[0]
+        self.assertEqual((r["job_id"], r["title"], r["closing_date"]), ("J1026-0979", "FT Guard/Instructor", "2026-12-17"))
+        self.assertNotIn("tbtoken", r["url"])
+        self.assertTrue(r["url"].startswith("https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?clid=55227&Page=JobDetails"))
+
+    def test_list_with_day_month_year_dates(self):
+        rows = njoyn.parse_listing((FX / "njoyn_carleton_list.html").read_text(), CARL)
+        self.assertEqual(len(rows), 15)
+        self.assertEqual((rows[0]["posted_date"], rows[0]["closing_date"]), ("2026-12-15", "2026-12-22"))
+
+    def test_job_pages(self):
+        d = njoyn.parse_job_page((FX / "njoyn_vaughan_job.html").read_text(), "u")
+        self.assertEqual(d["title"], "Senior Manager, Business and Sector Development")
+        self.assertEqual((d["closing_date"], d["salary_text"]), ("2027-01-15", "$153,225.00 - $179,251.00/Year"))
+        a = njoyn.parse_job_page((FX / "njoyn_abbotsford_job.html").read_text(), "u")
+        self.assertNotIn("Career Alert", a["text"])
+        self.assertNotIn("JavaScript", a["text"])
+        c = njoyn.parse_job_page((FX / "njoyn_carleton_job.html").read_text(), "u")
+        self.assertEqual(c["department"], "Student Experience Office")
+
+    def test_not_njoyn(self):
+        with self.assertRaises(ParseError):
+            njoyn.parse_listing("<html></html>", ABB)
+        with self.assertRaises(ParseError):
+            njoyn.parse_job_page("<html><p>x</p></html>", "u")
+
+
+if __name__ == "__main__":
+    unittest.main()

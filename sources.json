@@ -630,6 +630,149 @@
       "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
+    },
+    {
+      "id": "carleton",
+      "company": "Carleton University",
+      "adapter": "njoyn",
+      "url": "https://carleton.njoyn.com/CL2/xweb/xweb.asp?page=joblisting&CLID=53443&lang=1",
+      "official_domain": "carleton.ca",
+      "found_on": "https://carleton.ca/hr/career-opportunities/staff/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "abbotsford",
+      "company": "City of Abbotsford",
+      "adapter": "njoyn",
+      "url": "https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55227&lang=1",
+      "official_domain": "abbotsford.ca",
+      "found_on": "https://www.abbotsford.ca/city-hall/human-resources/career-opportunities",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "airdrie",
+      "company": "City of Airdrie",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/CL2/xweb/Xweb.asp?page=joblisting&CLID=61430&lang=1",
+      "official_domain": "airdrie.ca",
+      "found_on": "https://www.airdrie.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "fortsask",
+      "company": "City of Fort Saskatchewan",
+      "adapter": "njoyn",
+      "url": "https://fortsask.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=53662&lang=1",
+      "official_domain": "fortsask.ca",
+      "found_on": "https://www.fortsask.ca/city-hall/career-opportunities/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "oshawa",
+      "company": "City of Oshawa",
+      "adapter": "njoyn",
+      "url": "https://cityofoshawa.njoyn.com/CL/xweb/xweb.asp?page=joblisting&CLID=126638&lang=1",
+      "official_domain": "oshawa.ca",
+      "found_on": "https://www.oshawa.ca/city-hall/careers/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "portcoquitlam",
+      "company": "City of Port Coquitlam",
+      "adapter": "njoyn",
+      "url": "https://portcoquitlam.njoyn.com/cl3/xweb/XWeb.asp?page=joblisting&CLID=56821&lang=1",
+      "official_domain": "portcoquitlam.ca",
+      "found_on": "https://www.portcoquitlam.ca/our-government/careers",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "citypa",
+      "company": "City of Prince Albert",
+      "adapter": "njoyn",
+      "url": "https://princealbert.njoyn.com/cl4/xweb/XWeb.asp?page=joblisting&CLID=72981&lang=1",
+      "official_domain": "citypa.ca",
+      "found_on": "https://www.citypa.ca/city-hall/jobs/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "saintjohn",
+      "company": "City of Saint John",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/CL2/xweb/xweb.asp?page=joblisting&CLID=51331&lang=1",
+      "official_domain": "saintjohn.ca",
+      "found_on": "https://saintjohn.ca/en/small-city-big-opportunities",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sprucegrove",
+      "company": "City of Spruce Grove",
+      "adapter": "njoyn",
+      "url": "https://sprucegrove.njoyn.com/cl4/xweb/Xweb.asp?page=joblisting&CLID=72985&lang=1",
+      "official_domain": "sprucegrove.org",
+      "found_on": "https://www.sprucegrove.org/careers/firefighter-recruitment/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "stjohns",
+      "company": "City of St. John's",
+      "adapter": "njoyn",
+      "url": "https://cityofstjohns.njoyn.com/CL4/xweb/Xweb.asp?page=joblisting&CLID=73617&lang=1",
+      "official_domain": "stjohns.ca",
+      "found_on": "https://www.stjohns.ca/your-government/careers/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "vaughan",
+      "company": "City of Vaughan",
+      "adapter": "njoyn",
+      "url": "https://cityofvaughan.njoyn.com/cl4/xweb/Xweb.asp?page=joblisting&CLID=74035&lang=1",
+      "official_domain": "vaughan.ca",
+      "found_on": "https://www.vaughan.ca/about-city-vaughan/employment-opportunities",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "queensu",
+      "company": "Queen's University",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/cl4/xweb/Xweb.asp?page=joblisting&CLID=74827&lang=1",
+      "official_domain": "queensu.ca",
+      "found_on": "https://www.queensu.ca/humanresources/apply-jobs",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sturgeoncounty",
+      "company": "Sturgeon County",
+      "adapter": "njoyn",
+      "url": "https://sturgeoncounty.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=57732&lang=1",
+      "official_domain": "sturgeoncounty.ca",
+      "found_on": "https://www.sturgeoncounty.ca/work-with-us/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
     }
   ]
 }
