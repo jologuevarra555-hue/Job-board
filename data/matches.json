@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T13:07:06+00:00",
+  "generated_at": "2026-12-15T19:08:35+00:00",
   "evaluated_on": "2026-12-15",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 1479,
-    "matches": 649,
-    "excluded": 830
+    "normalized": 1498,
+    "matches": 621,
+    "excluded": 877
   },
   "matches": [
     {
@@ -110,14 +110,37 @@
       "flags": []
     },
     {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2445862",
+      "source_id": "gcjobs",
+      "title": "PO-TCO-02 EXPERIENCED POLICE DISPATCHER",
+      "company": "Government of Canada (GC Jobs)",
+      "location": "Fredericton (New Brunswick)",
+      "employment_status": null,
+      "listing_section": "Royal Canadian Mounted Police",
+      "salary_text": "$72,282 to $87,946",
+      "closing_date": "2026-12-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2445862",
+      "application_email": null,
+      "first_seen": "2026-12-15T13:02:58+00:00",
+      "matched_terms": [
+        "intelligence",
+        "public safety",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2480181",
       "source_id": "gcjobs",
-      "title": "Research Assistant - Potato virus biology - Research Affiliate Program",
+      "title": "Research Assistant - Potato virus biology",
       "company": "Government of Canada (GC Jobs)",
       "location": "Lethbridge (Alberta)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
-      "salary_text": "$25.17 to $38.38 per hour - Master's: $25.17 to $31.69; Doctorate: 29.64 to $38.38 – Varies as per the level of education and experience.",
+      "salary_text": "$25.17 to $38.38 per hour (Master's: $25.17 to $31.69; Doctorate: 29.64 to $38.38 – Varies as per the level of education and experience.)",
       "closing_date": "2026-12-15",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -382,7 +405,7 @@
       "location": "Pangnirtung (Nunavut), Resolute (Nunavut)",
       "employment_status": null,
       "listing_section": "Parks Canada",
-      "salary_text": "$96,535 to $104,361 - Isolated Post Allowances + Vacation Travel Assistance (see Important Messages below)",
+      "salary_text": "$96,535 to $104,361 (Isolated Post Allowances + Vacation Travel Assistance (see Important Messages below))",
       "closing_date": "2026-12-16",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -528,7 +551,7 @@
       "source_id": "gcjobs",
       "title": "Veterans Service Agent - Make a difference in the lives of Veterans today!",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Comox (British Columbia), Kelowna (British Columbia), Penticton (British Columbia), Prince George (British Columbia), Surrey (British Columbia), Vancouver (British Columbia), Victoria (British Columbia)",
+      "location": "Prince George (British Columbia), Kelowna (British Columbia), Penticton (British Columbia), Comox (British Columbia), Victoria (British Columbia), Surrey (British Columbia), Vancouver (British Columbia)",
       "employment_status": null,
       "listing_section": "Veterans Affairs Canada - Field Operations",
       "salary_text": "$58,101 to $79,963",
@@ -549,7 +572,7 @@
       "source_id": "gcjobs",
       "title": "Veterans Service Agent - Make a difference in the lives of Veterans today!",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Borden (Ontario), Hamilton (Ontario), Kingston (Ontario), London (Ontario), Mississauga (Ontario), Peterborough (Ontario), Scarborough (Ontario), Trenton (Ontario), Windsor (Ontario)",
+      "location": "Peterborough (Ontario), Trenton (Ontario), Kingston (Ontario), Borden (Ontario), Mississauga (Ontario), Scarborough (Ontario), Hamilton (Ontario), London (Ontario), Windsor (Ontario)",
       "employment_status": null,
       "listing_section": "Veterans Affairs Canada - Field Operations",
       "salary_text": "$58,101 to $79,963",
@@ -696,6 +719,27 @@
       "flags": []
     },
     {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Delivery-Manager/608614517/",
+      "source_id": "alberta",
+      "title": "Delivery Manager",
+      "company": "Government of Alberta",
+      "location": "Edmonton",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": "$3,920.66 - $5,276.07 bi-weekly ($102,329 - $137,705/year)",
+      "closing_date": "2026-12-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Delivery-Manager/608614517/",
+      "application_email": null,
+      "first_seen": "2026-12-13T20:15:18+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://jobpostings.alberta.ca/job/Fort-McMurray-Child-Intervention-Practice-Specialist%2C-Quality-Assurance-&-Continuous-Improvement/608623017/",
       "source_id": "alberta",
       "title": "Child Intervention Practice Specialist, Quality Assurance & Continuous Improvement",
@@ -714,27 +758,6 @@
         "research",
         "policy",
         "community"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
-      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Delivery-Manager/608614517/",
-      "source_id": "alberta",
-      "title": "Delivery Manager",
-      "company": "Government of Alberta",
-      "location": "Edmonton",
-      "employment_status": "Permanent, Full-Time",
-      "listing_section": null,
-      "salary_text": "$3,920.66 - $5,276.07 bi-weekly ($102,329 - $137,705/year)",
-      "closing_date": "2026-12-16",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Delivery-Manager/608614517/",
-      "application_email": null,
-      "first_seen": "2026-12-13T20:15:18+00:00",
-      "matched_terms": [
-        "policy"
       ],
       "match_scope": "sections",
       "flags": []
@@ -805,11 +828,34 @@
       "flags": []
     },
     {
+      "job_key": "https://cfseu.bc.ca/administrative-assistant-contract/",
+      "source_id": "cfseu",
+      "title": "Administrative Assistant – Contract",
+      "company": "CFSEU-BC (Combined Forces Special Enforcement Unit)",
+      "location": "Surrey, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$55,926.00 – $58,149.00 – $60,352.50 – $62,556.00 – $64,779.00",
+      "closing_date": "2026-12-17",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cfseu.bc.ca/administrative-assistant-contract/",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:03:23+00:00",
+      "matched_terms": [
+        "crime"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487831",
       "source_id": "gcjobs",
       "title": "Case Manager - Make a difference in the lives of Veterans today!",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Comox (British Columbia), Kelowna (British Columbia), Penticton (British Columbia), Prince George (British Columbia), Surrey (British Columbia), Vancouver (British Columbia), Victoria (British Columbia)",
+      "location": "Prince George (British Columbia), Kelowna (British Columbia), Penticton (British Columbia), Comox (British Columbia), Victoria (British Columbia), Surrey (British Columbia), Vancouver (British Columbia)",
       "employment_status": null,
       "listing_section": "Veterans Affairs Canada - Field Operations",
       "salary_text": "$78,017 to $103,279",
@@ -916,10 +962,10 @@
       "source_id": "gcjobs",
       "title": "Laboratory Support Technician",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Saint-Hyacinthe (Québec) This position is designated as on-site only; the incumbent is required to work full-time from a CFIA office or laboratory.",
+      "location": "Saint-Hyacinthe (Québec); This position is designated as on-site only; the incumbent is required to work full-time from a CFIA office or laboratory.",
       "employment_status": null,
       "listing_section": "Canadian Food Inspection Agency - Food Safety and Science Branch",
-      "salary_text": "$58,902 to $74,530 - salary under review",
+      "salary_text": "$58,902 to $74,530 (salary under review)",
       "closing_date": "2026-12-17",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -956,12 +1002,12 @@
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492318",
       "source_id": "gcjobs",
-      "title": "MSc Student - Nitrogen budgeting in perennial cropping systems - Research Affiliate Program",
+      "title": "MSc Student - Nitrogen budgeting in perennial cropping systems",
       "company": "Government of Canada (GC Jobs)",
       "location": "Beaverlodge (Alberta)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
-      "salary_text": "$25.17 to $31.69 per hour - Varies as per the level of education and experience.",
+      "salary_text": "$25.17 to $31.69 per hour (Varies as per the level of education and experience.)",
       "closing_date": "2026-12-17",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -1043,10 +1089,10 @@
       "source_id": "gcjobs",
       "title": "Supervisor Science Laboratory Services (SR-03) ** AMENDMENT Closing date **",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Saskatoon (Saskatchewan) The incumbent must be present in the laboratory in Saskatoon, Saskatchewan.",
+      "location": "Saskatoon (Saskatchewan); The incumbent must be present in the laboratory in Saskatoon, Saskatchewan.",
       "employment_status": null,
       "listing_section": "Canadian Food Inspection Agency - Plant Health Sciences",
-      "salary_text": "$94,292 to $120,292 - salary under review",
+      "salary_text": "$94,292 to $120,292 (salary under review)",
       "closing_date": "2026-12-17",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -1064,7 +1110,7 @@
       "source_id": "gcjobs",
       "title": "Team Leader/Manager - Community Oral Health Services",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Prince Albert (Saskatchewan) Please note: The position may be staffed in another office location within Indigenous Services Canada Saskatchewan Region, should a qualified candidate not be located in Prince Albert, Saskatchewan.",
+      "location": "Prince Albert (Saskatchewan); Please note: The position may be staffed in another office location within Indigenous Services Canada Saskatchewan Region, should a qualified candidate not be located in Prince Albert, Saskatchewan.",
       "employment_status": null,
       "listing_section": "Indigenous Services Canada - Regional Delivery Sector - Saskatchewan",
       "salary_text": "$95,484 to $120,034",
@@ -1283,7 +1329,7 @@
       "location": "Summerland (British Columbia)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch - Summerland Research and Development Centre",
-      "salary_text": "$93,431 to $120,292 - Salary under review",
+      "salary_text": "$93,431 to $120,292 (Salary under review)",
       "closing_date": "2026-12-18",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -2239,7 +2285,7 @@
       "location": "Summerland (British Columbia)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch - Summerland Research and Development Centre",
-      "salary_text": "$29.20 to $31.73 per hour - Salary under review",
+      "salary_text": "$29.20 to $31.73 per hour (Salary under review)",
       "closing_date": "2026-12-21",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -2257,7 +2303,7 @@
       "source_id": "gcjobs",
       "title": "Analyst",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario), Toronto (Ontario)",
+      "location": "Toronto (Ontario), Ottawa (Ontario)",
       "employment_status": null,
       "listing_section": "Financial Consumer Agency of Canada",
       "salary_text": "$82,600 to $106,300",
@@ -2283,7 +2329,7 @@
       "location": "Morden (Manitoba)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
-      "salary_text": "$128,830 to $163,780 - Salary under review",
+      "salary_text": "$128,830 to $163,780 (Salary under review)",
       "closing_date": "2026-12-21",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -2327,7 +2373,7 @@
       "location": "Harrow (Ontario)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
-      "salary_text": "$29.20 to $31.73 per hour - Salary under review",
+      "salary_text": "$29.20 to $31.73 per hour (Salary under review)",
       "closing_date": "2026-12-21",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -2343,12 +2389,12 @@
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2469861",
       "source_id": "gcjobs",
-      "title": "Graduate Student Research Assistant in Soil Chemistry - Research Affiliate Program",
+      "title": "Graduate Student Research Assistant in Soil Chemistry",
       "company": "Government of Canada (GC Jobs)",
       "location": "Lethbridge (Alberta)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
-      "salary_text": "$29.64 to $38.38 per hour - Varies as per the level of education and experience.",
+      "salary_text": "$29.64 to $38.38 per hour (Varies as per the level of education and experience.)",
       "closing_date": "2026-12-21",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -2366,7 +2412,7 @@
       "source_id": "gcjobs",
       "title": "Licensed Practical Nurse – Join CSC’s Dedicated Health Services Team",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Drumheller (Alberta), Edmonton (Alberta), Grande Cache (Alberta), Innisfail (Alberta), Maskwacis (Alberta), Samson Cree Nation (Alberta), Stony Mountain (Manitoba), Beardy's and Okemasis' Cree Nation (Saskatchewan), Duck Lake (Saskatchewan), Maple Creek (Saskatchewan), Nekaneet First Nation (Saskatchewan), Prince Albert (Saskatchewan), Saskatoon (Saskatchewan)",
+      "location": "Edmonton (Alberta), Grande Cache (Alberta), Innisfail (Alberta), Maskwacis (Alberta), Samson Cree Nation (Alberta), Drumheller (Alberta), Stony Mountain (Manitoba), Beardy's and Okemasis' Cree Nation (Saskatchewan), Duck Lake (Saskatchewan), Prince Albert (Saskatchewan), Maple Creek (Saskatchewan), Nekaneet First Nation (Saskatchewan), Saskatoon (Saskatchewan)",
       "employment_status": null,
       "listing_section": "Correctional Service Canada - Health Services Sector",
       "salary_text": "$37.64 to $40.92 per hour",
@@ -2388,7 +2434,7 @@
       "source_id": "gcjobs",
       "title": "Nurse Practitioner",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Drumheller (Alberta), Edmonton (Alberta), Grande Cache (Alberta), Innisfail (Alberta), Maskwacis (Alberta), Saskatoon (Saskatchewan)",
+      "location": "Edmonton (Alberta), Grande Cache (Alberta), Innisfail (Alberta), Maskwacis (Alberta), Drumheller (Alberta), Saskatoon (Saskatchewan)",
       "employment_status": null,
       "listing_section": "Correctional Service Canada",
       "salary_text": "$120,156 to $136,540",
@@ -2620,24 +2666,23 @@
       "flags": []
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Analyst%2C-Insurance-Programming/608749217/",
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Performance-Analytics-Analyst/608727117/",
       "source_id": "alberta",
-      "title": "Analyst, Insurance Programming",
+      "title": "Performance Analytics Analyst",
       "company": "Government of Alberta",
       "location": "Edmonton",
-      "employment_status": "Permanent, Full-time",
+      "employment_status": "Temporary (until November 12, 2027), Full-Time",
       "listing_section": null,
-      "salary_text": "$2,935.39 - $3,850.29 bi-weekly ($76,614 - $ 100,493 /year)",
+      "salary_text": "$2,935.39 - $3,850.29 bi-weekly ($76,614 - $100,493/year)",
       "closing_date": "2026-12-21",
       "closing_status": "open_until_date",
       "closing_note": null,
-      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Analyst%2C-Insurance-Programming/608749217/",
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Performance-Analytics-Analyst/608727117/",
       "application_email": null,
       "first_seen": "2026-12-13T20:15:18+00:00",
       "matched_terms": [
         "analyst",
-        "research",
-        "policy"
+        "research"
       ],
       "match_scope": "sections",
       "flags": []
@@ -2667,28 +2712,6 @@
       "flags": []
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Performance-Analytics-Analyst/608727117/",
-      "source_id": "alberta",
-      "title": "Performance Analytics Analyst",
-      "company": "Government of Alberta",
-      "location": "Edmonton",
-      "employment_status": "Temporary (until November 12, 2027), Full-Time",
-      "listing_section": null,
-      "salary_text": "$2,935.39 - $3,850.29 bi-weekly ($76,614 - $100,493/year)",
-      "closing_date": "2026-12-21",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Performance-Analytics-Analyst/608727117/",
-      "application_email": null,
-      "first_seen": "2026-12-13T20:15:18+00:00",
-      "matched_terms": [
-        "analyst",
-        "research"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
       "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Cultural-Education-Coordinator/608758417/",
       "source_id": "alberta",
       "title": "Cultural Education Coordinator",
@@ -2706,6 +2729,29 @@
       "matched_terms": [
         "research",
         "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Analyst%2C-Insurance-Programming/608749217/",
+      "source_id": "alberta",
+      "title": "Analyst, Insurance Programming",
+      "company": "Government of Alberta",
+      "location": "Edmonton",
+      "employment_status": "Permanent, Full-time",
+      "listing_section": null,
+      "salary_text": "$2,935.39 - $3,850.29 bi-weekly ($76,614 - $ 100,493 /year)",
+      "closing_date": "2026-12-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Analyst%2C-Insurance-Programming/608749217/",
+      "application_email": null,
+      "first_seen": "2026-12-13T20:15:18+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy"
       ],
       "match_scope": "sections",
       "flags": []
@@ -2854,7 +2900,7 @@
       "location": "Montréal Island (Québec)",
       "employment_status": null,
       "listing_section": "Environment and Climate Change Canada - Meteorological Service of Canada",
-      "salary_text": "$65,216 to $99,200 - Salary under review",
+      "salary_text": "$65,216 to $99,200 (Salary under review)",
       "closing_date": "2026-12-22",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -2891,12 +2937,12 @@
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2471842",
       "source_id": "gcjobs",
-      "title": "Thin Film Materials Informatics Research Assistant - Research Affiliate Program",
+      "title": "Thin Film Materials Informatics Research Assistant",
       "company": "Government of Canada (GC Jobs)",
       "location": "Mississauga (Ontario)",
       "employment_status": null,
       "listing_section": "Natural Resources Canada - Energy Technology Sector, CanmetMATERIALS-Hamilton",
-      "salary_text": "$25.17 to $38.38 per hour - Salary payments will be administered in accordance with the organization’s established payroll practices and applicable policies. The final payment schedule and related employment details will be communicated to the successful candidate as part of the formal offer and onboarding process.",
+      "salary_text": "$25.17 to $38.38 per hour (Salary payments will be administered in accordance with the organization’s established payroll practices and applicable policies. The final payment schedule and related employment details will be communicated to the successful candidate as part of the formal offer and onboarding process.)",
       "closing_date": "2026-12-22",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -3472,14 +3518,35 @@
       "flags": []
     },
     {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493552",
+      "source_id": "gcjobs",
+      "title": "Team Leader Project Management",
+      "company": "Government of Canada (GC Jobs)",
+      "location": "Trenton (Ontario)",
+      "employment_status": null,
+      "listing_section": "Defence Construction Canada",
+      "salary_text": "$93,938 to $122,116",
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493552",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:04:34+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2471512",
       "source_id": "gcjobs",
-      "title": "Battery Materials Informatics Research Assistant - Research Affiliate Program",
+      "title": "Battery Materials Informatics Research Assistant",
       "company": "Government of Canada (GC Jobs)",
       "location": "Mississauga (Ontario)",
       "employment_status": null,
       "listing_section": "Natural Resources Canada - Energy Technology Sector, CanmetMATERIALS-Hamilton",
-      "salary_text": "$25.17 to $38.38 per hour - Salary payments will be administered in accordance with the organization’s established payroll practices and applicable policies. The final payment schedule and related employment details will be communicated to the successful candidate as part of the formal offer and onboarding process.",
+      "salary_text": "$25.17 to $38.38 per hour (Salary payments will be administered in accordance with the organization’s established payroll practices and applicable policies. The final payment schedule and related employment details will be communicated to the successful candidate as part of the formal offer and onboarding process.)",
       "closing_date": "2026-12-23",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -3519,10 +3586,10 @@
       "source_id": "gcjobs",
       "title": "Labour Affairs Officer, Occupational Health and Safety",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Calgary (Alberta), Edmonton (Alberta), Vancouver (British Columbia), Winnipeg (Manitoba), Moncton (New Brunswick), St. John's (Newfoundland and Labrador), Dartmouth (Nova Scotia), Ottawa (Ontario), Toronto (Ontario), Charlottetown (Prince Edward Island), Montréal Island (Québec), Québec (Québec), Regina (Saskatchewan), Saskatoon (Saskatchewan)",
+      "location": "Calgary (Alberta), Edmonton (Alberta), Vancouver (British Columbia), Winnipeg (Manitoba), Moncton (New Brunswick), St. John's (Newfoundland and Labrador), Dartmouth (Nova Scotia), Toronto (Ontario), Ottawa (Ontario), Charlottetown (Prince Edward Island), Montréal Island (Québec), Québec (Québec), Regina (Saskatchewan), Saskatoon (Saskatchewan)",
       "employment_status": null,
       "listing_section": "Employment and Social Development Canada - Compliance, Operations and Program Development Branch / Regional Operations and Compliance Directorate",
-      "salary_text": "$79,037 to $89,972 - Under Review (A retention allowance of $ 5,500 per year is paid in addition to the TI-05 salary)",
+      "salary_text": "$79,037 to $89,972 (Under Review (A retention allowance of $ 5,500 per year is paid in addition to the TI-05 salary))",
       "closing_date": "2026-12-23",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -3558,50 +3625,6 @@
       "flags": []
     },
     {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2485446",
-      "source_id": "gcjobs",
-      "title": "Intermediate Materiel Acquisition and Support Officer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Shilo (Manitoba), Dundurn (Saskatchewan), Moose Jaw (Saskatchewan)",
-      "employment_status": null,
-      "listing_section": "National Defence",
-      "salary_text": "$70,030 to $79,954",
-      "closing_date": "2026-12-24",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2485446",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492632",
-      "source_id": "gcjobs",
-      "title": "Lead Contract Manager (IPC)",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Canadian Commercial Corporation",
-      "salary_text": "$117,198 to $134,487",
-      "closing_date": "2026-12-24",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492632",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492094",
       "source_id": "gcjobs",
       "title": "Senior Project Manager, Technology Infrastructure and Project Manager, Technology Infrastructure",
@@ -3614,28 +3637,6 @@
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492094",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489895",
-      "source_id": "gcjobs",
-      "title": "Software Development Engineer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Varennes (Québec)",
-      "employment_status": null,
-      "listing_section": "Natural Resources Canada - CanmetENERGY in Varennes",
-      "salary_text": "$81,945 to $93,676",
-      "closing_date": "2026-12-24",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489895",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [],
@@ -4024,6 +4025,30 @@
       "flags": []
     },
     {
+      "job_key": "https://cfseu.bc.ca/information-officer-crru-expires-december-26-2026/",
+      "source_id": "cfseu",
+      "title": "Information Officer – CRRU",
+      "company": "CFSEU-BC (Combined Forces Special Enforcement Unit)",
+      "location": "Surrey, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$80,964.00 – $84,181.50 – $87,399.00 – $90,597.00 – $93,814.50",
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cfseu.bc.ca/information-officer-crru-expires-december-26-2026/",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:03:23+00:00",
+      "matched_terms": [
+        "crime",
+        "public safety"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2193",
       "source_id": "camh",
       "title": "Registered Nurse- FSUA",
@@ -4104,12 +4129,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487271",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484854",
@@ -4126,12 +4150,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484854",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489595",
@@ -4151,10 +4174,8 @@
       "matched_terms": [
         "policy"
       ],
-      "match_scope": "none",
-      "flags": [
-        "no_document_text"
-      ]
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://cityofbeaumont.applytojob.com/apply/nbrehxnDVk/LifeguardInstructor-Casual",
@@ -4222,26 +4243,48 @@
       "flags": []
     },
     {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2388380",
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472395",
       "source_id": "gcjobs",
-      "title": "Co-op Students - Various Positions",
+      "title": "IT Analyst",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
+      "location": "Calgary (Alberta), Edmonton (Alberta), Lethbridge (Alberta), Burnaby (British Columbia), Summerland (British Columbia), Brandon (Manitoba), Morden (Manitoba), Winnipeg (Manitoba), Fredericton (New Brunswick), St. John's (Newfoundland and Labrador), Halifax (Nova Scotia), Kentville (Nova Scotia), Harrow (Ontario), London (Ontario), Ottawa (Ontario), Charlottetown (Prince Edward Island), Montréal Island (Québec), Saint-Hyacinthe (Québec), Saint-Jean-sur-Richelieu (Québec), Sherbrooke (Québec), Saskatoon (Saskatchewan), Swift Current (Saskatchewan)",
       "employment_status": null,
-      "listing_section": "House of Commons (Employees)",
-      "salary_text": "$38,751 to $64,902",
+      "listing_section": "Agriculture and Agri-Food Canada - Information Systems Branch",
+      "salary_text": "$85,854 to $105,080 - Salary under review",
       "closing_date": "2026-12-29",
       "closing_status": "open_until_date",
       "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2388380",
+      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472395",
       "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "first_seen": "2026-12-15T19:04:34+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Senior-Analyst/608988617/",
+      "source_id": "alberta",
+      "title": "Senior Analyst",
+      "company": "Government of Alberta",
+      "location": "Edmonton",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": "$3,148.2 to $4,126.82 bi-weekly ($82,168 - $107,710/year)",
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Senior-Analyst/608988617/",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:02:44+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2429151",
@@ -4258,12 +4301,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2429151",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487433",
@@ -4273,7 +4315,7 @@
       "location": "Summerland (British Columbia)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch - Summerland Research and Development Centre",
-      "salary_text": "$78,909 to $99,200 (Salary under review)",
+      "salary_text": "$78,909 to $99,200 - Salary under review",
       "closing_date": "2026-12-29",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -4283,10 +4325,8 @@
       "matched_terms": [
         "research"
       ],
-      "match_scope": "none",
-      "flags": [
-        "no_document_text"
-      ]
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2387968",
@@ -4303,12 +4343,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2387968",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://cityofbeaumont.applytojob.com/apply/uQXUERWC4D/Labourer-Winter-Term",
@@ -4332,28 +4371,6 @@
       "flags": []
     },
     {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2488936",
-      "source_id": "gcjobs",
-      "title": "Building Operator/Maintainer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Coutts (Alberta)",
-      "employment_status": null,
-      "listing_section": "Public Services and Procurement Canada - Real Property Services",
-      "salary_text": "$32.92 to $35.80 per hour",
-      "closing_date": "2026-12-30",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2488936",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491446",
       "source_id": "gcjobs",
       "title": "Join our Kitchen Team in Port-Cartier | Casual Position",
@@ -4366,50 +4383,6 @@
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491446",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489353",
-      "source_id": "gcjobs",
-      "title": "Radiation Physics Officer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Canadian Nuclear Safety Commission",
-      "salary_text": "$90,396 to $125,510",
-      "closing_date": "2026-12-30",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489353",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491366",
-      "source_id": "gcjobs",
-      "title": "(Senior) Laboratory Instrumentation Technologist",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Canadian Nuclear Safety Commission",
-      "salary_text": "$66,844 to $107,500",
-      "closing_date": "2026-12-30",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491366",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [],
@@ -4435,12 +4408,11 @@
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [
+        "research",
         "policy"
       ],
-      "match_scope": "none",
-      "flags": [
-        "no_document_text"
-      ]
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2282",
@@ -4521,166 +4493,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2469660",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2425700",
-      "source_id": "gcjobs",
-      "title": "Air Cushion Vehicle (ACV) Engineer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Richmond (British Columbia)",
-      "employment_status": null,
-      "listing_section": "National Defence - Canadian Coast Guard",
-      "salary_text": "$78,909 to $99,200",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2425700",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2448582",
-      "source_id": "gcjobs",
-      "title": "Casual Inventory - Administrative positions",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Privy Council Office - Crisis Management Cell",
-      "salary_text": "$31.61 to $34.35 per hour",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2448582",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430853",
-      "source_id": "gcjobs",
-      "title": "Casual Inventory - STREAM 1 CR-04, CR-05 & STREAM 2 AS-01",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Nova Scotia",
-      "employment_status": null,
-      "listing_section": "Royal Canadian Mounted Police",
-      "salary_text": "$57,217 to $69,106 (CR-04/SPS-CK-04: $57,217-$61,761 CR-05/SPS-CK-05: $62,533-$67,699 AS-01/ADM-01: $61,786-$69,106)",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430853",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2420251",
-      "source_id": "gcjobs",
-      "title": "Casual Stable Workers needed",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Royal Canadian Mounted Police - National Communications",
-      "salary_text": "$32.63 to $35.46 per hour",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2420251",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2452809",
-      "source_id": "gcjobs",
-      "title": "Chief Operating Engineer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Drumheller (Alberta), Stony Mountain (Manitoba), Prince Albert (Saskatchewan)",
-      "employment_status": null,
-      "listing_section": "Correctional Service Canada",
-      "salary_text": "$44.51 to $49.31 per hour (Bonus Allowances: Inmate Training Differential (ITD) [10%], Correctional Service Specific Duty Allowance (CSSDA) [$2,140$ annual])",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2452809",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430252",
-      "source_id": "gcjobs",
-      "title": "Class 1 & Class 3 Snow Plow Operator (INVENTORY)",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Lake Louise-Yoho Operating Area (Lake Louise, AB), Banff-Kootenay Operating Area (Banff, AB and Radium Hot Springs, BC), Mount Revelstoke and Glacier Operating Area (Rogers Pass, BC), Jasper Operating Area",
-      "employment_status": null,
-      "listing_section": "Parks Canada - Highway Operations Unit",
-      "salary_text": "$28.82 to $32.38 per hour (salary under review)",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430252",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2431530",
-      "source_id": "gcjobs",
-      "title": "Correctional Officer II - Healing Lodges (CX-02)",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Pê Sâkâstêw Center (Mâskwâcîs, Alberta), Kwìkwèxwelhp Healing Village (Harrison Mills, British Colombia) and Willow Cree Healing Lodge (Duck Lake, Saskatchewan); 📢📢📢 IMPORTANT 📢📢📢: Within 7-10 days of applying, you will receive an email from no-reply@hiringplatform.ca with a unique link and deadline to complete your application on the VidCruiter platform. The second part of the application is mandatory. Candidates who do not complete part 2 of the application will not be considered further in the selection process. Be sure to monitor your inbox including junk/spam folders.",
-      "employment_status": null,
-      "listing_section": "Correctional Service Canada",
-      "salary_text": "$82,122 to $103,079",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2431530",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2443299",
@@ -4690,63 +4507,18 @@
       "location": "Yellowknife (Northwest Territories), Iqaluit (Nunavut), Whitehorse (Yukon)",
       "employment_status": null,
       "listing_section": "Department of Justice Canada - National Litigation Sector - Northern Regional Office",
-      "salary_text": "$130,382 to $206,386 (In addition to your base salary, you will receive an Isolated Post Allowance: approximately $7,936 – $41,365 per year (rates and frequency vary depending on work location).)",
+      "salary_text": "$130,382 to $206,386 - In addition to your base salary, you will receive an Isolated Post Allowance: approximately $7,936 – $41,365 per year (rates and frequency vary depending on work location).",
       "closing_date": "2026-12-31",
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2443299",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2372334",
-      "source_id": "gcjobs",
-      "title": "Counsel - Take the Next Step in Your Career!",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Iqaluit (Nunavut), Whitehorse (Yukon)",
-      "employment_status": null,
-      "listing_section": "Public Prosecution Service of Canada - Nunavut Regional Office and Yukon Regional Office",
-      "salary_text": "$93,262 to $206,386 (Plus Isolated Post Allowance)",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2372334",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472015",
-      "source_id": "gcjobs",
-      "title": "Engineering and Floating Platform Manager",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Esquimalt (British Columbia)",
-      "employment_status": null,
-      "listing_section": "National Defence - Royal Canadian Navy",
-      "salary_text": "$93,148 to $106,393",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472015",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2458514",
@@ -4763,12 +4535,12 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2458514",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2385925",
@@ -4785,12 +4557,12 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2385925",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "public safety",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2386774",
@@ -4807,19 +4579,19 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2386774",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "public safety",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2390543",
       "source_id": "gcjobs",
       "title": "Fixed Wing Pilot (LES-PT-01) Inventory",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Various Locations",
+      "location": "Various locations",
       "employment_status": null,
       "listing_section": "Royal Canadian Mounted Police - Air Services - Special Constable Members",
       "salary_text": "$117,764 to $134,092",
@@ -4829,12 +4601,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2390543",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2383007",
@@ -4851,12 +4622,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2383007",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2463963",
@@ -4874,12 +4644,11 @@
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [
+        "research",
         "public safety"
       ],
-      "match_scope": "none",
-      "flags": [
-        "no_document_text"
-      ]
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2445614",
@@ -4896,41 +4665,18 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2445614",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487156",
-      "source_id": "gcjobs",
-      "title": "Launch Your Career with the CRA – Bilingual Agent & Officer Opportunities at the Winnipeg Tax Centre",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Winnipeg (Manitoba)",
-      "employment_status": null,
-      "listing_section": "Canada Revenue Agency",
-      "salary_text": "$65,389 to $73,595",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487156",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430538",
       "source_id": "gcjobs",
       "title": "Make a difference! Become a Correctional Officer I",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Drumheller (Alberta), Edmonton (Alberta), Grande Cache (Alberta), Innisfail (Alberta), Abbotsford (British Columbia), Agassiz (British Columbia), Mission (British Columbia), Stony Mountain (Manitoba), Winnipeg (Manitoba), Dorchester (New Brunswick), Renous (New Brunswick), Springhill (Nova Scotia), Campbellford (Ontario), Gravenhurst (Ontario), Kingston (Ontario), Bath (Ontario), Cowansville (Québec), Donnacona (Québec), Drummondville (Québec), Laval (Québec), Port-Cartier (Québec), Sainte-Anne-des-Plaines (Québec), Prince Albert (Saskatchewan), Saskatoon (Saskatchewan); 📢📢📢IMPORTANT 📢📢📢: Within 3-5 days of applying, you will receive an email from no-reply@hiringplatform.ca with a unique link and deadline to complete your application on the VidCruiter platform. The second part of the application is mandatory. Candidates who do not complete part 2 of the application will not be considered further in the selection process. Be sure to monitor your inbox including junk/spam folders.",
+      "location": "Drumheller (Alberta), Edmonton (Alberta), Grande Cache (Alberta), Innisfail (Alberta), Abbotsford (British Columbia), Agassiz (British Columbia), Mission (British Columbia), Stony Mountain (Manitoba), Winnipeg (Manitoba), Dorchester (New Brunswick), Renous (New Brunswick), Springhill (Nova Scotia), Campbellford (Ontario), Gravenhurst (Ontario), Kingston (Ontario), Bath (Ontario), Cowansville (Québec), Donnacona (Québec), Drummondville (Québec), Laval (Québec), Port-Cartier (Québec), Sainte-Anne-des-Plaines (Québec), Prince Albert (Saskatchewan), Saskatoon (Saskatchewan) 📢📢📢IMPORTANT 📢📢📢: Within 3-5 days of applying, you will receive an email from no-reply@hiringplatform.ca with a unique link and deadline to complete your application on the VidCruiter platform. The second part of the application is mandatory. Candidates who do not complete part 2 of the application will not be considered further in the selection process. Be sure to monitor your inbox including junk/spam folders.",
       "employment_status": null,
       "listing_section": "Correctional Service Canada",
       "salary_text": "$77,510 to $97,266",
@@ -4940,85 +4686,19 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430538",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472074",
-      "source_id": "gcjobs",
-      "title": "Mechanic Supervisor",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Rogers Pass, BC",
-      "employment_status": null,
-      "listing_section": "Parks Canada - Highway Operations Unit",
-      "salary_text": "$37.85 to $41.12 per hour (plus 11% supervisory differential (salary under review))",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472074",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2439640",
-      "source_id": "gcjobs",
-      "title": "PO-TCO-01 POLICE DISPATCHER TRAINEE",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Fredericton (New Brunswick)",
-      "employment_status": null,
-      "listing_section": "Royal Canadian Mounted Police",
-      "salary_text": "$65,714 to $79,953",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2439640",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2445862",
-      "source_id": "gcjobs",
-      "title": "PO-TCO-02 EXPERIENCED POLICE DISPATCHER",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Fredericton (New Brunswick)",
-      "employment_status": null,
-      "listing_section": "Royal Canadian Mounted Police",
-      "salary_text": "$72,282 to $87,946",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2445862",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2434964",
       "source_id": "gcjobs",
       "title": "Primary Worker / Kimisinaw (CX-02): Correctional Officer II",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Edmonton (Alberta), Abbotsford (British Columbia), Truro (Nova Scotia), Kitchener (Ontario), Joliette (Québec), Nekaneet First Nation (Saskatchewan); 📢📢📢 IMPORTANT📢📢📢: Within 7-10 days of applying, you will receive an email from no-reply@hiringplatform.ca with a unique link and deadline to complete your application on the VidCruiter platform. The second part of the application is mandatory. Candidates who do not complete part 2 of the application will not be considered further in the selection process. Be sure to monitor your inbox including junk/spam folders.",
+      "location": "Edmonton (Alberta), Abbotsford (British Columbia), Truro (Nova Scotia), Kitchener (Ontario), Joliette (Québec), Nekaneet First Nation (Saskatchewan) 📢📢📢 IMPORTANT📢📢📢: Within 7-10 days of applying, you will receive an email from no-reply@hiringplatform.ca with a unique link and deadline to complete your application on the VidCruiter platform. The second part of the application is mandatory. Candidates who do not complete part 2 of the application will not be considered further in the selection process. Be sure to monitor your inbox including junk/spam folders.",
       "employment_status": null,
       "listing_section": "Correctional Service Canada",
       "salary_text": "$82,122 to $103,079",
@@ -5028,12 +4708,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2434964",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2478677",
@@ -5050,19 +4729,19 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2478677",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2390617",
       "source_id": "gcjobs",
       "title": "Rotary Wing Pilot (LES-PT-01) Inventory",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Various Locations",
+      "location": "Various locations",
       "employment_status": null,
       "listing_section": "Royal Canadian Mounted Police - Air Services - Special Constable Members",
       "salary_text": "$117,764 to $134,092",
@@ -5072,19 +4751,18 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2390617",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2467659",
       "source_id": "gcjobs",
       "title": "Royal Canadian Mounted Police (RCMP) - Police Officer",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Successful applicants who are accepted as a cadet with the RCMP, will begin an extensive 26-week training program at Depot, the RCMP Academy in Regina, SK.; *** Note that Regina will be the choice of work location on your Questionnaire ***; Successful cadets are posted to divisions and detachments according to vacancy rates and operational priorities to ensure effective policing and public safety.; While we continue to post cadets in every province and territory, vacancies exist across the country, applicants should be prepared to be posted anywhere in Canada.; While there you will receive a cadet recruitment allowance of $1000/week, free room and board, uniforms, training tools and courses, health insurance and travel to and from Regina.",
+      "location": "Successful applicants who are accepted as a cadet with the RCMP, will begin an extensive 26-week training program at Depot, the RCMP Academy in Regina, SK. *** Note that Regina will be the choice of work location on your Questionnaire *** Successful cadets are posted to divisions and detachments according to vacancy rates and operational priorities to ensure effective policing and public safety. While we continue to post cadets in every province and territory, vacancies exist across the country, applicants should be prepared to be posted anywhere in Canada. While there you will receive a cadet recruitment allowance of $1000/week, free room and board, uniforms, training tools and courses, health insurance and travel to and from Regina.",
       "employment_status": null,
       "listing_section": "Royal Canadian Mounted Police",
       "salary_text": "When you graduate from training, in addition to our benefits package, the base rate of pay for Regular Member Constables starts at $71,191 with the potential of $115,350 within a few years.",
@@ -5094,12 +4772,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2467659",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2262919",
@@ -5138,12 +4815,13 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2488331",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "analyst",
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490117",
@@ -5160,56 +4838,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490117",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2429321",
-      "source_id": "gcjobs",
-      "title": "Support Clerk",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Edmonton (Alberta), Victoria (British Columbia), Surrey (British Columbia), Vancouver (British Columbia), Winnipeg (Manitoba)",
-      "employment_status": null,
-      "listing_section": "Employment and Social Development Canada - Western Canada and Territories Region",
-      "salary_text": "$51,642 to $55,707",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2429321",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2467628",
-      "source_id": "gcjobs",
-      "title": "The CRA is looking for agents in various call centre customer service positions at the SP-04 level at the Quebec Regional Contact Center (QRCC) in Montreal",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Montréal Island (Québec)",
-      "employment_status": null,
-      "listing_section": "Canada Revenue Agency",
-      "salary_text": "$65,389 to $73,595",
-      "closing_date": "2026-12-31",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2467628",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2257",
@@ -5443,78 +5076,12 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489996",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491123",
-      "source_id": "gcjobs",
-      "title": "Manager, Contract Management (IPC)",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Canadian Commercial Corporation",
-      "salary_text": "$134,561 to $154,413",
-      "closing_date": "2027-01-02",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491123",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491439",
-      "source_id": "gcjobs",
-      "title": "COMMUNICATIONS OFFICER",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Winnipeg (Manitoba)",
-      "employment_status": null,
-      "listing_section": "Canadian Grain Commission",
-      "salary_text": "$80,612 to $87,108",
-      "closing_date": "2027-01-03",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491439",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490190",
-      "source_id": "gcjobs",
-      "title": "DevOps Lead",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Various Locations",
-      "employment_status": null,
-      "listing_section": "Bank of Canada",
-      "salary_text": "$129,300 to $152,118",
-      "closing_date": "2027-01-03",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490190",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490129",
@@ -5531,12 +5098,12 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490129",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490200",
@@ -5553,12 +5120,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490200",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493159",
@@ -5575,12 +5141,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493159",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490208",
@@ -5597,12 +5162,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490208",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493174",
@@ -5619,12 +5183,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493174",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2219",
@@ -5719,94 +5282,6 @@
       "flags": []
     },
     {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490060",
-      "source_id": "gcjobs",
-      "title": "Administrative Clerk, Maritimes Region",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Moncton (New Brunswick), St. Andrews (New Brunswick), St. George (New Brunswick), Quispamsis (New Brunswick), Barrington Passage (Nova Scotia), Bridgewater (Nova Scotia), Dartmouth (Nova Scotia), Digby (Nova Scotia), Meteghan (Nova Scotia), Shelburne (Nova Scotia), Sherbrooke (Nova Scotia), Sydney (Nova Scotia), Yarmouth (Nova Scotia), Tusket (Nova Scotia), Burnside (Nova Scotia).",
-      "employment_status": null,
-      "listing_section": "Fisheries and Oceans Canada",
-      "salary_text": "$57,217 to $61,761",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490060",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492527",
-      "source_id": "gcjobs",
-      "title": "Administrative Clerk, Newfoundland and Labrador Region",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "St. John's (Newfoundland and Labrador), Grand Falls-Windsor (Newfoundland and Labrador), Corner Brook (Newfoundland and Labrador)",
-      "employment_status": null,
-      "listing_section": "Fisheries and Oceans Canada",
-      "salary_text": "$57,217 to $61,761",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492527",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492552",
-      "source_id": "gcjobs",
-      "title": "Administrative Clerk, Pacific Region",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Campbell River (British Columbia), Chilliwack (British Columbia), Daajing Giids (British Columbia), Delta (British Columbia), Kamloops (British Columbia), Nanaimo (British Columbia), Port Hardy (British Columbia), Prince George (British Columbia), Prince Rupert (British Columbia), Smithers (British Columbia), Whitehorse (Yukon)",
-      "employment_status": null,
-      "listing_section": "Fisheries and Oceans Canada",
-      "salary_text": "$57,217 to $61,761 (Plus additional Isolated Post Allowances for Whitehorse, YT, Port Hardy, BC, and Daajing Giids, BC.)",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492552",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492608",
-      "source_id": "gcjobs",
-      "title": "Administrative Clerk, Quebec Region",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Cap-aux-Meules (Québec), Gaspé (Québec), Grande-Rivière (Québec), Mont-Joli (Québec), Sept-Îles (Québec), Québec (Québec)",
-      "employment_status": null,
-      "listing_section": "Fisheries and Oceans Canada",
-      "salary_text": "$57,217 to $61,761",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492608",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491108",
       "source_id": "gcjobs",
       "title": "ASSOCIATE DIRECTOR, FINANCE",
@@ -5821,34 +5296,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491108",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479312",
-      "source_id": "gcjobs",
-      "title": "Become a Recruitment Officer, shape the Future of the Coast Guard!",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Sydney (Nova Scotia), Québec (Québec)",
-      "employment_status": null,
-      "listing_section": "National Defence",
-      "salary_text": "$73,798 to $79,511",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479312",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491087",
@@ -5865,166 +5317,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491087",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2478515",
-      "source_id": "gcjobs",
-      "title": "Director, Governance and Partnerships",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Yellowknife (Northwest Territories)",
-      "employment_status": null,
-      "listing_section": "Crown-Indigenous Relations and Northern Affairs Canada - Northern Affairs Organization, Northwest Territories Regional Office",
-      "salary_text": "$137,524 to $161,773 (plus an isolated post allowance (Northern Allowance))",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2478515",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484944",
-      "source_id": "gcjobs",
-      "title": "Fire Crew Leader - ANTICIPATORY",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Fort Smith (Northwest Territories)",
-      "employment_status": null,
-      "listing_section": "Parks Canada - Wood Buffalo National Park",
-      "salary_text": "$66,757 to $75,699 (Salary under review; plus applicable isolated post allowance.)",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484944",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2485947",
-      "source_id": "gcjobs",
-      "title": "Fire Crew Member - ANTICIPATORY",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Fort Smith (Northwest Territories)",
-      "employment_status": null,
-      "listing_section": "Parks Canada - Wood Buffalo National Park",
-      "salary_text": "$59,696 to $67,476 (Salary under review; plus applicable isolated post allowance.)",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2485947",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486276",
-      "source_id": "gcjobs",
-      "title": "Fire Technician - ANTICIPATORY",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Fort Smith (Northwest Territories)",
-      "employment_status": null,
-      "listing_section": "Parks Canada - Wood Buffalo National Park",
-      "salary_text": "$65,216 to $81,985 (Salary under review; plus applicable isolated post allowance.)",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486276",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479713",
-      "source_id": "gcjobs",
-      "title": "Food Service Helper",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Gagetown (New Brunswick), Sydney (Nova Scotia), Greenwood (Nova Scotia), Kentville (Nova Scotia)",
-      "employment_status": null,
-      "listing_section": "National Defence",
-      "salary_text": "$22.32 to $24.30 per hour",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479713",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479824",
-      "source_id": "gcjobs",
-      "title": "Food Service Helper",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Valcartier (Québec), Saint-Jean-sur-Richelieu (Québec)",
-      "employment_status": null,
-      "listing_section": "National Defence",
-      "salary_text": "$22.32 to $24.30 per hour",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479824",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2473701",
-      "source_id": "gcjobs",
-      "title": "Heavy Equipment Operator",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Borden (Ontario)",
-      "employment_status": null,
-      "listing_section": "National Defence",
-      "salary_text": "$28.82 to $31.31 per hour",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2473701",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2483280",
@@ -6041,12 +5338,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2483280",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492430",
@@ -6063,12 +5359,12 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492430",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2475804",
@@ -6085,12 +5381,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2475804",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2488146",
@@ -6100,19 +5395,18 @@
       "location": "Calgary (Alberta), Vancouver (British Columbia), Montréal - Other locations (Québec)",
       "employment_status": null,
       "listing_section": "Canada Energy Regulator",
-      "salary_text": "$117,024 to $142,383 ((subject to revision))",
+      "salary_text": "$117,024 to $142,383 - (subject to revision)",
       "closing_date": "2027-01-04",
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2488146",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2483350",
@@ -6130,12 +5424,11 @@
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [
-        "research"
+        "research",
+        "community"
       ],
-      "match_scope": "none",
-      "flags": [
-        "no_document_text"
-      ]
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490321",
@@ -6145,7 +5438,7 @@
       "location": "Ottawa (Ontario)",
       "employment_status": null,
       "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
-      "salary_text": "$68,264 to $176,445 (Salary under review. The classification level and salary will be determined by the qualifications of the candidate.)",
+      "salary_text": "$68,264 to $176,445 - Salary under review. The classification level and salary will be determined by the qualifications of the candidate.",
       "closing_date": "2027-01-04",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -6153,12 +5446,11 @@
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [
-        "research"
+        "research",
+        "community"
       ],
-      "match_scope": "none",
-      "flags": [
-        "no_document_text"
-      ]
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490149",
@@ -6175,12 +5467,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490149",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2062",
@@ -6298,7 +5589,7 @@
       "location": "Sherwood Park, AB",
       "employment_status": "Temporary, Full time",
       "listing_section": null,
-      "salary_text": "$79,443.00 - $99,299.20",
+      "salary_text": "$81,426.80 - $101,774.40",
       "closing_date": "2027-01-04",
       "closing_status": "open_until_date",
       "closing_note": null,
@@ -6378,6 +5669,27 @@
       "flags": []
     },
     {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Furniture-Coordinator/608917517/",
+      "source_id": "alberta",
+      "title": "Furniture Coordinator",
+      "company": "Government of Alberta",
+      "location": "Edmonton",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": "$2,944.12 - $3,865.92 bi-weekly ($76,841 - $100,900/year)",
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Furniture-Coordinator/608917517/",
+      "application_email": null,
+      "first_seen": "2026-12-13T20:15:18+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Manager-Financial-Institution-Regulation/608916617/",
       "source_id": "alberta",
       "title": "Manager Financial Institution Regulation",
@@ -6416,27 +5728,6 @@
       "first_seen": "2026-12-13T20:15:18+00:00",
       "matched_terms": [
         "policy"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
-      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Furniture-Coordinator/608917517/",
-      "source_id": "alberta",
-      "title": "Furniture Coordinator",
-      "company": "Government of Alberta",
-      "location": "Edmonton",
-      "employment_status": "Permanent, Full-Time",
-      "listing_section": null,
-      "salary_text": "$2,944.12 - $3,865.92 bi-weekly ($76,841 - $100,900/year)",
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Furniture-Coordinator/608917517/",
-      "application_email": null,
-      "first_seen": "2026-12-13T20:15:18+00:00",
-      "matched_terms": [
-        "research"
       ],
       "match_scope": "sections",
       "flags": []
@@ -6574,114 +5865,47 @@
       "flags": []
     },
     {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492975",
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492304",
       "source_id": "gcjobs",
-      "title": "Actuary or Actuarial Advisor",
+      "title": "Research Scientist – Dairy Cow Lactation, Milk Production and Metabolism",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
+      "location": "Sherbrooke (Québec)",
       "employment_status": null,
-      "listing_section": "Office of the Superintendent of Financial Institutions Canada",
-      "salary_text": "$124,500 to $160,800",
+      "listing_section": "Agriculture and Agri-Food Canada - Science and Technology Branch",
+      "salary_text": "$68,264 to $176,445 - Salary under review. The classification level and salary will be determined by the qualifications of the candidate.",
       "closing_date": "2027-01-05",
       "closing_status": "open_until_date",
       "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492975",
+      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492304",
       "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2463298",
-      "source_id": "gcjobs",
-      "title": "Clinical Practice Lead, Nursing",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Kingston (Ontario)",
-      "employment_status": null,
-      "listing_section": "Correctional Service Canada",
-      "salary_text": "$120,299 to $145,702 ((Plus terminable allowance $375/month, if applicable education allowance up to $3,850/yr))",
-      "closing_date": "2027-01-05",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2463298",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486076",
-      "source_id": "gcjobs",
-      "title": "Lifeguard",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Jasper National Park of Canada (Alberta)",
-      "employment_status": null,
-      "listing_section": "Parks Canada - Jasper Field Unit",
-      "salary_text": "$30.66 to $33.28 per hour (salary under review)",
-      "closing_date": "2027-01-05",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486076",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "first_seen": "2026-12-15T19:04:34+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2470413",
       "source_id": "gcjobs",
       "title": "Nurse Practitioner",
       "company": "Government of Canada (GC Jobs)",
-      "location": "Campbellford (Ontario), Kingston (Ontario), Gravenhurst (Ontario), Kitchener (Ontario)",
+      "location": "Campbellford (Ontario), Gravenhurst (Ontario), Kingston (Ontario), Kitchener (Ontario)",
       "employment_status": null,
       "listing_section": "Correctional Service Canada",
-      "salary_text": "$120,156 to $136,540 ((Plus terminable allowance $4,500/yr, Correctional Service Specific Duty Allowance $2,140/yr, education allowance up to $3,850/yr))",
+      "salary_text": "$120,156 to $136,540 - (Plus terminable allowance $4,500/yr, Correctional Service Specific Duty Allowance $2,140/yr, education allowance up to $3,850/yr)",
       "closing_date": "2027-01-05",
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2470413",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493060",
-      "source_id": "gcjobs",
-      "title": "Senior Actuarial Officer",
-      "company": "Government of Canada (GC Jobs)",
-      "location": "Ottawa (Ontario)",
-      "employment_status": null,
-      "listing_section": "Office of the Superintendent of Financial Institutions Canada",
-      "salary_text": "$105,200 to $135,300",
-      "closing_date": "2027-01-05",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493060",
-      "application_email": null,
-      "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491119",
@@ -6698,12 +5922,11 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491119",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484188",
@@ -6720,12 +5943,13 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484188",
       "application_email": null,
       "first_seen": "2026-12-15T13:02:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "no_document_text"
-      ]
+      "matched_terms": [
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486116",
@@ -8001,6 +7225,27 @@
       "flags": []
     },
     {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Manager%2C-Sector-Services/608987417/",
+      "source_id": "alberta",
+      "title": "Manager, Sector Services",
+      "company": "Government of Alberta",
+      "location": "Edmonton",
+      "employment_status": "Permanent, Full Time",
+      "listing_section": null,
+      "salary_text": "$3,920.66 to $5,276.07 bi-weekly ($102,329 - $137,705/year)",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Manager%2C-Sector-Services/608987417/",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:02:44+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489989",
       "source_id": "gcjobs",
       "title": "Anticipatory - Water/Wastewater Plant Facility Manager",
@@ -8286,6 +7531,51 @@
         "keywords_unchecked_no_text",
         "no_document_text"
       ]
+    },
+    {
+      "job_key": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2267",
+      "source_id": "camh",
+      "title": "Behaviour Analyst- FGUA",
+      "company": "CAMH (Centre for Addiction and Mental Health)",
+      "location": "Toronto, ON",
+      "employment_status": "Full Time Temporary",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-13",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2267",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:03:26+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2323",
+      "source_id": "camh",
+      "title": "Registered Nurse- FGUD",
+      "company": "CAMH (Centre for Addiction and Mental Health)",
+      "location": "Toronto, ON",
+      "employment_status": "Part Time Temporary",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-13",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2323",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:03:26+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2475484",
@@ -8663,6 +7953,29 @@
       ]
     },
     {
+      "job_key": "https://recruitment.edmonton.ca/job/56628/Senior-Engineer-Mobility-Strategies",
+      "source_id": "edmonton",
+      "title": "Senior Engineer, Mobility Strategies",
+      "company": "City of Edmonton",
+      "location": "8th Floor Edmonton Tower, 10111 104 Avenue, Edmonton, T5J 0J4",
+      "employment_status": "Permanent Full-time",
+      "listing_section": "Engineers & Technologists",
+      "salary_text": "$112,669.97 - $140,836.50 (Annually)",
+      "closing_date": "2027-01-17",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://recruitment.edmonton.ca/job/56628/Senior-Engineer-Mobility-Strategies",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:02:35+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490140",
       "source_id": "gcjobs",
       "title": "Students with Disabilities Inventory",
@@ -8705,6 +8018,28 @@
         "keywords_unchecked_no_text",
         "no_document_text"
       ]
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490771",
+      "source_id": "gcjobs",
+      "title": "Meteorologist Occupational Training Program: MT-01, MT-02, and MT-03",
+      "company": "Government of Canada (GC Jobs)",
+      "location": "Edmonton (Alberta), Vancouver (British Columbia), Winnipeg (Manitoba), Fredericton (New Brunswick), Oromocto (New Brunswick), Gander (Newfoundland and Labrador), Dartmouth (Nova Scotia), Ottawa (Ontario), Toronto (Ontario), Dorval (Québec), Montréal Island (Québec)",
+      "employment_status": null,
+      "listing_section": "Environment and Climate Change Canada - Meteorological Service of Canada (MSC)",
+      "salary_text": "$55,572 to $113,981 - * (salary subject to change; collective agreement under negotiation)",
+      "closing_date": "2027-01-18",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490771",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:04:34+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2465768",
@@ -9012,6 +8347,27 @@
         "keywords_unchecked_no_text",
         "no_document_text"
       ]
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Manager%2C-Third-Party-Liability/609001817/",
+      "source_id": "alberta",
+      "title": "Manager, Third Party Liability",
+      "company": "Government of Alberta",
+      "location": "Edmonton",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": "$3,920.66 - $5,276.07 bi-weekly ($102,329 - $137,705/year)",
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobpostings.alberta.ca/job/Edmonton-Manager%2C-Third-Party-Liability/609001817/",
+      "application_email": null,
+      "first_seen": "2026-12-15T19:02:44+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
     },
     {
       "job_key": "https://jobpostings.alberta.ca/job/Various-Visitor-Services-Representative-and-Lead-Visitor-Services-Representative/608895917/",
@@ -13638,29 +12994,6 @@
       ]
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Various-Crew-Supervisor/608583017/",
-      "source_id": "alberta",
-      "title": "Crew Supervisor",
-      "company": "Government of Alberta",
-      "location": "Various, Alberta",
-      "employment_status": "Temporary Seasonal Wages, Full Time Seasonal Wages",
-      "listing_section": null,
-      "salary_text": "$26.70 - $33.79/per hour",
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": "no date; posting says: Open Until Suitable Candidates Found",
-      "posting_url": "https://jobpostings.alberta.ca/job/Various-Crew-Supervisor/608583017/",
-      "application_email": null,
-      "first_seen": "2026-12-13T20:15:18+00:00",
-      "matched_terms": [
-        "public safety"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://jobpostings.alberta.ca/job/Various-Data-Entry/608581917/",
       "source_id": "alberta",
       "title": "Data Entry",
@@ -13723,6 +13056,29 @@
       "first_seen": "2026-12-13T20:15:18+00:00",
       "matched_terms": [
         "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Various-Crew-Supervisor/608583017/",
+      "source_id": "alberta",
+      "title": "Crew Supervisor",
+      "company": "Government of Alberta",
+      "location": "Various, Alberta",
+      "employment_status": "Temporary Seasonal Wages, Full Time Seasonal Wages",
+      "listing_section": null,
+      "salary_text": "$26.70 - $33.79/per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open Until Suitable Candidates Found",
+      "posting_url": "https://jobpostings.alberta.ca/job/Various-Crew-Supervisor/608583017/",
+      "application_email": null,
+      "first_seen": "2026-12-13T20:15:18+00:00",
+      "matched_terms": [
+        "public safety"
       ],
       "match_scope": "sections",
       "flags": [
@@ -15911,14 +15267,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Lac-La-Biche-Program-Supervisor-Provincal-Campus-Based-Care-%28Lac-La-Biche%29/605213817/",
-      "title": "Program Supervisor - Provincal Campus-Based Care (Lac La Biche)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Curriculum-Consultant%2C-Mathematics/607120417/",
       "title": "Curriculum Consultant, Mathematics",
       "reasons": [
@@ -15935,14 +15283,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Calgary-Quality-Assurance-Team-Lead/608907317/",
-      "title": "Quality Assurance Team Lead",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "open_until_date"
-    },
-    {
       "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Fire-Weather-Network-Technician/608903817/",
       "title": "Fire Weather Network Technician",
       "reasons": [
@@ -15951,16 +15291,16 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Senior-Manager%2C-Trading-and-Derivatives/607637717/",
-      "title": "Senior Manager, Trading and Derivatives",
+      "job_key": "https://jobpostings.alberta.ca/job/Calgary-Quality-Assurance-Team-Lead/608907317/",
+      "title": "Quality Assurance Team Lead",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "open_until_date"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Assessment-Auditor/608865317/",
-      "title": "Assessment Auditor",
+      "job_key": "https://jobpostings.alberta.ca/job/Senior-Manager%2C-Trading-and-Derivatives/607637717/",
+      "title": "Senior Manager, Trading and Derivatives",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -15985,6 +15325,14 @@
     {
       "job_key": "https://jobpostings.alberta.ca/job/Peace-River-Forest-Officer/608883617/",
       "title": "Forest Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Assessment-Auditor/608865317/",
+      "title": "Assessment Auditor",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -16103,14 +15451,6 @@
       "closing_status": "open_until_date"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Various-Lookout-Observer/608581117/",
-      "title": "Lookout Observer",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobpostings.alberta.ca/job/Various-Airtanker-Base-%28ATB%29-Loader-&-Supervisor/608580917/",
       "title": "Airtanker Base (ATB) Loader & Supervisor",
       "reasons": [
@@ -16127,32 +15467,8 @@
       "closing_status": "open_until_date"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Various-Camp-Supervisor/608582717/",
-      "title": "Camp Supervisor",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobpostings.alberta.ca/job/Various-Logistics-Assistant/608580217/",
-      "title": "Logistics Assistant",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobpostings.alberta.ca/job/Various-Stockkeeper-and-Warehouse-Support/608579217/",
       "title": "Stockkeeper and Warehouse Support",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobpostings.alberta.ca/job/Various-Detection-Aide/608580517/",
-      "title": "Detection Aide",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -16167,16 +15483,48 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Various-Wildfire-Investigator/608578517/",
-      "title": "Wildfire Investigator",
+      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Alberta-Wildfire-Coordination-Centre-%28AWCC%29-Logistics/608581717/",
+      "title": "Alberta Wildfire Coordination Centre (AWCC) Logistics",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Alberta-Wildfire-Coordination-Centre-%28AWCC%29-Logistics/608581717/",
-      "title": "Alberta Wildfire Coordination Centre (AWCC) Logistics",
+      "job_key": "https://jobpostings.alberta.ca/job/Various-Lookout-Observer/608581117/",
+      "title": "Lookout Observer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Various-Logistics-Assistant/608580217/",
+      "title": "Logistics Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Various-Detection-Aide/608580517/",
+      "title": "Detection Aide",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Various-Camp-Supervisor/608582717/",
+      "title": "Camp Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Various-Wildfire-Investigator/608578517/",
+      "title": "Wildfire Investigator",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -16229,6 +15577,15 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobpostings.alberta.ca/job/Lac-La-Biche-Program-Supervisor-Provincal-Campus-Based-Care-%28Lac-La-Biche%29/605213817/",
+      "title": "Program Supervisor - Provincal Campus-Based Care (Lac La Biche)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "no longer listed on the source page"
+      ],
+      "closing_status": "unknown"
     },
     {
       "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Provincial-Caregiver-Training-Facilitator/607751017/",
@@ -21535,24 +20892,16 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2439640",
+      "title": "PO-TCO-01 POLICE DISPATCHER TRAINEE",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484592",
       "title": "Safety & Environment Inspector",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "open_until_date"
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2419072",
-      "title": "Stream 1: Engineering Test Pilot - Fixed Wing / Stream 2: Engineering Test Pilot - Rotary Wing",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "open_until_date"
-    },
-    {
-      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489965",
-      "title": "Technician, Infrastructure Operations",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -21743,6 +21092,14 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489965",
+      "title": "Technician, Infrastructure Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2471854",
       "title": "Water/Wastewater Treatment Operator",
       "reasons": [
@@ -21785,6 +21142,382 @@
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487778",
       "title": "Senior Conservation Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2485446",
+      "title": "Intermediate Materiel Acquisition and Support Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492632",
+      "title": "Lead Contract Manager (IPC)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489895",
+      "title": "Software Development Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2388380",
+      "title": "Co-op Students - Various Positions",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2488936",
+      "title": "Building Operator/Maintainer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2489353",
+      "title": "Radiation Physics Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491366",
+      "title": "(Senior) Laboratory Instrumentation Technologist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2425700",
+      "title": "Air Cushion Vehicle (ACV) Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2448582",
+      "title": "Casual Inventory - Administrative positions",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430853",
+      "title": "Casual Inventory - STREAM 1 CR-04, CR-05 & STREAM 2 AS-01",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2420251",
+      "title": "Casual Stable Workers needed",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2452809",
+      "title": "Chief Operating Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2430252",
+      "title": "Class 1 & Class 3 Snow Plow Operator (INVENTORY)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2431530",
+      "title": "Correctional Officer II - Healing Lodges (CX-02)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2372334",
+      "title": "Counsel - Take the Next Step in Your Career!",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472015",
+      "title": "Engineering and Floating Platform Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2487156",
+      "title": "Launch Your Career with the CRA – Bilingual Agent & Officer Opportunities at the Winnipeg Tax Centre",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2472074",
+      "title": "Mechanic Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2429321",
+      "title": "Support Clerk",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2467628",
+      "title": "The CRA is looking for agents in various call centre customer service positions at the SP-04 level at the Quebec Regional Contact Center (QRCC) in Montreal",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491123",
+      "title": "Manager, Contract Management (IPC)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2491439",
+      "title": "COMMUNICATIONS OFFICER",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490190",
+      "title": "DevOps Lead",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2490060",
+      "title": "Administrative Clerk, Maritimes Region",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492527",
+      "title": "Administrative Clerk, Newfoundland and Labrador Region",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492552",
+      "title": "Administrative Clerk, Pacific Region",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492608",
+      "title": "Administrative Clerk, Quebec Region",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479312",
+      "title": "Become a Recruitment Officer, shape the Future of the Coast Guard!",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2478515",
+      "title": "Director, Governance and Partnerships",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2484944",
+      "title": "Fire Crew Leader - ANTICIPATORY",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2485947",
+      "title": "Fire Crew Member - ANTICIPATORY",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486276",
+      "title": "Fire Technician - ANTICIPATORY",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479713",
+      "title": "Food Service Helper",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2479824",
+      "title": "Food Service Helper",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2473701",
+      "title": "Heavy Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492975",
+      "title": "Actuary or Actuarial Advisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2463298",
+      "title": "Clinical Practice Lead, Nursing",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2486076",
+      "title": "Lifeguard",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493060",
+      "title": "Senior Actuarial Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493540",
+      "title": "Coordinator, Construction Services",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493542",
+      "title": "Coordinator, Facility Management (Energy Performance Contract Manager)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493528",
+      "title": "Project Assistant (Student)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493560",
+      "title": "Project Assistant (Student)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493568",
+      "title": "Project Assistant (Student)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493598",
+      "title": "Project Assistant (Student)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2493620",
+      "title": "Project Assistant (Student)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2419072",
+      "title": "Stream 1: Engineering Test Pilot - Fixed Wing / Stream 2: Engineering Test Pilot - Rotary Wing",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
