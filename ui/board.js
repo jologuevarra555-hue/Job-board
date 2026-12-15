@@ -108,6 +108,8 @@
       el("p", {class: "emp"}, nameOf(j.source)),
       el("h2", null, j.title),
       el("p", {class: "cl " + c.cls}, c.text),
+      j.check ? el("div", {class: "notice check"}, el("p", null, "Check before applying: " + j.check.join("; ") + "."),
+        el("p", null, "Never pay, buy gift cards or share banking details to get a job.")) : null,
       el("div", {class: "actions"},
         j.url ? el("a", {class: "btn primary", href: j.url, target: "_blank", rel: "noopener"}, "Open on employer site") : null, apply),
       el("dl", {class: "facts"}, fact("Location", j.location), fact("Job type", j.employment), fact("Salary", j.salary),

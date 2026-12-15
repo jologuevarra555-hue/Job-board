@@ -106,8 +106,25 @@ def _job(j: dict) -> dict:
 
 
 def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
+    """The board. Jobs that fail the scam check (pipeline/trust.py) are left out and listed in "hidden"; jobs with a
+    weaker warning carry "check" (the reasons), shown as "Check before applying"."""
+    from .trust import check_job, check_source
     today = today or get_today(None, root)
-    out = [_job(j) for j in load_jobs(Path(root), today, jobs_file)]
+    srcs = {s["id"]: s for s in (read_json(Path(root) / "sources.json", default=None) or {}).get("sources", [])}
+    bad_sources = {sid: p for sid, s in srcs.items() if (p := check_source(s))}
+    out, hidden = [], []
+    for j in load_jobs(Path(root), today, jobs_file):
+        sid = j.get("source_id") or ""
+        verdict, reasons = check_job(j, srcs.get(sid, {}))
+        if sid in bad_sources:
+            verdict, reasons = "hide", [f"the site failed the check: {'; '.join(bad_sources[sid])}"]
+        if verdict == "hide":
+            hidden.append({"title": _text(j.get("title")), "source": sid, "reasons": reasons})
+            continue
+        x = _job(j)
+        if reasons:
+            x["check"] = reasons
+        out.append(x)
     out.sort(key=lambda x: (x["closing_date"] or "9999-12-31", x["title"].lower()))
     counts = {}
     for x in out:
@@ -121,4 +138,5 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
         "sources": [{"id": s, "name": NAMES.get(s, s), "count": counts.get(s, 0)} for s in ids],
         "locations": sorted({p for x in out for p in x["places"]}, key=lambda p: (p == VARIOUS, p)),
         "jobs": out,
+        "hidden": hidden,
     }

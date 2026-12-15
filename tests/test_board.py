@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def job(key, source, title, closing=None, listed=True, text="Duties\nDo the work."):
     return {"job_key": key, "source_id": source, "title": title, "company": "Employer", "location": "Edmonton, AB",
-            "closing_date": closing, "listed_now": listed, "description": text, "posting_url": key,
+            "closing_date": closing, "listed_now": listed, "description": text, "posting_url": "https://jobs.alberta.ca/" + key[-1],
             "first_seen": "2026-12-10T00:00:00+00:00", "division": None, "employment_status": "Permanent"}
 
 

@@ -6,7 +6,8 @@
       "adapter": "vpd_civilian",
       "url": "https://vpd.ca/join-us/civilian-careers/",
       "enabled": true,
-      "default_location": "Vancouver, BC"
+      "default_location": "Vancouver, BC",
+      "official_domain": "vpd.ca"
     },
     {
       "id": "edmonton",
@@ -15,7 +16,8 @@
       "url": "https://recruitment.edmonton.ca/search-results",
       "sitemap_url": "https://recruitment.edmonton.ca/sitemap.xml",
       "enabled": true,
-      "default_location": "Edmonton, AB"
+      "default_location": "Edmonton, AB",
+      "official_domain": "edmonton.ca"
     },
     {
       "id": "alberta",
@@ -24,7 +26,8 @@
       "url": "https://jobpostings.alberta.ca/search/",
       "enabled": true,
       "default_location": "Alberta",
-      "refresh_hours": 24
+      "refresh_hours": 24,
+      "official_domain": "alberta.ca"
     },
     {
       "id": "calgary",
@@ -33,7 +36,8 @@
       "url": "https://www.calgary.ca/careers.html",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 24
+      "refresh_hours": 24,
+      "official_domain": "calgary.ca"
     },
     {
       "id": "bissell",
@@ -42,7 +46,8 @@
       "url": "https://bissellcentre.org/careers/",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 24
+      "refresh_hours": 24,
+      "official_domain": "bissellcentre.org"
     },
     {
       "id": "strathcona",
@@ -52,7 +57,8 @@
       "enabled": true,
       "default_location": "Sherwood Park, AB",
       "refresh_hours": 24,
-      "crawl_delay": 4
+      "crawl_delay": 4,
+      "official_domain": "strathcona.ca"
     },
     {
       "id": "beaumont",
@@ -61,7 +67,8 @@
       "url": "https://cityofbeaumont.applytojob.com/apply",
       "enabled": true,
       "default_location": "Beaumont, AB",
-      "refresh_hours": 24
+      "refresh_hours": 24,
+      "official_domain": "beaumont.ab.ca"
     },
     {
       "id": "grandeprairie",
@@ -70,7 +77,8 @@
       "url": "https://cityofgp.com/city-government/working-city/job-postings",
       "enabled": true,
       "default_location": "Grande Prairie, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "official_domain": "cityofgp.com"
     },
     {
       "id": "cfseu",
@@ -80,7 +88,8 @@
       "category_id": 764,
       "enabled": true,
       "default_location": "Surrey, BC",
-      "refresh_hours": 24
+      "refresh_hours": 24,
+      "official_domain": "cfseu.bc.ca"
     },
     {
       "id": "assembly",
@@ -89,7 +98,8 @@
       "url": "https://www.assembly.ab.ca/about/careers/current-opportunities",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 24
+      "refresh_hours": 24,
+      "official_domain": "assembly.ab.ca"
     },
     {
       "id": "ahs",
@@ -101,7 +111,8 @@
       "refresh_hours": 168,
       "max_pages_per_run": 150,
       "browser_identity": true,
-      "browser_identity_note": "The site refuses the collector's honest robot name (HTTP 403), so it is read with an ordinary browser's name (owner's decision, 2026-12-15). robots.txt is still honoured."
+      "browser_identity_note": "The site refuses the collector's honest robot name (HTTP 403), so it is read with an ordinary browser's name (owner's decision, 2026-12-15). robots.txt is still honoured.",
+      "official_domain": "albertahealthservices.ca"
     },
     {
       "id": "camh",
@@ -113,7 +124,8 @@
       "site_name": "CAMH",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 72
+      "refresh_hours": 72,
+      "official_domain": "camh.ca"
     },
     {
       "id": "gcjobs",
@@ -123,7 +135,9 @@
       "enabled": true,
       "default_location": "Canada",
       "refresh_hours": 168,
-      "max_pages_per_run": 100
+      "max_pages_per_run": 100,
+      "links_vetted_by_source": true,
+      "official_domain": "canada.ca"
     }
   ]
 }
