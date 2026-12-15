@@ -1,0 +1,154 @@
+"""SAP SuccessFactors careers sites (the "Career Site Builder" kind): City of Toronto, Mississauga, Kitchener, London,
+Richmond Hill, Halton, Wood Buffalo, Canada Post, Rogers, Hydro One, University of Toronto, NorQuest, ...
+
+These sites all share one layout (the Government of Alberta's site is one too, with its own reader):
+ * the job list: <base>/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow=<n>, plain HTML, 25 (sometimes
+   10 or 50) jobs a page: rows "tr.data-row" with "a.jobTitle-link", ".jobLocation" and ".jobDate", and the total in
+   ".paginationLabel" ("Results 1 - 25 of 137");
+ * one job: <base>/job/<slug>/<number>/ with the title (#job-title, [itemprop=title] or h1), the posting text
+   (.jobdescription or [itemprop=description]), the location (.jobGeoLocation) and the posting date (#job-date).
+   A closing date is read from the posting text when the employer writes one ("Closing Date: January 9, 2027").
+sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). Only /search/ and
+/job/ pages are requested. No HTTP happens in the parse functions."""
+import re
+import time
+from datetime import datetime
+from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
+
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from ..htmltext import html_to_text
+from ..urls import absolute, canonical
+from . import listed_jobs
+from .listed_jobs import ParseError
+
+JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})/?$")
+MAX_LIST_PAGES = 80
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
+                     r"date de fermeture|date limite)\s*[:\-]?\s*(?:[A-Za-z]+day,?\s*)?([A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|"
+                     r"\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}\.?,?\s+\d{4})", re.I)
+
+
+def _t(el):
+    return " ".join(el.get_text(" ").split()) if el else None
+
+
+def parse_date(s):
+    """'January 9, 2027', 'Jan 9, 2027', '9 January 2027', '2027-01-09' -> '2027-01-09'; anything else -> None."""
+    if not s:
+        return None
+    s = s.strip().replace(".", "")
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        return s
+    m = re.fullmatch(r"([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})", s) or None
+    if m:
+        mon, day, year = m.group(1), m.group(2), m.group(3)
+    else:
+        m = re.fullmatch(r"(\d{1,2})\s+([A-Za-z]{3,9}),?\s+(\d{4})", s)
+        if not m:
+            return None
+        day, mon, year = m.groups()
+    n = MONTHS.get(mon[:3].lower())
+    if not n:
+        return None
+    try:
+        return datetime(int(year), n, int(day)).date().isoformat()
+    except ValueError:
+        return None
+
+
+def search_url(base: str, startrow: int) -> str:
+    return f"{base.rstrip('/')}/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow={startrow}"
+
+
+def parse_listing(html: str, page_url: str) -> tuple:
+    """(rows, total the site states)."""
+    soup = BeautifulSoup(html, "html.parser")
+    host = urlsplit(page_url).hostname
+    rows = []
+    for tr in soup.select("tr.data-row") or soup.select("li.job-tile, div.job-tile"):
+        a = tr.select_one("a.jobTitle-link[href]") or tr.select_one("a[href*='/job/']")
+        if not a:
+            continue
+        url = canonical(absolute(page_url, a["href"]))
+        m = JOB_PATH.search(urlsplit(url).path)
+        if not m or urlsplit(url).hostname != host:
+            continue
+        rows.append({"url": url, "job_id": m.group(1), "title": _t(a),
+                     "location": _t(tr.select_one(".jobLocation")), "posted_date": None})
+    total = None
+    label = soup.select_one(".paginationLabel")
+    if label:
+        m = re.search(r"(\d[\d,]*)\D+(\d[\d,]*)\D+(?:of|de|sur)\D+(\d[\d,]*)", _t(label))
+        if m:
+            total = int(m.group(3).replace(",", ""))
+    if not rows and total is None and not soup.select_one("#searchresults, .searchResults, #job-table"):
+        raise ParseError("this doesn't look like a SuccessFactors job list: the site layout may have changed")
+    return rows, total
+
+
+def parse_job_page(html: str, url: str) -> dict:
+    soup = BeautifulSoup(html, "html.parser")
+    desc = soup.select_one(".jobdescription") or soup.select_one("[itemprop=description]")
+    h1 = soup.select_one("#job-title") or soup.select_one("[itemprop=title]") or soup.select_one("h1")
+    if desc is None or not _t(h1):
+        raise ParseError("job details not found in the page: the site layout may have changed")
+    text = html_to_text(str(desc))
+    m = CLOSING.search(text)
+    closing_text = m.group(0).strip() if m else None
+    meta = {x.get("itemprop"): x.get("content") for x in soup.select("meta[itemprop]") if x.get("content")}
+    posted = _t(soup.select_one("#job-date")) or meta.get("datePosted")
+    return {
+        "title": _t(h1),
+        "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")),
+        "posted_date": parse_date(re.sub(r"^Date:?\s*", "", posted or "", flags=re.I)) if posted else None,
+        "closing_date": parse_date(m.group(1)) if m else None,
+        "closing_date_text": closing_text,
+        "text": text[:listed_jobs.MAX_CHARS] or None,
+    }
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
+                 limit=None, delay=1.0):
+    from ..run import RunResult
+    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 0))))
+    base = source["url"]
+    rows, seen, total, complete, sha, step = [], set(), None, True, None, 25
+    startrow = 0
+    for n in range(MAX_LIST_PAGES):
+        url = search_url(base, startrow)
+        try:
+            page = get(url, expect="html")
+            got, stated = parse_listing(page.body.decode("utf-8", errors="replace"), page.final_url or url)
+        except (FetchError, ParseError) as e:
+            if n == 0:
+                kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
+                return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+            complete = False
+            break
+        sha = sha or page.sha256
+        total = total if total is not None else stated
+        if n == 0 and got:
+            step = len(got)              # the site's own page size (10, 25 or 50)
+        new = [r for r in got if r["url"] not in seen]
+        seen.update(r["url"] for r in new)
+        rows.extend(new)
+        startrow += step
+        if not new or (total is not None and len(rows) >= total) or (limit and len(rows) >= limit):
+            break
+    else:
+        complete = False
+    if not rows:
+        return RunResult("no_postings_found", "The job list loaded but held no jobs. Not treating that as 'all closed'. "
+                                              "Saved postings were kept unchanged.")
+    if total and len(rows) < total * 0.95:
+        complete = False
+
+    def read(row):
+        page = get(row["url"], expect="html")
+        return parse_job_page(page.body.decode("utf-8", errors="replace"), row["url"])
+
+    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

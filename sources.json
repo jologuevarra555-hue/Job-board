@@ -432,6 +432,204 @@
       "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
+    },
+    {
+      "id": "aglc",
+      "company": "AGLC",
+      "adapter": "sf_rmk",
+      "url": "https://careers.aglc.ca",
+      "official_domain": "aglc.ca",
+      "found_on": "https://careers.aglc.ca",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "canadapost",
+      "company": "Canada Post",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.canadapost.ca",
+      "official_domain": "canadapost.ca",
+      "found_on": "https://jobs.canadapost.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "kitchener",
+      "company": "City of Kitchener",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.kitchener.ca",
+      "official_domain": "kitchener.ca",
+      "found_on": "https://jobs.kitchener.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "london",
+      "company": "City of London",
+      "adapter": "sf_rmk",
+      "url": "https://careers.london.ca",
+      "official_domain": "london.ca",
+      "found_on": "https://careers.london.ca/search/?createNewAlert=false&amp;q=&amp;optionsFacetsDD_shifttype=",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mississauga",
+      "company": "City of Mississauga",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.mississauga.ca",
+      "official_domain": "mississauga.ca",
+      "found_on": "https://jobs.mississauga.ca/?locale=en_US",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ottawa",
+      "company": "City of Ottawa",
+      "adapter": "sf_rmk",
+      "url": "https://jobs-emplois.ottawa.ca",
+      "official_domain": "ottawa.ca",
+      "found_on": "https://jobs-emplois.ottawa.ca/city-jobs?locale=en_GB",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "richmondhill",
+      "company": "City of Richmond Hill",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.richmondhill.ca",
+      "official_domain": "richmondhill.ca",
+      "found_on": "https://jobs.richmondhill.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "toronto",
+      "company": "City of Toronto",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.toronto.ca/jobsatcity",
+      "official_domain": "toronto.ca",
+      "found_on": "https://jobs.toronto.ca/jobsatcity/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "deloitte",
+      "company": "Deloitte Canada",
+      "adapter": "sf_rmk",
+      "url": "https://careers.deloitte.ca",
+      "official_domain": "deloitte.ca",
+      "found_on": "https://careers.deloitte.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "hydroone",
+      "company": "Hydro One",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.hydroone.com",
+      "official_domain": "hydroone.com",
+      "found_on": "https://jobs.hydroone.com/search",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "hydroquebec",
+      "company": "Hydro-Québec",
+      "adapter": "sf_rmk",
+      "url": "https://emploi.hydroquebec.com",
+      "official_domain": "hydroquebec.com",
+      "found_on": "https://emploi.hydroquebec.com/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "norquest",
+      "company": "NorQuest College",
+      "adapter": "sf_rmk",
+      "url": "https://careers.norquest.ca",
+      "official_domain": "norquest.ca",
+      "found_on": "https://careers.norquest.ca/search/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "purolator",
+      "company": "Purolator",
+      "adapter": "sf_rmk",
+      "url": "https://careers.purolator.com",
+      "official_domain": "purolator.com",
+      "found_on": "https://careers.purolator.com/?locale=en_US",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "halton",
+      "company": "Regional Municipality of Halton",
+      "adapter": "sf_rmk",
+      "url": "https://careers.halton.ca",
+      "official_domain": "halton.ca",
+      "found_on": "https://careers.halton.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "rmwb",
+      "company": "Regional Municipality of Wood Buffalo",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.rmwb.ca",
+      "official_domain": "rmwb.ca",
+      "found_on": "https://jobs.rmwb.ca/search/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "rogers",
+      "company": "Rogers",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.rogers.com",
+      "official_domain": "rogers.com",
+      "found_on": "https://jobs.rogers.com/?utm_source=Rogerscorporate&utm_campaign=corpfooter",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "uoguelph",
+      "company": "University of Guelph",
+      "adapter": "sf_rmk",
+      "url": "https://careers.uoguelph.ca",
+      "official_domain": "uoguelph.ca",
+      "found_on": "https://careers.uoguelph.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "utoronto",
+      "company": "University of Toronto",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.utoronto.ca",
+      "official_domain": "utoronto.ca",
+      "found_on": "https://jobs.utoronto.ca/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
     }
   ]
 }
