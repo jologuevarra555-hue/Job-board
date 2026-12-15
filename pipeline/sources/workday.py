@@ -16,7 +16,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
 from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
@@ -29,7 +29,7 @@ def api_base(source):
     return f"https://{source['host']}/wday/cxs/{source['tenant']}/{source['site']}"
 
 
-def post_json(url, payload, *, timeout=30, retries=2, backoff=2.0) -> Fetched:
+def post_json(url, payload, *, timeout=30, retries=3, backoff=2.0) -> Fetched:
     body = json.dumps(payload).encode()
     for attempt in range(retries + 1):
         try:
@@ -41,7 +41,7 @@ def post_json(url, payload, *, timeout=30, retries=2, backoff=2.0) -> Fetched:
                                hashlib.sha256(data).hexdigest(), utcnow())
         except HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(backoff * (attempt + 1))
+                time.sleep(wait_after(e, backoff, attempt))
                 continue
             raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
         except (URLError, TimeoutError, ConnectionError) as e:
@@ -109,6 +109,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     from ..run import RunResult
     base = api_base(source)
     page_url = lambda path: f"https://{source['host']}/{source['site']}{path}"   # noqa: E731
+    delay = max(delay, float(source.get("crawl_delay", 2)))      # Workday is shared by many employers: go gently
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay)
     try:
         if not robots_fn(base + "/jobs"):
@@ -143,6 +144,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         complete = False
 
     def read(row):
-        return parse_detail(get(base + row["path"], retries=1).body)
+        return parse_detail(get(base + row["path"], retries=3).body)
 
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

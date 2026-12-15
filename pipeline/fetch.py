@@ -37,6 +37,17 @@ class Fetched:
     fetched_at: str
 
 
+def wait_after(e, backoff, attempt) -> float:
+    """Seconds to wait before trying again: the site's Retry-After (up to 2 minutes), 15 s, 30 s, ... after "too many
+    requests" (HTTP 429), else the usual short backoff."""
+    if e.code == 429:
+        try:
+            return min(120.0, float(e.headers.get("Retry-After")))
+        except (TypeError, ValueError, AttributeError):
+            return 15.0 * (attempt + 1)
+    return backoff * (attempt + 1)
+
+
 def utcnow() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -59,7 +70,7 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
                               hashlib.sha256(body).hexdigest(), utcnow())
         except HTTPError as e:
             if e.code in RETRY_STATUS and attempt < retries:
-                time.sleep(backoff * (attempt + 1))
+                time.sleep(wait_after(e, backoff, attempt))
                 continue
             raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
         except (URLError, TimeoutError, ConnectionError) as e:
@@ -105,7 +116,7 @@ def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     if key not in _robots_cache:
         parser = urllib.robotparser.RobotFileParser()
         try:
-            got = fetch_fn(root + "/robots.txt", retries=1)
+            got = fetch_fn(root + "/robots.txt", retries=3)
             parser.parse(got.body.decode("utf-8", errors="replace").splitlines())
         except FetchError as e:
             if e.status in (404, 410):

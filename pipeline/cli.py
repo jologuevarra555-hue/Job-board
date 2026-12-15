@@ -52,6 +52,14 @@ def _one_line(text, limit=300) -> str:
     return t if len(t) <= limit else t[:limit - 1] + "…"
 
 
+def lane(source) -> str:
+    """Which sources share a server: "lane" in sources.json, Workday's cluster (wd3, wd10, ...), else the source alone."""
+    if source.get("lane"):
+        return source["lane"]
+    m = re.search(r"\.(wd\d+)\.myworkday", source.get("host") or source.get("url") or "")
+    return f"workday-{m.group(1)}" if m else source["id"]
+
+
 def fetch_enabled(root, *, run=None, delay=1.0, say=print):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
@@ -77,8 +85,16 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print):
 
     # Several employers at a time (each still waits between its own requests, so no site is read faster than
     # before). Every source writes only its own data/raw/<id>/ folder. The summary keeps sources.json's order.
+    # Sources on one shared server (several employers on Workday's wd3, for example) form one lane and are read one
+    # after another, so that server is never asked for several employers at once (it answers HTTP 429 otherwise).
+    lanes = {}
+    for s in sources:
+        lanes.setdefault(lane(s), []).append(s)
     with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "6")))) as pool:
-        rows = list(pool.map(one, sources))
+        done = {}
+        for part in pool.map(lambda ss: [(x["id"], one(x)) for x in ss], lanes.values()):
+            done.update(part)
+    rows = [done[s["id"]] for s in sources]
     for _, _, outcome, _ in rows:
         if outcome != "paused":
             any_ok, any_failed = any_ok or outcome == "success", any_failed or outcome == "failure"

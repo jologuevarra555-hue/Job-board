@@ -217,3 +217,11 @@ class Workflow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Lanes(unittest.TestCase):
+    def test_workday_clusters_share_a_lane(self):
+        self.assertEqual(cli.lane({"id": "td", "host": "td.wd3.myworkdayjobs.com"}), "workday-wd3")
+        self.assertEqual(cli.lane({"id": "cibc", "url": "https://cibc.wd3.myworkdayjobs.com/search"}), "workday-wd3")
+        self.assertEqual(cli.lane({"id": "nait", "host": "nait.wd10.myworkdayjobs.com"}), "workday-wd10")
+        self.assertEqual(cli.lane({"id": "edmonton", "url": "https://recruitment.edmonton.ca/"}), "edmonton")
