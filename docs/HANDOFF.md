@@ -6,7 +6,7 @@ what is still open, so a new chat can pick up without the old conversation.
 ## Moved to a public repository (2026-12-15)
 - This repository, `job-board`, is a fresh public copy of the private `Job-finder` (made public for unlimited free
   Actions minutes). It starts with one save so the owner's personal email in the old history is not published.
-  The old history stays in the private `Job-finder`, which is kept as a backup with its workflows turned off.
+  The old history stays in the private `Job-finder`, which is kept as a backup with all its workflows turned off (done 2026-12-15).
 - Public means anyone can read the code, `data/` and the Actions logs. Never commit anything personal (see `CLAUDE.md`).
 
 ## What Job Finder is now
@@ -37,7 +37,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | GC Jobs (Government of Canada) | `gc_jobs` | working: 461 jobs listed; 100 postings read per run, so full text for all needs ~4 more daily runs. Postings advertised on department sites are followed there (Firecrawl only if a page needs a browser). |
 | CAMH | `camh_oracle` | working: 48 jobs, full text (Oracle's public job data) |
 | Legislative Assembly of Alberta | `assembly_ab` | working; no openings on 2026-12-14, so a real job link has never been seen |
-| CFSEU-BC | `cfseu_wordpress` | failed on GitHub 2026-12-15 (its data feed answered GitHub with something else). Fallback to the ordinary pages added in Version 14: **check the next Collect jobs run.** |
+| CFSEU-BC | `cfseu_wordpress` | working: the ordinary-pages fallback read 2 jobs on the first run in `job-board` (2026-12-15). |
 | Alberta Health Services | `ahs_careers` | reader built and tested on saved pages, **paused** (`"enabled": false`): the site answers HTTP 403 to the collector's honest program name. Owner decision pending. ~1,160 jobs. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
