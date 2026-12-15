@@ -166,6 +166,28 @@ def find(c: dict) -> dict:
     return result
 
 
+def dump_pages(listfile: Path):
+    """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
+    written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. Run with only = dump."""
+    import base64
+    import gzip
+    for url in [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]:
+        try:
+            if not robots_allows(url):
+                print(f"DUMP-SKIP {url} robots.txt does not allow it", file=sys.stderr)
+                continue
+            page = fetch(url, timeout=30, retries=1)
+        except FetchError as e:
+            print(f"DUMP-SKIP {url} {e}", file=sys.stderr)
+            continue
+        blob = base64.b64encode(gzip.compress(page.body)).decode()
+        print(f"DUMP-BEGIN {url} {page.final_url}", file=sys.stderr)
+        for i in range(0, len(blob), 4000):
+            print("DUMP " + blob[i:i + 4000], file=sys.stderr)
+        print("DUMP-END", file=sys.stderr)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("candidates")
@@ -173,6 +195,8 @@ def main(argv=None):
     ap.add_argument("--summary")
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args(argv)
+    if a.only == ["dump"]:
+        return dump_pages(Path(a.candidates).parent / "dump_urls.txt")
     cands = json.loads(Path(a.candidates).read_text(encoding="utf-8"))["candidates"]
     if a.only:
         cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]
