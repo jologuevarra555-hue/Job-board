@@ -1,0 +1,46 @@
+name: Find job sites
+
+# Looks up each employer in discover/candidates.json, starting only from its official website, and reports which
+# careers site and hiring system it uses (scripts/find_sites.py). Read-only: it changes nothing in the repository.
+# The report is in the run summary and in the "found-sites" download.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these employers (names or domains, separated by commas; leave empty for all)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      # The input is passed as an environment variable, never pasted into the script.
+      - name: Find the careers sites
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=()
+          if [ -n "$ONLY" ]; then IFS=',' read -ra parts <<< "$ONLY"; args=(--only); for p in "${parts[@]}"; do args+=("$(echo "$p" | xargs)"); done; fi
+          python scripts/find_sites.py discover/candidates.json "$RUNNER_TEMP/found.json" --summary "$GITHUB_STEP_SUMMARY" "${args[@]}" > /dev/null
+
+      - name: Save the report
+        uses: actions/upload-artifact@v7
+        with:
+          name: found-sites
+          path: ${{ runner.temp }}/found.json
