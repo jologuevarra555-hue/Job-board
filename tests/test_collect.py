@@ -52,7 +52,7 @@ class FetchEnabled(unittest.TestCase):
 
     def test_paused_sources_are_skipped_and_others_all_run(self):
         rows, any_ok, any_failed = self.run_with({"a": "ok", "c": "fetch_failed", "d": RuntimeError("collector broke")})
-        self.assertEqual(self.called, ["a", "c", "d"])                         # b is paused; a crash in d still ran it
+        self.assertEqual(sorted(self.called), ["a", "c", "d"])                         # b is paused; a crash in d still ran it
         self.assertEqual([(r[0], r[2]) for r in rows], [("a", "success"), ("b", "paused"), ("c", "failure"), ("d", "failure")])
         self.assertTrue(any_ok and any_failed)
         self.assertIn("RuntimeError: collector broke", rows[3][3])
@@ -60,7 +60,7 @@ class FetchEnabled(unittest.TestCase):
 
     def test_a_crash_in_one_source_does_not_stop_the_next(self):
         rows, any_ok, any_failed = self.run_with({"a": RuntimeError("x"), "c": "ok", "d": "ok"})
-        self.assertEqual(self.called, ["a", "c", "d"])
+        self.assertEqual(sorted(self.called), ["a", "c", "d"])
         self.assertTrue(any_ok and any_failed)
 
     def test_all_paused_or_failed(self):
@@ -145,7 +145,7 @@ class ReviewFindings(unittest.TestCase):
             return RunResult("ok", "fine")
         with redirect_stderr(io.StringIO()):
             rows, any_ok, any_failed = cli.fetch_enabled(self.root, run=fake, say=lambda *a, **k: None)
-        self.assertEqual(called, ["a", "c", "d"])
+        self.assertEqual(sorted(called), ["a", "c", "d"])      # several sources run at once
         self.assertTrue(any_ok and any_failed)
 
     def test_the_failed_list_reaches_the_script_only_as_data(self):

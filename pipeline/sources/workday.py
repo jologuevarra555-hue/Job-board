@@ -1,0 +1,148 @@
+"""Workday careers sites (<tenant>.wd<N>.myworkdayjobs.com/<site>): TD, CIBC, Canadian Tire, Enbridge, NAIT, McGill, ...
+
+A Workday careers page is built in the browser from Workday's public job data, which this reads directly, read-only, the
+same requests the page makes:
+ * the job list: POST https://<host>/wday/cxs/<tenant>/<site>/jobs  {"limit": 20, "offset": n, "searchText": ""}
+   -> {"total": 123, "jobPostings": [{"title", "externalPath": "/job/<place>/<slug>_<req id>", "locationsText", ...}]}
+ * one job: GET https://<host>/wday/cxs/<tenant>/<site><externalPath>
+   -> {"jobPostingInfo": {"title", "jobDescription" (HTML), "location", "timeType", "startDate", "endDate", ...}}
+The job's own page is https://<host>/<site><externalPath>. sources.json gives "host", "tenant" and "site" (the parts of
+the careers address the employer's own website links to). Nothing is applied to and nothing is signed in to.
+robots.txt is honoured for every address. No HTTP happens in the parse functions."""
+import hashlib
+import json
+import re
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..htmltext import html_to_text
+from . import listed_jobs
+from .listed_jobs import ParseError
+
+PAGE = 20                 # Workday answers at most 20 jobs per request
+MAX_JOBS = 5000
+
+
+def api_base(source):
+    return f"https://{source['host']}/wday/cxs/{source['tenant']}/{source['site']}"
+
+
+def post_json(url, payload, *, timeout=30, retries=2, backoff=2.0) -> Fetched:
+    body = json.dumps(payload).encode()
+    for attempt in range(retries + 1):
+        try:
+            req = Request(url, data=body, method="POST",
+                          headers={"User-Agent": UA, "Content-Type": "application/json", "Accept": "application/json"})
+            with urlopen(req, timeout=timeout) as r:
+                data = r.read(5_000_001)
+                return Fetched(url, r.geturl(), r.status, r.headers.get_content_type(), data,
+                               hashlib.sha256(data).hexdigest(), utcnow())
+        except HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(backoff * (attempt + 1))
+                continue
+            raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
+        except (URLError, TimeoutError, ConnectionError) as e:
+            if attempt < retries:
+                time.sleep(backoff * (attempt + 1))
+                continue
+            raise FetchError(f"{url}: {e}") from e
+    raise FetchError(f"{url}: gave up")  # pragma: no cover
+
+
+def _s(v):
+    v = " ".join(str(v).split()) if v not in (None, "") else ""
+    return v or None
+
+
+def _json(body: bytes, what: str) -> dict:
+    try:
+        d = json.loads(body.decode("utf-8", errors="replace"))
+        if not isinstance(d, dict):
+            raise TypeError("not an object")
+        return d
+    except (ValueError, TypeError) as e:
+        raise ParseError(f"the Workday {what} is not readable data ({e}): Workday's format may have changed") from e
+
+
+def parse_list(body: bytes, page_url) -> tuple:
+    """(rows, total jobs the site states)."""
+    d = _json(body, "job list")
+    if "jobPostings" not in d:
+        raise ParseError("the Workday job list has no jobPostings: Workday's format may have changed")
+    rows = []
+    for j in d.get("jobPostings") or []:
+        path, title = _s(j.get("externalPath")), _s(j.get("title"))
+        if not path or not title or not path.startswith("/"):
+            continue
+        req = next((b for b in j.get("bulletFields") or [] if isinstance(b, str)), None)
+        rows.append({"url": page_url(path), "job_id": _s(req) or path.rsplit("_", 1)[-1], "path": path, "title": title,
+                     "location": _s(j.get("locationsText"))})
+    return rows, d.get("total")
+
+
+def parse_detail(body: bytes) -> dict:
+    d = _json(body, "job details").get("jobPostingInfo")
+    if not isinstance(d, dict):
+        raise ParseError("Workday answered with no details for this job (it may have just closed)")
+    end = (_s(d.get("endDate")) or "")[:10] or None
+    locs = [_s(d.get("location"))] + [_s(x) for x in d.get("additionalLocations") or []]
+    locs = [x for x in locs if x]
+    info = [f"{k}: {v}" for k, v in (("Job type", _s(d.get("timeType"))), ("Workplace", _s(d.get("remoteType"))),
+                                     ("Requisition", _s(d.get("jobReqId")))) if v]
+    text = html_to_text(d.get("jobDescription") or "")
+    return {
+        "title": _s(d.get("title")),
+        "employment_status": _s(d.get("timeType")),
+        "location": "; ".join(locs) or None,
+        "posted_date": (_s(d.get("startDate")) or "")[:10] or None,
+        "closing_date": end,
+        "closing_date_text": f"Posting ends {end}" if end else None,
+        "text": "\n".join(info + ([text] if text else [])) or None,
+    }
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
+                 limit=None, delay=1.0, post_fn=post_json):
+    from ..run import RunResult
+    base = api_base(source)
+    page_url = lambda path: f"https://{source['host']}/{source['site']}{path}"   # noqa: E731
+    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay)
+    try:
+        if not robots_fn(base + "/jobs"):
+            return RunResult("blocked_by_robots", f"robots.txt does not allow reading {base}/jobs")
+    except FetchError as e:
+        return RunResult("fetch_failed", f"{e}. Saved postings were kept unchanged.")
+    rows, seen, total, complete, sha = [], set(), None, True, None
+    for offset in range(0, MAX_JOBS, PAGE):
+        try:
+            if offset:
+                sleep(delay)
+            got = post_fn(base + "/jobs", {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": ""})
+            page, stated = parse_list(got.body, page_url)
+        except (FetchError, ParseError) as e:
+            if offset == 0:
+                kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
+                return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+            complete = False
+            break
+        sha = sha or got.sha256
+        if stated:                       # Workday states the total on the first page only
+            total = stated if total is None else total
+        new = [r for r in page if r["url"] not in seen]
+        seen.update(r["url"] for r in new)
+        rows.extend(new)
+        if len(page) < PAGE or not new or (total is not None and len(rows) >= total) or (limit and len(rows) >= limit):
+            break
+    if not rows:
+        return RunResult("no_postings_found", "The Workday job list answered with no jobs. Not treating that as 'all "
+                                              "closed'. Saved postings were kept unchanged.")
+    if total and len(rows) < total * 0.95:
+        complete = False
+
+    def read(row):
+        return parse_detail(get(base + row["path"], retries=1).body)
+
+    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

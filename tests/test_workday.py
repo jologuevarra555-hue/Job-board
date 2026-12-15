@@ -1,0 +1,76 @@
+"""pipeline/sources/workday.py: Workday's public job data (shape as Workday's careers pages receive it)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from pipeline.fetch import Fetched
+from pipeline.sources import workday
+from pipeline.sources.listed_jobs import ParseError
+
+SRC = {"id": "td", "company": "TD Bank", "adapter": "workday", "host": "td.wd3.myworkdayjobs.com", "tenant": "td",
+       "site": "TD_Bank_Careers", "official_domain": "td.com", "url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers"}
+LIST = {"total": 3, "jobPostings": [
+    {"title": "Personal Banking Associate", "externalPath": "/job/Edmonton-AB/Personal-Banking-Associate_R1001",
+     "locationsText": "Edmonton, Alberta", "postedOn": "Posted Today", "bulletFields": ["R1001"]},
+    {"title": "Analyst", "externalPath": "/job/Toronto-ON/Analyst_R1002", "locationsText": "2 Locations",
+     "bulletFields": ["R1002"]},
+    {"title": "", "externalPath": "/job/x_R1"}]}
+DETAIL = {"jobPostingInfo": {"title": "Personal Banking Associate", "jobDescription": "<p>Help <b>customers</b>.</p>",
+                             "location": "Edmonton, Alberta", "additionalLocations": ["Calgary, Alberta"],
+                             "timeType": "Full time", "startDate": "2026-12-10", "endDate": "2026-12-31",
+                             "jobReqId": "R1001"}}
+
+
+def fetched(obj, url="u"):
+    b = json.dumps(obj).encode()
+    return Fetched(url, url, 200, "application/json", b, "sha", "2026-12-15T00:00:00+00:00")
+
+
+class Workday(unittest.TestCase):
+    def test_list(self):
+        rows, total = workday.parse_list(json.dumps(LIST).encode(), lambda p: "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers" + p)
+        self.assertEqual(total, 3)
+        self.assertEqual([r["job_id"] for r in rows], ["R1001", "R1002"])
+        self.assertTrue(rows[0]["url"].endswith("/TD_Bank_Careers/job/Edmonton-AB/Personal-Banking-Associate_R1001"))
+
+    def test_detail(self):
+        d = workday.parse_detail(json.dumps(DETAIL).encode())
+        self.assertEqual(d["closing_date"], "2026-12-31")
+        self.assertEqual(d["location"], "Edmonton, Alberta; Calgary, Alberta")
+        self.assertIn("Help customers.", d["text"])
+        self.assertIn("Job type: Full time", d["text"])
+
+    def test_changed_format_is_a_parse_error(self):
+        with self.assertRaises(ParseError):
+            workday.parse_list(b'{"something": []}', str)
+        with self.assertRaises(ParseError):
+            workday.parse_detail(b"<html>")
+
+    def test_fetch_source_end_to_end(self):
+        posts, gets = [], []
+
+        def post(url, payload):
+            posts.append((url, payload["offset"]))
+            return fetched(LIST if payload["offset"] == 0 else {"total": 0, "jobPostings": []})
+
+        def get(url, **kw):
+            gets.append(url)
+            return fetched(DETAIL, url)
+        with tempfile.TemporaryDirectory() as tmp:
+            r = workday.fetch_source(SRC, tmp, fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None,
+                                     post_fn=post)
+            self.assertEqual(r.status, "ok", r.message)
+            saved = json.loads((Path(tmp) / "raw" / "td" / "postings.json").read_text())
+        self.assertEqual(posts[0], ("https://td.wd3.myworkdayjobs.com/wday/cxs/td/TD_Bank_Careers/jobs", 0))
+        self.assertTrue(all(u.startswith("https://td.wd3.myworkdayjobs.com/wday/cxs/td/TD_Bank_Careers/job/") for u in gets))
+        self.assertEqual(len(saved["postings"]), 2)
+
+    def test_robots_refusal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = workday.fetch_source(SRC, tmp, robots_fn=lambda u: False, post_fn=None)
+        self.assertEqual(r.status, "blocked_by_robots")
+
+
+if __name__ == "__main__":
+    unittest.main()

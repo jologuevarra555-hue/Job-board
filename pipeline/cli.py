@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -57,23 +58,30 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print):
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
     outcome is success, failure or paused."""
     rows, any_ok, any_failed = [], False, False
-    for s in load_sources(root).values():
+    sources = list(load_sources(root).values())
+
+    def one(s):
         name = s.get("company") or s["id"]
         if s.get("enabled", True) is False:
-            rows.append((s["id"], name, "paused", 'Paused ("enabled": false in sources.json): not collected. Its '
-                                                  "saved jobs are kept."))
             say(f"[paused] {s['id']}: not collected (\"enabled\": false). Its saved jobs are kept.", flush=True)
-            continue
+            return (s["id"], name, "paused", 'Paused ("enabled": false in sources.json): not collected. Its '
+                                             "saved jobs are kept.")
         try:
             r = (run or run_source)(s, Path(root) / "data", delay=delay)
             status, msg = r.status, r.message
         except (Exception, SystemExit) as e:      # a broken collector must not stop the other sources
             traceback.print_exc()
             status, msg = "crashed", f"{e.__class__.__name__}: {e}. Kept its saved postings unchanged."
-        ok = status == "ok"
-        any_ok, any_failed = any_ok or ok, any_failed or not ok
-        rows.append((s["id"], name, "success" if ok else "failure", f"[{status}] {msg}"))
         say(f"[{status}] {s['id']}: {msg}", flush=True)
+        return (s["id"], name, "success" if status == "ok" else "failure", f"[{status}] {msg}")
+
+    # Several employers at a time (each still waits between its own requests, so no site is read faster than
+    # before). Every source writes only its own data/raw/<id>/ folder. The summary keeps sources.json's order.
+    with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "6")))) as pool:
+        rows = list(pool.map(one, sources))
+    for _, _, outcome, _ in rows:
+        if outcome != "paused":
+            any_ok, any_failed = any_ok or outcome == "success", any_failed or outcome == "failure"
     return rows, any_ok, any_failed
 
 

@@ -135,7 +135,8 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
     return {
         "kind": "board", "made": datetime.now(ZoneInfo(DISPLAY_ZONE)).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
         "count": len(out), "with_text": sum(1 for x in out if x["description"]),
-        "sources": [{"id": s, "name": NAMES.get(s, s), "count": counts.get(s, 0)} for s in ids],
+        "sources": [{"id": s, "name": NAMES.get(s) or srcs.get(s, {}).get("company") or s, "count": counts.get(s, 0)}
+                    for s in ids],
         "locations": sorted({p for x in out for p in x["places"]}, key=lambda p: (p == VARIOUS, p)),
         "jobs": out,
         "hidden": hidden,
