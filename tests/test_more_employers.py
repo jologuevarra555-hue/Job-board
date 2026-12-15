@@ -91,9 +91,10 @@ class Ahs(unittest.TestCase):
         self.assertEqual(job["salary_text"], "$44.93 to $59.68 per hour")
         self.assertIn("Required Qualifications", job["text"])
 
-    def test_paused_with_a_reason(self):
-        self.assertIs(SOURCES["ahs"]["enabled"], False)
-        self.assertIn("403", SOURCES["ahs"]["paused_because"])
+    def test_read_as_a_browser_by_owner_decision(self):
+        self.assertIs(SOURCES["ahs"]["enabled"], True)
+        self.assertIs(SOURCES["ahs"]["browser_identity"], True)
+        self.assertIn("robots.txt is still honoured", SOURCES["ahs"]["browser_identity_note"])
 
 
 class Camh(unittest.TestCase):

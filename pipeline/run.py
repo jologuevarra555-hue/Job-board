@@ -28,6 +28,9 @@ class RunResult:
 def run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
                sleep=time.sleep, limit=None, delay=1.0) -> RunResult:
     adapter = ADAPTERS[source["adapter"]]
+    if source.get("browser_identity") and fetch_fn is default_fetch:
+        from .fetch import browser_fetch, browser_robots_allows
+        fetch_fn, robots_fn = browser_fetch, browser_robots_allows
     if hasattr(adapter, "fetch_source"):     # sources that are not "a page of PDF links" bring their own fetch step
         return adapter.fetch_source(source, out_root, fetch_fn=fetch_fn, robots_fn=robots_fn,
                                     sleep=sleep, limit=limit, delay=delay)

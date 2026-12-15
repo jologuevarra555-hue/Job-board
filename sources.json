@@ -96,11 +96,12 @@
       "company": "Alberta Health Services",
       "adapter": "ahs_careers",
       "url": "https://careers.albertahealthservices.ca/jobs/search/152196086",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Alberta",
       "refresh_hours": 168,
       "max_pages_per_run": 150,
-      "paused_because": "The AHS careers site refuses requests from Job Finder's collector (HTTP 403 for its honest robot name), so it is paused until the owner decides how to read it."
+      "browser_identity": true,
+      "browser_identity_note": "The site refuses the collector's honest robot name (HTTP 403), so it is read with an ordinary browser's name (owner's decision, 2026-12-15). robots.txt is still honoured."
     },
     {
       "id": "camh",

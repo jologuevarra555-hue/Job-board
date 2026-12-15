@@ -13,6 +13,10 @@ from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 AGENT = "job-pipeline"
 UA = f"{AGENT}/0.1 (personal job search; low volume)"
+# Sent only for sources with "browser_identity": true in sources.json (the owner's decision for AHS, 2026-12-15: its
+# site refuses the honest robot name above). robots.txt is still honoured, using its rules for every visitor ("*").
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/131.0.0.0 Safari/537.36")
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
@@ -37,12 +41,16 @@ def utcnow() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, backoff=2.0, opener=None) -> Fetched:
+def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, backoff=2.0, opener=None, ua=UA) -> Fetched:
     """expect: None, 'html' or 'pdf'. A mismatch is an error, not a silent success.
     opener: only for cookie_session(); everything else downloads without cookies, as before."""
     for attempt in range(retries + 1):
         try:
-            req = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            headers = {"User-Agent": ua, "Accept": "*/*"}
+            if ua != UA:
+                headers.update({"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                                "Accept-Language": "en-CA,en;q=0.9"})
+            req = Request(url, headers=headers)
             with (opener.open(req, timeout=timeout) if opener else urlopen(req, timeout=timeout)) as r:
                 body = r.read(max_bytes + 1)
                 if len(body) > max_bytes:
@@ -77,12 +85,24 @@ def cookie_session():
 _robots_cache: dict = {}
 
 
-def robots_allows(url, fetch_fn=fetch) -> bool:
+def browser_fetch(url, **kw):
+    """fetch() with an ordinary browser's name (sources with "browser_identity": true only)."""
+    kw.setdefault("ua", BROWSER_UA)
+    return fetch(url, **kw)
+
+
+def browser_robots_allows(url) -> bool:
+    """robots.txt read as a browser, checked against its rules for every visitor ("*")."""
+    return robots_allows(url, fetch_fn=browser_fetch, agent="*")
+
+
+def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     """True if robots.txt permits our agent. A missing robots.txt (404) means allowed.
     If robots.txt cannot be read for any other reason we raise, so nothing is fetched."""
     s = urlsplit(url)
     root = f"{s.scheme}://{s.netloc}"
-    if root not in _robots_cache:
+    key = (root, agent)
+    if key not in _robots_cache:
         parser = urllib.robotparser.RobotFileParser()
         try:
             got = fetch_fn(root + "/robots.txt", retries=1)
@@ -92,5 +112,5 @@ def robots_allows(url, fetch_fn=fetch) -> bool:
                 parser.parse([])
             else:
                 raise
-        _robots_cache[root] = parser
-    return _robots_cache[root].can_fetch(AGENT, url)
+        _robots_cache[key] = parser
+    return _robots_cache[key].can_fetch(agent, url)
