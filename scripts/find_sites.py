@@ -1,0 +1,199 @@
+"""Find each employer's real careers site, starting only from its official website.
+
+    python scripts/find_sites.py discover/candidates.json discover/found.json [--summary FILE] [--only NAME ...]
+
+For every employer in the candidates file (name + official domain), this opens the official home page, follows its
+careers / jobs / employment link (and a few common addresses such as /careers), and records which hiring system the
+careers site uses (Workday, SuccessFactors, Taleo, Oracle, Phenom, iCIMS, ...) with the address where it was found.
+
+Trust: a hiring system only counts when the employer's own website links to it (the "found_on" page is always on the
+official domain). The script never searches the web, so look-alike or scam sites can't get in this way.
+
+Polite: the honest robot name, robots.txt honoured, at most MAX_REQUESTS pages per employer, 12 employers at a time.
+Nothing is saved but the report."""
+import argparse
+import json
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pipeline.fetch import FetchError, fetch, robots_allows  # noqa: E402
+
+MAX_REQUESTS = 8
+URL = r"""[^\s"'<>\\)]*"""
+PLATFORMS = [   # (name, pattern over the page's HTML and address); the first match is reported with its address
+    ("workday", r"https?://[a-z0-9-]+\.wd\d+\.myworkday(?:jobs|site)\.com/" + URL),
+    ("successfactors", r"https?://[a-z0-9.-]*(?:successfactors\.(?:com|eu)|sapsf\.(?:com|eu))/" + URL),
+    ("successfactors_rmk", r"rmkcdn\.successfactors\.com"),
+    ("taleo", r"https?://[a-z0-9-]+\.taleo\.net/" + URL),
+    ("oracle_hcm", r"https?://[a-z0-9.-]+\.oraclecloud\.com/hcmUI/CandidateExperience" + URL),
+    ("phenom", r"phenompeople\.com|phenom-feeds"),
+    ("icims", r"https?://[a-z0-9-]+\.icims\.com" + URL),
+    ("peoplesoft", r"HRS_HRAM|/psc/[a-z0-9_]+/[A-Z]+/HRMS"),
+    ("njoyn", r"https?://[a-z0-9.-]*njoyn\.com" + URL),
+    ("dayforce", r"https?://[a-z0-9.-]*dayforcehcm\.com" + URL),
+    ("governmentjobs", r"https?://(?:www\.)?governmentjobs\.com/careers/" + URL),
+    ("ukg", r"https?://recruiting\d*\.ultipro\.(?:com|ca)/" + URL),
+    ("smartrecruiters", r"https?://(?:jobs|careers)\.smartrecruiters\.com/" + URL),
+    ("greenhouse", r"https?://(?:job-)?boards(?:-api)?\.greenhouse\.io/" + URL),
+    ("lever", r"https?://jobs\.lever\.co/" + URL),
+    ("ashby", r"https?://jobs\.ashbyhq\.com/" + URL),
+    ("bamboohr", r"https?://[a-z0-9-]+\.bamboohr\.com/(?:careers|jobs)" + URL),
+    ("workable", r"https?://apply\.workable\.com/" + URL),
+    ("jazzhr", r"https?://[a-z0-9-]+\.applytojob\.com" + URL),
+    ("adp", r"https?://workforcenow\.adp\.com/" + URL),
+    ("applytoeducation", r"https?://(?:www\.)?applytoeducation\.com" + URL),
+    ("cornerstone", r"https?://[a-z0-9-]+\.csod\.com/" + URL),
+    ("pageup", r"https?://[a-z0-9.-]*pageuppeople\.com/" + URL),
+    ("brassring", r"https?://[a-z0-9.-]*brassring\.com/" + URL),
+    ("jobvite", r"https?://jobs\.jobvite\.com/" + URL),
+    ("peopleadmin", r"https?://[a-z0-9.-]*peopleadmin\.(?:com|ca)" + URL),
+    ("recruitee", r"https?://[a-z0-9-]+\.recruitee\.com" + URL),
+    ("schema_jobposting", r'"@type"\s*:\s*"JobPosting"'),
+]
+CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work (?:with|for) us|join (?:our|the) team|"
+                          r"opportunit|recrut|hiring|vacanc|postings?", re.I)
+COMMON_PATHS = ("/careers", "/jobs", "/employment", "/careers/", "/en/careers", "/about/careers")
+LINK = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", re.I | re.S)
+
+
+def official(host: str, domain: str) -> bool:
+    host = host.lower().split(":")[0]
+    return host == domain or host.endswith("." + domain)
+
+
+def career_links(html: str, base: str, domain: str) -> list:
+    """Links that look like the careers section, best first. Off-site links are kept only for known hiring systems."""
+    out = []
+    for href, text in LINK.findall(html):
+        text = re.sub(r"<[^>]+>", " ", text)
+        if not (CAREER_WORDS.search(text) or CAREER_WORDS.search(href)):
+            continue
+        url = urljoin(base, href.strip())
+        if not url.startswith("https://") and not url.startswith("http://"):
+            continue
+        host = urlsplit(url).hostname or ""
+        on_site = official(host, domain)
+        known = any(re.match(p, url, re.I) for n, p in PLATFORMS if p.startswith("https?"))
+        if not (on_site or known):
+            continue
+        score = (3 if CAREER_WORDS.search(text) else 0) + (2 if re.search(r"career|job|employ", url, re.I) else 0) + \
+            (4 if known else 0)
+        out.append((score, url))
+    seen, ranked = set(), []
+    for _, url in sorted(out, key=lambda x: -x[0]):
+        if url not in seen:
+            seen.add(url)
+            ranked.append(url)
+    return ranked
+
+
+def detect(html: str, url: str) -> list:
+    found = []
+    for name, pat in PLATFORMS:
+        m = re.search(pat, url, re.I) or re.search(pat, html, re.I)
+        if m:
+            found.append({"platform": name, "evidence": m.group(0)[:300]})
+    return found
+
+
+def find(c: dict) -> dict:
+    domain = c["domain"].lower()
+    result = {**c, "status": "not_found", "careers_url": None, "platforms": [], "found_on": None, "pages": [],
+              "problems": []}
+    budget = [MAX_REQUESTS]
+
+    def get(url):
+        if budget[0] <= 0:
+            raise FetchError("request budget used up")
+        budget[0] -= 1
+        if not robots_allows(url):
+            raise FetchError(f"{url}: robots.txt does not allow it")
+        page = fetch(url, timeout=15, retries=0, max_bytes=4_000_000)
+        result["pages"].append(page.final_url)
+        return page.body.decode("utf-8", errors="replace"), page.final_url
+
+    home = None
+    for start in (f"https://www.{domain}/", f"https://{domain}/"):
+        try:
+            home = get(start)
+            break
+        except FetchError as e:
+            result["problems"].append(str(e)[:200])
+    queue = []
+    if home:
+        queue += career_links(home[0], home[1], domain)[:3]
+    queue += [f"https://www.{domain}{p}" for p in COMMON_PATHS[:2]]
+    tried = set()
+    for url in queue:
+        if url in tried or budget[0] <= 0:
+            continue
+        tried.add(url)
+        try:
+            html, final = get(url)
+        except FetchError as e:
+            result["problems"].append(str(e)[:200])
+            continue
+        if not (official(urlsplit(url).hostname or "", domain)):
+            # an off-site hiring system reached from an official page: it is the careers site itself
+            result.update(status="found", careers_url=final, found_on=result.get("found_on") or result["pages"][0],
+                          platforms=detect(html, final))
+            return result
+        plats = [p for p in detect(html, final) if p["platform"] != "schema_jobposting" or True]
+        if plats:
+            result.update(status="found", careers_url=final, found_on=final, platforms=plats)
+            ext = [u for u in career_links(html, final, domain) if not official(urlsplit(u).hostname or "", domain)]
+            if ext and budget[0] > 0 and not any(p["platform"] in ("phenom", "peoplesoft", "schema_jobposting",
+                                                                    "successfactors_rmk") for p in plats):
+                try:
+                    h2, f2 = get(ext[0])
+                    more = detect(h2, f2)
+                    if more:
+                        result.update(careers_url=f2, platforms=more)
+                except FetchError as e:
+                    result["problems"].append(str(e)[:200])
+            return result
+        # a careers page on the official site with no known system yet: look one step deeper
+        if result["careers_url"] is None:
+            result.update(careers_url=final, found_on=final, status="careers_page_only")
+        for nxt in career_links(html, final, domain)[:3]:
+            if nxt not in tried and nxt not in queue:
+                queue.append(nxt)
+    return result
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("candidates")
+    ap.add_argument("out")
+    ap.add_argument("--summary")
+    ap.add_argument("--only", nargs="*")
+    a = ap.parse_args(argv)
+    cands = json.loads(Path(a.candidates).read_text(encoding="utf-8"))["candidates"]
+    if a.only:
+        cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]
+    with ThreadPoolExecutor(12) as pool:
+        results = list(pool.map(find, cands))
+    Path(a.out).write_text(json.dumps({"results": results}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    counts = {}
+    for r in results:
+        for p in r["platforms"][:1] or [{"platform": r["status"]}]:
+            counts[p["platform"]] = counts.get(p["platform"], 0) + 1
+    lines = ["# Job sites found", "", f"{len(results)} employers checked.", "", "| System | Employers |", "|---|---|"]
+    lines += [f"| {k} | {v} |" for k, v in sorted(counts.items(), key=lambda x: -x[1])]
+    lines += ["", "| Employer | Result | Careers site |", "|---|---|---|"]
+    for r in results:
+        plat = ", ".join(p["platform"] for p in r["platforms"]) or r["status"]
+        lines.append(f"| {r['name']} | {plat} | {r['careers_url'] or ''} |")
+    text = "\n".join(lines) + "\n"
+    if a.summary:
+        Path(a.summary).write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()
