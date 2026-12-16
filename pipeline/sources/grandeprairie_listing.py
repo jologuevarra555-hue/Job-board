@@ -55,7 +55,8 @@ def parse_listing(html: str, base_url: str) -> list:
     soup = BeautifulSoup(html, "html.parser")
     table = soup.find("table", class_="views-table")
     if table is None:
-        raise ParseError("the job postings table was not found: the page layout may have changed")
+        start = " ".join(soup.get_text(" ").split())[:160]
+        raise ParseError(f"the job postings table was not found: the page layout may have changed (the page began: {start!r})")
     rows, seen = [], set()
     for tr in table.find_all("tr"):
         cell = tr.find("td", class_="views-field-title")

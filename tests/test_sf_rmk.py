@@ -39,5 +39,29 @@ class SfRmk(unittest.TestCase):
                          "https://jobs.toronto.ca/jobsatcity/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow=50")
 
 
+
+class Sitemap(unittest.TestCase):
+    """Newer sites fill the search page in the browser; their public sitemap.xml has every job (saved 2026-12-16)."""
+    def test_feed_with_full_text(self):
+        rows = sf_rmk.parse_sitemap((FX / "sf_hydroquebec_feed.xml").read_bytes(), "https://emploi.hydroquebec.com")
+        self.assertEqual(len(rows), 3)
+        r = rows[0]
+        self.assertEqual((r["job_id"], r["title"]), ("608736417", "Chef(fe) Comptes Fournisseurs traitement factures"))
+        self.assertEqual(r["location"], "Plusieurs villes disponibles, QC, CA")
+        self.assertIn("190482", r["text"])
+        self.assertTrue(all(x["url"].startswith("https://emploi.hydroquebec.com/job/") for x in rows))
+        self.assertFalse(any(x["closing_date"] == "2027-01-15" and "2027-01-15" not in (x["text"] or "") for x in rows))
+
+    def test_plain_list_of_job_addresses(self):
+        rows = sf_rmk.parse_sitemap((FX / "sf_kitchener_sitemap.xml").read_bytes(), "https://jobs.kitchener.ca")
+        self.assertEqual([r["job_id"] for r in rows], ["608983117", "608666717", "608982417"])
+        self.assertEqual(rows[1]["title"], "Kitchener Database Administrator ON")
+
+    def test_other_hosts_and_junk_are_refused(self):
+        self.assertEqual(sf_rmk.parse_sitemap((FX / "sf_kitchener_sitemap.xml").read_bytes(), "https://jobs.other.ca"), [])
+        with self.assertRaises(ParseError):
+            sf_rmk.parse_sitemap(b"<html>hello</html>", "https://jobs.kitchener.ca")
+
+
 if __name__ == "__main__":
     unittest.main()

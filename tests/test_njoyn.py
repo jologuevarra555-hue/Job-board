@@ -41,5 +41,26 @@ class Njoyn(unittest.TestCase):
             njoyn.parse_job_page("<html><p>x</p></html>", "u")
 
 
+
+class OtherLabels(unittest.TestCase):
+    """Airdrie, Saint John and Queen's name the lines differently (pages saved 2026-12-16)."""
+    def page(self, name):
+        return njoyn.parse_job_page((FX / f"njoyn_{name}_job.html").read_text(encoding="utf-8", errors="replace"), "u")
+
+    def test_airdrie_position_id_and_min_max_salary(self):
+        d = self.page("airdrie")
+        self.assertEqual((d["closing_date"], d["employment_status"]), ("2026-12-24", "Full Time"))
+        self.assertEqual(d["salary_text"], "$46.81/Hour - $58.51/Hour")
+        self.assertIn("fastest growing cities in Alberta", d["text"])
+
+    def test_saint_john_competition_number(self):
+        d = self.page("saintjohn")
+        self.assertEqual((d["closing_date"], d["salary_text"]), ("2027-01-12", "$89,911.00 - $120,205.00/Year"))
+
+    def test_queens_position_title(self):
+        d = self.page("queensu")
+        self.assertEqual((d["title"], d["posted_date"], d["closing_date"]), ("Hub Coordinator", "2026-12-15", "2027-01-11"))
+
+
 if __name__ == "__main__":
     unittest.main()

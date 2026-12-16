@@ -494,7 +494,9 @@
       "found_on": "https://jobs.kitchener.ca/",
       "enabled": true,
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "list": "sitemap",
+      "list_note": "The search page is filled in by the browser; every open job is in the site's public sitemap.xml (checked 2026-12-16)."
     },
     {
       "id": "london",
@@ -560,7 +562,9 @@
       "found_on": "https://careers.deloitte.ca/",
       "enabled": true,
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "list": "sitemap",
+      "list_note": "The search page is filled in by the browser; every open job is in the site's public sitemap.xml (checked 2026-12-16)."
     },
     {
       "id": "hydroone",
@@ -582,7 +586,9 @@
       "found_on": "https://emploi.hydroquebec.com/",
       "enabled": true,
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "list": "sitemap",
+      "list_note": "The search page is filled in by the browser; every open job is in the site's public sitemap.xml (checked 2026-12-16)."
     },
     {
       "id": "norquest",
@@ -756,9 +762,10 @@
       "url": "https://sprucegrove.njoyn.com/cl4/xweb/Xweb.asp?page=joblisting&CLID=72985&lang=1",
       "official_domain": "sprucegrove.org",
       "found_on": "https://www.sprucegrove.org/careers/firefighter-recruitment/",
-      "enabled": true,
+      "enabled": false,
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "paused_because": "2026-12-16: every Njoyn address for Spruce Grove (sprucegrove.njoyn.com and clients.njoyn.com, CL2 and cl4) answers 'EB02 Unexpected Error'. The City may have moved its job board; find the new one from sprucegrove.org before resuming."
     },
     {
       "id": "stjohns",

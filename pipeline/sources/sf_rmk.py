@@ -10,6 +10,7 @@ These sites all share one layout (the Government of Alberta's site is one too, w
    A closing date is read from the posting text when the employer writes one ("Closing Date: January 9, 2027").
 sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). Only /search/ and
 /job/ pages are requested. No HTTP happens in the parse functions."""
+import html as htmllib
 import re
 import time
 from datetime import datetime
@@ -116,11 +117,75 @@ def parse_job_page(html: str, url: str) -> dict:
     }
 
 
+def _tag(item, name):
+    m = re.search(rf"<{name}>(.*?)</{name}>", item, re.S)
+    if not m:
+        return None
+    v = m.group(1).strip()
+    v = re.sub(r"^<!\[CDATA\[(.*)\]\]>$", r"\1", v, flags=re.S)
+    return htmllib.unescape(v).strip() or None
+
+
+def parse_sitemap(body: bytes, base: str) -> list:
+    """The site's public sitemap (<base>/sitemap.xml). Newer SuccessFactors sites fill their search page in the browser,
+    but publish every open job here: either as a feed with each posting's full text (<item>, seen on Deloitte and
+    Hydro-Québec, 2026-12-16) or as a plain list of job addresses (<url><loc>, seen on Kitchener)."""
+    xml = body.decode("utf-8", errors="replace")
+    host = urlsplit(base).hostname
+    rows, seen = [], set()
+    if "<item>" in xml:
+        for item in re.findall(r"<item>(.*?)</item>", xml, re.S):
+            url, title = _tag(item, "link"), _tag(item, "title")
+            if not url or not title:
+                continue
+            url = canonical(url)
+            m = JOB_PATH.search(urlsplit(url).path)
+            if not m or urlsplit(url).hostname != host or url in seen:
+                continue
+            seen.add(url)
+            place = _tag(item, "g:location")
+            if place:                                   # "Analyst (Toronto, ON, CA, M5H 0A9)" -> "Analyst"
+                title = re.sub(r"\s*\([^()]*\)\s*$", "", title) or title
+            # g:expiration_date is the feed's default (one date for every job, 30 days ahead), not a deadline: only a
+            # closing date the employer writes in the posting counts.
+            text = html_to_text(_tag(item, "description") or "") or None
+            m2 = CLOSING.search(text or "")
+            rows.append({"url": url, "job_id": _tag(item, "g:id") or m.group(1), "title": title, "location": place,
+                         "posted_date": None, "closing_date": parse_date(m2.group(1)) if m2 else None,
+                         "closing_text": m2.group(0) if m2 else None, "text": text})
+        return rows
+    if "<urlset" in xml:
+        for loc in re.findall(r"<loc>(.*?)</loc>", xml, re.S):
+            url = canonical(htmllib.unescape(loc.strip()))
+            m = JOB_PATH.search(urlsplit(url).path)
+            if m and urlsplit(url).hostname == host and url not in seen:
+                seen.add(url)
+                slug = urlsplit(url).path.rstrip("/").split("/")[-2]      # until the job page is read
+                rows.append({"url": url, "job_id": m.group(1), "title": slug.replace("-", " "), "location": None,
+                             "posted_date": None})
+        return rows
+    raise ParseError("the SuccessFactors sitemap is neither a job feed nor a list of job addresses: the site may have changed")
+
+
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
                  limit=None, delay=1.0):
     from ..run import RunResult
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 0))))
     base = source["url"]
+
+    def read(row):
+        page = get(row["url"], expect="html")
+        return parse_job_page(page.body.decode("utf-8", errors="replace"), row["url"])
+
+    if source.get("list") == "sitemap":          # sites whose search page is filled in by the browser
+        try:
+            got = get(base.rstrip("/") + "/sitemap.xml")
+            rows = parse_sitemap(got.body, base)
+        except (FetchError, ParseError) as e:
+            kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
+            return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+        return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=True, limit=limit,
+                                note="" if rows else f"{source['company']} has no open jobs right now.")
     rows, seen, total, complete, sha, step = [], set(), None, True, None, 25
     startrow = 0
     for n in range(MAX_LIST_PAGES):
@@ -154,9 +219,4 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "Saved postings were kept unchanged.")
     if total and len(rows) < total * 0.95:
         complete = False
-
-    def read(row):
-        page = get(row["url"], expect="html")
-        return parse_job_page(page.body.decode("utf-8", errors="replace"), row["url"])
-
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

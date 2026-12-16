@@ -23,10 +23,13 @@ from .listed_jobs import ParseError
 from .sf_rmk import parse_date as long_date
 
 KEEP = ("ntkn", "clid", "page", "jobid", "brid", "lang")       # the parts of a job address that matter (no session token)
-LABELS = ("Job Number", "Job Title", "Job Type", "Job Category", "Department", "Number of Positions",
+LABELS = ("Job Number", "Job Title", "Position ID", "Competition Number", "Position Title", "Min Salary", "Max Salary",
+          "Job Type", "Job Category", "Department", "Number of Positions",
           "Number Of Positions", "Date Posted", "Closing Date", "Salary", "Hours of work", "Union", "Physical Location",
           "Location", "Subgroup")
-LABEL_RE = re.compile(r"(?m)^\s*(" + "|".join(re.escape(x) for x in LABELS) + r")\s*:\s*(.+?)\s*$")
+# Employers name the same lines differently ("Job Number", "Position ID", "Competition number"), in any letter case.
+LABEL_RE = re.compile(r"(?mi)^\s*(" + "|".join(re.escape(x) for x in LABELS) + r")\s*:\s*(.+?)\s*$")
+SAME = {"position id": "job number", "competition number": "job number", "position title": "job title"}
 
 
 def _t(el):
@@ -101,7 +104,10 @@ def parse_job_page(html: str, url: str) -> dict:
     text = re.sub(r"(?m)^\s*To display this page you need a browser with JavaScript support\.\s*$\n?", "", text).strip()
     labels = {}
     for k, v in LABEL_RE.findall(text):
-        labels.setdefault(k.lower(), v)
+        k = SAME.get(k.lower(), k.lower())
+        labels.setdefault(k, v)
+    if not labels.get("salary") and labels.get("min salary"):
+        labels["salary"] = " - ".join(x for x in (labels.get("min salary"), labels.get("max salary")) if x)
     if not labels.get("job number") and not labels.get("job title"):
         raise ParseError("the job's labelled lines (Job Number, Job Title) were not found: the layout may have changed")
     closing = labels.get("closing date")
