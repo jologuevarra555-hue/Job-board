@@ -1,0 +1,116 @@
+name: Security watch
+
+# The project's automatic security guard (see SECURITY.md). Every Monday, after every change to main, and whenever you
+# press Run workflow, it runs:
+#   - the project's own security check (pipeline/security_scan.py): workflows, committed secrets, the published page,
+#     the links the job board shows
+#   - pip-audit: known security holes in the Python packages the project uses
+#   - CodeQL: GitHub's code scanner, for Python, JavaScript and the workflows themselves (results: Security tab)
+# If anything is found, it opens an issue "Security watch: problems found" (or adds the new results to the open one),
+# so GitHub e-mails you. When a later run is clean, it closes that issue by itself.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+      timezone: "America/Edmonton"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write        # open and close the "Security watch" issue
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt pip-audit
+
+      - name: Security check
+        id: scan
+        continue-on-error: true
+        run: python -m pipeline.security_scan --summary "$RUNNER_TEMP/report.md"
+
+      - name: Known holes in the packages (pip-audit)
+        id: audit
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            echo "### Packages (pip-audit)"
+            echo '```'
+            pip-audit -r requirements.txt --progress-spinner off 2>&1
+            echo '```'
+          } | tee -a "$RUNNER_TEMP/report.md"
+
+      - name: Open, update or close the Security watch issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCAN: ${{ steps.scan.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          title="Security watch: problems found"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+                   --jq "[.[] | select(.title == \"$title\" and .pull_request == null)][0].number // empty")
+          if [ "$SCAN" = "success" ] && [ "$AUDIT" = "success" ]; then
+            echo "All clear."
+            if [ -n "$open" ]; then
+              gh api "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="Fixed: this run found no problems ($RUN_URL). Closing." >/dev/null
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$open" -f state=closed -f state_reason=completed >/dev/null
+            fi
+            exit 0
+          fi
+          { echo "The automatic security check found problems in [this run]($RUN_URL). Each line says what to do;"
+            echo "a chat can fix them (send it this issue). This issue closes by itself once a run is clean."
+            echo; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/body.md"
+          if [ -n "$open" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$open/comments" -F body=@"$RUNNER_TEMP/body.md" >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@"$RUNNER_TEMP/body.md" >/dev/null
+          fi
+          echo "::error::Security problems found. See the run summary and the Security watch issue."
+          exit 1
+
+  codeql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write   # upload the results to the Security tab
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"
