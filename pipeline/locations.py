@@ -1,0 +1,180 @@
+"""Canadian work sites for the board. Never treat arbitrary address fragments as towns."""
+import re
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import unquote
+
+PROVINCES = dict(AB="Alberta", BC="British Columbia", MB="Manitoba", NB="New Brunswick",
+                 NL="Newfoundland and Labrador", NS="Nova Scotia", NT="Northwest Territories",
+                 NU="Nunavut", ON="Ontario", PE="Prince Edward Island", QC="Québec",
+                 SK="Saskatchewan", YT="Yukon")
+
+# A municipal employer is useful when a page gives only a building or street address.
+LOCAL = {
+    "edmonton": "Edmonton AB", "bissell": "Edmonton AB", "assembly": "Edmonton AB",
+    "calgary": "Calgary AB", "grandeprairie": "Grande Prairie AB", "strathcona": "Sherwood Park AB",
+    "beaumont": "Beaumont AB", "fortsask": "Fort Saskatchewan AB", "airdrie": "Airdrie AB",
+    "sturgeoncounty": "Sturgeon County AB", "bowvalleycollege": "Calgary AB",
+    "vpd-civilian": "Vancouver BC", "cfseu": "Surrey BC", "abbotsford": "Abbotsford BC",
+    "portcoquitlam": "Port Coquitlam BC", "vernon": "Vernon BC", "citypa": "Prince Albert SK",
+    "camh": "Toronto ON", "carleton": "Ottawa ON", "queensu": "Kingston ON",
+    "ottawa": "Ottawa ON", "toronto": "Toronto ON", "oshawa": "Oshawa ON", "london": "London ON",
+    "richmondhill": "Richmond Hill ON", "milton": "Milton ON", "ajax": "Ajax ON", "whitby": "Whitby ON",
+    "vaughan": "Vaughan ON", "niagarafalls": "Niagara Falls ON", "mississauga": "Mississauga ON",
+    "saintjohn": "Saint John NB", "stjohns": "St. John's NL",
+}
+REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"), "AB"),
+            **dict.fromkeys(("halton", "hydroone", "utoronto", "uoguelph"), "ON"),
+            "mcgill": "QC", "ubc": "BC"}
+
+
+def key(s):
+    s = unicodedata.normalize("NFKD", s.casefold()).encode("ascii", "ignore").decode()
+    return re.sub("[^a-z0-9]", "", s)
+
+
+CITIES = defaultdict(dict)
+for row in Path(__file__).with_name("canada.tsv").read_text(encoding="utf-8").splitlines():
+    if not row.startswith("#"):
+        code, name = row.split("\t")
+        CITIES[key(name)][code] = name
+for value in [*LOCAL.values(), "Lac La Biche AB", "Sherwood Park AB", "Fort McMurray AB",
+              "La Crête AB", "Québec QC", "Lloydminster SK", "Lloydminster AB", "Val-d'Or QC",
+              "Wabasca AB", "Evansburg AB", "Red Earth Creek AB", "Worsley AB", "Fort Vermilion AB"]:
+    name, code = value.rsplit(" ", 1)
+    CITIES[key(name)][code] = name
+
+PREFERRED = {key(n): c for c, names in {
+    "AB": ["Edmonton", "Calgary", "Sherwood Park", "Red Deer", "Leduc", "Grande Prairie"],
+    "BC": ["Vancouver", "Victoria", "Surrey"], "QC": ["Montréal", "Québec", "Laval"],
+    "ON": ["Toronto", "Ottawa", "London", "Kingston", "Hamilton", "Waterloo", "Brampton"],
+    "MB": ["Winnipeg"], "NS": ["Halifax"], "NB": ["Saint John"],
+}.items() for n in names}
+ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal"}
+CODES = {key(v): c for c, v in PROVINCES.items()}
+CODES.update(nouveaubrunswick="NB", terreneuve="NL")
+MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|plusieurs)\s+(?:work )?(?:locations?|sites?|lieux|endroits?)\b", re.I)
+LABEL = re.compile(r"^(?:(?:primary|other|job|work|office|additional|possible|alternate|available|eligible|preferred) )?"
+                   r"(?:locations?(?:\(s\))?|city|town|municipality|work sites?|workplaces?|place of work|lieux? de travail|ville|province|address)\s*[:\-–]?\s*$", re.I)
+BASED = re.compile(r"\b(?:(?:(?:position|role|job|candidate|you) (?:is |will be |can be |may be )?|^)(?:based|located) in|work out of|work from|position (?:is|will be) in|can be based at|locations? include|lieu de travail à)\s+([^.!?\n]{2,250})", re.I)
+
+
+def evidence(text):
+    """Only read location fields and work-site statements, not office contacts or employer history."""
+    lines = [s.strip(" \t#*") for s in text.splitlines() if s.strip()]
+    for i, line in enumerate(lines):
+        label, sep, val = line.lstrip("•- ").partition(":")
+        if LABEL.fullmatch(label) and (sep or len(line) < 35):
+            if val.strip():
+                if label.lower() == "province" and province(val.strip()):
+                    yield province(val.strip())
+                else:
+                    yield val.strip()
+            elif i + 1 < len(lines) and ":" not in lines[i+1] and len(lines[i+1]) < 180:
+                yield lines[i+1].lstrip("-•* ")
+                for extra in lines[i+2:i+32]:
+                    if not re.match(r"^[-•*]\s*", extra) and key(extra) not in CITIES:
+                        break
+                    yield extra.lstrip("-•* ")
+        elif not re.search(r"\b(?:headquarters|head office|clients|customers|travel|offices are)\b", line, re.I):
+            yield from BASED.findall(line)
+
+
+def province(s):
+    return s if s in PROVINCES else CODES.get(key(s))
+
+
+def sites(text, hint):
+    """Pair each city with its own province, including 'Ottawa (Ontario), Gatineau (Québec)'."""
+    text = re.sub(r"^(?:various|multiple|several|any|all)(?: locations?)? (?:in|across|throughout) ", "", text, flags=re.I)
+    text = re.sub(r"\b[A-Z]\d[A-Z] *\d[A-Z]\d\b", "", text)
+    text = re.sub(r"Newfoundland and Labrador", "NL", text, flags=re.I)
+    parts = [v.strip(" .:") for v in re.split(r"[,();/|&\n]| +[-–—] +|\b(?:or|and|ou|et|including)\b", text, flags=re.I) if v.strip(" .:")]
+    codes = [province(p) for p in parts]
+    common = set(filter(None, codes))
+    default = next(iter(common)) if len(common) == 1 else hint
+    for i, part in enumerate(parts):
+        following = codes[i+1] if i+1 < len(parts) else None
+        if codes[i] and not (key(part) == "quebec" and (following or i == 0)):
+            yield codes[i], ""
+            continue
+        # "ON" must stand alone, not be the preposition in a sentence.
+        suffix = re.search(r" (AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)$", part)
+        if suffix:
+            part, following = part[:suffix.start()], suffix[1]
+        if re.search(r"\b(?:street|avenue|road|drive|boulevard|floor|tower|building|campus|centre|center|highway|rue|office)\b", part, re.I):
+            if not re.search(r"\d", part):
+                continue
+            # Some Québec street addresses end with the city without a comma.
+            part = re.sub(r"^.*\b(?:rue|chemin|avenue|boulevard)\s+\S+\s+", "", part, flags=re.I)
+        part = re.sub(r"^(?:city of|town of|municipality of|various locations in|locations? in|other locations? - |a vacancy in)\s*", "", part, flags=re.I)
+        part = re.split(r"\s+(?:may|will|depending|with|offices?|downtown|or other|on a)\b", part, flags=re.I)[0]
+        k = key(part)
+        if k in {"", "ca", "canada", "remote", "hybrid", "various", "multiple", "main", "central", "downtown", "north", "south", "east", "west", "ontario", "unknown", "hall", "fairmont", "station", "office", "conservation", "science"}:
+            continue
+        k = ALIASES.get(k, k)
+        options = CITIES.get(k, {})
+        code = following or default
+        if code not in options and not following and not common:
+            code = PREFERRED.get(k) or (next(iter(options)) if len(options) == 1 else None)
+        if code in options:
+            yield code, options[code]
+        elif following:
+            yield following, ""
+
+
+def resolve(source, location, description, url="", title=""):
+    local = LOCAL.get(source)
+    hint = local[-2:] if local else REGIONAL.get(source)
+    regions = {}
+
+    def add(text):
+        context = next(iter(regions)) if len(regions) == 1 else hint
+        for code, town in sites(text, context):
+            towns = regions.setdefault(code, [])
+            if town and town not in towns:
+                towns.append(town)
+
+    if source == "mcgill" and location:
+        if location in {"LODS Research Centre", "MacdonaldStewart Bld"}:
+            return {"QC": ["Sainte-Anne-de-Bellevue"]}, False
+        if location in {"Burnside Hall", "Bishop Mountain Hall", "Davis House", "McIntyre Medical",
+                        "Bronfman Building", "Sherbrooke 1010", "McConnell Eng. Bldg.", "Sherbrooke 680",
+                        "Penfield 740", "Stewart Biology Bldg", "McLennan Library", "Brown Student Serv.",
+                        "McGill College 2001", "Day, Chancellor,Hall", "Macdonald Eng. Bldg.", "JGH - Jewish General Hosp."}:
+            return {"QC": ["Montréal"]}, False
+    if source == "nait" and re.search(r"\b(?:Main|Patricia|Souch) Campus\b", location):
+        add("Edmonton, AB")
+    add(location)
+    multi = MULTI.search(location)
+    if not any(regions.values()) or multi or not local or len(regions) > 1:
+        for line in evidence(description):
+            add(line)
+    if multi or not any(regions.values()):
+        for group in re.findall(r"\(([^()]+)\)", title):
+            add(group)
+    if not any(regions.values()) and "/job/" in url:
+        slug = unquote(url.split("/job/", 1)[1].split("/")[0])
+        if source == "canadapost" and slug[-2:] in PROVINCES:
+            # Canada Post job URLs start with the city and end with the province.
+            code = slug[-2:]
+            regions.setdefault(code, [])
+            for n in range(min(8, len(slug.split("-")) - 2), 0, -1):
+                town = CITIES.get(key("-".join(slug.split("-")[:n])), {}).get(code)
+                if town:
+                    regions[code].append(town)
+                    break
+        else:
+            add(slug.replace("-", " "))
+    if local and (not any(regions.values()) or not location or multi or source == "toronto"):
+        if local[:-3] not in regions.setdefault(hint, []):
+            regions[hint].append(local[:-3])
+    broad = re.search(r"\b(?:across|within|throughout|anywhere in|remote in) (.+)$", location, re.I)
+    if broad and province(broad[1]):
+        regions.setdefault(province(broad[1]), [])
+    if hint and not regions:
+        regions[hint] = []
+    count = sum(map(len, regions.values()))
+    unresolved = bool(multi and (count < int(multi[1]) if multi[1] else count < 2) and not local)
+    return regions, unresolved

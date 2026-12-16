@@ -11,7 +11,8 @@
 <body>
 <header class="top">
   <div class="brand">
-    <h1>Job Finder</h1>
+    <div class="spread"><h1>Job Finder</h1><a id="library" class="btn" href="#/starred">☆ Starred</a></div>
+    <p id="storageWarning" hidden>Storage unavailable. Changes last until reload.</p>
     <p id="made" class="muted">Loading jobs…</p>
   </div>
 </header>
@@ -23,17 +24,48 @@
         <input id="q" type="search" placeholder="Search title, employer, place or posting text" autocomplete="off">
       </label>
       <div class="row2">
-        <label><span class="sr">Employer</span><select id="source"></select></label>
-        <label><span class="sr">Location</span><select id="place"></select></label>
+        <button id="lens" class="btn primary" aria-haspopup="dialog" disabled>Job Lens</button>
         <label><span class="sr">Sort</span><select id="sort">
           <option value="closing">Closing soonest</option>
-          <option value="new">Newest first</option>
-          <option value="title">Title A–Z</option>
-          <option value="employer">Employer</option>
+          <option value="new">New posts</option>
         </select></label>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Employers"></div>
     </div>
+    <section id="calendar" aria-label="Closing dates" hidden></section>
+    <dialog id="filters" aria-labelledby="lensTitle">
+      <form id="criteria">
+        <div class="spread"><h2 id="lensTitle">Job Lens</h2>
+          <button type="button" id="cancel" aria-label="Close filters">×</button></div>
+        <div class="fields">
+          <details id="employers">
+            <summary>Employers <span id="summary"></span></summary>
+            <input id="lookup" type="search" placeholder="Search employers" aria-label="Search employers">
+            <div id="companies"></div>
+          </details>
+          <fieldset class="location">
+            <legend>Location</legend>
+            <label>Province or territory<select id="province"></select></label>
+            <label>City, town or municipality<select id="place"></select></label>
+            <small>Choose either field. Unconfirmed multi-site jobs appear after local matches.
+              Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
+              (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</small>
+          </fieldset>
+          <label>Minimum education<select id="edu"></select>
+            <small>Estimated from posting text. Check the requirements before applying.</small></label>
+          <fieldset><legend>Salary range ($)</legend>
+            <select id="period" aria-label="Pay period"><option value="year">Annual</option><option value="hour">Hourly</option></select>
+            <div class="pair">
+              <input id="low" aria-label="Minimum pay" type="number" min="0" step="any" placeholder="Min">
+              <input id="high" aria-label="Maximum pay" type="number" min="0" step="any" placeholder="Max">
+            </div>
+            <small>Shows overlapping pay ranges in the selected period.</small>
+          </fieldset>
+          <fieldset><legend>Job type</legend><div class="pair" id="types"></div></fieldset>
+        </div>
+        <footer class="spread"><button type="button" id="clear">Clear all</button>
+          <button class="btn primary" id="apply">Show jobs</button></footer>
+      </form>
+    </dialog>
     <p id="count" class="count" aria-live="polite"></p>
     <ol id="rows" class="rows"></ol>
     <button id="more" class="more" type="button" hidden>Show more</button>

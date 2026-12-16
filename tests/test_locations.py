@@ -1,0 +1,41 @@
+"""Work sites, ambiguous location counts and the detail-page cache."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from pipeline.locations import resolve
+from pipeline.sources.listed_jobs import save
+
+
+class Locations(unittest.TestCase):
+    def test_multi_site(self):
+        sites, unclear = resolve("example", "10+ Locations", "Work locations: Edmonton, Red Deer or Leduc, AB")
+        self.assertEqual(sites, {"AB": ["Edmonton", "Red Deer", "Leduc"]})
+        self.assertTrue(unclear)
+        self.assertEqual(resolve("example", "3 Locations", "Locations:\n• Edmonton\n• Red Deer\n• Leduc"),
+                         (sites, False))
+
+    def test_province_pairs(self):
+        self.assertEqual(resolve("gcjobs", "Ottawa (Ontario), Gatineau (Québec)", "")[0],
+                         {"ON": ["Ottawa"], "QC": ["Gatineau"]})
+        self.assertEqual(resolve("bank", "2 Locations", "Work Location:\nToronto, Ontario; Vancouver, BC"),
+                         ({"ON": ["Toronto"], "BC": ["Vancouver"]}, False))
+
+    def test_unconfirmed_and_addresses(self):
+        self.assertEqual(resolve("bank", "18 Locations", "Our head office is located in Toronto."), ({}, True))
+        self.assertEqual(resolve("gcjobs", "Various Locations in Alberta",
+                                 "Preference for jobs located in Nunavut or Yukon."), ({"AB": []}, True))
+        self.assertEqual(resolve("whitby", "55+ Recreation Centre", "")[0], {"ON": ["Whitby"]})
+        self.assertEqual(resolve("halton", "185 Ontario Street", "Work Location: 185 Ontario Street, Milton")[0],
+                         {"ON": ["Milton"]})
+        self.assertEqual(resolve("unknown", "123 Main Street", "")[0], {})
+
+    def test_cached_detail_survives_summary(self):
+        source = dict(id="sample", company="Example", url="https://example.org")
+        rows = [dict(url=source["url"] + "/1", title="Program Officer", location="2 Locations")]
+        with tempfile.TemporaryDirectory() as root:
+            save(source, root, rows, read=lambda row: dict(text="Posting", location="Calgary; Edmonton"))
+            save(source, root, rows, read=lambda row: self.fail("cached detail should be reused"))
+            data = json.loads((Path(root) / "raw/sample/postings.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["postings"][0]["structured"]["location"], "Calgary; Edmonton")

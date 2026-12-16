@@ -18,6 +18,7 @@ The rules are the ones html_pages.py uses for the other careers sites:
    A job waiting for its page shows what the list says until then.
  * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed"."""
 import hashlib
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -89,7 +90,14 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     for r in todo:
         url = r["url"]
         prior = old.get(url, {})
-        st = _merge(prior.get("structured") or {}, _structured(r))
+        previous = prior.get("structured") or {}
+        st = _merge(previous, _structured(r))
+        # A Workday list can say "10 Locations" after the detail page named all ten.
+        # Retain the detail until the next successful read, including on rate limits.
+        summary = r"\d+\+? locations?"
+        if (previous.get("location") and re.fullmatch(summary, r.get("location") or "", re.I)
+                and not re.fullmatch(summary, previous["location"], re.I)):
+            st["location"] = previous["location"]
         rec = {
             "canonical_url": url, "source_job_id": r.get("job_id") or prior.get("source_job_id"),
             "title": r.get("title") or prior.get("title"), "section": r.get("category") or r.get("department"),

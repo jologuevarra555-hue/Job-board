@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .filtering import DEFAULTS, load_filters, today_in
+from .locations import PROVINCES as PROVINCE_NAMES, resolve
 from .storage import read_json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,10 +109,13 @@ def _text(v):
 
 
 def _job(j: dict) -> dict:
+    regions, unresolved = resolve(*(_text(j.get(field)) for field in
+                                  ("source_id", "location", "description", "posting_url", "title")))
     return {
         "key": j["job_key"], "title": _text(j.get("title")) or "(no title)", "company": _text(j.get("company")),
         "source": j.get("source_id") or "", "location": _text(j.get("location")),
-        "places": split_places(j.get("location") or "", j.get("source_id") or ""),
+        "regions": regions, "unresolved": unresolved,
+        "places": list(dict.fromkeys(city for towns in regions.values() for city in towns)),
         "employment": _text(j.get("employment_status")), "salary": _text(j.get("salary_text")),
         "department": _text(j.get("division")), "closing_date": j.get("closing_date"),
         "closing_text": _text(j.get("closing_date_text")), "first_seen": (j.get("first_seen") or "")[:10],
@@ -152,6 +156,7 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
         "count": len(out), "with_text": sum(1 for x in out if x["description"]),
         "sources": [{"id": s, "name": NAMES.get(s) or srcs.get(s, {}).get("company") or s, "count": counts.get(s, 0)}
                     for s in ids],
+        "provinces": PROVINCE_NAMES,
         "locations": sorted({p for x in out for p in x["places"]}, key=lambda p: (p == VARIOUS, p)),
         "jobs": out,
         "hidden": hidden,
