@@ -1,0 +1,17 @@
+# Diagnostic only. Install temporarily on the default branch under .github/workflows/.
+# Compare manual and schedule events in Actions, then remove the diagnostic.
+name: Job-board scheduling check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 * * * *'
+permissions: {}
+jobs:
+  clock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record the trigger and start time
+        shell: bash
+        run: |
+          printf 'Event %s | Run %s | UTC %s | Edmonton %s\n' "$GITHUB_EVENT_NAME" "$GITHUB_RUN_ID" "$(date -u -Is)" "$(TZ=America/Edmonton date -Is)" | tee -a "$GITHUB_STEP_SUMMARY"
