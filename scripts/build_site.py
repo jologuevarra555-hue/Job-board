@@ -20,10 +20,12 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline.board import Refusal, build_board  # noqa: E402
 
-# The published pages load nothing from anywhere but the site itself.
-CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; '
+# The published pages load nothing from anywhere but the site itself, and run only the site's own script file: no
+# inline script, so even a hostile job posting that slipped through could not run code (tests/test_security.py).
+CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; '
        'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\'; '
-       'base-uri \'none\'; form-action \'none\'">')
+       'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
+       '<meta name="referrer" content="strict-origin-when-cross-origin">')
 UI_FILES = ("board.js", "board.css")
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]

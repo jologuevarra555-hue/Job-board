@@ -6,3 +6,12 @@ private/
 *.zip
 e2e-output/
 local/
+# keys and passwords never go in the repository (pipeline/security_scan.py checks this too)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*

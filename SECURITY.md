@@ -1,0 +1,38 @@
+# Security
+
+Job Finder is a public job board: it reads public job postings and publishes them on GitHub Pages. It has no logins,
+no accounts, no payments and stores no personal data, so there is little to steal. The real risks, and what guards each:
+
+| Risk | What protects against it |
+| --- | --- |
+| A careers site (or a fake one) slips a harmful link or script into a job posting | Links are kept only if they are plain https/http addresses (`pipeline/board.py` `safe_url`, again in `ui/board.js`); job text is only ever added as text, never as HTML; the page's Content-Security-Policy runs no inline script; the scam check hides jobs with harmful links or scam wording (`pipeline/trust.py`) |
+| Someone uses the "Add a job site" form to reach private networks or to inject commands | Typed text reaches scripts only as data; the site check only visits public addresses and honours robots.txt (`pipeline/check_site.py`, `pipeline/safefetch.py`); nothing is collected until the owner merges the pull request |
+| A stranger's pull request tries to run code with write access | No workflow uses `pull_request_target`; pull request checks get a read-only token; only `chat/*` branches pushed by collaborators are merged automatically, and the merge rules run from `main`, not from the branch |
+| A password or key is committed by mistake | `.gitignore` blocks key files; `pipeline/security_scan.py` checks every tracked file before every merge and every week |
+| A package the project uses gets a known security hole | Dependabot opens an update pull request; the Security watch workflow runs `pip-audit` every week |
+| A mistake in the code opens a hole | CodeQL scans the Python, JavaScript and workflows every week and on every change to `main` |
+
+## The automatic security system
+
+1. **Before every merge** (Auto merge chat branches): `tests/test_security.py` runs with the other tests. A change that
+   brings back a known hole (a script link, inline script, an unsafe workflow, a committed secret) is not merged.
+2. **Every week and after every change to `main`** (Security watch workflow): the security check, `pip-audit` and
+   CodeQL run. If anything is found, an issue titled **Security watch: problems found** is opened (or updated) with the
+   details and what to do. When a later run is clean, the issue is closed by itself.
+3. **Dependabot** opens pull requests for package and Action updates, security fixes first.
+4. **Getting better over time:** every new kind of problem gets a check in `pipeline/security_scan.py` and a test in
+   `tests/test_security.py`, so it is checked for on every change from then on.
+
+## Settings the owner should have on (GitHub > Settings)
+
+- Code security: Dependabot alerts, Dependabot security updates, Secret scanning, **Push protection**, Private
+  vulnerability reporting, CodeQL (default setup is fine if the Security watch workflow is not used).
+- Branches: a rule (ruleset) for `main`: block force pushes and deletion.
+- Actions > General: "Read repository contents" as the default token permission; require approval for workflows
+  from outside contributors (first-time contributors at least); allow only GitHub's and verified actions.
+- Your GitHub account: two-factor authentication with a passkey or security key.
+
+## Reporting a problem
+
+Please report security problems privately: **Security tab > Report a vulnerability** on this repository. Do not open a
+public issue for them.

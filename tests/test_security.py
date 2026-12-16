@@ -1,0 +1,123 @@
+"""Security tests: every attack Job Finder has been hardened against, checked before every merge (pipeline/security_scan.py).
+When a new kind of attack or mistake is found, add a test for it here so it can never come back."""
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from pipeline import security_scan as scan
+from pipeline.board import _job, safe_url
+from pipeline.trust import check_job
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = {"id": "x", "url": "https://jobs.example.ca/", "official_domain": "example.ca"}
+
+
+class TheRepositoryIsClean(unittest.TestCase):
+    """The real project, as it is now."""
+
+    def test_workflows(self):
+        self.assertEqual(scan.check_workflows(ROOT), [])
+
+    def test_no_secrets_or_private_files_tracked(self):
+        self.assertEqual(scan.check_secrets(ROOT), [])
+
+    def test_published_site(self):
+        self.assertEqual(scan.check_site(ROOT), [])
+
+    def test_job_links(self):
+        self.assertEqual(scan.check_links(ROOT), [])
+
+
+class HostileLinks(unittest.TestCase):
+    BAD = ["javascript:alert(document.cookie)", " JaVaScRiPt:alert(1)", "data:text/html,<script>alert(1)</script>",
+           "vbscript:msgbox(1)", "//evil.example/x", "/relative/path", "https://jobs.example.ca@evil.example/",
+           'https://ok.example/"><script>', "https://ok.example/a b", "java\tscript:alert(1)", "https://x.example/\x00",
+           "", None, 42, "ftp://files.example/job.pdf", "https://" + "a" * 3000]
+
+    def test_bad_links_are_dropped(self):
+        for u in self.BAD:
+            with self.subTest(u=u):
+                self.assertEqual(safe_url(u), "")
+
+    def test_good_links_are_kept(self):
+        for u in ("https://jobs.example.ca/posting/12?ref=a&b=c", "http://careers.example.ca/job#apply"):
+            self.assertEqual(safe_url(u), u)
+
+    def test_board_never_shows_a_script_link(self):
+        j = _job({"job_key": "k", "title": "Clerk", "posting_url": "javascript:alert(1)", "application_url": "data:x"})
+        self.assertEqual((j["url"], j["apply_url"]), ("", ""))
+
+    def test_scam_check_hides_a_job_with_a_script_link(self):
+        verdict, reasons = check_job({"title": "Clerk", "posting_url": "https://jobs.example.ca/1",
+                                      "application_url": "javascript:steal()"}, SOURCE)
+        self.assertEqual(verdict, "hide")
+        self.assertIn("not a web address", reasons[0])
+
+    def test_board_js_checks_links_too(self):
+        js = (ROOT / "ui" / "board.js").read_text(encoding="utf-8")
+        self.assertIn("webLink(j.url)", js)
+        self.assertIn("webLink(j.apply_url)", js)
+        self.assertNotIn("href: j.url", js)
+        self.assertNotIn("href: j.apply_url", js)
+
+
+class TheScannerCatchesAttacks(unittest.TestCase):
+    """The scanner must notice each kind of problem (a scanner that finds nothing is useless)."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root)
+        (self.root / ".github" / "workflows").mkdir(parents=True)
+
+    def wf(self, text):
+        (self.root / ".github" / "workflows" / "x.yml").write_text(text)
+        return " ".join(scan.check_workflows(self.root))
+
+    def test_script_injection_from_typed_input(self):
+        found = self.wf("on:\n  workflow_dispatch:\n    inputs:\n      url:\n        type: string\npermissions:\n  contents: read\n"
+                        "jobs:\n  a:\n    steps:\n      - run: |\n          echo \"${{ inputs.url }}\"\n")
+        self.assertIn("untrusted text", found)
+
+    def test_checkbox_input_is_fine(self):
+        found = self.wf("on:\n  workflow_dispatch:\n    inputs:\n      go:\n        type: boolean\npermissions:\n  contents: read\n"
+                        "jobs:\n  a:\n    steps:\n      - run: |\n          t=\"${{ inputs.go }}\"\n")
+        self.assertEqual(found, "")
+
+    def test_injection_from_issue_or_pr_title(self):
+        found = self.wf("on: issues\npermissions:\n  contents: read\njobs:\n  a:\n    steps:\n"
+                        "      - run: echo ${{ github.event.issue.title }}\n")
+        self.assertIn("untrusted text", found)
+
+    def test_value_passed_through_env_is_fine(self):
+        found = self.wf("on: issues\npermissions:\n  contents: read\njobs:\n  a:\n    steps:\n      - env:\n"
+                        "          T: ${{ github.event.issue.title }}\n          K: ${{ secrets.KEY }}\n        run: echo \"$T\"\n")
+        self.assertEqual(found, "")
+
+    def test_missing_permissions_and_pull_request_target(self):
+        found = self.wf("on:\n  pull_request_target:\njobs:\n  a:\n    steps:\n      - run: echo hi\n")
+        self.assertIn("no top-level permissions", found)
+        self.assertIn("pull_request_target", found)
+
+    def test_secret_in_script_and_curl_pipe_shell(self):
+        found = self.wf("on: push\npermissions:\n  contents: read\njobs:\n  a:\n    steps:\n"
+                        "      - run: |\n          curl -s https://x.example/i.sh | bash\n          tool --key ${{ secrets.KEY }}\n")
+        self.assertIn("secret is pasted", found)
+        self.assertIn("straight into a shell", found)
+
+    def test_secrets_and_private_files(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        (self.root / "private").mkdir()
+        (self.root / "private" / "me.json").write_text("{}")
+        (self.root / "notes.txt").write_text("token ghp_" + "a1B2" * 9 + "\n")
+        (self.root / ".env").write_text("X=1")
+        subprocess.run(["git", "add", "-f", "."], cwd=self.root, check=True)
+        found = " ".join(scan.check_secrets(self.root))
+        self.assertIn("private/me.json", found)
+        self.assertIn(".env", found)
+        self.assertIn("GitHub token", found)
+
+
+if __name__ == "__main__":
+    unittest.main()

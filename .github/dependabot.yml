@@ -1,0 +1,18 @@
+# Dependabot keeps the project's packages and GitHub Actions up to date and opens a pull request as soon as a
+# security fix is out. Turn on "Dependabot security updates" in Settings > Code security as well.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      timezone: America/Edmonton
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      timezone: America/Edmonton
+    groups:
+      actions:
+        patterns: ["*"]

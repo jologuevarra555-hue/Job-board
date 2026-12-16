@@ -15,6 +15,7 @@ text, search, and filters by employer and location. Nothing is compared with a p
     e2e/board_check.py      a quick browser check of the published job board
     docs/knowledge/         the project's Obsidian notes
     .github/workflows/      Collect jobs, Publish site, Checks, Auto merge, Add a job site
+    pipeline/security_scan.py  the security check (see SECURITY.md); tests/test_security.py runs it before every merge
     sources.json            the employers that are collected
     filters.toml            the keyword filter (data/matches.json) and the time zone that decides when a job has closed
 

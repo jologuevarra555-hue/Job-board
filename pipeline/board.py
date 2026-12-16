@@ -88,6 +88,21 @@ def load_jobs(root: Path, today: date, jobs_file=None) -> list:
     return out
 
 
+def safe_url(v) -> str:
+    """A link the board may show: an absolute http(s) address with a host, and nothing else. A scraped page could
+    carry javascript:, data: or vbscript: links (they run code when clicked) or addresses hidden with spaces and
+    control characters; those become "" and the button is not drawn."""
+    if not isinstance(v, str):
+        return ""
+    v = v.strip()
+    if not v or len(v) > 2048 or re.search(r"[\x00-\x20\x7f<>\"'`\\]", v):
+        return ""
+    m = re.match(r"(?i)^https?://([^/?#]+)", v)
+    if not m or "@" in m.group(1):          # user@host addresses disguise where a link really goes
+        return ""
+    return v
+
+
 def _text(v):
     return v.strip() if isinstance(v, str) and v.strip() else ""
 
@@ -100,7 +115,7 @@ def _job(j: dict) -> dict:
         "employment": _text(j.get("employment_status")), "salary": _text(j.get("salary_text")),
         "department": _text(j.get("division")), "closing_date": j.get("closing_date"),
         "closing_text": _text(j.get("closing_date_text")), "first_seen": (j.get("first_seen") or "")[:10],
-        "url": j.get("posting_url") or "", "apply_url": j.get("application_url") or "",
+        "url": safe_url(j.get("posting_url")), "apply_url": safe_url(j.get("application_url")),
         "email": _text(j.get("application_email")), "description": _text(j.get("description")),
     }
 

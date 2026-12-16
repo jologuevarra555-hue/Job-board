@@ -95,6 +95,10 @@ def check_job(job: dict, source: dict) -> tuple:
     hide, warn = [], []
     if not source.get("links_vetted_by_source"):
         for key in ("posting_url", "application_url"):
+            raw = re.sub(r"[\x00-\x20\x7f]", "", str(job.get(key) or ""))     # browsers ignore these in a scheme
+            if re.match(r"(?i)[a-z][a-z0-9+.-]*:", raw) and not re.match(r"(?i)https?:", raw):
+                hide.append(f"its {key.replace('_', ' ')} is not a web address (it could run code when clicked)")
+                continue
             h = host_of(job.get(key))
             if h and not trusted_host(h, source):
                 hide.append(f"its link goes to {h}, not the employer's site")

@@ -9,6 +9,9 @@
   try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || "{}"), {shown: PAGE}); } catch (e) { /* defaults */ }
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify({source: state.source, place: state.place, sort: state.sort})); } catch (e) { /* private window */ } };
 
+  // Links from job data are drawn only if they are plain web addresses (pipeline/board.py safe_url does the same).
+  const webLink = u => typeof u === "string" && /^https?:\/\/[^\s/?#@]+/i.test(u) && !/[\s<>"'`\\]/.test(u) ? u : null;
+
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
@@ -102,7 +105,8 @@
 
   function detail(j) {
     const c = closes(j);
-    const apply = j.apply_url && j.apply_url !== j.url ? el("a", {class: "btn", href: j.apply_url, target: "_blank", rel: "noopener"}, "Apply") : null;
+    const url = webLink(j.url), applyUrl = webLink(j.apply_url);
+    const apply = applyUrl && applyUrl !== url ? el("a", {class: "btn", href: applyUrl, target: "_blank", rel: "noopener noreferrer"}, "Apply") : null;
     return el("article", {class: "post"},
       el("a", {class: "back", href: "#/"}, "‹ All jobs"),
       el("p", {class: "emp"}, nameOf(j.source)),
@@ -111,7 +115,7 @@
       j.check ? el("div", {class: "notice check"}, el("p", null, "Check before applying: " + j.check.join("; ") + "."),
         el("p", null, "Never pay, buy gift cards or share banking details to get a job.")) : null,
       el("div", {class: "actions"},
-        j.url ? el("a", {class: "btn primary", href: j.url, target: "_blank", rel: "noopener"}, "Open on employer site") : null, apply),
+        url ? el("a", {class: "btn primary", href: url, target: "_blank", rel: "noopener noreferrer"}, "Open on employer site") : null, apply),
       el("dl", {class: "facts"}, fact("Location", j.location), fact("Job type", j.employment), fact("Salary", j.salary),
         fact("Department", j.department), fact("Apply by email", j.email), fact("First seen", j.first_seen ? fmt(j.first_seen) : "")),
       j.description
