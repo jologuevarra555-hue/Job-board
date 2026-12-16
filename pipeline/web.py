@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 UI = ROOT / "ui"
 PAGE = UI / "board.html"
 UI_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}
-UI_NAME = re.compile(r"[a-z0-9][a-z0-9_-]*\.[a-z0-9]+")
+UI_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,50}\.[a-z0-9]{1,8}")   # bounded: no slow matching on long input
 LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1")
 
 
@@ -44,13 +44,14 @@ def allowed_host(host_header: str) -> bool:
 
 def ui_file(name: str):
     """(bytes, content type) of a file directly in ui/, or None. Only plain names with a known file type are served."""
-    if not UI_NAME.fullmatch(name):
+    if not isinstance(name, str) or len(name) > 64 or not UI_NAME.fullmatch(name):
         return None
-    ctype = UI_TYPES.get(os.path.splitext(name)[1])
-    path = (UI / name).resolve()
-    if ctype is None or path.parent != UI.resolve() or not path.is_file():
+    # The file is picked from ui/'s own listing, never built from the address, so no address can reach another folder.
+    files = {p.name: p for p in UI.iterdir() if p.is_file() and p.suffix in UI_TYPES}
+    path = files.get(name)
+    if path is None:
         return None
-    return path.read_bytes(), ctype
+    return path.read_bytes(), UI_TYPES[path.suffix]
 
 
 def make_handler(root: Path, today=None, jobs_file=None):

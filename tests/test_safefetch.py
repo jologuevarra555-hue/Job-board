@@ -551,6 +551,7 @@ class SecureConnections(unittest.TestCase):
                         "-days", "1", "-subj", "/CN=jobs.example.com", "-addext", "subjectAltName=DNS:jobs.example.com"],
                        check=True, capture_output=True)
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         ctx.load_cert_chain(str(cert), str(key))
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         cls.server.socket = ctx.wrap_socket(cls.server.socket, server_side=True)
