@@ -1,5 +1,5 @@
 from . import (ahs_careers, assembly_ab, beaumont_jazzhr, camh_oracle, cfseu_wordpress, gc_jobs, bissell_wordpress, calgary_peoplesoft, edmonton_phenom, goa_successfactors, grandeprairie_listing,
-               job_board_api, schema_jobs, strathcona_careers, vpd_civilian, workday, sf_rmk, njoyn)
+               job_board_api, schema_jobs, strathcona_careers, vpd_civilian, workday, sf_rmk, njoyn, avanti_listing)
 
 ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "goa_successfactors": goa_successfactors, "calgary_peoplesoft": calgary_peoplesoft,
@@ -7,4 +7,5 @@ ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "beaumont_jazzhr": beaumont_jazzhr, "grandeprairie_listing": grandeprairie_listing,
             "job_board_api": job_board_api, "schema_jobs": schema_jobs,
             "cfseu_wordpress": cfseu_wordpress, "assembly_ab": assembly_ab, "ahs_careers": ahs_careers,
-            "camh_oracle": camh_oracle, "gc_jobs": gc_jobs, "workday": workday, "sf_rmk": sf_rmk, "njoyn": njoyn}
+            "camh_oracle": camh_oracle, "gc_jobs": gc_jobs, "workday": workday, "sf_rmk": sf_rmk, "njoyn": njoyn,
+            "avanti_listing": avanti_listing}

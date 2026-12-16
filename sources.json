@@ -758,14 +758,13 @@
     {
       "id": "sprucegrove",
       "company": "City of Spruce Grove",
-      "adapter": "njoyn",
-      "url": "https://sprucegrove.njoyn.com/cl4/xweb/Xweb.asp?page=joblisting&CLID=72985&lang=1",
+      "adapter": "avanti_listing",
+      "url": "https://www.sprucegrove.org/careers",
       "official_domain": "sprucegrove.org",
       "found_on": "https://www.sprucegrove.org/careers/firefighter-recruitment/",
-      "enabled": false,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "paused_because": "2026-12-16: every Njoyn address for Spruce Grove (sprucegrove.njoyn.com and clients.njoyn.com, CL2 and cl4) answers 'EB02 Unexpected Error'. The City may have moved its job board; find the new one from sprucegrove.org before resuming."
+      "note": "Moved from Njoyn to Avanti (found by the owner, 2026-12-16). Avanti's robots.txt does not allow automated reading, so the City's own careers table is read (title, department, closing date) and each job links to Avanti for the full posting."
     },
     {
       "id": "stjohns",
