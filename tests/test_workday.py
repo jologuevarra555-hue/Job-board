@@ -66,6 +66,36 @@ class Workday(unittest.TestCase):
         self.assertTrue(all(u.startswith("https://td.wd3.myworkdayjobs.com/wday/cxs/td/TD_Bank_Careers/job/") for u in gets))
         self.assertEqual(len(saved["postings"]), 2)
 
+    def test_stops_asking_after_repeated_too_many_requests(self):
+        from pipeline.fetch import FetchError
+        many = {"total": 8, "jobPostings": [{"title": f"Job {i}", "externalPath": f"/job/x_R{i}", "bulletFields": [f"R{i}"]}
+                                            for i in range(8)]}
+        gets = []
+
+        def get(url, **kw):
+            gets.append(url)
+            raise FetchError(f"{url}: HTTP 429", status=429)
+        with tempfile.TemporaryDirectory() as tmp:
+            r = workday.fetch_source(SRC, tmp, fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None,
+                                     post_fn=lambda u, p: fetched(many if p["offset"] == 0 else {"jobPostings": []}))
+        self.assertEqual(len(gets), workday.GIVE_UP_AFTER_429)      # the other 5 wait for the next run
+        self.assertIn("8 failed", r.message)
+
+    def test_time_budget_per_employer(self):
+        many = {"total": 4, "jobPostings": [{"title": f"Job {i}", "externalPath": f"/job/x_R{i}", "bulletFields": [f"R{i}"]}
+                                            for i in range(4)]}
+        now, gets = [0.0], []
+
+        def get(url, **kw):
+            gets.append(url)
+            now[0] += 10 * 60                                       # each job page "takes" 10 minutes
+            return fetched(DETAIL, url)
+        with tempfile.TemporaryDirectory() as tmp:
+            workday.fetch_source(SRC, tmp, fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None,
+                                 post_fn=lambda u, p: fetched(many if p["offset"] == 0 else {"jobPostings": []}),
+                                 clock=lambda: now[0])
+        self.assertEqual(len(gets), 2)                              # 15-minute budget
+
     def test_robots_refusal(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = workday.fetch_source(SRC, tmp, robots_fn=lambda u: False, post_fn=None)

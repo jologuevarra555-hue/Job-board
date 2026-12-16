@@ -23,6 +23,8 @@ from .listed_jobs import ParseError
 
 PAGE = 20                 # Workday answers at most 20 jobs per request
 MAX_JOBS = 5000
+GIVE_UP_AFTER_429 = 3     # job pages refused in a row with "too many requests" before the rest waits for the next run
+SOURCE_BUDGET = 15 * 60   # seconds of job-page reading per employer per run; the rest waits for the next run
 
 
 def api_base(source):
@@ -105,7 +107,7 @@ def parse_detail(body: bytes) -> dict:
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
-                 limit=None, delay=1.0, post_fn=post_json):
+                 limit=None, delay=1.0, post_fn=post_json, clock=time.monotonic):
     from ..run import RunResult
     base = api_base(source)
     page_url = lambda path: f"https://{source['host']}/{source['site']}{path}"   # noqa: E731
@@ -143,7 +145,22 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if total and len(rows) < total * 0.95:
         complete = False
 
+    # Workday's shared servers can refuse an employer for an hour once asked too often. Waiting out every refusal made
+    # one employer take an hour (2026-12-15), so after a few refusals in a row, or after SOURCE_BUDGET, the remaining
+    # job pages are left for the next run instead (their saved text, if any, is kept).
+    started, refused = clock(), [0]
+    budget = float(source.get("time_budget_seconds", SOURCE_BUDGET))
+
     def read(row):
-        return parse_detail(get(base + row["path"], retries=3).body)
+        if refused[0] >= GIVE_UP_AFTER_429 or clock() - started > budget:
+            raise FetchError("not read this run: Workday asked to slow down or this employer's time was used up; "
+                             "it will be read on the next run")
+        try:
+            got = get(base + row["path"], retries=1)
+        except FetchError as e:
+            refused[0] = refused[0] + 1 if getattr(e, "status", None) == 429 else 0
+            raise
+        refused[0] = 0
+        return parse_detail(got.body)
 
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

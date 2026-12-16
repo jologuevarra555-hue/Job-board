@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -60,7 +61,7 @@ def lane(source) -> str:
     return f"workday-{m.group(1)}" if m else source["id"]
 
 
-def fetch_enabled(root, *, run=None, delay=1.0, say=print):
+def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
@@ -90,9 +91,21 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print):
     lanes = {}
     for s in sources:
         lanes.setdefault(lane(s), []).append(s)
+    # A time budget for the whole fetch, so Collect jobs always has time left to save what was read (a run cancelled by
+    # its time limit saves nothing). A source not started in time keeps its saved jobs and is read on the next run.
+    budget, started = float(os.environ.get("JF_FETCH_BUDGET", str(60 * 60))), clock()
+
+    def one_in_time(s):
+        if s.get("enabled", True) is not False and clock() - started > budget:
+            say(f"[out_of_time] {s['id']}: not read this run (the collection's time budget was used). Its saved jobs "
+                "are kept; it is read on the next run.", flush=True)
+            return (s["id"], s.get("company") or s["id"], "failure",
+                    "[out_of_time] not read this run (time budget used); saved jobs kept")
+        return one(s)
+
     with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "6")))) as pool:
         done = {}
-        for part in pool.map(lambda ss: [(x["id"], one(x)) for x in ss], lanes.values()):
+        for part in pool.map(lambda ss: [(x["id"], one_in_time(x)) for x in ss], lanes.values()):
             done.update(part)
     rows = [done[s["id"]] for s in sources]
     for _, _, outcome, _ in rows:

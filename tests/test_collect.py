@@ -219,6 +219,23 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class FetchBudget(unittest.TestCase):
+    def test_sources_not_started_in_time_wait_for_the_next_run(self):
+        from pipeline.run import RunResult
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": "a", "company": "A", "url": "https://a.ca/", "lane": "one"},
+                {"id": "b", "company": "B", "url": "https://b.ca/", "lane": "one"}]}))
+            now = [0.0]
+
+            def fake(s, out, delay):
+                now[0] += 2 * 60 * 60                               # the first source takes two hours
+                return RunResult("ok", "fine")
+            rows, any_ok, any_failed = cli.fetch_enabled(Path(tmp), run=fake, say=lambda *a, **k: None, clock=lambda: now[0])
+        self.assertEqual([r[2] for r in rows], ["success", "failure"])
+        self.assertIn("out_of_time", rows[1][3])
+
+
 class Lanes(unittest.TestCase):
     def test_workday_clusters_share_a_lane(self):
         self.assertEqual(cli.lane({"id": "td", "host": "td.wd3.myworkdayjobs.com"}), "workday-wd3")
