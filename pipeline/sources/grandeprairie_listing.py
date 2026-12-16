@@ -176,11 +176,27 @@ def read_posting(url):
         raise FetchError(f"{first}; backup: {e}" if first else str(e), status=e.status)
 
 
+VERIFYING = re.compile(r"request is being verified|One moment, please", re.I)
+
+
 def fetch_source(source, out_root, **kw):
     """Reads the City's table; and each posting through Firecrawl or, as the backup, Scrapling (portal addresses only).
     With neither available the jobs keep the table's details only."""
     global JOB_PAGES
     JOB_PAGES = bool(firecrawl.api_key()) or scrapling_fetch.available()
+    scrape = kw.pop("scrape_fn", None) or (firecrawl.scrape if firecrawl.api_key() else None)
+    if scrape:
+        first = kw.get("fetch_fn") or html_pages.default_fetch
+
+        def checked(url, **fkw):
+            # The City's site sometimes shows GitHub's computers a "please wait, verifying" page instead of the job
+            # table (seen 2026-12-15/16). Firecrawl then reads the same public page once (owner approved, inside the
+            # monthly ceiling in firecrawl.py).
+            got = first(url, **fkw)
+            if urlsplit(url).netloc != PORTAL and VERIFYING.search(got.body[:5000].decode("utf-8", errors="replace")):
+                return scrape(url, raw=True)
+            return got
+        kw["fetch_fn"] = checked
     if JOB_PAGES:
         plain = kw.get("fetch_fn") or html_pages.default_fetch
 

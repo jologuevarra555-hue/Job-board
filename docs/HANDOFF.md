@@ -53,6 +53,19 @@ what is still open, so a new chat can pick up without the old conversation.
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
 list is marked no longer listed (kept, not deleted); at most `max_pages_per_run` job pages per run, new jobs first.
 
+## Fixing a failing site cheaply (lessons from 2026-12-16)
+1. Read the saved evidence first (free): `retrieval_error` in `data/raw/<id>/postings.json` and the Collect jobs log.
+2. Put every page you need in `discover/dump_urls.txt` and run **Find job sites** once with `only = dump`.
+3. Build and test against those saved pages here.
+4. Run **Find job sites** with `only = trial:<id>,<id>` to run just those readers (nothing is saved).
+5. Prefer plain public routes: a site's `sitemap.xml` (newer SuccessFactors sites list every job there, often with
+   full text), public JSON, RSS. Never work around a site's session or token checks.
+- Workday "wd3" employers are marked `"slow"`: a moving slice of the list and up to 15 postings a run, stopping at the
+  first refusal. The hourly **Workday catch-up** workflow (PR #6, owner merges) reads them; normal sources don't wait.
+- Firecrawl is used only as a fallback for CFSEU's and Grande Prairie's robot checks (plus Grande Prairie's portal
+  pages), with a ceiling of 400 pages a month (`data/firecrawl_usage.json`, `FIRECRAWL_MONTHLY_CAP`).
+- Spruce Grove is paused: its Njoyn board errors (find its new board from sprucegrove.org).
+
 ## Scam/spam check (`pipeline/trust.py`)
 - A source is shown only if its listing is https, it has `official_domain` in sources.json, and the listing host is that
   domain or a known hiring system (Workday, SuccessFactors, Njoyn, …). Job links must be on the same trusted hosts

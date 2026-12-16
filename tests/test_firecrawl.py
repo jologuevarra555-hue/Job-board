@@ -120,6 +120,23 @@ class Client(unittest.TestCase):
             firecrawl.scrape("https://cityofgp.startdate.ca/#/x")
 
 
+class RobotCheck(unittest.TestCase):
+    def test_verifying_page_is_read_through_firecrawl(self):
+        site = Site({LISTING: "<html><body>One moment, please... Please wait while your request is being verified...</body></html>"})
+        asked = []
+
+        def scrape(url, raw=False):
+            asked.append((url, raw))
+            return Fetched(url, url, 200, "text/html", fx("grandeprairie_listing.html").encode(), "sha", "2026-12-16T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"FIRECRAWL_API_KEY": ""}), \
+                mock.patch.object(scrapling_fetch, "available", lambda: False):
+            r = gp.fetch_source(SOURCES["grandeprairie"], Path(tmp), fetch_fn=site.fetch, robots_fn=lambda u: True,
+                                sleep=lambda s: None, scrape_fn=scrape)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(asked, [(LISTING, True)])
+        self.assertGreater(len(r.postings), 0)
+
+
 class Collect(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
