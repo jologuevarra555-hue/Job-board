@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:#173433;font:16px/1.5 "Segoe UI",sans-serif}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#103f38;color:white;padding:16px max(5%,(100% - 1100px)/2);font-size:21px}
+header span{color:#ffcb79;margin-right:8px}
+main{width:min(90%,1100px);margin:36px auto}
+h1,h2{line-height:1.2;letter-spacing:-.04em;margin:12px 0 20px}
+h1{font-size:clamp(30px,4vw,42px)}
+#gate,article,#queue{background:white;border:1px solid #d7e2de;border-radius:18px;box-shadow:0 6px 24px #11393108}
+#gate,#message{max-width:460px;margin:auto}
+#gate{margin:10vh auto 16px;padding:clamp(20px,5vw,42px)}
+details{margin-top:24px}
+p,summary,small{color:#536d68}
+summary,button{cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #b9ccc6;padding:10px 14px;border-radius:10px;max-width:100%}
+button,small,label{font-weight:600}
+#lock{background:transparent;font-size:15px}
+.primary{background:#086451;color:white;border-color:transparent}
+button:hover{box-shadow:inset 0 0 0 2px #6fb29d}
+label{display:block;margin:18px 0}
+label>*{display:block;width:100%;margin-top:6px;font-weight:400}
+.filters>*{flex:1}
+#search{flex:3;min-width:min(240px,100%)}
+.columns{display:grid;grid-template-columns: 2fr 3fr;gap:24px;align-items:start}
+#queue{max-height:65vh;overflow:auto}
+#queue button{display:grid;text-align:left;width:100%;border:none;border-radius:0;border-bottom:1px solid #dde8e4;padding:17px;gap:5px}
+#queue button[aria-pressed=true]{background:#e3f4ec;box-shadow:inset 4px 0 #086451}
+#queue span{font-weight:400;font-size:14px}
+article{padding:clamp(16px,3vw,30px)}
+article,#queue button{overflow-wrap:anywhere;min-width:0}
+#body{white-space:pre-wrap;color:inherit}
+a,#saved,small{color:#086451}
+hr{border:none;border-top:1px solid #dde8e4;margin:24px 0}
+@media(max-width:720px){.columns{grid-template-columns:100%}#queue{max-height:32vh}header{font-size:17px}}
+

@@ -28,6 +28,7 @@
     </nav>
     <div class="tools">
       <span id="updated"></span>
+      <button hidden id="settings" aria-label="Settings" title="Settings" aria-haspopup="dialog">⚙︎</button>
       <button id="theme" type="button" aria-label="Switch theme"></button>
     </div>
   </div>
@@ -107,6 +108,24 @@
           <button class="btn primary" id="apply">Show jobs</button></footer>
       </form>
     </dialog>
+<dialog id="preferences" aria-labelledby="prefsTitle">
+  <div class="spread"><h2 id="prefsTitle">Settings</h2><button id="closePrefs">Close</button></div>
+  <button class="btn" id="siteIssue">⚑ Report a website issue</button>
+</dialog>
+<dialog id="issue" aria-labelledby="issueTitle">
+  <form id="issueForm">
+    <h2 id="issueTitle"></h2>
+    <p class="muted" id="subject"></p>
+    <label>What went wrong?<select id="reason" required></select></label>
+    <label>Details <span id="optional">(optional)</span>
+      <textarea id="details" rows="4" maxlength="1500" placeholder="What did you notice? What should happen instead?"></textarea>
+    </label>
+    <small>Leave out personal or sensitive information. Only the site owner can review reports.</small>
+    <p role="status" id="receipt"></p>
+    <footer class="spread"><button type="button" id="leave">Cancel</button>
+      <button class="btn primary" id="sendIssue">Send report</button></footer>
+  </form>
+</dialog>
 <script src="/ui/board.js"></script>
 </body>
 </html>

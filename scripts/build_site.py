@@ -20,13 +20,14 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline.board import Refusal, build_board  # noqa: E402
 
-# The published pages load nothing from anywhere but the site itself, and run only the site's own script file: no
+# The published pages use local assets. Only the optional reports origin is added to connect-src. No
 # inline script, so even a hostile job posting that slipped through could not run code (tests/test_security.py).
 CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; '
        'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\'; '
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
-UI_FILES = ("board.js", "board.css", "range.svg")
+UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js")
+REPORTS = ""  # Set to the deployed reports Worker origin after owner enrollment.
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
 LEFTOVER = re.compile(r'(?:href|src)\s*[=:]\s*"/|fetch\("/(?!api/)|url\("/')
@@ -52,7 +53,13 @@ def page(src: Path) -> str:
     """One page, ready to publish: reads the jobs from board.json, with the site's CSP."""
     s = relink(src.read_text(encoding="utf-8"))
     s = replace_once(s, '<html lang="en">', '<html lang="en" data-board="board.json">', src.name)
-    return replace_once(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + CSP, src.name)
+    policy = CSP
+    if REPORTS:
+        if not re.fullmatch(r"https://[a-z0-9.-]+|http://localhost:[0-9]+", REPORTS):
+            raise ValueError("Invalid reports origin")
+        policy = policy.replace("connect-src 'self'", "connect-src 'self' " + REPORTS)
+        s = s.replace('data-board="board.json"', f'data-board="board.json" data-reports="{REPORTS}"')
+    return replace_once(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, src.name)
 
 
 def build(out: Path) -> dict:

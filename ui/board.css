@@ -296,3 +296,19 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+#settings { font-size: 23px; width: 44px; color: var(--muted); }
+.flag { font-size: 14px; color: var(--muted); padding-inline: 6px; }
+.flag:hover, #settings:hover { color: var(--accent); }
+#issueForm { display: grid; gap: 14px; }
+#issueForm textarea { width: 100%; padding: 12px; font: inherit; border: 1px solid var(--edge);
+  border-radius: 10px; background: var(--card); color: var(--ink); resize: vertical; }
+#issueForm small, #optional { color: var(--muted); font-weight: 400; }
+#receipt { color: var(--accent); font-weight: 600; }
+#siteIssue { width: 100%; margin-top: 14px; }
+@media (max-width: 900px) {
+  .tools:has(#settings:not([hidden])) { gap: 0; }
+  .tools:has(#settings:not([hidden])) #updated { display: none; }
+}
+@media (max-width: 390px) {
+  .bar:has(#settings:not([hidden])) .brand svg { display: none; }
+}

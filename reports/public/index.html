@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports · Job Finder</title>
+<link rel="stylesheet" href="/inbox.css">
+<header><strong><span>⚑</span> Job Finder</strong><button id="lock" hidden>Lock dashboard</button></header>
+<main>
+<section id="gate">
+  <small>OWNER ACCESS</small>
+  <h1>Report inbox</h1>
+  <p>Use your passkey to review feedback from Job Finder.</p>
+  <button class="primary" id="enter">Unlock with passkey</button>
+  <details><summary>First time here?</summary>
+    <label>One-time setup code<input id="setup" type="password" autocomplete="off"></label>
+    <button id="enroll">Register owner passkey</button>
+  </details>
+</section>
+<p role="status" id="message"></p>
+<section id="desk" hidden>
+  <div class="row"><h1>Report inbox</h1><button id="refresh">Refresh</button></div>
+  <div class="row filters">
+    <input id="search" type="search" aria-label="Search reports" placeholder="Search jobs, issues or notes">
+    <select id="kind" aria-label="Report type"><option value="">All reports</option><option value="job">Jobs</option><option value="site">Website</option></select>
+    <select id="status" aria-label="Filter by status"><option value="">All statuses</option><option>New</option><option>Reviewing</option><option>Resolved</option><option>Dismissed</option></select>
+  </div>
+  <p id="counts"></p>
+  <div class="columns"><div id="queue"></div><article id="review" hidden>
+    <small id="stamp"></small><h2 id="reason"></h2><strong id="subject"></strong>
+    <p id="body"></p><a id="link" target="_blank" rel="noopener noreferrer">Open posting ↗</a>
+    <hr>
+    <label>Status<select id="state"><option>New</option><option>Reviewing</option><option>Resolved</option><option>Dismissed</option></select></label>
+    <label>Private notes<textarea rows="4" maxlength="2000" id="notes" placeholder="What did you check? What needs fixing?"></textarea></label>
+    <div class="row"><button id="copy">Copy issue</button><button class="primary" id="save">Save changes</button></div>
+    <p id="saved" role="status"></p>
+  </article></div>
+</section>
+</main>
+<script src="/inbox.js"></script>
+</html>

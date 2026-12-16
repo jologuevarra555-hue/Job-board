@@ -1,7 +1,10 @@
 # Security
 
-Job Finder is a public job board: it reads public job postings and publishes them on GitHub Pages. It has no logins,
-no accounts, no payments and stores no personal data, so there is little to steal. The real risks, and what guards each:
+Job Finder publishes public job postings on GitHub Pages. Browsing needs no account.
+The optional [report inbox](reports/README.md) runs separately. Visitor comments can contain
+personal data. Never publish the database or add comments, notes or enrollment codes to Git.
+The Worker checks an owner passkey and a short-lived session before returning private reports.
+The keyboard shortcut only opens the sign-in page.
 
 | Risk | What protects against it |
 | --- | --- |

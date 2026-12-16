@@ -472,6 +472,79 @@
     return el("div", {class: "share"}, button, status);
   }
 
+  const reports = document.documentElement.dataset.reports;
+  if (reports) {
+    $("settings").hidden = false;
+    $("settings").onclick = () => $("preferences").showModal();
+    $("closePrefs").onclick = () => $("preferences").close();
+    $("siteIssue").onclick = () => { $("preferences").close(); report(); };
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        if (!e.repeat) window.open(reports, "_blank", "noopener,noreferrer");
+      }
+    });
+  }
+
+  async function report(job) {
+    const kind = job ? "job" : "site";
+    const context = job ? {job: job.key, title: job.title, employer: nameOf(job.source)} : {};
+    const modal = $("issue"), send = $("sendIssue"), reason = $("reason"), details = $("details");
+    $("issueForm").reset();
+    $("issueTitle").textContent = job ? "Report this job" : "Report a website issue";
+    $("subject").textContent = job ? context.title + " · " + context.employer : "Job Finder";
+    $("receipt").textContent = "";
+    $("leave").textContent = "Cancel";
+    $("leave").onclick = () => modal.close();
+    send.hidden = false;
+    send.disabled = true;
+    reason.disabled = details.disabled = false;
+    reason.replaceChildren(new Option("Choose a reason", ""));
+    reason.onchange = () => {
+      details.required = reason.value === "Other";
+      $("optional").hidden = details.required;
+      details.setCustomValidity("");
+    };
+    details.oninput = () => details.setCustomValidity("");
+    reason.onchange();
+    modal.showModal();
+    try {
+      const {reasons} = await import("./reasons.js");
+      for (const label of reasons[kind]) reason.add(new Option(label, label));
+      send.disabled = false;
+    } catch {
+      $("receipt").textContent = "Couldn’t load reasons. Refresh the page and try again.";
+      return;
+    }
+    modal.oncancel = e => { if ($("leave").disabled) e.preventDefault(); };
+    $("issueForm").onsubmit = async e => {
+      e.preventDefault();
+      if (send.disabled || send.hidden) return;
+      if (details.required && !details.value.trim()) {
+        details.setCustomValidity("Please describe the issue.");
+        return details.reportValidity();
+      }
+      $("receipt").textContent = "Sending…";
+      send.disabled = $("leave").disabled = reason.disabled = details.disabled = true;
+      try {
+        const res = await fetch(reports + "/submit", {method:"POST", credentials:"omit",
+          headers:{"Content-Type":"application/json"}, signal:AbortSignal.timeout(12000),
+          body:JSON.stringify({...context, kind, reason:reason.value, details:details.value.trim()})});
+        if (res.status === 429) throw new Error("limit");
+        if (!res.ok || !(await res.json()).received) throw new Error();
+        $("receipt").textContent = "Thanks! Your report was sent.";
+        send.hidden = true;
+        $("leave").textContent = "Done";
+      } catch (err) {
+        $("receipt").textContent = err.message === "limit" ? "Please wait a minute before sending again." :
+          "Couldn’t confirm delivery. Check your connection and try again.";
+        send.disabled = reason.disabled = details.disabled = false;
+      } finally {
+        $("leave").disabled = false;
+      }
+    };
+  }
+
   function detail(j) {
     const c = closes(j);
     const url = webLink(j.url), applyUrl = webLink(j.apply_url);
@@ -498,7 +571,8 @@
         el("p", null, "Never pay, buy gift cards or share banking details to get a job.")) : null,
       el("div", {class: "actions"},
         url ? action("Open on employer site", url, true) : null,
-        applyUrl && applyUrl !== url ? action("Apply", applyUrl, !url) : null),
+        applyUrl && applyUrl !== url ? action("Apply", applyUrl, !url) : null,
+        reports ? el("button", {class:"flag", onclick:() => report(j)}, "⚑ Report job") : null),
       el("h3", {class: "sectionTitle"}, "Job description"),
       j.description
         ? el("div", {class: "text"}, body(j.description))
