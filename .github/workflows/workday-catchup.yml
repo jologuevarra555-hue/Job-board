@@ -23,23 +23,78 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
+      - name: Select isolated trial or regular collection
+        id: window
+        run: |
+          if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-17 15:45:00 UTC' +%s)" ]; then
+            echo "trial=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Get the code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: ${{ steps.window.outputs.trial != 'true' }}
+
+      - name: Restore isolated WD3 data
+        if: steps.window.outputs.trial == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/wd3-trial
+          key: wd3-dec16-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: wd3-dec16-v1-
+
+      - name: Skip setup when no employer is due
+        id: due
+        if: steps.window.outputs.trial == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          file = Path(os.environ["RUNNER_TEMP"]) / "wd3-trial/timing.json"
+          state = json.loads(file.read_bytes()) if file.exists() else {}
+          now = time.time()
+          due = any(state.get("employers", {}).get(s["id"], {}).get("next", 0) <= now
+                    for s in json.loads(Path("sources.json").read_bytes())["sources"]
+                    if s.get("slow") and s.get("enabled", True))
+          if not due or now >= state.get("started", now) + 86400:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  print("skip=true", file=f)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  print("No trial requests due. Production files unchanged.", file=f)
+          PY
 
       - name: Set up Python
+        if: steps.due.outputs.skip != 'true'
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install packages
+        if: steps.due.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
+      - name: Run limited trial in temporary storage
+        if: steps.window.outputs.trial == 'true' && steps.due.outputs.skip != 'true'
+        timeout-minutes: 9
+        run: |
+          git apply trial/collector.patch
+          python -m trial.run
+
+      - name: Save isolated WD3 progress
+        if: always() && steps.window.outputs.trial == 'true' && steps.due.outputs.skip != 'true' && !cancelled()
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/wd3-trial
+          key: wd3-dec16-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Read the slow employers
+        if: steps.window.outputs.trial != 'true'
         continue-on-error: true
         env:
           JF_FETCH_BUDGET: "1200"
         run: python -m pipeline.cli fetch-enabled --only-slow
 
       - name: Save changed data files
+        if: steps.window.outputs.trial != 'true'
         run: python scripts/save_data.py

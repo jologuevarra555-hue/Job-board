@@ -1,0 +1,265 @@
+--- a/pipeline/fetch.py
++++ b/pipeline/fetch.py
+@@ -21,9 +21,17 @@
+
+
+ class FetchError(Exception):
+-    def __init__(self, message, status=None):
++    def __init__(self, message, status=None, retry_after=None):
+         super().__init__(message)
+         self.status = status
++        self.retry_after = retry_after       # the site's Retry-After header, as sent (seconds or a date), if any
++
++
++def retry_after_of(e):
++    try:
++        return e.headers.get("Retry-After")
++    except AttributeError:
++        return None
+
+
+ @dataclass
+@@ -72,7 +80,7 @@
+             if e.code in RETRY_STATUS and attempt < retries:
+                 time.sleep(wait_after(e, backoff, attempt))
+                 continue
+-            raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
++            raise FetchError(f"{url}: HTTP {e.code}", status=e.code, retry_after=retry_after_of(e)) from e
+         except (URLError, TimeoutError, ConnectionError) as e:
+             if attempt < retries:
+                 time.sleep(backoff * (attempt + 1))
+--- a/pipeline/sources/workday.py
++++ b/pipeline/sources/workday.py
+@@ -11,13 +11,19 @@
+ robots.txt is honoured for every address. No HTTP happens in the parse functions."""
+ import hashlib
+ import json
++import math
+ import re
+ import time
++from datetime import datetime, timezone, timedelta
++from email.utils import parsedate_to_datetime
++from pathlib import Path
+ from urllib.error import HTTPError, URLError
+ from urllib.request import Request, urlopen
+
+ from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
++from ..fetch import retry_after_of
+ from ..htmltext import html_to_text
++from ..storage import read_json, write_json_atomic
+ from . import listed_jobs
+ from .listed_jobs import ParseError
+
+@@ -45,7 +51,7 @@
+             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                 time.sleep(wait_after(e, backoff, attempt))
+                 continue
+-            raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
++            raise FetchError(f"{url}: HTTP {e.code}", status=e.code, retry_after=retry_after_of(e)) from e
+         except (URLError, TimeoutError, ConnectionError) as e:
+             if attempt < retries:
+                 time.sleep(backoff * (attempt + 1))
+@@ -109,10 +115,10 @@
+ SLOW_LIST_PAGES = 5      # list pages a "slow" employer reads per run besides the first (newest jobs)
+
+
+-def list_offsets(source, now, total):
++def list_offsets(source, now, total, resume=None):
+     """Which list pages to ask for. Normally every page from the start. For an employer marked "slow" (Workday servers
+     that refuse GitHub's computers after a few requests): the first page (the newest jobs, and the total), then a few
+-    pages from a starting point that moves on every hour, so over many short runs the whole list is covered."""
++    older pages. Use the saved position when available so missed hours do not skip pages."""
+     if not source.get("slow"):
+         yield from range(0, MAX_JOBS, PAGE)
+         return
+@@ -123,12 +129,139 @@
+     pages = (n + PAGE - 1) // PAGE - 1                # pages after the first
+     per = int(source.get("list_pages_per_run", SLOW_LIST_PAGES))
+     start = (int(now() // 3600) * per) % pages
++    if resume is not None:
++        start = resume // PAGE - 1 if resume <= pages * PAGE else 0
+     for i in range(min(per, pages)):
+         yield PAGE * (1 + (start + i) % pages)
+
+
++# Employers marked "slow" (Workday's wd3 refuses GitHub's computers with HTTP 429, often on the first request).
++# Observed 2026-12-16: one employer refused while the next, on the same server, answered seconds later. So:
++#  * a refusal (robots.txt, job list or job page) stops only that employer's address, for the rest of the run;
++#  * the address then waits: the site's Retry-After (seconds or a date), honoured in full and rounded up to a whole
++#    second; without one (or with one that cannot be read), COOLDOWN_FIRST, doubling after each refusal in a row, never
++#    longer than COOLDOWN_MAX. Kept in data/raw/<id>/cooldown.json so later runs respect it;
++#  * every request to one Workday server (any employer, any kind) is spaced by the employer's crawl delay.
++COOLDOWN_FIRST = 50 * 60       # under an hour, so the next hourly run may try again
++COOLDOWN_MAX = 24 * 3600      # longest fallback wait (a Retry-After the site sends is not shortened)
++LATEST = datetime(9999, 12, 31, 23, 59, 59, tzinfo=timezone.utc).timestamp()   # the latest date that can be stored
++PACERS: dict = {}              # last request time per Workday server, for this process (one Actions run)
++
++
++def cluster_key(source):
++    m = re.search(r"\.(wd\d+)\.myworkday", source.get("host") or "")
++    return m.group(1) if m else source.get("host")
++
++
++def _iso(ts):
++    return (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=ts)).isoformat(timespec="seconds")
++
++
++def _ts(iso):
++    try:
++        return datetime.fromisoformat(iso).timestamp()
++    except (TypeError, ValueError, OverflowError):
++        return None
++
++
++def retry_after_seconds(value, now_ts):
++    """Retry-After as seconds from now: a number of seconds (fractions allowed) or an HTTP date (a past date is 0).
++    None if missing or unreadable (empty, negative, not a number, inf/nan, an impossible date): the caller then uses
++    its fallback. Very large values are kept; next_cooldown limits them only to the latest storable date."""
++    if value is None:
++        return None
++    v = str(value).strip()
++    if not v:
++        return None
++    if re.fullmatch(r"\d+(\.\d+)?", v):
++        return float(v)                                 # may be huge: that is handled where the date is made
++    try:
++        d = parsedate_to_datetime(v)
++    except (TypeError, ValueError, IndexError, OverflowError):
++        return None
++    if d is None:
++        return None
++    if d.tzinfo is None:
++        d = d.replace(tzinfo=timezone.utc)
++    try:
++        return max(0.0, d.timestamp() - now_ts)
++    except (OverflowError, OSError, ValueError):
++        return None
++
++
++def next_cooldown(source, prev, retry_after, now_ts):
++    strikes = int((prev or {}).get("strikes") or 0) + 1
++    wait = retry_after_seconds(retry_after, now_ts)
++    if wait is not None:
++        based_on = "Retry-After"
++    else:                                               # only this fallback is capped
++        based_on = "no usable Retry-After: waiting longer after each refusal in a row"
++        wait = min(COOLDOWN_FIRST * 2 ** min(strikes - 1, 10), COOLDOWN_MAX)
++    until = now_ts + wait
++    if not math.isfinite(until) or until > LATEST:     # a delay past the year 9999: wait as long as can be stored
++        until, based_on = LATEST, based_on + " (beyond the latest storable date)"
++    return {"host": source["host"], "strikes": strikes, "refused_at": _iso(now_ts),
++            "not_before": _iso(math.ceil(until)),     # rounded up: never a request before the site allows
++            "based_on": based_on}
++
++
++class _Gate:
++    """All requests for one slow employer: spaced on the server's shared pacer, never retried, and none after a 429."""
++    def __init__(self, pacer, gap, clock, sleep):
++        self.pacer, self.gap, self.clock, self.sleep, self.refused = pacer, gap, clock, sleep, None
++
++    def wrap(self, fn):
++        def call(url, *a, **kw):
++            if self.refused is not None:
++                raise FetchError(f"{url}: not asked (this address answered HTTP 429 earlier in this run)", status=429)
++            last = self.pacer.get("last")
++            if last is not None and self.clock() - last < self.gap:
++                self.sleep(self.gap - (self.clock() - last))
++            kw["retries"] = 0
++            try:
++                return fn(url, *a, **kw)
++            except FetchError as e:
++                if getattr(e, "status", None) == 429:
++                    self.refused = e
++                    self.stage = ("robots.txt" if url.endswith("/robots.txt") else
++                                  "job list" if a else "job description")
++                raise
++            finally:
++                self.pacer["last"] = self.clock()
++        return call
++
++
+ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
+                  limit=None, delay=1.0, post_fn=post_json, clock=time.monotonic, now=time.time):
++    if not source.get("slow"):
++        return _fetch(source, out_root, fetch_fn=fetch_fn, robots_fn=robots_fn, sleep=sleep, limit=limit, delay=delay,
++                      post_fn=post_fn, clock=clock, now=now)
++    from ..run import RunResult
++    path = Path(out_root) / "raw" / source["id"] / "cooldown.json"
++    prev = read_json(path, default=None) or {}
++    wait_until = _ts(prev.get("not_before"))
++    if wait_until and now() < wait_until:
++        return RunResult("cooldown", f"not asked this run: Workday asked to slow down; this address waits until "
++                                         f"{prev['not_before']}. Saved postings were kept unchanged.")
++    gap = max(delay, float(source.get("crawl_delay", 2)))
++    gate = _Gate(PACERS.setdefault(cluster_key(source), {}), gap, clock, sleep)
++    fetch_fn, post_fn = gate.wrap(fetch_fn), gate.wrap(post_fn)
++    if robots_fn is default_robots:      # robots.txt goes through the same gate (one try, spaced, stops on 429)
++        robots_fn = lambda u, _f=fetch_fn: default_robots(u, fetch_fn=_f)       # noqa: E731
++    result = _fetch(source, out_root, fetch_fn=fetch_fn, robots_fn=robots_fn, sleep=lambda s: None, limit=limit,
++                    delay=delay, post_fn=post_fn, clock=clock, now=now)
++    if gate.refused is not None:
++        cooldown = next_cooldown(source, prev, gate.refused.retry_after, now())
++        write_json_atomic(path, cooldown)
++        notice = f"HTTP 429 at {gate.stage}. Next request no earlier than {cooldown['not_before']}."
++        # A successful save does not imply the requested details were available.
++        return RunResult("partial" if result.ok else result.status, f"{notice} {result.message}", result.postings)
++    elif prev.get("strikes") and result.ok:
++        write_json_atomic(path, {"host": source["host"], "strikes": 0, "cleared_at": _iso(now())})
++    return result
++
++
++def _fetch(source, out_root, *, fetch_fn, robots_fn, sleep, limit, delay, post_fn, clock, now):
+     from ..run import RunResult
+     base = api_base(source)
+     page_url = lambda path: f"https://{source['host']}/{source['site']}{path}"   # noqa: E731
+@@ -141,7 +274,18 @@
+         return RunResult("fetch_failed", f"{e}. Saved postings were kept unchanged.")
+     rows, seen, total, complete, sha = [], set(), None, True, None
+     slow = bool(source.get("slow"))
+-    for offset in list_offsets(source, now, lambda: total):
++    cursor = Path(out_root) / "raw" / source["id"] / "workday_cursor.json"
++    resume = None
++    if slow and not limit:
++        saved = read_json(cursor, default=None) or {}
++        value = saved.get("offset")
++        if (saved.get("site") == base and type(value) is int and value >= PAGE and value % PAGE == 0):
++            resume = value
++    next_offset = None
++    for offset in list_offsets(source, now, lambda: total, resume):
++        if slow and offset:
++            # Keep the failed page as the next one to try, even if the clock advances.
++            next_offset = offset
+         try:
+             if offset or rows:
+                 sleep(delay)
+@@ -158,6 +302,11 @@
+         if stated:                       # Workday states the total on the first page only
+             total = stated if total is None else total
+         new = [r for r in page if r["url"] not in seen]
++        if slow and offset:
++            if not new:
++                complete = False
++                break
++            next_offset = offset + PAGE if offset + PAGE < total else PAGE
+         seen.update(r["url"] for r in new)
+         rows.extend(new)
+         if not slow and (len(page) < PAGE or not new or (total is not None and len(rows) >= total)
+@@ -169,7 +318,7 @@
+     if not rows:
+         return RunResult("no_postings_found", "The Workday job list answered with no jobs. Not treating that as 'all "
+                                               "closed'. Saved postings were kept unchanged.")
+-    if total and len(rows) < total * 0.95:
++    if (slow and not total) or (total and len(rows) < total * 0.95):
+         complete = False
+
+     # Workday's shared servers can refuse an employer for an hour once asked too often. Waiting out every refusal made
+@@ -191,4 +340,8 @@
+         refused[0] = 0
+         return parse_detail(got.body)
+
+-    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)
++    result = listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)
++    # Save progress only after the postings have been written. A crash can repeat a page but never skip it.
++    if result.ok and slow and not limit and next_offset is not None and not complete and next_offset != resume:
++        write_json_atomic(cursor, {"site": base, "offset": next_offset})
++    return result
