@@ -1,5 +1,7 @@
 # Job Finder rules (shared by every chat session)
 
+Before editing, follow AGENTS.md and run `bash scripts/session-start.sh` in a fresh task checkout. Keep any held branch for review.
+
 This project is worked on by several chats at once. Keep them in sync.
 
 ## Start every session

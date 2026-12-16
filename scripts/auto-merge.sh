@@ -63,6 +63,10 @@ for attempt in 1 2 3; do
     SUBJ=$(git log -1 --no-merges --format=%s origin/main..origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
     [ -n "$SUBJ" ] || SUBJ=$(git log -1 --format=%s origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
     PREV=$(git rev-parse HEAD)
+    if ! python3 scripts/check_overlap.py HEAD "origin/$b"; then
+      echo "Concurrent changes in $b. Branch kept for review."
+      FAILED="$FAILED $b"; continue
+    fi
     if ! git merge --squash origin/$b >/tmp/merge.out 2>&1; then
       echo "CONFLICT in $b - left for its chat to fix"; git merge --abort 2>/dev/null; git reset -q --hard "$PREV"; FAILED="$FAILED $b"; continue
     fi
@@ -74,7 +78,7 @@ for attempt in 1 2 3; do
     fi
     LAST=$(git log --format=%s | grep -io '^build [0-9]*' | grep -o '[0-9]*' | sort -n | tail -1)
     N=$(( ${LAST:-0} + 1 ))
-    git commit -q -m "Build $N: $SUBJ" -m "From $b"        # safe-push.sh looks for this line to know its work is in main
+    git commit -q -m "Build $N: $SUBJ" -m "From $b" || exit 1        # safe-push.sh looks for this line to know its work is in main
     if checks; then DONE="$DONE $b"; MERGED="$MERGED $b=$N"; echo "Merged $b as Build $N"
     else echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; FAILED="$FAILED $b"; fi
   done
@@ -85,7 +89,14 @@ for attempt in 1 2 3; do
 done
 
 # remove branches that are now inside main
-for b in $DONE; do git push -q origin --delete "$b" 2>/dev/null; done
+for b in $DONE; do
+  tested=$(git rev-parse "refs/remotes/origin/$b") || exit 1
+  # Delete only the exact revision we tested. A newer save must stay queued.
+  git push -q --force-with-lease="refs/heads/$b:$tested" origin ":refs/heads/$b" || {
+    echo "$b changed or cleanup failed. Check the queue."
+    FAILED="$FAILED $b"
+  }
+done
 
 # Pushes made with the Actions token don't start other workflows, so ask "Publish site" to run
 # when the merged work touches the published page.

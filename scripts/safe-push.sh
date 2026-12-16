@@ -19,6 +19,8 @@ if ! git diff --cached --quiet; then git commit -q -m "wip: $MSG" || exit 1; fi
 git fetch -q origin main || { echo "Could not reach GitHub"; exit 1; }
 if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then echo "Nothing new to push."; exit 0; fi
 
+python3 scripts/check_overlap.py origin/main HEAD || exit 2
+
 # bring everyone else's latest work under mine, so my branch starts from the newest main
 if ! git merge -q --no-edit origin/main >/tmp/merge.err 2>&1; then
   echo "CONFLICT: another chat changed the same lines. Files:"
@@ -35,25 +37,20 @@ for f in ui/*.js scripts/*.js; do
   node --check "$f" 2>/tmp/js.err || { cat /tmp/js.err; echo "STOP: $f has a syntax error. Not pushed."; exit 3; }
 done
 
-BR="chat/$(date +%m%d-%H%M%S)-$RANDOM"
-MINE=$(git rev-parse HEAD)
-git push -q origin "HEAD:refs/heads/$BR" || { echo "Push failed"; exit 4; }
+BR="chat/$(date +%m%d-%H%M%S)-$RANDOM-$RANDOM"
+MINE=$(git rev-parse HEAD) || exit 1
+git push -q origin "$MINE:refs/heads/$BR" || { echo "Push failed"; exit 4; }
 echo "Saved to $BR. GitHub is testing it and merging it into main..."
 
-for i in $(seq 1 150); do   # wait up to ~12 minutes (one test run takes about 4; a red main needs a second)
+for i in $(seq 1 150); do
   sleep 5
-  # Ask GitHub itself whether the branch is still waiting: a fresh clone (git clone --depth 1) tracks only main, so a
-  # local origin/chat/... ref never exists and must not be read as "merged". Exit code 2 = the branch is gone.
   git ls-remote -q --exit-code origin "refs/heads/$BR" >/dev/null 2>&1
   [ $? -eq 2 ] || continue
-  sleep 4; git fetch -q origin main 2>/dev/null       # let main finish updating
-  # builds are squashed, so the saved commit itself is never in main: look for the build that names this branch
-  if git log origin/main -n 200 --format=%b | grep -qxF "From $BR" || git merge-base --is-ancestor "$MINE" origin/main 2>/dev/null; then
+  git fetch -q origin main || continue
+  if git log origin/main -n 200 --format=%b | grep -qxF "From $BR" || git merge-base --is-ancestor "$MINE" origin/main; then
     N=$(git log origin/main --format=%s | grep -io '^build [0-9]*' | grep -o '[0-9]*' | sort -n | tail -1)
-    git reset -q --hard origin/main                     # only now: main holds this work
-    echo "MERGED into main (latest is Build $N)."; exit 0
+    echo "MERGED into main (latest is Build $N). Local checkout preserved. Start fresh for your next task."; exit 0
   fi
-  echo "STOP: $BR is gone from GitHub but main does not contain this work. Your copy here was left as it is."
-  echo "Check the Auto merge run in the Actions tab."; exit 5
+  echo "STOP: $BR disappeared without a confirmed build. Local work preserved."; exit 5
 done
 echo "Still waiting: $BR is queued. It merges automatically; if it never does, check the Actions tab (a red run = conflict or failed test)."; exit 0
