@@ -1,0 +1,45 @@
+name: Workday catch-up
+
+# Some employers' Workday server (wd3: TD, CIBC, Canadian Tire, McGill, ...) turns GitHub's computers away after a few
+# requests. Those employers are marked "slow" in sources.json: every hour this reads a little of each (a moving slice
+# of the job list and up to 15 postings) and stops at the first refusal. Each run gets a fresh GitHub machine, so over
+# a day or so every posting is read. The board picks the new postings up at the next Collect jobs run.
+# The repository is public, so these runs use no paid minutes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: write
+
+# Shares Collect jobs' group: never runs at the same time as a collection, so the two never write the same files at once.
+concurrency:
+  group: collect-jobs
+  cancel-in-progress: false
+
+jobs:
+  catch-up:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Read the slow employers
+        continue-on-error: true
+        env:
+          JF_FETCH_BUDGET: "1200"
+        run: python -m pipeline.cli fetch-enabled --only-slow
+
+      - name: Save changed data files
+        run: python scripts/save_data.py
