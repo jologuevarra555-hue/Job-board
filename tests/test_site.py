@@ -24,7 +24,7 @@ class PublishedSite(unittest.TestCase):
         shutil.rmtree(cls.tmp)
 
     def test_pages_and_files(self):
-        for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "board.json"):
+        for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "ui/range.svg", "board.json"):
             self.assertTrue((self.out / name).is_file(), name)
         for gone in ("classic.html", "ui/universe.js", "ui/explore.js", "ui/locked.js", "results.lock.json"):
             self.assertFalse((self.out / gone).exists(), gone)

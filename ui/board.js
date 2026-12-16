@@ -32,6 +32,59 @@
     return n;
   }
 
+  const paths = {
+    star: "M12 3l2.9 5.8 6.4 1-4.6 4.5 1.1 6.4-5.8-3-5.8 3 1.1-6.4-4.6-4.5 6.4-1Z",
+    compass: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z",
+    search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5",
+    pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    sliders: "M3 7h4m5 0h9M3 17h10m5 0h3M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm6 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
+    down: "m6 9 6 6 6-6",
+    sort: "M8 20V4L4 8m12-4v16l4-4",
+    moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
+    sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5",
+    calendar: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2",
+    pay: "M3 5h18v14H3ZM3 9q4 0 4-4m10 14q0-4 4-4m-6-3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    job: "M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Zm3 0V5q0-2 2-2h4q2 0 2 2v2M3 12q9 4 18 0m-9 1v3",
+    external: "M6 18 18 6M7 6h11v11",
+    link: "m10 14 4-4m-6 1-3 3a4.25 4.25 0 0 0 6 6l3-3m-4-10 3-3a4.25 4.25 0 0 1 6 6l-3 3",
+    close: "M6 6l12 12M6 18 18 6",
+    back: "M20 12H4m7 7-7-7 7-7",
+    clock: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 7v5l3 2",
+    building: "M3 21h18M6 21V4h12v17M10 8h.2m3.6 0h.2m-4 4h.2m3.6 0h.2M11 21v-5h2v5",
+    mail: "M3 5h18v14H3Zm0 1 9 7 9-7",
+  };
+  function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "icon");
+    path.setAttribute("d", paths[name]);
+    svg.append(path);
+    return svg;
+  }
+  document.querySelectorAll("[data-icon]").forEach(n => n.replaceChildren(icon(n.dataset.icon)));
+  $("skip").onclick = e => { e.preventDefault(); $("results").focus(); };
+
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  let theme;
+  try { theme = localStorage.getItem("jf-theme"); } catch (e) { /* use system */ }
+  function setTheme() {
+    const dark = theme ? theme === "dark" : systemDark.matches;
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    $("theme").replaceChildren(icon(dark ? "sun" : "moon"));
+    $("theme").title = "Switch to " + (dark ? "light" : "dark") + " mode";
+    $("theme").setAttribute("aria-label", $("theme").title);
+  }
+  $("theme").onclick = () => {
+    theme = document.documentElement.style.colorScheme === "dark" ? "light" : "dark";
+    setTheme();
+    try { localStorage.setItem("jf-theme", theme); } catch (e) { /* session only */ }
+  };
+  systemDark.addEventListener("change", setTheme);
+  setTheme();
+
   // Dates are calendar days (YYYY-MM-DD); "today" is the day the data was built for, moved on by the device's clock.
   const dayNum = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
   const todayNum = () => { const t = new Date(); return Math.max(dayNum(state.data.today), Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); };
@@ -187,11 +240,8 @@
   };
   $("criteria").onsubmit = e => {
     e.preventDefault();
-    state.filters = draft();
-    state.shown = PAGE;
     $("filters").close();
-    save();
-    draw();
+    applyFilters(draft());
   };
 
   const starred = () => location.hash === "#/starred" || location.hash.startsWith("#/starred/job/");
@@ -206,7 +256,7 @@
         if (on) stars.delete(j.key); else stars.add(j.key);
         save();
         if (starred()) {
-          if (current() === j.key) location.hash = "#/starred";
+          if (current() === j.key) history.replaceState(null, "", "#/starred");
           draw();
         } else {
           for (const button of document.querySelectorAll(".star")) {
@@ -217,12 +267,16 @@
           }
           updateLibrary();
         }
-      }}, on ? "★" : "☆");
+      }}, icon("star"));
   }
 
   function updateLibrary() {
-    $("library").href = starred() ? "#/" : "#/starred";
-    $("library").textContent = starred() ? "‹ All jobs" : "☆ Starred (" + stars.size + ")";
+    $("saved").textContent = stars.size;
+    for (const id of ["library", "explore"]) {
+      if (starred() === (id === "library")) $(id).setAttribute("aria-current", "page");
+      else $(id).removeAttribute("aria-current");
+    }
+    document.body.classList.toggle("savedView", starred());
   }
 
   function calendar(jobs) {
@@ -263,27 +317,81 @@
         counts.has("unknown") ? choose("unknown", "No deadline (" + counts.get("unknown") + ")") : null));
   }
 
-  function row(j) {
+  function monogram(j) {
+    const name = nameOf(j.source);
+    const words = name.split(/\s+/).filter(w => !/^(of|the|and|de|du|&)$/i.test(w));
+    const initials = words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 3).map(w => w[0]).join("");
+    const hue = [...j.source].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 6;
+    return el("span", {class: "mark tone" + hue, "aria-hidden": "true"}, initials.toUpperCase());
+  }
+
+  function row(j, active) {
     const c = closes(j);
     const uncertain = !starred() && !localMatch(j, state.filters);
     const where = j._cities.length > 3 ? j._cities.length + " municipalities" : j._where || j.location;
-    const a = el("a", {href: base() + "/job/" + encodeURIComponent(j.key), class: "row" + (j.key === current() ? " sel" : "")},
-      el("span", {class: "t"}, j.title, isNew(j) ? el("span", {class: "new"}, "New") : null),
-      el("span", {class: "who"}, [nameOf(j.source), where].filter(Boolean).join(" · ")),
+    const a = el("a", {href: base() + "/job/" + encodeURIComponent(j.key), class: active ? "row sel" : "row",
+      "aria-current": active ? "true" : null},
+      el("span", {class: "org"}, monogram(j), nameOf(j.source),
+        isNew(j) ? el("span", {class: "new"}, "New") : null),
+      el("span", {class: "t"}, j.title),
+      el("span", {class: "meta"},
+        where ? el("span", null, icon("pin"), where) : null,
+        j.employment && j.employment.length < 45 ? el("span", null, icon("job"), j.employment) : null),
       uncertain ? el("span", {class: "uncertain"}, "Multiple locations · selected area unconfirmed") : null,
-      el("span", {class: "meta"}, el("span", {class: "cl " + c.cls}, c.text), j.employment ? el("span", null, j.employment) : null,
-        j.description ? null : el("span", {class: "notext"}, "Posting text on employer site")));
+      j.salary && j.salary.length < 65 ? el("span", {class: "pay"}, icon("pay"), j.salary) : null,
+      el("span", {class: "cl " + c.cls}, icon("clock"), c.text),
+      j.description ? null : el("span", {class: "notext"}, "Posting text on employer site"));
     return el("li", null, a, star(j));
   }
 
-  function draw() {
+  function applyFilters(f) {
+    state.filters = f;
+    state.shown = PAGE;
+    save();
+    draw();
+  }
+
+  $("region").onchange = () => applyFilters({...state.filters, province: $("region").value, place: ""});
+
+  function showFilters(f) {
+    const chips = [];
+    function add(label, reset) {
+      if (!label) return;
+      chips.push(el("button", {"aria-label": "Remove " + label, onclick: () => {
+        applyFilters({...state.filters, ...reset});
+        $("lens").focus({preventScroll: true});
+      }}, label, icon("close")));
+    }
+    add(f.province && state.data.provinces[f.province], {province: "", place: ""});
+    add(f.place && f.place.slice(3), {place: ""});
+    add(f.edu, {edu: ""});
+    if (f.low || f.high) add((f.low ? "$" + f.low : "$0") + (f.high ? "–$" + f.high : "+") +
+      (f.period === "hour" ? "/hr" : "/yr"), {low: "", high: ""});
+    for (const k of ["include", "exclude", "types"]) {
+      for (const id of f[k]) add(k === "types" ? id : (k === "exclude" ? "Except " : "") + nameOf(id),
+        {[k]: f[k].filter(item => item !== id)});
+    }
+    $("chips").hidden = !chips.length || starred();
+    $("chips").replaceChildren(...chips, el("button", {class: "reset", onclick: () => {
+      applyFilters({...defaults});
+      $("lens").focus({preventScroll: true});
+    }}, "Clear filters"));
+  }
+
+  const desktop = matchMedia("(min-width: 860px)");
+  desktop.addEventListener("change", () => draw());
+
+  function draw(navigating = false) {
     if (!state.data) return;
     updateLibrary();
     document.querySelector(".controls").hidden = starred();
     $("calendar").hidden = !starred();
     const f = state.filters;
     const n = [f.include.length || f.exclude.length, f.province || f.place, f.edu, f.low || f.high, f.types.length].filter(Boolean).length;
-    $("lens").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
+    $("region").value = f.province;
+    showFilters(f);
+    $("lensLabel").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
+    document.querySelector(".sort").hidden = starred();
     let list;
     if (starred()) {
       list = state.data.jobs.filter(j => stars.has(j.key)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999"));
@@ -295,10 +403,34 @@
       const uncertain = list.filter(j => !localMatch(j, f)).length;
       if (uncertain) $("count").textContent += " · " + (list.length - uncertain) + " local, " + uncertain + " unconfirmed";
     }
-    $("rows").replaceChildren(...list.slice(0, starred() ? list.length : state.shown).map(row));
-    if (!list.length) $("rows").append(el("li", {class: "none muted"}, starred() ? "Tap the star beside a job to save it here." : "No jobs match. Clear your search or adjust Job Lens."));
+    const key = current();
+    const linked = key && state.data.jobs.find(j => j.key === key);
+    // Opening a deep link must work even when saved filters exclude that job.
+    if (linked && !navigating && !list.includes(linked)) {
+      history.replaceState(null, "", starred() ? "#/starred" : "#/");
+    }
+    const visible = list.slice(0, starred() ? list.length : state.shown);
+    const previewJob = desktop.matches && (visible.find(j => j.description &&
+      !/this position has been filled/i.test(j.description)) || list[0]);
+    const job = current() ? linked : previewJob;
+    $("rows").replaceChildren(...visible.map(j => row(j, job === j)));
+    const empty = starred() ? "Tap the star beside a job to save it here." : "No jobs match. Clear your search or adjust Job Lens.";
+    if (!list.length) $("rows").append(el("li", {class: "none muted"}, empty));
     $("more").hidden = starred() || list.length <= state.shown;
     $("more").textContent = `Show more (${list.length - state.shown} left)`;
+    document.body.classList.toggle("reading", !!current() && !!linked);
+    if (!job || $("pane").dataset.key !== job.key || navigating) {
+      $("pane").dataset.key = job ? job.key : "";
+      $("pane").replaceChildren(job ? detail(job) :
+        el("div", {class: "empty muted"}, icon(starred() ? "star" : "search"),
+          current() ? "That job has closed or is no longer listed." : empty));
+      $("pane").scrollTop = 0;
+    }
+    document.title = current() && linked ? `${linked.title} · Job Finder` : starred() ? "Starred · Job Finder" : "Job Finder";
+    if (navigating && linked) {
+      if (!desktop.matches) window.scrollTo(0, 0);
+      $("pane").focus({preventScroll: true});
+    }
   }
 
   // Posting text: one line per paragraph as saved; short lines without a full stop read as headings, "•"/"-" as bullets.
@@ -318,24 +450,56 @@
     return out;
   }
 
-  function fact(label, value) { return value ? el("div", {class: "fact"}, el("dt", null, label), el("dd", null, value)) : null; }
+  function fact(symbol, label, value) {
+    return value ? el("div", {class: "fact"}, el("dt", null, icon(symbol), label), el("dd", null, value)) : null;
+  }
+
+  function copyLink(j) {
+    const button = el("button", {class: "copy", title: "Copy link", "aria-label": "Copy job link"}, icon("link"));
+    const status = el("span", {class: "feedback", role: "status"});
+    let timer;
+    button.onclick = async () => {
+      const link = new URL("#/job/" + encodeURIComponent(j.key), location.href).href;
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = "Link copied";
+      } catch (e) {
+        window.prompt("Copy this job link", link);
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ""; }, 2000);
+    };
+    return el("div", {class: "share"}, button, status);
+  }
 
   function detail(j) {
     const c = closes(j);
     const url = webLink(j.url), applyUrl = webLink(j.apply_url);
-    const apply = applyUrl && applyUrl !== url ? el("a", {class: "btn", href: applyUrl, target: "_blank", rel: "noopener noreferrer"}, "Apply") : null;
+    const action = (label, href, primary) => el("a", {class: primary ? "btn primary" : "btn",
+      href, target: "_blank", rel: "noopener noreferrer"}, label, icon("external"));
+    const locationText = j._where || j.location;
     return el("article", {class: "post"},
-      el("a", {class: "back", href: starred() ? "#/starred" : "#/"}, starred() ? "‹ Starred jobs" : "‹ All jobs"),
-      star(j),
-      el("p", {class: "emp"}, nameOf(j.source)),
+      el("a", {class: "back", href: starred() ? "#/starred" : "#/"}, icon("back"), starred() ? "Starred jobs" : "All jobs"),
+      el("div", {class: "postbar"},
+        el("div", {class: "org"}, monogram(j),
+          el("div", null, el("strong", null, nameOf(j.source)),
+            j.first_seen ? el("small", null, "First seen " + fmt(j.first_seen)) : null)),
+        copyLink(j), star(j)),
       el("h2", null, j.title),
-      el("p", {class: "cl " + c.cls}, c.text),
+      el("div", {class: "meta"},
+        locationText ? el("span", null, icon("pin"), locationText) : null,
+        el("span", {class: "cl " + c.cls}, icon("calendar"), c.text)),
+      el("dl", {class: "facts"},
+        fact("pay", "Salary", j.salary), fact("job", "Job type", j.employment),
+        fact("building", "Department", j.department),
+        j.location && j.location !== locationText ? fact("pin", "Posting location", j.location) : null,
+        fact("mail", "Apply by email", j.email)),
       j.check ? el("div", {class: "notice check"}, el("p", null, "Check before applying: " + j.check.join("; ") + "."),
         el("p", null, "Never pay, buy gift cards or share banking details to get a job.")) : null,
       el("div", {class: "actions"},
-        url ? el("a", {class: "btn primary", href: url, target: "_blank", rel: "noopener noreferrer"}, "Open on employer site") : null, apply),
-      el("dl", {class: "facts"}, fact("Location", j.location), fact("Municipalities / provinces", j._where), fact("Job type", j.employment), fact("Salary", j.salary),
-        fact("Department", j.department), fact("Apply by email", j.email), fact("First seen", j.first_seen ? fmt(j.first_seen) : "")),
+        url ? action("Open on employer site", url, true) : null,
+        applyUrl && applyUrl !== url ? action("Apply", applyUrl, !url) : null),
+      el("h3", {class: "sectionTitle"}, "Job description"),
       j.description
         ? el("div", {class: "text"}, body(j.description))
         : el("div", {class: "notice"}, el("p", null, "This employer’s posting text can’t be shown here yet."),
@@ -343,6 +507,15 @@
   }
 
   const current = () => { const m = location.hash.match(/^#(?:\/starred)?\/job\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
+  // Keep the list position when a phone user returns from a posting.
+  let listPosition = null;
+  $("rows").addEventListener("click", e => {
+    const link = e.target.closest(".row");
+    if (!desktop.matches && link && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      listPosition = {y: window.scrollY, hash: link.hash, library: starred()};
+    }
+  });
+
   function route() {
     if (!state.data) return;
     if ($("calendar").hidden === starred()) {
@@ -350,12 +523,17 @@
       month = null;
       window.scrollTo(0, 0);
     }
-    draw();
-    const key = current(), j = key && state.data.jobs.find(x => x.key === key);
-    document.body.classList.toggle("reading", !!j);
-    $("pane").replaceChildren(j ? detail(j) : el("div", {class: "empty muted"}, key ? "That job has closed or is no longer listed." : "Choose a job to read the posting."));
-    if (j) { $("pane").scrollTop = 0; if (!matchMedia("(min-width: 860px)").matches) window.scrollTo(0, 0); $("pane").focus({preventScroll: true}); }
-    document.title = j ? `${j.title} · Job Finder` : starred() ? "Starred · Job Finder" : "Job Finder";
+    draw(true);
+    if (!current() && listPosition) {
+      if (!desktop.matches && listPosition.library === starred()) {
+        const link = Array.from($("rows").querySelectorAll(".row")).find(a => a.hash === listPosition.hash);
+        if (link) {
+          window.scrollTo(0, listPosition.y);
+          link.focus({preventScroll: true});
+        }
+      }
+      listPosition = null;
+    }
   }
 
   async function load() {
@@ -371,7 +549,9 @@
     const available = new Set(data.jobs.map(j => j.key));
     for (const key of stars) if (!available.has(key)) stars.delete(key);
     const when = data.made.replace(/^(\d{4})-(\d\d)-(\d\d) /, (_, y, m, d) => fmt(`${y}-${m}-${d}`) + ", ");
-    $("made").textContent = `${data.count} open jobs from ${data.sources.length} employers · updated ${when} (Edmonton time)`;
+    $("made").textContent = `${data.count} open jobs from ${data.sources.length} employers`;
+    $("updated").textContent = "Updated " + when + " MT";
+    $("updated").title = "Edmonton time";
     const f = state.filters;
     const active = id => data.sources.some(s => s.id === id);
     f.include = f.include.filter(active);
@@ -380,6 +560,8 @@
       a.slice(3).localeCompare(b.slice(3), "en-CA") || a.localeCompare(b));
     fillSelect($("province"), "All provinces and territories", Object.entries(data.provinces), f.province);
     f.province = $("province").value;
+    fillSelect($("region"), "All locations", Object.entries(data.provinces), f.province);
+    $("region").disabled = false;
     cityOptions(f.province, f.place);
     f.place = $("place").value;
     fillSelect($("edu"), "Any education", [...Object.keys(education), "Not specified"].map(k => [k, k]), f.edu);

@@ -6,35 +6,76 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>Job Finder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23104e46'/%3E%3Ccircle cx='25' cy='12' r='4' fill='%23ffc57e'/%3E%3Cpath d='m6 28 10-16 6 10 4-5 8 11H6Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/ui/board.css">
 </head>
 <body>
+<a href="#results" id="skip" class="skip">Skip to results</a>
 <header class="top">
-  <div class="brand">
-    <div class="spread"><h1>Job Finder</h1><a id="library" class="btn" href="#/starred">☆ Starred</a></div>
-    <p id="storageWarning" hidden>Storage unavailable. Changes last until reload.</p>
-    <p id="made" class="muted">Loading jobs…</p>
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="Job Finder home">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#104e46"/>
+        <circle cx="25" cy="12" r="4" fill="#ffc57e"/>
+        <path d="m6 28 10-16 6 10 4-5 8 11H6Z" fill="#fffbea"/>
+        <path d="m11 28 5-8 5 8" fill="#104e46"/>
+      </svg>
+      Job Finder
+    </a>
+    <nav aria-label="Jobs">
+      <a id="explore" href="#/" aria-current="page"><span data-icon="compass"></span>Explore</a>
+      <a id="library" href="#/starred"><span data-icon="star"></span>Starred <span id="saved">0</span></a>
+    </nav>
+    <div class="tools">
+      <span id="updated"></span>
+      <button id="theme" type="button" aria-label="Switch theme"></button>
+    </div>
   </div>
+  <p id="storageWarning" hidden>Storage unavailable. Changes last until reload.</p>
 </header>
-<main class="layout">
-  <section class="listcol" aria-label="Jobs">
-    <div class="controls">
-      <label class="search">
-        <span class="sr">Search jobs</span>
-        <input id="q" type="search" placeholder="Search title, employer, place or posting text" autocomplete="off">
-      </label>
-      <div class="row2">
-        <button id="lens" class="btn primary" aria-haspopup="dialog" disabled>Job Lens</button>
-        <label><span class="sr">Sort</span><select id="sort">
+<div class="hero">
+  <div class="wrap intro">
+    <h1>Find your next <em>role.</em></h1>
+    <p id="made">Loading jobs…</p>
+  </div>
+</div>
+<main class="wrap">
+  <div class="controls">
+    <label class="search">
+      <span data-icon="search"></span>
+      <span class="sr">Search jobs</span>
+      <input id="q" type="search" placeholder="Job title, employer or keyword" autocomplete="off">
+    </label>
+    <label class="region">
+      <span data-icon="pin"></span>
+      <span class="sr">Filter by province or territory</span>
+      <select id="region" disabled><option>All locations</option></select>
+      <span data-icon="down"></span>
+    </label>
+    <button id="lens" class="btn primary" aria-haspopup="dialog" disabled>
+      <span data-icon="sliders"></span><span id="lensLabel">Job Lens</span>
+    </button>
+  </div>
+  <div id="chips" aria-label="Active filters" hidden></div>
+  <div class="layout">
+    <section class="listcol" aria-label="Jobs">
+      <section id="calendar" aria-label="Closing dates" hidden></section>
+      <div id="results" class="spread" tabindex="-1">
+        <p id="count" aria-live="polite"></p>
+        <label class="sort"><span data-icon="sort"></span><span class="sr">Sort</span><select id="sort">
           <option value="closing">Closing soonest</option>
           <option value="new">New posts</option>
-        </select></label>
+        </select><span data-icon="down"></span></label>
       </div>
-    </div>
-    <section id="calendar" aria-label="Closing dates" hidden></section>
+      <ol id="rows" class="rows"></ol>
+      <button id="more" class="more" type="button" hidden>Show more</button>
+    </section>
+    <section id="pane" class="pane" aria-label="Job posting" tabindex="-1"></section>
+  </div>
+</main>
     <dialog id="filters" aria-labelledby="lensTitle">
       <form id="criteria">
-        <div class="spread"><h2 id="lensTitle">Job Lens</h2>
+        <div class="spread"><h2 id="lensTitle"><span data-icon="sliders"></span> Job Lens</h2>
           <button type="button" id="cancel" aria-label="Close filters">×</button></div>
         <div class="fields">
           <details id="employers">
@@ -66,14 +107,6 @@
           <button class="btn primary" id="apply">Show jobs</button></footer>
       </form>
     </dialog>
-    <p id="count" class="count" aria-live="polite"></p>
-    <ol id="rows" class="rows"></ol>
-    <button id="more" class="more" type="button" hidden>Show more</button>
-  </section>
-  <section id="pane" class="pane" aria-label="Job posting" tabindex="-1">
-    <div class="empty muted">Choose a job to read the posting.</div>
-  </section>
-</main>
 <script src="/ui/board.js"></script>
 </body>
 </html>
