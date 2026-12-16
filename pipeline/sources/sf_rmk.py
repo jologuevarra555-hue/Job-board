@@ -64,6 +64,9 @@ def search_url(base: str, startrow: int) -> str:
     return f"{base.rstrip('/')}/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow={startrow}"
 
 
+NO_JOBS = re.compile(r"There are currently no open positions|Il n.y a actuellement aucun poste", re.I)
+
+
 def parse_listing(html: str, page_url: str) -> tuple:
     """(rows, total the site states)."""
     soup = BeautifulSoup(html, "html.parser")
@@ -85,6 +88,8 @@ def parse_listing(html: str, page_url: str) -> tuple:
         m = re.search(r"(\d[\d,]*)\D+(\d[\d,]*)\D+(?:of|de|sur)\D+(\d[\d,]*)", _t(label))
         if m:
             total = int(m.group(3).replace(",", ""))
+    if not rows and NO_JOBS.search(soup.get_text(" ", strip=True)):
+        return [], 0                     # the site says plainly that nothing is open right now
     if not rows and total is None and not soup.select_one("#searchresults, .searchResults, #job-table"):
         raise ParseError("this doesn't look like a SuccessFactors job list: the site layout may have changed")
     return rows, total
@@ -141,6 +146,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             break
     else:
         complete = False
+    if not rows and total == 0 and complete:      # the site says plainly that no jobs are open right now
+        return listed_jobs.save(source, out_root, [], listing_sha=sha, complete=True, limit=limit,
+                                note=f"{source['company']} has no open jobs right now.")
     if not rows:
         return RunResult("no_postings_found", "The job list loaded but held no jobs. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")

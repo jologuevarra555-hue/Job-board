@@ -174,8 +174,11 @@ class NormalizeKeepsPausedSources(unittest.TestCase):
         self.raw("a")
         res = normalize_all(self.root, [{"id": "a", "company": "A"}, {"id": "b", "company": "B", "enabled": False}])
         self.assertEqual(res.problems, [])
-        res = normalize_all(self.root, [{"id": "a", "company": "A"}, {"id": "c", "company": "C"}])
-        self.assertEqual(len(res.problems), 1)                                # an enabled source still is
+        # A new source whose first fetch has not worked yet is not a problem for normalize either (since 2026-12-16):
+        # the fetch step already reports why, and its jobs appear once a fetch works.
+        with redirect_stdout(io.StringIO()):
+            res = normalize_all(self.root, [{"id": "a", "company": "A"}, {"id": "c", "company": "C"}])
+        self.assertEqual(res.problems, [])
 
     def test_a_paused_source_keeps_its_jobs(self):
         self.raw("a")

@@ -106,8 +106,29 @@ def parse_detail(body: bytes) -> dict:
     }
 
 
+SLOW_LIST_PAGES = 5      # list pages a "slow" employer reads per run besides the first (newest jobs)
+
+
+def list_offsets(source, now, total):
+    """Which list pages to ask for. Normally every page from the start. For an employer marked "slow" (Workday servers
+    that refuse GitHub's computers after a few requests): the first page (the newest jobs, and the total), then a few
+    pages from a starting point that moves on every hour, so over many short runs the whole list is covered."""
+    if not source.get("slow"):
+        yield from range(0, MAX_JOBS, PAGE)
+        return
+    yield 0
+    n = total()
+    if not n or n <= PAGE:
+        return
+    pages = (n + PAGE - 1) // PAGE - 1                # pages after the first
+    per = int(source.get("list_pages_per_run", SLOW_LIST_PAGES))
+    start = (int(now() // 3600) * per) % pages
+    for i in range(min(per, pages)):
+        yield PAGE * (1 + (start + i) % pages)
+
+
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
-                 limit=None, delay=1.0, post_fn=post_json, clock=time.monotonic):
+                 limit=None, delay=1.0, post_fn=post_json, clock=time.monotonic, now=time.time):
     from ..run import RunResult
     base = api_base(source)
     page_url = lambda path: f"https://{source['host']}/{source['site']}{path}"   # noqa: E731
@@ -119,14 +140,16 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     except FetchError as e:
         return RunResult("fetch_failed", f"{e}. Saved postings were kept unchanged.")
     rows, seen, total, complete, sha = [], set(), None, True, None
-    for offset in range(0, MAX_JOBS, PAGE):
+    slow = bool(source.get("slow"))
+    for offset in list_offsets(source, now, lambda: total):
         try:
-            if offset:
+            if offset or rows:
                 sleep(delay)
-            got = post_fn(base + "/jobs", {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": ""})
+            got = post_fn(base + "/jobs", {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": ""},
+                          **({"retries": 0} if slow else {}))
             page, stated = parse_list(got.body, page_url)
         except (FetchError, ParseError) as e:
-            if offset == 0:
+            if not rows:
                 kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
                 return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
             complete = False
@@ -137,8 +160,12 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         new = [r for r in page if r["url"] not in seen]
         seen.update(r["url"] for r in new)
         rows.extend(new)
-        if len(page) < PAGE or not new or (total is not None and len(rows) >= total) or (limit and len(rows) >= limit):
+        if not slow and (len(page) < PAGE or not new or (total is not None and len(rows) >= total)
+                         or (limit and len(rows) >= limit)):
             break
+    else:
+        if slow and total and len(rows) < total:
+            complete = False             # this run read only a slice of the list
     if not rows:
         return RunResult("no_postings_found", "The Workday job list answered with no jobs. Not treating that as 'all "
                                               "closed'. Saved postings were kept unchanged.")
@@ -149,14 +176,15 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     # one employer take an hour (2026-12-15), so after a few refusals in a row, or after SOURCE_BUDGET, the remaining
     # job pages are left for the next run instead (their saved text, if any, is kept).
     started, refused = clock(), [0]
+    give_up = 1 if slow else GIVE_UP_AFTER_429
     budget = float(source.get("time_budget_seconds", SOURCE_BUDGET))
 
     def read(row):
-        if refused[0] >= GIVE_UP_AFTER_429 or clock() - started > budget:
+        if refused[0] >= give_up or clock() - started > budget:
             raise FetchError("not read this run: Workday asked to slow down or this employer's time was used up; "
                              "it will be read on the next run")
         try:
-            got = get(base + row["path"], retries=1)
+            got = get(base + row["path"], retries=0 if slow else 1)
         except FetchError as e:
             refused[0] = refused[0] + 1 if getattr(e, "status", None) == 429 else 0
             raise

@@ -15,6 +15,7 @@ import re
 import time
 from urllib.parse import urlsplit
 
+from .. import firecrawl
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
@@ -103,8 +104,17 @@ def parse_post_page(html_text: str, row: dict) -> dict:
             "text": text}
 
 
+def unwrap_json(body: bytes) -> bytes:
+    """A browser shows a data address as a page with the data inside <pre>; give back just the data."""
+    s = body.decode("utf-8", errors="replace").strip()
+    if s[:1] in "[{":
+        return s.encode()
+    m = re.search(r"<pre[^>]*>(.*?)</pre>", s, re.S | re.I)
+    return html.unescape(m.group(1)).encode() if m else body
+
+
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
-                 limit=None, delay=1.0):
+                 limit=None, delay=1.0, scrape_fn=None):
     from ..run import RunResult
     url = api_url(source.get("category_id", 764))
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay)
@@ -115,6 +125,17 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                 note="" if rows else "No civilian jobs are posted right now.")
     except (FetchError, ParseError) as e:
         first_problem = str(e)
+    # The site's host sometimes answers GitHub's servers with a robot check (seen 2026-12-16). Firecrawl then reads the
+    # same public data, one page a day (owner approved, within the free plan's monthly ceiling in firecrawl.py).
+    scrape_fn = scrape_fn or (firecrawl.scrape if firecrawl.api_key() else None)
+    if scrape_fn and robots_fn(url):
+        try:
+            got = scrape_fn(url, raw=True)
+            rows = parse_posts(unwrap_json(got.body))
+            return listed_jobs.save(source, out_root, rows, listing_sha=got.sha256, limit=limit,
+                                    note="(read through Firecrawl)" if rows else "No civilian jobs are posted right now.")
+        except (FetchError, ParseError) as e:
+            first_problem += f"; through Firecrawl: {e}"
     try:                                   # the ordinary pages instead
         page = get(source["url"], expect="html")
         rows = parse_category_page(page.body.decode("utf-8", errors="replace"))

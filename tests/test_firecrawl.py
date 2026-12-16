@@ -62,6 +62,34 @@ class Answer:
         return False
 
 
+_usage_dir = tempfile.TemporaryDirectory()
+
+
+def setUpModule():                       # never count test calls against the real monthly ceiling
+    mock.patch.object(firecrawl, "USAGE", Path(_usage_dir.name) / "usage.json").start()
+
+
+def tearDownModule():
+    mock.patch.stopall()
+
+
+class Ceiling(unittest.TestCase):
+    def test_stops_at_the_monthly_ceiling(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"FIRECRAWL_MONTHLY_CAP": "2"}):
+            f = Path(tmp) / "u.json"
+            firecrawl._take_credit(f)
+            firecrawl._take_credit(f)
+            with self.assertRaises(FetchError):
+                firecrawl._take_credit(f)
+            self.assertEqual(list(json.loads(f.read_text()).values()), [2])
+
+    def test_raw_page(self):
+        with mock.patch.dict(os.environ, KEY):
+            got = firecrawl.scrape("https://cfseu.bc.ca/wp-json/x", raw=True,
+                                   opener=lambda req, timeout: Answer({"success": True, "data": {"rawHtml": "[]"}}))
+        self.assertEqual((got.body, got.content_type), (b"[]", "text/html"))
+
+
 class Client(unittest.TestCase):
     def call(self, doc=None, error=None):
         sent = []

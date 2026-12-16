@@ -1,9 +1,12 @@
 """The readers added on 2026-12-14: CFSEU-BC, the Legislative Assembly of Alberta, Alberta Health Services, CAMH and GC
 Jobs (Government of Canada), checked against their real pages saved that day (tests/fixtures/), and the saving rules
 they share (pipeline/sources/listed_jobs.py). No network: every request is answered from the fixtures."""
+import html
+import os
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from pipeline import board
@@ -42,13 +45,29 @@ class Cfseu(unittest.TestCase):
             if "category" in url:
                 return answer(fx("cfseu_category.html"), url)
             return answer(fx("cfseu_post.html"), url)
-        with tempfile.TemporaryDirectory() as d:
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"FIRECRAWL_API_KEY": ""}):
             r = cfseu_wordpress.fetch_source(SOURCES["cfseu"], d, fetch_fn=fetch, robots_fn=lambda u: True,
                                              sleep=lambda s: None)
             self.assertEqual(r.status, "ok", r.message)
             self.assertIn("ordinary pages", r.message)
             self.assertEqual(len(r.postings), 2)
             self.assertTrue(all(p["document_text"] for p in r.postings))
+
+    def test_robot_check_then_firecrawl_reads_the_same_data(self):
+        check = b'<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Fwp-json%2F"></head></html>'
+        asked = []
+
+        def scrape(url, raw=False):
+            asked.append((url, raw))
+            wrapped = b"<html><body><pre>" + html.escape(fx("cfseu_posts.json").decode()).encode() + b"</pre></body></html>"
+            return answer(wrapped, url)
+        with tempfile.TemporaryDirectory() as d:
+            r = cfseu_wordpress.fetch_source(SOURCES["cfseu"], d, fetch_fn=lambda u, **k: answer(check, u),
+                                             robots_fn=lambda u: True, sleep=lambda s: None, scrape_fn=scrape)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(len(r.postings), 2)
+        self.assertEqual(len(asked), 1)
+        self.assertTrue(asked[0][1] and "wp-json" in asked[0][0])
 
     def test_bad_data_is_a_parse_error(self):
         with self.assertRaises(listed_jobs.ParseError):

@@ -8,6 +8,9 @@ Each page costs one Firecrawl credit, so callers only ask for pages they do not 
 import hashlib
 import json
 import os
+import threading
+from datetime import datetime, timezone
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -17,16 +20,43 @@ API = "https://api.firecrawl.dev/v2/scrape"
 WAIT_MS = 4000          # the portal shows "Loading..." first; give it time to fill in the posting
 
 
+# A monthly ceiling so the free plan is never overspent: data/firecrawl_usage.json counts the pages asked for this
+# month (saved with the job data). FIRECRAWL_MONTHLY_CAP overrides the ceiling.
+MONTHLY_CAP = 400
+USAGE = Path(__file__).resolve().parent.parent / "data" / "firecrawl_usage.json"
+_lock = threading.Lock()
+
+
+def _take_credit(path=None) -> None:
+    """Counts one page against this month's ceiling; FetchError (nothing asked) when the ceiling is reached."""
+    path = Path(path or USAGE)
+    cap = int(os.environ.get("FIRECRAWL_MONTHLY_CAP", MONTHLY_CAP))
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    with _lock:
+        try:
+            used = json.loads(path.read_text())
+        except (OSError, ValueError):
+            used = {}
+        n = int(used.get(month, 0)) if isinstance(used, dict) else 0
+        if n >= cap:
+            raise FetchError(f"Firecrawl's monthly ceiling of {cap} pages is used up; waiting for next month")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({month: n + 1}, indent=1) + "\n")
+
+
 def api_key() -> str:
     return (os.environ.get("FIRECRAWL_API_KEY") or "").strip()
 
 
-def scrape(url: str, *, timeout=90, wait_ms=WAIT_MS, opener=urlopen) -> Fetched:
-    """The page at url as Markdown (body, UTF-8). FetchError when Firecrawl or the page fails."""
+def scrape(url: str, *, timeout=90, wait_ms=WAIT_MS, opener=urlopen, raw=False, usage=None) -> Fetched:
+    """The page at url as Markdown (body, UTF-8), or with raw=True exactly as the site sent it (for data addresses).
+    FetchError when Firecrawl or the page fails, or the monthly ceiling is reached."""
     key = api_key()
     if not key:
         raise FetchError("FIRECRAWL_API_KEY is not set")
-    payload = json.dumps({"url": url, "formats": ["markdown"], "waitFor": wait_ms, "onlyMainContent": False}).encode()
+    _take_credit(usage)
+    fmt = "rawHtml" if raw else "markdown"
+    payload = json.dumps({"url": url, "formats": [fmt], "waitFor": wait_ms, "onlyMainContent": False}).encode()
     req = Request(API, data=payload, method="POST",
                   headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     try:
@@ -38,10 +68,11 @@ def scrape(url: str, *, timeout=90, wait_ms=WAIT_MS, opener=urlopen) -> Fetched:
         raise FetchError(f"{url}: Firecrawl could not be reached ({e})")
     data = doc.get("data") or {}
     status = (data.get("metadata") or {}).get("statusCode") or 0
-    if not doc.get("success") or not data.get("markdown"):
+    if not doc.get("success") or not data.get(fmt):
         raise FetchError(f"{url}: Firecrawl returned no page ({doc.get('error') or 'empty result'})")
     if status and status >= 400:
         raise FetchError(f"{url}: HTTP {status}", status=status)
-    body = data["markdown"].encode("utf-8")
-    return Fetched(url, (data.get("metadata") or {}).get("url") or url, status or 200, "text/markdown", body,
+    body = data[fmt].encode("utf-8")
+    return Fetched(url, (data.get("metadata") or {}).get("url") or url, status or 200,
+                   "text/html" if raw else "text/markdown", body,
                    hashlib.sha256(body).hexdigest(), utcnow())

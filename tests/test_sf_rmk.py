@@ -20,6 +20,11 @@ class SfRmk(unittest.TestCase):
         self.assertEqual(d["closing_date"], "2026-10-14")
         self.assertIn("Job Requisition", d["text"])
 
+    def test_no_open_positions_is_an_empty_list(self):
+        html = ("<html><body><div>Search results for \"\". There are currently no open positions matching \" \". "
+                "The 0 most recent jobs posted by AGLC are listed below.</div></body></html>")
+        self.assertEqual(sf_rmk.parse_listing(html, "https://careers.aglc.ca/search/"), ([], 0))
+
     def test_not_a_job_list(self):
         with self.assertRaises(ParseError):
             sf_rmk.parse_listing("<html><p>Sign in</p></html>", "https://x.ca/search/")

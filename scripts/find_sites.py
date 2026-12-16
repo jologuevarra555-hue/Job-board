@@ -166,6 +166,42 @@ def find(c: dict) -> dict:
     return result
 
 
+def trial(ids) -> int:
+    """Runs the readers of just these sources (as Collect jobs would) into a throwaway copy of their data and prints
+    each result and the most common problems, so a fix can be checked without a full collection. Saves nothing.
+    Run with only = trial:<id>,<id>,..."""
+    import collections
+    import shutil
+    import tempfile
+    from pipeline.cli import load_sources
+    from pipeline.run import run_source
+    root = Path(__file__).resolve().parent.parent
+    sources = load_sources(root)
+    with tempfile.TemporaryDirectory() as tmp:
+        for sid in ids:
+            if sid not in sources:
+                print(f"TRIAL {sid}: no such source in sources.json", file=sys.stderr)
+                continue
+            old = root / "data" / "raw" / sid
+            if old.exists():
+                shutil.copytree(old, Path(tmp) / "raw" / sid)
+            try:
+                r = run_source(dict(sources[sid], enabled=True), Path(tmp))
+                print(f"TRIAL [{r.status}] {sid}: {r.message}", file=sys.stderr)
+                posts = r.postings or []
+            except Exception as e:                # a trial reports, it never stops the others
+                print(f"TRIAL [crashed] {sid}: {e.__class__.__name__}: {e}", file=sys.stderr)
+                continue
+            errs = collections.Counter((p.get("retrieval_error") or "")[:160] for p in posts if p.get("retrieval_error"))
+            for msg, n in errs.most_common(3):
+                print(f"TRIAL   {n} x {msg}", file=sys.stderr)
+            withtext = [p for p in posts if p.get("document_text")]
+            print(f"TRIAL   {len(withtext)}/{len(posts)} with full text"
+                  + (f"; sample: {withtext[0].get('title')!r}, {len(withtext[0]['document_text'])} characters" if withtext else ""),
+                  file=sys.stderr)
+    return 0
+
+
 def dump_pages(listfile: Path):
     """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
     written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. Run with only = dump."""
@@ -195,6 +231,8 @@ def main(argv=None):
     ap.add_argument("--summary")
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args(argv)
+    if a.only and a.only[0].startswith("trial:"):
+        return trial([a.only[0][6:]] + a.only[1:])
     if a.only == ["dump"]:
         return dump_pages(Path(a.candidates).parent / "dump_urls.txt")
     cands = json.loads(Path(a.candidates).read_text(encoding="utf-8"))["candidates"]

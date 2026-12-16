@@ -103,8 +103,9 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
             result.problems.append(f"{src['id']}: raw file unreadable ({e}). Kept its previous records.")
             continue
         if raw is None:
-            if src.get("enabled", True) is not False:   # a paused source that was never collected is not a problem
-                result.problems.append(f"{src['id']}: no raw data yet. Run the fetch command first.")
+            # A source that has never been collected yet (new, or its first fetch failed) is not a problem here: the
+            # fetch step already reports why. Its jobs simply appear once a fetch works.
+            print(f"note: {src['id']}: no jobs collected yet.")
             continue
         built = []
         for p in raw.get("postings", []):

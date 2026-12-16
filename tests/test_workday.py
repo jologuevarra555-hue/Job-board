@@ -96,6 +96,37 @@ class Workday(unittest.TestCase):
                                  clock=lambda: now[0])
         self.assertEqual(len(gets), 2)                              # 15-minute budget
 
+    def test_slow_mode_reads_a_moving_slice_of_a_long_list(self):
+        slow = dict(SRC, slow=True, list_pages_per_run=2)
+        covered = set()
+        for hour in range(10):                                      # 10 hourly runs over a 200-job list
+            asked = []
+
+            def post(url, payload, **kw):
+                asked.append(payload["offset"])
+                o = payload["offset"]
+                return fetched({"total": 200 if o == 0 else 0, "jobPostings": [
+                    {"title": f"J{i}", "externalPath": f"/job/x_R{i}", "bulletFields": [f"R{i}"]} for i in range(o, o + 20)]})
+            with tempfile.TemporaryDirectory() as tmp:
+                workday.fetch_source(slow, tmp, fetch_fn=lambda u, **k: fetched(DETAIL, u), robots_fn=lambda u: True,
+                                     sleep=lambda s: None, post_fn=post, now=lambda: hour * 3600)
+            self.assertEqual(asked[0], 0)
+            self.assertEqual(len(asked), 3)                         # the newest page + a 2-page slice
+            covered.update(asked)
+        self.assertEqual(covered, set(range(0, 200, 20)))           # the whole list within 10 runs
+
+    def test_slow_mode_stops_at_the_first_refusal(self):
+        from pipeline.fetch import FetchError
+        gets = []
+
+        def get(url, **kw):
+            gets.append(kw)
+            raise FetchError(f"{url}: HTTP 429", status=429)
+        with tempfile.TemporaryDirectory() as tmp:
+            workday.fetch_source(dict(SRC, slow=True), tmp, fetch_fn=get, robots_fn=lambda u: True,
+                                 sleep=lambda s: None, post_fn=lambda u, p, **k: fetched(LIST if p["offset"] == 0 else {}))
+        self.assertEqual(gets, [{"retries": 0}])
+
     def test_robots_refusal(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = workday.fetch_source(SRC, tmp, robots_fn=lambda u: False, post_fn=None)

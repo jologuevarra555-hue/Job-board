@@ -178,8 +178,11 @@
       "official_domain": "cibc.com",
       "found_on": "https://www.cibc.com/en/about-cibc/careers.html",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "canadiantire",
@@ -192,8 +195,11 @@
       "official_domain": "corp.canadiantire.ca",
       "found_on": "https://corp.canadiantire.ca/English/careers/default.aspx",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "cenovus",
@@ -206,8 +212,11 @@
       "official_domain": "cenovus.com",
       "found_on": "https://www.cenovus.com/Careers/Working-at-Cenovus",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "niagarafalls",
@@ -262,8 +271,11 @@
       "official_domain": "enmax.com",
       "found_on": "https://www.enmax.com/careers",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "enbridge",
@@ -276,8 +288,11 @@
       "official_domain": "enbridge.com",
       "found_on": "https://enbridge.wd3.myworkdayjobs.com/enbridge_careers",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "mcgill",
@@ -290,8 +305,11 @@
       "official_domain": "mcgill.ca",
       "found_on": "https://www.mcgill.ca/hr/careers",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "nait",
@@ -318,8 +336,11 @@
       "official_domain": "tcenergy.com",
       "found_on": "https://www.tcenergy.com/about/careers/",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "td",
@@ -332,8 +353,11 @@
       "official_domain": "td.com",
       "found_on": "https://careers.td.com/",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "ajax",
@@ -402,8 +426,11 @@
       "official_domain": "uottawa.ca",
       "found_on": "https://www.uottawa.ca/about-us/careers",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "uwaterloo",
@@ -416,8 +443,11 @@
       "official_domain": "uwaterloo.ca",
       "found_on": "https://uwaterloo.ca/careers/current-opportunities",
       "enabled": true,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "wcb",
