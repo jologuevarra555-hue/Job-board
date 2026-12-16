@@ -239,6 +239,17 @@ class FetchBudget(unittest.TestCase):
         self.assertIn("out_of_time", rows[1][3])
 
 
+class OnlySlow(unittest.TestCase):
+    def test_only_slow_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": "a", "company": "A", "url": "https://a.ca/"},
+                {"id": "b", "company": "B", "url": "https://b.ca/", "slow": True}]}))
+            rows, _, _ = cli.fetch_enabled(Path(tmp), run=lambda s, out, delay: RunResult("ok", "fine"),
+                                           say=lambda *a, **k: None, only_slow=True)
+        self.assertEqual([r[0] for r in rows], ["b"])
+
+
 class Lanes(unittest.TestCase):
     def test_workday_clusters_share_a_lane(self):
         self.assertEqual(cli.lane({"id": "td", "host": "td.wd3.myworkdayjobs.com"}), "workday-wd3")

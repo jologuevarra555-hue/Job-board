@@ -61,13 +61,15 @@ def lane(source) -> str:
     return f"workday-{m.group(1)}" if m else source["id"]
 
 
-def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic):
+def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
     outcome is success, failure or paused."""
     rows, any_ok, any_failed = [], False, False
     sources = list(load_sources(root).values())
+    if only_slow:                                 # the hourly Workday catch-up: just the employers marked "slow"
+        sources = [s for s in sources if s.get("slow")]
 
     def one(s):
         name = s.get("company") or s["id"]
@@ -115,7 +117,7 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic)
 
 
 def cmd_fetch_enabled(args):
-    rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay)
+    rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow)
     if args.summary:                              # one line per source for the run's summary page
         lines = [f"- Fetch {_one_line(name, 80)}: {outcome}" + ("" if outcome == "success" else f" ({_one_line(msg)})")
                  for _, name, outcome, msg in rows]
@@ -254,6 +256,7 @@ def main(argv=None):
     fe = sub.add_parser("fetch-enabled")
     fe.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     fe.add_argument("--summary", help="also write one line per source to this file (Markdown)")
+    fe.add_argument("--only-slow", action="store_true", help='only the sources marked "slow" (hourly catch-up)')
     x = sub.add_parser("fixture")
     x.add_argument("source")
     sub.add_parser("normalize")
