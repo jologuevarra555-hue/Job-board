@@ -8,6 +8,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
 from .locations import PROVINCES as PROVINCE_NAMES, resolve
 from .storage import read_json
@@ -120,7 +121,7 @@ def _job(j: dict) -> dict:
         "department": _text(j.get("division")), "closing_date": j.get("closing_date"),
         "closing_text": _text(j.get("closing_date_text")), "first_seen": (j.get("first_seen") or "")[:10],
         "url": safe_url(j.get("posting_url")), "apply_url": safe_url(j.get("application_url")),
-        "email": _text(j.get("application_email")), "description": _text(j.get("description")),
+        "email": _text(j.get("application_email")), "description": posting_text(_text(j.get("description"))),
     }
 
 
