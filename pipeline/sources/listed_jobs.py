@@ -22,6 +22,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from ..budget import exhausted
 from ..fetch import FetchError, utcnow
 from ..storage import read_json, write_json_atomic
 
@@ -77,7 +78,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         p = old.get(r["url"], {})
         if r.get("text") or read is None:
             return None
-        age = _age_hours(p.get("document_fetched_at"), now)
+        age = _age_hours(p.get("document_checked_at") or p.get("document_fetched_at"), now)
         changed = (p.get("listing_row") or {}).get("closing_text") != r.get("closing_text")
         if p.get("document_text") and not p.get("retrieval_error") and age is not None and age < refresh and not changed:
             return None
@@ -87,6 +88,22 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     waiting = len(queue) - len(to_open)
 
     records, opened, failed = {}, 0, 0
+    stopped = False
+
+    def persist(final):
+        # Interrupted batches retain every previously known posting and the last trusted count.
+        kept = []
+        for url, prior in old.items():
+            if url not in records:
+                kept.append(dict(prior, listed_now=False) if final and trusted and not limit else prior)
+        postings = list(records.values()) + kept
+        write_json_atomic(out_file, {
+            "source_id": source["id"], "company": source["company"], "listing_url": source["url"],
+            "retrieved_at": now, "listing_sha256": listing_sha if final else existing.get("listing_sha256"),
+            "listing_count": len(rows) if final and trusted and not limit else before, "postings": postings,
+        })
+        return postings
+
     for r in todo:
         url = r["url"]
         prior = old.get(url, {})
@@ -109,12 +126,18 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
             "retrieval_error": prior.get("retrieval_error"), "structured": st,
             "listing_row": {"closing_text": r.get("closing_text")},
         }
+        if prior.get("document_checked_at"):
+            rec["document_checked_at"] = prior["document_checked_at"]
         text = r.get("text")
-        if text is None and url in to_open:
+        reading = text is None and url in to_open
+        if reading and exhausted():
+            stopped = True
+            break
+        if reading:
             opened += 1
             try:
                 job = dict(read(r))
-                text = job.pop("text", None)
+                text = (job.pop("text", None) or "").strip()
                 rec["application_url"] = job.pop("application_url", None) or rec["application_url"]
                 rec["title"] = job.get("title") or rec["title"]
                 rec["structured"] = _merge(st, job)
@@ -127,27 +150,22 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
             sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
             if sha != rec["document_sha256"] or not rec["document_fetched_at"]:
                 rec["document_fetched_at"] = now
+                rec.pop("document_checked_at", None)
+            elif reading:
+                # The content date stays accurate. A successful recheck resets the refresh clock.
+                rec["document_checked_at"] = now
             rec.update(document_text=text, document_sha256=sha)
             if r.get("text"):
                 rec["retrieval_error"] = None
         elif not rec["document_text"] and not rec["retrieval_error"]:
             rec["retrieval_error"] = "posting text not read yet"
         records[url] = rec
+        if reading and opened % 25 == 0 and opened < len(to_open):
+            persist(False)
 
-    kept = []
-    for url, prior in old.items():
-        if url in records:
-            continue
-        prior = dict(prior)
-        if trusted and not limit:
-            prior["listed_now"] = False          # left the job list: kept, not deleted
-        kept.append(prior)
-    postings = list(records.values()) + kept
-    write_json_atomic(out_file, {
-        "source_id": source["id"], "company": source["company"], "listing_url": source["url"],
-        "retrieved_at": now, "listing_sha256": listing_sha, "listing_count": len(rows) if trusted else before,
-        "postings": postings,
-    })
+    postings = persist(not stopped)
+    if stopped:
+        return RunResult("fetch_failed", f"Time budget reached. Saved {opened} detail attempts, kept earlier jobs.", postings)
     no_text = sum(1 for p in records.values() if not p["document_text"])
     msg = f"{len(records)} postings listed, {opened} job pages read ({failed} failed), {no_text} still without text"
     if waiting:

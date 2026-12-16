@@ -17,6 +17,7 @@ on:
       - "pipeline/**"
       - "ui/**"
       - "scripts/build_site.py"
+      - "scripts/site_changed.py"
       - "filters.toml"
       - ".github/workflows/publish-site.yml"
 
@@ -29,6 +30,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      publish: ${{ steps.compare.outputs.publish }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -45,13 +48,19 @@ jobs:
       - name: Build the job board
         run: python scripts/build_site.py _site | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Compare with the public site
+        id: compare
+        run: python scripts/site_changed.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Upload the site
+        if: steps.compare.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
