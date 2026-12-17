@@ -16,9 +16,26 @@ function doPost(e) {
     if (!lock.tryLock(5000)) return reject();
     const cache = CacheService.getScriptCache();
     if (cache.get(requestId)) return reply({received:true});
-    const minute = "minute-" + Math.floor(Date.now()/60000);
-    const count = Number(cache.get(minute) || 0);
-    if (count >= 60) return reply({received:false,limited:true});
+    const now = Date.now();
+    const store = PropertiesService.getScriptProperties();
+    const fingerprint = input => Utilities.base64EncodeWebSafe(
+      Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(input)));
+    const duplicate = fingerprint([kind,reason,job,details.trim().toLowerCase()]);
+    const target = fingerprint([kind,job,Math.floor(now/600000)]);
+    const count = Number(cache.get(target) || 0);
+    const minute = String(Math.floor(now/60000)), day = String(Math.floor(now/86400000));
+    const recent = store.getProperty("minute") === minute ? Number(store.getProperty("recent")) : 0;
+    const total = store.getProperty("day") === day ? Number(store.getProperty("total")) : 0;
+    if (recent >= 20 || total >= 1000 || count >= 12) {
+      if (!store.getProperty("warned") || now - Number(store.getProperty("warned")) >= 3600000) {
+        console.warn("Report submission limit reached");
+        SpreadsheetApp.openById(SHEET_ID).getSheetByName("Reports").getRange(1,13,1,1).setValues([[now]]);
+        SpreadsheetApp.flush();
+        store.setProperty("warned",String(now));
+      }
+      return reply({received:false,limited:true});
+    }
+    if (details.trim() && cache.get(duplicate)) return reply({received:true});
     const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("Reports");
     const row = sheet.getLastRow()+1;
     if (row < 2 || row > 50001) return reject();
@@ -29,7 +46,9 @@ function doPost(e) {
       typeof v === "string" && v ? "'" + v : v)]);
     SpreadsheetApp.flush();
     cache.put(requestId,"ok",3600);
-    cache.put(minute,String(count+1),120);
+    cache.put(target,String(count+1),600);
+    if (details.trim()) cache.put(duplicate,"ok",600);
+    store.setProperties({minute,recent:String(recent+1),day,total:String(total+1)});
     return reply({received:true});
   } catch (_) {
     return reject();

@@ -485,7 +485,9 @@
     $("closePrefs").onclick = () => $("preferences").close();
     $("siteIssue").onclick = () => { $("preferences").close(); report(); };
     document.addEventListener("keydown", e => {
-      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "d") {
+      if (e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
+          e.target.closest?.('input, textarea, select, [role="textbox"], [role="searchbox"]')) return;
+      if (e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "z") {
         e.preventDefault();
         if (!e.repeat) window.open(document.documentElement.dataset.inbox, "_blank", "noopener,noreferrer");
       }

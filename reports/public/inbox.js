@@ -1,28 +1,69 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let reports = [], selected, hidden = false;
+let reports = [], selected, hidden = false, token, secret, deadline = 0;
 const say = text => { $("message").textContent = text; };
-function api(action, data) {
+function api(action, data={}) {
   return new Promise((resolve,reject) => {
     google.script.run.withSuccessHandler(value => {
-      if (!hidden) resolve(value);
+      if (!hidden && !expired()) resolve(value);
     }).withFailureHandler(err => {
-      if (!hidden) reject(Error(err.message || "Could not reach Google Sheets."));
-    }).review(action,JSON.parse(JSON.stringify(data)));
+      if (hidden || expired()) return;
+      if (err.message.includes("Locked")) return hide();
+      reject(Error(err.message || "Could not reach Google Sheets."));
+    }).review(action,JSON.parse(JSON.stringify({...data,token})));
   });
 }
+function expired() {
+  if (deadline && Date.now() >= deadline) { hide(); return true; }
+  return false;
+}
 function hide() {
+  if (hidden) return;
   hidden = true;
+  const previous = token;
+  token = selected = secret = null;
   reports = [];
-  selected = null;
   $("desk").hidden = $("lock").hidden = true;
   $("desk").replaceChildren();
+  $("gate").replaceChildren("Locked. Reopen the inbox to verify again.");
   $("gate").hidden = false;
   say("");
+  if (previous) google.script.run.withFailureHandler(()=>{}).review("lock",{token:previous});
 }
 $("lock").onclick = hide;
-window.addEventListener("pagehide", hide);
-setTimeout(hide, 15*60000);
+window.addEventListener("pagehide",hide);
+document.addEventListener("visibilitychange",expired);
+const randomHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)),
+  b=>b.toString(16).padStart(2,"0")).join("");
+api("setup").then(({enroll})=>{
+  if (enroll) {
+    secret = randomHex(20);
+    const bits = [...secret].map(d=>parseInt(d,16).toString(2).padStart(4,"0")).join("");
+    $("seed").textContent = bits.match(/.{5}/g).map(b=>"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[parseInt(b,2)]).join("");
+    $("enroll").hidden = false;
+  }
+  $("unlock").disabled = false;
+}).catch(e=>say(e.message));
+$("verify").onsubmit = async e=>{
+  e.preventDefault();
+  $("unlock").disabled = true;
+  const code = $("code").value;
+  $("code").value = "";
+  token = randomHex(32);
+  const started = Date.now();
+  try {
+    const {warning} = await api("unlock",{secret,code});
+    deadline = started + 900000;
+    if (expired()) return;
+    setTimeout(hide,deadline-Date.now());
+    secret = null;
+    $("gate").replaceChildren();
+    $("gate").hidden = true;
+    $("desk").hidden = $("lock").hidden = false;
+    if (warning) $("warning").textContent = "Five failed verification attempts on " + new Date(warning).toLocaleString();
+    refresh();
+  } catch (err) { say(err.message); $("unlock").disabled = false; }
+};
 const stamp = r => (r.kind === "job" ? "Job" : "Website") + " · " + new Date(r.created).toLocaleString();
 const subject = r => r.job ? r.title + " · " + r.employer : "Job Finder";
 function show(r) {
@@ -74,7 +115,8 @@ async function refresh() {
   try {
     const all = [];
     do {
-      const {results} = await api("list",{before:all.at(-1)?.id});
+      const {results,flood} = await api("list",{before:all.at(-1)?.id});
+      if (flood) $("flood").textContent = "Report traffic reached a submission limit on " + new Date(flood).toLocaleString();
       all.push(...results);
       if (results.length < 100) break;
     } while (true);
@@ -82,7 +124,7 @@ async function refresh() {
     render();
     say("");
   } catch (e) { say(e.message); }
-  finally { $("refresh").disabled = false; }
+  finally { if (!hidden) $("refresh").disabled = false; }
 }
 $("refresh").onclick = refresh;
 for (const id of ["search","kind","status"]) {
@@ -103,7 +145,7 @@ $("save").onclick = async () => {
     if (selected === row) $("saved").textContent = "Changes saved.";
     else say("Saved report #" + row.id);
   } catch (e) { $("saved").textContent = e.message; }
-  finally { $("save").disabled = false; }
+  finally { if (!hidden) $("save").disabled = false; }
 };
 $("copy").onclick = async () => {
   const r = selected;
@@ -113,4 +155,3 @@ $("copy").onclick = async () => {
     $("saved").textContent = "Issue copied without private notes.";
   } catch { $("saved").textContent = "Clipboard unavailable. Select the report text to copy."; }
 };
-refresh();

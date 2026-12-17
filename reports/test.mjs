@@ -1,3 +1,4 @@
+import {createHash,createHmac} from "node:crypto";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
@@ -23,7 +24,19 @@ function fixture() {
       };
     }
   };
+  let time = 1700000000000;
+  const props = new Map();
+  const store = {getProperty:k=>props.get(k)??null,setProperty:(k,v)=>props.set(k,v),
+    setProperties:obj=>Object.entries(obj).forEach(([k,v])=>props.set(k,v)),deleteProperty:k=>props.delete(k)};
   const services = {
+    Date:{now:()=>time},
+    PropertiesService:{getScriptProperties:()=>store},
+    Utilities:{
+      DigestAlgorithm:{SHA_256:"sha256"},MacAlgorithm:{HMAC_SHA_1:"sha1"},
+      computeDigest:(alg,s)=>createHash(alg).update(s).digest(),
+      base64Encode:b=>b.toString("base64"),base64EncodeWebSafe:b=>b.toString("base64url"),
+      computeHmacSignature:(alg,c,k)=>new Int8Array(createHmac(alg,Buffer.from(k)).update(Buffer.from(c)).digest())
+    },
     SpreadsheetApp:{openById:()=>({getSheetByName:()=>sheet}),flush(){}},
     LockService:{getScriptLock:()=>({waitLock(){},tryLock:()=>true,hasLock:()=>true,releaseLock(){}})},
     CacheService:{getScriptCache:()=>({get:k=>cache.get(k),put:(k,v)=>cache.set(k,v)})},
@@ -35,8 +48,17 @@ function fixture() {
     getActiveUser:()=>({getEmail:()=>owner.user}),getEffectiveUser:()=>({getEmail:()=>email})
   },user:email});
   vm.runInContext(code.owner,owner);
+  const token = "1".repeat(64);
+  const secret = Buffer.from("12345678901234567890").toString("hex");
+  const call = owner.review;
+  owner.review = (op,data)=>call(op,{token,...data});
+  assert.ok(owner.review("setup").enroll);
+  assert.throws(()=>owner.review("list"),/Locked/);
+  time = 59000;
+  owner.review("unlock",{secret,code:"287082"}); // RFC 6238 at 59 seconds
+  time = 60000;
   owner.review("list",{});
-  return {owner,intake,rows,post:data=>intake.doPost({postData:{contents:JSON.stringify(data)}})};
+  return {owner,intake,rows,advance:ms=>time+=ms,post:data=>intake.doPost({postData:{contents:JSON.stringify(data)}})};
 }
 const example = {kind:"site",reason:"Freezing or lag",details:"=1+2",requestId:"f".repeat(36)};
 test("intake cannot read or update, empty and other accounts cannot review",()=>{
@@ -64,7 +86,7 @@ test("duplicate protection, validation and safe text",()=>{
 test("owner review, stale writes and pagination",()=>{
   const {post,owner}=fixture();
   for(let i=0;i<4;i++) assert.ok(post({...example,kind:"job",reason:"Closed or expired",
-    job:"001",title:"=Test",requestId:String(i).repeat(36)}).received);
+    details:String(i),job:"001",title:"=Test",requestId:String(i).repeat(36)}).received);
   const row = owner.review("list",{before:4}).results[0];
   assert.equal(row.id,3);
   assert.equal(row.job,"001");
@@ -72,4 +94,52 @@ test("owner review, stale writes and pagination",()=>{
   assert.equal(owner.review("update",update).version,1);
   assert.throws(()=>owner.review("update",update),/Changed elsewhere/);
   assert.equal(owner.review("list",{before:4}).results[0].notes,"=addressed");
+});
+
+test("server enforces lock, token, replay protection and expiry",()=>{
+  const {owner,advance}=fixture();
+  assert.equal(owner.review("setup").enroll,false);
+  assert.throws(()=>owner.review("unlock",{code:"287082"}),/fresh/);
+  assert.throws(()=>owner.review("list",{token:"a".repeat(64)}),/Locked/);
+  advance(900000);
+  for (const op of ["list","update"]) assert.throws(()=>owner.review(op),/Locked/);
+  const other=fixture().owner;
+  other.review("lock");
+  assert.throws(()=>other.review("list"),/Locked/);
+});
+test("failed codes trigger cooldown",()=>{
+  const {owner}=fixture();
+  for(let i=0;i<4;i++) assert.throws(()=>owner.review("unlock",{}),/fresh/);
+  assert.throws(()=>owner.review("unlock",{}),/Too many/);
+  assert.throws(()=>owner.review("unlock",{code:"359152"}),/Too many/);
+});
+test("duplicate content and bursts",()=>{
+  const {post,rows,owner}=fixture();
+  post(example);
+  post({...example,requestId:"1".repeat(36)});
+  assert.equal(rows.length,2);
+  for(let i=0;i<11;i++) assert.ok(post({...example,details:String(i),requestId:String(i).padStart(36,"0")}).received);
+  assert.ok(post({...example,requestId:"b".repeat(36)}).limited);
+  assert.ok(owner.review("list").flood);
+});
+import {readFileSync} from "node:fs";
+test("Ctrl+Z opens once outside editors and preserves Undo",()=>{
+  const source=readFileSync(new URL("../ui/board.js",import.meta.url),"utf8");
+  const at=source.indexOf("if (e.defaultPrevented || e.isComposing");
+  assert.ok(at>0);
+  const body=source.slice(at,source.indexOf("\n    });",at));
+  let opened=0,prevented=0;
+  const key=vm.runInNewContext("(e)=>{"+body+"}",{
+    document:{documentElement:{dataset:{inbox:"private"}}},
+    window:{open:url=>{assert.equal(url,"private");opened++;}}
+  });
+  const event={key:"z",ctrlKey:true,target:{closest:()=>null},preventDefault:()=>prevented++};
+  for(const override of [{key:"d"},{shiftKey:true},{altKey:true},{isComposing:true},
+      {target:{isContentEditable:true}},{target:{closest:s=>s.includes("textarea")}}])
+    key({...event,...override});
+  assert.equal(prevented,0);
+  key(event);
+  key({...event,repeat:true});
+  assert.equal(prevented,2);
+  assert.equal(opened,1);
 });

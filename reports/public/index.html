@@ -4,11 +4,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reports · Job Finder</title>
 <link rel="stylesheet" href="/inbox.css">
-<header><strong><span>⚑</span> Job Finder</strong><button id="lock">Hide reports</button></header>
+<header><strong><span>⚑</span> Job Finder</strong><button id="lock" hidden>Lock inbox</button></header>
 <main>
-<section id="gate" hidden><h1>Reports hidden</h1><p>Reopen the dashboard from Job Finder. To sign out, sign out of your Google account.</p></section>
+<section id="gate"><h1>Private inbox</h1>
+  <div id="enroll" hidden>
+    <p>In your authenticator app, add a time-based account named Easy Job Find. Enter this setup key once and keep a backup in a secure place. Never share it.</p>
+    <code id="seed" style="overflow-wrap:anywhere"></code>
+  </div>
+  <form id="verify">
+    <p>Enter a new code from your authenticator. The inbox locks after 15 minutes.</p>
+    <label>Six-digit code<input id="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6}" maxlength="6"></label>
+    <button class="primary" id="unlock" disabled>Unlock inbox</button>
+  </form>
+</section>
 <p role="status" id="message"></p>
-<section id="desk">
+<section id="desk" hidden>
+  <div id="warning" role="alert"></div><div id="flood" role="alert"></div>
   <div class="row"><h1>Report inbox</h1><button id="refresh">Refresh</button></div>
   <div class="row filters">
     <input id="search" type="search" aria-label="Search reports" placeholder="Search jobs, issues or notes">
