@@ -9,6 +9,7 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     ui/                     the board's script and style
     board.json              the jobs (public job postings; the site has no passkey since 2026-12-15)
 """
+import hashlib
 import json
 import os
 import re
@@ -55,10 +56,20 @@ def relink(text: str) -> str:
     return text
 
 
+def design_version() -> str:
+    """Invalidate the stylesheet and its dependencies together on design changes."""
+    digest = hashlib.sha256()
+    for name in UI_FILES:
+        if name.endswith((".css", ".svg", ".woff2")):
+            digest.update((ROOT / "ui" / name).read_bytes())
+    return digest.hexdigest()[:16]
+
+
 def page(src: Path) -> str:
     """One page, ready to publish: reads the jobs from board.json, with the site's CSP."""
     s = relink(src.read_text(encoding="utf-8"))
     s = replace_once(s, '<html lang="en">', '<html lang="en" data-board="board.json">', src.name)
+    s = replace_once(s, 'href="ui/board.css"', f'href="ui/board.css?v={design_version()}"', src.name)
     policy = CSP
     if FIREBASE_API_KEY:
         if not (re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", FIREBASE_PROJECT)
@@ -95,6 +106,11 @@ def build(out: Path) -> dict:
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.suffix in (".js", ".css"):
             text = relink((ROOT / "ui" / name).read_text(encoding="utf-8")).replace('url("ui/fonts/', 'url("fonts/')
+            if dest.suffix == ".css":
+                version = design_version()
+                for asset in UI_FILES:
+                    if asset.endswith((".svg", ".woff2")):
+                        text = text.replace(f'url("{asset}")', f'url("{asset}?v={version}")')
             dest.write_text(text, encoding="utf-8")
         else:
             shutil.copyfile(ROOT / "ui" / name, dest)

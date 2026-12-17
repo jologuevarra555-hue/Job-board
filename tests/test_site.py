@@ -50,6 +50,15 @@ class PublishedSite(unittest.TestCase):
             self.assertIn('data-board="board.json"', s)
             self.assertNotRegex(s, r'(?:href|src)="/')       # GitHub Pages serves the site under /<repo>/
 
+    def test_design_cache_version(self):
+        version = self.mod.design_version()
+        for page in self.mod.PAGES:
+            html = (self.out / page).read_text(encoding="utf-8")
+            self.assertIn(f'href="ui/board.css?v={version}"', html)
+        css = (self.out / "ui/board.css").read_text(encoding="utf-8")
+        for asset in ("range.svg", "dm-sans.woff2", "fraunces.woff2", "italic.woff2"):
+            self.assertIn(f'url("{asset}?v={version}")', css)
+
     def test_board_json_is_the_board_without_matching(self):
         got = json.loads((self.out / "board.json").read_text(encoding="utf-8"))
         self.assertEqual(got["kind"], "board")

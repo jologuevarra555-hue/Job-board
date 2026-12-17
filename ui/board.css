@@ -242,8 +242,6 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
   .row { padding: 18px; }
   .rows .star { top: 14px; }
   .row.sel { background: var(--card); border-color: var(--line); box-shadow: var(--shadow); }
-}
-@media (max-width: 730px) {
   .wrap { width: calc(100% - 32px); }
   .bar { gap: 12px; min-height: 64px; }
   .brand { gap: 7px; font-size: 19px; }
@@ -344,7 +342,7 @@ h1 em:after{content:"";position:absolute;inset:auto 1% 0 1%;height:6%;border-top
 .star:hover svg{transform:rotate(12deg) scale(1.13)}
 .actions a:hover svg{transform:translate(2px,-2px)}
 @media(max-width:1039px){.hero::before{width:90%}.hero::after{background:linear-gradient(90deg,#f6f5eb 20%,#f6f5ebec 37%,transparent 67%)}}
-@media(max-width:730px){
+@media(max-width:859px){
 .brand{font-size:19px}
 .hero::before{width:145%;height:65%;top:auto;bottom:0}
 .hero::after{background:linear-gradient(#f6f5eb 35%,transparent 65%)}
@@ -356,8 +354,8 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 #lens{padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(min-width:731px){.hero::before{mask-image:linear-gradient(90deg,transparent,#000 38%)}}
-@media(max-width:730px){.dark .hero::before{mask-image:linear-gradient(transparent,#000 34%)}}
+@media(min-width:860px){.hero::before{mask-image:linear-gradient(90deg,transparent,#000 38%)}}
+@media(max-width:859px){.dark .hero::before{mask-image:linear-gradient(transparent,#000 34%)}}
 
 #account{font-size:13px;padding-block:6px}
 #account a{text-decoration-color:var(--edge);text-underline-offset:4px}
