@@ -7,7 +7,8 @@
   const $ = id => document.getElementById(id);
   const defaults = {include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: ""};
   const state = {data: null, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
-  const stars = new Set();
+  const guest = new Set();
+  let stars = guest, account = null;
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
     state.filters = {...defaults, place: saved.place || "", include: saved.source ? [saved.source] : [], ...saved.filters};
@@ -15,7 +16,7 @@
     for (const key of saved.stars || []) stars.add(key);
   } catch (e) { /* defaults */ }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({filters: state.filters, sort: state.sort, stars: [...stars]})); }
+    try { localStorage.setItem(STORE, JSON.stringify({filters: state.filters, sort: state.sort, stars: [...guest]})); }
     catch (e) { $("storageWarning").hidden = false; }
   }
 
@@ -253,6 +254,10 @@
     const on = stars.has(j.key);
     return el("button", {class: "star", "aria-pressed": String(on), "data-key": j.key,
       "aria-label": "Star " + j.title, onclick: () => {
+        if (stars !== guest) {
+          account.toggle(j.key, on);
+          return;
+        }
         if (on) stars.delete(j.key); else stars.add(j.key);
         save();
         if (starred()) {
@@ -311,7 +316,8 @@
       grid.append(cell);
     }
     $("calendar").replaceChildren(el("h2", null, "Starred jobs"),
-      el("small", null, "Select a highlighted day to see which jobs close. Stars are saved in this browser."),
+      el("small", null, "Select a highlighted day to see which jobs close. " +
+        (stars === guest ? "Stars are saved in this browser." : "Only open starred jobs appear here.")),
       el("div", {class: "spread"}, arrow(-1), el("strong", {"aria-live": "polite"}, label), arrow(1)), grid,
       el("div", {class: "spread"}, el("button", {onclick: () => { selected = ""; draw(); }}, "All dates (" + jobs.length + ")"),
         counts.has("unknown") ? choose("unknown", "No deadline (" + counts.get("unknown") + ")") : null));
@@ -641,6 +647,17 @@
     fillSelect($("edu"), "Any education", [...Object.keys(education), "Not specified"].map(k => [k, k]), f.edu);
     $("sort").value = state.sort;
     $("lens").disabled = false;
+    const config = document.documentElement.dataset;
+    if (config.project) {
+      $("account").hidden = false;
+      $("syncStatus").textContent = "Connecting…";
+      import("./account.js").then(module => module.connect(config, guest, keys => {
+        stars = keys ? new Set(keys.filter(key => available.has(key))) : guest;
+        draw();
+      })).then(client => { account = client; }).catch(() => {
+        $("syncStatus").textContent = "Sign-in unavailable. Stars stay in this browser.";
+      });
+    }
     route();
   }
 

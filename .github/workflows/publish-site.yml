@@ -43,6 +43,8 @@ jobs:
           python-version: "3.12"
 
       - name: Build the job board
+        env:
+          FIREBASE_WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
         run: python scripts/build_site.py _site | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the site
