@@ -70,6 +70,8 @@ def page(src: Path) -> str:
     s = relink(src.read_text(encoding="utf-8"))
     s = replace_once(s, '<html lang="en">', '<html lang="en" data-board="board.json">', src.name)
     s = replace_once(s, 'href="ui/board.css"', f'href="ui/board.css?v={design_version()}"', src.name)
+    script_version = hashlib.sha256((ROOT / "ui" / "board.js").read_bytes()).hexdigest()[:16]
+    s = replace_once(s, 'src="ui/board.js"', f'src="ui/board.js?v={script_version}"', src.name)
     policy = CSP
     if FIREBASE_API_KEY:
         if not (re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", FIREBASE_PROJECT)

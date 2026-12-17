@@ -36,6 +36,15 @@ class PublishedSite(unittest.TestCase):
                 self.assertIn("https://script.googleusercontent.com", html)
                 self.assertNotEqual(self.mod.REPORTS, self.mod.INBOX)
 
+    def test_settings_contains_account_and_support(self):
+        for page in self.mod.PAGES:
+            html = (self.out / page).read_text(encoding="utf-8")
+            settings = html.split('<dialog id="preferences"', 1)[1].split("</dialog>", 1)[0]
+            for control in ('id="login"', 'id="syncStatus"', 'id="importStars"', 'href="mailto:', 'id="siteIssue"'):
+                self.assertEqual(html.count(control), 1)
+                self.assertIn(control, settings)
+            self.assertIn('src="ui/board.js?v=', html)
+
     def test_pages_and_files(self):
         for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "ui/range.svg", "ui/dm-sans.woff2",
                      "ui/fraunces.woff2", "ui/italic.woff2", "board.json"):

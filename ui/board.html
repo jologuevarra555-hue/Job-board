@@ -28,18 +28,12 @@
     </nav>
     <div class="tools">
       <span id="updated"></span>
-      <button hidden id="settings" aria-label="Settings" title="Settings" aria-haspopup="dialog">⚙︎</button>
+      <button id="settings" aria-label="Settings" title="Settings" aria-haspopup="dialog">⚙︎</button>
       <button id="theme" type="button" aria-label="Switch theme"></button>
     </div>
   </div>
   <p id="storageWarning" hidden>Storage unavailable. Changes last until reload.</p>
 </header>
-<div id="account" class="wrap" hidden>
-  <a href="mailto:easyjobfind.support@gmail.com" title="easyjobfind.support@gmail.com">Contact support</a>
-  <span id="syncStatus" role="status"></span>
-  <button class="btn" id="importStars" hidden>Copy browser stars</button>
-  <button class="btn" id="login" disabled>Sign in with Google</button>
-</div>
 <div class="hero">
   <div class="wrap intro">
     <h1>Find your <em>future.</em></h1>
@@ -116,7 +110,23 @@
     </dialog>
 <dialog id="preferences" aria-labelledby="prefsTitle">
   <div class="spread"><h2 id="prefsTitle">Settings</h2><button id="closePrefs">Close</button></div>
-  <button class="btn" id="siteIssue">⚑ Report a website issue</button>
+  <section id="account" hidden aria-labelledby="accountTitle">
+    <h3 id="accountTitle">Account</h3>
+    <p id="syncStatus" role="status"></p>
+    <button class="btn primary" id="login" disabled>Sign in with Google</button>
+    <button class="btn" id="importStars" hidden>Copy browser stars</button>
+  </section>
+  <section aria-labelledby="supportTitle">
+    <h3 id="supportTitle">Support</h3>
+    <a class="btn" href="mailto:easyjobfind.support@gmail.com" title="easyjobfind.support@gmail.com">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+      Contact support
+    </a>
+    <button class="btn" id="siteIssue" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>
+      Report a website issue
+    </button>
+  </section>
 </dialog>
 <dialog id="issue" aria-labelledby="issueTitle">
   <form id="issueForm">

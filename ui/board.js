@@ -479,10 +479,10 @@
   }
 
   const reports = document.documentElement.dataset.reports;
+  $("settings").onclick = () => $("preferences").showModal();
+  $("closePrefs").onclick = () => $("preferences").close();
   if (reports) {
-    $("settings").hidden = false;
-    $("settings").onclick = () => $("preferences").showModal();
-    $("closePrefs").onclick = () => $("preferences").close();
+    $("siteIssue").hidden = false;
     $("siteIssue").onclick = () => { $("preferences").close(); report(); };
     document.addEventListener("keydown", e => {
       if (e.defaultPrevented || e.isComposing || e.target.isContentEditable ||

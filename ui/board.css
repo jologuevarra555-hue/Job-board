@@ -297,7 +297,6 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
   border-radius: 10px; background: var(--card); color: var(--ink); resize: vertical; }
 #issueForm small, #optional { color: var(--muted); font-weight: 400; }
 #receipt { color: var(--accent); font-weight: 600; }
-#siteIssue { width: 100%; margin-top: 14px; }
 @media (max-width: 900px) {
   .tools:has(#settings:not([hidden])) { gap: 0; }
   .tools:has(#settings:not([hidden])) #updated { display: none; }
@@ -308,10 +307,7 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
   .bar:has(#settings:not([hidden])) .brand { font-size: clamp(15px, 4.6vw, 18px); gap: 5px; }
 }
 
-#account { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding-block: 8px; font-size: .875rem; }
 #syncStatus { color: var(--muted); overflow-wrap: anywhere; }
-#account a { margin-right: auto; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-#account .btn { background: var(--card); color: var(--accent); border: 1px solid var(--edge); }
 
 /* Landscape, type and interaction details */
 :root{font-family:dm-sans,"Segoe UI",sans-serif;--shadow:0 3px 7px #143c3406,0 12px 28px #143c3405}
@@ -357,12 +353,18 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 @media(min-width:860px){.hero::before{mask-image:linear-gradient(90deg,transparent,#000 38%)}}
 @media(max-width:859px){.dark .hero::before{mask-image:linear-gradient(transparent,#000 34%)}}
 
-#account{font-size:13px;padding-block:6px}
-#account a{text-decoration-color:var(--edge);text-underline-offset:4px}
-#account a:hover{text-decoration-color:var(--accent)}
-#account .btn{min-height:40px;font-size:14px}
 #lensTitle{font:500 26px fraunces,Georgia,serif;letter-spacing:-.025em}
 @media(prefers-reduced-motion:no-preference){
   .star[aria-pressed=true] svg{animation:save-star .32s ease-out}
   @keyframes save-star{50%{transform:scale(1.18) rotate(10deg)}}
 }
+
+#preferences { width: min(408px, 94vw); padding: 18px 24px 24px; }
+#prefsTitle { font: 500 28px fraunces, Georgia, serif; letter-spacing: -.03em; }
+#closePrefs { color: var(--accent); font-weight: 600; font-size: 14px; }
+#preferences section { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 18px; }
+#preferences h3 { font-size: 16px; margin: 0 0 6px; }
+#preferences .btn { width: 100%; margin-top: 10px; font-size: 15px; }
+#preferences .btn:not(.primary) { justify-content: flex-start; gap: 12px; }
+#preferences .icon { color: var(--accent); }
+#syncStatus { font-size: 14px; }
