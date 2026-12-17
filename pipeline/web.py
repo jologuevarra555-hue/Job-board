@@ -20,7 +20,7 @@ from .board import Refusal, build_board, get_today
 ROOT = Path(__file__).resolve().parent.parent
 UI = ROOT / "ui"
 PAGE = UI / "board.html"
-UI_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}
+UI_TYPES = {".woff2": "font/woff2", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}
 UI_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,50}\.[a-z0-9]{1,8}")   # bounded: no slow matching on long input
 LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1")
 
