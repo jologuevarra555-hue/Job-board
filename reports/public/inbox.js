@@ -1,46 +1,28 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let token, reports = [], selected;
+let reports = [], selected, hidden = false;
 const say = text => { $("message").textContent = text; };
-async function api(path, body = {}) {
-  const headers = {"Content-Type":"application/json"};
-  if (token) headers.Authorization = "Bearer " + token;
-  const response = await fetch("/" + path, {method:"POST", headers, body:JSON.stringify(body),
-    signal:AbortSignal.timeout(15000)});
-  if (response.status === 403 && token) lock();
-  if (response.status === 409) throw Error("Changed elsewhere. Copy your notes and refresh.");
-  if (response.status === 429) throw Error("Please wait one minute before trying again.");
-  if (!response.ok) throw Error("Request failed. Check your access and try again.");
-  return response.json();
+function api(action, data) {
+  return new Promise((resolve,reject) => {
+    google.script.run.withSuccessHandler(value => {
+      if (!hidden) resolve(value);
+    }).withFailureHandler(err => {
+      if (!hidden) reject(Error(err.message || "Could not reach Google Sheets."));
+    }).review(action,JSON.parse(JSON.stringify(data)));
+  });
 }
-function lock() {
-  if (token) api("lock").catch(() => {});
-  token = null;
-  location.reload();
+function hide() {
+  hidden = true;
+  reports = [];
+  selected = null;
+  $("desk").hidden = $("lock").hidden = true;
+  $("desk").replaceChildren();
+  $("gate").hidden = false;
+  say("");
 }
-$("lock").onclick = lock;
-window.addEventListener("pageshow", e => { if (e.persisted) lock(); });
-async function enter(setup) {
-  $("enter").disabled = $("enroll").disabled = true;
-  try {
-    say("");
-    if (!window.PublicKeyCredential?.parseRequestOptionsFromJSON) throw Error("Use a current passkey-enabled browser.");
-    const {register,options} = await api("begin",{setup});
-    if (setup && !register) throw Error("Already registered. Unlock with your passkey.");
-    const credential = register
-      ? await navigator.credentials.create({publicKey:PublicKeyCredential.parseCreationOptionsFromJSON(options)})
-      : await navigator.credentials.get({publicKey:PublicKeyCredential.parseRequestOptionsFromJSON(options)});
-    token = (await api("finish",{setup,challenge:options.challenge,response:credential.toJSON()})).token;
-    $("setup").value = "";
-    $("gate").hidden = true;
-    $("desk").hidden = $("lock").hidden = false;
-    setTimeout(lock, 15*60000);
-    await refresh();
-  } catch (e) { say(e.message); }
-  finally { $("enter").disabled = $("enroll").disabled = false; }
-}
-$("enter").onclick = () => enter("");
-$("enroll").onclick = () => enter($("setup").value.trim());
+$("lock").onclick = hide;
+window.addEventListener("pagehide", hide);
+setTimeout(hide, 15*60000);
 const stamp = r => (r.kind === "job" ? "Job" : "Website") + " · " + new Date(r.created).toLocaleString();
 const subject = r => r.job ? r.title + " · " + r.employer : "Job Finder";
 function show(r) {
@@ -131,3 +113,4 @@ $("copy").onclick = async () => {
     $("saved").textContent = "Issue copied without private notes.";
   } catch { $("saved").textContent = "Clipboard unavailable. Select the report text to copy."; }
 };
+refresh();

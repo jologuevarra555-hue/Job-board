@@ -4,20 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reports · Job Finder</title>
 <link rel="stylesheet" href="/inbox.css">
-<header><strong><span>⚑</span> Job Finder</strong><button id="lock" hidden>Lock dashboard</button></header>
+<header><strong><span>⚑</span> Job Finder</strong><button id="lock">Hide reports</button></header>
 <main>
-<section id="gate">
-  <small>OWNER ACCESS</small>
-  <h1>Report inbox</h1>
-  <p>Use your passkey to review feedback from Job Finder.</p>
-  <button class="primary" id="enter">Unlock with passkey</button>
-  <details><summary>First time here?</summary>
-    <label>One-time setup code<input id="setup" type="password" autocomplete="off"></label>
-    <button id="enroll">Register owner passkey</button>
-  </details>
-</section>
+<section id="gate" hidden><h1>Reports hidden</h1><p>Reopen the dashboard from Job Finder. To sign out, sign out of your Google account.</p></section>
 <p role="status" id="message"></p>
-<section id="desk" hidden>
+<section id="desk">
   <div class="row"><h1>Report inbox</h1><button id="refresh">Refresh</button></div>
   <div class="row filters">
     <input id="search" type="search" aria-label="Search reports" placeholder="Search jobs, issues or notes">

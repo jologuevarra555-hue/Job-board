@@ -1,19 +1,13 @@
-# Job Finder reports
+# Private Google Drive report inbox
 
-The board stays public. The separate Worker accepts submissions from the board origin and serves the owner inbox. Only the Worker has the D1 binding. Keep production data, credentials and local state out of Git. Treat all visitor comments as untrusted.
+Use one private spreadsheet and two separate standalone Apps Script projects. Neither project needs a visitor login or stored user profiles. Keep the spreadsheet, both script projects and the generated code private. Only the intake web app accepts anonymous submissions.
 
-## Activate once
+1. In the owner's My Drive, create a new restricted spreadsheet called Job Finder Reports. Rename its blank tab Reports. Avoid shared folders. Keep row order intact. Use the dashboard to sort through reports.
+2. Set REPORT_SHEET to the spreadsheet ID and REPORT_OWNER to the primary Google account email in the local environment. Run `node reports/build.mjs` from the repository root. It writes local/google/owner and local/google/intake, excluded from Git. Each directory contains the standalone script and its Apps Script manifest.
+3. Deploy the owner project first, running as the deploying owner with Only myself access. Open the /exec link to initialize the header row. Check that signed-out visitors cannot open it. Google handles sign-in. An existing Google session may open the dashboard without another passkey prompt. Hide reports clears the screen after 15 minutes without signing out.
+4. Deploy intake separately, running as the owner with Anyone access including anonymous users. Never put owner code in this project. Check that the owner account allows anonymous web apps. The public endpoint accepts JSON as text/plain. The script limits submissions to 60 per minute using a best-effort cache and stops after 50,000 reports. Monitor Apps Script quotas and archive old reports privately.
+5. Set REPORTS and INBOX in scripts/build_site.py to the respective intake and owner deployment IDs. They are public routing information. Never add the spreadsheet ID, account email, tokens or visitor data to GitHub. Use the project save queue. Confirm job and site reports from the live board, then review and change their status using Ctrl+D.
 
-1. From reports/ with Node 24 and pnpm 11, run `pnpm install --frozen-lockfile`, then `pnpm exec wrangler login`. Confirm the Cloudflare account.
-2. Run `pnpm exec wrangler d1 create job-finder-reports`. Put the returned database_id in wrangler.toml, replacing the placeholder. Check BOARD matches the public origin.
-3. Run `pnpm exec wrangler d1 execute job-finder-reports --remote --file=schema.sql`, then `pnpm exec wrangler deploy`. Keep the resulting HTTPS origin. Without SETUP the empty database refuses enrollment.
-4. Generate a random, unique 32-byte code in a password manager. Use `pnpm exec wrangler secret put SETUP` and paste it only at the prompt. Visit the Worker directly, expand First time here, enter that code and register the owner passkey. Lock and unlock to confirm access. Remove the temporary secret with `pnpm exec wrangler secret delete SETUP`. Only one owner row can exist.
-5. Set REPORTS in scripts/build_site.py to the exact Worker origin without a trailing slash. Use the repository save queue. Check a real submission from the published site. After changes to ui/reasons.js deploy the Worker before publishing the new board.
+Run `node --test reports/test.mjs` with Node 24 to check the generated scripts against an in-memory simulation. Redeploy intake when categories in ui/reasons.js change. Build and deploy owner when the dashboard changes.
 
-Ctrl+D or Command+D opens the inbox. Bookmark its address on mobile or if the browser intercepts the shortcut. The board sends the job key, title, employer, category and visitor comments. The Worker uses the connecting IP for rate limiting without putting it in the reports table. Reports and notes persist until removed from D1. Review stored information periodically. Copy issue omits private notes.
-
-The session expires after 15 minutes. Save notes before that time. For a lost passkey, the Cloudflare account owner must first remove SETUP if present, clear tickets and the owner row in D1, and repeat enrollment with a new secret. Preserve the reports table.
-
-## Checks
-
-Run `node --test test.mjs` from this folder. For local browser tests use a separate local D1 database, a fresh .dev.vars with SETUP and BOARD, and a localhost Worker. Never use production credentials in a test.
+Starred jobs remain local to the visitor's browser. Future Google sign-in and individual saved jobs must be isolated from this owner-only spreadsheet.

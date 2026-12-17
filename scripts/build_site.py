@@ -31,7 +31,8 @@ UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js")
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
-REPORTS = ""  # Set to the deployed reports Worker origin after owner enrollment.
+REPORTS = "AKfycbwYWXWkg7W4W8SclON0r_lsHTk92C5Neoa-yiUcXCxrx5M-4BFCr7ee2PXnBNQMBl3E"  # Public Apps Script deployment ID
+INBOX = "AKfycbwhO1lIgW1M5d0bPuX6edDaMtAXPdIrrc7FyzMJyZfNLuKiuWz5syCyu-jchLZy8UVs"  # Owner-only Apps Script deployment ID
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
 LEFTOVER = re.compile(r'(?:href|src)\s*[=:]\s*"/|fetch\("/(?!api/)|url\("/')
@@ -66,11 +67,14 @@ def page(src: Path) -> str:
         policy = policy.replace("script-src 'self'", "script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com")
         policy = policy.replace("connect-src 'self'", "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com")
         policy = policy.replace("object-src", f"frame-src https://{FIREBASE_PROJECT}.firebaseapp.com; object-src")
-    if REPORTS:
-        if not re.fullmatch(r"https://[a-z0-9.-]+|http://localhost:[0-9]+", REPORTS):
-            raise ValueError("Invalid reports origin")
-        policy = policy.replace("connect-src 'self'", "connect-src 'self' " + REPORTS)
-        s = s.replace('data-board="board.json"', f'data-board="board.json" data-reports="{REPORTS}"')
+    if REPORTS or INBOX:
+        if REPORTS == INBOX or not all(re.fullmatch(r"[A-Za-z0-9_-]{20,200}", v) for v in (REPORTS, INBOX)):
+            raise ValueError("Two separate Apps Script deployment IDs are required")
+        base = "https://script.google.com/macros/s/"
+        policy = policy.replace("connect-src 'self'", "connect-src 'self' " + base + REPORTS +
+                                "/exec https://script.googleusercontent.com")
+        s = s.replace('data-board="board.json"', f'data-board="board.json" data-reports="{base}{REPORTS}/exec" '
+                     f'data-inbox="{base}{INBOX}/exec"')
     return replace_once(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, src.name)
 
 

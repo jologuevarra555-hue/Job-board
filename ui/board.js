@@ -487,7 +487,7 @@
     document.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "d") {
         e.preventDefault();
-        if (!e.repeat) window.open(reports, "_blank", "noopener,noreferrer");
+        if (!e.repeat) window.open(document.documentElement.dataset.inbox, "_blank", "noopener,noreferrer");
       }
     });
   }
@@ -523,6 +523,7 @@
       return;
     }
     modal.oncancel = e => { if ($("leave").disabled) e.preventDefault(); };
+    let requestId, previous;
     $("issueForm").onsubmit = async e => {
       e.preventDefault();
       if (send.disabled || send.hidden) return;
@@ -533,11 +534,17 @@
       $("receipt").textContent = "Sending…";
       send.disabled = $("leave").disabled = reason.disabled = details.disabled = true;
       try {
-        const res = await fetch(reports + "/submit", {method:"POST", credentials:"omit",
-          headers:{"Content-Type":"application/json"}, signal:AbortSignal.timeout(12000),
-          body:JSON.stringify({...context, kind, reason:reason.value, details:details.value.trim()})});
+        const data = {...context, kind, reason:reason.value, details:details.value.trim()};
+        const content = JSON.stringify(data);
+        if (content !== previous) requestId = crypto.randomUUID();
+        previous = content;
+        const res = await fetch(reports, {method:"POST", credentials:"omit", referrerPolicy:"no-referrer",
+          headers:{"Content-Type":"text/plain;charset=UTF-8"}, signal:AbortSignal.timeout(30000),
+          body:JSON.stringify({...data,requestId})});
         if (res.status === 429) throw new Error("limit");
-        if (!res.ok || !(await res.json()).received) throw new Error();
+        const receipt = await res.json();
+        if (receipt.limited) throw new Error("limit");
+        if (!res.ok || receipt.received !== true) throw new Error();
         $("receipt").textContent = "Thanks! Your report was sent.";
         send.hidden = true;
         $("leave").textContent = "Done";

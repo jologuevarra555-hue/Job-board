@@ -23,6 +23,19 @@ class PublishedSite(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp)
 
+    def test_reporting_and_google_login_coexist(self):
+        from unittest.mock import patch
+        with patch.object(self.mod, "FIREBASE_API_KEY", "AIza" + "a" * 35):
+            for source in self.mod.PAGES.values():
+                html = self.mod.page(source)
+                self.assertIn('data-project="easy-job-find-841d9"', html)
+                self.assertIn("https://firestore.googleapis.com", html)
+                base = "https://script.google.com/macros/s/"
+                self.assertIn(f'data-reports="{base}{self.mod.REPORTS}/exec"', html)
+                self.assertIn(f'data-inbox="{base}{self.mod.INBOX}/exec"', html)
+                self.assertIn("https://script.googleusercontent.com", html)
+                self.assertNotEqual(self.mod.REPORTS, self.mod.INBOX)
+
     def test_pages_and_files(self):
         for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "ui/range.svg", "board.json"):
             self.assertTrue((self.out / name).is_file(), name)

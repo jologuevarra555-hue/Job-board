@@ -3,8 +3,9 @@
 Job Finder publishes public job postings on GitHub Pages. Browsing needs no account.
 The optional [report inbox](reports/README.md) runs separately. Visitor comments can contain
 personal data. Never publish the database or add comments, notes or enrollment codes to Git.
-The Worker checks an owner passkey and a short-lived session before returning private reports.
-The keyboard shortcut only opens the sign-in page.
+The public Apps Script project accepts submissions only. Deploy the separate inbox as
+Only myself. It checks the active Google account against the owner on every request.
+The shortcut opens that deployment. Google controls sign-in, including any account passkey.
 
 | Risk | What protects against it |
 | --- | --- |
