@@ -10,6 +10,7 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     board.json              the jobs (public job postings; the site has no passkey since 2026-12-15)
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -20,13 +21,16 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline.board import Refusal, build_board  # noqa: E402
 
-# The published pages use local assets. Only the optional reports origin is added to connect-src. No
+# The published pages use local assets. Only configured service access is added to connect-src. No
 # inline script, so even a hostile job posting that slipped through could not run code (tests/test_security.py).
 CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; '
        'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\'; '
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
-UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js")
+UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js")
+# The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
+FIREBASE_PROJECT = "easy-job-find-841d9"
+FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
 REPORTS = ""  # Set to the deployed reports Worker origin after owner enrollment.
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
@@ -54,6 +58,14 @@ def page(src: Path) -> str:
     s = relink(src.read_text(encoding="utf-8"))
     s = replace_once(s, '<html lang="en">', '<html lang="en" data-board="board.json">', src.name)
     policy = CSP
+    if FIREBASE_API_KEY:
+        if not (re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", FIREBASE_PROJECT)
+                and re.fullmatch(r"AIza[\w-]{35}", FIREBASE_API_KEY)):
+            raise ValueError("Invalid Firebase web configuration")
+        s = s.replace('data-board="board.json"', f'data-board="board.json" data-project="{FIREBASE_PROJECT}" data-api-key="{FIREBASE_API_KEY}"')
+        policy = policy.replace("script-src 'self'", "script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com")
+        policy = policy.replace("connect-src 'self'", "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com")
+        policy = policy.replace("object-src", f"frame-src https://{FIREBASE_PROJECT}.firebaseapp.com; object-src")
     if REPORTS:
         if not re.fullmatch(r"https://[a-z0-9.-]+|http://localhost:[0-9]+", REPORTS):
             raise ValueError("Invalid reports origin")

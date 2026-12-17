@@ -312,3 +312,8 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
 @media (max-width: 390px) {
   .bar:has(#settings:not([hidden])) .brand svg { display: none; }
 }
+
+#account { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding-block: 8px; font-size: .875rem; }
+#syncStatus { color: var(--muted); overflow-wrap: anywhere; }
+#account a { margin-right: auto; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+#account .btn { background: var(--card); color: var(--accent); border: 1px solid var(--edge); }
