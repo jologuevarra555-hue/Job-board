@@ -2,10 +2,530 @@
   "source_id": "mcgill",
   "company": "McGill University",
   "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
-  "retrieved_at": "2026-12-16T00:34:17+00:00",
-  "listing_sha256": "b30fbcb6ba3f6e9e03d2e1eb4f84e398309db0e058e1d4f507aec5ee8ced3e59",
+  "retrieved_at": "2026-12-17T16:39:23+00:00",
+  "listing_sha256": "04d16f3c98d0fd084c02f54f2d867fb90fc2b5f5345ce19728b767f9aa9c8780",
   "listing_count": 0,
   "postings": [
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Clinical-Nutrition-Research-Unit-CNRU/Office-Assistant-C_JR0000084115-1",
+      "source_job_id": "JR0000084115",
+      "title": "Office Assistant C",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Clinical-Nutrition-Research-Unit-CNRU/Office-Assistant-C_JR0000084115-1",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://mcgill.wd3.myworkdayjobs.com/wday/cxs/mcgill/mcgill_careers/job/Clinical-Nutrition-Research-Unit-CNRU/Office-Assistant-C_JR0000084115-1: HTTP 429",
+      "structured": {
+        "title": "Office Assistant C",
+        "location": "Clinical Nutrition Research Unit (CNRU)",
+        "source_job_id": "JR0000084115"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/McIntyre--Medical/Assistant-Professor--Tenure-Track---Department-of-Physiology--L001228-_JR0000083413",
+      "source_job_id": "JR0000083413",
+      "title": "Assistant Professor (Tenure Track), Department of Physiology (L001228)",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/McIntyre--Medical/Assistant-Professor--Tenure-Track---Department-of-Physiology--L001228-_JR0000083413",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Assistant Professor (Tenure Track), Department of Physiology (L001228)",
+        "location": "McIntyre Medical",
+        "source_job_id": "JR0000083413"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Wong-Building/Research-Associate_JR0000084235",
+      "source_job_id": "JR0000084235",
+      "title": "Research Associate",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Wong-Building/Research-Associate_JR0000084235",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Research Associate",
+        "location": "Wong Building",
+        "source_job_id": "JR0000084235"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Various/Casual-Research-Assistant-1_JR0000084296",
+      "source_job_id": "JR0000084296",
+      "title": "Casual Research Assistant 1",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Various/Casual-Research-Assistant-1_JR0000084296",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Casual Research Assistant 1",
+        "location": "Various",
+        "source_job_id": "JR0000084296"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Sherbrooke-550/Research-Assistant_JR0000084252",
+      "source_job_id": "JR0000084252",
+      "title": "Research Assistant",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Sherbrooke-550/Research-Assistant_JR0000084252",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Research Assistant",
+        "location": "Sherbrooke 550",
+        "source_job_id": "JR0000084252"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/McGill-College-2001/Lab-Helper-B--UTC-Clinic-_JR0000084325",
+      "source_job_id": "JR0000084325",
+      "title": "Lab Helper B (UTC Clinic)",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/McGill-College-2001/Lab-Helper-B--UTC-Clinic-_JR0000084325",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Lab Helper B (UTC Clinic)",
+        "location": "McGill College 2001",
+        "source_job_id": "JR0000084325"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Brown-Student-Serv/Implementation-Officer_JR0000084287-1",
+      "source_job_id": "JR0000084287",
+      "title": "Implementation Officer",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Brown-Student-Serv/Implementation-Officer_JR0000084287-1",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Implementation Officer",
+        "location": "Brown Student Serv.",
+        "source_job_id": "JR0000084287"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Macdonald-Eng-Bldg/Course-Lecturer_JR0000084261",
+      "source_job_id": "JR0000084261",
+      "title": "Course Lecturer",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Macdonald-Eng-Bldg/Course-Lecturer_JR0000084261",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Course Lecturer",
+        "location": "Macdonald Eng. Bldg.",
+        "source_job_id": "JR0000084261"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Currie-Gymnasium/Lifeguard_JR0000083041",
+      "source_job_id": "JR0000083041",
+      "title": "Lifeguard",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Currie-Gymnasium/Lifeguard_JR0000083041",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Lifeguard",
+        "location": "Currie Gymnasium",
+        "source_job_id": "JR0000083041"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Cattle-Complex/Animal-Science-Technician_JR0000083830",
+      "source_job_id": "JR0000083830",
+      "title": "Animal Science Technician",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Cattle-Complex/Animal-Science-Technician_JR0000083830",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Animal Science Technician",
+        "location": "Cattle Complex",
+        "source_job_id": "JR0000083830"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/MacDonald-Harrington/Course-Lecturer---ARCH-551-W27_JR0000084307",
+      "source_job_id": "JR0000084307",
+      "title": "Course Lecturer - ARCH 551 W27",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/MacDonald-Harrington/Course-Lecturer---ARCH-551-W27_JR0000084307",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Course Lecturer - ARCH 551 W27",
+        "location": "MacDonald Harrington",
+        "source_job_id": "JR0000084307"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Music-527-Sherbrooke/Student-Project-Assistant---GWPL_JR0000084303",
+      "source_job_id": "JR0000084303",
+      "title": "Student Project Assistant - GWPL",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Music-527-Sherbrooke/Student-Project-Assistant---GWPL_JR0000084303",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Student Project Assistant - GWPL",
+        "location": "Music 527 Sherbrooke",
+        "source_job_id": "JR0000084303"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Bronfman-Building/Teaching-Assistant---ACCT-626_JR0000084302",
+      "source_job_id": "JR0000084302",
+      "title": "Teaching Assistant - ACCT 626",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Bronfman-Building/Teaching-Assistant---ACCT-626_JR0000084302",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Teaching Assistant - ACCT 626",
+        "location": "Bronfman Building",
+        "source_job_id": "JR0000084302"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Bronfman-Building/Teaching-Assistant-MGCR-382_JR0000083325-1",
+      "source_job_id": "JR0000083325",
+      "title": "Teaching Assistant MGCR 382",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Bronfman-Building/Teaching-Assistant-MGCR-382_JR0000083325-1",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Teaching Assistant MGCR 382",
+        "location": "Bronfman Building",
+        "source_job_id": "JR0000083325"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Sherbrooke-680/Assistant-Professor--Tenure-Track---Ingram-School-of-Nursing--L000118-_JR0000084038",
+      "source_job_id": "JR0000084038",
+      "title": "Assistant Professor (Tenure Track), Ingram School of Nursing (L000118)",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Sherbrooke-680/Assistant-Professor--Tenure-Track---Ingram-School-of-Nursing--L000118-_JR0000084038",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Assistant Professor (Tenure Track), Ingram School of Nursing (L000118)",
+        "location": "Sherbrooke 680",
+        "source_job_id": "JR0000084038"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Penfield-740/Program-Assistant-C_JR0000084268",
+      "source_job_id": "JR0000084268",
+      "title": "Program Assistant C",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Penfield-740/Program-Assistant-C_JR0000084268",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Program Assistant C",
+        "location": "Penfield 740",
+        "source_job_id": "JR0000084268"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Strathcona-AnatDent/Teaching-Assistant--ANAT-542---TEM-of-Biological-Samples_JR0000084171",
+      "source_job_id": "JR0000084171",
+      "title": "Teaching Assistant: ANAT 542 - TEM of Biological Samples",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Strathcona-AnatDent/Teaching-Assistant--ANAT-542---TEM-of-Biological-Samples_JR0000084171",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Teaching Assistant: ANAT 542 - TEM of Biological Samples",
+        "location": "Strathcona Anat&Dent",
+        "source_job_id": "JR0000084171"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Sherbrooke-550/Supplementary-Posting--SWRK-344-Winter-2027_JR0000084216",
+      "source_job_id": "JR0000084216",
+      "title": "Supplementary Posting- SWRK 344 Winter 2027",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Sherbrooke-550/Supplementary-Posting--SWRK-344-Winter-2027_JR0000084216",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-17T16:39:23+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Supplementary Posting- SWRK 344 Winter 2027",
+        "location": "Sherbrooke 550",
+        "source_job_id": "JR0000084216"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Macdonald-Eng-Bldg/Teaching-Assistant---MECH-332-Fundamentals-of-Fluid-Mechanics_JR0000081942",
+      "source_job_id": "JR0000081942",
+      "title": "Teaching Assistant - MECH 332 Fundamentals of Fluid Mechanics",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Macdonald-Eng-Bldg/Teaching-Assistant---MECH-332-Fundamentals-of-Fluid-Mechanics_JR0000081942",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-16T00:34:17+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://mcgill.wd3.myworkdayjobs.com/wday/cxs/mcgill/mcgill_careers/job/Macdonald-Eng-Bldg/Teaching-Assistant---MECH-332-Fundamentals-of-Fluid-Mechanics_JR0000081942: HTTP 429",
+      "structured": {
+        "title": "Teaching Assistant - MECH 332 Fundamentals of Fluid Mechanics",
+        "location": "Macdonald Eng. Bldg.",
+        "source_job_id": "JR0000081942"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Davis-House/Instructor---SPOT-Pain-Certificate-Program_JR0000084280",
+      "source_job_id": "JR0000084280",
+      "title": "Instructor - SPOT Pain Certificate Program",
+      "section": null,
+      "company": "McGill University",
+      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Davis-House/Instructor---SPOT-Pain-Certificate-Program_JR0000084280",
+      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
+      "application_url": null,
+      "first_seen": "2026-12-16T00:34:17+00:00",
+      "last_seen": "2026-12-17T16:39:23+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Instructor - SPOT Pain Certificate Program",
+        "location": "Davis House",
+        "source_job_id": "JR0000084280"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
     {
       "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Day-ChancellorHall/LAWG-316---LAW---Winter-2027_JR0000084286",
       "source_job_id": "JR0000084286",
@@ -53,58 +573,6 @@
         "title": "LAWG 534 - LAW - Winter 2027",
         "location": "Day, Chancellor,Hall",
         "source_job_id": "JR0000084284"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Macdonald-Eng-Bldg/Teaching-Assistant---MECH-332-Fundamentals-of-Fluid-Mechanics_JR0000081942",
-      "source_job_id": "JR0000081942",
-      "title": "Teaching Assistant - MECH 332 Fundamentals of Fluid Mechanics",
-      "section": null,
-      "company": "McGill University",
-      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Macdonald-Eng-Bldg/Teaching-Assistant---MECH-332-Fundamentals-of-Fluid-Mechanics_JR0000081942",
-      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
-      "application_url": null,
-      "first_seen": "2026-12-16T00:34:17+00:00",
-      "last_seen": "2026-12-16T00:34:17+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "https://mcgill.wd3.myworkdayjobs.com/wday/cxs/mcgill/mcgill_careers/job/Macdonald-Eng-Bldg/Teaching-Assistant---MECH-332-Fundamentals-of-Fluid-Mechanics_JR0000081942: HTTP 429",
-      "structured": {
-        "title": "Teaching Assistant - MECH 332 Fundamentals of Fluid Mechanics",
-        "location": "Macdonald Eng. Bldg.",
-        "source_job_id": "JR0000081942"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Davis-House/Instructor---SPOT-Pain-Certificate-Program_JR0000084280",
-      "source_job_id": "JR0000084280",
-      "title": "Instructor - SPOT Pain Certificate Program",
-      "section": null,
-      "company": "McGill University",
-      "posting_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Davis-House/Instructor---SPOT-Pain-Certificate-Program_JR0000084280",
-      "listing_url": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers",
-      "application_url": null,
-      "first_seen": "2026-12-16T00:34:17+00:00",
-      "last_seen": "2026-12-16T00:34:17+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
-      "structured": {
-        "title": "Instructor - SPOT Pain Certificate Program",
-        "location": "Davis House",
-        "source_job_id": "JR0000084280"
       },
       "listing_row": {
         "closing_text": null
