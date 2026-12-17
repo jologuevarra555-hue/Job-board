@@ -105,6 +105,13 @@ class SaveData(unittest.TestCase):
         sd.save(self.a)
         self.assertIn("data/normalized/rejected.json", self.remote_files())
 
+    def test_staged_code_stays_out_of_commit(self):
+        write(self.a, "notes.txt", "private")
+        run(self.a, "add", "notes.txt")
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.assertEqual(sd.save(self.a), 0)
+        self.assertNotIn("notes.txt", self.remote_files())
+
     def test_dry_run_changes_nothing(self):
         write(self.a, RAW, raw_doc(titles=("A", "B")))
         before = self.commits()
@@ -129,7 +136,7 @@ class SaveData(unittest.TestCase):
         self.assertEqual([p["title"] for p in json.loads(run(self.remote, "show", f"main:{RAW}"))["postings"]], ["A", "B"])
         self.assertEqual(run(self.remote, "rev-parse", "main"), run(self.a, "rev-parse", "HEAD"))
 
-    def test_clash_on_the_same_data_file_this_runs_files_win(self):
+    def test_clash_on_the_same_data_file_keeps_theirs_and_fails(self):
         b = Path(self.tmp.name) / "other"
         run(self.tmp.name, "clone", str(self.remote), str(b))
         write(b, RAW, raw_doc(titles=("A", "THEIRS")))
@@ -138,9 +145,30 @@ class SaveData(unittest.TestCase):
         run(b, "commit", "-m", "their data edit")
         run(b, "push", "origin", "main")
         write(self.a, RAW, raw_doc(titles=("A", "B")))
-        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
-        self.assertEqual([p["title"] for p in json.loads(run(self.remote, "show", f"main:{RAW}"))["postings"]], ["A", "B"])
+        write(self.a, MATCH, {"generated_at": "t1", "evaluated_on": "2026-10-15", "matches": [{"title": "Mine"}]})
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 1)               # reported, not hidden
+        self.assertEqual([p["title"] for p in json.loads(run(self.remote, "show", f"main:{RAW}"))["postings"]],
+                         ["A", "THEIRS"])                                         # their newer copy kept
+        self.assertEqual(json.loads(run(self.remote, "show", f"main:{MATCH}"))["matches"], [])
         self.assertIn("README.md", self.remote_files())
+
+    def test_retry_never_reverts_newer_data_files_this_run_did_not_change(self):
+        # 2026-12-16 (catch-up job 153088729218): a retry copied every data file from the run's old checkout over
+        # the newer remote and put data/normalized/jobs.json back to an older version.
+        b = Path(self.tmp.name) / "other"
+        run(self.tmp.name, "clone", str(self.remote), str(b))
+        write(b, NORM, {"generated_at": "t9", "jobs": [{"title": "Newer"}]})
+        write(b, MATCH, {"generated_at": "t9", "evaluated_on": "2026-10-20", "matches": [{"title": "Newer"}]})
+        run(b, "add", "-A")
+        run(b, "commit", "-m", "newer collection")
+        run(b, "push", "origin", "main")
+        write(self.a, "data/raw/cenovus/postings.json", raw_doc(titles=("C",)))   # all this run changed
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
+        self.assertEqual(json.loads(run(self.remote, "show", f"main:{NORM}"))["jobs"], [{"title": "Newer"}])
+        self.assertEqual(json.loads(run(self.remote, "show", f"main:{MATCH}"))["matches"], [{"title": "Newer"}])
+        self.assertIn("data/raw/cenovus/postings.json", self.remote_files())
+        self.assertEqual(run(self.a, "show", "--name-only", "--format=", "HEAD").split(),
+                         ["data/raw/cenovus/postings.json"])
 
     def test_unreachable_remote_is_reported_not_hidden(self):
         write(self.a, RAW, raw_doc(titles=("A", "B")))

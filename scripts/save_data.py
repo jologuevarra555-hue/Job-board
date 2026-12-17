@@ -8,15 +8,13 @@ Rules:
  * Only the files in PATTERNS are ever staged. Nothing else (ZIPs, code, notes) can be committed by this script.
  * A file whose only differences are timestamps is left alone. Otherwise every run would make a commit.
  * If the push is rejected because someone else pushed first, it syncs and tries again (up to 4 times).
-   On a clash in these data files, this run's newer files win; everyone else's other changes are kept.
+   Retry only this run's real changes. A conflicting batch fails together, preserving the remote version.
  * The commit message contains [skip ci], and the workflow has no push trigger for data files."""
 import argparse
 import json
 import os
-import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -47,7 +45,11 @@ def output_files(repo):
 
 def strip(o):
     if isinstance(o, dict):
-        return {k: strip(v) for k, v in o.items() if k not in VOLATILE}
+        # Some adapters store the refresh clock directly in document_fetched_at.
+        # Keep it for list-based detail pages, even when the description did not change.
+        keep_clock = "listing_row" in o and o.get("document_text")
+        return {k: strip(v) for k, v in o.items()
+                if k not in VOLATILE or (keep_clock and k == "document_fetched_at")}
     if isinstance(o, list):
         return [strip(x) for x in o]
     return o
@@ -98,34 +100,54 @@ def save(repo, dry_run=False, push=True, sleep=time.sleep):
     if not real:
         print("No real data changes, nothing to commit.")
         return 0
-    git(repo, *IDENT, "commit", "-m", MESSAGE)
+    git(repo, *IDENT, "commit", "--only", "-m", MESSAGE, "--", *real)
     print("Committed:\n" + "\n".join("  " + p for p in real))
     if not push:
         return 0
     branch = branch_name(repo)
+    mine = git(repo, "rev-parse", "HEAD", capture=True).stdout.strip()
+    base = mine + '^'
     for attempt in range(1, ATTEMPTS + 1):
         if git(repo, "push", "origin", f"HEAD:refs/heads/{branch}", check=False).returncode == 0:
             print("Pushed.")
             return 0
-        print(f"Push rejected (attempt {attempt} of {ATTEMPTS}). Syncing with {branch} and trying again.")
-        ours = output_files(repo)
-        with tempfile.TemporaryDirectory() as tmp:
-            for p in ours:                                    # keep this run's files
-                (Path(tmp) / p).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(repo / p, Path(tmp) / p)
-            git(repo, "fetch", "origin", branch)
-            git(repo, "reset", "--hard", "FETCH_HEAD")        # everyone else's work, exactly as pushed
-            for p in ours:
-                (repo / p).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(Path(tmp) / p, repo / p)
-        real = stage(repo)
-        if not real:
-            print("The remote already has this data. Nothing more to push.")
+        if attempt == ATTEMPTS:
+            break
+        git(repo, "fetch", "origin", branch)
+        changed = set(git(repo, "diff", "--name-only", base, "FETCH_HEAD", capture=True).stdout.splitlines())
+        pending = []
+        for path in real:
+            if path not in changed:
+                pending.append(path)
+            elif not _same_data(repo, mine, path):
+                print(f"Concurrent update to {path}. Skipping the entire batch.", file=sys.stderr)
+                return 1
+        if not pending:
+            print("The remote already has this data.")
             return 0
-        git(repo, *IDENT, "commit", "-m", MESSAGE)
+        # Derived files must not be published against another run's different inputs.
+        if any(p.startswith("data/normalized/") or p == "data/matches.json" for p in pending):
+            inputs = {p for p in changed if p.startswith(("data/raw/", "data/normalized/"))
+                      or p in ("sources.json", "filters.toml")}
+            if inputs.difference(real):
+                print("Collection inputs changed. Rebuild from the new snapshot.", file=sys.stderr)
+                return 1
+        # Detached retry leaves the original local commit available. Never reset the checkout.
+        git(repo, "switch", "--detach", "FETCH_HEAD")
+        git(repo, "restore", "--source", mine, "--staged", "--worktree", "--", *pending)
+        git(repo, *IDENT, "commit", "--only", "-m", MESSAGE, "--", *pending)
         sleep(attempt * 3)
     print("Could not push after several attempts. The data files were NOT saved to GitHub.", file=sys.stderr)
     return 1
+
+
+def _same_data(repo, mine, path):
+    try:
+        def data(ref):
+            return strip(json.loads(git(repo, "show", f"{ref}:{path}", capture=True).stdout))
+        return data(mine) == data("FETCH_HEAD")
+    except (ValueError, subprocess.CalledProcessError):
+        return False
 
 
 def main(argv=None):

@@ -20,6 +20,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from .budget import deadline
 from .run import run_source
 from .sources import ADAPTERS
 from .storage import write_bytes_atomic
@@ -103,7 +104,11 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
                 "are kept; it is read on the next run.", flush=True)
             return (s["id"], s.get("company") or s["id"], "failure",
                     "[out_of_time] not read this run (time budget used); saved jobs kept")
-        return one(s)
+        token = deadline.set((clock, started + budget))
+        try:
+            return one(s)
+        finally:
+            deadline.reset(token)
 
     with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "6")))) as pool:
         done = {}
