@@ -8,12 +8,17 @@
 <main>
 <section id="gate"><h1>Private inbox</h1>
   <div id="enroll" hidden>
-    <p>In your authenticator app, add a time-based account named Easy Job Find. Enter this setup key once and keep a backup in a secure place. Never share it.</p>
-    <code id="seed" style="overflow-wrap:anywhere"></code>
+    <p id="instructions">Set up your authenticator in private. Never share the setup key or your codes.</p>
+    <button id="begin">Show one-time setup key</button>
+    <div id="pair" hidden>
+      <p>Add a time-based account called Job Finder in your authenticator. Enter this key, then verify a code below within 15 minutes.</p>
+      <code id="seed" style="overflow-wrap:anywhere"></code>
+      <p><button id="conceal">Hide key</button></p>
+    </div>
   </div>
-  <form id="verify">
+  <form id="verify" hidden>
     <p>Enter a new code from your authenticator. The inbox locks after 15 minutes.</p>
-    <label>Six-digit code<input id="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6}" maxlength="6"></label>
+    <label>Six-digit code<input id="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{3} ?[0-9]{3}" maxlength="7"></label>
     <button class="primary" id="unlock" disabled>Unlock inbox</button>
   </form>
 </section>

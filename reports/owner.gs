@@ -34,7 +34,14 @@ function authorize_(action,data) {
   const store = PropertiesService.getScriptProperties();
   const now = Date.now();
   const key = store.getProperty("key");
-  if (action === "setup") return {enroll:!key};
+  const pending = !key && now < Number(store.getProperty("pendingUntil")) && store.getProperty("pending");
+  if (action === "setup") return {enroll:!key, pending:!!pending};
+  if (action === "begin") {
+    if (key || (pending && !data?.replace)) throw Error("Setup changed. Reload the inbox.");
+    if (typeof data?.secret !== "string" || !/^[a-f0-9]{40}$/.test(data.secret)) throw Error("Invalid setup.");
+    store.setProperties({pending:data.secret,pendingUntil:String(now+ttl)});
+    return {ready:true};
+  }
   if (!data || typeof data.token !== "string" || !/^[a-f0-9]{64}$/.test(data.token)) throw Error("Locked");
   const hash = digest_(data.token);
   if (action === "unlock") {
@@ -42,7 +49,8 @@ function authorize_(action,data) {
     let attempts = Number(store.getProperty("attempts"));
     if (now-start >= ttl) { start = now; attempts = 0; }
     if (attempts >= 5) throw Error("Too many attempts. Try again in 15 minutes.");
-    const secret = key || data.secret;
+    const secret = key || pending;
+    if (!secret) throw Error("Setup expired. Reload to start again.");
     const step = typeof secret === "string" && /^[a-f0-9]{40}$/.test(secret) &&
       validCode_(secret,data.code,now,Number(store.getProperty("last")));
     if (!step) {
@@ -54,6 +62,10 @@ function authorize_(action,data) {
       throw Error(attempts === 5 ? "Too many attempts. Try again in 15 minutes." : "Use a fresh code from your authenticator.");
     }
     store.setProperties({key:secret,last:String(step),attempts:"0",hash,until:String(now+ttl)});
+    if (!key) {
+      store.deleteProperty("pending");
+      store.deleteProperty("pendingUntil");
+    }
     return {warning:Number(store.getProperty("warning"))};
   }
   if (!key || hash !== store.getProperty("hash") || !(now < Number(store.getProperty("until"))))

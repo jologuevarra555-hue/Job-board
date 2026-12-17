@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import {bundles} from "./build.mjs";
 
-function fixture() {
+function fixture(beforePair) {
   const email = "owner@example.org";
   const code = bundles("X".repeat(40),email);
   const rows = [], cache = new Map();
@@ -55,7 +55,9 @@ function fixture() {
   assert.ok(owner.review("setup").enroll);
   assert.throws(()=>owner.review("list"),/Locked/);
   time = 59000;
-  owner.review("unlock",{secret,code:"287082"}); // RFC 6238 at 59 seconds
+  owner.review("begin",{secret});
+  beforePair?.(owner,secret,props);
+  owner.review("unlock",{code:"287082"}); // RFC 6238 at 59 seconds
   time = 60000;
   owner.review("list",{});
   return {owner,intake,rows,advance:ms=>time+=ms,post:data=>intake.doPost({postData:{contents:JSON.stringify(data)}})};
@@ -142,4 +144,18 @@ test("Ctrl+Z opens once outside editors and preserves Undo",()=>{
   key({...event,repeat:true});
   assert.equal(prevented,2);
   assert.equal(opened,1);
+});
+
+test("setup survives reload without disclosing the key and cannot replace a paired key",()=>{
+  fixture((owner,secret,props)=>{
+    assert.equal(JSON.stringify(owner.review("setup")), '{"enroll":true,"pending":true}');
+    assert.throws(()=>owner.review("begin",{secret}),/changed/);
+    props.set("pendingUntil","59000");
+    assert.throws(()=>owner.review("unlock",{secret,code:"287082"}),/expired/);
+    owner.review("begin",{secret:"0".repeat(40)});
+    owner.review("begin",{secret,replace:true});
+  });
+  const {owner}=fixture();
+  assert.equal(JSON.stringify(owner.review("setup")), '{"enroll":false,"pending":false}');
+  assert.throws(()=>owner.review("begin",{secret:"0".repeat(40),replace:true}),/changed/);
 });

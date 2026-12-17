@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let reports = [], selected, hidden = false, token, secret, deadline = 0;
+let reports = [], selected, hidden = false, token, deadline = 0;
 const say = text => { $("message").textContent = text; };
 function api(action, data={}) {
   return new Promise((resolve,reject) => {
@@ -21,7 +21,7 @@ function hide() {
   if (hidden) return;
   hidden = true;
   const previous = token;
-  token = selected = secret = null;
+  token = selected = null;
   reports = [];
   $("desk").hidden = $("lock").hidden = true;
   $("desk").replaceChildren();
@@ -35,34 +35,57 @@ window.addEventListener("pagehide",hide);
 document.addEventListener("visibilitychange",expired);
 const randomHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)),
   b=>b.toString(16).padStart(2,"0")).join("");
-api("setup").then(({enroll})=>{
-  if (enroll) {
-    secret = randomHex(20);
-    const bits = [...secret].map(d=>parseInt(d,16).toString(2).padStart(4,"0")).join("");
-    $("seed").textContent = bits.match(/.{5}/g).map(b=>"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[parseInt(b,2)]).join("");
-    $("enroll").hidden = false;
-  }
+function conceal() {
+  $("seed").textContent = "";
+  $("pair").hidden = true;
+}
+$("conceal").onclick = conceal;
+function showGate({enroll,pending}) {
+  $("enroll").hidden = !enroll;
+  $("verify").hidden = enroll && !pending;
   $("unlock").disabled = false;
-}).catch(e=>say(e.message));
+  if (pending) {
+    $("instructions").textContent = "Finish setup with the code from your app. Restart only if you lost the key.";
+    $("begin").textContent = "Restart setup with a new key";
+  }
+  $("begin").onclick = async () => {
+    if (pending && !confirm("Replace the unfinished setup key? Codes from that key will stop working.")) return;
+    conceal();
+    say("");
+    $("begin").disabled = $("unlock").disabled = true;
+    try {
+      const secret = randomHex(20);
+      await api("begin",{secret,replace:pending});
+      const bits = [...secret].map(d=>parseInt(d,16).toString(2).padStart(4,"0")).join("");
+      $("seed").textContent = bits.match(/.{5}/g).map(b=>"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[parseInt(b,2)]).join("");
+      $("pair").hidden = false;
+      $("code").value = "";
+      showGate({enroll:true,pending:true});
+    } catch (e) { say(e.message); }
+    finally { if (!hidden) $("begin").disabled = $("unlock").disabled = false; }
+  };
+}
+api("setup").then(showGate).catch(e=>say(e.message));
 $("verify").onsubmit = async e=>{
   e.preventDefault();
   $("unlock").disabled = true;
-  const code = $("code").value;
+  $("begin").disabled = true;
+  conceal();
+  const code = $("code").value.replace(" ","");
   $("code").value = "";
   token = randomHex(32);
   const started = Date.now();
   try {
-    const {warning} = await api("unlock",{secret,code});
+    const {warning} = await api("unlock",{code});
     deadline = started + 900000;
     if (expired()) return;
     setTimeout(hide,deadline-Date.now());
-    secret = null;
     $("gate").replaceChildren();
     $("gate").hidden = true;
     $("desk").hidden = $("lock").hidden = false;
     if (warning) $("warning").textContent = "Five failed verification attempts on " + new Date(warning).toLocaleString();
     refresh();
-  } catch (err) { say(err.message); $("unlock").disabled = false; }
+  } catch (err) { say(err.message); $("begin").disabled = $("unlock").disabled = false; }
 };
 const stamp = r => (r.kind === "job" ? "Job" : "Website") + " · " + new Date(r.created).toLocaleString();
 const subject = r => r.job ? r.title + " · " + r.employer : "Job Finder";
