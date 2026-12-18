@@ -2,10 +2,530 @@
   "source_id": "cibc",
   "company": "CIBC",
   "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
-  "retrieved_at": "2026-12-18T16:58:20+00:00",
-  "listing_sha256": "e29f3fd47cfc873ae200f9a772783e79b3fb4d93368907087fbc46f0baf76b27",
+  "retrieved_at": "2026-12-18T22:45:22+00:00",
+  "listing_sha256": "69297568c585f17dd2ca62363c40e0e71388cc5701b6144d20212c7a8ae383b1",
   "listing_count": 0,
   "postings": [
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Saskatoon-SK/Associate-Financial-Advisor_2625014",
+      "source_job_id": "2625014",
+      "title": "Associate Financial Advisor",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Saskatoon-SK/Associate-Financial-Advisor_2625014",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://cibc.wd3.myworkdayjobs.com/wday/cxs/cibc/search/job/Saskatoon-SK/Associate-Financial-Advisor_2625014: HTTP 429",
+      "structured": {
+        "title": "Associate Financial Advisor",
+        "location": "Saskatoon, SK",
+        "source_job_id": "2625014"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Oakville-ON/Client-Engagement-Associate_2626373",
+      "source_job_id": "2626373",
+      "title": "Client Engagement Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Oakville-ON/Client-Engagement-Associate_2626373",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Client Engagement Associate",
+        "location": "Oakville, ON",
+        "source_job_id": "2626373"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Edmonton-AB/Associate--Commercial-Banking---Edmonton_2625983-1",
+      "source_job_id": "2625983",
+      "title": "Associate, Commercial Banking – Edmonton",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Edmonton-AB/Associate--Commercial-Banking---Edmonton_2625983-1",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Associate, Commercial Banking – Edmonton",
+        "location": "Edmonton, AB",
+        "source_job_id": "2625983"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/The-Vice-President--Transformation--CIBC-Way_2626599",
+      "source_job_id": "2626599",
+      "title": "The Vice-President, Transformation, CIBC Way",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/The-Vice-President--Transformation--CIBC-Way_2626599",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "The Vice-President, Transformation, CIBC Way",
+        "location": "Toronto, ON",
+        "source_job_id": "2626599"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/410-22nd-Street-East/Associate--Commercial-Banking-Associate-Program_2626481",
+      "source_job_id": "2626481",
+      "title": "Associate, Commercial Banking Associate Program",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/410-22nd-Street-East/Associate--Commercial-Banking-Associate-Program_2626481",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Associate, Commercial Banking Associate Program",
+        "location": "410 22nd Street East",
+        "source_job_id": "2626481"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Hamilton-ON/Financial-Advisor-CIRO-MFD_2626514",
+      "source_job_id": "2626514",
+      "title": "Financial Advisor CIRO-MFD",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Hamilton-ON/Financial-Advisor-CIRO-MFD_2626514",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Advisor CIRO-MFD",
+        "location": "2 Locations",
+        "source_job_id": "2626514"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Growth-Marketer---Grow-and-Engage-Predicted-Mass-Affluent_2626205",
+      "source_job_id": "2626205",
+      "title": "Growth Marketer - Attract and Acquire New to Bank Mass Affluent",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Growth-Marketer---Grow-and-Engage-Predicted-Mass-Affluent_2626205",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T16:58:20+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Growth Marketer - Attract and Acquire New to Bank Mass Affluent",
+        "location": "Toronto, ON",
+        "source_job_id": "2626205"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Contact-Centre-Representative--Cards--Costco--Remote----Bilingual--French-and-English-_2624529",
+      "source_job_id": "2624529",
+      "title": "Contact Centre Representative (Cards, Costco, Remote) - Bilingual (French and English)",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Contact-Centre-Representative--Cards--Costco--Remote----Bilingual--French-and-English-_2624529",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Contact Centre Representative (Cards, Costco, Remote) - Bilingual (French and English)",
+        "location": "Toronto, ON",
+        "source_job_id": "2624529"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Contact-Centre-Representative--Cards--Costco--Remote----Bilingual_2624528",
+      "source_job_id": "2624528",
+      "title": "Contact Centre Representative (Cards, Costco, Remote) - Bilingual",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Contact-Centre-Representative--Cards--Costco--Remote----Bilingual_2624528",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Contact Centre Representative (Cards, Costco, Remote) - Bilingual",
+        "location": "Montréal, QC",
+        "source_job_id": "2624528"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Senior-Consultant--Employer-Brand_2620672",
+      "source_job_id": "2620672",
+      "title": "Senior Consultant, Employer Brand",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Senior-Consultant--Employer-Brand_2620672",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Senior Consultant, Employer Brand",
+        "location": "Toronto, ON",
+        "source_job_id": "2620672"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Financial-Services-Representative-II_2626032",
+      "source_job_id": "2626032",
+      "title": "Financial Services Representative II",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Financial-Services-Representative-II_2626032",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Services Representative II",
+        "location": "Toronto, ON",
+        "source_job_id": "2626032"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Wallaceburg-ON/Financial-Services-Representative-II_2623826",
+      "source_job_id": "2623826",
+      "title": "Financial Services Representative II",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Wallaceburg-ON/Financial-Services-Representative-II_2623826",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Services Representative II",
+        "location": "Wallaceburg, ON",
+        "source_job_id": "2623826"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Financial-Service-Representative--Hybrid----Outbound-calls---Bilingual_2625887",
+      "source_job_id": "2625887",
+      "title": "Financial Service Representative (Hybrid) - Outbound calls - Bilingual",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Financial-Service-Representative--Hybrid----Outbound-calls---Bilingual_2625887",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Service Representative (Hybrid) - Outbound calls - Bilingual",
+        "location": "Montréal, QC",
+        "source_job_id": "2625887"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Consultant--Back-End-Developer_2624683",
+      "source_job_id": "2624683",
+      "title": "Consultant, Back End Developer",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Consultant--Back-End-Developer_2624683",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Consultant, Back End Developer",
+        "location": "Toronto, ON",
+        "source_job_id": "2624683"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Val-dOr-QC/Client-Engagement-Associate_2623612",
+      "source_job_id": "2623612",
+      "title": "Financial Services Representative",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Val-dOr-QC/Client-Engagement-Associate_2623612",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Services Representative",
+        "location": "5 Locations",
+        "source_job_id": "2623612"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Sr-Consultant--Business-Systems-Analysis_2625901",
+      "source_job_id": "2625901",
+      "title": "Sr. Consultant, Business Systems Analysis",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Sr-Consultant--Business-Systems-Analysis_2625901",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Sr. Consultant, Business Systems Analysis",
+        "location": "Toronto, ON",
+        "source_job_id": "2625901"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Consultant---Full-Stack-Developer_2626241-1",
+      "source_job_id": "2626241",
+      "title": "Consultant - Full Stack Developer",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Consultant---Full-Stack-Developer_2626241-1",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Consultant - Full Stack Developer",
+        "location": "Toronto, ON",
+        "source_job_id": "2626241"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Financial-Services-Associate_2625514-1",
+      "source_job_id": "2625514",
+      "title": "Financial Services Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Financial-Services-Associate_2625514-1",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Financial Services Associate",
+        "location": "Toronto, ON",
+        "source_job_id": "2625514"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Senior-Consultant--Business-Systems-Analysis-and-Solution-Design_2625665",
+      "source_job_id": "2625665",
+      "title": "Senior Consultant, Business Systems Analysis and Solution Design",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Senior-Consultant--Business-Systems-Analysis-and-Solution-Design_2625665",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Senior Consultant, Business Systems Analysis and Solution Design",
+        "location": "Toronto, ON",
+        "source_job_id": "2625665"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Senior-Risk-Manager--Trading-Credit-Risk_2625769",
+      "source_job_id": "2625769",
+      "title": "Senior Risk Manager, Trading Credit Risk",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Senior-Risk-Manager--Trading-Credit-Risk_2625769",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-18T22:45:22+00:00",
+      "last_seen": "2026-12-18T22:45:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Senior Risk Manager, Trading Credit Risk",
+        "location": "Toronto, ON",
+        "source_job_id": "2625769"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
     {
       "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Java-Application-Developer_2625656",
       "source_job_id": "2625656",
@@ -53,32 +573,6 @@
         "title": "Financial Services Associate",
         "location": "2 Locations",
         "source_job_id": "2626328"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Growth-Marketer---Grow-and-Engage-Predicted-Mass-Affluent_2626205",
-      "source_job_id": "2626205",
-      "title": "Growth Marketer - Grow and Engage Predicted Mass Affluent",
-      "section": null,
-      "company": "CIBC",
-      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Growth-Marketer---Grow-and-Engage-Predicted-Mass-Affluent_2626205",
-      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
-      "application_url": null,
-      "first_seen": "2026-12-18T16:58:20+00:00",
-      "last_seen": "2026-12-18T16:58:20+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
-      "structured": {
-        "title": "Growth Marketer - Grow and Engage Predicted Mass Affluent",
-        "location": "Toronto, ON",
-        "source_job_id": "2626205"
       },
       "listing_row": {
         "closing_text": null
