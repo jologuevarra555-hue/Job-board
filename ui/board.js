@@ -633,6 +633,18 @@
       if (!r.ok && published) throw new Error("The jobs aren’t published yet. Run the Publish site workflow on GitHub.");
       data = await r.json(); if (!r.ok) throw new Error(data.error || "Couldn’t load jobs.");
     } catch (e) { $("made").textContent = e.message || "Couldn’t load jobs."; return; }
+    // A static deployment may outlive a browser check. Keep ordinary board entries untouched.
+    const browserNow = Date.now();
+    const browserDay = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Vancouver", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(browserNow);
+    data.jobs = data.jobs.filter(j => {
+      if (!j.browser_checked) return true;
+      const age = browserNow - Date.parse(j.browser_checked);
+      return age >= 0 && age < 86400000 && j.closing_date > browserDay;
+    });
+    data.count = data.jobs.length;
+    for (const source of data.sources) source.count = data.jobs.filter(j => j.source === source.id).length;
     state.data = data;
     data.jobs.forEach(indexJob);
     const available = new Set(data.jobs.map(j => j.key));

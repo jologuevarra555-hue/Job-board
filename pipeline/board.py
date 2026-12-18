@@ -80,7 +80,13 @@ def load_jobs(root: Path, today: date, jobs_file=None) -> list:
     if not norm:
         raise Refusal("No saved jobs yet. Wait for the next Collect jobs run (or run it from the Actions tab).")
     out = []
-    for j in norm["jobs"]:
+    records = norm["jobs"]
+    if jobs_file is None and (Path(root) / "pipeline" / "browser_jobs.json").is_file():
+        from .browser_feed import merge_browser_jobs
+        sources = read_json(Path(root) / "sources.json", default=None) or {}
+        configured = {s["id"]: s for s in sources.get("sources", [])}
+        records = merge_browser_jobs(root, records, configured, today)
+    for j in records:
         if not j.get("listed_now", True):
             continue
         cd = j.get("closing_date")
@@ -142,6 +148,8 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
             hidden.append({"title": _text(j.get("title")), "source": sid, "reasons": reasons})
             continue
         x = _job(j)
+        if "browser_observation" in j.get("warnings", []):
+            x["browser_checked"] = j["retrieved_at"]
         if reasons:
             x["check"] = reasons
         out.append(x)
