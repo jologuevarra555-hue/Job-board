@@ -53,4 +53,6 @@ for i in $(seq 1 150); do
   fi
   echo "STOP: $BR disappeared without a confirmed build. Local work preserved."; exit 5
 done
-echo "Still waiting: $BR is queued. It merges automatically; if it never does, check the Actions tab (a red run = conflict or failed test)."; exit 0
+echo "Still waiting: $BR is queued. It merges automatically unless the safety checks hold it for the owner's review"
+echo "(private dashboard > Code review), or a test fails or it conflicts (a red run in the Actions tab). Do not try to get"
+echo "around a hold: tell the owner what the change does and why, so they can accept it."; exit 0

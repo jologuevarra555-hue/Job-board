@@ -25,6 +25,18 @@
 <p role="status" id="message"></p>
 <section id="desk" hidden>
   <div id="warning" role="alert"></div><div id="flood" role="alert"></div>
+  <nav class="tabs" aria-label="Dashboard pages">
+    <button id="tabReports" aria-pressed="true">Visitor reports</button>
+    <button id="tabCode" aria-pressed="false">Code review <b id="codeCount"></b></button>
+  </nav>
+  <div id="codePage" hidden>
+    <div class="row"><h1>Code review</h1><button id="codeRefresh">Refresh</button></div>
+    <p>Changes from chats that the merge robot held back. None of this is on your site yet. Read the warnings, then
+      accept or reject. Accepting still runs every test before anything is published.</p>
+    <p id="codeMade"></p>
+    <div class="columns"><div id="codeQueue"></div><article id="codeItem" hidden></article></div>
+  </div>
+  <div id="reportsPage">
   <div class="row"><h1>Report inbox</h1><button id="refresh">Refresh</button></div>
   <div class="row filters">
     <input id="search" type="search" aria-label="Search reports" placeholder="Search jobs, issues or notes">
@@ -41,6 +53,7 @@
     <div class="row"><button id="copy">Copy issue</button><button class="primary" id="save">Save changes</button></div>
     <p id="saved" role="status"></p>
   </article></div>
+  </div>
 </section>
 </main>
 <script src="/inbox.js"></script>

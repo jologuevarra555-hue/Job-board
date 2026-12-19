@@ -16,15 +16,51 @@
 #   - a branch's code (its tests and any packages it adds) only runs inside a throwaway Docker container that gets
 #     a plain copy of the files in a new git repository: no history, no remote, no token, no secrets.
 #     On GitHub, no Docker means no merge.
+#   - safety checks (scripts/review_check.py) look at what each branch changes. A risky branch is held, not merged,
+#     and every held branch is listed for the owner on the private dashboard (Code review) through a signed
+#     queue.json on the review-queue branch. The owner's Accept starts this script again with APPROVED set to that
+#     branch and exact commit (review-decision.yml checks the dashboard's signature first); tests still run.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 if [ -z "${AUTO_MERGE_COPY:-}" ]; then
   AUTO_MERGE_COPY=$(mktemp -d) || exit 1
-  cp scripts/auto-merge.sh scripts/check_overlap.py "$AUTO_MERGE_COPY/" || exit 1
+  cp scripts/auto-merge.sh scripts/check_overlap.py scripts/review_check.py "$AUTO_MERGE_COPY/" || exit 1
   AUTO_MERGE_COPY="$AUTO_MERGE_COPY" exec bash "$AUTO_MERGE_COPY/auto-merge.sh" "$@"
 fi
 git config user.name  "jologuevarra555-hue"
 git config user.email "316733398+jologuevarra555-hue@users.noreply.github.com"
+
+REVIEW="$AUTO_MERGE_COPY/review_check.py"
+QLINES=$(mktemp)
+
+# Keep branch $1 back for the owner, for reason $2 (see KINDS in review_check.py), with an optional details file $3
+# and flags file $4. It is listed on the dashboard; nothing is lost.
+hold() {
+  local sha; sha=$(git rev-parse "refs/remotes/origin/$1")
+  FAILED="$FAILED $1"
+  python3 "$REVIEW" item "$1" "$sha" "$2" "$SUBJ" "${4:--}" "${3:--}" >>"$QLINES" \
+    || echo "Could not describe $1 for the dashboard."
+}
+# True when the owner accepted exactly this branch at exactly this commit.
+approved() { [ -n "${APPROVED:-}" ] && [ "$APPROVED" = "$1 $(git rev-parse "refs/remotes/origin/$1")" ]; }
+
+# Publish the list of held branches (signed with REVIEW_KEY) to the review-queue branch, if it changed.
+publish_queue() {
+  local file blob tree parent commit; file=$(mktemp)
+  python3 "$REVIEW" queue "$QLINES" >"$file" || return 0
+  if git cat-file -e origin/review-queue:queue.json 2>/dev/null \
+     && git show origin/review-queue:queue.json | python3 -c '
+import json, sys
+items = lambda text: json.loads(json.loads(text)["payload"])["items"]
+old = sys.stdin.read()
+sys.exit(0 if json.loads(old)["signature"] and items(old) == items(open(sys.argv[1]).read()) else 1)' "$file" 2>/dev/null
+  then return 0; fi
+  blob=$(git hash-object -w "$file") && tree=$(printf '100644 blob %s\tqueue.json\n' "$blob" | git mktree) || return 0
+  parent=$(git rev-parse -q --verify origin/review-queue 2>/dev/null)
+  commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Review queue: $(grep -c . "$QLINES") waiting") || return 0
+  git push -q origin "$commit:refs/heads/review-queue" && echo "Updated the dashboard's review list." \
+    || echo "Could not update the dashboard's review list."
+}
 
 failing_tests() { grep -E '^(FAIL|ERROR): ' "$1" | sed -E 's/^(FAIL|ERROR): //' | sort -u; }
 
@@ -66,14 +102,16 @@ run_tests() {
 checks() {
   for f in ui/*.js scripts/*.js; do      # node --check only reads the file; it runs none of it
     [ -f "$f" ] || continue
-    node --check "$f" 2>/tmp/js.err || { cat /tmp/js.err; return 1; }
+    node --check "$f" 2>/tmp/js.err || { cat /tmp/js.err; cp /tmp/js.err /tmp/hold.details; return 1; }
   done
   run_tests HEAD /tmp/tests.out && return 0       # a chat may have added a package: installed in the container
   failing_tests /tmp/tests.out >/tmp/branch.fails
+  tail -30 /tmp/tests.out >/tmp/hold.details
   [ -s /tmp/branch.fails ] || { tail -40 /tmp/tests.out; return 1; }     # the suite did not even run
   main_failures || { tail -40 /tmp/tests.out; return 1; }
   if comm -23 /tmp/branch.fails /tmp/base.fails | grep -q .; then
     echo "Tests that pass on main but fail with this branch:"; comm -23 /tmp/branch.fails /tmp/base.fails | sed 's/^/  /'
+    comm -23 /tmp/branch.fails /tmp/base.fails >/tmp/hold.details
     tail -40 /tmp/tests.out; return 1
   fi
   echo "main already fails these tests (not caused by this branch, merging anyway; fix them in a chat):"
@@ -89,38 +127,56 @@ for attempt in 1 2 3; do
   git checkout -q -B main origin/main || exit 1
   START=$(git rev-parse HEAD)
   BRANCHES=$(git for-each-ref --format='%(refname:short)' refs/remotes/origin/chat/ | sed 's#^origin/##' | sort)
-  [ -z "$BRANCHES" ] && { echo "Nothing waiting."; exit 0; }
-  DONE=""; FAILED=""; MERGED=""
+  [ -z "$BRANCHES" ] && { echo "Nothing waiting."; : >"$QLINES"; publish_queue; exit 0; }
+  DONE=""; FAILED=""; MERGED=""; : >"$QLINES"
   for b in $BRANCHES; do
     if [ "$(git rev-list --count HEAD..origin/$b)" = "0" ]; then DONE="$DONE $b"; continue; fi  # already in main
     # the chat's own description: its newest commit that is not a merge (safe-push.sh merges main in after the wip commit)
     SUBJ=$(git log -1 --no-merges --format=%s origin/main..origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
     [ -n "$SUBJ" ] || SUBJ=$(git log -1 --format=%s origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
     PREV=$(git rev-parse HEAD)
-    if ! python3 "$AUTO_MERGE_COPY/check_overlap.py" HEAD "origin/$b"; then
+    if ! python3 "$AUTO_MERGE_COPY/check_overlap.py" HEAD "origin/$b" >/tmp/hold.details 2>&1; then
+      cat /tmp/hold.details
       echo "Concurrent changes in $b. Branch kept for review."
-      FAILED="$FAILED $b"; continue
+      hold "$b" overlap /tmp/hold.details; continue
     fi
     if ! git merge --squash origin/$b >/tmp/merge.out 2>&1; then
-      echo "CONFLICT in $b - left for its chat to fix"; git merge --abort 2>/dev/null; git reset -q --hard "$PREV"; FAILED="$FAILED $b"; continue
+      echo "CONFLICT in $b - left for its chat to fix"
+      { echo "Files changed by both:"; git diff --name-only --diff-filter=U; } >/tmp/hold.details 2>/dev/null
+      git merge --abort 2>/dev/null; git reset -q --hard "$PREV"; hold "$b" conflict /tmp/hold.details; continue
     fi
     if git diff --cached --quiet; then DONE="$DONE $b"; continue; fi   # nothing new
     # The Actions token is not allowed to change workflow files, so those need the owner.
     if git diff --cached --name-only | grep -q '^\.github/workflows/'; then
       echo "$b changes .github/workflows/ - GitHub only lets the owner merge that (open a pull request). Branch kept."
-      git reset -q --hard "$PREV"; FAILED="$FAILED $b"; continue
+      git diff --cached --name-only | grep '^\.github/workflows/' >/tmp/hold.details
+      git reset -q --hard "$PREV"; hold "$b" workflow /tmp/hold.details; continue
     fi
     # The merge rules themselves run with that token, so a change to them needs the owner too.
-    if git diff --cached --name-only | grep -qxE 'scripts/(auto-merge\.sh|check_overlap\.py)'; then
-      echo "$b changes the merge rules (scripts/auto-merge.sh or scripts/check_overlap.py) - the owner merges that" \
-           "by hand (open a pull request). Branch kept."
-      git reset -q --hard "$PREV"; FAILED="$FAILED $b"; continue
+    RULES='scripts/(auto-merge\.sh|check_overlap\.py|review_check\.py)'
+    if git diff --cached --name-only | grep -qxE "$RULES" && ! approved "$b"; then
+      echo "$b changes the merge rules - waiting for the owner's review on the dashboard. Branch kept."
+      git diff --cached --name-only | grep -xE "$RULES" >/tmp/hold.details
+      python3 "$REVIEW" flags "$PREV" >/tmp/hold.flags 2>/dev/null || echo "[]" >/tmp/hold.flags
+      git reset -q --hard "$PREV"; hold "$b" rules /tmp/hold.details /tmp/hold.flags; continue
+    fi
+    # The safety checks. A risky change waits for the owner, unless the owner accepted this exact commit.
+    if ! python3 "$REVIEW" flags "$PREV" >/tmp/hold.flags 2>/tmp/review.err; then
+      cat /tmp/review.err; git reset -q --hard "$PREV"; hold "$b" other /tmp/review.err; continue
+    fi
+    if [ "$(cat /tmp/hold.flags)" != "[]" ]; then
+      if approved "$b"; then echo "$b was accepted by the owner on the dashboard."
+      else
+        echo "$b needs the owner's review (dashboard > Code review):"
+        python3 -c 'import json,sys; [print("  -", f["title"]) for f in json.load(open(sys.argv[1]))]' /tmp/hold.flags
+        git reset -q --hard "$PREV"; hold "$b" flagged - /tmp/hold.flags; continue
+      fi
     fi
     LAST=$(git log --format=%s | grep -io '^build [0-9]*' | grep -o '[0-9]*' | sort -n | tail -1)
     N=$(( ${LAST:-0} + 1 ))
     git commit -q -m "Build $N: $SUBJ" -m "From $b" || exit 1        # safe-push.sh looks for this line to know its work is in main
     if checks; then DONE="$DONE $b"; MERGED="$MERGED $b=$N"; echo "Merged $b as Build $N"
-    else echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; FAILED="$FAILED $b"; fi
+    else echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details; fi
   done
   if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then break; fi
   if git push -q origin HEAD:main; then break; fi
@@ -137,6 +193,7 @@ for b in $DONE; do
     FAILED="$FAILED $b"
   }
 done
+publish_queue
 
 # Pushes made with the Actions token don't start other workflows, so ask "Publish site" to run
 # when the merged work touches the published page.

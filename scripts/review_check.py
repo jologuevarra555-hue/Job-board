@@ -1,0 +1,319 @@
+"""Safety checks for a chat's change before it is merged into main (run by scripts/auto-merge.sh).
+
+Every chat saves its work to a chat/* branch and the merge robot publishes it without a person looking first. These
+checks look at what the branch changes. Anything that could hurt the site, leak a key or weaken the other checks is
+held back and listed on the owner's private dashboard (Code review), with a plain explanation, until the owner accepts
+or rejects it there. Branches held for other reasons (a failing test, a conflict) are listed too.
+
+The list the dashboard reads (queue.json on the review-queue branch) is signed with REVIEW_KEY, a secret that only the
+GitHub Actions secrets and the dashboard know. Accept and Reject from the dashboard are signed with the same secret,
+so nobody else, a chat included, can approve anything or slip a fake explanation in.
+
+    python3 scripts/review_check.py flags BASE            changes staged in git, compared with BASE: JSON list of flags
+    python3 scripts/review_check.py item BRANCH SHA KIND SUBJECT FLAGS_FILE DETAILS_FILE   one queue entry (JSON line)
+    python3 scripts/review_check.py queue LINES_FILE      signed queue.json from the entries
+    python3 scripts/review_check.py verify DECISION BRANCH SHA SIGNATURE   exit 0 when the dashboard really signed it
+
+Standard library only. This file is part of the merge rules: a chat branch that changes it waits for the owner.
+"""
+import hashlib
+import hmac
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+REPO = "jologuevarra555-hue/Job-board"
+BRANCH_RE = re.compile(r"chat/[A-Za-z0-9._/-]{1,120}")
+SHA_RE = re.compile(r"[0-9a-f]{40}")
+
+CODE = (".py", ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".gs", ".html", ".htm", ".yml", ".yaml", ".css", ".toml")
+SKIP = ("data/", "tests/fixtures/", "trial/")                  # job text and saved pages, not code
+RULE_FILES = ("scripts/review_check.py", "tests/test_review_check.py", "pipeline/security_scan.py",
+              "tests/test_security.py", "tests/test_safefetch.py")   # they contain the risky words on purpose
+HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
+
+# --- what each warning means, in plain words ------------------------------------------------------------------
+RULES = {
+    "secrets": dict(
+        level="danger", title="Reaches for passwords or keys",
+        why="This change reads a GitHub key, a password or a stored secret, or looks inside git's own settings where "
+            "the robot's key is kept. Job board code never needs these. It is how a tricked chat would try to steal a key.",
+        check="Look at the lines below. Do they only name a key the project already uses (such as the Firecrawl key), "
+              "for a reason the chat explained?",
+        advice="Reject unless you asked for this exact change and recognise the key it uses."),
+    "run_code": dict(
+        level="danger", title="Can run text as code",
+        why="This change adds something that runs text as code (eval, exec, a shell command built from text, "
+            "innerHTML and similar). If that text ever comes from a job posting or a website, an attacker could run "
+            "their own code on your site or on GitHub's computers.",
+        check="Is the text that gets run written in the project itself, never taken from a job posting, a website "
+              "or a visitor?",
+        advice="Reject. A safe version of almost any feature can be written without these."),
+    "new_site": dict(
+        level="danger", title="Makes your site or dashboard talk to a new website",
+        why="Your job board and dashboard only load things from a few known places. This change adds a new web "
+            "address there. A script from a stranger's website could read what visitors do or show a fake sign-in.",
+        check="Do you know the website named below, and did you ask for a feature that needs it?",
+        advice="Accept only if you recognise the website and asked for the feature."),
+    "tests_removed": dict(
+        level="danger", title="Removes automatic checks",
+        why="This change deletes tests, the automatic checks that stop broken or unsafe work from being published. "
+            "Removing them is a classic way to sneak something past the checks.",
+        check="Did the chat say why these tests are no longer needed, and were they replaced by new ones?",
+        advice="Reject unless the old tests were replaced by better ones."),
+    "security_files": dict(
+        level="check", title="Changes a safety part of the project",
+        why="This change edits a file that protects the project: the security scanner, the safe web reader, the "
+            "scam filter, the page's security rules, the Firebase rules, the dashboard code or the list of files git "
+            "must never save. Mistakes here can quietly switch a protection off.",
+        check="Did you ask for a change to this protection? Does the chat's description match what changed?",
+        advice="Accept if you asked for it. If you did not, reject and ask a chat to explain the change first."),
+    "instructions": dict(
+        level="check", title="Changes the rules chats and robots follow",
+        why="This change edits the instructions every chat reads (CLAUDE.md, AGENTS.md), the save script, the chats' "
+            "settings or GitHub's settings files. A tricked chat could use this to make every future chat do "
+            "something harmful.",
+        check="Read the changed lines. Do they only describe how to work on the job board, with nothing about "
+              "keys, skipping checks, hiding work, or sending data elsewhere?",
+        advice="Accept only if every changed line makes sense to you."),
+    "packages": dict(
+        level="check", title="Adds or changes add-on packages",
+        why="This change adds or updates packages: code written by other people that gets downloaded and run. A fake "
+            "or hijacked package is a common way to break into projects.",
+        check="Is the package name spelled exactly like the well-known one (fake packages use look-alike names)? "
+              "Did the chat say why it is needed?",
+        advice="Accept well-known packages you asked for. Reject unknown or misspelled names."),
+    "hidden": dict(
+        level="danger", title="Contains hidden or scrambled text",
+        why="This change contains invisible characters or extremely long, unreadable lines. Both are used to hide "
+            "what code really does from a person reading it.",
+        check="There should be no reason for invisible characters or scrambled code in this project.",
+        advice="Reject and ask a chat to redo the change in plain, readable code."),
+    "binary": dict(
+        level="check", title="Adds or changes a file that cannot be read as text",
+        why="This change adds or replaces a file that is not text (a program, an archive, a font, a picture). "
+            "Such files cannot be checked by reading them.",
+        check="Is it a file you expect, such as a picture or a font you asked for?",
+        advice="Accept pictures or fonts you asked for. Reject programs or archives."),
+}
+
+KINDS = {
+    "flagged": ("Held for your review",
+                "The safety checks found something that could be risky. Read each warning below, then accept or "
+                "reject. Accepting still runs every test before anything is published."),
+    "rules": ("Changes the merge robot's own rules",
+              "This change edits the rules that decide what gets published. A chat cannot change them on its own. "
+              "Accepting still runs every test first."),
+    "workflow": ("Changes a GitHub robot (workflow)",
+                 "GitHub only lets you, not the robot, change its own robots. Open it on GitHub, read the change, and "
+                 "merge it there if you want it, or reject it here."),
+    "tests": ("A test failed",
+              "This change breaks something the automatic tests check, so it was not published. Nothing is wrong with "
+              "your live site. Ask a chat to fix it (give it the test names below), or reject it to throw it away."),
+    "conflict": ("Clashes with newer work",
+                 "Another chat changed the same lines first, so this change cannot be added as it is. Ask a chat to "
+                 "update it, or reject it to throw it away."),
+    "overlap": ("Overlaps with another waiting change",
+                "Two chats are changing the same files at the same time. Ask a chat to combine them, or reject one."),
+    "other": ("Could not be checked",
+              "Something went wrong while checking this change, so it was kept back to be safe. Ask a chat to look "
+              "at the latest Auto merge run, or reject it."),
+}
+CAN_ACCEPT = {"flagged", "rules"}
+
+SECRET = re.compile(
+    r"GITHUB_TOKEN|GH_TOKEN|ACTIONS_(?:RUNTIME|ID_TOKEN|CACHE)|extraheader|\.git/config|\.git-credentials|\.ssh/|"
+    r"\.netrc|credential\.helper|REVIEW_KEY|secrets\.[A-Za-z_]+|"
+    r"(?:environ|getenv|process\.env)\W{0,4}\w*(?:TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|PRIVATE_KEY)", re.I)
+RUN = re.compile(
+    r"\beval\s*\(|\bexec\s*\(|os\.system\s*\(|os\.popen\s*\(|shell\s*=\s*True|pickle\.loads?\s*\(|marshal\.loads|"
+    r"__import__\s*\(|new\s+Function\s*\(|child_process|\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML|"
+    r"document\.write\s*\(|set(?:Timeout|Interval)\s*\(\s*[\"'`]|import\s*\(\s*[\"'`]https?:|"
+    r"(?:curl|wget)\b[^|\n]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|base64\s+(?:-d|--decode)[^|\n]*\|\s*(?:ba)?sh\b")
+URL = re.compile(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
+FACING = ("ui/", "reports/", "scripts/build_site.py")              # loaded by visitors' browsers or the dashboard
+SECURITY_FILES = ("pipeline/security_scan.py", "pipeline/safefetch.py", "pipeline/trust.py", "firestore.rules",
+                  "tests/test_security.py", ".gitignore")
+OWN_HOSTS = ("jologuevarra555-hue.github.io", "github.com", "www.w3.org")
+LINK_ONLY = re.compile(r"<a\s[^>]*href=", re.I)                     # a link the visitor clicks, not something loaded
+INSTRUCTIONS = ("CLAUDE.md", "AGENTS.md", ".mcp.json", "scripts/safe-push.sh", "scripts/session-start.sh")
+INSTRUCTION_DIRS = (".claude/", ".agents/", ".devcontainer/", ".github/", ".vscode/")
+PACKAGES = re.compile(r"(^|/)(requirements[^/]*\.txt|package(-lock)?\.json|pyproject\.toml|Pipfile(\.lock)?|"
+                      r"poetry\.lock|yarn\.lock|pnpm-lock\.yaml|setup\.py|setup\.cfg)$")
+INSTALL = re.compile(r"\b(pip3?|npm|npx|yarn|pnpm|apt(-get)?|brew|gem|cargo)\s+(install|add|i)\b")
+TEST_DEF = re.compile(r"^\s*(async\s+)?def\s+test_\w+|^\s*test\s*\(\s*[\"'`]")
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], check=True, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stdout
+
+
+def changes(base: str) -> dict:
+    """What the staged change does to each file: added and removed lines (with line numbers) and binary files."""
+    files: dict = {}
+    for line in git("diff", "--cached", "--numstat", "--no-renames", base).splitlines():
+        added, removed, path = line.split("\t", 2)
+        files[path] = {"added": [], "removed": [], "binary": added == "-" and removed == "-"}
+    path, number, header = None, 0, False
+    for line in git("diff", "--cached", "--no-color", "--no-renames", "-U0", base).splitlines():
+        if line.startswith("diff --git"):
+            path, header = None, True
+        elif header and line.startswith("--- "):
+            path = line[6:] if line.startswith("--- a/") else None      # kept for a deleted file
+        elif header and line.startswith("+++ "):
+            if line.startswith("+++ b/"):
+                path = line[6:]
+        elif line.startswith("@@"):
+            header = False
+            m = re.search(r"\+(\d+)", line)
+            number = int(m.group(1)) if m else 0
+        elif header:
+            continue
+        elif path in files and line.startswith("+"):
+            files[path]["added"].append((number, line[1:]))
+            number += 1
+        elif path in files and line.startswith("-"):
+            files[path]["removed"].append((0, line[1:]))
+    return files
+
+
+def known_hosts(base: str) -> set:
+    try:
+        text = git("grep", "-hoE", r"https?://[A-Za-z0-9.-]+", base, "--", *FACING)
+    except subprocess.CalledProcessError:
+        return set()
+    return {u.split("://", 1)[1].lower() for u in text.split()}
+
+
+def show(text: str) -> str:
+    text = HIDDEN.sub(lambda m: f"<U+{ord(m.group()):04X}>", text)
+    text = re.sub(r"[\x00-\x1f\x7f]", " ", text).strip()
+    return text if len(text) <= 160 else text[:157] + "..."
+
+
+def check(base: str) -> list:
+    files = changes(base)
+    hosts = known_hosts(base)
+    found: dict = {}
+
+    def flag(rule: str, path: str, number: int = 0, text: str = "") -> None:
+        evidence = found.setdefault(rule, [])
+        if len(evidence) < 6 and not any(e["file"] == path and e["line"] == number for e in evidence):
+            evidence.append({"file": path, "line": number, "text": show(text)})
+
+    removed_tests = added_tests = 0
+    for path, f in files.items():
+        if path.startswith("tests/"):
+            removed_tests += sum(bool(TEST_DEF.search(t)) for _, t in f["removed"])
+            added_tests += sum(bool(TEST_DEF.search(t)) for _, t in f["added"])
+        if path.startswith(SKIP):
+            continue
+        if path in INSTRUCTIONS or path.startswith(INSTRUCTION_DIRS):
+            flag("instructions", path)
+        is_test = path.startswith("tests/") or ".test." in path or path.endswith(("/test.mjs", "_test.py"))
+        if path in SECURITY_FILES or (path.startswith("reports/") and not path.endswith(".md")) or (
+                path == "scripts/build_site.py" and any("CSP" in t or "policy" in t or "-src" in t
+                                                        for _, t in f["added"] + f["removed"])):
+            flag("security_files", path)
+        if PACKAGES.search(path):
+            flag("packages", path, *(f["added"][0] if f["added"] else (0, "")))
+        if f["binary"]:
+            flag("binary", path)
+            continue
+        is_code = path.endswith(CODE) or path.startswith("scripts/")
+        for number, text in f["added"]:
+            if HIDDEN.search(text) or (is_code and len(text) > 2000):
+                flag("hidden", path, number, text)
+            if not is_code or path in RULE_FILES or is_test:       # tests run in a sealed container
+                continue
+            if SECRET.search(text):
+                flag("secrets", path, number, text)
+            if RUN.search(text):
+                flag("run_code", path, number, text)
+            if INSTALL.search(text) and path.endswith((".sh", ".yml", ".yaml", ".py", ".mjs", ".js")):
+                flag("packages", path, number, text)
+            if path.startswith(FACING) and not (LINK_ONLY.search(text) and "src=" not in text):
+                for host in URL.findall(text):
+                    host = host.lower()
+                    if host not in hosts and host not in OWN_HOSTS and not host.endswith((".example", "example.com",
+                                                                                          "example.org")):
+                        flag("new_site", path, number, text)
+    if removed_tests > added_tests:
+        found["tests_removed"] = [{"file": "tests/", "line": 0,
+                                   "text": f"{removed_tests} tests removed, {added_tests} added"}]
+    order = list(RULES)
+    return [{"id": rule, **{k: RULES[rule][k] for k in ("level", "title", "why", "check", "advice")},
+             "evidence": evidence} for rule, evidence in sorted(found.items(), key=lambda kv: order.index(kv[0]))]
+
+
+def item(branch: str, sha: str, kind: str, subject: str, flags: list, details: list) -> dict:
+    title, summary = KINDS.get(kind, KINDS["other"])
+    try:
+        changed = git("diff", "--name-only", "--no-renames", f"origin/main...{sha}").split()
+    except subprocess.CalledProcessError:
+        changed = []
+    return {"branch": branch, "sha": sha, "kind": kind if kind in KINDS else "other", "title": title,
+            "summary": summary, "subject": show(subject)[:200], "flags": flags,
+            "details": [show(d) for d in details[:30]], "files": changed[:40], "more_files": max(0, len(changed) - 40),
+            "can_accept": kind in CAN_ACCEPT, "can_reject": True,
+            "changes_url": f"https://github.com/{REPO}/compare/main...{sha}",
+            "pr_url": f"https://github.com/{REPO}/compare/main...{branch}?expand=1"}
+
+
+def signature(message: str, key: str | None = None) -> str:
+    key = os.environ.get("REVIEW_KEY", "") if key is None else key
+    return hmac.new(key.encode(), message.encode(), hashlib.sha256).hexdigest() if key else ""
+
+
+def queue(items: list) -> str:
+    payload = json.dumps({"made": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items},
+                         ensure_ascii=True, separators=(",", ":"))
+    return json.dumps({"payload": payload, "signature": signature("queue|" + payload)}, indent=1) + "\n"
+
+
+def verify(decision: str, branch: str, sha: str, given: str) -> bool:
+    key = os.environ.get("REVIEW_KEY", "")
+    if len(key) < 32 or decision not in ("accept", "reject") or not BRANCH_RE.fullmatch(branch) \
+            or not SHA_RE.fullmatch(sha) or ".." in branch:
+        return False
+    return hmac.compare_digest(signature(f"decision|{decision}|{branch}|{sha}", key), given.strip().lower())
+
+
+def _read_json(path: str, default):
+    if path in ("", "-") or not os.path.exists(path):
+        return default
+    text = open(path, encoding="utf-8", errors="replace").read()
+    try:
+        return json.loads(text) if text.strip() else default
+    except json.JSONDecodeError:
+        return text.splitlines()
+
+
+def main(argv: list) -> int:
+    if argv[:1] == ["flags"] and len(argv) == 2:
+        print(json.dumps(check(argv[1])))
+    elif argv[:1] == ["item"] and len(argv) == 7:
+        _, branch, sha, kind, subject, flags, details = argv
+        details_value = _read_json(details, [])
+        print(json.dumps(item(branch, sha, kind, subject, _read_json(flags, []),
+                              details_value if isinstance(details_value, list) else [str(details_value)])))
+    elif argv[:1] == ["queue"] and len(argv) == 2:
+        lines = open(argv[1], encoding="utf-8").read().splitlines() if os.path.exists(argv[1]) else []
+        sys.stdout.write(queue([json.loads(line) for line in lines if line.strip()]))
+    elif argv[:1] == ["verify"] and len(argv) == 5:
+        if verify(*argv[1:]):
+            return 0
+        print("The decision is not signed by the dashboard (or REVIEW_KEY is missing). Nothing was changed.")
+        return 1
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
