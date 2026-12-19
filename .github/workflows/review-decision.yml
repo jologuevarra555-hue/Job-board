@@ -1,0 +1,82 @@
+name: Review decision
+
+# Carries out the owner's Accept or Reject from the private dashboard (Code review page). The dashboard starts this
+# run with a signature made with REVIEW_KEY, a secret only the dashboard and this repository's Actions secrets know.
+# Without a valid signature nothing happens, so nobody else (a chat included) can approve or delete anything, even
+# if they can start this workflow.
+#   accept: merges that exact commit of that branch through the normal merge rules; every test still runs.
+#   reject: deletes that branch, only if it is still at that exact commit.
+on:
+  workflow_dispatch:
+    inputs:
+      decision:
+        description: "accept or reject (sent by the dashboard)"
+        required: true
+        type: choice
+        options: [accept, reject]
+      branch:
+        description: "chat/... branch (sent by the dashboard)"
+        required: true
+        type: string
+      sha:
+        description: "exact commit (sent by the dashboard)"
+        required: true
+        type: string
+      signature:
+        description: "dashboard signature"
+        required: true
+        type: string
+
+permissions:
+  contents: write   # merge to main, delete the rejected branch, update the review list
+  actions: write    # start "Publish site" and "Checks" after a merge
+
+# Shares the merge robot's group: never merges at the same time as it.
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      # Rules and scripts always come from main, never from the branch being decided on.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Check the dashboard's signature
+        env:                       # inputs are passed as data, never pasted into the script
+          REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
+          DECISION: ${{ inputs.decision }}
+          BRANCH: ${{ inputs.branch }}
+          SHA: ${{ inputs.sha }}
+          SIGNATURE: ${{ inputs.signature }}
+        run: python3 scripts/review_check.py verify "$DECISION" "$BRANCH" "$SHA" "$SIGNATURE"
+
+      - name: Reject - delete the branch
+        if: inputs.decision == 'reject'
+        env:
+          BRANCH: ${{ inputs.branch }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          if git push -q --force-with-lease="refs/heads/$BRANCH:$SHA" origin ":refs/heads/$BRANCH"; then
+            echo "Rejected: $BRANCH was deleted." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::$BRANCH was not deleted: it changed since you reviewed it (or is already gone). Review it again on the dashboard."
+            exit 1
+          fi
+
+      # Accept: the normal merge rules, told that the owner accepted this exact commit. Tests still run, in Docker.
+      # Reject: the same run refreshes the dashboard's list (and merges any other branch that is ready).
+      - name: Merge (and refresh the review list)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
+          APPROVED: ${{ inputs.decision == 'accept' && format('{0} {1}', inputs.branch, inputs.sha) || '' }}
+        run: bash scripts/auto-merge.sh

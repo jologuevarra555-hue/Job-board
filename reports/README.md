@@ -11,3 +11,25 @@ Use one private spreadsheet and two separate standalone Apps Script projects. Ne
 Run `node --test reports/test.mjs` with Node 24 to check the generated scripts against an in-memory simulation. Redeploy intake when categories in ui/reasons.js change. Build and deploy owner when the dashboard changes.
 
 Starred jobs remain local to the visitor's browser. Future Google sign-in and individual saved jobs must be isolated from this owner-only spreadsheet.
+
+## Code review page (owner dashboard)
+
+The merge robot holds back any chat change that the safety checks flag (scripts/review_check.py), and any change it
+cannot merge (a failing test, a conflict, a workflow change). The dashboard's Code review tab lists them with a plain
+explanation of each warning, and Accept and Reject buttons. New items are emailed to the owner.
+
+Three locks keep it safe: the dashboard opens only for the owner with an authenticator code; the GitHub token it holds
+can only start the Review decision workflow (Actions: Read and write on Job-board, nothing else); and every list and
+decision is signed with REVIEW_KEY, a secret only the dashboard and the repository's Actions secrets hold, so a
+decision nobody signed is refused.
+
+Setup, once:
+1. Merge the pull request that adds `.github/workflows/review-decision.yml` (GitHub lets only the owner change workflows).
+2. Build the owner script as above and paste it into the owner Apps Script project (keep the first two lines, SHEET_ID
+   and OWNER, from the deployed copy), then Deploy > Manage deployments > Edit > New version > Deploy.
+3. In the Apps Script editor, run `makeReviewKey` once and copy the key from the log into GitHub: Settings > Secrets and
+   variables > Actions > New repository secret, named `REVIEW_KEY`.
+4. Create a fine-grained token on GitHub (Settings > Developer settings > Fine-grained tokens): only the Job-board
+   repository, permission Actions: Read and write, nothing else. In Apps Script > Project Settings > Script
+   properties, add it as `GITHUB_REVIEW_TOKEN`. Renew it before it expires.
+5. Run `setupCodeReviewEmails` once in the editor to get an email when something new is waiting.

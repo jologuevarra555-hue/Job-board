@@ -40,3 +40,6 @@ jobs:
         run: bash scripts/auto-merge.sh
         env:
           GH_TOKEN: ${{ github.token }}
+          # Signs the list of held branches the dashboard shows (Code review). Branch code never sees it: tests run
+          # in a sealed Docker container.
+          REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
