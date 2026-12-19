@@ -40,7 +40,7 @@ class PublishedSite(unittest.TestCase):
         for page in self.mod.PAGES:
             html = (self.out / page).read_text(encoding="utf-8")
             settings = html.split('<dialog id="preferences"', 1)[1].split("</dialog>", 1)[0]
-            for control in ('id="login"', 'id="syncStatus"', 'id="importStars"', 'href="mailto:', 'id="siteIssue"'):
+            for control in ('id="login"', 'id="syncStatus"', 'href="mailto:', 'id="siteIssue"'):
                 self.assertEqual(html.count(control), 1)
                 self.assertIn(control, settings)
             self.assertIn('src="ui/board.js?v=', html)

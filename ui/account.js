@@ -5,40 +5,46 @@ import {initializeAuth, browserSessionPersistence, browserPopupRedirectResolver,
 import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-export function connect({project, apiKey}, guest, show) {
+export function connect({project, apiKey}, show) {
   const app = initializeApp({projectId: project, apiKey, authDomain: project + ".firebaseapp.com"});
   const auth = initializeAuth(app, {persistence: browserSessionPersistence,
     popupRedirectResolver: browserPopupRedirectResolver});
   const db = getFirestore(app);
   const login = document.getElementById("login");
-  const copy = document.getElementById("importStars");
   const status = document.getElementById("syncStatus");
-  let stop, ref, ready, missing = [];
+  // A job starred while signed out: starred as soon as the sign-in finishes and the list has loaded.
+  let stop, ref, ready, pending = null;
 
   const message = text => { status.textContent = text; };
 
-  login.onclick = async () => {
+  // Opens Google's sign-in window. Called straight from a click, so browsers allow the pop-up.
+  async function signIn() {
     login.disabled = true;
-    try {
-      if (auth.currentUser) await signOut(auth);
-      else await signInWithPopup(auth, new GoogleAuthProvider());
-    } catch (e) {
-      message(auth.currentUser ? "Sign-out failed. Try again." :
-        e.code === "auth/popup-blocked" ? "Allow pop-ups to sign in." :
-        "Still signed out. Stars stay in this browser.");
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); return true; }
+    catch (e) {
+      pending = null;
+      message(e.code === "auth/popup-blocked" ? "Allow pop-ups to sign in." : "Still signed out. Sign in to star jobs.");
+      return false;
     } finally { login.disabled = false; }
+  }
+
+  login.onclick = async () => {
+    if (!auth.currentUser) return signIn();
+    login.disabled = true;
+    try { await signOut(auth); }
+    catch { message("Sign-out failed. Try again."); }
+    finally { login.disabled = false; }
   };
 
   onAuthStateChanged(auth, user => {
     stop?.();
     ready = false;
     ref = null;
-    copy.hidden = true;
     login.disabled = false;
     login.textContent = user ? "Sign out" : "Sign in with Google";
     if (!user) {
       show(null);
-      message("Sign in to sync stars across devices.");
+      message("Sign in with Google to star jobs. Your stars follow you to any device.");
       return;
     }
     show([]);
@@ -48,16 +54,17 @@ export function connect({project, apiKey}, guest, show) {
       if (source !== ref) return;
       const keys = new Set(snapshot.data()?.keys || []);
       ready = !snapshot.metadata.fromCache;
-      missing = [...guest].filter(key => !keys.has(key));
-      copy.hidden = !ready || !missing.length;
-      copy.textContent = "Copy browser stars (" + missing.length + ")";
+      if (ready && pending) {
+        const key = pending;
+        pending = null;
+        if (!keys.has(key)) change(arrayUnion(key));
+      }
       message((user.email || "Signed in") + " · " + (!ready ? "Waiting for connection" :
         snapshot.metadata.hasPendingWrites ? "Saving…" : "Stars synced"));
       show([...keys]);
     }, () => {
       if (source !== ref) return;
       ready = false;
-      copy.hidden = true;
       message("Can't load stars. Reload to retry or sign out.");
     });
   });
@@ -72,12 +79,14 @@ export function connect({project, apiKey}, guest, show) {
   }
   // Firestore applies each change against the current server list, even across devices.
   const change = operation => write(() => setDoc(ref, {keys: operation}, {merge: true}));
-  copy.onclick = () => {
-    if (missing.length) return change(arrayUnion(...missing));
-  };
   return {
     toggle(key, on) {
       return change(on ? arrayRemove(key) : arrayUnion(key));
+    },
+    // Signed out: open the Google sign-in, then star this job.
+    signInAndStar(key) {
+      pending = key;
+      return signIn();
     }
   };
 }

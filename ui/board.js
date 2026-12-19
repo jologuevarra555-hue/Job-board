@@ -7,16 +7,18 @@
   const $ = id => document.getElementById(id);
   const defaults = {include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: ""};
   const state = {data: null, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
+  // Stars need a Google sign-in. Signed out, this list stays empty and nothing is kept in the browser.
   const guest = new Set();
   let stars = guest, account = null;
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
     state.filters = {...defaults, place: saved.place || "", include: saved.source ? [saved.source] : [], ...saved.filters};
     if (saved.sort === "new") state.sort = "new";
-    for (const key of saved.stars || []) stars.add(key);
+    // Older versions kept stars in the browser without a sign-in: remove them.
+    if ("stars" in saved) { delete saved.stars; localStorage.setItem(STORE, JSON.stringify(saved)); }
   } catch (e) { /* defaults */ }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({filters: state.filters, sort: state.sort, stars: [...guest]})); }
+    try { localStorage.setItem(STORE, JSON.stringify({filters: state.filters, sort: state.sort})); }
     catch (e) { $("storageWarning").hidden = false; }
   }
 
@@ -254,24 +256,9 @@
     const on = stars.has(j.key);
     return el("button", {class: "star", "aria-pressed": String(on), "data-key": j.key,
       "aria-label": "Star " + j.title, onclick: () => {
-        if (stars !== guest) {
-          account.toggle(j.key, on);
-          return;
-        }
-        if (on) stars.delete(j.key); else stars.add(j.key);
-        save();
-        if (starred()) {
-          if (current() === j.key) history.replaceState(null, "", "#/starred");
-          draw();
-        } else {
-          for (const button of document.querySelectorAll(".star")) {
-            if (button.dataset.key !== j.key) continue;
-            const next = star(j), focused = button === document.activeElement;
-            button.replaceWith(next);
-            if (focused) next.focus({preventScroll: true});
-          }
-          updateLibrary();
-        }
+        if (stars !== guest) account.toggle(j.key, on);
+        else if (account) account.signInAndStar(j.key);
+        else alert("Starring jobs needs a Google sign-in, which isn't available right now. Please try again later.");
       }}, icon("star"));
   }
 
@@ -317,7 +304,7 @@
     }
     $("calendar").replaceChildren(el("h2", null, "Starred jobs"),
       el("small", null, "Select a highlighted day to see which jobs close. " +
-        (stars === guest ? "Stars are saved in this browser." : "Only open starred jobs appear here.")),
+        (stars === guest ? "Sign in with Google to star jobs." : "Only open starred jobs appear here.")),
       el("div", {class: "spread"}, arrow(-1), el("strong", {"aria-live": "polite"}, label), arrow(1)), grid,
       el("div", {class: "spread"}, el("button", {onclick: () => { selected = ""; draw(); }}, "All dates (" + jobs.length + ")"),
         counts.has("unknown") ? choose("unknown", "No deadline (" + counts.get("unknown") + ")") : null));
@@ -420,7 +407,8 @@
       !/this position has been filled/i.test(j.description)) || list[0]);
     const job = current() ? linked : previewJob;
     $("rows").replaceChildren(...visible.map(j => row(j, job === j)));
-    const empty = starred() ? "Tap the star beside a job to save it here." : "No jobs match. Clear your search or adjust Job Lens.";
+    const empty = starred() ? (stars === guest ? "Sign in with Google, then tap the star beside a job to save it here." :
+      "Tap the star beside a job to save it here.") : "No jobs match. Clear your search or adjust Job Lens.";
     if (!list.length) $("rows").append(el("li", {class: "none muted"}, empty));
     $("more").hidden = starred() || list.length <= state.shown;
     $("more").textContent = `Show more (${list.length - state.shown} left)`;
@@ -672,11 +660,11 @@
     if (config.project) {
       $("account").hidden = false;
       $("syncStatus").textContent = "Connecting…";
-      import("./account.js").then(module => module.connect(config, guest, keys => {
+      import("./account.js").then(module => module.connect(config, keys => {
         stars = keys ? new Set(keys.filter(key => available.has(key))) : guest;
         draw();
       })).then(client => { account = client; }).catch(() => {
-        $("syncStatus").textContent = "Sign-in unavailable. Stars stay in this browser.";
+        $("syncStatus").textContent = "Sign-in unavailable right now, so jobs can't be starred. Reload to try again.";
       });
     }
     route();

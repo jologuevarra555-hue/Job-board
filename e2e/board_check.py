@@ -119,16 +119,22 @@ def main():
         pg.click("#lens")
         pg.click("#clear")
         pg.click("#apply")
+        # Stars need a Google sign-in. This test site has no sign-in set up, so tapping a star explains that and
+        # stars nothing, and stars an older version kept in the browser are cleared on load.
+        notices = []
+        pg.once("dialog", lambda d: (notices.append(d.message), d.dismiss()))
         pg.locator(".rows .star").first.click()
+        pg.wait_for_timeout(300)
+        check("a star needs a Google sign-in", bool(notices) and "Google sign-in" in notices[0], notices)
+        check("nothing is starred when signed out", pg.inner_text("#saved") == "0")
+        pg.evaluate("key => localStorage.setItem('jf-board', JSON.stringify({sort: 'closing', stars: [key]}))", shown[0]["key"])
         pg.click("#library")
         pg.reload()
         pg.wait_for_selector("#calendar")
-        check("star persists on reload", pg.locator(".rows .star").count() == 1)
-        if any(j["closing_date"] for j in shown):
-            pg.locator(".days button").first.click()
-            check("select a closing date", pg.locator(".days [aria-pressed=true]").count() == 1)
-        pg.locator(".rows .star").first.click()
-        check("remove star", pg.locator(".rows .star").count() == 0)
+        check("browser stars are cleared on reload", pg.locator(".rows .star").count() == 0)
+        check("old stars are removed from the browser", "stars" not in pg.evaluate("localStorage.getItem('jf-board')"))
+        check("the starred page asks for a sign-in", "Sign in with Google" in pg.inner_text("main"))
+        pg.click("#explore")
         pg.goto(base + "#/job/" + quote(with_text["key"], safe=""))
         pg.wait_for_selector(".post h2")
         check("a posting opens with its title", pg.inner_text(".post h2") == with_text["title"], pg.inner_text(".post h2"))
