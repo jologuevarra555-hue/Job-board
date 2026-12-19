@@ -206,3 +206,12 @@ function setupCodeReviewEmails() {
   ScriptApp.newTrigger("checkCodeReviewAndEmail").timeBased().everyMinutes(15).create();
   return "Code review emails are on (checked every 15 minutes).";
 }
+// Run once from the Apps Script editor: makes a new random REVIEW_KEY, saves it in Script properties and shows it
+// in the log, so you can paste the same value into GitHub (Settings > Secrets and variables > Actions > REVIEW_KEY).
+function makeReviewKey() {
+  owner_();
+  const key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g,"");
+  PropertiesService.getScriptProperties().setProperty("REVIEW_KEY",key);
+  console.log("Your new REVIEW_KEY (paste it into GitHub as the secret REVIEW_KEY, then close this log):\n" + key);
+  return "Saved. Copy the key from the log below into GitHub.";
+}

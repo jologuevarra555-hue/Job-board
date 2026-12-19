@@ -224,3 +224,14 @@ test("new held changes are emailed once",()=>{
   assert.match(mails[0].subject,/1 change waiting/);
   assert.match(mails[0].body,/Reaches for passwords or keys/);
 });
+test("makeReviewKey saves a long random key for the owner only",()=>{
+  const {owner} = fixture();
+  let n = 0;
+  owner.Utilities.getUuid = () => (++n).toString(16).padStart(8,"0") + "-1111-4111-8111-111111111111";
+  owner.console = {log(){}};
+  owner.makeReviewKey();
+  const key = owner.PropertiesService.getScriptProperties().getProperty("REVIEW_KEY");
+  assert.match(key,/^[0-9a-f]{64}$/);
+  owner.user = "visitor@example.org";
+  assert.throws(()=>owner.makeReviewKey(),/Owner/);
+});
