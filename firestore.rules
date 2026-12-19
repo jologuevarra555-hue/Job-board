@@ -9,7 +9,8 @@ service cloud.firestore {
       allow get, delete: if owner();
       allow create, update: if owner()
         && request.resource.data.keys().hasOnly(['keys'])
-        && request.resource.data.keys is list;
+        && request.resource.data.keys is list
+        && request.resource.data.keys.size() <= 1000;   // a star list, not free storage for anyone with a Google account
     }
   }
 }

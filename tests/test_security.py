@@ -119,5 +119,21 @@ class TheScannerCatchesAttacks(unittest.TestCase):
         self.assertIn("GitHub token", found)
 
 
+
+class TheSafetyRulesStayInPlace(unittest.TestCase):
+    def test_saved_jobs_are_owner_only_and_size_limited(self):
+        rules = (ROOT / "firestore.rules").read_text()
+        self.assertIn("request.auth.uid == uid", rules)
+        self.assertIn("hasOnly(['keys'])", rules)
+        self.assertRegex(rules, r"keys\.size\(\) <= \d+")
+
+    def test_branch_code_is_tested_in_a_container_and_the_merge_rules_need_the_owner(self):
+        merge = (ROOT / "scripts" / "auto-merge.sh").read_text()
+        self.assertIn("docker run --rm", merge)
+        self.assertIn("git archive", merge)                  # the container gets the files, no history and no token
+        self.assertIn('exec bash "$AUTO_MERGE_COPY/auto-merge.sh"', merge)
+        self.assertIn("scripts/(auto-merge\\.sh|check_overlap\\.py)", merge)
+        self.assertNotIn("pip install -q -r requirements.txt", merge)   # never install a branch's packages here
+
 if __name__ == "__main__":
     unittest.main()
