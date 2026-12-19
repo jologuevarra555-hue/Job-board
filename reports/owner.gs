@@ -79,6 +79,10 @@ function review(action, data) {
   try {
     const auth = authorize_(action,data);
     if (auth) return auth;
+    if (action === "code" || action === "decide") {      // Code review page: no spreadsheet, no need to hold the lock
+      lock.releaseLock();
+      return action === "code" ? codeQueue_() : decide_(data);
+    }
     const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("Reports");
     const last = sheet.getLastRow();
     if (!last) {
@@ -105,4 +109,100 @@ function review(action, data) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---- Code review: chat changes the merge robot held back (see scripts/review_check.py) ----------------------------
+// Script properties (Project Settings > Script properties), never in code or Git:
+//   REVIEW_KEY            the same secret as the GitHub Actions secret REVIEW_KEY: proves the list came from the
+//                         merge robot, and signs your Accept or Reject so GitHub knows it came from you.
+//   GITHUB_REVIEW_TOKEN   a fine-grained GitHub token for Job-board only, with Actions: Read and write and nothing
+//                         else. It can only start the Review decision robot, which ignores anything you did not sign.
+const REPO = "jologuevarra555-hue/Job-board";
+const REVIEW_SEEN = "reviewSeen";
+function reviewSettings_() {
+  const store = PropertiesService.getScriptProperties();
+  return {key:store.getProperty("REVIEW_KEY") || "", token:store.getProperty("GITHUB_REVIEW_TOKEN") || ""};
+}
+function sign_(message,key) {
+  return Utilities.computeHmacSha256Signature(message,key,Utilities.Charset.UTF_8)
+    .map(b=>((b+256)%256).toString(16).padStart(2,"0")).join("");
+}
+function github_(path,options) {
+  const {token} = reviewSettings_();
+  const headers = {"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(options.headers||{})};
+  if (token) headers.Authorization = "Bearer " + token;
+  return UrlFetchApp.fetch("https://api.github.com/repos/" + REPO + path,{...options,headers,muteHttpExceptions:true});
+}
+function fetchQueue_() {
+  const {key} = reviewSettings_();
+  if (key.length < 32) throw Error("Code review is not set up yet: add REVIEW_KEY in Script properties.");
+  const res = github_("/contents/queue.json?ref=review-queue",{method:"get",
+    headers:{"Accept":"application/vnd.github.raw+json"}});
+  const code = res.getResponseCode();
+  if (code === 404) return {made:null,items:[]};
+  if (code !== 200) throw Error("Could not reach GitHub (error " + code + "). Try again in a minute.");
+  let file;
+  try { file = JSON.parse(res.getContentText()); } catch (_) { file = {}; }
+  if (typeof file.payload !== "string" || typeof file.signature !== "string" ||
+      sign_("queue|" + file.payload,key) !== file.signature)
+    throw Error("The review list on GitHub is not signed with your key, so it is not shown. If you just set up or " +
+      "changed REVIEW_KEY, it fixes itself after the next save. Otherwise someone may have tampered with it.");
+  const queue = JSON.parse(file.payload);
+  return {made:queue.made,items:Array.isArray(queue.items) ? queue.items : []};
+}
+function codeQueue_() {
+  const queue = fetchQueue_();
+  return {...queue,canDecide:!!reviewSettings_().token};
+}
+function decide_(data) {
+  const decision = data && data.decision, branch = data && data.branch, sha = data && data.sha;
+  if (!["accept","reject"].includes(decision) || typeof branch !== "string" || !/^chat\/[A-Za-z0-9._\/-]{1,120}$/.test(branch) ||
+      branch.includes("..") || typeof sha !== "string" || !/^[0-9a-f]{40}$/.test(sha)) throw Error("Invalid decision.");
+  const {key,token} = reviewSettings_();
+  if (!token) throw Error("Add GITHUB_REVIEW_TOKEN in Script properties to accept or reject from here.");
+  const item = fetchQueue_().items.find(i => i.branch === branch && i.sha === sha);
+  if (!item) throw Error("This change was updated or already handled. Refresh the list.");
+  if (decision === "accept" && !item.can_accept) throw Error("This one cannot be accepted here. See what to do above.");
+  const res = github_("/actions/workflows/review-decision.yml/dispatches",{method:"post",contentType:"application/json",
+    payload:JSON.stringify({ref:"main",inputs:{decision,branch,sha,
+      signature:sign_("decision|" + decision + "|" + branch + "|" + sha,key)}})});
+  const code = res.getResponseCode();
+  if (code === 204) return {sent:true};
+  if (code === 401 || code === 403)
+    throw Error("GitHub refused the key (error " + code + "). It may have expired, or it needs Actions: Read and write.");
+  if (code === 404) throw Error("GitHub cannot find the Review decision robot. Was its pull request merged?");
+  throw Error("GitHub did not take the decision (error " + code + "). Try again in a minute.");
+}
+// Runs every 15 minutes (set up once with setupCodeReviewEmails): emails you when something new is waiting.
+function checkCodeReviewAndEmail() {
+  const store = PropertiesService.getScriptProperties();
+  let queue;
+  try { queue = fetchQueue_(); } catch (e) {
+    const day = String(Math.floor(Date.now()/86400000));
+    if (store.getProperty("reviewMailError") === day) return;        // at most one problem email a day
+    store.setProperty("reviewMailError",day);
+    MailApp.sendEmail(OWNER,"Job Finder: code review list unavailable","The dashboard could not read the code " +
+      "review list:\n\n" + e.message + "\n\nOpen your dashboard for details.");
+    return;
+  }
+  let seen;
+  try { seen = JSON.parse(store.getProperty(REVIEW_SEEN) || "[]"); } catch (_) { seen = []; }
+  const id = i => i.branch + " " + i.sha;
+  const fresh = queue.items.filter(i => !seen.includes(id(i)));
+  store.setProperty(REVIEW_SEEN,JSON.stringify(queue.items.map(id)));
+  if (!fresh.length) return;
+  const lines = fresh.map(i => "- " + i.title + (i.subject ? ": " + i.subject : "") +
+    (i.flags || []).map(f => "\n    warning: " + f.title).join(""));
+  MailApp.sendEmail(OWNER,"Job Finder: " + fresh.length + " change" + (fresh.length === 1 ? "" : "s") +
+    " waiting for your review",
+    "The merge robot held back " + (fresh.length === 1 ? "this change" : "these changes") + " for you:\n\n" +
+    lines.join("\n") + "\n\nOpen your private dashboard and choose Code review to read the explanations and " +
+    "accept or reject.\n" + (ScriptApp.getService().getUrl() || ""));
+}
+function setupCodeReviewEmails() {
+  owner_();
+  for (const t of ScriptApp.getProjectTriggers())
+    if (t.getHandlerFunction() === "checkCodeReviewAndEmail") ScriptApp.deleteTrigger(t);
+  ScriptApp.newTrigger("checkCodeReviewAndEmail").timeBased().everyMinutes(15).create();
+  return "Code review emails are on (checked every 15 minutes).";
 }

@@ -132,8 +132,20 @@ class TheSafetyRulesStayInPlace(unittest.TestCase):
         self.assertIn("docker run --rm", merge)
         self.assertIn("git archive", merge)                  # the container gets the files, no history and no token
         self.assertIn('exec bash "$AUTO_MERGE_COPY/auto-merge.sh"', merge)
-        self.assertIn("scripts/(auto-merge\\.sh|check_overlap\\.py)", merge)
+        self.assertIn("scripts/(auto-merge\\.sh|check_overlap\\.py|review_check\\.py)", merge)
+        self.assertIn('python3 "$REVIEW" flags', merge)                 # the safety checks run before any merge
         self.assertNotIn("pip install -q -r requirements.txt", merge)   # never install a branch's packages here
+
+    def test_only_a_dashboard_signed_decision_is_carried_out(self):
+        flow = (ROOT / ".github" / "workflows" / "review-decision.yml").read_text()
+        steps = flow.split("- name: ")
+        verify = next(s for s in steps if s.startswith("Check the dashboard's signature"))
+        self.assertIn('scripts/review_check.py verify "$DECISION" "$BRANCH" "$SHA" "$SIGNATURE"', verify)
+        self.assertLess(flow.index("Check the dashboard's signature"), flow.index("Reject - delete the branch"))
+        self.assertNotIn("if: always()", flow)                         # nothing runs after a failed check
+        self.assertIn("ref: main", flow)                               # rules come from main, not the branch
+        self.assertNotRegex(flow, r"run:[^\n]*\$\{\{\s*inputs")         # inputs only reach scripts as data
+        self.assertIn('--force-with-lease="refs/heads/$BRANCH:$SHA"', flow)
 
 if __name__ == "__main__":
     unittest.main()

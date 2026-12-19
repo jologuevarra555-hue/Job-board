@@ -35,7 +35,9 @@ function fixture(beforePair) {
       DigestAlgorithm:{SHA_256:"sha256"},MacAlgorithm:{HMAC_SHA_1:"sha1"},
       computeDigest:(alg,s)=>createHash(alg).update(s).digest(),
       base64Encode:b=>b.toString("base64"),base64EncodeWebSafe:b=>b.toString("base64url"),
-      computeHmacSignature:(alg,c,k)=>new Int8Array(createHmac(alg,Buffer.from(k)).update(Buffer.from(c)).digest())
+      computeHmacSignature:(alg,c,k)=>new Int8Array(createHmac(alg,Buffer.from(k)).update(Buffer.from(c)).digest()),
+      Charset:{UTF_8:"utf8"},
+      computeHmacSha256Signature:(value,key)=>Array.from(new Int8Array(createHmac("sha256",key).update(value).digest()))
     },
     SpreadsheetApp:{openById:()=>({getSheetByName:()=>sheet}),flush(){}},
     LockService:{getScriptLock:()=>({waitLock(){},tryLock:()=>true,hasLock:()=>true,releaseLock(){}})},
@@ -158,4 +160,67 @@ test("setup survives reload without disclosing the key and cannot replace a pair
   const {owner}=fixture();
   assert.equal(JSON.stringify(owner.review("setup")), '{"enroll":false,"pending":false}');
   assert.throws(()=>owner.review("begin",{secret:"0".repeat(40),replace:true}),/changed/);
+});
+
+// ---- Code review -------------------------------------------------------------------------------------------------
+const KEY = "r".repeat(64);
+const hmac = message => createHmac("sha256",KEY).update(message).digest("hex");
+function codeFixture(items,{signed=true,token="github_pat_x",status=200}={}) {
+  const {owner} = fixture();
+  const store = owner.PropertiesService.getScriptProperties();
+  store.setProperty("REVIEW_KEY",KEY);
+  if (token) store.setProperty("GITHUB_REVIEW_TOKEN",token);
+  const payload = JSON.stringify({made:"2026-12-19T00:00:00Z",items});
+  const file = JSON.stringify({payload,signature:signed ? hmac("queue|" + payload) : "0".repeat(64)});
+  const calls = [], mails = [];
+  owner.UrlFetchApp = {fetch:(url,options)=>{
+    calls.push({url,options});
+    if (options.method === "post") return {getResponseCode:()=>204,getContentText:()=>""};
+    return {getResponseCode:()=>status,getContentText:()=>file};
+  }};
+  owner.MailApp = {sendEmail:(to,subject,body)=>mails.push({to,subject,body})};
+  owner.ScriptApp = {getService:()=>({getUrl:()=>"https://script.google.com/inbox"})};
+  return {owner,calls,mails};
+}
+const heldItem = {branch:"chat/1219-a",sha:"a".repeat(40),kind:"flagged",title:"Held for your review",
+  subject:"New feature",can_accept:true,flags:[{title:"Reaches for passwords or keys"}]};
+test("code review shows only a list signed with REVIEW_KEY",()=>{
+  const {owner,calls} = codeFixture([heldItem]);
+  const queue = owner.review("code",{});
+  assert.equal(queue.items[0].branch,"chat/1219-a");
+  assert.equal(queue.canDecide,true);
+  assert.match(calls[0].url,/\/contents\/queue\.json\?ref=review-queue$/);
+  assert.equal(calls[0].options.headers.Authorization,"Bearer github_pat_x");
+  assert.throws(()=>codeFixture([heldItem],{signed:false}).owner.review("code",{}),/not signed/);
+  assert.equal(codeFixture([],{status:404}).owner.review("code",{}).items.length,0);
+  const locked = codeFixture([heldItem]).owner;
+  locked.review("lock");
+  assert.throws(()=>locked.review("code",{}),/Locked/);
+  assert.throws(()=>locked.review("decide",{decision:"reject",branch:heldItem.branch,sha:heldItem.sha}),/Locked/);
+});
+test("accept and reject are signed for that exact change and only for listed changes",()=>{
+  const {owner,calls} = codeFixture([heldItem,{...heldItem,branch:"chat/b",kind:"tests",can_accept:false}]);
+  assert.equal(owner.review("decide",{decision:"accept",branch:heldItem.branch,sha:heldItem.sha}).sent,true);
+  const post = calls.find(c => c.options.method === "post");
+  assert.match(post.url,/\/actions\/workflows\/review-decision\.yml\/dispatches$/);
+  const body = JSON.parse(post.options.payload);
+  assert.equal(body.ref,"main");
+  assert.equal(body.inputs.signature,hmac(`decision|accept|${heldItem.branch}|${heldItem.sha}`));
+  for (const bad of [{decision:"merge"},{branch:"main"},{branch:"chat/../x"},{sha:"abc"}])
+    assert.throws(()=>owner.review("decide",{decision:"accept",branch:heldItem.branch,sha:heldItem.sha,...bad}),/Invalid/);
+  assert.throws(()=>owner.review("decide",{decision:"accept",branch:heldItem.branch,sha:"b".repeat(40)}),/updated or already/);
+  assert.throws(()=>owner.review("decide",{decision:"accept",branch:"chat/b",sha:heldItem.sha}),/cannot be accepted/);
+  assert.equal(owner.review("decide",{decision:"reject",branch:"chat/b",sha:heldItem.sha}).sent,true);
+  const noToken = codeFixture([heldItem],{token:""}).owner;
+  assert.equal(noToken.review("code",{}).canDecide,false);
+  assert.throws(()=>noToken.review("decide",{decision:"reject",branch:heldItem.branch,sha:heldItem.sha}),/GITHUB_REVIEW_TOKEN/);
+});
+test("new held changes are emailed once",()=>{
+  const {owner,mails} = codeFixture([heldItem]);
+  owner.checkCodeReviewAndEmail();
+  owner.checkCodeReviewAndEmail();
+  assert.equal(mails.length,1);
+  assert.equal(mails[0].to,"owner@example.org");
+  assert.match(mails[0].subject,/1 change waiting/);
+  assert.match(mails[0].body,/Reaches for passwords or keys/);
 });
