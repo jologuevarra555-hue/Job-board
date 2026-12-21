@@ -52,6 +52,8 @@ what is still open, so a new chat can pick up without the old conversation.
 | City of Red Deer, City of Fredericton, Canadian Natural (CNRL-Professional site) | `camh_oracle` (any Oracle Recruiting site: `host`, `site_number`) | added 2026-12-21: 12, 4 and 50 jobs |
 | TELUS | `sf_rmk` | added 2026-12-21: 104 jobs |
 | Manulife, BMO | `workday` with `applied_facets` (Workday's own Country filter, Canada only) | added 2026-12-21: 162 and 564 Canadian jobs; wd3, so "slow" |
+| RBC, Air Canada | `phenom` (sitemap + job pages; Canada only via `countries`, others remembered in `elsewhere.json`) | added 2026-12-21: RBC ~975 jobs in the sitemap, about 1 in 5 abroad, fills in at 300 pages a run; Air Canada 42 of 45 in Canada. A few RBC commission jobs get the "pay that sounds too good" note. |
+| Walmart Canada | `schema_jobs` (careers.walmart.ca; `sitemap_lastmod_unreliable`, `max_jobs`) | added 2026-12-21: 500 jobs in the sitemap; the sitemap gives every job the same time, so a page is re-read after refresh_hours (a week) instead |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -81,11 +83,7 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
 ## Next sites (from the finder, sorted 2026-12-21)
 The finder's full report (Find job sites run of 2026-12-15) covered 199 employers; 147 were missing. The easy ones (an
 existing reader fits) were added on 2026-12-21, see the table above. What is left, easiest first:
-- **A bit more work (reader exists, needs a Canada-only filter):** RBC (Workday `rbc.wd3` RBCGLOBAL1 has no Country
-  filter, only ~340 places; or Phenom `jobs.rbc.com/ca/en` sitemaps, ~560 jobs, US ones included), Air Canada (Phenom
-  sitemap, 45 jobs, worldwide; `edmonton_phenom.parse_job_page` reads its pages). A generic Phenom reader (sitemap index,
-  `/<country>/<lang>/job/<id>/<slug>`) plus a Canada filter would cover both. Walmart Canada: the link found is Walmart's
-  US Workday sign-in page; find the Canadian careers site first.
+- **A bit more work:** done 2026-12-21 (RBC, Air Canada, Walmart Canada, see the table above).
 - **New reader for one hiring system (one reader adds the whole group):**
   PeopleSoft (10): Greater Sudbury, Durham, Niagara Region, Surrey, Metro Vancouver, Winnipeg, Edmonton Public Schools,
   Calgary Board of Education, McMaster, Western (`calgary_peoplesoft` may be a starting point).

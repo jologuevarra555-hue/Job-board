@@ -247,6 +247,25 @@ class StandardJobDataCollection(TempData):
         jobs = json.loads((self.dir / "normalized" / "jobs.json").read_text())["jobs"]
         self.assertEqual((jobs[0]["closing_date"], jobs[0]["location"]), ("2026-12-31", "Red Deer, AB"))
 
+    def test_sitemap_that_stamps_every_job_with_its_own_time(self):
+        # Walmart Canada's sitemap gives every job the time the sitemap was made, new each day
+        src = {**self.SRC, "sitemap_lastmod_unreliable": True, "refresh_hours": 24 * 3650}   # the fake pages are dated 2026-12-12
+        day1 = self.pages()
+        sj.fetch_source(src, self.dir, fetch_fn=FakeFetch(day1), robots_fn=allow, sleep=lambda s: None)
+        day2 = {**day1, src["sitemap_url"]: SITEMAP.replace("<lastmod>", "<lastmod>2027-01-0")}
+        f2 = FakeFetch(day2)
+        sj.fetch_source(src, self.dir, fetch_fn=f2, robots_fn=allow, sleep=lambda s: None)
+        self.assertNotIn("https://careers.example.ca/jobs/policy-analyst-77", f2.requested)   # read within refresh_hours: kept
+        f3 = FakeFetch(day2)
+        sj.fetch_source(self.SRC, self.dir, fetch_fn=f3, robots_fn=allow, sleep=lambda s: None)
+        self.assertIn("https://careers.example.ca/jobs/policy-analyst-77", f3.requested)      # default: trusts the times
+
+    def test_safety_limit_can_be_raised(self):
+        r = sj.fetch_source({**self.SRC, "max_jobs": 1}, self.dir, fetch_fn=FakeFetch(self.pages()), robots_fn=allow,
+                            sleep=lambda s: None)
+        self.assertEqual(r.status, "parse_failed")
+        self.assertIn("safety limit of 1", r.message)
+
     def test_from_links_on_the_careers_page(self):
         src = {k: v for k, v in self.SRC.items() if k != "sitemap_url"}
         f = FakeFetch({**self.pages(clerk=JOB_PAGE.replace("PA-77", "CL-78")), "https://careers.example.ca/": CAREERS})
