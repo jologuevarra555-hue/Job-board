@@ -129,8 +129,8 @@ h1 em { color: var(--accent); }
 .star[aria-pressed=true] .icon { fill: #ffc656; }
 .star .icon { transition: fill .18s, color .18s; }
 /* a tapped star waiting for the helper's paw (board.js star): a soft glow that breathes until the paw comes down */
-.star.star-waiting { animation: star-wait .8s ease-in-out infinite alternate; }
-@keyframes star-wait { from { box-shadow: 0 0 0 0 rgb(255 198 86 / 0); }
+.star.star-waiting { animation: star-wait .6s ease-in-out infinite alternate; }
+@keyframes star-wait { from { box-shadow: 0 0 0 2px rgb(255 198 86 / .3), 0 0 8px rgb(255 198 86 / .25); }
   to { box-shadow: 0 0 0 5px rgb(255 198 86 / .3), 0 0 18px rgb(255 198 86 / .4); } }
 @media (prefers-reduced-motion: reduce) { .star.star-waiting { animation: none; } }
 /* the burst around a star as it turns on (board.js pop) */

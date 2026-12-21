@@ -273,6 +273,7 @@
   // then it changes under the paw. If no helper takes it (they are off, still, busy or the star is off screen) it changes
   // straight away, and it never waits longer than the helper said it would need.
   const held = new Map();                         // job key -> {shown: what the star shows meanwhile, by: the tap}
+  let opening = null;                             // a job tapped open that waits for the fox (below, "jobopen")
   const shownOn = key => held.has(key) ? held.get(key).shown : stars.has(key);
 
   function star(j) {
@@ -405,7 +406,8 @@
     const c = closes(j);
     const uncertain = !starred() && !localMatch(j, state.filters);
     const where = j._cities.length > 3 ? j._cities.length + " municipalities" : j._where || j.location;
-    const a = el("a", {href: base() + "/job/" + encodeURIComponent(j.key), class: active ? "row sel" : "row",
+    const href = base() + "/job/" + encodeURIComponent(j.key);
+    const a = el("a", {href, class: (active ? "row sel" : "row") + (opening?.href === href ? " row-waiting" : ""),
       "aria-current": active ? "true" : null},
       el("span", {class: "org"}, monogram(j), nameOf(j.source),
         isNew(j) ? el("span", {class: "new"}, "New") : null),
@@ -972,12 +974,38 @@
   const current = () => { const m = location.hash.match(/^#(?:\/starred)?\/job\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
   // Keep the list position when a phone user returns from a posting.
   let listPosition = null;
+  // Opening a job waits for the fox, as a star waits for the beaver: the board asks (event "jobopen") and, if the fox
+  // takes it, the card glows softly while the fox bounds over, and the posting opens as its paw comes down. Its text
+  // starts loading at the tap, so the wait costs little. A keyboard, a modifier click, a second tap on the card, or no
+  // fox coming (helpers off, reduced motion) opens it at once, and it never waits longer than the fox said it needs.
   $("rows").addEventListener("click", e => {
     const link = e.target.closest(".row");
-    if (!desktop.matches && link && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-      listPosition = {y: window.scrollY, hash: link.hash, library: starred()};
-    }
+    if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!desktop.matches) listPosition = {y: window.scrollY, hash: link.hash, library: starred()};
+    const href = link.getAttribute("href"), again = opening?.href === href;
+    opening?.cancel();
+    if (again || !e.detail) return;              // tapped again, or opened from the keyboard: it opens now
+    const job = state.byKey.get(decodeURIComponent(href.slice(href.indexOf("/job/") + 5)));
+    if (job && !job.description && job.part != null) loadText(job.part);
+    const ask = {link, href, at: e.clientX, wait: 0};
+    document.dispatchEvent(new CustomEvent("jobopen", {detail: ask}));
+    if (!ask.wait) return;                       // no fox is coming: the link opens as usual
+    e.preventDefault();
+    const timer = setTimeout(() => ask.show(), ask.wait);
+    ask.cancel = () => { clearTimeout(timer); if (opening === ask) opening = null; showOpening(); };
+    ask.show = () => {                           // the paw is down (or the fox is not coming after all)
+      if (opening !== ask) return;
+      ask.cancel();
+      location.assign(new URL(href, location.href));
+    };
+    opening = ask;
+    showOpening();
   });
+  // the card being opened glows; it is found by its link, as the list may be redrawn meanwhile
+  function showOpening() {
+    for (const a of $("rows").querySelectorAll(".row")) a.classList.toggle("row-waiting", a.getAttribute("href") === opening?.href);
+  }
+  window.addEventListener("hashchange", () => opening?.cancel());   // gone elsewhere meanwhile (back, another page)
 
   let lastView = "";
   function route() {
