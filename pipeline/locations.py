@@ -23,10 +23,12 @@ LOCAL = {
     "richmondhill": "Richmond Hill ON", "milton": "Milton ON", "ajax": "Ajax ON", "whitby": "Whitby ON",
     "vaughan": "Vaughan ON", "niagarafalls": "Niagara Falls ON", "mississauga": "Mississauga ON",
     "saintjohn": "Saint John NB", "stjohns": "St. John's NL",
+    "winnipeg": "Winnipeg MB", "surrey": "Surrey BC", "cbe": "Calgary AB", "epsb": "Edmonton AB",
 }
+BUILDINGS_ONLY = {"epsb", "cbe"}     # school boards whose job location is a school or building in their own city
 REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"), "AB"),
             **dict.fromkeys(("halton", "hydroone", "utoronto", "uoguelph"), "ON"),
-            "mcgill": "QC", "ubc": "BC"}
+            "mcgill": "QC", "ubc": "BC", "metrovancouver": "BC"}
 
 
 def key(s):
@@ -144,6 +146,10 @@ def resolve(source, location, description, url="", title=""):
                         "Penfield 740", "Stewart Biology Bldg", "McLennan Library", "Brown Student Serv.",
                         "McGill College 2001", "Day, Chancellor,Hall", "Macdonald Eng. Bldg.", "JGH - Jewish General Hosp."}:
             return {"QC": ["Montréal"]}, False
+    if source in BUILDINGS_ONLY:
+        # the location is a school or building name ("Bannerman", "Highfield Building"), and some school names are
+        # also neighbourhoods or hamlets elsewhere: these employers work in one city only
+        return {hint: [local[:-3]]}, False
     if source == "nait" and re.search(r"\b(?:Main|Patricia|Souch) Campus\b", location):
         add("Edmonton, AB")
     add(location)
