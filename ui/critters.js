@@ -177,7 +177,8 @@
     go(at, o = {}) {
       this.arrive(false);
       return new Promise(resolve => {
-        this.goal = { at, resolve, pace: o.speed || "errand", lift: o.lift, reach: o.reach, jump: o.lift != null, lost: 0 };
+        this.goal = { at, resolve, pace: o.speed || "errand", lift: o.lift, reach: o.reach, quick: o.quick,
+                      jump: o.lift != null, lost: 0 };
         crew.start();
       });
     }
@@ -199,13 +200,14 @@
       if (t) this.launch(at, lift, { x: this.x, y: t.y });
     }
     // Take off on a ballistic arc that lands on `t`: high enough to clear the way, quick enough to look athletic.
-    launch(at, lift, t) {
+    // `most`: the longest the flight may take (a quick errand bounds there in one snappy leap, under stronger gravity)
+    launch(at, lift, t, most = .82) {
       const m = this.m, k = this.k, x0 = this.x, y0 = this.y, dx = t.x - x0;
       const rise = lift ?? (16 * k + Math.abs(dx) * m.arc + Math.abs(t.y - y0) * .06);
       const high = Math.max(y0, t.y) + 8 * k;              // the arc tops out below the top of the screen
       const top = clamp(Math.max(y0, t.y) + rise, high, Math.max(high, floorTop() - 54 * k));
       let G = m.gravity;
-      const T = Math.sqrt(2 * (top - y0) / G) + Math.sqrt(2 * (top - t.y) / G), dur = clamp(T, .26, .82);
+      const T = Math.sqrt(2 * (top - y0) / G) + Math.sqrt(2 * (top - t.y) / G), dur = clamp(T, .26, most);
       G *= (T / dur) ** 2;
       this.vy = Math.sqrt(2 * G * (top - y0)); this.vx = dx / dur;
       this.flight = { at, g: G, y0, t: 0, T: dur };
@@ -260,7 +262,8 @@
           }
         } else if (!this.perch && adx > (g.reach ?? m.reach) * k) { want = sign(dx) * this.cruise(g.pace, adx); steer = true; }
         else if (!this.prep) {                         // gather itself, then jump: a beat when running, longer from a stand
-          this.prep = { at: g.at, lift: g.lift, left: (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
+          this.prep = { at: g.at, lift: g.lift, most: g.quick,
+                        left: g.quick ? .06 : (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
         }
       }
       if (this.prep) {
@@ -268,7 +271,7 @@
         this.vx *= Math.exp(-h * 6);
         if ((p.left -= h) <= 0) {
           this.prep = null;
-          if (this.goal && this.goal.at === p.at && this.gv) this.launch(p.at, p.lift, this.gv);
+          if (this.goal && this.goal.at === p.at && this.gv) this.launch(p.at, p.lift, this.gv, p.most);
         }
       } else {
         let a = steer ? clamp((want - this.vx) * 12, -m.accel * k, m.accel * k) : -this.vx * 10;
@@ -750,12 +753,14 @@
 
   // ---------- what they do for you ----------
   const element = t => typeof t === "function" ? t() : t;
-  async function tap(c, target, rel) {     // bound up onto it and press it with a paw
-    if (!await c.go(spot(target, rel))) return false;
+  // bound up onto it and press it with a paw; `contact` runs the moment the paw comes down
+  async function tap(c, target, rel, contact, how) {
+    if (!await c.go(spot(target, rel), how)) return false;
     const done = c.act("tap", 380);
     await wait(still.matches ? 0 : 150);
     ripple(c.x, floorTop() - c.y);
     bump(element(target));
+    contact?.();
     await done;
     return true;
   }
@@ -776,31 +781,14 @@
     const t = e.target.closest("button, a, select, input, summary");
     if (!t || t.closest("dialog")) return;
     const at = e.clientX || e.clientY ? e.clientX : null;
-    if (t.matches(".star")) t.dataset.was = t.getAttribute("aria-pressed");
     setTimeout(() => react(t, at), 0);      // after the board has done its part, so its new state can be read
   }, true);
 
   function react(t, at) {
     const rel = el => at == null ? null : at - el.getBoundingClientRect().left;
     if (t.matches(".star")) {
-      // The list may be redrawn once the star is saved, so the button tapped is found again by its job key: the one
-      // on screen (a phone keeps the hidden list's copy of an open posting's star). Turned on, the beaver hauls it
-      // up to Starred; turned off, it gives the star a pat (or, if it is gone from the Starred page, a nod).
-      const key = t.dataset.key, was = t.dataset.was, label = titleNear(t);
-      const live = () => (t.isConnected && t.getClientRects().length ? t : null)
-        || [...document.querySelectorAll(".star")].find(b => b.dataset.key === key && b.getClientRects().length);
-      const started = Date.now();
-      const settle = () => {
-        const now = (live() || t).getAttribute("aria-pressed");
-        if (now !== was || Date.now() - started > 900) {
-          beaver.do(async () => {
-            if (now === "true" && was !== "true") return carry(beaver, live, document.getElementById("library"), "★ " + label);
-            if (live()) return tap(beaver, live);
-            await beaver.act("nod", 520);
-          });
-        } else setTimeout(settle, 120);
-      };
-      return settle();
+      if (performance.now() - starAsked < 400) return;     // the board asked for this one (below)
+      return beaver.do(() => tap(beaver, t));            // signed out: the sign-in comes up, the beaver pats the star
     }
     if (t.matches("a.row")) {
       const pane = document.getElementById("pane");
@@ -821,6 +809,32 @@
     if (t.matches("input[type=search], input[type=text]")) return;          // typing is handled below
     fox.do(() => tap(fox, t, rel(t)));
   }
+  // A star the visitor taps (the board's "jobstar"): the beaver hurries over and presses it, and the star turns on (or
+  // off) under its paw; a star turned on is then hauled up to Starred. The board holds the star's look meanwhile, for
+  // as long as `wait` says; if the beaver does not take the job, the star changes at once.
+  let starAsked = 0;
+  document.addEventListener("jobstar", e => {
+    const ask = e.detail, key = ask.key, label = "★ " + ask.title;
+    starAsked = performance.now();
+    if (ask.cancel) return;                  // tapped again before the paw came down: the trip under way just ends in a pat
+    if (!helpersOn() || booting || still.matches || !visible(ask.button)) return;
+    // the list may be redrawn meanwhile, so the button is found again by its job key: the one on screen
+    const live = () => (ask.button.isConnected && ask.button.getClientRects().length ? ask.button : null)
+      || [...document.querySelectorAll(".star")].find(b => b.dataset.key === key && b.getClientRects().length);
+    const library = document.getElementById("library");
+    if (beaver.pending) {                    // busy with another errand: the star changes now, the beaver catches up
+      return beaver.do(() => ask.on ? carry(beaver, live, library, label) : tap(beaver, live));
+    }
+    ask.wait = 1300;
+    beaver.do(async () => {
+      // one quick bound from wherever it is, straight onto the star: the flight is shorter the closer the star
+      const r = live()?.getBoundingClientRect(), far = r ? Math.hypot(r.left - beaver.x, floorTop() - r.top - beaver.y) : 0;
+      const how = { reach: 4000, quick: clamp(.34 + far / 2600, .34, .6) };
+      if (!await tap(beaver, live, null, () => ask.show(live()), how)) return ask.show();
+      if (ask.on && ask.isOn()) await carry(beaver, live, library, label);
+    });
+  });
+
   let typingT;
   document.addEventListener("input", e => {
     if (!helpersOn() || booting || still.matches || !e.target.matches("#q")) return;
