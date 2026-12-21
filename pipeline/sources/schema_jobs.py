@@ -11,6 +11,8 @@ How it works:
     {"id": "example", "company": "Example Org", "adapter": "schema_jobs", "url": "https://careers.example.org/",
      "sitemap_url": "https://careers.example.org/sitemap.xml", "job_path": "/job/", "enabled": true}
 
+Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable" (with "refresh_hours", see below).
+
 No HTTP happens in the parsing functions, only in fetch_source."""
 import hashlib
 import json
@@ -31,6 +33,14 @@ MAX_CHARS = 60_000
 SKIP_WORDS = ("/apply", "login", "signin", "jobcart", "chatbot")
 LD_RE = re.compile(r"<script[^>]+type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
 HREF_RE = re.compile(r"<a\b[^>]*\bhref\s*=\s*[\"']([^\"'#]+)[\"']", re.I)
+
+
+def _hours_since(iso, now_iso) -> float:
+    from datetime import datetime
+    try:
+        return (datetime.fromisoformat(now_iso) - datetime.fromisoformat(iso)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return float("inf")
 
 
 class ParseError(Exception):
@@ -245,10 +255,15 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("parse_failed", f"{e}. {kept_msg}")
     if not entries:
         return RunResult("no_postings_found", "No job pages were found. Not treating that as 'all closed'. " + kept_msg)
-    if len(entries) > MAX_JOBS:
-        return RunResult("parse_failed", f"{len(entries)} job pages found, more than the safety limit of {MAX_JOBS}: "
+    max_jobs = int(source.get("max_jobs", MAX_JOBS))
+    if len(entries) > max_jobs:
+        return RunResult("parse_failed", f"{len(entries)} job pages found, more than the safety limit of {max_jobs}: "
                                          f'"job_path" may match more than job pages. Nothing was changed. {kept_msg}')
     now, records, fetched_n = utcnow(), {}, 0
+    # Some sitemaps (Walmart Canada's) give every job the time the sitemap was made, so their times say nothing about a
+    # job changing: "sitemap_lastmod_unreliable" reads a job page again only after refresh_hours instead.
+    stamp_all = bool(source.get("sitemap_lastmod_unreliable"))
+    refresh = float(source.get("refresh_hours", 24))
     listed = {u for u, _ in entries}
     for url, lastmod in entries[:limit] if limit else entries:
         prior = old.get(url, {})
@@ -263,7 +278,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         }
         unchanged = prior.get("structured") and not prior.get("retrieval_error") and \
             (lastmod is None and source.get("sitemap_url") is None and prior.get("document_fetched_at", "")[:10] == now[:10]
-             or (lastmod is not None and prior.get("sitemap_lastmod") == lastmod))
+             or (lastmod is not None and prior.get("sitemap_lastmod") == lastmod)
+             or (stamp_all and _hours_since(prior.get("document_fetched_at"), now) < refresh))
         if not unchanged:
             page = None
             try:

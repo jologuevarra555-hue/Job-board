@@ -819,7 +819,7 @@
       "found_on": "https://www.parklandcounty.com/county-government/careers/",
       "enabled": true,
       "default_location": "Parkland County, AB",
-      "refresh_hours": 24
+      "refresh_hours": 168
     },
     {
       "id": "iqaluit",
@@ -830,7 +830,7 @@
       "found_on": "https://iqaluit.ca/careers/hiring-process",
       "enabled": true,
       "default_location": "Iqaluit, NU",
-      "refresh_hours": 24
+      "refresh_hours": 168
     },
     {
       "id": "reddeer",
@@ -844,7 +844,7 @@
       "found_on": "https://www.reddeer.ca/careers/",
       "enabled": true,
       "default_location": "Red Deer, AB",
-      "refresh_hours": 24
+      "refresh_hours": 168
     },
     {
       "id": "fredericton",
@@ -858,7 +858,7 @@
       "found_on": "https://www.fredericton.ca/city-government/careers",
       "enabled": true,
       "default_location": "Fredericton, NB",
-      "refresh_hours": 24
+      "refresh_hours": 168
     },
     {
       "id": "cnrl",
@@ -871,7 +871,7 @@
       "official_domain": "cnrl.com",
       "found_on": "https://www.cnrl.com/careers/careers-with-canadian-natural/",
       "enabled": true,
-      "refresh_hours": 72
+      "refresh_hours": 168
     },
     {
       "id": "telus",
@@ -929,6 +929,56 @@
       "slow": true,
       "crawl_delay": 5,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
+    },
+    {
+      "id": "rbc",
+      "company": "RBC",
+      "adapter": "phenom",
+      "url": "https://jobs.rbc.com/ca/en",
+      "sitemap_url": "https://jobs.rbc.com/ca/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "RBC also lists US, UK, Asian and other jobs; only jobs with a location in Canada are shown (2026-12-21).",
+      "official_domain": "rbc.com",
+      "found_on": "https://jobs.rbc.com/ca/en/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "aircanada",
+      "company": "Air Canada",
+      "adapter": "phenom",
+      "url": "https://careers.aircanada.com/ca/en",
+      "sitemap_url": "https://careers.aircanada.com/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "Air Canada also hires abroad; only jobs with a location in Canada are shown (2026-12-21).",
+      "official_domain": "aircanada.com",
+      "found_on": "https://careers.aircanada.com/ca/en",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "walmartcanada",
+      "company": "Walmart Canada",
+      "adapter": "schema_jobs",
+      "url": "https://careers.walmart.ca/",
+      "sitemap_url": "https://careers.walmart.ca/sitemap.xml",
+      "job_path": "/job/",
+      "max_jobs": 1500,
+      "sitemap_lastmod_unreliable": true,
+      "refresh_hours": 168,
+      "official_domain": "walmartcanada.ca",
+      "also_official": [
+        "walmart.ca"
+      ],
+      "also_official_note": "walmartcanada.ca/careers redirects to careers.walmart.ca (walmart.ca is Walmart Canada's own store site), checked 2026-12-21.",
+      "found_on": "https://www.walmartcanada.ca/careers",
+      "enabled": true
     }
   ]
 }
