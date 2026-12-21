@@ -1,4 +1,4 @@
-"""The published site (scripts/build_site.py): the job board, every open job with its posting text, as board.json."""
+"""The published site (scripts/build_site.py): the job board, every open job as board.json, its posting text in text/."""
 import json
 import shutil
 import tempfile
@@ -53,7 +53,9 @@ class PublishedSite(unittest.TestCase):
             self.assertFalse((self.out / gone).exists(), gone)
         # Statistics Canada's figures are published only once the job collection has saved them
         labour = ["labour.json"] if (self.mod.ROOT / "data" / "labour.json").is_file() else []
-        self.assertEqual(sorted(p.name for p in self.out.rglob("*.json")), sorted(["board.json", "health.json"] + labour))
+        self.assertEqual(sorted(p.name for p in self.out.glob("*.json")), sorted(["board.json", "health.json"] + labour))
+        self.assertEqual(sorted(p.name for p in (self.out / "text").glob("*.json")),
+                         [f"{n:02d}.json" for n in range(self.mod.TEXT_PARTS)])
         for page in ("index.html", "list.html"):
             s = (self.out / page).read_text()
             self.assertIn("Content-Security-Policy", s)
@@ -79,6 +81,27 @@ class PublishedSite(unittest.TestCase):
             self.assertFalse({"tier", "essential", "relevance"} & set(j), j["key"])
         self.assertGreater(got["with_text"], 0)
         self.assertEqual(sum(s["count"] for s in got["sources"]), got["count"])
+
+    def test_posting_text_is_published_apart_from_the_list(self):
+        """board.json stays small: each job names the part of text/ that holds its posting text, which is all there."""
+        got = json.loads((self.out / "board.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(got["text"]), self.mod.TEXT_PARTS)
+        for n, url in enumerate(got["text"]):
+            self.assertRegex(url, rf"^text/{n:02d}\.json\?v=[0-9a-f]{{12}}$")
+        parts = [json.loads((self.out / "text" / f"{n:02d}.json").read_text(encoding="utf-8")) for n in range(self.mod.TEXT_PARTS)]
+        original = {j["key"]: j for j in self.data["jobs"]}
+        for j in got["jobs"]:
+            self.assertNotIn("description", j)
+            text = original[j["key"]].get("description")
+            if text:
+                self.assertEqual(parts[j["part"]][j["key"]], text)
+            else:
+                self.assertNotIn("part", j)
+        self.assertEqual(sum(map(len, parts)), got["with_text"])
+        # a job keeps its part from one build to the next, so unchanged parts keep their address
+        (self.tmp / "again").mkdir(exist_ok=True)
+        again = self.mod.split_text(self.data, self.tmp / "again")
+        self.assertEqual(again["text"], got["text"])
 
 
 if __name__ == "__main__":

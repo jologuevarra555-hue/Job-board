@@ -181,6 +181,15 @@ h1 em { color: var(--accent); }
 .text ul { padding-left: 22px; }
 .text li { margin: 5px 0; }
 .text li::marker { color: var(--accent); }
+/* the posting text while its part of the board is still arriving (board.js loadText) */
+.text-loading { display: grid; gap: 12px; padding: 6px 0 18px; }
+.text-loading i { display: block; height: 12px; border-radius: 6px; width: 100%;
+  background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 40%, transparent) 50%, var(--line) 75%) 0 0 / 300% 100%;
+  animation: text-shimmer 1.3s linear infinite; }
+.text-loading i:nth-of-type(2) { width: 92%; } .text-loading i:nth-of-type(3) { width: 96%; } .text-loading i:nth-of-type(4) { width: 64%; }
+@keyframes text-shimmer { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .text-loading i { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .notice { padding: 16px; border-radius: 12px; background: var(--bg); }
 .check { color: var(--soon); background: var(--warm); margin-top: 16px; }
 .empty { text-align: center; padding: 80px 24px; }

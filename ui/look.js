@@ -3,6 +3,9 @@
 // ?look=new (remembered on this device; ?look=classic switches back).
 (() => {
   "use strict";
+  // Start downloading the jobs now, while the rest of the page is still loading; board.js picks the download up.
+  const board = document.documentElement.dataset.board;
+  if (board) window.jobsDownload = fetch(board, { cache: "no-cache" });
   const NEW_LOOK = true;
   let pick = null;
   try {
