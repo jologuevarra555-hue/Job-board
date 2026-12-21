@@ -165,13 +165,19 @@
     set face(f) { if (f !== this._face && this.crouch) this.crouch.kick(.9); this._face = f; }
     get face() { return this._face; }
     wag(v) { this.wagging = Math.max(this.wagging, v); }
-    speed(name) { const m = this.m; return { walk: m.walk, play: m.play, chase: m.play * 1.18, run: m.run }[name] * this.k; }
+    speed(name) { const m = this.m; return { walk: m.walk, play: m.play, chase: m.play * 1.18, run: m.run, errand: m.run }[name] * this.k; }
+    // On an errand for the visitor they hurry over long distances, so even a trip across a wide screen takes about a
+    // second; at play they keep their own pace.
+    cruise(pace, adx) {
+      const v = this.speed(pace);
+      return pace === "errand" ? clamp(adx / 1.05, v, v * (this.kind === "fox" ? 1.7 : 2.1)) : v;
+    }
 
     // Head for a place; resolves true on arrival, false if it went away or another errand took over.
     go(at, o = {}) {
       this.arrive(false);
       return new Promise(resolve => {
-        this.goal = { at, resolve, pace: o.speed || "run", lift: o.lift, reach: o.reach, jump: o.lift != null, lost: 0 };
+        this.goal = { at, resolve, pace: o.speed || "errand", lift: o.lift, reach: o.reach, jump: o.lift != null, lost: 0 };
         crew.start();
       });
     }
@@ -249,10 +255,10 @@
         if (same) {
           if (adx < 5 * k && Math.abs(this.vx) < 45 * k) this.arrive(true);
           else {                                       // arrive: cruise, brake in time, ease onto the spot
-            want = sign(dx) * Math.min(this.speed(g.pace), Math.sqrt(2 * m.accel * k * .6 * adx), adx * 5);
+            want = sign(dx) * Math.min(this.cruise(g.pace, adx), Math.sqrt(2 * m.accel * k * .6 * adx), adx * 5);
             steer = true; near = adx < 16 * k;
           }
-        } else if (!this.perch && Math.abs(dx) > (g.reach ?? m.reach) * k) { want = sign(dx) * this.speed(g.pace); steer = true; }
+        } else if (!this.perch && adx > (g.reach ?? m.reach) * k) { want = sign(dx) * this.cruise(g.pace, adx); steer = true; }
         else if (!this.prep) {                         // gather itself, then jump: a beat when running, longer from a stand
           this.prep = { at: g.at, lift: g.lift, left: (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
         }
@@ -774,16 +780,21 @@
   function react(t, at) {
     const rel = el => at == null ? null : at - el.getBoundingClientRect().left;
     if (t.matches(".star")) {
-      // The star may change a moment later (after the account saves it), and the list may be redrawn,
-      // so look for the button again by its job key and carry only once it really turned on.
+      // The list may be redrawn once the star is saved, so the button tapped is found again by its job key: the one
+      // on screen (a phone keeps the hidden list's copy of an open posting's star). Turned on, the beaver hauls it
+      // up to Starred; turned off, it gives the star a pat (or, if it is gone from the Starred page, a nod).
       const key = t.dataset.key, was = t.dataset.was, label = titleNear(t);
-      const live = () => [...document.querySelectorAll(".star")].find(b => b.dataset.key === key) || t;
+      const live = () => (t.isConnected && t.getClientRects().length ? t : null)
+        || [...document.querySelectorAll(".star")].find(b => b.dataset.key === key && b.getClientRects().length);
       const started = Date.now();
       const settle = () => {
-        const now = live().getAttribute("aria-pressed");
+        const now = (live() || t).getAttribute("aria-pressed");
         if (now !== was || Date.now() - started > 900) {
-          beaver.do(() => now === "true" && was !== "true"
-            ? carry(beaver, live, document.getElementById("library"), "★ " + label) : tap(beaver, live));
+          beaver.do(async () => {
+            if (now === "true" && was !== "true") return carry(beaver, live, document.getElementById("library"), "★ " + label);
+            if (live()) return tap(beaver, live);
+            await beaver.act("nod", 520);
+          });
         } else setTimeout(settle, 120);
       };
       return settle();

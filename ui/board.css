@@ -127,6 +127,18 @@ h1 em { color: var(--accent); }
 .star .icon { width: 22px; height: 22px; }
 .star[aria-pressed=true] { color: light-dark(#98610b, #ffd889); }
 .star[aria-pressed=true] .icon { fill: #ffc656; }
+.star .icon { transition: fill .18s, color .18s; }
+/* the burst around a star as it turns on (board.js pop) */
+.star { position: relative; }
+.star-burst { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.star-burst::before, .star-burst::after { content: ""; position: absolute; border-radius: 50%; }
+.star-burst::before { inset: 4px; border: 2px solid #ffc656; animation: star-ring .5s cubic-bezier(.2, .8, .2, 1) forwards; }
+.star-burst::after { left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px;
+  box-shadow: 0 -21px #ffc656, 18px -11px #ff9f43, 18px 11px #ffc656, 0 21px #ff9f43, -18px 11px #ffc656, -18px -11px #ff9f43,
+    9px -19px #ffe3a3, 20px 0 #ffe3a3, 9px 19px #ffe3a3, -9px 19px #ffe3a3, -20px 0 #ffe3a3, -9px -19px #ffe3a3;
+  animation: star-sparks .6s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes star-ring { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.45); opacity: 0; border-width: .5px; } }
+@keyframes star-sparks { from { transform: scale(.25) rotate(0); opacity: 1; } 60% { opacity: 1; } to { transform: scale(1.2) rotate(18deg); opacity: 0; } }
 .meta, .pay, .cl, .uncertain, .notext { font-size: 14px; color: var(--muted); line-height: 1.4; }
 .meta { flex-wrap: wrap; gap: 8px 16px; }
 .meta span, .pay, .cl { gap: 6px; }
@@ -351,10 +363,6 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 @media(max-width:859px){.dark .hero::before{mask-image:linear-gradient(transparent,#000 34%)}}
 
 #lensTitle{font:500 26px fraunces,Georgia,serif;letter-spacing:-.025em}
-@media(prefers-reduced-motion:no-preference){
-  .star[aria-pressed=true] svg{animation:save-star .32s ease-out}
-  @keyframes save-star{50%{transform:scale(1.18) rotate(10deg)}}
-}
 
 #preferences { width: min(408px, 94vw); padding: 18px 24px 24px; }
 #prefsTitle { font: 500 28px fraunces, Georgia, serif; letter-spacing: -.03em; }
