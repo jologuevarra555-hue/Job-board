@@ -28,6 +28,7 @@ LOCAL = {
     "regina": "Regina SK", "laurier": "Waterloo ON", "cambridge": "Cambridge ON", "peterborough": "Peterborough ON",
     "hamilton": "Hamilton ON", "markham": "Markham ON", "moncton": "Moncton NB",
     "usask": "Saskatoon SK",
+    "halifax": "Halifax NS",
     "vancouver": "Vancouver BC", "burnaby": "Burnaby BC", "delta": "Delta BC", "newwestminster": "New Westminster BC",
     "sfu": "Burnaby BC", "oakville": "Oakville ON", "stcatharines": "St. Catharines ON", "burlington": "Burlington ON",
     "leduc": "Leduc AB", "ecsd": "Edmonton AB", "sait": "Calgary AB", "richmond": "Richmond BC",

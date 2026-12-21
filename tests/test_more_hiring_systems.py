@@ -181,3 +181,37 @@ class AdpWorkforceNow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CovenantOnAhsPlatform(unittest.TestCase):
+    """Covenant Health's careers site is the AHS platform on its own host; /jobs/search makes a fresh search address."""
+
+    def test_links_on_each_host(self):
+        from pipeline.sources import ahs_careers
+        cov = "https://careers.covenanthealth.ca/jobs/search/1"
+        self.assertEqual(ahs_careers.job_link("https://careers.covenanthealth.ca/jobs/chaplain-609871", cov),
+                         ("https://careers.covenanthealth.ca/jobs/chaplain-609871", "609871"))
+        self.assertIsNone(ahs_careers.job_link("https://careers.albertahealthservices.ca/jobs/x-1", cov))
+        self.assertIsNone(ahs_careers.job_link("https://example.com/jobs/x-1", "https://example.com/jobs/search/1"))
+
+    def test_follows_the_fresh_search_address(self):
+        from pipeline.sources import ahs_careers
+        row = ('<div class="job_list_row"><a class="job_link" href="https://careers.covenanthealth.ca/jobs/{s}-{n}">'
+               '{s}</a><span class="location">Covenant Zone, Camrose, St. Mary\'s Hospital</span></div>')
+        page = ('<div id="job_results_list_hldr"><span class="total_results">2</span>{}</div>')
+        asked = []
+
+        def get(url, **kw):
+            asked.append(url)
+            if url.endswith("/jobs/search"):
+                body, final = page.format(row.format(s="chaplain", n=6098)), "https://careers.covenanthealth.ca/jobs/search/77"
+            elif url.endswith("/jobs/search/77/page2"):
+                body, final = page.format(row.format(s="cook", n=6099)), url
+            else:
+                body, final = "<html><h1>Job</h1></html>", url
+            return Fetched(url, final, 200, "text/html", body.encode(), "sha", "2026-12-21T00:00:00+00:00")
+        src = {"id": "covenant", "company": "Covenant Health", "url": "https://careers.covenanthealth.ca/jobs/search"}
+        with tempfile.TemporaryDirectory() as tmp:
+            r = ahs_careers.fetch_source(src, tmp, fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertIn("https://careers.covenanthealth.ca/jobs/search/77/page2", asked)

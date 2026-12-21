@@ -61,6 +61,8 @@ what is still open, so a new chat can pick up without the old conversation.
 | Cambridge, Peterborough | `sf_classic_links`: the list on the city's own careers page (Cambridge's table also gives posted and closing dates). Each job links to an older SuccessFactors page on career17.sapsf.com, whose robots.txt forbids all reading, so those pages are never opened and the board shows no posting text | added 2026-12-21: 21 and 6 jobs |
 | Hamilton, EPCOR, National Bank, Markham, Moncton | `bamboohr` (public /careers/list and /careers/<id>/detail data), `jobvite` (jobs.jobvite.com/<company>/jobs and job pages with schema.org data; US jobs left out), `avature` (emplois.bnc.ca SearchJobs pages, 20 a page, and JobDetail pages; US jobs left out), `adp_wfn` (ADP Workforce Now's public job-requisitions data; job link = careers page + &jobId=<itemID>) | added 2026-12-21: 27, 11 of 14 (3 in the US), 330 of 334 (4 in the US), 34 and 6 jobs |
 | University of Saskatchewan | `cornerstone`: the list (usask.csod.com careersite 14, 25 a page) is read with the browser, pressing the page's own Next Page button; job pages are opened in the same visit, 10 seconds apart (robots.txt Crawl-delay) | added 2026-12-21: 74 jobs. Union (CUPE 1975) postings that need a sign-in are not read. |
+| Covenant Health | `ahs_careers` (careers.covenanthealth.ca is the AHS careers platform; the reader takes job links on the source's own host and follows /jobs/search to the fresh search address it makes) with `browser_identity` (the site refuses the honest robot name; owner's decision 2026-12-21, as for AHS) | added 2026-12-21: 182 jobs |
+| Halifax Regional Municipality | `brassring` (sjobs.brassring.com partnerid 25749 siteid 5764; one browser visit: the site's own "Job Opportunities" button is pressed once to show the full list instead of 10 featured jobs, owner's decision 2026-12-21 (`press_first` in sources.json); job pages read in the same visit) | added 2026-12-21: 27 jobs |
 | Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet | `dayforce`: the list page is read with a real browser (`pipeline/browser.py`, owner's choice 2026-12-21: Playwright driving the Google Chrome GitHub's runner already has; `playwright` in requirements.txt, no workflow change), job pages as plain HTML (__NEXT_DATA__ "jobs") | added 2026-12-21: 6, 7, 7, 2, 7 and 25 jobs, all in Canada. One lane ("dayforce"), one browser at a time. The list's own data needs the page's CSRF token, so it is never called directly. |
 | SFU, Oakville, Burnaby, Delta, New Westminster, St. Catharines, Edmonton Catholic Schools | `taleo_business` (Taleo Business Edition, tre.tbe.taleo.net: plain HTML list, ten jobs at a time through the page's own "next" link with guest cookies; job pages carry schema.org data). One lane. | added 2026-12-21: 26, 47, 32, 14, 4, 12 and 3 jobs, all with full text |
 | City of Vancouver, Region of Waterloo | `sf_rmk` | added 2026-12-21: 18 and 27 jobs |
@@ -120,12 +122,6 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
     Westminster and Lethbridge were their police boards, not the cities'.)
   - City of North Vancouver and Dalhousie (PeopleAdmin): robots.txt allows only named robots (Google, LinkedIn, ...),
     "Disallow: /" for everyone else.
-  - Halifax (BrassRing, sjobs.brassring.com partnerid 25749 siteid 5764): the home page shows 10 featured jobs; the full
-    list appears only after pressing the site's Search button, which browser.py's rules do not allow (scroll and "next
-    page" only). Owner decision.
-  - Covenant Health (Taleo link now redirects to careers.covenanthealth.ca, the same careers platform as AHS, so
-    `ahs_careers` fits): the site answers the collector's honest robot name with HTTP 403, as AHS's does. AHS is read
-    with an ordinary browser's name by the owner's decision of 2026-12-15; Covenant waits for the owner's decision.
 - **Careers page found but system not recognised, and not found from the home page (94 together):** looked up again
   2026-12-21 with the improved finder ("start" pages in candidates.json; it now reports the outside sites a careers page
   links to). Added: see the table above. Not readable (2026-12-21), so do not try again without a change on their side:
