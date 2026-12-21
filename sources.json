@@ -1173,6 +1173,67 @@
       "refresh_hours": 168
     },
     {
+      "id": "hamilton",
+      "company": "City of Hamilton",
+      "adapter": "bamboohr",
+      "url": "https://cityofhamilton.bamboohr.com/careers",
+      "official_domain": "hamilton.ca",
+      "found_on": "https://www.hamilton.ca/city-council/jobs-city",
+      "enabled": true,
+      "default_location": "Hamilton, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "epcor",
+      "company": "EPCOR",
+      "adapter": "jobvite",
+      "url": "https://jobs.jobvite.com/epcor/jobs",
+      "official_domain": "epcor.com",
+      "found_on": "https://www.epcor.com/ca/en/careers/jobs/search-jobs.html",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "nationalbank",
+      "company": "National Bank of Canada",
+      "adapter": "avature",
+      "url": "https://emplois.bnc.ca/en_CA/careers/SearchJobs",
+      "official_domain": "nbc.ca",
+      "also_official": [
+        "bnc.ca"
+      ],
+      "found_on": "https://emplois.bnc.ca/fr_CA/careers",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "markham",
+      "company": "City of Markham",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=04bf51f8-d2dd-4641-ba92-183522f6e8b3&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "04bf51f8-d2dd-4641-ba92-183522f6e8b3",
+      "ccId": "19000101_000001",
+      "official_domain": "markham.ca",
+      "found_on": "https://www.markham.ca/about-the-city-of-markham/employment",
+      "enabled": true,
+      "default_location": "Markham, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "moncton",
+      "company": "City of Moncton",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7836d2df-b45c-4ac5-8738-9f54f2dc8d87&ccId=19000101_000001&lang=en_CA",
+      "cid": "7836d2df-b45c-4ac5-8738-9f54f2dc8d87",
+      "ccId": "19000101_000001",
+      "official_domain": "moncton.ca",
+      "found_on": "https://www.moncton.ca/en/careers",
+      "enabled": true,
+      "default_location": "Moncton, NB",
+      "refresh_hours": 168
+    },
+    {
       "id": "cochrane",
       "company": "Town of Cochrane",
       "adapter": "dayforce",

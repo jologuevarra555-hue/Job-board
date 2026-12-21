@@ -59,6 +59,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | McMaster University (staff `mcmaster`, faculty `mcmasterfaculty`) | `peoplesoft_classic`: one browser visit (`browser.visit()`) reads the careers.mcmaster.ca portal list inside its `TargetContent` frame, presses the page's own "next" button (25 jobs a page), then opens each job page on hrprd.mcmaster.ca in the same visit (opened on their own they ask to sign in) | added 2026-12-21: 37 staff and 65 faculty jobs, all read. A job's hrprd address is only its key; "Open on employer site" goes to the list (`posting_url`), because visitors cannot open a job page directly. Jobs at the Ron Joyce Centre (Burlington) are placed in Hamilton. |
 | Regina, Canada Life, Wilfrid Laurier University | `sf_rmk` (their newer SuccessFactors sites jobs.regina.ca, jobs.canadalife.com, careers.wlu.ca; the finder had matched older sign-in links) | added 2026-12-21: about 15, 71 and 17 jobs |
 | Cambridge, Peterborough | `sf_classic_links`: the list on the city's own careers page (Cambridge's table also gives posted and closing dates). Each job links to an older SuccessFactors page on career17.sapsf.com, whose robots.txt forbids all reading, so those pages are never opened and the board shows no posting text | added 2026-12-21: 21 and 6 jobs |
+| Hamilton, EPCOR, National Bank, Markham, Moncton | `bamboohr` (public /careers/list and /careers/<id>/detail data), `jobvite` (jobs.jobvite.com/<company>/jobs and job pages with schema.org data; US jobs left out), `avature` (emplois.bnc.ca SearchJobs pages, 20 a page, and JobDetail pages; US jobs left out), `adp_wfn` (ADP Workforce Now's public job-requisitions data; job link = careers page + &jobId=<itemID>) | added 2026-12-21: 27, 11 of 14 (3 in the US), 330 of 334 (4 in the US), 34 and 6 jobs |
 | Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet | `dayforce`: the list page is read with a real browser (`pipeline/browser.py`, owner's choice 2026-12-21: Playwright driving the Google Chrome GitHub's runner already has; `playwright` in requirements.txt, no workflow change), job pages as plain HTML (__NEXT_DATA__ "jobs") | added 2026-12-21: 6, 7, 7, 2, 7 and 25 jobs, all in Canada. One lane ("dayforce"), one browser at a time. The list's own data needs the page's CSRF token, so it is never called directly. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
@@ -108,10 +109,20 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   UKG (3): Chatham-Kent, Lacombe, Servus. Not readable (2026-12-21): recruiting.ultipro.ca's robots.txt allows the
   /JobBoard/ pages but forbids */JobBoardView, the service that fills in the job list (the page itself holds no jobs;
   a browser would call the same forbidden service), and the employers' own pages only link to the board.
-  BambooHR: Hamilton (the finder also matched New Westminster's and Lethbridge's police boards, not the cities').
-  Jobvite: EPCOR, Home Hardware (Penticton's match was Dynacare's board, wrong). ADP: Markham, Moncton.
-  PeopleAdmin: City of North Vancouver, Dalhousie. Avature: National Bank (`emplois.bnc.ca`, official domain nbc.ca).
-  One each: Halifax (BrassRing), Covenant Health (Taleo), U of Saskatchewan (Cornerstone).
+  BambooHR, Jobvite, ADP and Avature: done 2026-12-21 (Hamilton, EPCOR, Markham, Moncton, National Bank), see the table
+  above. Not added (2026-12-21):
+  - Home Hardware: its Jobvite board (jobs.jobvite.com/homehardware) sends visitors to homehardware.ca, which is behind a
+    Cloudflare robot check. (Penticton's Jobvite match was Dynacare's board, wrong; the BambooHR matches for New
+    Westminster and Lethbridge were their police boards, not the cities'.)
+  - City of North Vancouver and Dalhousie (PeopleAdmin): robots.txt allows only named robots (Google, LinkedIn, ...),
+    "Disallow: /" for everyone else.
+  - Halifax (BrassRing, sjobs.brassring.com partnerid 25749 siteid 5764): the home page shows 10 featured jobs; the full
+    list appears only after pressing the site's Search button, which browser.py's rules do not allow (scroll and "next
+    page" only). Owner decision.
+  - Covenant Health (Taleo): albertahs.taleo.net/careersection/covenant_external_profile now redirects to
+    careers.covenanthealth.ca, a host this chat's network did not allow yet.
+  - U of Saskatchewan (Cornerstone, usask.csod.com careersite 14): the list is filled in from uk.api.csod.com, a host this
+    chat's network did not allow yet; robots.txt allows reading with Crawl-delay 10.
 - **Careers page found, hiring system not recognised (73):** each needs a look (some are plain pages the generic
   schema.org reader may read; several university matches are student career-services pages, not staff jobs).
 - **Not found from the home page (21):** Vancouver, Kelowna, Langley, North Vancouver District, Laval, Gatineau,
