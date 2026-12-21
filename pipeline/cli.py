@@ -283,4 +283,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from . import scrapling_fetch
+    scrapling_fetch.turn_on_backup()       # every site gets the free Scrapling backup (never in tests)
     sys.exit(main())
