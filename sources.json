@@ -1607,16 +1607,16 @@
     {
       "id": "lethbridge",
       "company": "City of Lethbridge",
-      "adapter": "taleo_business",
-      "url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=COLBRIDGE&cws=37",
-      "org": "COLBRIDGE",
-      "cws": "37",
+      "adapter": "schema_jobs",
+      "url": "https://careers.lethbridge.ca/en/annonces",
+      "sitemap_url": "https://careers.lethbridge.ca/en/sitemap.xml",
+      "job_path": "/annonce/",
+      "text_selector": ".blockList .html-block",
+      "crawl_delay": 10,
       "official_domain": "lethbridge.ca",
       "found_on": "https://www.lethbridge.ca/council-administration-governance/careers/",
       "enabled": false,
       "default_location": "Lethbridge, AB",
-      "lane": "taleo_business",
-      "max_pages_per_run": 150,
       "refresh_hours": 168
     },
     {
@@ -1713,7 +1713,7 @@
       "url": "https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities.html",
       "official_domain": "saanich.ca",
       "found_on": "https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saanich, BC",
       "refresh_hours": 168
     }

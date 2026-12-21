@@ -71,7 +71,8 @@ what is still open, so a new chat can pick up without the old conversation.
 | Burlington, Leduc | `workday` (`<tenant>.wd10.myworkdayjobs.com`; the shared wd10.myworkdaysite.com address answers robots.txt with HTTP 422) | added 2026-12-21: 19 and 9 jobs |
 | Richmond, SAIT, Red Deer Polytechnic | `taleo_business`; `job_board_api` (Lever board "sait": same logo and departments as sait-jobs.multiscreensite.com, which sait.ca links to and which fills its list from Lever); `schema_jobs` (jobs.glowinthecloud.com/rd-polytech) | added 2026-12-21: 16, 15 and 19 jobs |
 | Toronto Metropolitan University, AESO | `peoplesoft_cg` with `browser_list` (the plain page shows 50 of 75 jobs); `workday` (wd3, so "slow") | added 2026-12-21: 75 and 12 jobs (AESO's texts fill in over several runs) |
-| Nanaimo, North Bay, Saanich | `city_pages`: plain web pages, one layout per city in the reader (`"layout"` in sources.json) | added 2026-12-21: 16 and 10 jobs; Saanich (16) is switched off until its trial |
+| Nanaimo, North Bay, Saanich | `city_pages`: plain web pages, one layout per city in the reader (`"layout"` in sources.json) | added 2026-12-21: 16, 10 and 16 jobs |
+| Lethbridge | `schema_jobs` on careers.lethbridge.ca (Cegid HR; its old Taleo address is gone): sitemap, `text_selector` because the job data holds only the posting's first part, `crawl_delay` 10 as its robots.txt asks | 12 jobs; switched off until its trial (2026-12-21) |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
