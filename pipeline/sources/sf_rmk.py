@@ -8,13 +8,14 @@ These sites all share one layout (the Government of Alberta's site is one too, w
  * one job: <base>/job/<slug>/<number>/ with the title (#job-title, [itemprop=title] or h1), the posting text
    (.jobdescription or [itemprop=description]), the location (.jobGeoLocation) and the posting date (#job-date).
    A closing date is read from the posting text when the employer writes one ("Closing Date: January 9, 2027").
-sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). Only /search/ and
+sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). "location_search"
+(optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad. Only /search/ and
 /job/ pages are requested. No HTTP happens in the parse functions."""
 import html as htmllib
 import re
 import time
 from datetime import datetime
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -24,7 +25,7 @@ from ..urls import absolute, canonical
 from . import listed_jobs
 from .listed_jobs import ParseError
 
-JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})/?$")
+JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})(?:-[a-z]{2}_[A-Z]{2})?/?$")
 MAX_LIST_PAGES = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
@@ -61,8 +62,10 @@ def parse_date(s):
         return None
 
 
-def search_url(base: str, startrow: int) -> str:
-    return f"{base.rstrip('/')}/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow={startrow}"
+def search_url(base: str, startrow: int, place: str = "") -> str:
+    """place: the site's own "Search by location" box ("Canada" for an employer hiring worldwide)."""
+    where = f"&locationsearch={quote(place)}" if place else ""
+    return f"{base.rstrip('/')}/search/?q={where}&sortColumn=referencedate&sortDirection=desc&startrow={startrow}"
 
 
 NO_JOBS = re.compile(r"There are currently no open positions|Il n.y a actuellement aucun poste", re.I)
@@ -189,7 +192,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     rows, seen, total, complete, sha, step = [], set(), None, True, None, 25
     startrow = 0
     for n in range(MAX_LIST_PAGES):
-        url = search_url(base, startrow)
+        url = search_url(base, startrow, source.get("location_search", ""))
         try:
             page = get(url, expect="html")
             got, stated = parse_listing(page.body.decode("utf-8", errors="replace"), page.final_url or url)

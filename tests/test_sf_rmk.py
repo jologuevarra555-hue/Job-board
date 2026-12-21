@@ -34,6 +34,13 @@ class SfRmk(unittest.TestCase):
         self.assertEqual(sf_rmk.parse_date("9 Jan. 2027"), "2027-01-09")
         self.assertIsNone(sf_rmk.parse_date("Open until filled"))
 
+    def test_search_address_for_one_country(self):
+        self.assertIn("&locationsearch=Canada&", sf_rmk.search_url("https://jobs.scotiabank.com", 25, "Canada"))
+        self.assertNotIn("locationsearch", sf_rmk.search_url("https://jobs.scotiabank.com", 25))
+
+    def test_newer_job_addresses_end_with_a_language(self):
+        self.assertEqual(sf_rmk.JOB_PATH.search("/job/Project-Technician/58245-en_GB/").group(1), "58245")
+
     def test_search_address(self):
         self.assertEqual(sf_rmk.search_url("https://jobs.toronto.ca/jobsatcity", 50),
                          "https://jobs.toronto.ca/jobsatcity/search/?q=&sortColumn=referencedate&sortDirection=desc&startrow=50")
