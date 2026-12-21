@@ -51,7 +51,9 @@ class PublishedSite(unittest.TestCase):
             self.assertTrue((self.out / name).is_file(), name)
         for gone in ("classic.html", "ui/universe.js", "ui/explore.js", "ui/locked.js", "results.lock.json"):
             self.assertFalse((self.out / gone).exists(), gone)
-        self.assertEqual(sorted(p.name for p in self.out.rglob("*.json")), ["board.json", "health.json"])
+        # Statistics Canada's figures are published only once the job collection has saved them
+        labour = ["labour.json"] if (self.mod.ROOT / "data" / "labour.json").is_file() else []
+        self.assertEqual(sorted(p.name for p in self.out.rglob("*.json")), sorted(["board.json", "health.json"] + labour))
         for page in ("index.html", "list.html"):
             s = (self.out / page).read_text()
             self.assertIn("Content-Security-Policy", s)

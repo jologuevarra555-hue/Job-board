@@ -274,32 +274,32 @@ details { border-color: var(--glass-line); }
   filter: drop-shadow(0 6px 5px rgb(6 30 28 / .28)); }
 .critter-body { width: 100%; height: 100%; transition: scale .18s; }
 .critter svg { width: 100%; height: 100%; overflow: visible; }
-.critter .leg { fill: #4a2b1e; transform-box: fill-box; transform-origin: 50% 10%; }
-.critter.beaver .leg { fill: #5a3a23; }
-.critter .head, .critter .tail { transform-box: fill-box; }
-.critter .head { transform-origin: 30% 80%; }
-.critter .tail { transform-origin: 90% 60%; animation: wag 2.8s ease-in-out infinite; }
-.critter.beaver .tail { animation-duration: 4s; }
+.critter .cr-leg { fill: #4a2b1e; transform-box: fill-box; transform-origin: 50% 10%; }
+.critter.beaver .cr-leg { fill: #5a3a23; }
+.critter .cr-head, .critter .cr-tail { transform-box: fill-box; }
+.critter .cr-head { transform-origin: 30% 80%; }
+.critter .cr-tail { transform-origin: 90% 60%; animation: wag 2.8s ease-in-out infinite; }
+.critter.beaver .cr-tail { animation-duration: 4s; }
 @keyframes wag { 50% { rotate: -8deg; } }
-.critter .eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+.critter .cr-eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 @keyframes blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .1; } }
-.critter.running .leg.a { animation: stride .26s ease-in-out infinite alternate; }
-.critter.running .leg.b { animation: stride .26s ease-in-out infinite alternate-reverse; }
+.critter.running .cr-leg.cr-a { animation: stride .26s ease-in-out infinite alternate; }
+.critter.running .cr-leg.cr-b { animation: stride .26s ease-in-out infinite alternate-reverse; }
 .critter.running .critter-body svg { animation: bob .26s ease-in-out infinite alternate; }
 @keyframes stride { from { rotate: -32deg; } to { rotate: 32deg; } }
 @keyframes bob { to { translate: 0 -2.5px; } }
-.critter.tapping .head { animation: nod .42s ease-in-out; }
-.critter.tapping .legs.front .leg.a { animation: paw .42s ease-in-out; }
+.critter.tapping .cr-head { animation: nod .42s ease-in-out; }
+.critter.tapping .cr-fore .cr-leg.cr-a { animation: paw .42s ease-in-out; }
 @keyframes nod { 40% { rotate: 14deg; translate: 2px 3px; } }
 @keyframes paw { 40% { rotate: -70deg; translate: 3px -4px; } }
-.critter.sniffing .head { animation: sniff .3s ease-in-out 3; }
+.critter.sniffing .cr-head { animation: sniff .3s ease-in-out 3; }
 @keyframes sniff { 50% { rotate: 10deg; translate: 1px 2px; } }
 .critter.lifting .critter-body { animation: lift .26s ease-out; }
 @keyframes lift { 50% { translate: 0 -6px; } }
 .critter.cheer .critter-body { animation: hop .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes hop { 40% { translate: 0 -16px; } }
-.critter.sleeping .eye { animation: none; scale: 1 .12; }
-.critter.sleeping .tail { animation-duration: 7s; }
+.critter.sleeping .cr-eye { animation: none; scale: 1 .12; }
+.critter.sleeping .cr-tail { animation-duration: 7s; }
 .critter.sleeping::after { content: "z z"; position: absolute; top: -10px; left: 44px; font: 700 12px/1 dm-sans, sans-serif;
   color: light-dark(#2e4a47, #d6e9e3); letter-spacing: 2px; animation: snooze 3s ease-in-out infinite; }
 @keyframes snooze { 0% { opacity: 0; translate: 0 6px; } 30%, 70% { opacity: 1; } 100% { opacity: 0; translate: 8px -10px; } }
