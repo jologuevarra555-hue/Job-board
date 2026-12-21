@@ -61,6 +61,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | Cambridge, Peterborough | `sf_classic_links`: the list on the city's own careers page (Cambridge's table also gives posted and closing dates). Each job links to an older SuccessFactors page on career17.sapsf.com, whose robots.txt forbids all reading, so those pages are never opened and the board shows no posting text | added 2026-12-21: 21 and 6 jobs |
 | Hamilton, EPCOR, National Bank, Markham, Moncton | `bamboohr` (public /careers/list and /careers/<id>/detail data), `jobvite` (jobs.jobvite.com/<company>/jobs and job pages with schema.org data; US jobs left out), `avature` (emplois.bnc.ca SearchJobs pages, 20 a page, and JobDetail pages; US jobs left out), `adp_wfn` (ADP Workforce Now's public job-requisitions data; job link = careers page + &jobId=<itemID>) | added 2026-12-21: 27, 11 of 14 (3 in the US), 330 of 334 (4 in the US), 34 and 6 jobs |
 | University of Saskatchewan | `cornerstone`: the list (usask.csod.com careersite 14, 25 a page) is read with the browser, pressing the page's own Next Page button; job pages are opened in the same visit, 10 seconds apart (robots.txt Crawl-delay) | added 2026-12-21: 74 jobs. Union (CUPE 1975) postings that need a sign-in are not read. |
+| Covenant Health | `ahs_careers` (careers.covenanthealth.ca is the AHS careers platform; the reader takes job links on the source's own host and follows /jobs/search to the fresh search address it makes) with `browser_identity` (the site refuses the honest robot name; owner's decision 2026-12-21, as for AHS) | added 2026-12-21: 182 jobs |
 | Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet | `dayforce`: the list page is read with a real browser (`pipeline/browser.py`, owner's choice 2026-12-21: Playwright driving the Google Chrome GitHub's runner already has; `playwright` in requirements.txt, no workflow change), job pages as plain HTML (__NEXT_DATA__ "jobs") | added 2026-12-21: 6, 7, 7, 2, 7 and 25 jobs, all in Canada. One lane ("dayforce"), one browser at a time. The list's own data needs the page's CSRF token, so it is never called directly. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
@@ -120,9 +121,6 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   - Halifax (BrassRing, sjobs.brassring.com partnerid 25749 siteid 5764): the home page shows 10 featured jobs; the full
     list appears only after pressing the site's Search button, which browser.py's rules do not allow (scroll and "next
     page" only). Owner decision.
-  - Covenant Health (Taleo link now redirects to careers.covenanthealth.ca, the same careers platform as AHS, so
-    `ahs_careers` fits): the site answers the collector's honest robot name with HTTP 403, as AHS's does. AHS is read
-    with an ordinary browser's name by the owner's decision of 2026-12-15; Covenant waits for the owner's decision.
 - **Careers page found, hiring system not recognised (73):** each needs a look (some are plain pages the generic
   schema.org reader may read; several university matches are student career-services pages, not staff jobs).
 - **Not found from the home page (21):** Vancouver, Kelowna, Langley, North Vancouver District, Laval, Gatineau,

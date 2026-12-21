@@ -115,6 +115,20 @@
       "official_domain": "albertahealthservices.ca"
     },
     {
+      "id": "covenant",
+      "company": "Covenant Health",
+      "adapter": "ahs_careers",
+      "url": "https://careers.covenanthealth.ca/jobs/search",
+      "official_domain": "covenanthealth.ca",
+      "found_on": "https://albertahs.taleo.net/careersection/covenant_external_profile/profile.ftl?lang=en",
+      "enabled": true,
+      "default_location": "Alberta",
+      "refresh_hours": 168,
+      "max_pages_per_run": 200,
+      "browser_identity": true,
+      "browser_identity_note": "The site refuses the collector's honest robot name (HTTP 403), as AHS's does, so it is read with an ordinary browser's name (owner's decision, 2026-12-21). robots.txt is still honoured."
+    },
+    {
       "id": "camh",
       "company": "CAMH (Centre for Addiction and Mental Health)",
       "adapter": "camh_oracle",
