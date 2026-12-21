@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "labour.json"
 WDS = "https://www150.statcan.gc.ca/t1/wds/rest/"
 REFRESH_HOURS = 12           # Collect jobs runs every 3 hours; the figures change once a month
-MONTHS = 25                  # two years of history plus the month before, for the trend line and the change
+MONTHS = 121                 # ten years and the month before, for the history chart and the change
 MAX_BYTES = 8_000_000
 
 AREAS = {"Canada": "CA", "Newfoundland and Labrador": "NL", "Prince Edward Island": "PE", "Nova Scotia": "NS",
@@ -39,22 +39,23 @@ AREAS = {"Canada": "CA", "Newfoundland and Labrador": "NL", "Prince Edward Islan
 TABLES = [
     {"pid": 14100287, "id": "14-10-0287-01", "title": "Labour force characteristics, monthly, seasonally adjusted",
      "measure": "Labour force characteristics",
-     "measures": {"unemployment_rate": "Unemployment rate", "employment_rate": "Employment rate",
-                  "participation_rate": "Participation rate"}},
-    {"pid": 14100432, "id": "14-10-0432-01",
-     "title": "Job vacancies, payroll employees, and job vacancy rate, monthly",
-     "measure": "Statistics",
-     "measures": {"vacancies": "Job vacancies", "vacancy_rate": "Job vacancy rate"}},
-    # Offered pay is only published quarterly (by industry; the total is used): nine quarters is two years and one
-    {"pid": 14100442, "id": "14-10-0442-01", "periods": 9, "every": "quarter",
-     "title": "Job vacancies, payroll employees, job vacancy rate, and average offered hourly wage by industry "
-              "sub-sector, quarterly",
-     "measure": "Statistics", "measures": {"offered_wage": "Average offered hourly wage"}},
+     "measures": {"unemployment_rate": "Unemployment rate", "employment_rate": "Employment rate"}},
+    # The monthly survey leaves out the territories; Statistics Canada publishes them as three-month averages
+    {"pid": 14100292, "id": "14-10-0292-01", "average": "3-month average",
+     "title": "Labour force characteristics by territory, three-month moving average, seasonally adjusted",
+     "measure": "Labour force characteristics",
+     "measures": {"unemployment_rate": "Unemployment rate", "employment_rate": "Employment rate"}},
+    # Pay: the Survey of Employment, Payrolls and Hours, all industries
+    {"pid": 14100223, "id": "14-10-0223-01",
+     "title": "Employment and average weekly earnings (including overtime) for all employees by province and "
+              "territory, monthly, seasonally adjusted",
+     "measure": "Estimate",
+     "measures": {"weekly_earnings": "Average weekly earnings including overtime for all employees"}},
 ]
 PREFER = ["Total - Gender", "Both sexes", "15 years and over", "Estimate", "Seasonally adjusted",
-          "Unadjusted", "Total, all occupations", "Total, all industries"]
-UNITS = {"unemployment_rate": "%", "employment_rate": "%", "participation_rate": "%", "vacancies": "jobs",
-         "vacancy_rate": "%", "offered_wage": "$/h"}
+          "Unadjusted", "Total, all occupations", "Total, all industries",
+          "Industrial aggregate excluding unclassified businesses"]   # the total Statistics Canada headlines for pay
+UNITS = {"unemployment_rate": "%", "employment_rate": "%", "weekly_earnings": "$/wk"}
 
 
 class LabourError(Exception):
@@ -163,8 +164,9 @@ def read_table(table: dict, call=post) -> tuple:
         if pts:
             pts.sort()
             series.setdefault(code, {})[key] = {"unit": UNITS[key], "history": [[r, v] for r, v in pts]}
-            if table.get("every"):
-                series[code][key]["every"] = table["every"]
+            for extra in ("every", "average"):
+                if table.get(extra):
+                    series[code][key][extra] = table[extra]
     if not series:
         raise LabourError(f"{table['id']}: no figures came back")
     info = {"id": table["id"], "title": meta.get("cubeTitleEn") or table["title"],
