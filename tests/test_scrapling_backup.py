@@ -1,0 +1,170 @@
+"""The Scrapling backup for every job site (pipeline/scrapling_fetch.backup_fetch, used by fetch.fetch and Workday's job
+search). Scrapling itself is never really called: stand-ins answer the way its downloader and browser do."""
+import unittest
+from unittest import mock
+from urllib.error import HTTPError
+
+from pipeline import fetch as fetch_mod
+from pipeline import scrapling_fetch as sf
+from pipeline.fetch import FetchError
+from pipeline.sources import workday
+
+
+class Page:
+    def __init__(self, body, status=200, ctype="text/html; charset=utf-8", url=None):
+        self.body, self.status, self.url = body, status, url
+        self.headers = {"Content-Type": ctype}
+        self.html_content = body.decode() if isinstance(body, bytes) else body
+
+
+class Tool:
+    """Stands in for Scrapling's Fetcher (get/post) and StealthyFetcher (fetch)."""
+    def __init__(self, answer):
+        self.answer, self.calls = answer, []
+
+    def _go(self, kind, url, kw):
+        self.calls.append((kind, url, kw))
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        return self.answer
+
+    def get(self, url, **kw):
+        return self._go("get", url, kw)
+
+    def post(self, url, **kw):
+        return self._go("post", url, kw)
+
+    def fetch(self, url, **kw):
+        return self._go("browser", url, kw)
+
+
+def refused(url, *a, **k):
+    raise HTTPError(url, 403, "Forbidden", {}, None)
+
+
+class BackupTest(unittest.TestCase):
+    def setUp(self):
+        sf.reset_backup(on=True)
+        self.addCleanup(sf.reset_backup)
+
+    def read(self, url="https://jobs.example.ca/list", expect="html", down=None, browser=None, **kw):
+        browser = browser or Tool(RuntimeError("the browser was not expected here"))
+        return sf.backup_fetch(url, expect=expect, downloader=down, browser=browser, install=lambda: True, **kw)
+
+    def test_off_unless_collection_runs_as_a_program(self):
+        sf.reset_backup(on=False)
+        with self.assertRaisesRegex(FetchError, "off"):
+            self.read(down=Tool(Page(b"<html>ok</html>")), browser=Tool(Page("<html/>")))
+        with mock.patch.dict("os.environ", {"SCRAPLING_BACKUP": "0"}):
+            sf.turn_on_backup()
+        self.assertFalse(sf.backup_on())
+
+    def test_download_first(self):
+        down, browser = Tool(Page(b"<html>jobs</html>")), Tool(Page("<html>never</html>"))
+        got = self.read(down=down, browser=browser)
+        self.assertEqual(got.body, b"<html>jobs</html>")
+        self.assertEqual(got.content_type, "text/html")
+        self.assertEqual(browser.calls, [])
+        self.assertEqual(down.calls[0][2]["impersonate"], "chrome")
+
+    def test_browser_when_the_download_is_refused_too(self):
+        down, browser = Tool(Page(b"denied", status=403)), Tool(Page("<html><h1>Jobs</h1></html>"))
+        got = self.read(down=down, browser=browser)
+        self.assertIn(b"<h1>Jobs</h1>", got.body)
+        self.assertEqual(len(browser.calls), 1)
+
+    def test_data_addresses_keep_their_bytes(self):
+        got = self.read(expect=None, down=Tool(Page(b'{"jobs": []}', ctype="application/json")), browser=Tool(None))
+        self.assertEqual(got.body, b'{"jobs": []}')
+        self.assertEqual(got.content_type, "application/json")
+
+    def test_pdfs_are_checked_and_never_opened_in_the_browser(self):
+        browser = Tool(Page("<html/>"))
+        with self.assertRaisesRegex(FetchError, "expected a PDF"):
+            self.read(expect="pdf", down=Tool(Page(b"<html>login</html>")), browser=browser)
+        self.assertEqual(browser.calls, [])
+        got = self.read(url="https://jobs.example.ca/a.pdf", expect="pdf", down=Tool(Page(b"%PDF-1.7 x", ctype="application/pdf")))
+        self.assertTrue(got.body.startswith(b"%PDF-"))
+
+    def test_gives_up_on_a_site_after_repeated_failures(self):
+        down, browser = Tool(RuntimeError("blocked")), Tool(RuntimeError("blocked"))
+        for _ in range(sf.GIVE_UP_PER_HOST):
+            with self.assertRaisesRegex(FetchError, "could not read it either"):
+                self.read(down=down, browser=browser)
+        with self.assertRaisesRegex(FetchError, "gave up"):
+            self.read(down=down, browser=browser)
+        # another site is still tried
+        self.assertEqual(self.read(url="https://other.example.ca/", down=Tool(Page(b"<html/>"))).status, 200)
+
+    def test_stops_when_the_run_budget_is_spent(self):
+        t = iter([0.0, sf.RUN_BUDGET + 1])
+        self.read(down=Tool(Page(b"<html/>")), clock=lambda: next(t))
+        with self.assertRaisesRegex(FetchError, "used its time"):
+            self.read(down=Tool(Page(b"<html/>")))
+
+    def test_missing_browser_is_not_retried_for_every_page(self):
+        browser = Tool(RuntimeError("Executable doesn't exist at /x/chrome"))
+        for u in ("https://a.example.ca/", "https://b.example.ca/"):
+            with self.assertRaises(FetchError):
+                self.read(url=u, down=Tool(Page(b"no", status=403)), browser=browser)
+        self.assertEqual(len(browser.calls), 1)
+
+    def test_page_gone_is_not_backed_up(self):
+        self.assertFalse(sf.worth_backing_up(FetchError("x: HTTP 404", status=404)))
+        self.assertFalse(sf.worth_backing_up(FetchError("x: response larger than 5 bytes")))
+        for status in (403, 429, 503, None):
+            self.assertTrue(sf.worth_backing_up(FetchError("x", status=status)))
+
+
+class EverySiteTest(unittest.TestCase):
+    """fetch.fetch, which every reader uses, falls back to Scrapling on its own."""
+    def setUp(self):
+        sf.reset_backup(on=True)
+        self.addCleanup(sf.reset_backup)
+
+    def test_refused_download_is_read_by_the_backup(self):
+        ok = fetch_mod.Fetched("u", "u", 200, "text/html", b"<html/>", "h", "t")
+        with mock.patch("pipeline.fetch.urlopen", refused), mock.patch.object(sf, "backup_fetch", return_value=ok) as b:
+            got = fetch_mod.fetch("https://jobs.example.ca/", expect="html", retries=0)
+        self.assertIs(got, ok)
+        b.assert_called_once()
+
+    def test_both_failing_keeps_the_original_error(self):
+        with mock.patch("pipeline.fetch.urlopen", refused), \
+                mock.patch.object(sf, "backup_fetch", side_effect=FetchError("Scrapling backup could not read it either")):
+            with self.assertRaises(FetchError) as c:
+                fetch_mod.fetch("https://jobs.example.ca/", retries=0)
+        self.assertEqual(c.exception.status, 403)
+        self.assertIn("HTTP 403", str(c.exception))
+        self.assertIn("Scrapling", str(c.exception))
+
+    def test_off_means_no_backup(self):
+        sf.reset_backup(on=False)
+        with mock.patch("pipeline.fetch.urlopen", refused), mock.patch.object(sf, "backup_fetch") as b:
+            with self.assertRaises(FetchError):
+                fetch_mod.fetch("https://jobs.example.ca/", retries=0)
+        b.assert_not_called()
+
+    def test_workday_search_is_sent_again_through_the_backup(self):
+        ok = fetch_mod.Fetched("u", "u", 200, "application/json", b'{"total": 0}', "h", "t")
+        with mock.patch("pipeline.sources.workday.urlopen", refused), \
+                mock.patch.object(sf, "backup_fetch", return_value=ok) as b:
+            got = workday.post_json("https://x.wd3.myworkdayjobs.com/wday/cxs/x/y/jobs", {"limit": 20}, retries=0)
+        self.assertIs(got, ok)
+        self.assertEqual(b.call_args.kwargs["payload"], {"limit": 20})
+
+    def test_installs_itself_only_on_githubs_runner(self):
+        calls = []
+        with mock.patch.object(sf, "available", lambda: False), mock.patch.dict("os.environ", {"GITHUB_ACTIONS": ""}):
+            self.assertFalse(sf.ensure_installed(run=lambda *a, **k: calls.append(a)))
+        self.assertEqual(calls, [])
+        with mock.patch.object(sf, "available", lambda: False), mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}):
+            sf.ensure_installed(run=lambda *a, **k: calls.append(a[0]))
+            sf.ensure_installed(run=lambda *a, **k: calls.append(a[0]))      # once per run
+        self.assertEqual(len(calls), 2)
+        self.assertIn("pip", calls[0])
+        self.assertIn("patchright", calls[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

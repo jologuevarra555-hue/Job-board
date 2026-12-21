@@ -83,6 +83,15 @@ If Firecrawl has no key, runs out of credits, or fails, [Scrapling](https://gith
 in the "Install the Scrapling backup" step). To check the backup works: **Actions > Collect jobs > Run workflow**, tick
 "Test the Scrapling backup". If neither can read a posting, the job still appears with the City's table details only.
 
+**Scrapling is also the free backup for every other job site, including ones added later.** Every reader downloads
+through `pipeline/fetch.py`; when a site refuses, says "too many requests", has a server error or drops the connection
+(after the usual retries), Scrapling tries the same address again: first as a browser-like download, then for web pages
+in a headless browser (Workday's job search is sent again the same way). robots.txt is still checked first, and a page
+that is gone (404) is not retried. Government of Canada postings on department sites that need a browser also get the
+Scrapling browser after Firecrawl. On GitHub's runner Scrapling installs itself the first time a site needs it in a run.
+Limits per run: 15 minutes of backup reading in total, and a site that fails 3 backup reads waits for the next run.
+`SCRAPLING_BACKUP=0` turns the backup off.
+
 Large sites fill in over a few runs. GC Jobs (Government of Canada, about 460 jobs) and Alberta Health Services (over
 1,000) set `max_pages_per_run` in `sources.json`: each run opens at most that many job pages, new jobs first, and a job
 still waiting shows what the job list says (title, department, place, closing date, salary) until its page is read.

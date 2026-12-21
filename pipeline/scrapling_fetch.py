@@ -1,28 +1,192 @@
-"""Scrapling (https://github.com/D4Vinci/Scrapling): the free backup to Firecrawl for job pages that exist only inside a
-JavaScript application (the City of Grande Prairie's applicant portal).
+"""Scrapling (https://github.com/D4Vinci/Scrapling): the free backup reader.
+
+1. For every job site (backup_fetch, called by fetch.fetch): when a page or data address cannot be downloaded the ordinary
+   way (refused, "too many requests", a server error or a dropped connection, after the usual retries), Scrapling tries
+   the same address again, first as a browser-like download, then for web pages in a real (headless) browser. robots.txt
+   is still checked before either. Any new job site gets this without extra code, because every reader downloads
+   through fetch.fetch. Switched on only when collection runs as a program (python -m pipeline.cli fetch / fetch-enabled),
+   so tests never reach the internet; SCRAPLING_BACKUP=0 switches it off.
+2. For job pages that exist only inside a JavaScript application (scrape: the City of Grande Prairie's applicant portal,
+   Government of Canada postings on department sites): the page, rendered in a browser, as Markdown.
 
 It opens the page in a browser on the machine running the collection (GitHub's runner; the Collect jobs workflow installs
 Scrapling and its browser) and turns the finished page into Markdown, the same shape Firecrawl returns, so one parser reads
 both. Used when Firecrawl has no key, is out of credits, or cannot be reached. If Scrapling is not installed, available()
 is False and nothing here runs.
 
+On GitHub's runner, when the backup is first needed and Scrapling is not installed yet, it installs Scrapling and its browser
+itself (the same commands as the workflow's "Install the Scrapling backup" step), once per run, so runs where every site
+answers stay short. Elsewhere (your own PC) install it by hand: pip install "scrapling[fetchers]==0.5.4" markdownify, then
+python -m patchright install chromium.
+
 SCRAPLING_EXECUTABLE_PATH (read by Scrapling itself) can point it at a browser that is already installed."""
 import hashlib
+import importlib
+import os
 import re
+import subprocess
+import sys
+import threading
+import time
+from collections import Counter
+from urllib.parse import urlsplit
 
 from .fetch import FetchError, Fetched, utcnow
 
 TIMEOUT_MS = 60_000
 WAIT_MS = 3_000          # after the page's network goes quiet, give the application a moment to fill in the posting
+PACKAGES = ["scrapling[fetchers]==0.5.4", "markdownify>=1.2.4"]   # keep in step with collect-jobs.yml
+
+# Backup limits, so a site that is down for everyone cannot eat the run: seconds of backup reading per run (all sites
+# together), and failed backup reads per site before the rest of that site waits for the next run.
+RUN_BUDGET = 15 * 60
+GIVE_UP_PER_HOST = 3
+DOWNLOAD_TIMEOUT = 30    # seconds, browser-like download
+BACKUP_STATUS = {401, 403, 406, 408, 425, 429}     # plus every 5xx and every failed connection (status None)
+
+_lock = threading.Lock()
+_browser_lock = threading.Lock()          # one browser at a time, even when several sites are read in parallel
+_state = {"on": False, "spent": 0.0, "install_tried": False, "browser_broken": None}
+_failed_hosts: Counter = Counter()
 
 
 def available() -> bool:
     try:
         import markdownify  # noqa: F401
-        from scrapling.fetchers import StealthyFetcher  # noqa: F401
+        from scrapling.fetchers import Fetcher, StealthyFetcher  # noqa: F401
     except ImportError:
         return False
     return True
+
+
+def turn_on_backup() -> None:
+    """Called when collection runs as a program. SCRAPLING_BACKUP=0 keeps it off."""
+    _state["on"] = os.environ.get("SCRAPLING_BACKUP", "1").strip() != "0"
+
+
+def backup_on() -> bool:
+    return _state["on"]
+
+
+def reset_backup(on=False) -> None:
+    """For tests: forget this run's spending and failures."""
+    with _lock:
+        _state.update(on=on, spent=0.0, install_tried=False, browser_broken=None)
+        _failed_hosts.clear()
+
+
+def worth_backing_up(e: FetchError) -> bool:
+    """Refused, rate-limited, a server error or no connection. Not "page gone" (404/410): that is a real answer."""
+    msg = str(e)
+    if "larger than" in msg or "expected " in msg:
+        return False
+    return e.status is None or e.status in BACKUP_STATUS or e.status >= 500
+
+
+def ensure_installed(*, run=subprocess.run) -> bool:
+    """True when Scrapling can be used. On GitHub's runner, installs it the first time (once per run)."""
+    if available():
+        return True
+    with _lock:
+        if _state["install_tried"] or os.environ.get("GITHUB_ACTIONS") != "true":
+            return available()
+        _state["install_tried"] = True
+    print("Scrapling backup: installing Scrapling and its browser (first site that needed it this run)", flush=True)
+    try:
+        run([sys.executable, "-m", "pip", "install", "-q", *PACKAGES], check=True, timeout=600)
+        run([sys.executable, "-m", "patchright", "install", "--with-deps", "chromium"], check=True, timeout=900)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"Scrapling backup: could not install it ({e}); sites that refuse the ordinary download stay unread",
+              flush=True)
+    importlib.invalidate_caches()
+    return available()
+
+
+def _download(url, fetcher, payload=None):
+    if payload is None:
+        page = fetcher.get(url, impersonate="chrome", timeout=DOWNLOAD_TIMEOUT, retries=1, follow_redirects=True)
+    else:                                   # a data request that sends a question (Workday's job search)
+        page = fetcher.post(url, json=payload, impersonate="chrome", timeout=DOWNLOAD_TIMEOUT, retries=1,
+                            follow_redirects=True, headers={"Accept": "application/json"})
+    body = page.body if isinstance(page.body, bytes) else str(page.body).encode("utf-8")
+    ctype = ""
+    headers = getattr(page, "headers", None) or {}
+    for k, v in dict(headers).items():
+        if str(k).lower() == "content-type":
+            ctype = str(v).split(";")[0].strip().lower()
+    return int(getattr(page, "status", 0) or 0), ctype or "application/octet-stream", body, getattr(page, "url", url) or url
+
+
+def _render(url, fetcher):
+    with _browser_lock:
+        page = fetcher.fetch(url, headless=True, network_idle=True, timeout=TIMEOUT_MS, solve_cloudflare=True)
+    html = page.html_content if hasattr(page, "html_content") else page.body
+    body = html if isinstance(html, bytes) else str(html).encode("utf-8")
+    return int(getattr(page, "status", 0) or 0), "text/html", body, getattr(page, "url", url) or url
+
+
+def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downloader=None, browser=None,
+                 clock=time.monotonic, install=ensure_installed) -> Fetched:
+    """The address read through Scrapling, in the same shape fetch.fetch returns. FetchError when the backup is off,
+    out of time for this run, has given up on this site, or cannot read it either.
+    payload: JSON to send (a POST data request); those are only downloaded, never opened in the browser."""
+    host = urlsplit(url).netloc.lower()
+    with _lock:
+        if not _state["on"]:
+            raise FetchError("Scrapling backup is off")
+        if _state["spent"] >= RUN_BUDGET:
+            raise FetchError("Scrapling backup has used its time for this run")
+        if _failed_hosts[host] >= GIVE_UP_PER_HOST:
+            raise FetchError(f"Scrapling backup gave up on {host} for this run")
+    use_browser = expect != "pdf" and payload is None
+    if downloader is None or (browser is None and use_browser):
+        if not install():
+            raise FetchError("Scrapling is not installed")
+        try:
+            from scrapling.fetchers import Fetcher, StealthyFetcher
+        except ImportError as e:
+            raise FetchError(f"Scrapling is not fully installed ({e})")
+        downloader = downloader or Fetcher
+        browser = browser or StealthyFetcher
+    start = clock()
+    problems = []
+    try:
+        steps = [("download", lambda u, t: _download(u, t, payload), downloader)]
+        if use_browser and not _state["browser_broken"]:
+            steps.append(("browser", _render, browser))
+        for name, step, tool in steps:
+            try:
+                status, ctype, body, final = step(url, tool)
+            except Exception as e:                   # Scrapling or its browser failed: say why, try the next step
+                if name == "browser" and ("Executable doesn't exist" in str(e) or "playwright install" in str(e)):
+                    _state["browser_broken"] = str(e)[:200]      # no browser on this machine: stop trying it this run
+                problems.append(f"{name}: {type(e).__name__}: {str(e)[:200]}")
+                continue
+            if status >= 400:
+                problems.append(f"{name}: HTTP {status}")
+                if status in (404, 410):
+                    break
+                continue
+            if len(body) > max_bytes:
+                problems.append(f"{name}: larger than {max_bytes} bytes")
+                break
+            if expect == "pdf" and not body.startswith(b"%PDF-"):
+                problems.append(f"{name}: expected a PDF but got {ctype}")
+                continue
+            if expect == "html" and "html" not in ctype and not body.lstrip()[:200].lower().startswith((b"<!doctype", b"<html")):
+                problems.append(f"{name}: expected HTML but got {ctype}")
+                continue
+            with _lock:
+                _failed_hosts[host] = 0
+            if expect == "html" and "html" not in ctype:
+                ctype = "text/html"
+            return Fetched(url, final, status or 200, ctype, body, hashlib.sha256(body).hexdigest(), utcnow())
+    finally:
+        with _lock:
+            _state["spent"] += max(0.0, clock() - start)
+    with _lock:
+        _failed_hosts[host] += 1
+    raise FetchError("Scrapling backup could not read it either (" + "; ".join(problems or ["no step ran"]) + ")")
 
 
 def to_markdown(html: str) -> str:
@@ -31,13 +195,15 @@ def to_markdown(html: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", markdownify(html, heading_style="ATX"))
 
 
-def scrape(url: str, *, fetcher=None) -> Fetched:
-    """The page at url, rendered in a browser, as Markdown (body, UTF-8). FetchError when the browser or the page fails."""
+def scrape(url: str, *, fetcher=None, wait_selector="h2") -> Fetched:
+    """The page at url, rendered in a browser, as Markdown (body, UTF-8). FetchError when the browser or the page fails.
+    wait_selector: an element the finished page has (the portal's job title is an h2); None waits for the network only."""
     try:
         if fetcher is None:
             from scrapling.fetchers import StealthyFetcher as fetcher
-        page = fetcher.fetch(url, headless=True, network_idle=True, wait=WAIT_MS, timeout=TIMEOUT_MS,
-                             wait_selector="h2", wait_selector_state="attached")
+        wait = {"wait_selector": wait_selector, "wait_selector_state": "attached"} if wait_selector else {}
+        with _browser_lock:
+            page = fetcher.fetch(url, headless=True, network_idle=True, wait=WAIT_MS, timeout=TIMEOUT_MS, **wait)
     except ImportError:
         raise FetchError("Scrapling is not installed")
     except Exception as e:                       # the browser failed to start, timed out, or the page did not load
@@ -53,6 +219,23 @@ def scrape(url: str, *, fetcher=None) -> Fetched:
         raise FetchError(f"{url}: Scrapling returned an empty page")
     return Fetched(url, getattr(page, "url", url) or url, status or 200, "text/markdown", body,
                    hashlib.sha256(body).hexdigest(), utcnow())
+
+
+def render_backup(url: str, *, wait_selector=None) -> Fetched:
+    """scrape(), for any reader whose page needs a browser to show its text: only while the backup is on (collection
+    running as a program), installing Scrapling on GitHub's runner if needed. FetchError otherwise."""
+    if not backup_on():
+        raise FetchError("Scrapling backup is off")
+    if _state["spent"] >= RUN_BUDGET:
+        raise FetchError("Scrapling backup has used its time for this run")
+    if not ensure_installed():
+        raise FetchError("Scrapling is not installed")
+    start = time.monotonic()
+    try:
+        return scrape(url, wait_selector=wait_selector)
+    finally:
+        with _lock:
+            _state["spent"] += time.monotonic() - start
 
 
 def main(argv) -> int:

@@ -54,7 +54,26 @@ def utcnow() -> str:
 
 def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, backoff=2.0, opener=None, ua=UA) -> Fetched:
     """expect: None, 'html' or 'pdf'. A mismatch is an error, not a silent success.
-    opener: only for cookie_session(); everything else downloads without cookies, as before."""
+    opener: only for cookie_session(); everything else downloads without cookies, as before.
+    When the site refuses, rate-limits, errors or drops the connection even after the retries, Scrapling tries the same
+    address once more (scrapling_fetch.backup_fetch: only while collection runs as a program). If that fails too, the
+    original error is raised, with the backup's reason added."""
+    try:
+        return _fetch_direct(url, expect=expect, timeout=timeout, retries=retries, max_bytes=max_bytes,
+                             backoff=backoff, opener=opener, ua=ua)
+    except FetchError as e:
+        from . import scrapling_fetch
+        if not (scrapling_fetch.backup_on() and scrapling_fetch.worth_backing_up(e)):
+            raise
+        try:
+            got = scrapling_fetch.backup_fetch(url, expect=expect, max_bytes=max_bytes)
+        except FetchError as b:
+            raise FetchError(f"{e}; {b}", status=e.status) from e
+        print(f"Scrapling backup read {url} after: {e}", flush=True)
+        return got
+
+
+def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, ua) -> Fetched:
     for attempt in range(retries + 1):
         try:
             headers = {"User-Agent": ua, "Accept": "*/*"}

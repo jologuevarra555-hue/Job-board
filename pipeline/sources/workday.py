@@ -33,6 +33,21 @@ def api_base(source):
 
 
 def post_json(url, payload, *, timeout=30, retries=3, backoff=2.0) -> Fetched:
+    """Workday's job search. If Workday refuses or fails even after the retries, the Scrapling backup sends the same
+    question once more (scrapling_fetch.backup_fetch; only while collection runs as a program)."""
+    try:
+        return _post_direct(url, payload, timeout=timeout, retries=retries, backoff=backoff)
+    except FetchError as e:
+        from .. import scrapling_fetch
+        if not (scrapling_fetch.backup_on() and scrapling_fetch.worth_backing_up(e)):
+            raise
+        try:
+            return scrapling_fetch.backup_fetch(url, payload=payload, max_bytes=5_000_000)
+        except FetchError as b:
+            raise FetchError(f"{e}; {b}", status=e.status) from e
+
+
+def _post_direct(url, payload, *, timeout, retries, backoff) -> Fetched:
     body = json.dumps(payload).encode()
     for attempt in range(retries + 1):
         try:
