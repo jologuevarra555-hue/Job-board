@@ -54,6 +54,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | Manulife, BMO | `workday` with `applied_facets` (Workday's own Country filter, Canada only) | added 2026-12-21: 162 and 564 Canadian jobs; wd3, so "slow" |
 | RBC, Air Canada | `phenom` (sitemap + job pages; Canada only via `countries`, others remembered in `elsewhere.json`) | added 2026-12-21: RBC ~975 jobs in the sitemap, about 1 in 5 abroad, fills in at 300 pages a run; Air Canada 42 of 45 in Canada. A few RBC commission jobs get the "pay that sounds too good" note. |
 | Walmart Canada | `schema_jobs` (careers.walmart.ca; `sitemap_lastmod_unreliable`, `max_jobs`) | added 2026-12-21: 500 jobs in the sitemap; the sitemap gives every job the same time, so a page is re-read after refresh_hours (a week) instead |
+| Winnipeg, Surrey, Metro Vancouver, Calgary Board of Education, Edmonton Public Schools | `peoplesoft_cg` (PeopleSoft "View All Jobs" list `Page=HRS_APP_SCHJOB_FL`, a plain GET with guest cookies; job pages read by `calgary_peoplesoft.parse_job_page`) | added 2026-12-21: 28, 21, 24, 15 and 4 jobs. School boards' locations are school names, so `locations.BUILDINGS_ONLY` places them in their city. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -85,8 +86,10 @@ The finder's full report (Find job sites run of 2026-12-15) covered 199 employer
 existing reader fits) were added on 2026-12-21, see the table above. What is left, easiest first:
 - **A bit more work:** done 2026-12-21 (RBC, Air Canada, Walmart Canada, see the table above).
 - **New reader for one hiring system (one reader adds the whole group):**
-  PeopleSoft (10): Greater Sudbury, Durham, Niagara Region, Surrey, Metro Vancouver, Winnipeg, Edmonton Public Schools,
-  Calgary Board of Education, McMaster, Western (`calgary_peoplesoft` may be a starting point).
+  PeopleSoft: done 2026-12-21 for Winnipeg, Surrey, Metro Vancouver, CBE and EPSB (business staff) with `peoplesoft_cg`.
+  Still open: Durham (`recruitregion.durham.ca` answers robots.txt with 403) and Niagara Region
+  (`careers.niagararegion.ca` closes the connection on robots.txt), so nothing may be read; Greater Sudbury links only to
+  its staff-only page (FOCUS=Employee); McMaster and Western: no PeopleSoft job list found from their careers pages.
   Classic SuccessFactors (6): Cambridge, Peterborough, Saskatoon, Regina, Canada Life, Laurier.
   Dayforce (6): Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet.
   iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. UKG (3): Chatham-Kent, Lacombe, Servus.
