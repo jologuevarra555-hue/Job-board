@@ -28,7 +28,65 @@
   <nav class="tabs" aria-label="Dashboard pages">
     <button id="tabReports" aria-pressed="true">Visitor reports</button>
     <button id="tabCode" aria-pressed="false">Code review <b id="codeCount"></b></button>
+    <button id="tabHealth" aria-pressed="false">Collection health <b id="healthCount"></b></button>
+    <button id="tabPc" aria-pressed="false">PC tools</button>
   </nav>
+  <div id="healthPage" hidden>
+    <div class="row"><h1>Collection health</h1><button id="healthRefresh">Refresh</button></div>
+    <p id="healthStamp"></p>
+    <div id="healthCards" class="cards"></div>
+    <p id="healthContext"></p>
+    <div id="healthBody">
+    <nav class="tabs sub" id="healthViews" aria-label="Collection health views">
+      <button data-view="hEmployers" aria-pressed="true">Employers</button>
+      <button data-view="hHistory" aria-pressed="false">History</button>
+      <button data-view="hAccuracy" aria-pressed="false">Accuracy</button>
+      <button data-view="hEfficiency" aria-pressed="false">Efficiency</button>
+      <button data-view="hActions" aria-pressed="false">Recommendations</button>
+    </nav>
+    <section id="hEmployers" class="panel">
+      <div class="row filters">
+        <input id="hSearch" type="search" aria-label="Search employers" placeholder="Search employers or feeds">
+        <select id="hFilter" aria-label="Filter by status"></select>
+      </div>
+      <p id="hCount"></p>
+      <div class="scroll"><table><thead><tr><th>Employer</th><th>Status</th><th>Saved jobs</th><th>No description</th>
+        <th>Problem</th><th>Last saved</th><th>Next check</th></tr></thead><tbody id="hRows"></tbody></table></div>
+      <p>Tap an employer for details and what to do. Status comes from the files the last collection saved.</p>
+      <details><summary>What the statuses mean</summary><dl id="hLegend"></dl></details>
+    </section>
+    <section id="hHistory" class="panel" hidden></section>
+    <section id="hAccuracy" class="panel" hidden></section>
+    <section id="hEfficiency" class="panel" hidden></section>
+    <section id="hActions" class="panel" hidden></section>
+    </div>
+  </div>
+  <div id="pcPage" hidden>
+    <h1>PC tools</h1>
+    <p>Some of your tools run only on your PC, because they read employer sites through your own Chrome. They stay
+      there. This page shows what they last sent to GitHub and how to open each one.</p>
+    <article id="pcSync"></article>
+    <h2>Job Finder in Chrome (made with Codex)</h2>
+    <p>On your PC, click the Job Finder button in Chrome's toolbar, then choose a page:</p>
+    <div class="cards tools">
+      <div class="card"><b>Daily sync</b><p>Turns the automatic daily check on or off and shows how the last one went.
+        It runs at 10:35 AM; keep the PC awake, signed in and online.</p></div>
+      <div class="card"><b>Collect WD3 boards</b><p>Reads the Workday job lists of the employers you pick
+        (CIBC, TD, Cenovus and others), a few pages each.</p></div>
+      <div class="card"><b>Verify jobs</b><p>Opens each new job to confirm it is real, still open and in Canada
+        before anything is published.</p></div>
+      <div class="card"><b>Collected postings</b><p>Everything Chrome has collected so far, with filters and export.
+        Also called Review all postings.</p></div>
+    </div>
+    <h2>Collection health on your PC</h2>
+    <p>The Collection health tab here shows the same checks from anywhere. The PC version also works offline:
+      <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">open it on your PC ↗</a>
+      (only while Open Dashboard.cmd is running there).</p>
+    <h2>How Claude and Codex share the work</h2>
+    <p>Both save their changes to your GitHub project, so the newest version is always there and both see each
+      other's work. Changes that need a careful look wait on the Code review tab. Tools that must run on your PC
+      stay on your PC, and their results show up here.</p>
+  </div>
   <div id="codePage" hidden>
     <div class="row"><h1>Code review</h1><button id="codeRefresh">Refresh</button></div>
     <p>Changes from chats that the merge robot held back. None of this is on your site yet. Read the warnings, then

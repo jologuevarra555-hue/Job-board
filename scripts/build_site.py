@@ -8,6 +8,8 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     list.html               the same page, so older links (list.html#/job/...) still open their job
     ui/                     the board's script and style
     board.json              the jobs (public job postings; the site has no passkey since 2026-12-15)
+    health.json             collection health for the owner's private dashboard (pipeline/health.py): per-employer
+                            status counted from the saved files, which are public in the repository anyway
 """
 import hashlib
 import json
@@ -20,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from pipeline import health  # noqa: E402
 from pipeline.board import Refusal, build_board  # noqa: E402
 
 # The published pages use local assets. Only configured service access is added to connect-src. No
@@ -124,6 +127,11 @@ def build(out: Path) -> dict:
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     with open(out / "board.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
+        report = health.report(ROOT, data=data)
+        (out / "health.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"build_site: health.json skipped ({type(e).__name__}: {e})", file=sys.stderr)
     return data
 
 

@@ -86,6 +86,7 @@ $("verify").onsubmit = async e=>{
     if (warning) $("warning").textContent = "Five failed verification attempts on " + new Date(warning).toLocaleString();
     refresh();
     loadCode(true);                       // shows how many changes are waiting on the Code review tab
+    loadHealth(true);                     // and how many employers need attention
   } catch (err) { say(err.message); $("begin").disabled = $("unlock").disabled = false; }
 };
 const stamp = r => (r.kind === "job" ? "Job" : "Website") + " · " + new Date(r.created).toLocaleString();
@@ -189,15 +190,17 @@ const node = (tag, text, cls) => {
   if (cls) n.className = cls;
   return n;
 };
+const PAGES = {reports:["tabReports","reportsPage"],code:["tabCode","codePage"],health:["tabHealth","healthPage"],
+  pc:["tabPc","pcPage"]};
 function page(which) {
-  $("codePage").hidden = which !== "code";
-  $("reportsPage").hidden = which === "code";
-  $("tabCode").setAttribute("aria-pressed", String(which === "code"));
-  $("tabReports").setAttribute("aria-pressed", String(which !== "code"));
+  for (const [name,[tab,box]] of Object.entries(PAGES)) {
+    $(box).hidden = name !== which;
+    $(tab).setAttribute("aria-pressed", String(name === which));
+  }
   if (which === "code" && !codeLoaded) loadCode();
+  if ((which === "health" || which === "pc") && !healthLoaded) loadHealth();
 }
-$("tabReports").onclick = () => page("reports");
-$("tabCode").onclick = () => page("code");
+for (const name of Object.keys(PAGES)) $(PAGES[name][0]).onclick = () => page(name);
 async function loadCode(quiet) {
   $("codeRefresh").disabled = true;
   if (!quiet) say("Loading held changes…");
@@ -300,4 +303,256 @@ async function decide(i, decision, status, row) {
     status.textContent = e.message;
     for (const b of row.querySelectorAll("button")) b.disabled = false;
   }
+}
+
+// ---- Collection health and PC tools: the checks of the PC-only Collection health page, from anywhere --------------
+let health = null, healthLoaded = false;
+const ZONE = "America/Edmonton";
+const when = iso => {
+  const t = iso ? new Date(iso) : null;
+  return t && !isNaN(t) ? t.toLocaleString("en-CA",{timeZone:ZONE,dateStyle:"medium",timeStyle:"short"}) : "Unknown";
+};
+const fmt = n => n == null ? "Unknown" : Number(n).toLocaleString("en-CA");
+const CALM = ["Healthy","Waiting","Paused"];
+const MEANING = {
+  Failed:"The last attempt for this source failed.",
+  "Rate-limited":"The employer's site asked us to slow down, so some pages were not read.",
+  Partial:"Saved, but some jobs have no description, some pages could not be read, or the list looked incomplete.",
+  Stale:"Not saved for more than two days.",
+  Unknown:"There is no readable saved file for this source yet.",
+  Waiting:"Cooling down after a rate limit. It is read again automatically.",
+  Healthy:"Saved recently with no problems found.",
+  Paused:"Turned off on purpose in the source settings."
+};
+const safeLink = (url, label) => {
+  const a = node("a", label);
+  if (typeof url === "string" && url.startsWith(GITHUB)) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  return a;
+};
+async function loadHealth(quiet) {
+  $("healthRefresh").disabled = true;
+  if (!quiet) say("Loading collection health…");
+  try {
+    health = await api("health");
+    healthLoaded = true;
+    renderHealth();
+    if (!quiet) say("");
+  } catch (e) { if (!quiet) say(e.message); else $("healthCount").textContent = "!"; }
+  finally { if (!hidden) $("healthRefresh").disabled = false; }
+}
+$("healthRefresh").onclick = () => loadHealth();
+for (const b of $("healthViews").querySelectorAll("button")) b.onclick = () => {
+  for (const other of $("healthViews").querySelectorAll("button")) {
+    other.setAttribute("aria-pressed", String(other === b));
+    $(other.dataset.view).hidden = other !== b;
+  }
+};
+$("hSearch").oninput = employerRows;
+$("hFilter").onchange = employerRows;
+for (const [state,text] of Object.entries(MEANING)) $("hLegend").append(node("dt",state), node("dd",text));
+function renderHealth() {
+  const r = health.report, m = r ? r.metrics : {};
+  const attention = r ? r.employers.filter(e => !CALM.includes(e.status)).length : 0;
+  $("healthCount").textContent = attention ? String(attention) : "";
+  $("healthStamp").textContent = r ? "Jobs last organized " + when(m.generated) + " · newest saved file " +
+    when(m.newest) + " · Edmonton time" : health.problem;
+  $("healthCards").replaceChildren(...(r ? [
+    ["Needs attention", attention, fmt(m.employers) + " employers"],
+    ["Open jobs on the board", m.open, "Shown to visitors now"],
+    ["New in the last day", m.day, "First seen in 24 hours"],
+    ["New in the last week", m.week, "Includes the last day"],
+    ["No description", m.missing, "Open jobs without posting text"]] : []).map(([label,value,caption]) => {
+      const card = node("div", null, "card");
+      card.append(node("small", label), node("b", fmt(value)), node("span", caption));
+      return card;
+    }));
+  $("healthContext").textContent = r ? fmt(m.enabled) + " sources turned on · " + fmt(m.past) +
+    " saved jobs are past their closing date (not shown) · " + fmt(m.hidden) + " hidden by the safety check" : "";
+  $("healthBody").hidden = !r;
+  const filter = $("hFilter"), previous = filter.value;
+  filter.replaceChildren(new Option("All statuses",""), new Option("Needs attention","attention"),
+    ...[...new Set((r ? r.employers : []).map(e => e.status))].map(s => new Option(s,s)));
+  filter.value = previous;
+  if (filter.selectedIndex < 0) filter.selectedIndex = 0;
+  employerRows();
+  historyView();
+  accuracyView();
+  efficiencyView();
+  actionsView();
+  pcView();
+}
+function employerRows() {
+  const all = health && health.report ? health.report.employers : [];
+  const term = $("hSearch").value.trim().toLowerCase(), status = $("hFilter").value;
+  const rows = all.filter(e => (!status || (status === "attention" ? !CALM.includes(e.status) : e.status === status)) &&
+    [e.name, ...e.feeds.map(f => f.id)].join(" ").toLowerCase().includes(term));
+  $("hCount").textContent = rows.length + " of " + all.length + " employers";
+  $("hRows").replaceChildren(...rows.flatMap(e => {
+    const tr = node("tr", null, "item");
+    const name = node("button", e.name);
+    name.setAttribute("aria-expanded","false");
+    const cell = node("td");
+    cell.append(name);
+    const badge = node("td");
+    badge.append(node("span", e.status, "status s-" + e.status.replace(/\W/g,"")));
+    const labels = ["Saved jobs","No description","Problem","Last saved","Next check"];
+    tr.append(cell, badge, ...[fmt(e.saved), fmt(e.missing), e.issue, when(e.saved_at),
+      e.next ? when(e.next) : "Next collection"].map((v,i) => {
+        const td = node("td", v);
+        td.dataset.label = labels[i];
+        return td;
+      }));
+    const more = node("tr", null, "evidence");
+    more.hidden = true;
+    const box = node("td");
+    box.colSpan = 7;
+    more.append(box);
+    name.onclick = () => {
+      more.hidden = !more.hidden;
+      name.setAttribute("aria-expanded", String(!more.hidden));
+      if (!more.hidden && !box.childElementCount) feedDetails(box, e);
+    };
+    return [tr, more];
+  }));
+  if (!rows.length && all.length) {
+    const tr = node("tr"), td = node("td", "No matching employers. Try another name or status.");
+    td.colSpan = 7;
+    tr.append(td);
+    $("hRows").append(tr);
+  }
+}
+function feedDetails(box, e) {
+  for (const f of e.feeds) {
+    box.append(node("h3", [f.id, f.adapter, f.slow && "slow feed", f.status].filter(Boolean).join(" · ")));
+    box.append(node("p", f.issue + ". What to do: " + f.action));
+    box.append(node("p", "Saved " + when(f.saved_at) + " · " + fmt(f.saved) + " jobs · " + fmt(f.listed) +
+      " still listed · " + fmt(f.missing) + " without a description · " + fmt(f.errors) + " pages not read · " +
+      fmt(f.gap) + " not on the board yet · " + fmt(f.duplicates) + " possible duplicates"));
+    if (f.limited || f.incomplete) box.append(node("p", (f.limited ? "The site asked us to slow down. " : "") +
+      (f.incomplete ? "The job list came back empty or cut short. " : "") +
+      "This does not mean the jobs closed; they are kept until a full list shows them gone."));
+    box.append(node("p", "Description refresh every " + fmt(f.refresh) + " hours · page limit " + fmt(f.pages)));
+  }
+}
+function heading(id, title, intro) {
+  const panel = $(id);
+  panel.replaceChildren(node("h2", title), node("p", intro));
+  return panel;
+}
+function historyView() {
+  const panel = heading("hHistory", "Board coverage over time",
+    "Open jobs on the board each time a new collection was organized, and how many have a description. Your " +
+    "dashboard records one point per collection it sees, so the chart fills in over the coming days.");
+  const points = (health.points || []).slice().reverse();
+  if (!points.length) panel.append(node("p", "No points recorded yet."));
+  const peak = Math.max(1, ...points.map(p => Number(p.open) || 0));
+  for (const p of points.slice(0,30)) {
+    const row = node("div", null, "trend");
+    const bar = node("progress");
+    bar.max = peak;
+    bar.value = Number(p.text) || 0;
+    bar.setAttribute("aria-label", fmt(p.text) + " with a description");
+    row.append(node("span", when(p.at)), bar, node("strong", fmt(p.text) + " of " + fmt(p.open)));
+    panel.append(row);
+  }
+  panel.append(node("h3", "Collection runs, last 14 days"));
+  if (health.runsProblem) panel.append(node("p", health.runsProblem, "warning"));
+  const runs = health.runs || [];
+  if (!runs.length && !health.runsProblem) panel.append(node("p", "No runs found."));
+  const list = node("ul", null, "runs");
+  for (const r of runs.slice(0,40)) {
+    const li = node("li", null, r.result === "failure" ? "bad" : "");
+    li.append(node("strong", when(r.at) + " · " + r.workflow), " " + label(r.result) +
+      (r.minutes != null ? " · " + r.minutes.toFixed(1) + " minutes" : "") + " ",
+      safeLink(GITHUB + "actions/runs/" + r.id, "details ↗"));
+    list.append(li);
+  }
+  panel.append(list);
+}
+const label = result => ({success:"Finished", failure:"Failed", cancelled:"Stopped", skipped:"Skipped",
+  running:"Running now", timed_out:"Ran out of time"})[result] || result;
+function accuracyView() {
+  const m = health.report ? health.report.metrics : {};
+  const panel = heading("hAccuracy", "Accuracy checks", "How complete and consistent the saved files are. Saved " +
+    "files cover " + fmt(m.snapshots) + " feeds; " + fmt(m.unavailable) + " have no readable file yet.");
+  const grid = node("div", null, "cards");
+  for (const [key,title,help] of [
+      ["raw","Saved jobs","Every job in the saved files, including ones no longer listed."],
+      ["rawMissing","Saved without a description","The job page could not be read yet."],
+      ["errors","Pages not read","Job pages that gave an error at the last try."],
+      ["duplicates","Possible duplicates","Jobs that share a link or job number. Nothing is merged."],
+      ["rawOnly","Saved but not on the board yet","Usually catches up at the next collection."],
+      ["normOnly","On the board but not in the saved files","Should be 0. If not, check the last collection."],
+      ["normalized","Organized jobs","Jobs after cleaning, before the open and closing-date checks."],
+      ["past","Past the closing date","Kept in the files, not shown on the board."],
+      ["hidden","Hidden by the safety check","Looked unsafe or not like a real job."],
+      ["missing","Open jobs without a description","Visible on the board with a link to the posting."],
+      ["unknownDates","Open jobs with no first-seen date","Cannot be counted as new."],
+      ["batches","Open jobs from big first imports","50 or more found at once from one employer, usually a newly added employer."]]) {
+    const card = node("div", null, "card");
+    card.append(node("small", title), node("b", fmt(m[key])), node("span", help));
+    grid.append(card);
+  }
+  panel.append(grid);
+}
+function efficiencyView() {
+  const panel = heading("hEfficiency", "Collection efficiency",
+    "The last 7 days compared with the 7 days before, from GitHub's run list. Minutes are from start to finish of " +
+    "each run (what GitHub counts against your free minutes is close to this).");
+  const now = Date.now(), week = 7 * 86400000;
+  for (const name of ["Daily collection","Workday catch-up"]) {
+    panel.append(node("h3", name));
+    const pair = node("div", null, "cards");
+    for (const [title,from,to] of [["Last 7 days",now-week,now],["Previous 7 days",now-2*week,now-week]]) {
+      const runs = (health.runs || []).filter(r => r.workflow === name && Date.parse(r.at) > from && Date.parse(r.at) <= to);
+      const done = runs.filter(r => r.minutes != null);
+      const minutes = done.reduce((t,r) => t + r.minutes, 0);
+      const card = node("div", null, "card");
+      card.append(node("small", title));
+      const list = node("dl");
+      for (const [k,v] of [["Runs",runs.length],["Finished",runs.filter(r => r.result === "success").length],
+          ["Failed",runs.filter(r => r.result === "failure").length],["Total minutes",Math.round(minutes)],
+          ["Average minutes",done.length ? (minutes/done.length).toFixed(1) : "Unknown"]])
+        list.append(node("dt", k), node("dd", typeof v === "number" ? fmt(v) : v));
+      card.append(list);
+      pair.append(card);
+    }
+    panel.append(pair);
+  }
+  const fc = health.report && health.report.firecrawl;
+  if (fc) panel.append(node("p", "Firecrawl pages used in " + fc.month + ": " + fmt(fc.pages) +
+    " (the paid reader used for the City of Grande Prairie)."));
+}
+function advice() {
+  const todo = [];
+  const daily = (health.runs || []).find(r => r.workflow === "Daily collection" && r.result !== "running");
+  if (daily && daily.result !== "success") todo.push({title:"The last daily collection did not finish",
+    why:"It ended as " + label(daily.result).toLowerCase() + " (started " + when(daily.at) + "). Open it on GitHub to see " +
+      "which step stopped. The board keeps the jobs it already had.", link:GITHUB + "actions/runs/" + daily.id});
+  const b = health.report && health.report.browser;
+  if (b && quietSync(b)) todo.push({title:"Daily browser sync is quiet",
+    why:"Chrome on your PC has not sent checked jobs since " + when(b.latest) + ". See the PC tools tab."});
+  return todo.concat(health.report ? health.report.recommendations : []);
+}
+function actionsView() {
+  const panel = heading("hActions", "Recommended checks",
+    "Most urgent first. These are suggestions only; nothing is changed for you.");
+  const todo = advice();
+  todo.forEach((t,i) => {
+    const box = node("article");
+    box.append(node("h3", (i+1) + ". " + t.title), node("p", t.why));
+    if (t.link) box.append(safeLink(t.link, "Open on GitHub ↗"));
+    panel.append(box);
+  });
+  if (!todo.length) panel.append(node("p", "Nothing to check right now."));
+}
+const quietSync = b => !b.fresh || !b.latest || Date.now() - Date.parse(b.latest) > 26 * 3600000;
+function pcView() {
+  const box = $("pcSync"), b = health.report && health.report.browser;
+  box.replaceChildren(node("h2", "Daily browser sync"));
+  if (!b) { box.append(node("p", health.report ? "No browser sync file on GitHub yet." : health.problem)); return; }
+  box.append(node("p", "Last batch from your PC: " + when(b.latest) + " · " + fmt(b.records) + " jobs · " +
+    fmt(b.fresh) + " still fresh. Checked jobs show on your board for 24 hours, then need a new check."));
+  if (quietSync(b)) box.append(node("p", "No fresh jobs from your PC right now. On your PC, open Chrome, click Job Finder, choose " +
+    "Daily sync and make sure it is turned on. The PC must be awake, signed in and online at 10:35 AM.", "warning"));
 }

@@ -29,7 +29,7 @@ function fixture(beforePair) {
   const store = {getProperty:k=>props.get(k)??null,setProperty:(k,v)=>props.set(k,v),
     setProperties:obj=>Object.entries(obj).forEach(([k,v])=>props.set(k,v)),deleteProperty:k=>props.delete(k)};
   const services = {
-    Date:{now:()=>time},
+    Date:{now:()=>time,parse:Date.parse},
     PropertiesService:{getScriptProperties:()=>store},
     Utilities:{
       DigestAlgorithm:{SHA_256:"sha256"},MacAlgorithm:{HMAC_SHA_1:"sha1"},
@@ -234,4 +234,61 @@ test("makeReviewKey saves a long random key for the owner only",()=>{
   assert.match(key,/^[0-9a-f]{64}$/);
   owner.user = "visitor@example.org";
   assert.throws(()=>owner.makeReviewKey(),/Owner/);
+});
+
+// ---- Collection health -------------------------------------------------------------------------------------------
+const healthFile = {kind:"health",version:1,metrics:{generated:"2026-12-19T16:14:54Z",open:10,missing:2,attention:1,
+  employers:3},employers:[{name:"CIBC",status:"Rate-limited",feeds:[]}],recommendations:[],browser:null};
+function healthFixture({file=healthFile,site=200,github=200}={}) {
+  const {owner,advance} = fixture();
+  const books = new Map();
+  const makeSheet = () => {
+    const rows = [];
+    return {rows,getLastRow:()=>rows.length,setFrozenRows(){},
+      appendRow:r=>rows.push(r.map(v=>typeof v==="string" ? v.replace(/^'/,"") : v)),
+      getRange:(start,col,n,width)=>({getValues:()=>rows.slice(start-1,start-1+n).map(r=>r.slice(col-1,col-1+width))})};
+  };
+  owner.SpreadsheetApp = {flush(){},openById:()=>({getSheetByName:name=>books.get(name) || null,
+    insertSheet:name=>{const s = makeSheet(); books.set(name,s); return s;}})};
+  const calls = [];
+  const ago = ms => new Date(owner.Date.now()-ms).toISOString();                 // the fixture's own clock
+  const run = (id,at,conclusion="success") => ({id,run_attempt:1,run_started_at:at,
+    updated_at:new Date(Date.parse(at)+600000).toISOString(),status:"completed",conclusion});
+  owner.UrlFetchApp = {fetch:(url,options)=>{
+    calls.push({url,options});
+    if (url.includes("health.json")) return {getResponseCode:()=>site,getContentText:()=>JSON.stringify(file)};
+    const runs = url.includes("collect-jobs") ? [run(1,ago(12*3600000),"failure"),run(2,ago(30*86400000))]
+      : [run(3,ago(43*60000))];
+    return {getResponseCode:()=>github,getContentText:()=>JSON.stringify({workflow_runs:runs})};
+  }};
+  return {owner,calls,books,advance};
+}
+test("collection health reads health.json, GitHub runs and keeps one history row per collection",()=>{
+  const {owner,calls,books} = healthFixture();
+  const got = owner.review("health",{});
+  assert.equal(got.report.employers[0].name,"CIBC");
+  assert.equal(got.problem,"");
+  assert.match(calls[0].url,/^https:\/\/jologuevarra555-hue\.github\.io\/Job-board\/health\.json\?t=\d+$/);
+  assert.deepEqual(JSON.parse(JSON.stringify(got.runs.map(r=>[r.id,r.workflow,r.result,r.minutes]))),
+    [[3,"Workday catch-up","success",10],[1,"Daily collection","failure",10]]);   // newest first, 14 days only
+  assert.equal(calls.filter(c=>c.url.includes("/actions/workflows/")).length,2);
+  assert.deepEqual(JSON.parse(JSON.stringify(got.points)),[{at:"2026-12-19T16:14:54Z",open:10,text:8,attention:1}]);
+  const again = owner.review("health",{});
+  assert.equal(again.points.length,1);                                      // same collection: no second row
+  assert.equal(calls.filter(c=>c.url.includes("/actions/workflows/")).length,2);  // runs come from the cache
+  assert.equal(books.get("Health history").rows[0][0],"collected");
+});
+test("collection health explains a missing file or GitHub trouble and stays locked",()=>{
+  const missing = healthFixture({site:404}).owner.review("health",{});
+  assert.equal(missing.report,null);
+  assert.match(missing.problem,/not published yet/);
+  assert.deepEqual(JSON.parse(JSON.stringify(missing.points)),[]);
+  const odd = healthFixture({file:{kind:"board"}}).owner.review("health",{});
+  assert.equal(odd.report,null);
+  const down = healthFixture({github:500}).owner.review("health",{});
+  assert.ok(down.report);
+  assert.match(down.runsProblem,/error 500/);
+  const locked = healthFixture().owner;
+  locked.review("lock");
+  assert.throws(()=>locked.review("health",{}),/Locked/);
 });

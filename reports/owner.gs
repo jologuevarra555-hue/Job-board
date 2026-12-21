@@ -79,9 +79,9 @@ function review(action, data) {
   try {
     const auth = authorize_(action,data);
     if (auth) return auth;
-    if (action === "code" || action === "decide") {      // Code review page: no spreadsheet, no need to hold the lock
+    if (action === "code" || action === "decide" || action === "health") {  // these pages wait on GitHub: free the lock
       lock.releaseLock();
-      return action === "code" ? codeQueue_() : decide_(data);
+      return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) : health_();
     }
     const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("Reports");
     const last = sheet.getLastRow();
@@ -214,4 +214,86 @@ function makeReviewKey() {
   PropertiesService.getScriptProperties().setProperty("REVIEW_KEY",key);
   console.log("Your new REVIEW_KEY (paste it into GitHub as the secret REVIEW_KEY, then close this log):\n" + key);
   return "Saved. Copy the key from the log below into GitHub.";
+}
+
+// ---- Collection health and PC tools --------------------------------------------------------------------------------
+// The numbers come from health.json, which the site build writes after every collection (pipeline/health.py: the same
+// checks as the Collection health page Codex made for your PC). Run history comes from GitHub's list of workflow runs.
+// Coverage over time is kept in a "Health history" tab of the reports spreadsheet: one row per new collection seen.
+const SITE = "https://jologuevarra555-hue.github.io/Job-board/";
+const WORKFLOWS = [["collect-jobs.yml","Daily collection"],["workday-catchup.yml","Workday catch-up"]];
+const DAY = 86400000;
+function health_() {
+  let report = null, problem = "";
+  try {
+    const res = UrlFetchApp.fetch(SITE + "health.json?t=" + Date.now(),{muteHttpExceptions:true});
+    const code = res.getResponseCode();
+    if (code === 200) {
+      try { report = JSON.parse(res.getContentText()); } catch (_) { report = null; }
+      if (!report || report.kind !== "health" || !report.metrics || !Array.isArray(report.employers)) {
+        report = null;
+        problem = "The collection health file could not be read. It is rebuilt after the next collection.";
+      }
+    } else problem = code === 404 ? "Collection health is not published yet. It appears after the next site update " +
+      "(after the next collection, or press Run workflow on Publish site in GitHub's Actions tab)."
+      : "Could not reach your site (error " + code + "). Try again in a minute.";
+  } catch (_) { problem = "Could not reach your site. Try again in a minute."; }
+  let runs = [], runsProblem = "";
+  try { runs = runs_(); } catch (e) { runsProblem = e.message; }
+  return {report,problem,points:coverage_(report && report.metrics),runs,runsProblem};
+}
+function runs_() {
+  const cache = CacheService.getScriptCache();
+  const saved = cache.get("healthRuns");
+  if (saved) return JSON.parse(saved);
+  const since = Date.now() - 14*DAY, out = [];
+  const started = r => Date.parse(r.run_started_at || r.created_at);
+  for (const [file,name] of WORKFLOWS) {
+    for (let page = 1; page <= 4; page++) {
+      const res = github_("/actions/workflows/" + file + "/runs?branch=main&per_page=100&page=" + page,{method:"get"});
+      const code = res.getResponseCode();
+      if (code !== 200) throw Error("Could not read the run history from GitHub (error " + code + "). Try again later.");
+      const list = JSON.parse(res.getContentText()).workflow_runs || [];
+      for (const r of list) {
+        const start = started(r), end = Date.parse(r.updated_at);
+        if (!(start >= since) || !Number.isSafeInteger(r.id)) continue;
+        const done = r.status === "completed";
+        out.push({workflow:name,id:r.id,attempt:r.run_attempt,at:r.run_started_at || r.created_at,
+          minutes:done && end >= start ? Math.round((end-start)/600)/100 : null,
+          result:done ? String(r.conclusion || "unknown") : "running"});
+      }
+      if (list.length < 100 || list.some(r => started(r) < since)) break;
+    }
+  }
+  out.sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
+  try { cache.put("healthRuns",JSON.stringify(out),1200); } catch (_) { /* too big to cache: read it fresh next time */ }
+  return out;
+}
+function coverage_(m) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return [];
+  try {
+    const book = SpreadsheetApp.openById(SHEET_ID);
+    const sheet = book.getSheetByName("Health history") || book.insertSheet("Health history");
+    let last = sheet.getLastRow();
+    if (!last) {
+      sheet.appendRow(["collected","open","withText","attention","employers"]);
+      sheet.setFrozenRows(1);
+      last = 1;
+    }
+    const latest = last > 1 ? String(sheet.getRange(last,1,1,1).getValues()[0][0]) : "";
+    if (m && typeof m.generated === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(m.generated) &&
+        m.generated !== latest && Number.isSafeInteger(m.open) && Number.isSafeInteger(m.missing)) {
+      sheet.appendRow(["'" + m.generated,m.open,m.open - m.missing,
+        Number.isSafeInteger(m.attention) ? m.attention : "",Number.isSafeInteger(m.employers) ? m.employers : ""]);
+      SpreadsheetApp.flush();
+      last++;
+    }
+    if (last < 2) return [];
+    const start = Math.max(2,last-59);
+    return sheet.getRange(start,1,last-start+1,4).getValues()
+      .map(([at,open,text,attention]) => ({at:String(at),open,text,attention}));
+  } finally {
+    lock.releaseLock();
+  }
 }
