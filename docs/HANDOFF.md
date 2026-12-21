@@ -57,6 +57,8 @@ what is still open, so a new chat can pick up without the old conversation.
 | Winnipeg, Surrey, Metro Vancouver, Calgary Board of Education, Edmonton Public Schools | `peoplesoft_cg` (PeopleSoft "View All Jobs" list `Page=HRS_APP_SCHJOB_FL`, a plain GET with guest cookies; job pages read by `calgary_peoplesoft.parse_job_page`) | added 2026-12-21: 28, 21, 24, 15 and 4 jobs. School boards' locations are school names, so `locations.BUILDINGS_ONLY` places them in their city. |
 | Western University | `peoplesoft_cg` with `"browser_list": true` (the plain list shows 50 jobs; the rest load as you scroll, so the list is read with the browser, `browser.pages(scroll_rows=...)`; job pages are plain GETs) and its own field ids (`list_fields`, `job_fields`: department, appointment type and status, employee group, pay) | added 2026-12-21: 102 jobs, all read. Without the browser the 50-job list is kept and nothing is marked closed. |
 | McMaster University (staff `mcmaster`, faculty `mcmasterfaculty`) | `peoplesoft_classic`: one browser visit (`browser.visit()`) reads the careers.mcmaster.ca portal list inside its `TargetContent` frame, presses the page's own "next" button (25 jobs a page), then opens each job page on hrprd.mcmaster.ca in the same visit (opened on their own they ask to sign in) | added 2026-12-21: 37 staff and 65 faculty jobs, all read. A job's hrprd address is only its key; "Open on employer site" goes to the list (`posting_url`), because visitors cannot open a job page directly. Jobs at the Ron Joyce Centre (Burlington) are placed in Hamilton. |
+| Regina, Canada Life, Wilfrid Laurier University | `sf_rmk` (their newer SuccessFactors sites jobs.regina.ca, jobs.canadalife.com, careers.wlu.ca; the finder had matched older sign-in links) | added 2026-12-21: about 15, 71 and 17 jobs |
+| Cambridge, Peterborough | `sf_classic_links`: the list on the city's own careers page (Cambridge's table also gives posted and closing dates). Each job links to an older SuccessFactors page on career17.sapsf.com, whose robots.txt forbids all reading, so those pages are never opened and the board shows no posting text | added 2026-12-21: 21 and 6 jobs |
 | Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet | `dayforce`: the list page is read with a real browser (`pipeline/browser.py`, owner's choice 2026-12-21: Playwright driving the Google Chrome GitHub's runner already has; `playwright` in requirements.txt, no workflow change), job pages as plain HTML (__NEXT_DATA__ "jobs") | added 2026-12-21: 6, 7, 7, 2, 7 and 25 jobs, all in Canada. One lane ("dayforce"), one browser at a time. The list's own data needs the page's CSRF token, so it is never called directly. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
@@ -95,7 +97,9 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   its staff-only page (FOCUS=Employee).
   Western and McMaster: done 2026-12-21, see the table above.
   `job-boards.greenhouse.io/mcmastercarr` is McMaster-Carr (a US company), not McMaster University.
-  Classic SuccessFactors (6): Cambridge, Peterborough, Saskatoon, Regina, Canada Life, Laurier.
+  SuccessFactors group: done 2026-12-21, see the table above (Regina, Canada Life, Laurier, Cambridge, Peterborough).
+  Still open: City of Saskatoon. Its job list is on hcm17.sapsf.com, whose robots.txt says "Disallow: /", so it may not
+  be read; its careers page (saskatoon.ca) only links there.
   Dayforce: done 2026-12-21, see the table above.
   iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. UKG (3): Chatham-Kent, Lacombe, Servus.
   BambooHR: Hamilton (the finder also matched New Westminster's and Lethbridge's police boards, not the cities').
