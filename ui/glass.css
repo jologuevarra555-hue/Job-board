@@ -1,0 +1,174 @@
+/* Draft: "Glass over the range". Loaded after board.css. The landscape becomes the ground of the whole page and every
+   working surface is frosted glass held over it, so the sky, sun and lake tint what sits on top. */
+
+:root {
+  --glass: light-dark(rgb(255 255 255 / .58), rgb(14 34 38 / .52));
+  --glass-strong: light-dark(rgb(255 255 255 / .8), rgb(13 30 34 / .74));
+  --glass-soft: light-dark(rgb(255 255 255 / .38), rgb(255 255 255 / .05));
+  --glass-rim: light-dark(rgb(255 255 255 / .75), rgb(255 255 255 / .11));
+  --glass-shine: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .1));
+  --glass-line: light-dark(rgb(21 47 48 / .1), rgb(255 255 255 / .09));
+  --frost: blur(22px) saturate(170%);
+  --lift: 0 1px 1px rgb(6 40 36 / .05), 0 18px 44px -14px light-dark(rgb(6 48 42 / .28), rgb(0 0 0 / .55));
+  --muted: light-dark(#43595a, #b9cbc8);
+  --line: var(--glass-line);
+  --sel: light-dark(rgb(214 240 229 / .75), rgb(131 221 192 / .13));
+  --warm: light-dark(rgb(255 236 218 / .85), rgb(255 167 122 / .14));
+  --sky-top: light-dark(#9fcbc5, #0a1a2b);
+  --sky-low: light-dark(#c6e0dc, #183957);
+}
+
+/* The sky, range and lake, fixed behind everything. Sky and lake sit on the root; the drawn range floats between them. */
+:root {
+  --range-w: max(100vw, 1600px);
+  --range-h: calc(var(--range-w) * .2593);
+  --range-top: 30px;
+  --lake: light-dark(#4c928a, #2b4d48);
+  --lake-deep: light-dark(#246159, #0d2224);
+  background:
+    linear-gradient(var(--lake), var(--lake-deep) 70vh) 0 calc(var(--range-top) + var(--range-h) - 2px) / 100% 100vh no-repeat fixed,
+    radial-gradient(55% 40% at 10% 0%, light-dark(rgb(255 255 255 / .55), rgb(60 170 150 / .24)), transparent 70%) fixed,
+    radial-gradient(45% 35% at 88% 6%, light-dark(rgb(255 214 160 / .5), rgb(130 100 200 / .2)), transparent 70%) fixed,
+    linear-gradient(var(--sky-top), var(--sky-low) calc(var(--range-top) + 40px)) fixed;
+}
+:root.dark {
+  background:
+    linear-gradient(var(--lake), var(--lake-deep) 70vh) 0 calc(var(--range-top) + var(--range-h) - 2px) / 100% 100vh no-repeat fixed,
+    radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent 51%) 0 0 / 190px 170px fixed,
+    radial-gradient(1px 1px at 70% 60%, #fff6 50%, transparent 51%) 0 0 / 230px 210px fixed,
+    radial-gradient(55% 40% at 10% 0%, rgb(60 170 150 / .24), transparent 70%) fixed,
+    radial-gradient(45% 35% at 88% 6%, rgb(130 100 200 / .2), transparent 70%) fixed,
+    linear-gradient(var(--sky-top), var(--sky-low) calc(var(--range-top) + 40px)) fixed;
+}
+body { position: relative; isolation: isolate; }
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
+body::before {
+  z-index: -2; inset: var(--range-top) auto auto 50%; width: var(--range-w); height: var(--range-h); margin-left: calc(var(--range-w) / -2);
+  background: url("range.svg") center / 100% 100% no-repeat;
+  /* the range fades out under the headline and melts into the lake at its foot */
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / .25) 0%, #000 48%), linear-gradient(transparent 55%, #000 80%);
+  mask-composite: add;
+}
+/* fine frost grain over the whole scene, so the glass reads as etched rather than plastic */
+body::after {
+  z-index: -1; opacity: .3; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root.dark body::after { opacity: .2; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the range sinks toward the lake as you read down the list: the only page motion */
+    body::before { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    @keyframes settle { to { translate: 0 14px; scale: 1.03; opacity: .75; } }
+  }
+}
+
+/* Glass recipe */
+.top, .controls, .row, .pane, .none, dialog, #calendar, .tk-welcome, .tk-card, .tk-cal-box, .tk-empty, .tk-tabs button {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift);
+}
+
+/* Header floats as a glass bar, sticky */
+.top { position: sticky; top: 10px; z-index: 4; width: min(1290px, calc(100% - 20px)); margin: 10px auto 0;
+  border-radius: 20px; padding-top: 0; }
+.top .wrap { width: calc(100% - 40px); }
+.bar { min-height: 64px; }
+nav a[aria-current]::after { bottom: 8px; left: 50%; width: 5px; height: 5px; border-radius: 50%; translate: -50% 0;
+  box-shadow: 0 0 12px var(--accent); }
+#saved { background: var(--accent); color: var(--accent-ink); }
+#theme { border-color: var(--glass-rim); background: var(--glass-soft); }
+
+/* Hero: no panel of its own, it sits in the open sky */
+.hero { background: none; overflow: visible; }
+.hero::before, .hero::after, :root.dark .hero::after { display: none; }
+.intro { padding: 58px 0 92px; position: relative; }
+/* a breath of sky behind the headline keeps it legible over the drawn range */
+.intro::before { content: ""; position: absolute; z-index: -1; inset: -20px auto 20px -10%; width: min(860px, 80%);
+  background: radial-gradient(closest-side, light-dark(rgb(198 224 220 / .94), rgb(20 44 72 / .82)) 55%, transparent);
+  filter: blur(6px); }
+h1 { font-size: clamp(48px, 5.4vw, 86px); line-height: 1.02; text-wrap: balance; }
+h1 em { color: light-dark(#075847, #9ff0d1); }
+#made { color: light-dark(#2e4a47, #d4e7e0); font-size: 17px; }
+
+/* Search slab */
+.controls { margin-top: -44px; padding: 12px; border-radius: 22px; background: var(--glass-strong);
+  transition: box-shadow .25s, background .25s; }
+.controls:focus-within { box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 4px light-dark(rgb(8 100 81 / .14), rgb(131 221 192 / .16)), var(--lift); }
+.region::before { background: var(--glass-line); }
+.region option, .sort option { background: light-dark(#fff, #16282a); }
+
+/* Buttons: primary is a polished gem of the accent, secondary is clear glass */
+.btn, .more { background: var(--glass-soft); border-color: var(--glass-rim);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn.primary {
+  background: linear-gradient(180deg, light-dark(#0f7a63, #a4ecd3), light-dark(#075845, #74d2b3));
+  border-color: light-dark(#06503f, #b8f4de);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 8px 22px -8px light-dark(rgb(8 100 81 / .7), rgb(131 221 192 / .45));
+}
+.btn.primary:hover { background: linear-gradient(180deg, light-dark(#11876d, #b5f2dc), light-dark(#086451, #83ddc0)); }
+.btn:hover, .more:hover { background: var(--sel); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.btn.primary, .btn, .more { transition: background .2s, border-color .2s, box-shadow .2s, transform .2s cubic-bezier(.2, .8, .2, 1); }
+.btn:active, .more:active { transform: translateY(1px) scale(.99); }
+
+input, select, #issueForm textarea { background: var(--glass-soft); border-color: var(--glass-rim); }
+
+/* Results */
+#count { color: light-dark(#0b2624, #f4faf7); }
+.sort { background: var(--glass); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border: 1px solid var(--glass-rim); border-radius: 999px; padding: 0 14px; box-shadow: inset 0 1px 0 var(--glass-shine); }
+.sort [data-icon=sort] { left: 14px; }
+.sort [data-icon=down] { right: 14px; }
+.sort select { color: light-dark(#1f3a37, #dbe9e5); }
+.rows { gap: 12px; }
+.row { -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  transition: background .24s, border-color .24s, box-shadow .24s, transform .24s cubic-bezier(.2, .8, .2, 1); }
+.row:hover { background: var(--glass-strong); border-color: var(--glass-rim); transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 22px 40px -16px light-dark(rgb(6 48 42 / .35), rgb(0 0 0 / .6)); }
+.row.sel {
+  background: var(--glass-strong);
+  border-color: light-dark(rgb(8 100 81 / .55), rgb(131 221 192 / .55));
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 3px light-dark(rgb(8 100 81 / .1), rgb(131 221 192 / .1)), var(--lift);
+}
+.mark { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 2px 6px rgb(6 40 36 / .08); }
+.new { background: var(--accent); color: var(--accent-ink); }
+.cl.soon { border: 1px solid light-dark(rgb(162 67 28 / .18), rgb(255 191 152 / .2)); }
+
+/* Reading pane: densest glass, for long text */
+.pane { background: var(--glass-strong); top: 92px; max-height: calc(100dvh - 108px);
+  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+.post .star, .copy { border-color: var(--glass-rim); background: var(--glass-soft); }
+.notice, #types label, .tk-editor { background: light-dark(rgb(255 255 255 / .55), rgb(255 255 255 / .04));
+  border: 1px solid var(--glass-line); }
+.text { color: light-dark(#28403f, #d3e1de); }
+
+/* Dialogs */
+dialog { background: var(--glass-strong); -webkit-backdrop-filter: blur(34px) saturate(170%); backdrop-filter: blur(34px) saturate(170%); border-radius: 22px; }
+dialog::backdrop { background: light-dark(rgb(16 52 50 / .28), rgb(2 10 14 / .55)); backdrop-filter: blur(8px) saturate(120%); }
+details { border-color: var(--glass-line); }
+
+/* Tracker */
+.tk-card, .tk-cal-box, .tk-welcome { background: var(--glass-strong); }
+#tracker { position: relative; padding-top: 34px; }
+#tracker::before { content: ""; position: absolute; z-index: -1; inset: 0 auto auto -10%; width: min(860px, 80%); height: 200px;
+  background: radial-gradient(closest-side, light-dark(rgb(198 224 220 / .94), rgb(20 44 72 / .82)) 55%, transparent); filter: blur(6px); }
+#trackerStatus { background: var(--glass-strong); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  border: 1px solid var(--glass-rim); border-radius: 12px; padding: 8px 14px; }
+.tk-tabs button[aria-pressed=true]:not(.stage-all) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+@media (max-width: 859px) {
+  :root { --range-w: max(100vw, 1000px); --range-top: 60px; }
+  .intro::before { width: 120%; }
+  .top { top: 6px; width: calc(100% - 12px); margin-top: 6px; border-radius: 16px; }
+  .top .wrap { width: calc(100% - 24px); }
+  .intro { padding: 30px 0 96px; }
+  .controls { margin-top: -30px; }
+  .row.sel { background: var(--glass); border-color: var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift); }
+  .reading .pane { background: var(--glass-strong); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: light-dark(#fff, #16282a); --glass-strong: var(--glass); --glass-soft: var(--glass); }
+}
+@media (prefers-reduced-motion: reduce) { .row:hover { transform: none; } }
