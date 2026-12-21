@@ -24,7 +24,8 @@ LOCAL = {
     "vaughan": "Vaughan ON", "niagarafalls": "Niagara Falls ON", "mississauga": "Mississauga ON",
     "saintjohn": "Saint John NB", "stjohns": "St. John's NL",
     "winnipeg": "Winnipeg MB", "surrey": "Surrey BC", "cbe": "Calgary AB", "epsb": "Edmonton AB",
-    "western": "London ON", "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
+    "western": "London ON", "mcmaster": "Hamilton ON", "mcmasterfaculty": "Hamilton ON",
+    "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
 }
 BUILDINGS_ONLY = {"epsb", "cbe"}     # school boards whose job location is a school or building in their own city
 REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"), "AB"),

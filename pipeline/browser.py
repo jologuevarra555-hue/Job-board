@@ -12,6 +12,7 @@ JF_CHROME (an environment variable) can point at another Chrome or Chromium prog
 channel is used. No HTTP happens here except through the browser."""
 import os
 import threading
+from contextlib import contextmanager
 
 from .fetch import FetchError
 
@@ -63,47 +64,106 @@ def _scroll_until_stable(page, rows: str, max_rounds: int = 80, settle_ms: int =
         page.wait_for_timeout(settle_ms)
 
 
-def pages(url: str, *, wait_for: str, next_button: str = None, max_pages: int = 40, scroll_rows: str = None) -> list:
-    """The page's HTML once `wait_for` (a CSS selector) has appeared, then again after each press of `next_button` (a CSS
-    selector), until that button is gone or disabled or max_pages is reached. With `scroll_rows` (a CSS selector for one
-    row), the page is first scrolled until no more rows load. Raises FetchError when the browser cannot start or the
-    page does not load."""
-    if not available():
-        raise FetchError(f"{url}: the browser reader is not installed (pip install playwright)")
-    from playwright.sync_api import Error as PlaywrightError, sync_playwright
-    out = []
-    try:
-        with _ONE_AT_A_TIME, sync_playwright() as p:
-            browser = _launch(p)
+class Visit:
+    """One browser visit: every page opened in it shares the guest cookies the site gives any visitor (McMaster's job
+    pages open only after its list was seen). Nothing is kept after the visit."""
+
+    def __init__(self, context, error_type):
+        self._ctx, self._error = context, error_type
+
+    def _open(self, url, frame):
+        page = self._ctx.new_page()
+        page.route("**/*", lambda route: route.abort() if route.request.resource_type in SKIP_TYPES
+                   else route.continue_())
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT_MS)
+        if resp is not None and resp.status >= 400:
+            page.close()
+            raise FetchError(f"{url}: HTTP {resp.status}", status=resp.status)
+        if not frame:
+            return page, (lambda: page)
+        page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+        if page.frame(name=frame) is None:
+            page.close()
+            raise FetchError(f"{url}: the page has no '{frame}' frame: the site layout may have changed")
+        return page, (lambda: page.frame(name=frame))
+
+    def pages(self, url, *, wait_for, next_button=None, max_pages=40, scroll_rows=None, frame=None) -> list:
+        """The HTML once `wait_for` (a CSS selector) has appeared, then again after each press of `next_button`, until
+        that button is gone or disabled or max_pages is reached. `scroll_rows` (a CSS selector for one row): scroll
+        first until no more rows load. `frame`: read and press inside the page's frame of that name."""
+        out = []
+        try:
+            page, target = self._open(url, frame)
             try:
-                page = browser.new_page()
-                page.route("**/*", lambda route: route.abort() if route.request.resource_type in SKIP_TYPES
-                           else route.continue_())
-                resp = page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT_MS)
-                if resp is not None and resp.status >= 400:
-                    raise FetchError(f"{url}: HTTP {resp.status}", status=resp.status)
                 for _ in range(max_pages):
+                    t = target()
                     try:
-                        page.wait_for_selector(wait_for, timeout=TIMEOUT_MS)
-                    except PlaywrightError:
-                        out.append(page.content())     # an empty list looks like this too: the reader decides
+                        t.wait_for_selector(wait_for, timeout=TIMEOUT_MS)
+                    except self._error:
+                        out.append(t.content())        # an empty list looks like this too: the reader decides
                         break
                     page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
                     if scroll_rows:
                         _scroll_until_stable(page, scroll_rows)
-                    html = page.content()
+                    html = target().content()
                     if out and html == out[-1]:
                         break
                     out.append(html)
                     if not next_button:
                         break
-                    btn = page.query_selector(next_button)
+                    btn = target().query_selector(next_button)
                     if btn is None or not btn.is_enabled() or btn.get_attribute("aria-disabled") == "true":
                         break
-                    btn.click()
+                    if btn.is_visible():
+                        btn.click()
+                    else:                              # an image-only link has no size while images are not loaded
+                        btn.evaluate("b => b.click()")
                     page.wait_for_timeout(1500)
+            finally:
+                page.close()
+        except self._error as e:
+            raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
+        return out
+
+    def html(self, url, *, wait_for=None, frame=None) -> str:
+        """One page's HTML (inside `frame` if given), once `wait_for` has appeared when given."""
+        try:
+            page, target = self._open(url, frame)
+            try:
+                if wait_for:
+                    try:
+                        target().wait_for_selector(wait_for, timeout=TIMEOUT_MS)
+                    except self._error:
+                        pass                           # the reader decides what an unexpected page means
+                page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                return target().content()
+            finally:
+                page.close()
+        except self._error as e:
+            raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
+
+
+@contextmanager
+def visit():
+    """with browser.visit() as v: v.pages(...), v.html(...). Raises FetchError when the browser cannot start."""
+    if not available():
+        raise FetchError("the browser reader is not installed (pip install playwright)")
+    from playwright.sync_api import Error as PlaywrightError, sync_playwright
+    try:
+        with _ONE_AT_A_TIME, sync_playwright() as p:
+            browser = _launch(p)
+            try:
+                yield Visit(browser.new_context(), PlaywrightError)
             finally:
                 browser.close()
     except PlaywrightError as e:
-        raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
-    return out
+        raise FetchError(f"the browser stopped ({str(e).splitlines()[0][:200]})") from e
+
+
+def pages(url: str, *, wait_for: str, next_button: str = None, max_pages: int = 40, scroll_rows: str = None,
+          frame: str = None) -> list:
+    """Visit.pages in a visit of its own (Dayforce, Western). Raises FetchError when the browser cannot start or the
+    page does not load."""
+    with visit() as v:
+        return v.pages(url, wait_for=wait_for, next_button=next_button, max_pages=max_pages, scroll_rows=scroll_rows,
+                       frame=frame)

@@ -56,6 +56,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | Walmart Canada | `schema_jobs` (careers.walmart.ca; `sitemap_lastmod_unreliable`, `max_jobs`) | added 2026-12-21: 500 jobs in the sitemap; the sitemap gives every job the same time, so a page is re-read after refresh_hours (a week) instead |
 | Winnipeg, Surrey, Metro Vancouver, Calgary Board of Education, Edmonton Public Schools | `peoplesoft_cg` (PeopleSoft "View All Jobs" list `Page=HRS_APP_SCHJOB_FL`, a plain GET with guest cookies; job pages read by `calgary_peoplesoft.parse_job_page`) | added 2026-12-21: 28, 21, 24, 15 and 4 jobs. School boards' locations are school names, so `locations.BUILDINGS_ONLY` places them in their city. |
 | Western University | `peoplesoft_cg` with `"browser_list": true` (the plain list shows 50 jobs; the rest load as you scroll, so the list is read with the browser, `browser.pages(scroll_rows=...)`; job pages are plain GETs) and its own field ids (`list_fields`, `job_fields`: department, appointment type and status, employee group, pay) | added 2026-12-21: 102 jobs, all read. Without the browser the 50-job list is kept and nothing is marked closed. |
+| McMaster University (staff `mcmaster`, faculty `mcmasterfaculty`) | `peoplesoft_classic`: one browser visit (`browser.visit()`) reads the careers.mcmaster.ca portal list inside its `TargetContent` frame, presses the page's own "next" button (25 jobs a page), then opens each job page on hrprd.mcmaster.ca in the same visit (opened on their own they ask to sign in) | added 2026-12-21: 37 staff and 65 faculty jobs, all read. A job's hrprd address is only its key; "Open on employer site" goes to the list (`posting_url`), because visitors cannot open a job page directly. Jobs at the Ron Joyce Centre (Burlington) are placed in Hamilton. |
 | Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet | `dayforce`: the list page is read with a real browser (`pipeline/browser.py`, owner's choice 2026-12-21: Playwright driving the Google Chrome GitHub's runner already has; `playwright` in requirements.txt, no workflow change), job pages as plain HTML (__NEXT_DATA__ "jobs") | added 2026-12-21: 6, 7, 7, 2, 7 and 25 jobs, all in Canada. One lane ("dayforce"), one browser at a time. The list's own data needs the page's CSRF token, so it is never called directly. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
@@ -92,10 +93,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   Still open: Durham (`recruitregion.durham.ca` answers robots.txt with 403) and Niagara Region
   (`careers.niagararegion.ca` closes the connection on robots.txt), so nothing may be read; Greater Sudbury links only to
   its staff-only page (FOCUS=Employee).
-  Western: done 2026-12-21, see the table above. McMaster (owner's links): the careers.mcmaster.ca portal frames
-  `hrprd.mcmaster.ca/psc/prhrprd/.../HRS_HRAM.HRS_APP_SCHJOB.GBL?...SiteId=1001` (staff; 1000 is faculty), a classic
-  page that opens only through the portal (directly it asks to sign in) and shows 25 of 37 jobs a page; next page needs
-  the browser's "next" button (the next step).
+  Western and McMaster: done 2026-12-21, see the table above.
   `job-boards.greenhouse.io/mcmastercarr` is McMaster-Carr (a US company), not McMaster University.
   Classic SuccessFactors (6): Cambridge, Peterborough, Saskatoon, Regina, Canada Life, Laurier.
   Dayforce: done 2026-12-21, see the table above.
