@@ -40,10 +40,17 @@ class PublishedSite(unittest.TestCase):
         for page in self.mod.PAGES:
             html = (self.out / page).read_text(encoding="utf-8")
             settings = html.split('<dialog id="preferences"', 1)[1].split("</dialog>", 1)[0]
-            for control in ('id="login"', 'id="syncStatus"', 'href="mailto:', 'id="siteIssue"'):
+            for control in ('id="login"', 'id="syncStatus"', 'href="mailto:', 'id="siteIssue"', 'href="ui/privacy.html"',
+                            'id="erase"'):
                 self.assertEqual(html.count(control), 1)
                 self.assertIn(control, settings)
             self.assertIn('src="ui/board.js?v=', html)
+
+    def test_the_privacy_page_is_published_and_runs_nothing(self):
+        page = (self.out / "ui" / "privacy.html").read_text(encoding="utf-8")
+        for said in ("Delete my data", "easyjobfind.support@gmail.com", "email address", "outside Canada"):
+            self.assertIn(said, page)
+        self.assertNotIn("<script", page)
 
     def test_pages_and_files(self):
         for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "ui/range.svg", "ui/dm-sans.woff2",

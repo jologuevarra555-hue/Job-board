@@ -35,7 +35,7 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
 UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js",
-            "look.js", "glass.css", "sky.js", "labour.js", "critters.js",
+            "privacy.html", "look.js", "glass.css", "sky.js", "labour.js", "critters.js",
             "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt")
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"

@@ -421,6 +421,7 @@
 
   function updateLibrary() {
     showStars();
+    $("dataTools").hidden = stars === guest;
     const view = tracking() ? "trackerLink" : starred() ? "library" : "explore";
     for (const id of ["library", "explore", "trackerLink"]) {
       if (id === view) $(id).setAttribute("aria-current", "page");
@@ -964,6 +965,17 @@
   const reports = document.documentElement.dataset.reports;
   $("settings").onclick = () => $("preferences").showModal();
   $("closePrefs").onclick = () => $("preferences").close();
+  const askErase = open => { $("eraseConfirm").hidden = !open; $("erase").setAttribute("aria-expanded", String(open)); };
+  $("preferences").addEventListener("close", () => askErase(false));
+  $("erase").onclick = () => { $("eraseStatus").textContent = ""; askErase($("eraseConfirm").hidden); };
+  $("eraseNo").onclick = () => { askErase(false); $("erase").focus(); };
+  $("eraseYes").onclick = async () => {
+    $("eraseYes").disabled = $("eraseNo").disabled = $("erase").disabled = true;
+    $("eraseStatus").textContent = "Deleting…";
+    $("eraseStatus").textContent = await account.erase();
+    $("eraseYes").disabled = $("eraseNo").disabled = $("erase").disabled = false;
+    askErase(false);
+  };
   if (reports) {
     $("siteIssue").hidden = false;
     $("siteIssue").onclick = () => { $("preferences").close(); report(); };

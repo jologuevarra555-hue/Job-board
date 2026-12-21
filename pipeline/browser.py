@@ -7,6 +7,8 @@ Rules, the same as for every other reader:
  * only the page asked for is opened; images, fonts and media are not downloaded;
  * nothing is typed, submitted or signed in to: a reader may only scroll or press a page's own "next page" button;
    (scroll_rows: lists that load more rows as you scroll, such as Western University's PeopleSoft list)
+   and, where the owner allowed it for a site, one button that shows the full job list (press_first: Halifax's
+   BrassRing site shows 10 featured jobs until its "Job Opportunities" button is pressed; owner's decision 2026-12-21);
  * the browser is closed after each page.
 JF_CHROME (an environment variable) can point at another Chrome or Chromium program; otherwise Playwright's "chrome"
 channel is used. No HTTP happens here except through the browser."""
@@ -87,14 +89,22 @@ class Visit:
             raise FetchError(f"{url}: the page has no '{frame}' frame: the site layout may have changed")
         return page, (lambda: page.frame(name=frame))
 
-    def pages(self, url, *, wait_for, next_button=None, max_pages=40, scroll_rows=None, frame=None) -> list:
+    def pages(self, url, *, wait_for, next_button=None, max_pages=40, scroll_rows=None, frame=None,
+              press_first=None) -> list:
         """The HTML once `wait_for` (a CSS selector) has appeared, then again after each press of `next_button`, until
         that button is gone or disabled or max_pages is reached. `scroll_rows` (a CSS selector for one row): scroll
-        first until no more rows load. `frame`: read and press inside the page's frame of that name."""
+        first until no more rows load. `frame`: read and press inside the page's frame of that name. `press_first`:
+        a button pressed once, before reading, that shows the full list (only where the owner allowed it)."""
         out = []
         try:
             page, target = self._open(url, frame)
             try:
+                if press_first:
+                    target().wait_for_selector(press_first, timeout=TIMEOUT_MS)
+                    page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                    target().click(press_first)
+                    page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                    page.wait_for_timeout(1500)
                 for _ in range(max_pages):
                     t = target()
                     try:
