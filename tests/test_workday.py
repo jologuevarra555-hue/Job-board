@@ -66,6 +66,20 @@ class Workday(unittest.TestCase):
         self.assertTrue(all(u.startswith("https://td.wd3.myworkdayjobs.com/wday/cxs/td/TD_Bank_Careers/job/") for u in gets))
         self.assertEqual(len(saved["postings"]), 2)
 
+    def test_applied_facets_filter_the_list_like_the_careers_page(self):
+        sent = []
+
+        def post(url, payload):
+            sent.append(payload["appliedFacets"])
+            return fetched(LIST if payload["offset"] == 0 else {"total": 0, "jobPostings": []})
+        canada = {**SRC, "applied_facets": {"Location_Country": ["canada-id"]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            for src in (SRC, canada):
+                workday.fetch_source(src, tmp, fetch_fn=lambda u, **k: fetched(DETAIL, u), robots_fn=lambda u: True,
+                                     sleep=lambda s: None, post_fn=post)
+        self.assertEqual(sent[0], {})                                      # no filter unless sources.json asks
+        self.assertEqual(sent[-1], {"Location_Country": ["canada-id"]})
+
     def test_stops_asking_after_repeated_too_many_requests(self):
         from pipeline.fetch import FetchError
         many = {"total": 8, "jobPostings": [{"title": f"Job {i}", "externalPath": f"/job/x_R{i}", "bulletFields": [f"R{i}"]}

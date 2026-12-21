@@ -48,6 +48,10 @@ what is still open, so a new chat can pick up without the old conversation.
 | 21 Workday employers (TD, CIBC, Desjardins, Enbridge, TC Energy, Cenovus, ENMAX, Canadian Tire, AIMCo, WCB, NAIT, Bow Valley, UBC, McGill, uOttawa, Waterloo, Ajax, Milton, Whitby, Niagara Falls, Vernon) | `workday` | added 2026-12-15 |
 | 18 SuccessFactors employers (Toronto, Ottawa, Mississauga, London, Kitchener, Richmond Hill, Halton, Wood Buffalo, AGLC, Canada Post, Hydro One, Hydro-Québec, Rogers, Purolator, Deloitte, NorQuest, Guelph, U of T) | `sf_rmk` | added 2026-12-15 |
 | 13 Njoyn employers (Abbotsford, Vaughan, Oshawa, Airdrie, Fort Saskatchewan, Spruce Grove, Sturgeon County, St. John's, Saint John, Port Coquitlam, Prince Albert, Carleton, Queen's) | `njoyn` | added 2026-12-15 |
+| Parkland County, City of Iqaluit | `beaumont_jazzhr` (now any `<name>.applytojob.com`) | added 2026-12-21: 11 and 19 jobs |
+| City of Red Deer, City of Fredericton, Canadian Natural (CNRL-Professional site) | `camh_oracle` (any Oracle Recruiting site: `host`, `site_number`) | added 2026-12-21: 12, 4 and 50 jobs |
+| TELUS | `sf_rmk` | added 2026-12-21: 104 jobs |
+| Manulife, BMO | `workday` with `applied_facets` (Workday's own Country filter, Canada only) | added 2026-12-21: 162 and 564 Canadian jobs; wd3, so "slow" |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -74,12 +78,30 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
   (listed under `hidden` in board.json). "Earn $X a day" or free-mail contact shows a "Check before applying" note.
   All ~1,500 real jobs passed when it was built; keep patterns worded about the applicant to avoid false hits.
 
-## Next sites (from the finder)
-- Not yet added: RBC, BMO, Scotiabank, Home Hardware, U of A, U of C (not detected; check with dump mode); PeopleSoft
-  cities/boards (Winnipeg, Surrey, Durham, Niagara Region, Sudbury, Metro Vancouver, CBE, EPSB, McMaster, Western) need a
-  generic PeopleSoft reader; Dayforce, iCIMS, Phenom, Oracle HCM (`camh_oracle` may be reusable), BambooHR, JazzHR, UKG,
-  Jobvite readers; classic SuccessFactors (Canada Life, Cambridge, Peterborough, Regina, Saskatoon, Laurier).
-- Enbridge and TC Energy list US jobs too; a Canada-only filter may be wanted.
+## Next sites (from the finder, sorted 2026-12-21)
+The finder's full report (Find job sites run of 2026-12-15) covered 199 employers; 147 were missing. The easy ones (an
+existing reader fits) were added on 2026-12-21, see the table above. What is left, easiest first:
+- **A bit more work (reader exists, needs a Canada-only filter):** RBC (Workday `rbc.wd3` RBCGLOBAL1 has no Country
+  filter, only ~340 places; or Phenom `jobs.rbc.com/ca/en` sitemaps, ~560 jobs, US ones included), Air Canada (Phenom
+  sitemap, 45 jobs, worldwide; `edmonton_phenom.parse_job_page` reads its pages). A generic Phenom reader (sitemap index,
+  `/<country>/<lang>/job/<id>/<slug>`) plus a Canada filter would cover both. Walmart Canada: the link found is Walmart's
+  US Workday sign-in page; find the Canadian careers site first.
+- **New reader for one hiring system (one reader adds the whole group):**
+  PeopleSoft (10): Greater Sudbury, Durham, Niagara Region, Surrey, Metro Vancouver, Winnipeg, Edmonton Public Schools,
+  Calgary Board of Education, McMaster, Western (`calgary_peoplesoft` may be a starting point).
+  Classic SuccessFactors (6): Cambridge, Peterborough, Saskatoon, Regina, Canada Life, Laurier.
+  Dayforce (6): Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet.
+  iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. UKG (3): Chatham-Kent, Lacombe, Servus.
+  BambooHR: Hamilton (the finder also matched New Westminster's and Lethbridge's police boards, not the cities').
+  Jobvite: EPCOR, Home Hardware (Penticton's match was Dynacare's board, wrong). ADP: Markham, Moncton.
+  PeopleAdmin: City of North Vancouver, Dalhousie. Avature: National Bank (`emplois.bnc.ca`, official domain nbc.ca).
+  One each: Halifax (BrassRing), Covenant Health (Taleo), U of Saskatchewan (Cornerstone).
+- **Careers page found, hiring system not recognised (73):** each needs a look (some are plain pages the generic
+  schema.org reader may read; several university matches are student career-services pages, not staff jobs).
+- **Not found from the home page (21):** Vancouver, Kelowna, Langley, North Vancouver District, Laval, Gatineau,
+  Sherbrooke, Lévis, Sobeys, Bell, CN, Suncor, OPG, Sun Life, Intact, Alberta Blue Cross, Edmonton and Toronto police,
+  U of A, U of Lethbridge, U of Regina.
+- Enbridge and TC Energy list US jobs too; `applied_facets` (Workday's Country filter) can now limit them to Canada.
 
 ## Waiting on the owner (do not decide for them)
 1. **civicjobs.ca:** needs Firecrawl credits (~500–700 a month at once a day; more than the free credits). If approved,

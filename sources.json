@@ -579,7 +579,7 @@
     },
     {
       "id": "hydroquebec",
-      "company": "Hydro-Québec",
+      "company": "Hydro-Qu\u00e9bec",
       "adapter": "sf_rmk",
       "url": "https://emploi.hydroquebec.com",
       "official_domain": "hydroquebec.com",
@@ -809,6 +809,126 @@
       "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
+    },
+    {
+      "id": "parklandcounty",
+      "company": "Parkland County",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://parklandcounty.applytojob.com/apply",
+      "official_domain": "parklandcounty.com",
+      "found_on": "https://www.parklandcounty.com/county-government/careers/",
+      "enabled": true,
+      "default_location": "Parkland County, AB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "iqaluit",
+      "company": "City of Iqaluit",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://city.applytojob.com/apply",
+      "official_domain": "iqaluit.ca",
+      "found_on": "https://iqaluit.ca/careers/hiring-process",
+      "enabled": true,
+      "default_location": "Iqaluit, NU",
+      "refresh_hours": 24
+    },
+    {
+      "id": "reddeer",
+      "company": "City of Red Deer",
+      "adapter": "camh_oracle",
+      "url": "https://fa-eyjj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "host": "fa-eyjj-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site_number": "CX_1",
+      "site_name": "CX_1",
+      "official_domain": "reddeer.ca",
+      "found_on": "https://www.reddeer.ca/careers/",
+      "enabled": true,
+      "default_location": "Red Deer, AB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "fredericton",
+      "company": "City of Fredericton",
+      "adapter": "camh_oracle",
+      "url": "https://eihe.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "host": "eihe.fa.ca2.oraclecloud.com",
+      "site_number": "CX_1",
+      "site_name": "CX_1",
+      "official_domain": "fredericton.ca",
+      "found_on": "https://www.fredericton.ca/city-government/careers",
+      "enabled": true,
+      "default_location": "Fredericton, NB",
+      "refresh_hours": 24
+    },
+    {
+      "id": "cnrl",
+      "company": "Canadian Natural Resources",
+      "adapter": "camh_oracle",
+      "url": "https://ehaa.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CNRL-Professional/jobs",
+      "host": "ehaa.fa.ca2.oraclecloud.com",
+      "site_number": "CNRL-Professional",
+      "site_name": "CNRL-Professional",
+      "official_domain": "cnrl.com",
+      "found_on": "https://www.cnrl.com/careers/careers-with-canadian-natural/",
+      "enabled": true,
+      "refresh_hours": 72
+    },
+    {
+      "id": "telus",
+      "company": "TELUS",
+      "adapter": "sf_rmk",
+      "url": "https://careers.telus.com",
+      "official_domain": "telus.com",
+      "found_on": "https://careers.telus.com/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "manulife",
+      "company": "Manulife",
+      "adapter": "workday",
+      "url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs",
+      "host": "manulife.wd3.myworkdayjobs.com",
+      "tenant": "manulife",
+      "site": "MFCJH_Jobs",
+      "applied_facets": {
+        "Location_Country": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: Manulife lists jobs in 14 countries (Workday's own Country filter, 2026-12-21).",
+      "official_domain": "manulife.com",
+      "found_on": "https://careers.manulife.com/global/en",
+      "enabled": true,
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
+    },
+    {
+      "id": "bmo",
+      "company": "BMO",
+      "adapter": "workday",
+      "url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "host": "bmo.wd3.myworkdayjobs.com",
+      "tenant": "bmo",
+      "site": "External",
+      "applied_facets": {
+        "Country": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: BMO also lists US and other jobs (Workday's own Country filter, 2026-12-21).",
+      "official_domain": "bmo.com",
+      "found_on": "https://jobs.bmo.com/us/en",
+      "enabled": true,
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     }
   ]
 }

@@ -24,7 +24,7 @@ from ..htmltext import html_to_text
 from ..urls import absolute, canonical
 from . import html_pages
 
-HOST = "cityofbeaumont.applytojob.com"
+HOST = "cityofbeaumont.applytojob.com"      # the first JazzHR site; others (Parkland County, Iqaluit) use the same reader
 JOB_PATH = re.compile(r"^/apply/([A-Za-z0-9]{6,20})/([A-Za-z0-9-]+)/?$")
 
 
@@ -38,13 +38,21 @@ def _clean(s) -> str:
 
 def job_link(href, base_url):
     """(url, job code) for a public job description page, else None. Only /apply/<code>/<slug> is accepted: never the job
-    list itself, never anything below a job page (application steps), never another host."""
+    list itself, never anything below a job page (application steps), never another host. The host is the JazzHR site the
+    page was read from (sources.json "url"), so one reader serves every employer on JazzHR."""
+    host = site_host(base_url)
     url = canonical(absolute(base_url, href))
     s = urlsplit(url)
     m = JOB_PATH.match(s.path)
-    if s.netloc != HOST or not m or s.query:
+    if s.netloc != host or not m or s.query:
         return None
-    return f"https://{HOST}/apply/{m.group(1)}/{m.group(2)}", m.group(1)
+    return f"https://{host}/apply/{m.group(1)}/{m.group(2)}", m.group(1)
+
+
+def site_host(url) -> str:
+    """The employer's own <name>.applytojob.com host from the address being read; anything else falls back to HOST."""
+    netloc = urlsplit(url or "").netloc.lower()
+    return netloc if re.fullmatch(r"[a-z0-9-]+\.applytojob\.com", netloc) else HOST
 
 
 def parse_listing(html: str, base_url: str) -> list:

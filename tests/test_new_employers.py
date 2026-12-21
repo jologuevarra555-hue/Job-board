@@ -128,6 +128,13 @@ class RealPages(unittest.TestCase):
                      "/apply/jobs/details/x", "https://example.com/apply/LQ3go5k3XZ/Project-Manager", "/cb/LQ3go5k3XZ/x"):
             self.assertIsNone(bj.job_link(href, base), href)
 
+    def test_jazzhr_reader_serves_other_employers_on_their_own_host_only(self):
+        base = "https://parklandcounty.applytojob.com/apply"
+        self.assertEqual(bj.job_link("/apply/AbC123xyZ9/Utility-Operator", base),
+                         ("https://parklandcounty.applytojob.com/apply/AbC123xyZ9/Utility-Operator", "AbC123xyZ9"))
+        self.assertIsNone(bj.job_link("https://cityofbeaumont.applytojob.com/apply/AbC123xyZ9/x", base))
+        self.assertEqual(bj.site_host("https://evil.example.com/apply"), bj.HOST)
+
     def test_grande_prairie(self):
         rows = gp.parse_listing(fx("grandeprairie_listing.html"), SOURCES["grandeprairie"]["url"])
         self.assertEqual(len(rows), 10)

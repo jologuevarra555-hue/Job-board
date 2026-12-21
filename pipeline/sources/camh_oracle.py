@@ -84,7 +84,7 @@ def parse_detail(body: bytes) -> dict:
     d = items[0]
     parts = []
     for head, key in ((None, "ExternalDescriptionStr"), ("Responsibilities", "ExternalResponsibilitiesStr"),
-                      ("Qualifications", "ExternalQualificationsStr"), ("About CAMH", "CorporateDescriptionStr")):
+                      ("Qualifications", "ExternalQualificationsStr"), ("About the employer", "CorporateDescriptionStr")):
         t = html_to_text(d.get(key) or "")
         if t:
             parts.append(f"{head}\n{t}" if head else t)

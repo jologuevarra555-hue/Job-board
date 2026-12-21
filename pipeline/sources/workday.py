@@ -3,6 +3,7 @@
 A Workday careers page is built in the browser from Workday's public job data, which this reads directly, read-only, the
 same requests the page makes:
  * the job list: POST https://<host>/wday/cxs/<tenant>/<site>/jobs  {"limit": 20, "offset": n, "searchText": ""}
+   (plus "appliedFacets" when sources.json gives "applied_facets", such as Canada only for a worldwide employer)
    -> {"total": 123, "jobPostings": [{"title", "externalPath": "/job/<place>/<slug>_<req id>", "locationsText", ...}]}
  * one job: GET https://<host>/wday/cxs/<tenant>/<site><externalPath>
    -> {"jobPostingInfo": {"title", "jobDescription" (HTML), "location", "timeType", "startDate", "endDate", ...}}
@@ -141,11 +142,14 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("fetch_failed", f"{e}. Saved postings were kept unchanged.")
     rows, seen, total, complete, sha = [], set(), None, True, None
     slow = bool(source.get("slow"))
+    # Optional list filter, the same one the careers page's own "Country" box applies, e.g. Canada only for an employer
+    # hiring worldwide: sources.json "applied_facets": {"Location_Country": ["<Workday's id for Canada>"]}.
+    facets = dict(source.get("applied_facets") or {})
     for offset in list_offsets(source, now, lambda: total):
         try:
             if offset or rows:
                 sleep(delay)
-            got = post_fn(base + "/jobs", {"appliedFacets": {}, "limit": PAGE, "offset": offset, "searchText": ""},
+            got = post_fn(base + "/jobs", {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": ""},
                           **({"retries": 0} if slow else {}))
             page, stated = parse_list(got.body, page_url)
         except (FetchError, ParseError) as e:
