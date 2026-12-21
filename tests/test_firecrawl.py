@@ -202,25 +202,27 @@ class Collect(unittest.TestCase):
 
 
 class Backup(unittest.TestCase):
-    """Scrapling steps in when Firecrawl cannot read a posting (no key, no credits, down), not when the posting is gone."""
+    """Scrapling (free, no limit) reads each posting first; Firecrawl only when Scrapling is missing or cannot read it, so
+    Firecrawl's monthly pages are kept for the rare failure (owner's request, 2026-12-21). A posting that is gone (404) is
+    not asked again."""
     URL = "https://cityofgp.startdate.ca/#/career/info/public/1445?language=en"
 
     def page(self, md):
         return Fetched(self.URL, self.URL, 200, "text/markdown", md.encode(), "sha", "2026-12-14T00:00:00+00:00")
 
-    def read(self, key, firecrawl_result, scrapling_ok=True, installed=True):
+    def read(self, key, scrapling_result=None, installed=True, firecrawl_ok=True):
         calls = []
 
         def fc(url):
             calls.append("firecrawl")
-            if isinstance(firecrawl_result, Exception):
-                raise firecrawl_result
+            if not firecrawl_ok:
+                raise FetchError("u: Firecrawl answered HTTP 402", status=402)
             return self.page(MD)
 
         def sc(url):
             calls.append("scrapling")
-            if not scrapling_ok:
-                raise FetchError(f"{url}: Scrapling could not load the page (TimeoutError)")
+            if isinstance(scrapling_result, Exception):
+                raise scrapling_result
             return self.page(MD_SCRAPLING)
         with mock.patch.dict(os.environ, {"FIRECRAWL_API_KEY": key}), mock.patch.object(gp.firecrawl, "scrape", fc), \
                 mock.patch.object(scrapling_fetch, "scrape", sc), mock.patch.object(scrapling_fetch, "available", lambda: installed):
@@ -233,34 +235,33 @@ class Backup(unittest.TestCase):
         a, b = gp.parse_job_page(MD, "u"), gp.parse_job_page(MD_SCRAPLING, "u")
         self.assertEqual(a, b)
 
-    def test_firecrawl_first(self):
-        got, calls = self.read("k", None)
-        self.assertEqual((calls, got.body.decode()), (["firecrawl"], MD))
+    def test_scrapling_first_even_with_a_firecrawl_key(self):
+        got, calls = self.read("k")
+        self.assertEqual((calls, got.body.decode()), (["scrapling"], MD_SCRAPLING))
 
-    def test_out_of_credits_or_down_uses_scrapling(self):
-        for err in (FetchError("u: Firecrawl answered HTTP 402", status=402), FetchError("u: Firecrawl could not be reached (timeout)")):
-            got, calls = self.read("k", err)
-            self.assertEqual((calls, got.body.decode()), (["firecrawl", "scrapling"], MD_SCRAPLING))
+    def test_firecrawl_only_when_scrapling_fails(self):
+        got, calls = self.read("k", FetchError("u: Scrapling could not load the page (TimeoutError)"))
+        self.assertEqual((calls, got.body.decode()), (["scrapling", "firecrawl"], MD))
+
+    def test_firecrawl_when_scrapling_is_not_installed(self):
+        got, calls = self.read("k", installed=False)
+        self.assertEqual(calls, ["firecrawl"])
 
     def test_no_key_uses_scrapling_alone(self):
-        got, calls = self.read("", None)
+        got, calls = self.read("", FetchError("u: Scrapling could not load the page (TimeoutError)"))
+        self.assertIsInstance(got, FetchError)
         self.assertEqual(calls, ["scrapling"])
 
     def test_a_posting_that_is_gone_is_not_retried(self):
         got, calls = self.read("k", FetchError("u: HTTP 404", status=404))
         self.assertIsInstance(got, FetchError)
-        self.assertEqual(calls, ["firecrawl"])
+        self.assertEqual(calls, ["scrapling"])
 
     def test_both_failing_names_both(self):
-        got, calls = self.read("k", FetchError("u: Firecrawl answered HTTP 402", status=402), scrapling_ok=False)
+        got, calls = self.read("k", FetchError("u: Scrapling could not load the page (TimeoutError)"), firecrawl_ok=False)
         self.assertIsInstance(got, FetchError)
         self.assertIn("HTTP 402", str(got))
-        self.assertIn("backup", str(got))
-
-    def test_without_scrapling_installed_firecrawl_errors_stand(self):
-        got, calls = self.read("k", FetchError("u: Firecrawl answered HTTP 402", status=402), installed=False)
-        self.assertIsInstance(got, FetchError)
-        self.assertEqual(calls, ["firecrawl"])
+        self.assertIn("Scrapling", str(got))
 
     def test_collection_runs_on_scrapling_alone(self):
         tmp = tempfile.TemporaryDirectory()

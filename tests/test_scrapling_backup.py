@@ -166,5 +166,48 @@ class EverySiteTest(unittest.TestCase):
         self.assertIn("patchright", calls[1])
 
 
+class ScraplingBeforeFirecrawlTest(unittest.TestCase):
+    """Firecrawl's free pages are limited, so Scrapling (free, no limit) always goes first and Firecrawl is the last
+    resort (owner's request, 2026-12-21)."""
+    def setUp(self):
+        sf.reset_backup(on=True)
+        self.addCleanup(sf.reset_backup)
+
+    def test_government_of_canada_department_page(self):
+        from pipeline.sources import gc_jobs
+        calls = []
+        thin = fetch_mod.Fetched("u", "u", 200, "text/html", b"<html><body>Loading...</body></html>", "h", "t")
+        text = ("Job posting " * 60).encode()
+
+        def render(url, **k):
+            calls.append("scrapling")
+            return fetch_mod.Fetched(url, url, 200, "text/markdown", text, "h", "t")
+        with mock.patch.object(sf, "render_backup", render), mock.patch.dict("os.environ", {"FIRECRAWL_API_KEY": "k"}), \
+                mock.patch("pipeline.firecrawl.scrape", lambda u: calls.append("firecrawl")):
+            got = gc_jobs.read_outside_page("https://dept.example.ca/job", lambda u, **k: thin)
+        self.assertEqual(calls, ["scrapling"])
+        self.assertIn("Job posting", got)
+
+    def test_cfseu_robot_check(self):
+        import html as htmlmod
+        import tempfile
+        from pipeline.sources import cfseu_wordpress
+        from tests.test_more_employers import SOURCES, answer, fx
+        check = b'<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/"></head></html>'
+        calls = []
+
+        def render(url, **k):
+            calls.append("scrapling")
+            return answer(b"<html><body><pre>" + htmlmod.escape(fx("cfseu_posts.json").decode()).encode() + b"</pre></body></html>", url)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(sf, "render_backup", render), \
+                mock.patch.dict("os.environ", {"FIRECRAWL_API_KEY": "k"}), \
+                mock.patch("pipeline.firecrawl.scrape", lambda *a, **k: calls.append("firecrawl")):
+            r = cfseu_wordpress.fetch_source(SOURCES["cfseu"], d, fetch_fn=lambda u, **k: answer(check, u),
+                                             robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(calls, ["scrapling"])
+        self.assertEqual(len(r.postings), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

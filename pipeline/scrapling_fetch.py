@@ -7,7 +7,9 @@
    through fetch.fetch. Switched on only when collection runs as a program (python -m pipeline.cli fetch / fetch-enabled),
    so tests never reach the internet; SCRAPLING_BACKUP=0 switches it off.
 2. For job pages that exist only inside a JavaScript application (scrape: the City of Grande Prairie's applicant portal,
-   Government of Canada postings on department sites): the page, rendered in a browser, as Markdown.
+   Government of Canada postings on department sites): the page, rendered in a browser, as Markdown. Scrapling is the
+   FIRST choice there and Firecrawl only the last resort, so Firecrawl's free monthly pages are rarely used (owner's
+   request, 2026-12-21: run as much as needed without paying).
 
 It opens the page in a browser on the machine running the collection (GitHub's runner; the Collect jobs workflow installs
 Scrapling and its browser) and turns the finished page into Markdown, the same shape Firecrawl returns, so one parser reads
@@ -195,9 +197,10 @@ def to_markdown(html: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", markdownify(html, heading_style="ATX"))
 
 
-def scrape(url: str, *, fetcher=None, wait_selector="h2") -> Fetched:
+def scrape(url: str, *, fetcher=None, wait_selector="h2", raw=False) -> Fetched:
     """The page at url, rendered in a browser, as Markdown (body, UTF-8). FetchError when the browser or the page fails.
-    wait_selector: an element the finished page has (the portal's job title is an h2); None waits for the network only."""
+    wait_selector: an element the finished page has (the portal's job title is an h2); None waits for the network only.
+    raw=True: the finished page's HTML instead of Markdown (for readers that parse the page themselves)."""
     try:
         if fetcher is None:
             from scrapling.fetchers import StealthyFetcher as fetcher
@@ -214,14 +217,19 @@ def scrape(url: str, *, fetcher=None, wait_selector="h2") -> Fetched:
     html = page.html_content if hasattr(page, "html_content") else page.body
     if isinstance(html, bytes):
         html = html.decode("utf-8", errors="replace")
-    body = to_markdown(str(html)).encode("utf-8")
+    body = (str(html) if raw else to_markdown(str(html))).encode("utf-8")
     if not body.strip():
         raise FetchError(f"{url}: Scrapling returned an empty page")
-    return Fetched(url, getattr(page, "url", url) or url, status or 200, "text/markdown", body,
+    return Fetched(url, getattr(page, "url", url) or url, status or 200, "text/html" if raw else "text/markdown", body,
                    hashlib.sha256(body).hexdigest(), utcnow())
 
 
-def render_backup(url: str, *, wait_selector=None) -> Fetched:
+def ready() -> bool:
+    """Scrapling can be used now: installed, or (collection running as a program) installable on GitHub's runner."""
+    return available() or (backup_on() and ensure_installed())
+
+
+def render_backup(url: str, *, wait_selector=None, raw=False) -> Fetched:
     """scrape(), for any reader whose page needs a browser to show its text: only while the backup is on (collection
     running as a program), installing Scrapling on GitHub's runner if needed. FetchError otherwise."""
     if not backup_on():
@@ -232,7 +240,7 @@ def render_backup(url: str, *, wait_selector=None) -> Fetched:
         raise FetchError("Scrapling is not installed")
     start = time.monotonic()
     try:
-        return scrape(url, wait_selector=wait_selector)
+        return scrape(url, wait_selector=wait_selector, raw=raw)
     finally:
         with _lock:
             _state["spent"] += time.monotonic() - start

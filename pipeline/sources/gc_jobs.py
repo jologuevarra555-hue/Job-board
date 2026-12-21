@@ -134,8 +134,8 @@ def parse_poster(html: str) -> dict:
 
 
 def read_outside_page(url, fetch_fn) -> str:
-    """The posting text on a department's own site: a plain download first, Firecrawl when that gives too little text
-    (a page built in the browser) and the key is set, then the free Scrapling browser as the backup."""
+    """The posting text on a department's own site: a plain download first; when that gives too little text (a page built
+    in the browser), the free Scrapling browser, then Firecrawl as the last resort (when its key is set)."""
     from .schema_jobs import parse_job_page as schema_page
     problem = None
     try:
@@ -154,12 +154,7 @@ def read_outside_page(url, fetch_fn) -> str:
     except FetchError as e:
         problem = str(e)
     from .. import firecrawl, scrapling_fetch
-    if firecrawl.api_key():
-        try:
-            return firecrawl.scrape(url).body.decode("utf-8")
-        except FetchError as e:
-            problem = f"{problem}; Firecrawl: {e}"
-    if scrapling_fetch.backup_on():       # the free backup: the same page in a browser on GitHub's runner
+    if scrapling_fetch.backup_on():       # free first: the same page in a browser on GitHub's runner
         try:
             text = scrapling_fetch.render_backup(url).body.decode("utf-8")
             if len(text) >= MIN_TEXT:
@@ -167,6 +162,11 @@ def read_outside_page(url, fetch_fn) -> str:
             problem = f"{problem}; Scrapling: the page has almost no text even in a browser"
         except FetchError as e:
             problem = f"{problem}; Scrapling: {e}"
+    if firecrawl.api_key():               # last resort: uses one of Firecrawl's monthly pages
+        try:
+            return firecrawl.scrape(url).body.decode("utf-8")
+        except FetchError as e:
+            problem = f"{problem}; Firecrawl: {e}"
     raise FetchError(f"posting on the department's site could not be read ({problem})")
 
 
