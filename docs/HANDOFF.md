@@ -101,7 +101,13 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   Still open: City of Saskatoon. Its job list is on hcm17.sapsf.com, whose robots.txt says "Disallow: /", so it may not
   be read; its careers page (saskatoon.ca) only links there.
   Dayforce: done 2026-12-21, see the table above.
-  iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. UKG (3): Chatham-Kent, Lacombe, Servus.
+  iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. Tried 2026-12-21: careers-guelph.icims.com,
+  careers-peelregion.icims.com and careersen-victoria.icims.com did not resolve (no DNS answer, from here and from
+  Firecrawl) and careers.thunderbay.ca refused the connection, while www.icims.com worked and Peel's own page still links
+  its iCIMS site: probably an iCIMS outage. Try again later.
+  UKG (3): Chatham-Kent, Lacombe, Servus. Not readable (2026-12-21): recruiting.ultipro.ca's robots.txt allows the
+  /JobBoard/ pages but forbids */JobBoardView, the service that fills in the job list (the page itself holds no jobs;
+  a browser would call the same forbidden service), and the employers' own pages only link to the board.
   BambooHR: Hamilton (the finder also matched New Westminster's and Lethbridge's police boards, not the cities').
   Jobvite: EPCOR, Home Hardware (Penticton's match was Dynacare's board, wrong). ADP: Markham, Moncton.
   PeopleAdmin: City of North Vancouver, Dalhousie. Avature: National Bank (`emplois.bnc.ca`, official domain nbc.ca).
