@@ -44,11 +44,13 @@ body { position: relative; isolation: isolate; }
 body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
 body::before {
   z-index: -2; inset: var(--range-top) auto auto 50%; width: var(--range-w); height: var(--range-h); margin-left: calc(var(--range-w) / -2);
-  background: url("range.svg") center / 100% 100% no-repeat;
+  background: var(--range-img, url("range.svg")) center / 100% 100% no-repeat;
   /* the range fades out under the headline and melts into the lake at its foot */
   mask-image: linear-gradient(90deg, rgb(0 0 0 / .25) 0%, #000 48%), linear-gradient(transparent 55%, #000 80%);
   mask-composite: add;
 }
+/* the living sky (ui/sky.js) sits behind the range */
+canvas.sky { position: fixed; z-index: -3; top: 0; left: 0; width: 100%; pointer-events: none; }
 /* fine frost grain over the whole scene, so the glass reads as etched rather than plastic */
 body::after {
   z-index: -1; opacity: .3; mix-blend-mode: overlay;
@@ -59,7 +61,7 @@ body::after {
   @media (prefers-reduced-motion: no-preference) {
     /* the range sinks toward the lake as you read down the list: the only page motion */
     body::before { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
-    @keyframes settle { to { translate: 0 14px; scale: 1.03; opacity: .75; } }
+    @keyframes settle { to { translate: 0 14px; scale: 1.03; } }
   }
 }
 
@@ -159,7 +161,7 @@ details { border-color: var(--glass-line); }
 .tk-tabs button[aria-pressed=true]:not(.stage-all) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 @media (max-width: 859px) {
-  :root { --range-w: max(100vw, 1000px); --range-top: 60px; }
+  :root { --range-w: max(100vw, 1000px); --range-top: 130px; }
   .intro::before { width: 120%; }
   .top { top: 6px; width: calc(100% - 12px); margin-top: 6px; border-radius: 16px; }
   .top .wrap { width: calc(100% - 24px); }
