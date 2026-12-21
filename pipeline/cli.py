@@ -123,6 +123,11 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
 
 def cmd_fetch_enabled(args):
     rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow)
+    from . import labour
+    # Statistics Canada's figures ride along with a real run (not a test's copy of the project); never fails the run
+    if not args.only_slow and ROOT.resolve() == labour.ROOT:
+        rows.append(("labour", "Statistics Canada labour market figures",
+                     "success" if not (r := labour.update(if_due=True)).startswith("failed") else "skipped", r))
     if args.summary:                              # one line per source for the run's summary page
         lines = [f"- Fetch {_one_line(name, 80)}: {outcome}" + ("" if outcome == "success" else f" ({_one_line(msg)})")
                  for _, name, outcome, msg in rows]

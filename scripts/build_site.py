@@ -32,6 +32,7 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
 UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js",
+            "look.js", "glass.css", "sky.js", "labour.js", "critters.js",
             "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt")
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"
@@ -63,7 +64,7 @@ def design_version() -> str:
     """Invalidate the stylesheet and its dependencies together on design changes."""
     digest = hashlib.sha256()
     for name in UI_FILES:
-        if name.endswith((".css", ".svg", ".woff2")):
+        if name.endswith((".css", ".svg", ".woff2")) or name in ("look.js", "sky.js", "labour.js", "critters.js"):
             digest.update((ROOT / "ui" / name).read_bytes())
     return digest.hexdigest()[:16]
 
@@ -75,6 +76,7 @@ def page(src: Path) -> str:
     s = replace_once(s, 'href="ui/board.css"', f'href="ui/board.css?v={design_version()}"', src.name)
     script_version = hashlib.sha256((ROOT / "ui" / "board.js").read_bytes()).hexdigest()[:16]
     s = replace_once(s, 'src="ui/board.js"', f'src="ui/board.js?v={script_version}"', src.name)
+    s = replace_once(s, 'src="ui/look.js"', f'src="ui/look.js?v={design_version()}"', src.name)
     policy = CSP
     if FIREBASE_API_KEY:
         if not (re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", FIREBASE_PROJECT)
@@ -125,6 +127,9 @@ def build(out: Path) -> dict:
             raise SystemExit(f"build_site: {f.relative_to(out)} still links to {bad.group(0)!r}, which breaks on GitHub Pages")
     (out / ".nojekyll").write_text("")
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    labour = ROOT / "data" / "labour.json"      # Statistics Canada figures (pipeline/labour.py), when saved
+    if labour.is_file():
+        shutil.copyfile(labour, out / "labour.json")
     with open(out / "board.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing

@@ -86,6 +86,10 @@ def make_handler(root: Path, today=None, jobs_file=None):
             if path.startswith("/ui/"):
                 f = ui_file(path[len("/ui/"):])
                 return self._send(200, *f) if f else self._json({"error": "Not found"}, 404)
+            if path == "/api/labour":       # Statistics Canada figures (pipeline/labour.py); none saved yet: 404
+                f = Path(root) / "data" / "labour.json"
+                return self._send(200, f.read_bytes(), "application/json; charset=utf-8") if f.is_file() \
+                    else self._json({"error": "No labour market figures saved yet"}, 404)
             if path == "/api/board":
                 try:
                     return self._json(build_board(root, today, jobs_file))
