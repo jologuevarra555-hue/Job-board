@@ -10,9 +10,10 @@
   // Stars need a Google sign-in. Signed out, this list stays empty and nothing is kept in the browser.
   const guest = new Set();
   let stars = guest, account = null, accountFailed = false;
-  // Application tracker: {jobKey: {stage, title, employer, source, url, closing, updated}} from the signed-in account.
+  // Application tracker: {jobKey: {stage, title, employer, source, url, closing, updated, applied, interviews: [dates],
+  // accepted, rejected}} from the signed-in account.
   // A starred job with no entry yet sits in the first stage.
-  let stages = null, stageStatus = "ready", trackerTab = "preparing", movedKey = null;
+  let stages = null, stageStatus = "ready", trackerTab = "all", movedKey = null;
   const STAGES = [
     {id: "preparing", label: "Preparing", empty: "Star a job on Explore and it lands here while you get your application ready."},
     {id: "applied", label: "Applied", empty: "Move a job here once your application is sent."},
@@ -66,7 +67,9 @@
     building: "M3 21h18M6 21V4h12v17M10 8h.2m3.6 0h.2m-4 4h.2m3.6 0h.2M11 21v-5h2v5",
     mail: "M3 5h18v14H3Zm0 1 9 7 9-7",
     track: "M4 4h4.5v16H4Zm5.75 0h4.5v11h-4.5ZM15.5 4H20v7h-4.5Z",
-    grip: "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01",
+    arrow: "M5 12h14m-6-6 6 6-6 6",
+    plus: "M12 5v14M5 12h14",
+    pencil: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4",
   };
   function icon(name) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -452,6 +455,13 @@
   // Application tracker. Starred jobs still on the board use their live details; jobs that have left the board
   // (closed, taken down) keep the snapshot saved with their stage, so an interview after the closing date isn't lost.
   const todayIso = () => iso(new Date(todayNum() * 864e5));
+  const validDay = s => /^\d{4}-\d\d-\d\d$/.test(s || "") ? s : "";
+  const ROUNDS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"];
+  const roundName = i => (ROUNDS[i] || `Round ${i + 1}`) + " interview";
+  const STEP = {preparing: 0, applied: 1, interview: 2, accepted: 3, rejected: 3};
+  const longDay = s => new Date(dayNum(s) * 864e5).toLocaleDateString(undefined,
+    {weekday: "long", month: "long", day: "numeric", timeZone: "UTC"});
+
   function trackedJobs() {
     const live = new Map(state.data.jobs.map(j => [j.key, j]));
     const keys = new Set([...stars, ...Object.keys(stages || {})]);
@@ -466,22 +476,28 @@
         source: job ? job.source : saved.source || "",
         url: job ? null : webLink(saved.url),
         closing: job ? job.closing_date : saved.closing || "",
-        updated: saved?.updated || ""};
-    }).filter(Boolean).sort((a, b) => (b.updated || "").localeCompare(a.updated || "") ||
-      (a.closing || "9999").localeCompare(b.closing || "9999") || a.title.localeCompare(b.title));
+        updated: saved?.updated || "",
+        applied: validDay(saved?.applied), accepted: validDay(saved?.accepted), rejected: validDay(saved?.rejected),
+        interviews: Array.isArray(saved?.interviews) ? saved.interviews.slice(0, 8).map(validDay) : []};
+    }).filter(Boolean).sort((a, b) => STEP[a.stage] - STEP[b.stage] || (a.stage === "rejected") - (b.stage === "rejected") ||
+      (b.updated || "").localeCompare(a.updated || "") || (a.closing || "9999").localeCompare(b.closing || "9999") ||
+      a.title.localeCompare(b.title));
   }
 
-  async function moveTo(item, stage) {
-    if (item.stage === stage && item.saved) return;
+  // Saves the whole entry for one job: its stage, its dates, and a snapshot of the posting.
+  async function record(item, changes) {
+    const next = {...item, ...changes};
     const j = item.job;
-    const entry = {stage, title: item.title.slice(0, 200), employer: item.employer.slice(0, 120),
+    const moved = next.stage !== item.stage;
+    const entry = {stage: next.stage, title: item.title.slice(0, 200), employer: item.employer.slice(0, 120),
       source: item.source.slice(0, 80), url: (j ? webLink(j.url) || webLink(j.apply_url) : item.url) || "",
-      closing: item.closing || "", updated: todayIso()};
-    movedKey = item.key;
-    const ok = await account.setStage(item.key, entry);
-    if (!ok) {
+      closing: item.closing || "", updated: moved || !item.updated ? todayIso() : item.updated,
+      applied: validDay(next.applied), interviews: next.interviews.slice(0, 8).map(validDay),
+      accepted: validDay(next.accepted), rejected: validDay(next.rejected)};
+    movedKey = moved ? item.key : null;
+    if (!await account.setStage(item.key, entry)) {
       movedKey = null;
-      $("trackerStatus").textContent = "Couldn’t save that move. Check your connection and try again.";
+      $("trackerStatus").textContent = "Couldn’t save that change. Check your connection and try again.";
     }
   }
 
@@ -491,49 +507,202 @@
     if (!ok) $("trackerStatus").textContent = "Couldn’t remove that job. Check your connection and try again.";
   }
 
+  // A pill that opens the date picker. The real date input covers it, so taps and keyboard both reach it.
+  function datePill(cls, text, value, onPick, f, editable) {
+    const input = el("input", {type: "date", value: value || null, "data-f": f, disabled: !editable,
+      "aria-label": text + (value ? ", " + longDay(value) + ". Change date" : ". Set date"),
+      onchange: e => onPick(validDay(e.target.value)),
+      onclick: e => { try { e.target.showPicker(); } catch { /* the browser opens its own picker */ } }});
+    return el("span", {class: "pill " + cls + (value ? "" : " unset")}, el("span", null, text),
+      el("b", null, value ? fmt(value) : "Set date"), input);
+  }
+
   const viewNames = new Map();
+  const editing = new Set();
+  let deciding = null;
   function trackerCard(item, editable) {
     const stage = STAGES.find(s => s.id === item.stage);
+    if (!viewNames.has(item.key)) viewNames.set(item.key, "tk" + viewNames.size);
+    const name = viewNames.get(item.key);
+    const f = what => item.key + "|" + what;
     const href = item.job ? (stars.has(item.key) ? "#/starred" : "#") + "/job/" + encodeURIComponent(item.key) : item.url;
     const title = href ? el("a", {class: "t", href, target: item.job ? null : "_blank",
       rel: item.job ? null : "noopener noreferrer"}, item.title) : el("span", {class: "t"}, item.title);
-    let when;
-    if (!item.job) when = el("span", {class: "cl past-post"}, icon("clock"), "No longer on the board");
-    else {
-      const c = closes(item.job);
-      when = el("span", {class: "cl " + c.cls}, icon("clock"), c.text);
+    const c = item.job ? closes(item.job) : {text: "Posting closed", cls: "past-post"};
+    const progress = el("div", {class: "tk-progress", "aria-hidden": "true"},
+      ...[0, 1, 2, 3].map(i => el("i", {class: i <= STEP[item.stage] ? "on" : null})));
+    const open = editing.has(item.key);
+
+    // The interview chain: one pill per round, and the next round waiting beside the last one.
+    let rounds = null;
+    if (item.stage === "interview" || item.interviews.some(Boolean)) {
+      const pills = item.interviews.map((d, i) => datePill("round", roundName(i), d, value =>
+        record(item, {interviews: item.interviews.map((x, k) => k === i ? value : x)}), f("round" + i), editable));
+      if (item.stage === "interview" && item.interviews.length < 8 && editable) {
+        const n = item.interviews.length;
+        const input = el("input", {type: "date", "data-f": f("add"), "aria-label": "Add " + roundName(n).toLowerCase() + ": choose its date",
+          onchange: e => validDay(e.target.value) && record(item, {interviews: [...item.interviews, e.target.value]}),
+          onclick: e => { try { e.target.showPicker(); } catch { /* own picker */ } }});
+        pills.push(el("span", {class: "pill add"}, icon("plus"), el("b", null, roundName(n)), input));
+      }
+      rounds = el("div", {class: "tk-rounds", role: "group", "aria-label": "Interview rounds"}, ...pills);
     }
-    const select = el("select", {"aria-label": "Stage for " + item.title, disabled: !editable,
-      onchange: e => moveTo(item, e.target.value)}, ...STAGES.map(s => el("option", {value: s.id}, s.label)));
-    select.value = item.stage;
-    if (!viewNames.has(item.key)) viewNames.set(item.key, "tk" + viewNames.size);
-    const card = el("li", {class: "tk-card", "data-key": item.key, draggable: editable ? "true" : null},
-      el("div", {class: "org"}, monogram({source: item.source || item.employer}, item.employer),
-        el("span", {class: "who"}, item.employer),
-        editable ? el("button", {class: "tk-remove", title: "Remove from tracker",
-          "aria-label": "Remove " + item.title + " from tracker", onclick: () => untrack(item)}, icon("close")) : null),
-      title, when,
-      el("div", {class: "tk-foot"},
-        el("label", {class: "tk-stage stage-" + stage.id}, el("span", {class: "dot", "aria-hidden": "true"}), select,
-          el("span", {"data-icon": "down"}, icon("down"))),
-        item.updated ? el("small", null, "Moved " + fmt(item.updated)) : null));
-    card.style.viewTransitionName = viewNames.get(item.key);
-    card.addEventListener("dragstart", e => {
-      e.dataTransfer.setData("text/plain", item.key);
-      e.dataTransfer.effectAllowed = "move";
-      requestAnimationFrame(() => card.classList.add("lifted"));
-    });
-    card.addEventListener("dragend", () => card.classList.remove("lifted"));
+
+    // The one obvious next step for each stage.
+    const go = (label, changes, primary, key) => el("button", {class: primary ? "go primary" : "go", "data-f": f(key),
+      disabled: !editable, onclick: () => { deciding = null; record(item, changes); }},
+      label, primary ? icon("arrow") : null);
+    const today = todayIso();
+    let actions;
+    if (item.stage === "preparing") actions = [go("Mark applied", {stage: "applied", applied: item.applied || today}, true, "applied")];
+    else if (item.stage === "applied") actions = [go("Rejected", {stage: "rejected", rejected: today}, false, "rejected"),
+      go("Got an interview", {stage: "interview", interviews: item.interviews.length ? item.interviews : [""]}, true, "interview")];
+    else if (item.stage === "interview") actions = deciding === item.key ?
+      [go("Rejected", {stage: "rejected", rejected: item.rejected || today}, false, "rejected"),
+        go("Accepted", {stage: "accepted", accepted: item.accepted || today}, true, "accepted")] :
+      [el("button", {class: "go primary", "data-f": f("outcome"), disabled: !editable,
+        onclick: () => { deciding = item.key; draw(); requestAnimationFrame(() => document.querySelector(`[data-f="${CSS.escape(f("accepted"))}"]`)?.focus()); }},
+        "Record outcome", icon("arrow"))];
+    else actions = [datePill("outcome", stage.label, item[item.stage], value => record(item, {[item.stage]: value}), f("final"), editable)];
+
+    // Left of the actions: the closing date while you prepare, then the day you applied (tap to change it).
+    const lead = item.stage === "preparing" ? el("span", {class: "cl " + c.cls}, c.text) :
+      item.stage === "applied" ? datePill("applied", "Applied", item.applied, value => record(item, {applied: value}), f("appliedOn"), editable) :
+      el("span", {class: "tk-dates"}, item.applied ? "Applied " + fmt(item.applied) : item.job ? c.text.replace(/ · .*/, "") : "Posting closed");
+
+    const card = el("li", {class: "tk-card stage-" + item.stage + (open ? " open" : ""), id: name},
+      progress,
+      el("div", {class: "tk-top"},
+        el("h3", null, stage.label),
+        el("small", null, item.updated ? "Moved " + fmt(item.updated) : "Starred"),
+        editable ? el("button", {class: "tk-edit-btn", "aria-expanded": String(open), "data-f": f("edit"),
+          title: open ? "Close editor" : "Edit stage and dates", "aria-label": (open ? "Close editor for " : "Edit stage and dates for ") + item.title,
+          onclick: () => { open ? editing.delete(item.key) : editing.add(item.key); draw(); }}, icon(open ? "close" : "pencil")) : null),
+      title,
+      el("div", {class: "org"}, monogram({source: item.source || item.employer}, item.employer), el("span", {class: "who"}, item.employer)),
+      rounds,
+      open ? editor(item, editable) : null,
+      el("div", {class: "tk-foot"}, lead, el("div", {class: "acts"}, ...actions)));
+    card.style.viewTransitionName = name;
     return card;
   }
+
+  // Everything about one application, editable in place: stage, each date, each interview round.
+  function editor(item, editable) {
+    const f = what => item.key + "|e-" + what;
+    const day = (label, field) => el("label", null, label, el("input", {type: "date", value: item[field] || null, "data-f": f(field),
+      disabled: !editable, onchange: e => record(item, {[field]: validDay(e.target.value)})}));
+    const stageSelect = el("select", {"data-f": f("stage"), disabled: !editable,
+      onchange: e => record(item, {stage: e.target.value})}, ...STAGES.map(s => el("option", {value: s.id}, s.label)));
+    stageSelect.value = item.stage;
+    return el("div", {class: "tk-editor"},
+      el("label", null, "Stage", stageSelect),
+      day("Applied", "applied"),
+      el("fieldset", null, el("legend", null, "Interviews"),
+        ...item.interviews.map((d, i) => el("div", {class: "round-row"},
+          el("label", null, roundName(i), el("input", {type: "date", value: d || null, "data-f": f("r" + i), disabled: !editable,
+            onchange: e => record(item, {interviews: item.interviews.map((x, k) => k === i ? validDay(e.target.value) : x)})})),
+          el("button", {class: "tk-x", "data-f": f("x" + i), disabled: !editable, "aria-label": "Remove " + roundName(i).toLowerCase(),
+            onclick: () => record(item, {interviews: item.interviews.filter((x, k) => k !== i)})}, icon("close")))),
+        item.interviews.length < 8 ? el("button", {class: "tk-add", "data-f": f("add"), disabled: !editable,
+          onclick: () => record(item, {interviews: [...item.interviews, ""]})}, icon("plus"), "Add " + roundName(item.interviews.length).toLowerCase()) : null),
+      el("div", {class: "pair"}, day("Accepted", "accepted"), day("Rejected", "rejected")),
+      el("button", {class: "tk-drop", "data-f": f("drop"), disabled: !editable, onclick: () => untrack(item)}, "Remove from tracker"));
+  }
+
+  // The calendar: every date you've added, plus closing dates for jobs you haven't applied to yet.
+  const CAL = "jf-tracker-calendar";
+  const EVENTS = [["closing", "Closing dates"], ["applied", "Applied"], ["interview", "Interviews"], ["outcome", "Outcomes"]];
+  let calShow = {closing: true, applied: true, interview: true, outcome: true}, calMonth = null, calDay = "";
+  try { calShow = {...calShow, ...JSON.parse(localStorage.getItem(CAL) || "{}")}; } catch { /* defaults */ }
+  function events(items) {
+    const out = [];
+    for (const item of items) {
+      const add = (type, date, label) => { if (date) out.push({type, date, label, item}); };
+      if (item.stage === "preparing" && item.job?.closing_date) add("closing", item.job.closing_date, "Closes");
+      add("applied", item.applied, "Applied");
+      item.interviews.forEach((d, i) => add("interview", d, roundName(i)));
+      add("accepted", item.accepted, "Accepted");
+      add("rejected", item.rejected, "Rejected");
+    }
+    return out.filter(e => calShow[e.type === "accepted" || e.type === "rejected" ? "outcome" : e.type])
+      .sort((a, b) => a.date.localeCompare(b.date) || a.item.title.localeCompare(b.item.title));
+  }
+
+  function showCard(item) {
+    if (trackerTab !== "all" && trackerTab !== item.stage) { trackerTab = "all"; draw(); }
+    const card = $(viewNames.get(item.key));
+    if (!card) return;
+    card.scrollIntoView({behavior: calm.matches ? "auto" : "smooth", block: "center"});
+    card.classList.remove("flash");
+    requestAnimationFrame(() => card.classList.add("flash"));
+    card.querySelector("a.t, button")?.focus({preventScroll: true});
+  }
+
+  function drawCalendar(items) {
+    const today = todayIso();
+    const evs = events(items);
+    const byDay = new Map();
+    for (const e of evs) byDay.set(e.date, [...(byDay.get(e.date) || []), e]);
+    if (!calMonth) calMonth = today.slice(0, 7);
+    const first = new Date(calMonth + "-01T00:00:00Z");
+    const label = first.toLocaleDateString(undefined, {month: "long", year: "numeric", timeZone: "UTC"});
+    const step = n => el("button", {class: "nav", "aria-label": n < 0 ? "Previous month" : "Next month", onclick: () => {
+      first.setUTCMonth(first.getUTCMonth() + n);
+      calMonth = iso(first).slice(0, 7);
+      calDay = "";
+      draw();
+    }}, icon(n < 0 ? "back" : "arrow"));
+    const grid = el("div", {class: "tk-days"}, ..."SMTWTFS".split("").map(d => el("span", {class: "wd", "aria-hidden": "true"}, d)));
+    for (let i = 0; i < first.getUTCDay(); i++) grid.append(el("span"));
+    for (let d = 1; d <= 31; d++) {
+      const date = new Date(first);
+      date.setUTCDate(d);
+      const key = iso(date);
+      if (!key.startsWith(calMonth)) break;
+      const list = byDay.get(key) || [];
+      const marks = el("span", {class: "marks", "aria-hidden": "true"},
+        ...[...new Set(list.map(e => e.type))].slice(0, 4).map(t => el("i", {class: "ev-" + t})));
+      const cls = (key === today ? " today" : "") + (key === calDay ? " picked" : "") + (key < today ? " gone" : "");
+      grid.append(list.length ?
+        el("button", {class: "day" + cls, "aria-pressed": String(key === calDay), "aria-current": key === today ? "date" : null,
+          "aria-label": longDay(key) + ": " + list.map(e => e.label + ", " + e.item.title).join("; "),
+          onclick: () => { calDay = calDay === key ? "" : key; draw(); }}, el("span", null, String(d)), marks) :
+        el("span", {class: "day" + cls, "aria-current": key === today ? "date" : null}, el("span", null, String(d))));
+    }
+    const upcoming = calDay ? byDay.get(calDay) || [] : evs.filter(e => e.date >= today).slice(0, 6);
+    const agenda = el("ol", {class: "tk-agenda"}, ...upcoming.map(e => el("li", null,
+      el("button", {onclick: () => showCard(e.item)},
+        el("i", {class: "ev-" + e.type, "aria-hidden": "true"}),
+        el("span", {class: "when"}, e.date === today ? "Today" : fmt(e.date)),
+        el("span", {class: "what"}, el("strong", null, e.label), el("span", null, e.item.title))))));
+    if (!upcoming.length) agenda.append(el("li", {class: "none"}, calDay ? "Nothing on this day." :
+      "Nothing coming up. Add an interview date on a card and it shows here."));
+    const toggles = el("div", {class: "tk-show", role: "group", "aria-label": "Show on calendar"}, ...EVENTS.map(([id, text]) =>
+      el("button", {"aria-pressed": String(!!calShow[id]), onclick: () => {
+        calShow = {...calShow, [id]: !calShow[id]};
+        try { localStorage.setItem(CAL, JSON.stringify(calShow)); } catch { /* this visit only */ }
+        draw();
+      }}, el("i", {class: "ev-" + (id === "outcome" ? "accepted" : id), "aria-hidden": "true"}), text)));
+    const coming = evs.filter(e => e.date >= today).length;
+    const box = el("details", {class: "tk-cal-box", open: desktop.matches || calOpen ? true : null,
+      ontoggle: e => { calOpen = e.target.open; }},
+      el("summary", null, icon("calendar"), "Calendar", el("small", null, coming ? coming + " coming up" : "")),
+      el("div", {class: "tk-cal-head"}, step(-1), el("h2", {"aria-live": "polite"}, label), step(1)),
+      grid,
+      el("h3", null, calDay ? longDay(calDay) : "Coming up",
+        calDay ? el("button", {class: "clear", onclick: () => { calDay = ""; draw(); }}, "Show all") : null),
+      agenda,
+      el("h3", {class: "show-title"}, "Show on calendar"), toggles);
+    $("trackerCal").replaceChildren(box);
+  }
+  let calOpen = false;
 
   function drawTracker() {
     const signedIn = stars !== guest && stages !== null;
     const editable = signedIn && stageStatus === "ready";
     const items = signedIn ? trackedJobs() : [];
-    const by = Object.fromEntries(STAGES.map(s => [s.id, items.filter(i => i.stage === s.id)]));
-    const n = id => by[id].length;
-    // One line that reads like a person counting, not a dashboard.
+    const n = id => items.filter(i => i.stage === id).length;
     const parts = [n("applied") && n("applied") + " applied", n("interview") && n("interview") + (n("interview") === 1 ? " interview" : " interviews"),
       n("accepted") && n("accepted") + " accepted"].filter(Boolean);
     $("trackerSummary").textContent = !signedIn ? "Follow every starred job from first look to final answer." :
@@ -543,44 +712,31 @@
       "Connecting…" : "Sign-in isn’t available right now, so stages can’t be saved.") :
       !signedIn ? "" : stageStatus === "error" ? "Stages can’t be loaded right now. Your stars are safe; reload to try again." :
       stageStatus === "loading" ? "Loading your stages…" : "";
-    $("trackerFlow").replaceChildren(...(items.length ? STAGES.filter(s => n(s.id)).map(s =>
-      el("span", {class: "stage-" + s.id, style: "flex-grow:" + n(s.id)})) : []));
-    $("trackerFlow").hidden = !items.length;
+    $("trackerCal").hidden = !signedIn;
     if (!signedIn) {
       $("trackerTabs").replaceChildren();
       $("trackerBoard").replaceChildren(el("div", {class: "tk-welcome"},
         el("div", {class: "tk-preview", "aria-hidden": "true"}, ...STAGES.map(s =>
           el("span", {class: "stage-" + s.id}, el("i"), s.label))),
         el("h2", null, "Sign in to track your applications"),
-        el("p", null, "Every job you star gets a stage, from preparing to a final answer. Your stages follow you to any device."),
+        el("p", null, "Every job you star gets a stage and its dates, from preparing to a final answer. Your tracker follows you to any device."),
         account ? el("button", {class: "btn primary", onclick: () => account.signIn()}, "Sign in with Google") : null));
       return;
     }
-    $("trackerTabs").replaceChildren(...STAGES.map(s => el("button", {class: "stage-" + s.id,
-      "aria-pressed": String(trackerTab === s.id), onclick: () => { trackerTab = s.id; draw(); }},
-      el("span", {class: "dot", "aria-hidden": "true"}), s.label, el("b", null, String(n(s.id))))));
-    $("trackerBoard").replaceChildren(...STAGES.map(s => {
-      const list = el("ol", {class: "tk-list"}, ...by[s.id].map(item => trackerCard(item, editable)));
-      if (!by[s.id].length) list.append(el("li", {class: "tk-empty"}, s.empty));
-      const col = el("section", {class: "tk-col stage-" + s.id + (trackerTab === s.id ? " current" : ""),
-        "aria-labelledby": "col-" + s.id},
-        el("h2", {id: "col-" + s.id}, el("span", {class: "dot", "aria-hidden": "true"}), s.label,
-          el("b", {"aria-label": n(s.id) + (n(s.id) === 1 ? " job" : " jobs")}, String(n(s.id)))), list);
-      if (editable) {
-        col.addEventListener("dragover", e => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; col.classList.add("over"); });
-        col.addEventListener("dragleave", e => { if (!col.contains(e.relatedTarget)) col.classList.remove("over"); });
-        col.addEventListener("drop", e => {
-          e.preventDefault();
-          col.classList.remove("over");
-          const item = items.find(i => i.key === e.dataTransfer.getData("text/plain"));
-          if (item) moveTo(item, s.id);
-        });
-      }
-      return col;
-    }));
+    const focused = document.activeElement?.dataset?.f;
+    $("trackerTabs").replaceChildren(...[{id: "all", label: "All"}, ...STAGES].map(s => el("button", {
+      class: "stage-" + s.id, "aria-pressed": String(trackerTab === s.id), onclick: () => { trackerTab = s.id; draw(); }},
+      s.id === "all" ? null : el("span", {class: "dot", "aria-hidden": "true"}), s.label,
+      el("b", null, String(s.id === "all" ? items.length : n(s.id))))));
+    const shown = trackerTab === "all" ? items : items.filter(i => i.stage === trackerTab);
+    const empty = STAGES.find(s => s.id === trackerTab)?.empty || STAGES[0].empty;
+    $("trackerBoard").replaceChildren(el("ol", {class: "tk-grid"}, ...shown.map(item => trackerCard(item, editable)),
+      shown.length ? null : el("li", {class: "tk-empty"}, empty)));
+    drawCalendar(items);
+    if (focused) document.querySelector(`[data-f="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
   }
 
-  // A moved card glides to its new column (where the browser supports view transitions and motion is welcome).
+  // A card that changes stage glides to its new place (where the browser supports view transitions and motion is welcome).
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   function redraw() {
     const glide = movedKey && tracking() && document.startViewTransition && !calm.matches;

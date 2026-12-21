@@ -82,9 +82,11 @@
       </div>
       <p id="trackerStatus" role="status"></p>
     </header>
-    <div id="trackerFlow" class="tk-flow" aria-hidden="true"></div>
-    <div id="trackerTabs" class="tk-tabs" aria-label="Show stage"></div>
-    <div id="trackerBoard" class="tk-board"></div>
+    <div id="trackerTabs" class="tk-tabs" role="group" aria-label="Show stage"></div>
+    <div class="tk-layout">
+      <div id="trackerBoard"></div>
+      <aside id="trackerCal" class="tk-cal" aria-label="Application calendar" hidden></aside>
+    </div>
   </section>
 </main>
     <dialog id="filters" aria-labelledby="lensTitle">
