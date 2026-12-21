@@ -1234,6 +1234,17 @@
       "refresh_hours": 168
     },
     {
+      "id": "usask",
+      "company": "University of Saskatchewan",
+      "adapter": "cornerstone",
+      "url": "https://usask.csod.com/ux/ats/careersite/14/home?c=usask",
+      "official_domain": "usask.ca",
+      "found_on": "https://usask.csod.com/ux/ats/careersite/14/home?c=usask",
+      "enabled": true,
+      "default_location": "Saskatoon, SK",
+      "refresh_hours": 168
+    },
+    {
       "id": "cochrane",
       "company": "Town of Cochrane",
       "adapter": "dayforce",

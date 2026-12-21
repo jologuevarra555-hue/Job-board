@@ -27,6 +27,7 @@ LOCAL = {
     "western": "London ON", "mcmaster": "Hamilton ON", "mcmasterfaculty": "Hamilton ON",
     "regina": "Regina SK", "laurier": "Waterloo ON", "cambridge": "Cambridge ON", "peterborough": "Peterborough ON",
     "hamilton": "Hamilton ON", "markham": "Markham ON", "moncton": "Moncton NB",
+    "usask": "Saskatoon SK",
     "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
 }
 BUILDINGS_ONLY = {"epsb", "cbe"}     # school boards whose job location is a school or building in their own city
