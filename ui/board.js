@@ -268,32 +268,61 @@
   let month, selected = "";
   const iso = date => date.toISOString().slice(0, 10);
 
+  // A tapped star is saved at once, but what it shows can wait for a helper: the board asks (event "jobstar") and, if the
+  // beaver takes the job, the star keeps showing what it was, glowing softly, until the beaver's paw comes down on it,
+  // then it changes under the paw. If no helper takes it (they are off, still, busy or the star is off screen) it changes
+  // straight away, and it never waits longer than the helper said it would need.
+  const held = new Map();                         // job key -> {shown: what the star shows meanwhile, by: the tap}
+  const shownOn = key => held.has(key) ? held.get(key).shown : stars.has(key);
+
   function star(j) {
-    return el("button", {class: "star", "aria-pressed": String(stars.has(j.key)), "data-key": j.key,
-      "aria-label": "Star " + j.title, onclick: e => {
+    return el("button", {class: "star" + (held.has(j.key) ? " star-waiting" : ""), "aria-pressed": String(shownOn(j.key)),
+      "data-key": j.key, "aria-label": "Star " + j.title, onclick: e => {
         if (stars !== guest) {
-          // The star turns on (or off) the moment it is tapped, everywhere it shows; the synced list confirms it a
-          // moment later, and if the change could not be saved it is put back.
-          const on = stars.has(j.key), mine = stars;
-          if (on) stars.delete(j.key); else stars.add(j.key);
-          showStars();
-          pop(e.currentTarget, !on);
-          account.toggle(j.key, on).then(ok => {
-            if (ok !== false || stars !== mine || stars.has(j.key) === on) return;
-            if (on) stars.add(j.key); else stars.delete(j.key);
+          // the synced list confirms the change a moment later; if it could not be saved, it is put back
+          const key = j.key, on = stars.has(key), mine = stars;
+          const again = held.delete(key);          // tapped again before the paw came down: it simply switches back
+          if (on) stars.delete(key); else stars.add(key);
+          account.toggle(key, on).then(ok => {
+            if (ok !== false || stars !== mine || stars.has(key) === on) return;
+            if (on) stars.add(key); else stars.delete(key);
+            held.delete(key);
             showStars();
           });
-          if (on && stages && stages[j.key]) account.setStage(j.key, null);
+          if (on && stages && stages[key]) account.setStage(key, null);
+          if (again) {                             // the helpers hear of it, so it is not taken for a new tap
+            document.dispatchEvent(new CustomEvent("jobstar", {detail: {key, cancel: true}}));
+            return showStars();
+          }
+          const ask = {button: e.currentTarget, key, on: !on, title: j.title, wait: 0, isOn: () => stars.has(key)};
+          ask.show = pressed => {                  // the paw is down (or the helper is not coming)
+            if (held.get(key)?.by !== ask) return;
+            held.delete(key);
+            showStars();
+            const visible = [...document.querySelectorAll(".star[data-key]")].filter(b => b.dataset.key === key && b.getClientRects().length);
+            for (const b of pressed?.isConnected ? [pressed] : visible) pop(b, stars.has(key));
+            if (starred()) draw();               // a job unstarred on the Starred page leaves it now
+          };
+          held.set(key, {shown: on, by: ask});
+          showStars();
+          document.dispatchEvent(new CustomEvent("jobstar", {detail: ask}));
+          if (ask.wait) setTimeout(ask.show, ask.wait); else ask.show(e.currentTarget);
         }
         else if (account) account.signInAndStar(j.key);
         else alert("Starring jobs needs a Google sign-in, which isn't available right now. Please try again later.");
       }}, icon("star"));
   }
-  // Every star button on the page (in the list and on the open posting) and the Starred count follow the star list.
+  // Every star button on the page (in the list and on the open posting) and the Starred count show the star list, as
+  // far as the helpers have got with it.
   function showStars() {
     const count = $("saved"), before = count.textContent;
-    count.textContent = stars.size;
-    for (const b of document.querySelectorAll(".star[data-key]")) b.setAttribute("aria-pressed", String(stars.has(b.dataset.key)));
+    let n = stars.size;
+    for (const [key, h] of held) n += (h.shown ? 1 : 0) - (stars.has(key) ? 1 : 0);
+    count.textContent = n;
+    for (const b of document.querySelectorAll(".star[data-key]")) {
+      b.setAttribute("aria-pressed", String(shownOn(b.dataset.key)));
+      b.classList.toggle("star-waiting", held.has(b.dataset.key));
+    }
     if (before !== count.textContent && state.data && !calm.matches) {
       count.animate([{transform: "scale(1)"}, {transform: "scale(1.35)", offset: .35}, {transform: "scale(1)"}],
         {duration: 420, easing: "cubic-bezier(.3, 1.5, .5, 1)"});
@@ -445,7 +474,7 @@
     document.querySelector(".sort").hidden = starred();
     let list;
     if (starred()) {
-      list = state.data.jobs.filter(j => stars.has(j.key)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999"));
+      list = state.data.jobs.filter(j => shownOn(j.key)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999"));
       calendar(list);
       if (selected) list = list.filter(j => (j.closing_date || "unknown") === selected);
     } else list = filtered();
