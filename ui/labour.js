@@ -49,20 +49,31 @@
   const unitOf = key => ((data.figures.CA || {})[key] || {}).unit || "%";
 
   // ---------- building ----------
+  // On the page: just the three figures. Clicking one opens a pop-up with what it means, any province or territory,
+  // and its history.
   const el = {};
   function build() {
     const areas = data.areas.filter(a => data.figures[a.code]);
     const latest = data.tables.map(t => t.released).filter(Boolean).sort().at(-1);
+    const card = (m, where) => h("button", { type: "button", class: "pulse-card", "data-key": m.key,
+        ...(where === "pop" ? { role: "tab", "aria-controls": "pulseDetail", onkeydown: arrows } : { "aria-haspopup": "dialog" }),
+        onclick: () => where === "pop" ? pick(m) : open(m) },
+      h("span", { class: "pc-k", text: m.label }), h("b", { class: "pc-v" }),
+      h("span", { class: "pc-d" }, h("span", { class: "pc-c" }), h("span", { class: "pc-m" })));
+
+    // the face
+    el.title = h("h2", { id: "pulseTitle" });
+    el.face = h("div", { class: "pulse-cards" }, ...MEASURES.map(m => card(m, "face")));
+    const panel = h("section", { class: "pulse", "aria-labelledby": "pulseTitle" },
+      h("header", { class: "pulse-head" }, el.title,
+        h("p", { class: "pulse-sub" }, h("span", { class: "pulse-dot", "aria-hidden": "true" }), "Statistics Canada")),
+      el.face);
+
+    // the pop-up
     el.select = h("select", { id: "pulseArea", onchange: e => choose(e.target.value) },
       ...areas.map(a => h("option", { value: a.code, text: a.code === "CA" ? "Canada" : a.name })));
     el.select.value = "CA";
-    el.cards = h("div", { class: "pulse-cards", role: "tablist", "aria-label": "Figures" },
-      ...MEASURES.map((m, i) => h("button", { type: "button", role: "tab", class: "pulse-card", id: "pc-" + m.key,
-        "data-key": m.key, "aria-selected": String(i === 0), "aria-controls": "pulseDetail",
-        onclick: () => pick(m), onkeydown: arrows },
-        h("span", { class: "pc-k", text: m.label }), h("b", { class: "pc-v" }),
-        h("span", { class: "pc-d" }, h("span", { class: "pc-c" }), h("span", { class: "pc-m" })))));
-    [...el.cards.children].forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+    el.cards = h("div", { class: "pulse-cards", role: "tablist", "aria-label": "Figures" }, ...MEASURES.map(m => card(m, "pop")));
     el.what = h("p", { class: "pulse-what" });
     el.ranges = h("div", { class: "pulse-ranges", role: "group", "aria-label": "How far back" },
       ...RANGES.map(([label, n]) => h("button", { type: "button", "data-n": n, "aria-pressed": String(n === range),
@@ -72,15 +83,15 @@
     el.tip = h("div", { class: "pulse-tip", hidden: "" });
     el.then = h("p", { class: "pulse-then" });
     el.live = h("p", { class: "sr", "aria-live": "polite" });
-
-    const panel = h("section", { class: "pulse", "aria-labelledby": "pulseTitle" },
-      h("header", { class: "pulse-head" },
+    el.dialog = h("dialog", { class: "pulse-pop", "aria-labelledby": "pulsePopTitle" },
+      h("header", { class: "pulse-pophead" },
         h("div", {},
-          h("h2", { id: "pulseTitle", text: "Canada at work" }),
+          el.popTitle = h("h2", { id: "pulsePopTitle" }),
           h("p", { class: "pulse-sub" }, h("span", { class: "pulse-dot", "aria-hidden": "true" }),
             "Statistics Canada" + (latest ? " · updated " + new Date(latest + "T12:00").toLocaleDateString("en-CA",
               { month: "short", day: "numeric", year: "numeric" }) : ""))),
-        h("label", { class: "pulse-area" }, h("span", { class: "sr", text: "Province or territory" }), el.select)),
+        h("button", { type: "button", class: "pulse-close", "aria-label": "Close", text: "×", onclick: () => el.dialog.close() })),
+      h("label", { class: "pulse-area" }, h("span", { class: "sr", text: "Province or territory" }), el.select),
       el.cards,
       h("div", { class: "pulse-detail", id: "pulseDetail", role: "tabpanel" },
         el.what,
@@ -89,8 +100,9 @@
         el.then),
       h("footer", { class: "pulse-foot" },
         h("a", { href: "https://www.statcan.gc.ca/en/subjects-start/labour_", target: "_blank", rel: "noopener noreferrer",
-          text: `Source: Statistics Canada, tables ${data.tables.map(t => t.id).join(" and ")}` })),
+          text: `Source: Statistics Canada, tables ${data.tables.map(t => t.id).join(", ")}` })),
       el.live);
+    el.dialog.addEventListener("click", e => { if (e.target === el.dialog) el.dialog.close(); });   // a click outside
 
     el.chart.addEventListener("pointermove", e => scrub(e));
     el.chart.addEventListener("pointerleave", () => scrub(null));
@@ -105,7 +117,15 @@
 
     intro.classList.add("with-pulse");
     intro.append(panel);
+    document.body.append(el.dialog);
     requestAnimationFrame(() => panel.classList.add("in"));
+    paintFace(true);
+  }
+
+  function open(m) {
+    el.popTitle.textContent = el.title.textContent;
+    pick(m, true);
+    el.dialog.showModal();
     render(true);
   }
 
@@ -121,24 +141,32 @@
     if (!data.figures[code]) return;
     area = code;
     el.select.value = code;
+    paintFace();
     render();
-    el.live.textContent = `${el.select.selectedOptions[0]?.textContent || code} selected`;
+    el.live.textContent = `${place()} selected`;
     document.dispatchEvent(new CustomEvent("pulse:area", { detail: { code, tile: null } }));
   }
-  function pick(m) {
+  function pick(m, quiet) {
     measure = m;
     for (const b of el.cards.children) {
       const on = b.dataset.key === m.key;
       b.setAttribute("aria-selected", String(on));
       b.tabIndex = on ? 0 : -1;
     }
+    if (quiet) return;
     el.what.classList.remove("show");
     void el.what.offsetWidth;                // restart the fade so the new definition is noticed
     render();
   }
+  function paintFace(first) {
+    el.title.textContent = `${place()} at work`;
+    if (el.popTitle) el.popTitle.textContent = el.title.textContent;
+    for (const b of el.face.children) paintCard(b, first);
+  }
 
   // ---------- drawing ----------
   function render(first) {
+    if (!el.dialog.open) return;
     for (const b of el.cards.children) paintCard(b, first);
     const m = measure, s = series(area), u = unitOf(m.key), last = s.at(-1);
     el.what.replaceChildren(h("b", { text: m.label + ": " }), m.what);
@@ -152,7 +180,7 @@
           .filter(Boolean).join(" · ").replace(/^a/, "A") || "";
     draw(first);
   }
-  const place = () => area === "CA" ? "Canada" : el.select.selectedOptions[0]?.textContent || area;
+  const place = () => area === "CA" ? "Canada" : (data.areas.find(a => a.code === area) || {}).name || area;
 
   function paintCard(b, first) {
     const m = MEASURES.find(x => x.key === b.dataset.key), s = series(area, m.key), u = unitOf(m.key);
@@ -217,7 +245,7 @@
     svg.setAttribute("aria-label", `${measure.label}, ${place()}, ${monthName(s[0][0], true)} to ${monthName(s.at(-1)[0], true)}: ` +
       `from ${fmt(s[0][1], u)} to ${fmt(s.at(-1)[1], u)}`);
     if (still.matches) return set(target);
-    if (!before) {          // a new line draws itself in from the left
+    if (!before || first) {   // a new line draws itself in from the left
       set(target);
       const len = line.getTotalLength();
       line.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }],

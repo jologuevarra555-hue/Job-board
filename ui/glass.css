@@ -158,10 +158,10 @@ details { border-color: var(--glass-line); }
 .intro.with-pulse > h1, .intro.with-pulse > #made { grid-column: 1; }
 .intro.with-pulse > h1 { align-self: end; }
 .intro.with-pulse > #made { align-self: start; }
-.intro.with-pulse > .pulse { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: min(100%, 520px); }
+.intro.with-pulse > .pulse { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: min(100%, 500px); }
+.pulse, .pulse-pop { --good: light-dark(#1d8a6d, #6fe0b9); --bad: light-dark(#c4581f, #ffad7d); }
 .pulse {
-  --good: light-dark(#1d8a6d, #6fe0b9); --bad: light-dark(#c4581f, #ffad7d);
-  position: relative; overflow: hidden; display: grid; gap: 12px; padding: 16px 18px 12px; border-radius: 22px;
+  position: relative; overflow: hidden; display: grid; gap: 10px; padding: 12px 12px 12px; border-radius: 20px;
   background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
   border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift);
   opacity: 0; translate: 0 18px; scale: .985;
@@ -173,9 +173,25 @@ details { border-color: var(--glass-line); }
   background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%); }
 .pulse.in::after { animation: sheen 1.6s .35s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes sheen { to { translate: 120% 0; } }
-.pulse-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pulse h2 { font: 500 20px/1.15 fraunces, Georgia, serif; letter-spacing: -.02em; }
-.pulse-sub { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.pulse-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.pulse h2 { font: 500 16px/1.2 fraunces, Georgia, serif; letter-spacing: -.01em; }
+.pulse-sub { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); }
+.pulse .pulse-card { position: relative; cursor: pointer; }
+.pulse .pulse-card::after { content: "›"; position: absolute; top: 7px; right: 10px; font-size: 16px; font-weight: 700;
+  color: var(--accent); opacity: .35; transition: opacity .2s, translate .2s; }
+.pulse .pulse-card:hover::after, .pulse .pulse-card:focus-visible::after { opacity: 1; translate: 3px 0; }
+
+/* the pop-up with the full figures */
+.pulse-pop[open] { display: grid; gap: 12px; width: min(560px, 94vw); padding: 18px 20px 14px; color: var(--ink);
+  animation: popin .35s cubic-bezier(.2, .9, .25, 1.1) both; }
+@keyframes popin { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.pulse-pophead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pulse-pop h2 { font: 500 22px/1.15 fraunces, Georgia, serif; letter-spacing: -.02em; }
+.pulse-pop .pulse-sub { margin-top: 3px; }
+.pulse-close { width: 36px; height: 36px; flex: none; border-radius: 50%; font-size: 22px; line-height: 1; color: var(--muted);
+  background: light-dark(rgb(21 47 48 / .06), rgb(255 255 255 / .06)); }
+.pulse-close:hover { color: var(--ink); }
+.pulse-pop .pulse-area select { width: 100%; max-width: none; }
 .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #29b07f; box-shadow: 0 0 0 0 #29b07f80; animation: live 2.4s infinite; }
 @keyframes live { 70% { box-shadow: 0 0 0 8px #29b07f00; } 100% { box-shadow: 0 0 0 0 #29b07f00; } }
 .pulse-area select { width: auto; max-width: 200px; min-height: 36px; padding: 5px 32px 5px 12px; border-radius: 11px; font-size: 13.5px;
@@ -198,9 +214,9 @@ details { border-color: var(--glass-line); }
 .pc-d { font-size: 11px; font-weight: 650; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .pc-d.better { color: var(--good); }
 .pc-d.worse { color: var(--bad); }
-.pulse.in .pulse-card { animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
-.pulse.in .pulse-card:nth-child(2) { animation-delay: .08s; }
-.pulse.in .pulse-card:nth-child(3) { animation-delay: .16s; }
+.pulse.in .pulse-card, .pulse-pop[open] .pulse-card { animation: rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+.pulse .pulse-card:nth-child(2), .pulse-pop .pulse-card:nth-child(2) { animation-delay: .08s; }
+.pulse .pulse-card:nth-child(3), .pulse-pop .pulse-card:nth-child(3) { animation-delay: .16s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
 .pulse-detail { display: grid; gap: 6px; }
@@ -215,7 +231,7 @@ details { border-color: var(--glass-line); }
 .pulse-ranges button:hover { color: var(--ink); }
 .pulse-ranges [aria-pressed=true] { background: var(--glass-strong); color: var(--ink); box-shadow: 0 2px 8px -3px rgb(6 40 36 / .3); }
 .pulse-fig { position: relative; margin: 0; }
-.pulse-chart { display: block; width: 100%; height: 78px; overflow: visible; cursor: crosshair; border-radius: 8px; }
+.pulse-chart { display: block; width: 100%; height: 110px; overflow: visible; cursor: crosshair; border-radius: 8px; }
 .pulse-chart:focus-visible { outline-offset: 4px; }
 .pf-a { stop-color: var(--accent); stop-opacity: .3; }
 .pf-b { stop-color: var(--accent); stop-opacity: 0; }
@@ -233,7 +249,7 @@ details { border-color: var(--glass-line); }
 .pulse-foot { font-size: 11px; }
 .pulse-foot a { color: var(--muted); text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .pulse.in .pulse-card, .pulse.in::after, .pc-end, .pulse-dot, .pulse-what.show { animation: none; transition: none; opacity: 1; translate: none; scale: none; }
+  .pulse, .pulse.in .pulse-card, .pulse-pop[open], .pulse-pop[open] .pulse-card, .pulse.in::after, .pc-end, .pulse-dot, .pulse-what.show { animation: none; transition: none; opacity: 1; translate: none; scale: none; }
 }
 @media (max-width: 1100px) {
   .intro.with-pulse { grid-template-columns: 1fr; }
@@ -241,9 +257,9 @@ details { border-color: var(--glass-line); }
   .intro.with-pulse::before { width: 100%; }
 }
 @media (max-width: 600px) {
-  .pulse { padding: 14px 12px 10px; border-radius: 18px; }
-  .pulse-head { flex-wrap: wrap; }
-  .pulse-area, .pulse-area select { width: 100%; max-width: none; }
+  .pulse { padding: 10px 10px 10px; border-radius: 18px; }
+  .pulse-pop[open] { padding: 16px 14px 12px; }
+  .pulse .pulse-card::after { display: none; }
   .pulse-cards { gap: 6px; }
   .pulse-card { padding: 9px 8px 8px; }
   .pc-k { font-size: 10.5px; white-space: normal; line-height: 1.2; min-height: 2.4em; }
