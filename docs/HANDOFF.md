@@ -89,9 +89,22 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   PeopleSoft: done 2026-12-21 for Winnipeg, Surrey, Metro Vancouver, CBE and EPSB (business staff) with `peoplesoft_cg`.
   Still open: Durham (`recruitregion.durham.ca` answers robots.txt with 403) and Niagara Region
   (`careers.niagararegion.ca` closes the connection on robots.txt), so nothing may be read; Greater Sudbury links only to
-  its staff-only page (FOCUS=Employee); McMaster and Western: no PeopleSoft job list found from their careers pages.
+  its staff-only page (FOCUS=Employee).
+  Western (owner's link, 2026-12-21): `recruit.uwo.ca`, site `hrprdwebER`, node `HRMS`, SiteId 1 works with
+  `peoplesoft_cg`, but its "View All Jobs" page holds 50 of 102 jobs (the rest load on scroll through the page's own form
+  request), rows are not sorted by date, and its fields differ (WHR_JO_POST_WRK_WHR_DEPT_DESCR, WHR_..._EMPL_GROUP,
+  close date as 2027/01/24). McMaster (owner's links): the careers.mcmaster.ca portal frames
+  `hrprd.mcmaster.ca/psc/prhrprd/.../HRS_HRAM.HRS_APP_SCHJOB.GBL?...SiteId=1001` (staff; 1000 is faculty), a classic
+  page that opens only through the portal (directly it asks to sign in) and shows 25 of 37 jobs a page, next page by
+  form request. Both wait for the owner's decision on letting a reader press "next page / load more".
+  `job-boards.greenhouse.io/mcmastercarr` is McMaster-Carr (a US company), not McMaster University.
   Classic SuccessFactors (6): Cambridge, Peterborough, Saskatoon, Regina, Canada Life, Laurier.
-  Dayforce (6): Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet.
+  Dayforce (6): Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet, all on `jobs.dayforcehcm.com`
+  (`/en-US/<client>/<board>/jobs`; Brandon's board is COB, WestJet's page is /en-CA/). robots.txt allows it. Each job page
+  (`.../jobs/<id>`) is plain HTML with the job in __NEXT_DATA__ (dehydratedState query "jobs"), but the job LIST is only
+  built in the browser from `POST /api/geo/<client>/jobposting/search`, which answers 403 without the page's next-auth
+  CSRF token (checked 2026-12-21). In a browser the list shows all jobs (WestJet: 25 a page). Options for the owner:
+  a browser on the runner for the list (workflow change), Firecrawl, or the page's own token.
   iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. UKG (3): Chatham-Kent, Lacombe, Servus.
   BambooHR: Hamilton (the finder also matched New Westminster's and Lethbridge's police boards, not the cities').
   Jobvite: EPCOR, Home Hardware (Penticton's match was Dynacare's board, wrong). ADP: Markham, Moncton.
