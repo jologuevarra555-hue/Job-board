@@ -1,7 +1,8 @@
 // The living sky and lake behind the glass look (ui/glass.css): drifting cloud wisps, a breathing sun and slow sunbeams
 // by day; aurora curtains, twinkling stars and the odd shooting star by night; the sun or moon glittering on the water
-// either way. It draws at most 30 times a second, pauses when the tab is hidden or the sky is scrolled away, and draws
-// one still frame for people who ask for reduced motion.
+// either way. It draws at most 30 times a second, holds still while the page is being scrolled (so every frame of the
+// scroll goes to the page), pauses when the tab is hidden or the sky is scrolled away, and draws one still frame for
+// people who ask for reduced motion.
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -14,7 +15,7 @@
   const glow = document.createElement("canvas"); // the aurora, drawn small and scaled up soft
   const gctx = glow.getContext("2d");
 
-  let W = 0, H = 0, sea = 0, dark = false, stars = [], wisps = [], glints = [], shoot = null, nextShoot = 0;
+  let W = 0, H = 0, sea = 0, dark = false, scrolling = false, stars = [], wisps = [], glints = [], shoot = null, nextShoot = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const orbAt = () => ({ x: W * (W < 1100 ? .8 : .3), y: sea * (W < 1100 ? .2 : .72), r: Math.max(26, Math.min(W, 1500) * .034) });
 
@@ -168,14 +169,27 @@
     loop();
   }
   function loop() {
-    if (raf || still.matches || document.hidden || scrollY > H + 300) return;
+    if (raf || scrolling || still.matches || document.hidden || scrollY > H + 300) return;
     raf = requestAnimationFrame(frame);
+  }
+  // While a finger or wheel moves the page the sky holds its last frame, then carries on a moment after it stops.
+  function scrolled() {
+    scrolling = true;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    clearTimeout(scrolled.t);
+    scrolled.t = setTimeout(() => { scrolling = false; loop(); }, 180);
   }
 
   nextShoot = performance.now() + 2500;
   layout();
-  addEventListener("resize", () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 120); });
-  addEventListener("scroll", loop, { passive: true });
+  // A phone's toolbar sliding in or out also fires "resize"; only a real change of size redraws the scene.
+  addEventListener("resize", () => {
+    clearTimeout(layout.t);
+    layout.t = setTimeout(() => {
+      if (innerWidth !== W || Math.abs((canvas.getBoundingClientRect().height || 560) - H) > 1) layout();
+    }, 120);
+  });
+  addEventListener("scroll", scrolled, { passive: true });
   document.addEventListener("visibilitychange", loop);
   still.addEventListener("change", () => frame(performance.now(), true));
   new MutationObserver(() => { if (dark !== root.classList.contains("dark")) layout(); })
