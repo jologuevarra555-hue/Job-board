@@ -4,7 +4,9 @@ Assembly of Alberta, Alberta Health Services, CAMH, GC Jobs). Each of those modu
   rows   one dict per job on the job list, every page of it:
            {"url", "job_id", "title", and whatever the list itself says: "location", "department", "category",
             "employment_status", "salary_text", "closing_date", "closing_text", "posted_date", "application_url",
-            and "text" when the list already carries the whole posting (then no job page is opened)}
+            and "text" when the list already carries the whole posting (then no job page is opened);
+            "posting_url" when visitors must open the job somewhere else than "url", which stays the job's key
+            (McMaster's job pages only open from its list)}
   read   a function (row) -> {"title", "location", ..., "text", "application_url"} that opens and reads one job page;
          it raises FetchError or ParseError.
 
@@ -118,7 +120,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         rec = {
             "canonical_url": url, "source_job_id": r.get("job_id") or prior.get("source_job_id"),
             "title": r.get("title") or prior.get("title"), "section": r.get("category") or r.get("department"),
-            "company": source["company"], "posting_url": url, "listing_url": source["url"],
+            "company": source["company"], "posting_url": r.get("posting_url") or url, "listing_url": source["url"],
             "application_url": r.get("application_url") or prior.get("application_url"),
             "first_seen": prior.get("first_seen", now), "last_seen": now, "listed_now": True,
             "document_text": prior.get("document_text"), "document_sha256": prior.get("document_sha256"),

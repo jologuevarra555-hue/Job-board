@@ -1086,6 +1086,34 @@
       }
     },
     {
+      "id": "mcmaster",
+      "company": "McMaster University",
+      "adapter": "peoplesoft_classic",
+      "url": "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Page=HRS_APP_SCHJOB&Action=U&FOCUS=Applicant&SiteId=1001",
+      "job_base": "https://hrprd.mcmaster.ca/psc/prhrprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL",
+      "site_id": "1001",
+      "official_domain": "mcmaster.ca",
+      "found_on": "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Page=HRS_APP_SCHJOB&Action=U&FOCUS=Applicant&SiteId=1001&customTab=MCM_STAFF_POS&IgnoreParamTempl=customTab",
+      "enabled": true,
+      "default_location": "Hamilton, ON",
+      "lane": "mcmaster",
+      "refresh_hours": 168
+    },
+    {
+      "id": "mcmasterfaculty",
+      "company": "McMaster University",
+      "adapter": "peoplesoft_classic",
+      "url": "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Page=HRS_APP_SCHJOB&Action=U&FOCUS=Applicant&SiteId=1000",
+      "job_base": "https://hrprd.mcmaster.ca/psc/prhrprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL",
+      "site_id": "1000",
+      "official_domain": "mcmaster.ca",
+      "found_on": "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Page=HRS_APP_SCHJOB&Action=U&FOCUS=Applicant&SiteId=1000&customTab=MCM_TAB_FACULTY_POS&IgnoreParamTempl=customTab",
+      "enabled": true,
+      "default_location": "Hamilton, ON",
+      "lane": "mcmaster",
+      "refresh_hours": 168
+    },
+    {
       "id": "cochrane",
       "company": "Town of Cochrane",
       "adapter": "dayforce",
