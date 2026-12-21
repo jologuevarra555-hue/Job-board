@@ -55,6 +55,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | RBC, Air Canada | `phenom` (sitemap + job pages; Canada only via `countries`, others remembered in `elsewhere.json`) | added 2026-12-21: RBC ~975 jobs in the sitemap, about 1 in 5 abroad, fills in at 300 pages a run; Air Canada 42 of 45 in Canada. A few RBC commission jobs get the "pay that sounds too good" note. |
 | Walmart Canada | `schema_jobs` (careers.walmart.ca; `sitemap_lastmod_unreliable`, `max_jobs`) | added 2026-12-21: 500 jobs in the sitemap; the sitemap gives every job the same time, so a page is re-read after refresh_hours (a week) instead |
 | Winnipeg, Surrey, Metro Vancouver, Calgary Board of Education, Edmonton Public Schools | `peoplesoft_cg` (PeopleSoft "View All Jobs" list `Page=HRS_APP_SCHJOB_FL`, a plain GET with guest cookies; job pages read by `calgary_peoplesoft.parse_job_page`) | added 2026-12-21: 28, 21, 24, 15 and 4 jobs. School boards' locations are school names, so `locations.BUILDINGS_ONLY` places them in their city. |
+| Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet | `dayforce`: the list page is read with a real browser (`pipeline/browser.py`, owner's choice 2026-12-21: Playwright driving the Google Chrome GitHub's runner already has; `playwright` in requirements.txt, no workflow change), job pages as plain HTML (__NEXT_DATA__ "jobs") | added 2026-12-21: 6, 7, 7, 2, 7 and 25 jobs, all in Canada. One lane ("dayforce"), one browser at a time. The list's own data needs the page's CSRF token, so it is never called directly. |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -99,12 +100,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   form request. Both wait for the owner's decision on letting a reader press "next page / load more".
   `job-boards.greenhouse.io/mcmastercarr` is McMaster-Carr (a US company), not McMaster University.
   Classic SuccessFactors (6): Cambridge, Peterborough, Saskatoon, Regina, Canada Life, Laurier.
-  Dayforce (6): Cochrane, Rocky View County, Canmore, Morinville, Brandon, WestJet, all on `jobs.dayforcehcm.com`
-  (`/en-US/<client>/<board>/jobs`; Brandon's board is COB, WestJet's page is /en-CA/). robots.txt allows it. Each job page
-  (`.../jobs/<id>`) is plain HTML with the job in __NEXT_DATA__ (dehydratedState query "jobs"), but the job LIST is only
-  built in the browser from `POST /api/geo/<client>/jobposting/search`, which answers 403 without the page's next-auth
-  CSRF token (checked 2026-12-21). In a browser the list shows all jobs (WestJet: 25 a page). Options for the owner:
-  a browser on the runner for the list (workflow change), Firecrawl, or the page's own token.
+  Dayforce: done 2026-12-21, see the table above.
   iCIMS (4): Guelph, Thunder Bay, Region of Peel, Victoria. UKG (3): Chatham-Kent, Lacombe, Servus.
   BambooHR: Hamilton (the finder also matched New Westminster's and Lethbridge's police boards, not the cities').
   Jobvite: EPCOR, Home Hardware (Penticton's match was Dynacare's board, wrong). ADP: Markham, Moncton.

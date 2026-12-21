@@ -1054,6 +1054,77 @@
       "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
+    },
+    {
+      "id": "cochrane",
+      "company": "Town of Cochrane",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/cochrane/CANDIDATEPORTAL/jobs",
+      "official_domain": "cochrane.ca",
+      "found_on": "https://www.cochrane.ca/government/careers",
+      "enabled": true,
+      "default_location": "Cochrane, AB",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "rockyview",
+      "company": "Rocky View County",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/rockyview/CANDIDATEPORTAL/jobs",
+      "official_domain": "rockyview.ca",
+      "found_on": "https://www.rockyview.ca/government/careers",
+      "enabled": true,
+      "default_location": "Rocky View County, AB",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "canmore",
+      "company": "Town of Canmore",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/canmore/CANDIDATEPORTAL/jobs",
+      "official_domain": "canmore.ca",
+      "found_on": "https://www.canmore.ca/your-government/your-town-organizations/work-for-the-town-of-canmore",
+      "enabled": true,
+      "default_location": "Canmore, AB",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "morinville",
+      "company": "Town of Morinville",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/morinville/CANDIDATEPORTAL/jobs",
+      "official_domain": "morinville.ca",
+      "found_on": "https://www.morinville.ca/town-hall/careers/",
+      "enabled": true,
+      "default_location": "Morinville, AB",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "brandon",
+      "company": "City of Brandon",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/brandon/COB/jobs",
+      "official_domain": "brandon.ca",
+      "found_on": "https://www.brandon.ca/city-hall/careers/",
+      "enabled": true,
+      "default_location": "Brandon, MB",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "westjet",
+      "company": "WestJet",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-CA/westjet/CANDIDATEPORTAL/jobs",
+      "official_domain": "westjet.com",
+      "found_on": "https://www.westjet.com/en-us/careers",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
     }
   ]
 }
