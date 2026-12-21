@@ -86,12 +86,14 @@ export function connect({project, apiKey}, show, track = () => {}) {
     });
   });
 
+  // true once saved, false if it could not be
   async function write(action) {
     const source = ref;
-    if (!ready) return message("Sync unavailable. Reconnect or reload before saving.");
-    try { await action(); }
+    if (!ready) { message("Sync unavailable. Reconnect or reload before saving."); return false; }
+    try { await action(); return true; }
     catch {
       if (source === ref) message("Couldn't save this change. Please try again.");
+      return false;
     }
   }
   // Firestore applies each change against the current server list, even across devices.

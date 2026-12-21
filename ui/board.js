@@ -269,20 +269,53 @@
   const iso = date => date.toISOString().slice(0, 10);
 
   function star(j) {
-    const on = stars.has(j.key);
-    return el("button", {class: "star", "aria-pressed": String(on), "data-key": j.key,
-      "aria-label": "Star " + j.title, onclick: () => {
+    return el("button", {class: "star", "aria-pressed": String(stars.has(j.key)), "data-key": j.key,
+      "aria-label": "Star " + j.title, onclick: e => {
         if (stars !== guest) {
-          account.toggle(j.key, on);
+          // The star turns on (or off) the moment it is tapped, everywhere it shows; the synced list confirms it a
+          // moment later, and if the change could not be saved it is put back.
+          const on = stars.has(j.key), mine = stars;
+          if (on) stars.delete(j.key); else stars.add(j.key);
+          showStars();
+          pop(e.currentTarget, !on);
+          account.toggle(j.key, on).then(ok => {
+            if (ok !== false || stars !== mine || stars.has(j.key) === on) return;
+            if (on) stars.add(j.key); else stars.delete(j.key);
+            showStars();
+          });
           if (on && stages && stages[j.key]) account.setStage(j.key, null);
         }
         else if (account) account.signInAndStar(j.key);
         else alert("Starring jobs needs a Google sign-in, which isn't available right now. Please try again later.");
       }}, icon("star"));
   }
+  // Every star button on the page (in the list and on the open posting) and the Starred count follow the star list.
+  function showStars() {
+    const count = $("saved"), before = count.textContent;
+    count.textContent = stars.size;
+    for (const b of document.querySelectorAll(".star[data-key]")) b.setAttribute("aria-pressed", String(stars.has(b.dataset.key)));
+    if (before !== count.textContent && state.data && !calm.matches) {
+      count.animate([{transform: "scale(1)"}, {transform: "scale(1.35)", offset: .35}, {transform: "scale(1)"}],
+        {duration: 420, easing: "cubic-bezier(.3, 1.5, .5, 1)"});
+    }
+  }
+  // A tapped star springs: a turned-on star pops with a ring and a spray of sparks, a turned-off one shrinks back.
+  function pop(button, on) {
+    if (calm.matches) return;
+    button.querySelector("svg")?.animate(on
+      ? [{transform: "scale(1)"}, {transform: "scale(.72)", offset: .18}, {transform: "scale(1.38) rotate(-14deg)", offset: .5},
+        {transform: "scale(.94) rotate(4deg)", offset: .75}, {transform: "none"}]
+      : [{transform: "scale(1)"}, {transform: "scale(.7)", offset: .4}, {transform: "none"}],
+      {duration: on ? 560 : 280, easing: "cubic-bezier(.2, .8, .2, 1)"});
+    if (!on) return;
+    button.querySelector(".star-burst")?.remove();
+    const burst = el("span", {class: "star-burst", "aria-hidden": "true"});
+    button.append(burst);
+    setTimeout(() => burst.remove(), 700);
+  }
 
   function updateLibrary() {
-    $("saved").textContent = stars.size;
+    showStars();
     const view = tracking() ? "trackerLink" : starred() ? "library" : "explore";
     for (const id of ["library", "explore", "trackerLink"]) {
       if (id === view) $(id).setAttribute("aria-current", "page");
