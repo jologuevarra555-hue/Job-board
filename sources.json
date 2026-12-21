@@ -1585,7 +1585,7 @@
       "url": "https://jobs.lever.co/sait",
       "official_domain": "sait.ca",
       "found_on": "https://www.sait.ca/about-sait/work-at-sait",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -1598,7 +1598,7 @@
       "cws": "37",
       "official_domain": "richmond.ca",
       "found_on": "https://richmond.ca/city-hall/careers.htm",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Richmond, BC",
       "lane": "taleo_business",
       "max_pages_per_run": 150,
@@ -1626,7 +1626,7 @@
       "url": "https://jobs.saskpower.com",
       "official_domain": "saskpower.com",
       "found_on": "https://www.saskpower.com/careers/join-our-team/jobs-at-saskpower",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saskatchewan",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -1658,6 +1658,7 @@
       "site": "hrcgprd",
       "node": "HRMS",
       "site_id": "1",
+      "browser_list": true,
       "official_domain": "torontomu.ca",
       "found_on": "https://www.torontomu.ca/careers/",
       "enabled": false,
@@ -1676,8 +1677,32 @@
       ],
       "also_official_note": "rdpolytech.ca's careers page links to jobs.glowinthecloud.com/rd-polytech, checked 2026-12-21.",
       "found_on": "https://rdpolytech.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Red Deer, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nanaimo",
+      "company": "City of Nanaimo",
+      "adapter": "city_pages",
+      "layout": "nanaimo",
+      "url": "https://www.nanaimo.ca/your-government/careers/job-postings",
+      "official_domain": "nanaimo.ca",
+      "found_on": "https://www.nanaimo.ca/your-government/careers/job-postings",
+      "enabled": false,
+      "default_location": "Nanaimo, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "northbay",
+      "company": "City of North Bay",
+      "adapter": "city_pages",
+      "layout": "northbay",
+      "url": "https://northbay.ca/city-government/careers/",
+      "official_domain": "northbay.ca",
+      "found_on": "https://northbay.ca/city-government/careers/",
+      "enabled": false,
+      "default_location": "North Bay, ON",
       "refresh_hours": 168
     }
   ]
