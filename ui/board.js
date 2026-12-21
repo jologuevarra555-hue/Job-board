@@ -387,7 +387,7 @@
       uncertain ? el("span", {class: "uncertain"}, "Multiple locations · selected area unconfirmed") : null,
       j.salary && j.salary.length < 65 ? el("span", {class: "pay"}, icon("pay"), j.salary) : null,
       el("span", {class: "cl " + c.cls}, icon("clock"), c.text),
-      j.description ? null : el("span", {class: "notext"}, "Posting text on employer site"));
+      j.description || j.part != null ? null : el("span", {class: "notext"}, "Posting text on employer site"));
     return el("li", null, a, star(j));
   }
 
@@ -449,7 +449,9 @@
       calendar(list);
       if (selected) list = list.filter(j => (j.closing_date || "unknown") === selected);
     } else list = filtered();
-    $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (!starred() && state.q ? ` matching “${state.q}”` : "");
+    $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (!starred() && state.q ? ` matching “${state.q}”` : "")
+      + (!starred() && needsText() ? " · checking posting text…" : "");
+    if (needsText()) loadText();
     if (!starred() && (f.province || f.place)) {
       const uncertain = list.filter(j => !localMatch(j, f)).length;
       if (uncertain) $("count").textContent += " · " + (list.length - uncertain) + " local, " + uncertain + " unconfirmed";
@@ -461,8 +463,8 @@
       history.replaceState(null, "", starred() ? "#/starred" : "#/");
     }
     const visible = list.slice(0, starred() ? list.length : state.shown);
-    const previewJob = desktop.matches && (visible.find(j => j.description &&
-      !/this position has been filled/i.test(j.description)) || list[0]);
+    const previewJob = desktop.matches && (visible.find(j => (j.description || j.part != null) && !j.filled &&
+      !/this position has been filled/i.test(j.description || "")) || list[0]);
     const job = current() ? linked : previewJob;
     $("rows").replaceChildren(...visible.map(j => row(j, job === j)));
     const empty = starred() ? (stars === guest ? "Sign in with Google, then tap the star beside a job to save it here." :
@@ -471,6 +473,7 @@
     $("more").hidden = starred() || list.length <= state.shown;
     $("more").textContent = `Show more (${list.length - state.shown} left)`;
     document.body.classList.toggle("reading", !!current() && !!linked);
+    if (job && !job.description && job.part != null) loadText(job.part);
     if (!job || $("pane").dataset.key !== job.key || navigating) {
       $("pane").dataset.key = job ? job.key : "";
       $("pane").replaceChildren(job ? detail(job) :
@@ -930,6 +933,9 @@
       el("h3", {class: "sectionTitle"}, "Job description"),
       j.description
         ? el("div", {class: "text"}, body(j.description))
+        : j.part != null && !texts.failed.has(j.part)
+        ? el("div", {class: "text-loading", role: "status"}, el("span", {class: "sr-only"}, "Loading the posting text…"),
+            el("i"), el("i"), el("i"), el("i"))
         : el("div", {class: "notice"}, el("p", null, "This employer’s posting text can’t be shown here yet."),
             el("p", null, "Open it on the employer site to read the full posting.")));
   }
@@ -977,7 +983,8 @@
     let data;
     try {
       const published = document.documentElement.dataset.board;
-      const r = await fetch(published || "/api/board", {cache: "no-store"});
+      // "no-cache": always checked with the server, but an unchanged board is not downloaded again
+      const r = await (published && window.jobsDownload || fetch(published || "/api/board", {cache: "no-cache"}));
       if (!r.ok && published) throw new Error("The jobs aren’t published yet. Run the Publish site workflow on GitHub.");
       data = await r.json(); if (!r.ok) throw new Error(data.error || "Couldn’t load jobs.");
     } catch (e) { $("made").textContent = e.message || "Couldn’t load jobs."; return; }
@@ -995,6 +1002,7 @@
     for (const source of data.sources) source.count = data.jobs.filter(j => j.source === source.id).length;
     state.data = data;
     data.jobs.forEach(indexJob);
+    state.byKey = new Map(data.jobs.map(j => [j.key, j]));
     const available = new Set(data.jobs.map(j => j.key));
     for (const key of stars) if (!available.has(key)) stars.delete(key);
     const when = data.made.replace(/^(\d{4})-(\d\d)-(\d\d) /, (_, y, m, d) => fmt(`${y}-${m}-${d}`) + ", ");
@@ -1034,6 +1042,42 @@
       });
     }
     route();
+    setTimeout(() => loadText(), 1200);         // the rest of the posting text, once the board is on screen
+  }
+
+  // Posting text. The published board.json leaves it out (it is most of the board) and names each job's part of it
+  // (text/NN.json); the parts load in the background once the list is showing, the part of a job being read first.
+  // Until all are in, search and the education and job type filters only see what has arrived, and the count says so.
+  // (The local server's board still has the text in it: nothing to load.)
+  const texts = {queue: null, started: false, busy: 0, loaded: new Set(), failed: new Set()};
+  const textReady = () => !state.data?.text || texts.loaded.size + texts.failed.size === state.data.text.length;
+  const needsText = () => !textReady() && !!(state.q || state.filters.edu || state.filters.types.length);
+  function loadText(first) {
+    const urls = state.data?.text;
+    if (!urls) return;
+    texts.queue ??= urls.map((_, n) => n);
+    if (first != null) {                       // a posting being read: its part goes now, ahead of the others
+      if (texts.queue.includes(first)) { texts.queue = texts.queue.filter(n => n !== first); part(first, "high"); }
+      return;
+    }
+    texts.started = true;
+    while (texts.busy < 3 && texts.queue.length) part(texts.queue.shift(), "low");
+  }
+  function part(n, priority) {
+    texts.busy++;
+    fetch(state.data.text[n], {priority}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(found => {
+      for (const [key, description] of Object.entries(found)) {
+        const j = state.byKey.get(key);
+        if (j) { j.description = description; indexJob(j); }
+      }
+      texts.loaded.add(n);
+    }).catch(() => texts.failed.add(n)).finally(() => { texts.busy--; arrived(n); if (texts.started) loadText(); });
+  }
+  function arrived(n) {
+    const open = state.byKey.get($("pane").dataset.key);
+    const reading = open && open.part === n;       // the posting on screen was waiting for this part
+    if (reading) $("pane").dataset.key = "";
+    if (reading || (textReady() && (state.q || state.filters.edu || state.filters.types.length))) draw();
   }
 
   let typing;

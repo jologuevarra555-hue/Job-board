@@ -138,6 +138,8 @@ def main():
         pg.goto(base + "#/job/" + quote(with_text["key"], safe=""))
         pg.wait_for_selector(".post h2")
         check("a posting opens with its title", pg.inner_text(".post h2") == with_text["title"], pg.inner_text(".post h2"))
+        # the posting text is published apart from the list (text/NN.json) and fills in a moment after the posting opens
+        pg.wait_for_selector(".post .text, .post .notice", timeout=15000)
         text = pg.inner_text(".post .text") if pg.locator(".post .text").count() else ""
         check("the posting text is shown", len(text) > 300, f"{len(text)} characters")
         check("there is a link to the employer site", pg.locator(".post a.btn.primary").get_attribute("href") == with_text["url"])

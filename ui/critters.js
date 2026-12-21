@@ -476,7 +476,10 @@
   layer.setAttribute("aria-hidden", "true");
   floorProbe = div("critter-floor");
   layer.append(floorProbe);
-  const helpersOn = () => store.get("helpers") !== "off";
+  // The choice made with the Settings switch. An earlier version had a small "hide" button by the helpers that was
+  // easy to tap by accident, so what it remembered ("helpers") is forgotten once and they come back.
+  const helpersOn = () => store.get("helpers-shown") !== "off";
+  try { localStorage.removeItem("helpers"); } catch { /* storage off */ }
   let booting = root.classList.contains("booting"), scrollV = 0;
   const crew = {
     list: [], raf: 0, last: 0,
@@ -522,7 +525,7 @@
     }
   }
   function setHelpers(on) {
-    store.set("helpers", on ? "on" : "off");
+    store.set("helpers-shown", on ? "on" : "off");
     root.classList.toggle("helpers-off", !on);
     if (on) { for (const c of crew.list) c.size(); crew.start(); }
     else for (const c of crew.list) { c.arrive(false); c.endPose(false); c.drop(); }
@@ -867,22 +870,22 @@
       bf.lastChild.textContent = words[(n * 2) % words.length];
       bb.lastChild.textContent = words[(n * 2 + 1) % words.length];
       if (n % 3 === 0) msg.textContent = lines[Math.min(lines.length - 1, ++i)];
-    }, still.matches ? 900 : 420);
+    }, still.matches ? 900 : 260);
 
     const t0 = performance.now();
     await new Promise(resolve => {
       if (ready()) return resolve();
       const mo = new MutationObserver(() => { if (ready()) { mo.disconnect(); resolve(); } });
       if (made) mo.observe(made, { childList: true, characterData: true, subtree: true });
-      setTimeout(resolve, 9000);     // never hold the page back for long
+      setTimeout(resolve, 5000);     // never hold the page back for long
     });
-    const left = (still.matches ? 300 : 1600) - (performance.now() - t0);
+    const left = (still.matches ? 200 : 650) - (performance.now() - t0);   // long enough not to flash
     if (left > 0) await wait(left);
     clearInterval(tick);
     const jobs = +((made?.textContent.match(/\d[\d,]*/) || ["0"])[0].replace(/,/g, ""));
     msg.textContent = "Ready";
     if (jobs) {                                // count up to the real number of open jobs
-      const t1 = performance.now(), span = still.matches ? 1 : 650;
+      const t1 = performance.now(), span = still.matches ? 1 : 340;
       await new Promise(done => {
         const step = now => {
           const k = Math.min(1, (now - t1) / span);
@@ -892,14 +895,14 @@
         requestAnimationFrame(step);
       });
     }
-    await wait(still.matches ? 100 : 450);
+    await wait(still.matches ? 60 : 90);
 
     root.classList.add("revealing");
     scene.classList.add("leaving");
     booting = false;
     enter();
-    await wait(still.matches ? 50 : 900);
+    await wait(still.matches ? 50 : 650);
     scene.remove();
-    setTimeout(() => root.classList.remove("revealing"), 1400);
+    setTimeout(() => root.classList.remove("revealing"), 900);
   }
 })();

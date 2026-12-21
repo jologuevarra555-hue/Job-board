@@ -7,7 +7,10 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     index.html              the job board
     list.html               the same page, so older links (list.html#/job/...) still open their job
     ui/                     the board's script and style
-    board.json              the jobs (public job postings; the site has no passkey since 2026-12-15)
+    board.json              the jobs (public job postings; the site has no passkey since 2026-12-15), without their posting
+                            text, so the board can show the list quickly
+    text/00.json ... 31     the posting text, {job key: text}, in TEXT_PARTS files the board fetches after the list is on
+                            screen (the part of a job someone opens first); each job in board.json names its "part"
     health.json             collection health for the owner's private dashboard (pipeline/health.py): per-employer
                             status counted from the saved files, which are public in the repository anyway
 """
@@ -39,6 +42,9 @@ FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
 REPORTS = "AKfycbwYWXWkg7W4W8SclON0r_lsHTk92C5Neoa-yiUcXCxrx5M-4BFCr7ee2PXnBNQMBl3E"  # Public Apps Script deployment ID
 INBOX = "AKfycbwhO1lIgW1M5d0bPuX6edDaMtAXPdIrrc7FyzMJyZfNLuKiuWz5syCyu-jchLZy8UVs"  # Owner-only Apps Script deployment ID
+# Posting text is most of the board (35 of 40 MB): it is published apart from the list, in this many files.
+TEXT_PARTS = 32
+FILLED = re.compile(r"this position has been filled", re.I)   # board.js skips these for the desktop preview
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
 LEFTOVER = re.compile(r'(?:href|src)\s*[=:]\s*"/|fetch\("/(?!api/)|url\("/')
@@ -97,6 +103,32 @@ def page(src: Path) -> str:
     return replace_once(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, src.name)
 
 
+def split_text(data: dict, out: Path) -> dict:
+    """The board as published: each job's posting text moved to text/NN.json, the job keeping its part number
+    ("part") and, when its posting says it has been filled, "filled". A job always lands in the same part (by its key),
+    and a part's address carries a hash of its contents, so an unchanged part is not downloaded again, and the
+    published site (scripts/site_changed.py) only changes when some text does."""
+    parts = [{} for _ in range(TEXT_PARTS)]
+    jobs = []
+    for job in data["jobs"]:
+        job = dict(job)
+        text = job.pop("description", None)
+        if text:
+            n = int(hashlib.sha256(job["key"].encode("utf-8")).hexdigest()[:8], 16) % TEXT_PARTS
+            parts[n][job["key"]] = text
+            job["part"] = n
+            if FILLED.search(text):
+                job["filled"] = True
+        jobs.append(job)
+    (out / "text").mkdir(exist_ok=True)
+    urls = []
+    for n, part in enumerate(parts):
+        body = json.dumps(part, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        (out / "text" / f"{n:02d}.json").write_bytes(body)
+        urls.append(f"text/{n:02d}.json?v={hashlib.sha256(body).hexdigest()[:12]}")
+    return {**data, "jobs": jobs, "text": urls}
+
+
 def build(out: Path) -> dict:
     try:
         data = build_board(ROOT)
@@ -131,7 +163,7 @@ def build(out: Path) -> dict:
     if labour.is_file():
         shutil.copyfile(labour, out / "labour.json")
     with open(out / "board.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(split_text(data, out), f, ensure_ascii=False, separators=(",", ":"))
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
         report = health.report(ROOT, data=data)
         (out / "health.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

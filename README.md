@@ -101,7 +101,8 @@ that page needs one, Firecrawl only if Scrapling fails), and their **Apply** lin
 Alberta Health Services is paused (`"enabled": false`): its site answers Job Finder's collector with "403 Forbidden"
 because the collector says honestly that it is a program, not a browser. Its reader is ready if that changes.
 
-The site has no passkey (since 2026-12-15): the jobs are public postings, published as `board.json`.
+The site has no passkey (since 2026-12-15): the jobs are public postings, published as `board.json`, with their
+posting text in `text/00.json` to `text/31.json` (fetched after the list shows, so the board opens quickly).
 `list.html#/job/...` links still open their job.
 
 One-time setup, in the repository's **Settings**:
