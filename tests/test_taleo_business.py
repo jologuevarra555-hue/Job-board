@@ -13,7 +13,7 @@ SRC = {"id": "sfu", "company": "Simon Fraser University", "org": "SIMOFRAS", "cw
        "url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=SIMOFRAS&cws=37"}
 LIST = (FIX / "taleo_business_sfu_list.html").read_text(encoding="utf-8")
 JOB = (FIX / "taleo_business_sfu_job.html").read_text(encoding="utf-8")
-PAGE2 = LIST.replace("rid=", "rid=9").split('<a class="jscroll-next"')[0]
+PAGE2 = LIST.replace("rid=", "rid=9").split('<a href="/tre01')[0]
 
 
 class TaleoBusiness(unittest.TestCase):
@@ -23,6 +23,8 @@ class TaleoBusiness(unittest.TestCase):
         self.assertEqual(rows[0]["title"], "Assessment Administrator")
         self.assertEqual(rows[0]["url"], "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=SIMOFRAS&cws=37&rid=7544")
         self.assertTrue(nxt.startswith("https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?next&rowFrom=10"))
+        self.assertIn("&currentTime=", nxt)
+        self.assertTrue(nxt.isascii())
 
     def test_job(self):
         j = tb.parse_job(JOB)
