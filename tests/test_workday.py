@@ -34,6 +34,12 @@ class Workday(unittest.TestCase):
         self.assertEqual([r["job_id"] for r in rows], ["R1001", "R1002"])
         self.assertTrue(rows[0]["url"].endswith("/TD_Bank_Careers/job/Edmonton-AB/Personal-Banking-Associate_R1001"))
 
+    def test_shared_workday_address(self):
+        s = {"host": "wd10.myworkdaysite.com", "tenant": "leduc", "site": "EXT"}
+        self.assertEqual(workday.page_base(s), "https://wd10.myworkdaysite.com/recruiting/leduc/EXT")
+        self.assertEqual(workday.api_base(s), "https://wd10.myworkdaysite.com/wday/cxs/leduc/EXT")
+        self.assertEqual(workday.page_base(SRC), "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers")
+
     def test_detail(self):
         d = workday.parse_detail(json.dumps(DETAIL).encode())
         self.assertEqual(d["closing_date"], "2026-12-31")
