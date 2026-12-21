@@ -388,7 +388,7 @@
       grid.append(cell);
     }
     $("calendar").replaceChildren(el("h2", null, "Starred jobs"),
-      el("small", null, "Select a highlighted day to see which jobs close. " +
+      el("small", null, "Select a red day to see which jobs close. " +
         (stars === guest ? "Sign in with Google to star jobs." : "Only open starred jobs appear here.")),
       el("div", {class: "spread"}, arrow(-1), el("strong", {"aria-live": "polite"}, label), arrow(1)), grid,
       el("div", {class: "spread"}, el("button", {onclick: () => { selected = ""; draw(); }}, "All dates (" + jobs.length + ")"),

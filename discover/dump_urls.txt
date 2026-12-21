@@ -1,4 +1,74 @@
-# Sample pages for building readers (scripts/find_sites.py, only = dump)
-https://sprucegrove.myavanti.ca/robots.txt
-https://sprucegrove.myavanti.ca/careers
-https://sprucegrove.myavanti.ca/careers/Job/Details/RR2026086
+# Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=SIMOFRAS&cws=37 => viewRequisition
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=TOWNOFOA&cws=43 => viewRequisition
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=TOWNOFOA&cws=45
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=CITYBURNABY&cws=37
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=XNZ8Q7&cws=37
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=Q8Z9AA&cws=41
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=Q8Z9AA&cws=37
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=COLBRIDGE&cws=37
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=EDMOROMA&cws=37
+https://york.hua.hrsmart.com/hr/ats/JobSearch/viewAll => /Posting/view/
+https://newmarket.hua.hrsmart.com/hr/ats/JobSearch/viewAll => /Posting/view/
+https://kamloops.hua.hrsmart.com/hr/ats/JobSearch/viewAll => /Posting/view/
+https://whitehorse.mua.hrdepartment.com/hr/ats/JobSearch/viewAll => /Posting/view/
+https://uvic.mua.hrdepartment.com/hr/ats/JobSearch/viewAll => /Posting/view/
+https://mtroyalca.hua.hrsmart.com/hr/ats/JobSearch/viewAll => /Posting/view/
+https://princegeorgejobs.prevueaps.ca/jobs/ => /jobs/.*\d
+https://penticton.prevueaps.ca/jobs/ => /jobs/.*\d
+https://medicinehat.prevueaps.ca/jobs/ => /jobs/.*\d
+https://yellowknife.prevueaps.ca/jobs/ => /jobs/.*\d
+https://mapleridge.hiringplatform.ca/list/external => /processes/
+https://barrie.hiringplatform.ca/list/external => /processes/
+https://barrie.hiringplatform.ca/processes/202944?locale=en
+https://cityofwaterloo.talentpoolbuilder.com/ => \d
+https://camrose.talentpoolbuilder.com => \d
+https://stccareers.ca/ => (?i)job|career|posting
+https://jobs.glowinthecloud.com/rd-polytech?l=en => \d
+https://athabascau.acquiretm.com/home.aspx => (?i)job
+https://sait-jobs.multiscreensite.com/ => (?i)job|academic
+https://jobs-ca.technomedia.com/yorkuniversity/ => .
+https://jobs.exxonmobil.com/Imperial/go/Jobs-in-Canada-%28Imperial%29/3271200/ => /job/
+https://careers.loblaw.ca/robots.txt
+https://careers.loblaw.ca/jobs => /job/
+https://careers.loblaw.ca/sitemap.xml => .
+https://jobs.bell.ca/robots.txt
+https://jobs.bell.ca/ca/en/sitemap_index.xml => .
+https://jobs.scotiabank.com/search/?q=&locationsearch=Canada => /job/
+https://careers.lululemon.com/en_US/careers/SearchJobs => JobDetail
+https://www.shopify.com/careers => /careers/
+# careers pages whose hiring system is not known yet
+https://www.citywindsor.ca/city-hall/employment-opportunities
+https://www.cityofkingston.ca/careers-and-volunteering/career-opportunities/
+https://www.brantford.ca/your-government/careers/
+https://saultstemarie.ca/work/employment/
+https://northbay.ca/city-government/careers/
+https://www.pickering.ca/council-city-administration/employment-opportunities/
+https://richmond.ca/city-hall/careers.htm
+https://www.coquitlam.ca/414/Career-Opportunities
+https://www.saanich.ca/EN/main/local-government/careers-at-saanich.html
+https://www.nanaimo.ca/your-government/careers
+https://stalbert.ca/cosa/careers/
+https://www.okotoks.ca/your-government/your-town-organization/careers
+https://www.stonyplain.com/work/careers-with-the-town/
+https://www.leduc-county.com/county-government/careers
+https://moosejaw.ca/jobs-at-the-city/
+https://www.brampton.ca/en/City-Hall/Employment/
+https://www.sherbrooke.ca/fr/emplois
+https://cbrm.ns.ca/about-cbrm/employment/
+https://www.charlottetown.ca/employment
+https://www.cpkcr.com/en/careers.html
+https://www.atco.com/en-ca/about-us/careers.html
+https://www.bchydro.com/toolbar/careers.html?rd=careers
+https://www.hydro.mb.ca/careers/
+https://www.saskpower.com/careers
+https://cbc.radio-canada.ca/careers
+https://kpmg.com/ca/en/careers.html
+https://www.aeso.ca/aeso/work-with-us/
+https://www.macewan.ca/about-macewan/careers/index.html
+https://www.torontomu.ca/careers/
+https://www.mun.ca/hr/careers/
+https://umanitoba.ca/careers/
+https://www.uregina.ca/hr/careers/
+https://www.unb.ca/hr/careers/index.html
+https://www.ville.quebec.qc.ca/apropos/emplois/

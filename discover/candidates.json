@@ -1,5 +1,5 @@
 {
- "note": "Employers to look for (owner's request 2026-12-15: cities and towns across Canada, well-known organizations, universities). Only each employer's official website is used as the starting point.",
+ "note": "Employers to look for (owner's request 2026-12-15: cities and towns across Canada, well-known organizations, universities). Only each employer's official website is used as the starting point. \"start\": pages on that official website to open first (its careers page).",
  "candidates": [
   {
    "name": "City of Toronto",
@@ -23,7 +23,10 @@
    "name": "City of Brampton",
    "kind": "city",
    "province": "ON",
-   "domain": "brampton.ca"
+   "domain": "brampton.ca",
+   "start": [
+    "https://www.brampton.ca/en/City-Hall/Employment/"
+   ]
   },
   {
    "name": "City of Hamilton",
@@ -59,7 +62,10 @@
    "name": "City of Windsor",
    "kind": "city",
    "province": "ON",
-   "domain": "citywindsor.ca"
+   "domain": "citywindsor.ca",
+   "start": [
+    "https://www.citywindsor.ca/city-hall/employment-opportunities"
+   ]
   },
   {
    "name": "City of Richmond Hill",
@@ -71,13 +77,19 @@
    "name": "Town of Oakville",
    "kind": "city",
    "province": "ON",
-   "domain": "oakville.ca"
+   "domain": "oakville.ca",
+   "start": [
+    "https://www.oakville.ca/town-hall/careers/"
+   ]
   },
   {
    "name": "City of Burlington",
    "kind": "city",
    "province": "ON",
-   "domain": "burlington.ca"
+   "domain": "burlington.ca",
+   "start": [
+    "https://www.burlington.ca/council-and-city-administration/careers/"
+   ]
   },
   {
    "name": "City of Oshawa",
@@ -95,13 +107,19 @@
    "name": "City of Barrie",
    "kind": "city",
    "province": "ON",
-   "domain": "barrie.ca"
+   "domain": "barrie.ca",
+   "start": [
+    "https://www.barrie.ca/government-news/employment-opportunities"
+   ]
   },
   {
    "name": "City of St. Catharines",
    "kind": "city",
    "province": "ON",
-   "domain": "stcatharines.ca"
+   "domain": "stcatharines.ca",
+   "start": [
+    "https://www.stcatharines.ca/council-and-administration/careers/"
+   ]
   },
   {
    "name": "City of Guelph",
@@ -125,7 +143,10 @@
    "name": "City of Kingston",
    "kind": "city",
    "province": "ON",
-   "domain": "cityofkingston.ca"
+   "domain": "cityofkingston.ca",
+   "start": [
+    "https://www.cityofkingston.ca/careers-and-volunteering/career-opportunities/"
+   ]
   },
   {
    "name": "Town of Ajax",
@@ -149,7 +170,10 @@
    "name": "City of Waterloo",
    "kind": "city",
    "province": "ON",
-   "domain": "waterloo.ca"
+   "domain": "waterloo.ca",
+   "start": [
+    "https://www.waterloo.ca/jobs-and-volunteering/"
+   ]
   },
   {
    "name": "Municipality of Chatham-Kent",
@@ -161,7 +185,10 @@
    "name": "City of Brantford",
    "kind": "city",
    "province": "ON",
-   "domain": "brantford.ca"
+   "domain": "brantford.ca",
+   "start": [
+    "https://www.brantford.ca/your-government/careers/"
+   ]
   },
   {
    "name": "City of Peterborough",
@@ -173,13 +200,19 @@
    "name": "City of Sault Ste. Marie",
    "kind": "city",
    "province": "ON",
-   "domain": "saultstemarie.ca"
+   "domain": "saultstemarie.ca",
+   "start": [
+    "https://saultstemarie.ca/work/employment/"
+   ]
   },
   {
    "name": "City of North Bay",
    "kind": "city",
    "province": "ON",
-   "domain": "northbay.ca"
+   "domain": "northbay.ca",
+   "start": [
+    "https://northbay.ca/city-government/careers/"
+   ]
   },
   {
    "name": "City of Niagara Falls",
@@ -191,13 +224,19 @@
    "name": "City of Pickering",
    "kind": "city",
    "province": "ON",
-   "domain": "pickering.ca"
+   "domain": "pickering.ca",
+   "start": [
+    "https://www.pickering.ca/council-city-administration/employment-opportunities/"
+   ]
   },
   {
    "name": "Town of Newmarket",
    "kind": "city",
    "province": "ON",
-   "domain": "newmarket.ca"
+   "domain": "newmarket.ca",
+   "start": [
+    "https://www.newmarket.ca/employment"
+   ]
   },
   {
    "name": "Regional Municipality of Halton",
@@ -209,7 +248,10 @@
    "name": "Regional Municipality of York",
    "kind": "city",
    "province": "ON",
-   "domain": "york.ca"
+   "domain": "york.ca",
+   "start": [
+    "https://www.york.ca/york-region/careers"
+   ]
   },
   {
    "name": "Region of Peel",
@@ -227,7 +269,11 @@
    "name": "Region of Waterloo",
    "kind": "city",
    "province": "ON",
-   "domain": "regionofwaterloo.ca"
+   "domain": "regionofwaterloo.ca",
+   "start": [
+    "https://www.regionofwaterloo.ca/en/regional-government/careers.aspx",
+    "https://careers.regionofwaterloo.ca/"
+   ]
   },
   {
    "name": "Niagara Region",
@@ -239,7 +285,10 @@
    "name": "City of Vancouver",
    "kind": "city",
    "province": "BC",
-   "domain": "vancouver.ca"
+   "domain": "vancouver.ca",
+   "start": [
+    "https://jobs.vancouver.ca/viewalljobs"
+   ]
   },
   {
    "name": "City of Surrey",
@@ -251,13 +300,20 @@
    "name": "City of Burnaby",
    "kind": "city",
    "province": "BC",
-   "domain": "burnaby.ca"
+   "domain": "burnaby.ca",
+   "start": [
+    "https://careers.burnaby.ca/",
+    "https://www.burnaby.ca/our-city/careers"
+   ]
   },
   {
    "name": "City of Richmond",
    "kind": "city",
    "province": "BC",
-   "domain": "richmond.ca"
+   "domain": "richmond.ca",
+   "start": [
+    "https://richmond.ca/city-hall/careers.htm"
+   ]
   },
   {
    "name": "City of Abbotsford",
@@ -269,43 +325,65 @@
    "name": "City of Coquitlam",
    "kind": "city",
    "province": "BC",
-   "domain": "coquitlam.ca"
+   "domain": "coquitlam.ca",
+   "start": [
+    "https://www.coquitlam.ca/414/Career-Opportunities"
+   ]
   },
   {
    "name": "City of Kelowna",
    "kind": "city",
    "province": "BC",
-   "domain": "kelowna.ca"
+   "domain": "kelowna.ca",
+   "start": [
+    "https://careeropportunities.kelowna.ca/"
+   ]
   },
   {
    "name": "Township of Langley",
    "kind": "city",
    "province": "BC",
-   "domain": "tol.ca"
+   "domain": "tol.ca",
+   "start": [
+    "https://www.tol.ca/en/the-township/careers.aspx",
+    "https://careers.tol.ca/"
+   ]
   },
   {
    "name": "District of Saanich",
    "kind": "city",
    "province": "BC",
-   "domain": "saanich.ca"
+   "domain": "saanich.ca",
+   "start": [
+    "https://www.saanich.ca/EN/main/local-government/careers-at-saanich.html"
+   ]
   },
   {
    "name": "City of Delta",
    "kind": "city",
    "province": "BC",
-   "domain": "delta.ca"
+   "domain": "delta.ca",
+   "start": [
+    "https://www.delta.ca/city-hall/careers"
+   ]
   },
   {
    "name": "City of Kamloops",
    "kind": "city",
    "province": "BC",
-   "domain": "kamloops.ca"
+   "domain": "kamloops.ca",
+   "start": [
+    "https://www.kamloops.ca/city-hall/career-opportunities"
+   ]
   },
   {
    "name": "City of Nanaimo",
    "kind": "city",
    "province": "BC",
-   "domain": "nanaimo.ca"
+   "domain": "nanaimo.ca",
+   "start": [
+    "https://www.nanaimo.ca/your-government/careers"
+   ]
   },
   {
    "name": "City of Victoria",
@@ -317,7 +395,10 @@
    "name": "City of Prince George",
    "kind": "city",
    "province": "BC",
-   "domain": "princegeorge.ca"
+   "domain": "princegeorge.ca",
+   "start": [
+    "https://www.princegeorge.ca/city-hall/careers"
+   ]
   },
   {
    "name": "City of North Vancouver",
@@ -329,13 +410,20 @@
    "name": "District of North Vancouver",
    "kind": "city",
    "province": "BC",
-   "domain": "dnv.org"
+   "domain": "dnv.org",
+   "start": [
+    "https://www.dnv.org/government-administration/careers",
+    "https://jobs.dnv.org/"
+   ]
   },
   {
    "name": "City of New Westminster",
    "kind": "city",
    "province": "BC",
-   "domain": "newwestcity.ca"
+   "domain": "newwestcity.ca",
+   "start": [
+    "https://www.newwestcity.ca/employment"
+   ]
   },
   {
    "name": "City of Port Coquitlam",
@@ -347,13 +435,20 @@
    "name": "City of Maple Ridge",
    "kind": "city",
    "province": "BC",
-   "domain": "mapleridge.ca"
+   "domain": "mapleridge.ca",
+   "start": [
+    "https://www.mapleridge.ca/city-hall/careers",
+    "https://www.mapleridge.ca/careers"
+   ]
   },
   {
    "name": "City of Chilliwack",
    "kind": "city",
    "province": "BC",
-   "domain": "chilliwack.com"
+   "domain": "chilliwack.com",
+   "start": [
+    "https://www.chilliwack.com/main/page.cfm?id=3119"
+   ]
   },
   {
    "name": "City of Vernon",
@@ -365,7 +460,10 @@
    "name": "City of Penticton",
    "kind": "city",
    "province": "BC",
-   "domain": "penticton.ca"
+   "domain": "penticton.ca",
+   "start": [
+    "https://www.penticton.ca/city-hall/careers"
+   ]
   },
   {
    "name": "Metro Vancouver",
@@ -383,13 +481,20 @@
    "name": "City of Lethbridge",
    "kind": "city",
    "province": "AB",
-   "domain": "lethbridge.ca"
+   "domain": "lethbridge.ca",
+   "start": [
+    "https://www.lethbridge.ca/careers/",
+    "https://www.lethbridge.ca/council-administration-governance/careers/"
+   ]
   },
   {
    "name": "City of St. Albert",
    "kind": "city",
    "province": "AB",
-   "domain": "stalbert.ca"
+   "domain": "stalbert.ca",
+   "start": [
+    "https://stalbert.ca/cosa/careers/"
+   ]
   },
   {
    "name": "City of Airdrie",
@@ -401,7 +506,10 @@
    "name": "City of Medicine Hat",
    "kind": "city",
    "province": "AB",
-   "domain": "medicinehat.ca"
+   "domain": "medicinehat.ca",
+   "start": [
+    "https://www.medicinehat.ca/government-city-hall/careers/"
+   ]
   },
   {
    "name": "City of Spruce Grove",
@@ -413,7 +521,10 @@
    "name": "City of Leduc",
    "kind": "city",
    "province": "AB",
-   "domain": "leduc.ca"
+   "domain": "leduc.ca",
+   "start": [
+    "https://www.leduc.ca/careers"
+   ]
   },
   {
    "name": "City of Fort Saskatchewan",
@@ -437,7 +548,10 @@
    "name": "Town of Okotoks",
    "kind": "city",
    "province": "AB",
-   "domain": "okotoks.ca"
+   "domain": "okotoks.ca",
+   "start": [
+    "https://www.okotoks.ca/your-government/your-town-organization/careers"
+   ]
   },
   {
    "name": "Parkland County",
@@ -473,19 +587,28 @@
    "name": "City of Camrose",
    "kind": "city",
    "province": "AB",
-   "domain": "camrose.ca"
+   "domain": "camrose.ca",
+   "start": [
+    "https://www.camrose.ca/your-government/careers/"
+   ]
   },
   {
    "name": "Town of Stony Plain",
    "kind": "city",
    "province": "AB",
-   "domain": "stonyplain.com"
+   "domain": "stonyplain.com",
+   "start": [
+    "https://www.stonyplain.com/work/careers-with-the-town/"
+   ]
   },
   {
    "name": "Leduc County",
    "kind": "city",
    "province": "AB",
-   "domain": "leduc-county.com"
+   "domain": "leduc-county.com",
+   "start": [
+    "https://www.leduc-county.com/county-government/careers"
+   ]
   },
   {
    "name": "Town of Morinville",
@@ -515,7 +638,10 @@
    "name": "City of Moose Jaw",
    "kind": "city",
    "province": "SK",
-   "domain": "moosejaw.ca"
+   "domain": "moosejaw.ca",
+   "start": [
+    "https://moosejaw.ca/jobs-at-the-city/"
+   ]
   },
   {
    "name": "City of Winnipeg",
@@ -533,43 +659,66 @@
    "name": "Ville de Montréal",
    "kind": "city",
    "province": "QC",
-   "domain": "montreal.ca"
+   "domain": "montreal.ca",
+   "start": [
+    "https://montreal.ca/articles/offres-demploi-2944"
+   ]
   },
   {
    "name": "Ville de Québec",
    "kind": "city",
    "province": "QC",
-   "domain": "ville.quebec.qc.ca"
+   "domain": "ville.quebec.qc.ca",
+   "start": [
+    "https://www.ville.quebec.qc.ca/apropos/emplois/"
+   ]
   },
   {
    "name": "Ville de Laval",
    "kind": "city",
    "province": "QC",
-   "domain": "laval.ca"
+   "domain": "laval.ca",
+   "start": [
+    "https://www.laval.ca/emplois/",
+    "https://www.laval.ca/Pages/Fr/A-propos/emplois.aspx"
+   ]
   },
   {
    "name": "Ville de Gatineau",
    "kind": "city",
    "province": "QC",
-   "domain": "gatineau.ca"
+   "domain": "gatineau.ca",
+   "start": [
+    "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/emplois"
+   ]
   },
   {
    "name": "Ville de Longueuil",
    "kind": "city",
    "province": "QC",
-   "domain": "longueuil.quebec"
+   "domain": "longueuil.quebec",
+   "start": [
+    "https://longueuil.quebec/fr/emplois"
+   ]
   },
   {
    "name": "Ville de Sherbrooke",
    "kind": "city",
    "province": "QC",
-   "domain": "sherbrooke.ca"
+   "domain": "sherbrooke.ca",
+   "start": [
+    "https://www.sherbrooke.ca/fr/emplois",
+    "https://www.sherbrooke.ca/fr/vie-municipale/emplois-et-stages"
+   ]
   },
   {
    "name": "Ville de Lévis",
    "kind": "city",
    "province": "QC",
-   "domain": "ville.levis.qc.ca"
+   "domain": "ville.levis.qc.ca",
+   "start": [
+    "https://www.ville.levis.qc.ca/la-ville/emplois/"
+   ]
   },
   {
    "name": "Halifax Regional Municipality",
@@ -581,7 +730,10 @@
    "name": "Cape Breton Regional Municipality",
    "kind": "city",
    "province": "Atlantic",
-   "domain": "cbrm.ns.ca"
+   "domain": "cbrm.ns.ca",
+   "start": [
+    "https://cbrm.ns.ca/about-cbrm/employment/"
+   ]
   },
   {
    "name": "City of St. John's",
@@ -611,19 +763,28 @@
    "name": "City of Charlottetown",
    "kind": "city",
    "province": "Atlantic",
-   "domain": "charlottetown.ca"
+   "domain": "charlottetown.ca",
+   "start": [
+    "https://www.charlottetown.ca/employment"
+   ]
   },
   {
    "name": "City of Whitehorse",
    "kind": "city",
    "province": "North",
-   "domain": "whitehorse.ca"
+   "domain": "whitehorse.ca",
+   "start": [
+    "https://www.whitehorse.ca/our-government/employment/"
+   ]
   },
   {
    "name": "City of Yellowknife",
    "kind": "city",
    "province": "North",
-   "domain": "yellowknife.ca"
+   "domain": "yellowknife.ca",
+   "start": [
+    "https://www.yellowknife.ca/jobs"
+   ]
   },
   {
    "name": "City of Iqaluit",
@@ -653,7 +814,11 @@
    "name": "Scotiabank",
    "kind": "company",
    "province": "CA",
-   "domain": "scotiabank.com"
+   "domain": "scotiabank.com",
+   "start": [
+    "https://jobs.scotiabank.com/search/",
+    "https://www.scotiabank.com/careers"
+   ]
   },
   {
    "name": "CIBC",
@@ -671,7 +836,10 @@
    "name": "ATB Financial",
    "kind": "company",
    "province": "CA",
-   "domain": "atb.com"
+   "domain": "atb.com",
+   "start": [
+    "https://www.atb.com/company/careers/"
+   ]
   },
   {
    "name": "Desjardins",
@@ -701,13 +869,20 @@
    "name": "Loblaw Companies",
    "kind": "company",
    "province": "CA",
-   "domain": "loblaw.ca"
+   "domain": "loblaw.ca",
+   "start": [
+    "https://careers.loblaw.ca/jobs",
+    "https://careers.loblaw.ca"
+   ]
   },
   {
    "name": "Sobeys",
    "kind": "company",
    "province": "CA",
-   "domain": "sobeys.com"
+   "domain": "sobeys.com",
+   "start": [
+    "https://www.sobeys.com/en/careers/"
+   ]
   },
   {
    "name": "Walmart Canada",
@@ -719,7 +894,10 @@
    "name": "Costco Canada",
    "kind": "company",
    "province": "CA",
-   "domain": "costco.ca"
+   "domain": "costco.ca",
+   "start": [
+    "https://www.costco.ca/f/-/jobs"
+   ]
   },
   {
    "name": "Rogers",
@@ -731,7 +909,11 @@
    "name": "Bell Canada",
    "kind": "company",
    "province": "CA",
-   "domain": "bce.ca"
+   "domain": "bell.ca",
+   "start": [
+    "https://jobs.bell.ca/ca/en",
+    "https://jobs.bell.ca/ca/en/search-results"
+   ]
   },
   {
    "name": "TELUS",
@@ -755,13 +937,20 @@
    "name": "CN",
    "kind": "company",
    "province": "CA",
-   "domain": "cn.ca"
+   "domain": "cn.ca",
+   "start": [
+    "https://www.cn.ca/en/careers/",
+    "https://www.cn.ca/careers"
+   ]
   },
   {
    "name": "CPKC",
    "kind": "company",
    "province": "CA",
-   "domain": "cpkcr.com"
+   "domain": "cpkcr.com",
+   "start": [
+    "https://www.cpkcr.com/en/careers.html"
+   ]
   },
   {
    "name": "Enbridge",
@@ -773,7 +962,11 @@
    "name": "Suncor",
    "kind": "company",
    "province": "CA",
-   "domain": "suncor.com"
+   "domain": "suncor.com",
+   "start": [
+    "https://www.suncor.com/en-ca/careers",
+    "https://www.suncor.com/en-ca/careers/how-to-apply"
+   ]
   },
   {
    "name": "Cenovus",
@@ -797,7 +990,10 @@
    "name": "Imperial Oil",
    "kind": "company",
    "province": "CA",
-   "domain": "imperialoil.ca"
+   "domain": "imperialoil.ca",
+   "start": [
+    "https://www.imperialoil.ca/careers"
+   ]
   },
   {
    "name": "EPCOR",
@@ -815,7 +1011,10 @@
    "name": "ATCO",
    "kind": "company",
    "province": "CA",
-   "domain": "atco.com"
+   "domain": "atco.com",
+   "start": [
+    "https://www.atco.com/en-ca/about-us/careers.html"
+   ]
   },
   {
    "name": "Hydro One",
@@ -827,13 +1026,19 @@
    "name": "BC Hydro",
    "kind": "company",
    "province": "CA",
-   "domain": "bchydro.com"
+   "domain": "bchydro.com",
+   "start": [
+    "https://www.bchydro.com/toolbar/careers.html?rd=careers"
+   ]
   },
   {
    "name": "Ontario Power Generation",
    "kind": "company",
    "province": "CA",
-   "domain": "opg.com"
+   "domain": "opg.com",
+   "start": [
+    "https://jobs.opg.com/search/"
+   ]
   },
   {
    "name": "Hydro-Québec",
@@ -845,13 +1050,19 @@
    "name": "Manitoba Hydro",
    "kind": "company",
    "province": "CA",
-   "domain": "hydro.mb.ca"
+   "domain": "hydro.mb.ca",
+   "start": [
+    "https://www.hydro.mb.ca/careers/"
+   ]
   },
   {
    "name": "SaskPower",
    "kind": "company",
    "province": "CA",
-   "domain": "saskpower.com"
+   "domain": "saskpower.com",
+   "start": [
+    "https://www.saskpower.com/careers"
+   ]
   },
   {
    "name": "Canada Post",
@@ -863,13 +1074,20 @@
    "name": "CBC/Radio-Canada",
    "kind": "company",
    "province": "CA",
-   "domain": "cbc.radio-canada.ca"
+   "domain": "cbc.radio-canada.ca",
+   "start": [
+    "https://cbc.radio-canada.ca/careers"
+   ]
   },
   {
    "name": "Sun Life",
    "kind": "company",
    "province": "CA",
-   "domain": "sunlife.ca"
+   "domain": "sunlife.ca",
+   "start": [
+    "https://www.sunlife.ca/en/careers/",
+    "https://www.sunlife.ca/en/careers/become-an-employee/"
+   ]
   },
   {
    "name": "Manulife",
@@ -887,7 +1105,11 @@
    "name": "Intact Financial",
    "kind": "company",
    "province": "CA",
-   "domain": "intactfc.com"
+   "domain": "intactfc.com",
+   "start": [
+    "https://careers.intactfc.com/",
+    "https://careers.intactfc.com/ca/en/search-results"
+   ]
   },
   {
    "name": "Deloitte Canada",
@@ -899,19 +1121,31 @@
    "name": "KPMG Canada",
    "kind": "company",
    "province": "CA",
-   "domain": "kpmg.ca"
+   "domain": "kpmg.ca",
+   "start": [
+    "https://careers.kpmg.ca/",
+    "https://careers.kpmg.ca/search/jobs"
+   ]
   },
   {
    "name": "Shopify",
    "kind": "company",
    "province": "CA",
-   "domain": "shopify.com"
+   "domain": "shopify.com",
+   "start": [
+    "https://www.shopify.com/careers/search",
+    "https://www.shopify.com/careers"
+   ]
   },
   {
    "name": "Lululemon",
    "kind": "company",
    "province": "CA",
-   "domain": "lululemon.com"
+   "domain": "lululemon.com",
+   "start": [
+    "https://careers.lululemon.com/",
+    "https://corporate.lululemon.com/careers"
+   ]
   },
   {
    "name": "Purolator",
@@ -923,7 +1157,11 @@
    "name": "Alberta Blue Cross",
    "kind": "company",
    "province": "CA",
-   "domain": "ab.bluecross.ca"
+   "domain": "ab.bluecross.ca",
+   "start": [
+    "https://www.ab.bluecross.ca/aboutus/careers.php",
+    "https://www.ab.bluecross.ca/careers/"
+   ]
   },
   {
    "name": "AGLC",
@@ -947,7 +1185,10 @@
    "name": "Edmonton Catholic Schools",
    "kind": "company",
    "province": "CA",
-   "domain": "ecsd.net"
+   "domain": "ecsd.net",
+   "start": [
+    "https://www.ecsd.net/careers"
+   ]
   },
   {
    "name": "Calgary Board of Education",
@@ -959,25 +1200,39 @@
    "name": "Edmonton Police Service",
    "kind": "company",
    "province": "CA",
-   "domain": "edmontonpolice.ca"
+   "domain": "edmontonpolice.ca",
+   "start": [
+    "https://www.edmontonpolice.ca/JoinEPS/CivilianCareers",
+    "https://www.edmontonpolice.ca/joineps"
+   ]
   },
   {
    "name": "Calgary Police Service",
    "kind": "company",
    "province": "CA",
-   "domain": "calgarypolice.ca"
+   "domain": "calgarypolice.ca",
+   "start": [
+    "https://www.calgarypolice.ca/careers.html"
+   ]
   },
   {
    "name": "Toronto Police Service",
    "kind": "company",
    "province": "CA",
-   "domain": "tps.ca"
+   "domain": "tps.ca",
+   "start": [
+    "https://www.tps.ca/careers/",
+    "https://www.tps.ca/careers/civilian/"
+   ]
   },
   {
    "name": "Alberta Electric System Operator",
    "kind": "company",
    "province": "CA",
-   "domain": "aeso.ca"
+   "domain": "aeso.ca",
+   "start": [
+    "https://www.aeso.ca/aeso/work-with-us/"
+   ]
   },
   {
    "name": "Alberta Investment Management",
@@ -995,37 +1250,59 @@
    "name": "Alberta Teachers' Retirement Fund",
    "kind": "company",
    "province": "CA",
-   "domain": "atrf.com"
+   "domain": "atrf.com",
+   "start": [
+    "https://www.atrf.com/changing-employment/"
+   ]
   },
   {
    "name": "University of Alberta",
    "kind": "university",
    "province": "CA",
-   "domain": "ualberta.ca"
+   "domain": "ualberta.ca",
+   "start": [
+    "https://apps.ualberta.ca/careers",
+    "https://careers.ualberta.ca/",
+    "https://www.ualberta.ca/en/careers.html"
+   ]
   },
   {
    "name": "University of Calgary",
    "kind": "university",
    "province": "CA",
-   "domain": "ucalgary.ca"
+   "domain": "ucalgary.ca",
+   "start": [
+    "https://careers.ucalgary.ca/",
+    "https://careers.ucalgary.ca/jobs/search"
+   ]
   },
   {
    "name": "University of Lethbridge",
    "kind": "university",
    "province": "CA",
-   "domain": "ulethbridge.ca"
+   "domain": "ulethbridge.ca",
+   "start": [
+    "https://www.ulethbridge.ca/hr/careers"
+   ]
   },
   {
    "name": "Athabasca University",
    "kind": "university",
    "province": "CA",
-   "domain": "athabascau.ca"
+   "domain": "athabascau.ca",
+   "start": [
+    "https://www.athabascau.ca/careers/index.html",
+    "https://www.athabascau.ca/careers/"
+   ]
   },
   {
    "name": "MacEwan University",
    "kind": "university",
    "province": "CA",
-   "domain": "macewan.ca"
+   "domain": "macewan.ca",
+   "start": [
+    "https://www.macewan.ca/about-macewan/careers/index.html"
+   ]
   },
   {
    "name": "NAIT",
@@ -1037,13 +1314,21 @@
    "name": "SAIT",
    "kind": "university",
    "province": "CA",
-   "domain": "sait.ca"
+   "domain": "sait.ca",
+   "start": [
+    "https://www.sait.ca/about-sait/work-at-sait",
+    "https://www.sait.ca/about-sait/careers"
+   ]
   },
   {
    "name": "Mount Royal University",
    "kind": "university",
    "province": "CA",
-   "domain": "mtroyal.ca"
+   "domain": "mtroyal.ca",
+   "start": [
+    "https://www.mtroyal.ca/EmploymentCareers/",
+    "https://www.mtroyal.ca/EmploymentCareers/index.htm"
+   ]
   },
   {
    "name": "NorQuest College",
@@ -1061,7 +1346,11 @@
    "name": "Red Deer Polytechnic",
    "kind": "university",
    "province": "CA",
-   "domain": "rdpolytech.ca"
+   "domain": "rdpolytech.ca",
+   "start": [
+    "https://rdpolytech.ca/careers",
+    "https://rdpolytech.ca/about/careers"
+   ]
   },
   {
    "name": "University of British Columbia",
@@ -1073,13 +1362,21 @@
    "name": "Simon Fraser University",
    "kind": "university",
    "province": "CA",
-   "domain": "sfu.ca"
+   "domain": "sfu.ca",
+   "start": [
+    "https://www.sfu.ca/human-resources/join-SFU.html"
+   ]
   },
   {
    "name": "University of Victoria",
    "kind": "university",
    "province": "CA",
-   "domain": "uvic.ca"
+   "domain": "uvic.ca",
+   "start": [
+    "https://www.uvic.ca/opportunities/",
+    "https://www.uvic.ca/faculty-staff/careers/index.php",
+    "https://www.uvic.ca/faculty-staff/careers/why-apply-to-uvic/index.php"
+   ]
   },
   {
    "name": "University of Toronto",
@@ -1091,7 +1388,12 @@
    "name": "York University",
    "kind": "university",
    "province": "CA",
-   "domain": "yorku.ca"
+   "domain": "yorku.ca",
+   "start": [
+    "https://www.yorku.ca/about/work-at-york/",
+    "https://jobs-ca.yorku.ca/",
+    "https://www.yorku.ca/hr/careers/"
+   ]
   },
   {
    "name": "McMaster University",
@@ -1133,7 +1435,11 @@
    "name": "Toronto Metropolitan University",
    "kind": "university",
    "province": "CA",
-   "domain": "torontomu.ca"
+   "domain": "torontomu.ca",
+   "start": [
+    "https://www.torontomu.ca/careers/",
+    "https://www.torontomu.ca/jobs/"
+   ]
   },
   {
    "name": "University of Guelph",
@@ -1157,7 +1463,11 @@
    "name": "Concordia University",
    "kind": "university",
    "province": "CA",
-   "domain": "concordia.ca"
+   "domain": "concordia.ca",
+   "start": [
+    "https://www.concordia.ca/hr/jobs/openings.html",
+    "https://www.concordia.ca/hr/jobs.html"
+   ]
   },
   {
    "name": "Dalhousie University",
@@ -1169,13 +1479,20 @@
    "name": "Memorial University",
    "kind": "university",
    "province": "CA",
-   "domain": "mun.ca"
+   "domain": "mun.ca",
+   "start": [
+    "https://www.mun.ca/hr/careers/"
+   ]
   },
   {
    "name": "University of Manitoba",
    "kind": "university",
    "province": "CA",
-   "domain": "umanitoba.ca"
+   "domain": "umanitoba.ca",
+   "start": [
+    "https://umanitoba.ca/careers",
+    "https://www.umanitoba.ca/careers"
+   ]
   },
   {
    "name": "University of Saskatchewan",
@@ -1187,13 +1504,21 @@
    "name": "University of Regina",
    "kind": "university",
    "province": "CA",
-   "domain": "uregina.ca"
+   "domain": "uregina.ca",
+   "start": [
+    "https://www.uregina.ca/hr/careers/",
+    "https://urcareers.uregina.ca/postings/search"
+   ]
   },
   {
    "name": "University of New Brunswick",
    "kind": "university",
    "province": "CA",
-   "domain": "unb.ca"
+   "domain": "unb.ca",
+   "start": [
+    "https://www.unb.ca/hr/careers/index.html",
+    "https://www.unb.ca/hr/careers/"
+   ]
   }
  ]
 }

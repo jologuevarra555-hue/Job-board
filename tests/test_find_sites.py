@@ -24,6 +24,42 @@ class FindSites(unittest.TestCase):
         self.assertFalse(any("scam-jobs" in u for u in got))
         self.assertFalse(any("news" in u for u in got))
 
+    def test_outside_links_are_reported_but_not_social_or_official_ones(self):
+        html = ('<a href="https://apply.newsystem.example/town">Current job openings</a><a href="/jobs">Jobs</a>'
+                '<a href="https://www.linkedin.com/company/town/jobs">Jobs on LinkedIn</a>'
+                '<a href="https://weather.example/">Weather</a><iframe src="https://boards.example/jobs?c=9"></iframe>')
+        self.assertEqual(fs.outside_links(html, "https://www.town.ca/careers", "town.ca"),
+                         ["https://apply.newsystem.example/town", "https://boards.example/jobs?c=9"])
+
+    def test_start_pages_come_first_and_must_be_official(self):
+        opened = []
+
+        class Page:
+            def __init__(self, url):
+                self.final_url = url
+                self.body = (b'<a href="https://x.wd3.myworkdayjobs.com/en-US/Site">Search jobs</a>'
+                             if url == "https://town.ca/work" else b"<p>hello</p>")
+
+        def fake(url, **_):
+            opened.append(url)
+            return Page(url)
+
+        old = fs.fetch, fs.robots_allows
+        fs.fetch, fs.robots_allows = fake, lambda url: True
+        try:
+            r = fs.find({"name": "Town", "domain": "town.ca", "start": ["https://evil.example/jobs", "https://town.ca/work"]})
+        finally:
+            fs.fetch, fs.robots_allows = old
+        self.assertNotIn("https://evil.example/jobs", opened)
+        self.assertEqual(r["platforms"][0]["platform"], "workday")
+        self.assertEqual(r["links"], ["https://x.wd3.myworkdayjobs.com/en-US/Site"])
+
+    def test_dump_follows_only_matching_links_on_the_same_site(self):
+        html = ('<a href="/view?rid=1&amp;x=2">A</a><a href="/about">B</a><a href="https://other.example/view?rid=9">C</a>'
+                '<a href="/view?rid=2">D</a><a href="/view?rid=3">E</a>')
+        self.assertEqual(fs.follow_links(html, "https://jobs.example/list", "rid="),
+                         ["https://jobs.example/view?rid=1&x=2", "https://jobs.example/view?rid=2"])
+
     def test_detect(self):
         names = lambda html, url="https://x.ca/": [p["platform"] for p in fs.detect(html, url)]
         self.assertEqual(names("", "https://ucalgary.wd3.myworkdayjobs.com/careers"), ["workday"])

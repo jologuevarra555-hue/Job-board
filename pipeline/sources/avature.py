@@ -1,0 +1,133 @@
+"""Avature careers sites: National Bank of Canada (emplois.bnc.ca), checked 2026-12-21.
+
+ * the job list: sources.json "url" (https://emplois.bnc.ca/en_CA/careers/SearchJobs) + ?jobRecordsPerPage=20&jobOffset=<n>,
+   plain HTML: a table.table--jobs with one row per job (a link .../careers/JobDetail/<slug>/<number>, the place
+   "Montreal, Quebec" and the attendance "Hybrid"), and "1-20 of 334" above it;
+ * one job: .../careers/JobDetail/<slug>/<number>, plain HTML; its fields are .article__content__view__field blocks
+   ("Job number", "Category", "Type of Contract", "Full Time / Part Time?", "Location(s): ...", then the posting text).
+A job whose place names a US state or country outside Canada is left out (jobvite.where). A closing date is read from the
+posting text when the employer writes one. robots.txt is honoured (it forbids addresses with "qtvc=", never used here).
+No HTTP happens in the parse functions."""
+import re
+import time
+
+from bs4 import BeautifulSoup
+
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from ..htmltext import html_to_text
+from . import listed_jobs
+from .jobvite import where
+from .listed_jobs import ParseError
+from .sf_rmk import CLOSING, parse_date
+
+PER_PAGE = 20
+MAX_PAGES = 60
+MAX_JOBS = 1200
+
+
+def _clean(s) -> str:
+    return " ".join((s or "").split())
+
+
+def page_url(source, offset: int) -> str:
+    return f"{source['url'].rstrip('/')}/?jobRecordsPerPage={PER_PAGE}&jobOffset={offset}"
+
+
+def parse_list(html: str) -> tuple:
+    """([row, ...], stated total or None)."""
+    soup = BeautifulSoup(html, "html.parser")
+    m = re.search(r"\bof\s+(\d[\d,]*)\b", _clean(soup.get_text(" ")))
+    total = int(m.group(1).replace(",", "")) if m else None
+    table = soup.select_one("table.table--jobs")
+    if table is None:
+        if re.search(r"\bno (?:results|jobs)\b", _clean(soup.get_text(" ")), re.I):
+            return [], 0
+        raise ParseError("the job list (table--jobs) was not found: the site layout may have changed")
+    rows = []
+    for tr in table.select("tr"):
+        a = tr.select_one('a[href*="/JobDetail/"]')
+        if a is None:
+            continue
+        m = re.search(r"/JobDetail/[^/]+/(\d+)", a["href"])
+        if not m:
+            continue
+        cells = [_clean(c.get_text(" ")) for c in tr.find_all(["td", "th"])]
+        rows.append({"url": a["href"].split("?")[0], "job_id": m.group(1), "title": _clean(a.get_text(" ")),
+                     "location": cells[1] if len(cells) > 1 else None})
+    return rows, total
+
+
+def parse_job(html: str, job_id: str) -> dict:
+    soup = BeautifulSoup(html, "html.parser")
+    fields = soup.select(".article__content__view__field")
+    if not fields:
+        raise ParseError("job details not found in the page: the site layout may have changed")
+    labels, parts = {}, []
+    for f in fields:
+        lab = f.select_one(".article__content__view__field__label")
+        val = f.select_one(".article__content__view__field__value") or f
+        if lab is not None:
+            labels[_clean(lab.get_text(" ")).lower()] = _clean(val.get_text(" "))
+        text = html_to_text(str(f))
+        if text:
+            parts.append(text)
+    if labels.get("job number") and labels["job number"] != job_id:
+        raise ParseError(f"the page is for job {labels['job number']}, not {job_id}")
+    text = "\n".join(parts)
+    m = CLOSING.search(text)
+    out = {"text": text or None, "category": labels.get("category"),
+           "employment_status": ", ".join(x for x in (labels.get("type of contract"),
+                                                      labels.get("full time / part time?")) if x) or None}
+    loc = re.search(r"Location\(s\):\s*([^\n]+)", text)
+    if loc:
+        out["work_address"] = loc.group(1).strip()
+    if m:
+        out["closing_date"], out["closing_date_text"] = parse_date(m.group(1)), m.group(0).strip()
+    return {k: v for k, v in out.items() if v}
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None,
+                 delay=1.0):
+    from ..run import RunResult      # imported here to avoid a circular import
+    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
+    rows, seen, total, complete, sha = [], set(), None, True, None
+    try:
+        for n in range(MAX_PAGES):
+            got = get(page_url(source, n * PER_PAGE), expect="html")
+            sha = sha or got.sha256
+            page, stated = parse_list(got.body.decode("utf-8", errors="replace"))
+            total = total if total is not None else stated
+            new = [r for r in page if r["job_id"] not in seen]
+            seen.update(r["job_id"] for r in new)
+            rows += new
+            if not new or (total is not None and len(rows) >= total):
+                break
+    except FetchError as e:
+        if not rows:
+            kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
+            return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+        complete = False                       # a later page failed: keep what was read, mark nothing closed
+    except ParseError as e:
+        return RunResult("parse_failed", f"{e}. Saved postings were kept unchanged.")
+    if not rows:
+        return RunResult("no_postings_found", "The job list shows no jobs. Not treating that as 'all closed'. "
+                                              "Saved postings were kept unchanged.")
+    if len(rows) > MAX_JOBS:
+        return RunResult("parse_failed", f"{len(rows)} jobs listed, more than the safety limit of {MAX_JOBS}. "
+                                         "Saved postings were kept unchanged.")
+    if total is not None and len(rows) < total:
+        complete = False
+    kept = [r for r in rows if where(r["location"] or "") != "abroad"]
+    abroad = len(rows) - len(kept)
+
+    def read(row):
+        job = parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace"), row["job_id"])
+        if re.search(r"possible locations", row.get("location") or "", re.I) and job.get("work_address"):
+            job["location"] = job["work_address"]      # "3 possible locations": the page names them
+        return job
+
+    note = f"{abroad} job(s) outside Canada left out." if abroad else ""
+    if not complete:
+        note = (note + f" The list showed {len(rows)} of the {total} jobs it states.").strip()
+    return listed_jobs.save(source, out_root, kept, read=read, listing_sha=sha, complete=complete, limit=limit,
+                            parse_errors=(ParseError,), note=note)
