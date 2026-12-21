@@ -1,4 +1,8 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://careers.lethbridge.ca/robots.txt
-https://careers.lethbridge.ca/sitemap.xml => /annonce
-https://careers.lethbridge.ca/en/annonces => /annonce/
+https://viprecprod.ad.umanitoba.ca/robots.txt
+https://viprecprod.ad.umanitoba.ca/default => (?i)job|posting|req
+https://viprecprod.ad.umanitoba.ca/S => (?i)job|posting|req
+https://int.brantford.ca/robots.txt
+https://int.brantford.ca/API/HR/JobPostings/listings_summary_govstack.json
+https://www.brantford.ca/your-government/careers/current-opportunities/job-profile?jobID=1&jobType=full-time
+https://athabascau.acquiretm.com/robots.txt
