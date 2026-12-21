@@ -1,5 +1,4 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://sait-jobs.multiscreensite.com/ => lever
-https://www.cityofkingston.ca/careers => njoyn|careers\.cityofkingston
-https://careers.cityofkingston.ca/
-https://www.nanaimo.ca/your-government/careers/job-postings => /job-postings/
+https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities.html => current-employment-opportunities/.
+https://careers.lethbridge.ca/?act=redirectCwsV2&cws=37&org=COLBRIDGE => (?i)searchResults|viewRequisition
+https://tre.tbe.taleo.net/tre01/ats/careers/v2/jobSearch?act=redirectCwsV2&cws=37&org=COLBRIDGE
