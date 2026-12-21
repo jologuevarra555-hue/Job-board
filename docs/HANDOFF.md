@@ -67,6 +67,10 @@ what is still open, so a new chat can pick up without the old conversation.
 | SFU, Oakville, Burnaby, Delta, New Westminster, St. Catharines, Edmonton Catholic Schools | `taleo_business` (Taleo Business Edition, tre.tbe.taleo.net: plain HTML list, ten jobs at a time through the page's own "next" link with guest cookies; job pages carry schema.org data). One lane. | added 2026-12-21: 26, 47, 32, 14, 4, 12 and 3 jobs, all with full text |
 | City of Vancouver, Region of Waterloo | `sf_rmk` | added 2026-12-21: 18 and 27 jobs |
 | Intact Financial | `workday` (wd3, so "slow") | added 2026-12-21; fills in over many runs |
+| Scotiabank, Bell, Imperial Oil, OPG, SaskPower | `sf_rmk` (Scotiabank and Imperial also list jobs abroad, so `"location_search": "Canada"` uses the site's own location search; OPG's list is read from its sitemap) | added 2026-12-21: 950 (300 pages a run, so it fills in over about four runs), 52, 22, 16 and 15 jobs |
+| Burlington, Leduc | `workday` (`<tenant>.wd10.myworkdayjobs.com`; the shared wd10.myworkdaysite.com address answers robots.txt with HTTP 422) | added 2026-12-21: 19 and 9 jobs |
+| Richmond, SAIT, Red Deer Polytechnic | `taleo_business`; `job_board_api` (Lever board "sait": same logo and departments as sait-jobs.multiscreensite.com, which sait.ca links to and which fills its list from Lever); `schema_jobs` (jobs.glowinthecloud.com/rd-polytech) | added 2026-12-21: 16, 15 and 19 jobs |
+| Nanaimo, North Bay | `city_pages`: plain web pages, one layout per city in the reader (`"layout"` in sources.json) | switched off until their trial (2026-12-21) |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -131,13 +135,18 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   - ATB (careers.atb.com), Kelowna (careeropportunities.kelowna.ca), Chilliwack: robots.txt forbids the job list.
   - robots.txt itself refused (HTTP 403 or 429), so nothing may be read: Suncor, Sun Life, Laval, Toronto Police,
     U of Alberta (www), U of Calgary, CN. Longueuil and Alberta Blue Cross answer every page with 403.
+  - Coquitlam (careers.coquitlam.ca), U of Regina (urcareers.uregina.ca), U of Lethbridge (uleth.peopleadmin.ca):
+    robots.txt forbids the job list.
+  - St. Albert, Okotoks, Kingston (its Njoyn list on careers.cityofkingston.ca): a robot check. KPMG's robots.txt timed
+    out and BC Hydro's list answered HTTP 500: worth one more try later.
   Open:
   - Loblaw (careers.loblaw.ca): readable (sitemap + schema.org job pages) but about 2,770 jobs, many part-time store
     jobs. Owner decision: it could slow the board down.
   - Lululemon (Avature, about 940 jobs worldwide; the country is in each list row), Athabasca University (AcquireTM,
-    schema.org job pages; the list's second page is an ASP.NET form post), Red Deer Polytechnic (glowinthecloud.com,
-    plain HTML), Waterloo and Camrose (talentpoolbuilder.com, list filled in by script), Prince George, Medicine Hat and
-    Yellowknife (prevueaps.ca, list filled in by script), York University (technomedia.com).
+    schema.org job pages; the list's second page is an ASP.NET form post), Waterloo and Camrose (talentpoolbuilder.com, list filled in by script), Prince George, Medicine Hat and
+    Yellowknife (prevueaps.ca, list filled in by script), York University (technomedia.com), Windsor and Leduc County
+    (startdate.ca; lists filled in by script), Brantford (public JSON list at int.brantford.ca), Québec City (form page).
+  - PDF postings only, a handful of jobs each: Sault Ste. Marie, Cape Breton (CBRM), Charlottetown, Pickering.
 - Enbridge and TC Energy list US jobs too; `applied_facets` (Workday's Country filter) can now limit them to Canada.
 
 ## Waiting on the owner (do not decide for them)
