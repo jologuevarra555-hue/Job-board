@@ -2,10 +2,12 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-
 import {initializeAuth, browserSessionPersistence, browserPopupRedirectResolver,
   GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove}
+import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove, deleteField}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-export function connect({project, apiKey}, show) {
+// show(keys) gets the starred job keys; track(stages, status) gets the application tracker's stages
+// ({jobKey: {stage, title, employer, ...}}) and "loading", "ready" or "error". Both get null when signed out.
+export function connect({project, apiKey}, show, track = () => {}) {
   const app = initializeApp({projectId: project, apiKey, authDomain: project + ".firebaseapp.com"});
   const auth = initializeAuth(app, {persistence: browserSessionPersistence,
     popupRedirectResolver: browserPopupRedirectResolver});
@@ -14,6 +16,7 @@ export function connect({project, apiKey}, show) {
   const status = document.getElementById("syncStatus");
   // A job starred while signed out: starred as soon as the sign-in finishes and the list has loaded.
   let stop, ref, ready, pending = null;
+  let stopStages, stagesRef, stagesReady = false;
 
   const message = text => { status.textContent = text; };
 
@@ -38,12 +41,14 @@ export function connect({project, apiKey}, show) {
 
   onAuthStateChanged(auth, user => {
     stop?.();
-    ready = false;
-    ref = null;
+    stopStages?.();
+    ready = stagesReady = false;
+    ref = stagesRef = null;
     login.disabled = false;
     login.textContent = user ? "Sign out" : "Sign in with Google";
     if (!user) {
       show(null);
+      track(null, "ready");
       message("Sign in with Google to star jobs. Your stars follow you to any device.");
       return;
     }
@@ -67,6 +72,18 @@ export function connect({project, apiKey}, show) {
       ready = false;
       message("Can't load stars. Reload to retry or sign out.");
     });
+    // Application stages live in their own document, so the star list's rules stay as they are.
+    track({}, "loading");
+    const stages = stagesRef = doc(db, "applications", user.uid);
+    stopStages = onSnapshot(stages, {includeMetadataChanges: true}, snapshot => {
+      if (stages !== stagesRef) return;
+      stagesReady = !snapshot.metadata.fromCache;
+      track(snapshot.data()?.stages || {}, stagesReady ? "ready" : "loading");
+    }, () => {
+      if (stages !== stagesRef) return;
+      stagesReady = false;
+      track({}, "error");
+    });
   });
 
   async function write(action) {
@@ -83,6 +100,16 @@ export function connect({project, apiKey}, show) {
     toggle(key, on) {
       return change(on ? arrayRemove(key) : arrayUnion(key));
     },
+    // Moves a job to a stage (entry: {stage, title, ...}), or takes it off the tracker (entry: null).
+    async setStage(key, entry) {
+      const source = stagesRef;
+      if (!stagesReady) return false;
+      try {
+        await setDoc(source, {stages: {[key]: entry || deleteField()}}, {merge: true});
+        return true;
+      } catch { return false; }
+    },
+    signIn,
     // Signed out: open the Google sign-in, then star this job.
     signInAndStar(key) {
       pending = key;

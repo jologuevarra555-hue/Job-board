@@ -9,7 +9,17 @@
   const state = {data: null, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
   // Stars need a Google sign-in. Signed out, this list stays empty and nothing is kept in the browser.
   const guest = new Set();
-  let stars = guest, account = null;
+  let stars = guest, account = null, accountFailed = false;
+  // Application tracker: {jobKey: {stage, title, employer, source, url, closing, updated}} from the signed-in account.
+  // A starred job with no entry yet sits in the first stage.
+  let stages = null, stageStatus = "ready", trackerTab = "preparing", movedKey = null;
+  const STAGES = [
+    {id: "preparing", label: "Preparing", empty: "Star a job on Explore and it lands here while you get your application ready."},
+    {id: "applied", label: "Applied", empty: "Move a job here once your application is sent."},
+    {id: "interview", label: "Interview", empty: "Jobs where you’ve been invited to talk."},
+    {id: "accepted", label: "Accepted", empty: "Offers you’ve said yes to."},
+    {id: "rejected", label: "Rejected", empty: "Applications that didn’t go ahead."},
+  ];
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
     state.filters = {...defaults, place: saved.place || "", include: saved.source ? [saved.source] : [], ...saved.filters};
@@ -55,6 +65,8 @@
     clock: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 7v5l3 2",
     building: "M3 21h18M6 21V4h12v17M10 8h.2m3.6 0h.2m-4 4h.2m3.6 0h.2M11 21v-5h2v5",
     mail: "M3 5h18v14H3Zm0 1 9 7 9-7",
+    track: "M4 4h4.5v16H4Zm5.75 0h4.5v11h-4.5ZM15.5 4H20v7h-4.5Z",
+    grip: "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01",
   };
   function icon(name) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -248,6 +260,7 @@
   };
 
   const starred = () => location.hash === "#/starred" || location.hash.startsWith("#/starred/job/");
+  const tracking = () => location.hash === "#/tracker";
   const base = () => starred() ? "#/starred" : "#";
   let month, selected = "";
   const iso = date => date.toISOString().slice(0, 10);
@@ -256,7 +269,10 @@
     const on = stars.has(j.key);
     return el("button", {class: "star", "aria-pressed": String(on), "data-key": j.key,
       "aria-label": "Star " + j.title, onclick: () => {
-        if (stars !== guest) account.toggle(j.key, on);
+        if (stars !== guest) {
+          account.toggle(j.key, on);
+          if (on && stages && stages[j.key]) account.setStage(j.key, null);
+        }
         else if (account) account.signInAndStar(j.key);
         else alert("Starring jobs needs a Google sign-in, which isn't available right now. Please try again later.");
       }}, icon("star"));
@@ -264,11 +280,14 @@
 
   function updateLibrary() {
     $("saved").textContent = stars.size;
-    for (const id of ["library", "explore"]) {
-      if (starred() === (id === "library")) $(id).setAttribute("aria-current", "page");
+    const view = tracking() ? "trackerLink" : starred() ? "library" : "explore";
+    for (const id of ["library", "explore", "trackerLink"]) {
+      if (id === view) $(id).setAttribute("aria-current", "page");
       else $(id).removeAttribute("aria-current");
     }
     document.body.classList.toggle("savedView", starred());
+    document.body.classList.toggle("trackerView", tracking());
+    $("tracker").hidden = !tracking();
   }
 
   function calendar(jobs) {
@@ -310,8 +329,7 @@
         counts.has("unknown") ? choose("unknown", "No deadline (" + counts.get("unknown") + ")") : null));
   }
 
-  function monogram(j) {
-    const name = nameOf(j.source);
+  function monogram(j, name = nameOf(j.source)) {
     const words = name.split(/\s+/).filter(w => !/^(of|the|and|de|du|&)$/i.test(w));
     const initials = words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 3).map(w => w[0]).join("");
     const hue = [...j.source].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 6;
@@ -377,6 +395,10 @@
   function draw(navigating = false) {
     if (!state.data) return;
     updateLibrary();
+    if (tracking()) {
+      document.title = "Tracker · Job Finder";
+      return drawTracker();
+    }
     document.querySelector(".controls").hidden = starred();
     $("calendar").hidden = !starred();
     const f = state.filters;
@@ -425,6 +447,146 @@
       if (!desktop.matches) window.scrollTo(0, 0);
       $("pane").focus({preventScroll: true});
     }
+  }
+
+  // Application tracker. Starred jobs still on the board use their live details; jobs that have left the board
+  // (closed, taken down) keep the snapshot saved with their stage, so an interview after the closing date isn't lost.
+  const todayIso = () => iso(new Date(todayNum() * 864e5));
+  function trackedJobs() {
+    const live = new Map(state.data.jobs.map(j => [j.key, j]));
+    const keys = new Set([...stars, ...Object.keys(stages || {})]);
+    return [...keys].map(key => {
+      const saved = (stages || {})[key];
+      const job = live.get(key);
+      if (!job && !saved) return null;
+      const stage = STAGES.some(s => s.id === saved?.stage) ? saved.stage : "preparing";
+      return {key, job, saved, stage,
+        title: job ? job.title : saved.title || "Untitled job",
+        employer: job ? nameOf(job.source) : saved.employer || saved.source || "Employer",
+        source: job ? job.source : saved.source || "",
+        url: job ? null : webLink(saved.url),
+        closing: job ? job.closing_date : saved.closing || "",
+        updated: saved?.updated || ""};
+    }).filter(Boolean).sort((a, b) => (b.updated || "").localeCompare(a.updated || "") ||
+      (a.closing || "9999").localeCompare(b.closing || "9999") || a.title.localeCompare(b.title));
+  }
+
+  async function moveTo(item, stage) {
+    if (item.stage === stage && item.saved) return;
+    const j = item.job;
+    const entry = {stage, title: item.title.slice(0, 200), employer: item.employer.slice(0, 120),
+      source: item.source.slice(0, 80), url: (j ? webLink(j.url) || webLink(j.apply_url) : item.url) || "",
+      closing: item.closing || "", updated: todayIso()};
+    movedKey = item.key;
+    const ok = await account.setStage(item.key, entry);
+    if (!ok) {
+      movedKey = null;
+      $("trackerStatus").textContent = "Couldn’t save that move. Check your connection and try again.";
+    }
+  }
+
+  async function untrack(item) {
+    const ok = await account.setStage(item.key, null);
+    if (ok && stars.has(item.key)) account.toggle(item.key, true);
+    if (!ok) $("trackerStatus").textContent = "Couldn’t remove that job. Check your connection and try again.";
+  }
+
+  const viewNames = new Map();
+  function trackerCard(item, editable) {
+    const stage = STAGES.find(s => s.id === item.stage);
+    const href = item.job ? (stars.has(item.key) ? "#/starred" : "#") + "/job/" + encodeURIComponent(item.key) : item.url;
+    const title = href ? el("a", {class: "t", href, target: item.job ? null : "_blank",
+      rel: item.job ? null : "noopener noreferrer"}, item.title) : el("span", {class: "t"}, item.title);
+    let when;
+    if (!item.job) when = el("span", {class: "cl past-post"}, icon("clock"), "No longer on the board");
+    else {
+      const c = closes(item.job);
+      when = el("span", {class: "cl " + c.cls}, icon("clock"), c.text);
+    }
+    const select = el("select", {"aria-label": "Stage for " + item.title, disabled: !editable,
+      onchange: e => moveTo(item, e.target.value)}, ...STAGES.map(s => el("option", {value: s.id}, s.label)));
+    select.value = item.stage;
+    if (!viewNames.has(item.key)) viewNames.set(item.key, "tk" + viewNames.size);
+    const card = el("li", {class: "tk-card", "data-key": item.key, draggable: editable ? "true" : null},
+      el("div", {class: "org"}, monogram({source: item.source || item.employer}, item.employer),
+        el("span", {class: "who"}, item.employer),
+        editable ? el("button", {class: "tk-remove", title: "Remove from tracker",
+          "aria-label": "Remove " + item.title + " from tracker", onclick: () => untrack(item)}, icon("close")) : null),
+      title, when,
+      el("div", {class: "tk-foot"},
+        el("label", {class: "tk-stage stage-" + stage.id}, el("span", {class: "dot", "aria-hidden": "true"}), select,
+          el("span", {"data-icon": "down"}, icon("down"))),
+        item.updated ? el("small", null, "Moved " + fmt(item.updated)) : null));
+    card.style.viewTransitionName = viewNames.get(item.key);
+    card.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", item.key);
+      e.dataTransfer.effectAllowed = "move";
+      requestAnimationFrame(() => card.classList.add("lifted"));
+    });
+    card.addEventListener("dragend", () => card.classList.remove("lifted"));
+    return card;
+  }
+
+  function drawTracker() {
+    const signedIn = stars !== guest && stages !== null;
+    const editable = signedIn && stageStatus === "ready";
+    const items = signedIn ? trackedJobs() : [];
+    const by = Object.fromEntries(STAGES.map(s => [s.id, items.filter(i => i.stage === s.id)]));
+    const n = id => by[id].length;
+    // One line that reads like a person counting, not a dashboard.
+    const parts = [n("applied") && n("applied") + " applied", n("interview") && n("interview") + (n("interview") === 1 ? " interview" : " interviews"),
+      n("accepted") && n("accepted") + " accepted"].filter(Boolean);
+    $("trackerSummary").textContent = !signedIn ? "Follow every starred job from first look to final answer." :
+      !items.length ? "Nothing tracked yet." :
+      (items.length === 1 ? "1 job" : items.length + " jobs") + " tracked" + (parts.length ? " · " + parts.join(", ") : "");
+    $("trackerStatus").textContent = !account ? (document.documentElement.dataset.project && !accountFailed ?
+      "Connecting…" : "Sign-in isn’t available right now, so stages can’t be saved.") :
+      !signedIn ? "" : stageStatus === "error" ? "Stages can’t be loaded right now. Your stars are safe; reload to try again." :
+      stageStatus === "loading" ? "Loading your stages…" : "";
+    $("trackerFlow").replaceChildren(...(items.length ? STAGES.filter(s => n(s.id)).map(s =>
+      el("span", {class: "stage-" + s.id, style: "flex-grow:" + n(s.id)})) : []));
+    $("trackerFlow").hidden = !items.length;
+    if (!signedIn) {
+      $("trackerTabs").replaceChildren();
+      $("trackerBoard").replaceChildren(el("div", {class: "tk-welcome"},
+        el("div", {class: "tk-preview", "aria-hidden": "true"}, ...STAGES.map(s =>
+          el("span", {class: "stage-" + s.id}, el("i"), s.label))),
+        el("h2", null, "Sign in to track your applications"),
+        el("p", null, "Every job you star gets a stage, from preparing to a final answer. Your stages follow you to any device."),
+        account ? el("button", {class: "btn primary", onclick: () => account.signIn()}, "Sign in with Google") : null));
+      return;
+    }
+    $("trackerTabs").replaceChildren(...STAGES.map(s => el("button", {class: "stage-" + s.id,
+      "aria-pressed": String(trackerTab === s.id), onclick: () => { trackerTab = s.id; draw(); }},
+      el("span", {class: "dot", "aria-hidden": "true"}), s.label, el("b", null, String(n(s.id))))));
+    $("trackerBoard").replaceChildren(...STAGES.map(s => {
+      const list = el("ol", {class: "tk-list"}, ...by[s.id].map(item => trackerCard(item, editable)));
+      if (!by[s.id].length) list.append(el("li", {class: "tk-empty"}, s.empty));
+      const col = el("section", {class: "tk-col stage-" + s.id + (trackerTab === s.id ? " current" : ""),
+        "aria-labelledby": "col-" + s.id},
+        el("h2", {id: "col-" + s.id}, el("span", {class: "dot", "aria-hidden": "true"}), s.label,
+          el("b", {"aria-label": n(s.id) + (n(s.id) === 1 ? " job" : " jobs")}, String(n(s.id)))), list);
+      if (editable) {
+        col.addEventListener("dragover", e => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; col.classList.add("over"); });
+        col.addEventListener("dragleave", e => { if (!col.contains(e.relatedTarget)) col.classList.remove("over"); });
+        col.addEventListener("drop", e => {
+          e.preventDefault();
+          col.classList.remove("over");
+          const item = items.find(i => i.key === e.dataTransfer.getData("text/plain"));
+          if (item) moveTo(item, s.id);
+        });
+      }
+      return col;
+    }));
+  }
+
+  // A moved card glides to its new column (where the browser supports view transitions and motion is welcome).
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function redraw() {
+    const glide = movedKey && tracking() && document.startViewTransition && !calm.matches;
+    movedKey = null;
+    if (glide) document.startViewTransition(() => draw());
+    else draw();
   }
 
   // Posting text: one line per paragraph as saved; short lines without a full stop read as headings, "•"/"-" as bullets.
@@ -593,8 +755,17 @@
     }
   });
 
+  let lastView = "";
   function route() {
     if (!state.data) return;
+    const view = tracking() ? "tracker" : starred() ? "starred" : "explore";
+    const entered = view !== lastView;
+    lastView = view;
+    if (tracking()) {
+      draw(true);
+      if (entered) { window.scrollTo(0, 0); $("trackerTitle").focus({preventScroll: true}); }
+      return;
+    }
     if ($("calendar").hidden === starred()) {
       selected = "";
       month = null;
@@ -663,7 +834,13 @@
       import("./account.js").then(module => module.connect(config, keys => {
         stars = keys ? new Set(keys.filter(key => available.has(key))) : guest;
         draw();
-      })).then(client => { account = client; }).catch(() => {
+      }, (entries, status) => {
+        stages = entries;
+        stageStatus = status;
+        redraw();
+      })).then(client => { account = client; draw(); }).catch(() => {
+        accountFailed = true;
+        draw();
         $("syncStatus").textContent = "Sign-in unavailable right now, so jobs can't be starred. Reload to try again.";
       });
     }

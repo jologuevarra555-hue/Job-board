@@ -12,5 +12,17 @@ service cloud.firestore {
         && request.resource.data.keys is list
         && request.resource.data.keys.size() <= 1000;   // a star list, not free storage for anyone with a Google account
     }
+    // The application tracker: one stage per job, kept apart from the star list.
+    match /applications/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      allow get, delete: if owner();
+      allow create, update: if owner()
+        && request.resource.data.keys().hasOnly(['stages'])
+        && request.resource.data.stages is map
+        && request.resource.data.stages.size() <= 1000;
+    }
   }
 }

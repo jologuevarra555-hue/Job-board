@@ -23,8 +23,9 @@
       Job Finder
     </a>
     <nav aria-label="Jobs">
-      <a id="explore" href="#/" aria-current="page"><span data-icon="compass"></span>Explore</a>
+      <a id="explore" href="#/" aria-current="page"><span data-icon="compass"></span><span class="label">Explore</span></a>
       <a id="library" href="#/starred"><span data-icon="star"></span>Starred <span id="saved">0</span></a>
+      <a id="trackerLink" href="#/tracker"><span data-icon="track"></span><span class="label">Tracker</span></a>
     </nav>
     <div class="tools">
       <span id="updated"></span>
@@ -73,6 +74,18 @@
     </section>
     <section id="pane" class="pane" aria-label="Job posting" tabindex="-1"></section>
   </div>
+  <section id="tracker" aria-labelledby="trackerTitle" hidden>
+    <header class="tk-head">
+      <div>
+        <h1 id="trackerTitle" tabindex="-1">Your <em>applications.</em></h1>
+        <p id="trackerSummary"></p>
+      </div>
+      <p id="trackerStatus" role="status"></p>
+    </header>
+    <div id="trackerFlow" class="tk-flow" aria-hidden="true"></div>
+    <div id="trackerTabs" class="tk-tabs" aria-label="Show stage"></div>
+    <div id="trackerBoard" class="tk-board"></div>
+  </section>
 </main>
     <dialog id="filters" aria-labelledby="lensTitle">
       <form id="criteria">

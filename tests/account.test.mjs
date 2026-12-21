@@ -18,16 +18,20 @@ function setup() {
     signOut: async () => {},
     onAuthStateChanged: (_, fn) => { t.change = fn; },
     doc: (_, ...parts) => parts.join("/"),
-    onSnapshot: (_, opts, fn) => { t.notify = fn; return () => {}; },
-    arrayUnion: (...add) => ({add}), arrayRemove: remove => ({remove}),
-    setDoc: (path, {keys}, options) => {
+    onSnapshot: (path, opts, fn, fail) => {
+      if (path.startsWith("applications/")) { t.notifyStages = fn; t.failStages = fail; }
+      else t.notify = fn;
+      return () => {};
+    },
+    arrayUnion: (...add) => ({add}), arrayRemove: remove => ({remove}), deleteField: () => "DELETE",
+    setDoc: (path, data, options) => {
       assert.equal(options.merge, true);
-      t.writes.push([path, keys]);
+      t.writes.push([path, data.stages || data.keys]);
     }
   };
   const src = readFileSync(new URL("../ui/account.js", import.meta.url), "utf8");
   const connect = runInNewContext("(" + src.slice(src.indexOf("function connect")) + ")", sdk);
-  t.client = connect({}, keys => { t.visible = keys; });
+  t.client = connect({}, keys => { t.visible = keys; }, (stages, status) => { t.stages = stages; t.stageStatus = status; });
   return t;
 }
 
@@ -79,4 +83,25 @@ test("the board keeps no stars in the browser", () => {
   assert.doesNotMatch(board, /stars: \[\.\.\.guest\]/);
   assert.doesNotMatch(board, /saved\.stars \|\|/);
   assert.match(board, /delete saved\.stars/);
+});
+
+test("application stages are kept per user in their own document", async () => {
+  const t = setup();
+  t.change({uid: "erin"});
+  assert.equal(t.stageStatus, "loading");
+  assert.equal(await t.client.setStage("job/1", {stage: "applied"}), false);   // not loaded yet: nothing written
+  t.notifyStages({metadata: {}, data: () => ({stages: {"job/1": {stage: "applied"}}})});
+  assert.deepEqual(JSON.parse(JSON.stringify(t.stages)), {"job/1": {stage: "applied"}});
+  assert.equal(t.stageStatus, "ready");
+  assert.equal(await t.client.setStage("job/2", {stage: "interview"}), true);
+  assert.equal(await t.client.setStage("job/1", null), true);
+  assert.deepEqual(JSON.parse(JSON.stringify(t.writes)), [["applications/erin", {"job/2": {stage: "interview"}}], ["applications/erin", {"job/1": "DELETE"}]]);
+  const erin = t.notifyStages;
+  t.change({uid: "frank"});
+  erin({metadata: {}, data: () => ({stages: {"secret": {stage: "applied"}}})});   // another user's late update is ignored
+  assert.deepEqual(JSON.parse(JSON.stringify(t.stages)), {});
+  t.failStages();
+  assert.equal(t.stageStatus, "error");
+  t.change(null);
+  assert.equal(t.stages, null);
 });

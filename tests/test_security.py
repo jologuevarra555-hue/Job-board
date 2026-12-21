@@ -127,6 +127,13 @@ class TheSafetyRulesStayInPlace(unittest.TestCase):
         self.assertIn("hasOnly(['keys'])", rules)
         self.assertRegex(rules, r"keys\.size\(\) <= \d+")
 
+    def test_application_stages_are_owner_only_and_size_limited(self):
+        rules = (ROOT / "firestore.rules").read_text()
+        block = rules[rules.index("match /applications/{uid}"):]
+        self.assertIn("request.auth.uid == uid", block)
+        self.assertIn("hasOnly(['stages'])", block)
+        self.assertRegex(block, r"stages\.size\(\) <= \d+")
+
     def test_branch_code_is_tested_in_a_container_and_the_merge_rules_need_the_owner(self):
         merge = (ROOT / "scripts" / "auto-merge.sh").read_text()
         self.assertIn("docker run --rm", merge)
