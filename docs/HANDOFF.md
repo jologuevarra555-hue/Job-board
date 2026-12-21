@@ -14,10 +14,6 @@ what is still open, so a new chat can pick up without the old conversation.
   The fit list (good fit / possible fit / gaps), Radar/Horizon, the Universe, the matcher and the profile were removed
   on 2026-12-14 at the owner's request (they remain in git history).
 - **Goal:** keep adding job sites so all jobs are in one place, read once a day.
-- **Scrapling backup for every site (2026-12-21, owner's request):** `fetch.fetch` (and Workday's `post_json`) retry a
-  refused/rate-limited/failed download through `scrapling_fetch.backup_fetch`. New readers get it for free as long as
-  they download through `fetch.fetch` / the `fetch_fn` they are given. Switched on only by `python -m pipeline.cli`
-  (never in tests). Pages that need a browser to show text can call `scrapling_fetch.render_backup(url)`.
 - Published to GitHub Pages, no passkey (removed 2026-12-15 at the owner's request; the jobs are public postings): https://jologuevarra555-hue.github.io/Job-board/ (GitHub renamed the repo `Job-board`)
 - Code: `pipeline/board.py` + `ui/board.*` (the board), `pipeline/sources/*` (one reader per site), `sources.json`
   (the list of sites), `scripts/build_site.py` (builds the site), `pipeline/trust.py` (scam/spam check).
