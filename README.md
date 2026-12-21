@@ -78,6 +78,11 @@ Tracker stage), so it can still be read on Starred and the Tracker after it clos
 unstarred or removed from the Tracker. One account holds up to 1 MiB, about 140 full postings; after that new stars keep
 only the details (`keepCopies` in `ui/board.js`).
 
+A visitor can keep all of this in **their own Google Drive** instead (`ui/drive.js`): one file, "Job Finder data.json", read and
+written straight from their browser. Firestore then holds only a mark with the file's id. This needs the **Google Drive API**
+switched on in the Google Cloud project `easy-job-find-841d9`; until it is, choosing Drive says it can't be used and moves
+nothing. `ui/privacy.html` tells visitors what is kept where: update it whenever that changes.
+
 City of Grande Prairie postings live only in its applicant portal (a JavaScript app), so they are read in a browser.
 **Scrapling goes first** ([Scrapling](https://github.com/D4Vinci/Scrapling), `pipeline/scrapling_fetch.py`): free, no
 monthly limit, running in a browser on GitHub's runner (it installs itself there when needed). **Firecrawl is only the last

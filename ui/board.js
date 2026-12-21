@@ -145,6 +145,7 @@
   // to date while the job is on the board and removed only when the job is unstarred. Each job is written at most once per
   // visit. A Firestore document holds 1 MiB: past TEXT_ROOM a job keeps only its details, and past
   // COPY_ROOM nothing is added, which leaves room for stages and dates.
+  // A visitor's own Google Drive has no such limit.
   const TEXT_ROOM = 800000, COPY_ROOM = 950000;
   const copied = new Set();
   let starsSettled = false, copyNote = "";
@@ -168,13 +169,14 @@
         url: webLink(j.url) || webLink(j.apply_url) || "", closing: j.closing_date || "", posting};
       used ??= bytes(stages);
       const before = old ? bytes(old) : 0;
-      if (used - before + bytes(entry) > TEXT_ROOM) {
+      const roomy = account.inDrive?.();
+      if (!roomy && used - before + bytes(entry) > TEXT_ROOM) {
         copyNote = "Your saved postings are full, so new ones can’t keep their full text. Unstar jobs you no longer need to make room.";
         posting.text = old?.text || "";
       }
       const same = old && Object.keys(posting).every(k => posting[k] === old[k]) &&
         ["title", "employer", "url", "closing"].every(k => entry[k] === stages[key][k]);
-      if (same || used - before + bytes(entry) > COPY_ROOM) continue;
+      if (same || !roomy && used - before + bytes(entry) > COPY_ROOM) continue;
       used += bytes(entry) - before;
       entries[key] = entry;
     }
@@ -579,7 +581,7 @@
       !/this position has been filled/i.test(j.description || "")) || list[0]);
     const job = current() ? linked : previewJob;
     $("rows").replaceChildren(...visible.map(j => row(j, job === j)));
-    const empty = starred() ? (stars === guest ? "Sign in with Google, then tap the star beside a job to save it here." :
+    const empty = starred() ? (stageStatus === "reconnect" ? "Reconnect Google Drive to see your starred jobs." : stars === guest ? "Sign in with Google, then tap the star beside a job to save it here." :
       "Tap the star beside a job to save it here.") : "No jobs match. Clear your search or adjust Job Lens.";
     if (!list.length) $("rows").append(el("li", {class: "none muted"}, empty));
     $("more").hidden = starred() || list.length <= state.shown;
@@ -861,7 +863,8 @@
     $("trackerStatus").textContent = !account ? (document.documentElement.dataset.project && !accountFailed ?
       "Connecting…" : "Sign-in isn’t available right now, so stages can’t be saved.") :
       !signedIn ? "" : stageStatus === "error" ? "Stages can’t be loaded right now. Your stars are safe; reload to try again." :
-      stageStatus === "loading" ? "Loading your stages…" : "";
+      stageStatus === "loading" ? "Loading your stages…" :
+      stageStatus === "reconnect" ? "Reconnect Google Drive to see your applications." : "";
     $("trackerCal").hidden = !signedIn;
     if (!signedIn) {
       $("trackerTabs").replaceChildren();
@@ -937,6 +940,55 @@
   const reports = document.documentElement.dataset.reports;
   $("settings").onclick = () => $("preferences").showModal();
   $("closePrefs").onclick = () => $("preferences").close();
+  // Where a signed-in visitor's stars and Tracker are kept (ui/account.js): "ours", "drive" or "reconnect".
+  // Everyone is asked once per browser; after that the choice is in Settings.
+  const ASKED = "jf-storage-asked";
+  let kept = null, moving = false;
+  function showPlace(where, note) {
+    kept = where;
+    $("driveBar").hidden = where !== "reconnect";
+    $("driveNote").textContent = note || "";
+    const inDrive = where === "drive" || where === "reconnect";
+    if (where) {
+      $("dataPlace").textContent = inDrive ? "Your stars and Tracker are kept in your own Google Drive. We don’t keep a copy." :
+        "We keep your stars and Tracker for you. We never sell them or share them with employers.";
+    }
+    $("placeDrive").classList.toggle("chosen", inDrive);
+    $("placeOurs").classList.toggle("chosen", where === "ours");
+    let asked = true;
+    try { asked = !!localStorage.getItem(ASKED); } catch { /* no way to remember the answer: don't keep asking */ }
+    if (where === "ours" && !asked) setTimeout(() => {
+      if (kept === "ours" && !document.querySelector("dialog[open]")) openStorage();
+    }, 1500);
+  }
+  function openStorage() {
+    $("storageStatus").textContent = "";
+    $("useOurs").textContent = kept === "ours" ? "Keep it with Job Finder" : "Move it to Job Finder";
+    $("storage").showModal();
+    try { localStorage.setItem(ASKED, "1"); } catch { /* asked again next time */ }
+  }
+  async function moveTo(action) {
+    const buttons = [$("useDrive"), $("useOurs"), $("storageClose")];
+    moving = true;
+    for (const b of buttons) b.disabled = true;
+    $("storageStatus").textContent = "Moving your data. Keep this page open…";
+    let text = "Something went wrong. Reload the page to see where your data is.";
+    try { ({text} = await action()); } catch { /* said above */ }
+    for (const b of buttons) b.disabled = false;
+    moving = false;
+    $("useOurs").textContent = kept === "ours" ? "Keep it with Job Finder" : "Move it to Job Finder";
+    $("storageStatus").textContent = text;
+  }
+  $("storage").oncancel = e => { if (moving) e.preventDefault(); };
+  $("storageOpen").onclick = () => { $("preferences").close(); openStorage(); };
+  $("storageClose").onclick = () => $("storage").close();
+  $("useDrive").onclick = () => moveTo(() => account.useDrive());
+  $("useOurs").onclick = () => kept === "ours" ? $("storage").close() : moveTo(() => account.useOurs());
+  $("driveAgain").onclick = async () => {
+    $("driveAgain").disabled = true;
+    await account.reconnect();
+    $("driveAgain").disabled = false;
+  };
   const askErase = open => { $("eraseConfirm").hidden = !open; $("erase").setAttribute("aria-expanded", String(open)); };
   $("preferences").addEventListener("close", () => askErase(false));
   $("erase").onclick = () => { $("eraseStatus").textContent = ""; askErase($("eraseConfirm").hidden); };
@@ -1192,7 +1244,7 @@
         stageStatus = status;
         keepCopies();
         redraw();
-      })).then(client => { account = client; keepCopies(); draw(); }).catch(() => {
+      }, showPlace)).then(client => { account = client; keepCopies(); draw(); }).catch(() => {
         accountFailed = true;
         draw();
         $("syncStatus").textContent = "Sign-in unavailable right now, so jobs can't be starred. Reload to try again.";

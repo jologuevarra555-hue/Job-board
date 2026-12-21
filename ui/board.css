@@ -401,10 +401,27 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 #preferences .btn.danger:hover { background: #a91f1f; }
 #eraseConfirm { margin-top: 10px; }
 
+/* Where a visitor's data is kept */
+#driveBar { padding: 8px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; background: var(--warm); font-size: 14px; }
+#driveBar .btn { min-height: 40px; padding: 6px 16px; }
+#storage { width: min(640px, 94vw); padding: 24px; overflow: auto; }
+#storage > p { margin-top: 8px; }
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 6px; }
+.places section { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--bg); }
+.places section.chosen { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.places h3 { font-size: 17px; }
+.places p { font-size: 14px; }
+.places .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--sel); border-radius: 6px; padding: 1px 7px; }
+.places .btn { margin-top: auto; }
+#storageStatus { min-height: 24px; font-weight: 600; font-size: 14px; }
+#storageClose { color: var(--accent); font-weight: 600; flex: none; }
+@media (max-width: 600px) { .places { grid-template-columns: 1fr; } }
+
 /* The privacy page (ui/privacy.html) */
 .legal main { max-width: 68ch; margin: 0 auto; padding: 32px 20px 64px; }
 .legal h1 { font: 500 38px/1.15 fraunces, Georgia, serif; letter-spacing: -.02em; margin: 20px 0 4px; }
 .legal h2 { font-size: 19px; margin: 30px 0 6px; }
+.legal h3 { font-size: 16px; margin: 18px 0 4px; }
 .legal p, .legal ul { margin: 0 0 10px; }
 .legal li { margin-bottom: 6px; }
 .legal .lead { font-size: 18px; margin-top: 18px; }
