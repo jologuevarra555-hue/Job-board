@@ -4,12 +4,15 @@ and write raw records. Fetching and extraction are injected/imported, never mixe
 Safety rules:
  * A failed or suspicious run never overwrites postings.json.
  * A posting missing from a *successful* listing is marked listed_now=false, never deleted.
- * If one document fails to download, its previously retrieved text is kept."""
+ * If one document fails to download, its previously retrieved text is kept.
+ * A document already read is not downloaded again until it is older than refresh_hours (default a week): the listing,
+   read every run, is what finds new postings and closed ones."""
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 from pathlib import Path
 
-from .fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from .fetch import DEFAULT_REFRESH_HOURS, FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from .sources import ADAPTERS
 from .storage import read_json, write_bytes_atomic, write_json_atomic
 
@@ -23,6 +26,13 @@ class RunResult:
     @property
     def ok(self):
         return self.status == "ok"
+
+
+def _age_hours(iso, now_iso):
+    try:
+        return (datetime.fromisoformat(now_iso) - datetime.fromisoformat(iso)) / timedelta(hours=1)
+    except (TypeError, ValueError):
+        return None
 
 
 def run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
@@ -60,7 +70,9 @@ def run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_ro
     now = utcnow()
     listed = {r.url for r in refs}
     records = {}
-    for i, ref in enumerate(refs[:limit] if limit else refs):
+    refresh = float(source.get("refresh_hours", DEFAULT_REFRESH_HOURS))
+    downloads = 0
+    for ref in refs[:limit] if limit else refs:
         prior = old.get(ref.url, {})
         rec = {
             "canonical_url": ref.url, "source_job_id": None, "title": ref.title, "section": ref.section,
@@ -71,11 +83,16 @@ def run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_ro
             "document_pages": prior.get("document_pages"), "document_fetched_at": prior.get("document_fetched_at"),
             "retrieval_error": None,
         }
+        age = _age_hours(prior.get("document_fetched_at"), now)
+        if prior.get("document_text") and not prior.get("retrieval_error") and age is not None and age < refresh:
+            records[ref.url] = rec       # already read and still fresh: kept as it is, not downloaded again
+            continue
         try:
             if not robots_fn(ref.url):
                 raise FetchError("blocked by robots.txt")
-            if i:
+            if downloads:
                 sleep(delay)
+            downloads += 1
             doc = fetch_fn(ref.url, expect="pdf")
             text, pages = adapter.pdf_to_text(doc.body)
             rec.update(document_text=text, document_sha256=doc.sha256, document_pages=pages,

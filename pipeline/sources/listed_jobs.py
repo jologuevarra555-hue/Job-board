@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from ..budget import exhausted
-from ..fetch import FetchError, utcnow
+from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, utcnow
 from ..storage import read_json, write_json_atomic
 
 MAX_CHARS = 60_000
@@ -65,7 +65,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     out_file = out_dir / "postings.json"
     existing = read_json(out_file, default=None) or {}
     old = {p["canonical_url"]: p for p in existing.get("postings", [])}
-    refresh = float(source.get("refresh_hours", 24))
+    refresh = float(source.get("refresh_hours", DEFAULT_REFRESH_HOURS))
     max_pages = int(source.get("max_pages_per_run", 10_000))
     now = utcnow()
     before = existing.get("listing_count") or 0

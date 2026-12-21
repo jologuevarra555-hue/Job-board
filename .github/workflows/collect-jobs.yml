@@ -1,7 +1,9 @@
 name: Collect jobs
 
-# Runs by itself four times a day in Edmonton time (7:00, 12:00, 19:00 and 00:00), and whenever you press
-# Run workflow in the Actions tab. The time zone is set on each schedule line, so GitHub handles daylight
+# Runs by itself every 3 hours in Edmonton time (at 2:37, 5:37, 8:37, ... 23:37), and whenever you press
+# Run workflow in the Actions tab. Each run reads every site's job list in full, but opens only the postings it does not
+# have yet (or whose closing date changed, or whose saved copy is over a week old), so most runs are short. A newly
+# added site fills in over its first few runs (sources.json "max_pages_per_run"), then only new postings are read. The time zone is set on each schedule line, so GitHub handles daylight
 # saving itself and the local times stay the same all year. (Without it GitHub would use UTC.)
 # Scheduled runs always use the latest version of this file on the default branch.
 on:
@@ -12,9 +14,9 @@ on:
         type: boolean
         default: false
   schedule:
-    # Once a day, early morning Edmonton time, so the board is fresh when the day starts (owner's choice, 2026-12-15:
-    # once a day keeps well inside the free GitHub Actions minutes as more job sites are added).
-    - cron: "37 5 * * *"
+    # Every 3 hours (owner's choice, 2026-12-21: the repository is public, so Actions minutes are free and new
+    # postings show up within hours). Minute 37 keeps clear of the busy top of the hour and the hourly catch-up at :17.
+    - cron: "37 2-23/3 * * *"
       timezone: "America/Edmonton"
 
 # The only permission this workflow gets: to save the data files it produces.

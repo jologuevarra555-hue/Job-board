@@ -26,6 +26,13 @@ class FetchError(Exception):
         self.status = status
 
 
+# How old a saved copy of a job page may get before it is read again (sources.json "refresh_hours" overrides it).
+# Collect jobs runs every 3 hours, and every run reads each site's job list in full, so a new posting is found within
+# hours and a closed one drops off the list. A posting already saved is only read again when the list shows it changed
+# (a new closing date, say) or after a week, as a safety check for silent edits.
+DEFAULT_REFRESH_HOURS = 168
+
+
 @dataclass
 class Fetched:
     url: str

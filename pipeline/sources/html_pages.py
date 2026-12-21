@@ -6,7 +6,7 @@ The rules are the City of Calgary collector's, unchanged:
  * The listing page is the source of truth for "is it listed". A job missing from a listing that was read and understood is
    marked no longer listed (kept, never deleted). If the listing suddenly shows less than half of the jobs listed last time
    (and there were at least 10), it is not trusted for that: nothing is marked no longer listed and the run says why.
- * A job page is downloaded when the job is new, when the saved copy is older than refresh_hours (default 24), when the
+ * A job page is downloaded when the job is new, when the saved copy is older than refresh_hours (default a week, DEFAULT_REFRESH_HOURS), when the
    listing shows a different closing date (an amendment), or when the last attempt failed.
  * Every request checks robots.txt first and waits between requests (the source's crawl_delay if it is longer).
  * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed".
@@ -22,7 +22,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
 
 MAX_JOBS = 500          # more rows than that means the page changed: stop rather than download hundreds of pages
@@ -52,7 +52,7 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
     existing = read_json(out_file, default=None) or {}
     old = {p["canonical_url"]: p for p in existing.get("postings", [])}
     listing_url = source["url"]
-    refresh = float(source.get("refresh_hours", 24))
+    refresh = float(source.get("refresh_hours", DEFAULT_REFRESH_HOURS))
     delay = max(float(delay), float(source.get("crawl_delay", 0)))
     kept_msg = f"Kept {len(old)} existing postings unchanged."
     requests = [0]
