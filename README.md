@@ -73,14 +73,14 @@ It lists every saved job that is still listed and not closed, from every enabled
 read its full posting; **Open on employer site** goes to the original. A few postings have no text the app can read (pages an
 employer has taken down, for example): those say so and link to the employer site.
 
-City of Grande Prairie postings live only in its applicant portal (a JavaScript app), so they are read through
-[Firecrawl](https://firecrawl.dev) (`pipeline/firecrawl.py`). That needs a repository secret named `FIRECRAWL_API_KEY`
-(Settings > Secrets and variables > Actions) holding your Firecrawl API key. Each posting is read once and then again only
-after a week or when its closing date changes (one Firecrawl credit per page).
-
-If Firecrawl has no key, runs out of credits, or fails, [Scrapling](https://github.com/D4Vinci/Scrapling)
-(`pipeline/scrapling_fetch.py`) reads the posting instead, free, in a browser on GitHub's runner (Collect jobs installs it
-in the "Install the Scrapling backup" step). To check the backup works: **Actions > Collect jobs > Run workflow**, tick
+City of Grande Prairie postings live only in its applicant portal (a JavaScript app), so they are read in a browser.
+**Scrapling goes first** ([Scrapling](https://github.com/D4Vinci/Scrapling), `pipeline/scrapling_fetch.py`): free, no
+monthly limit, running in a browser on GitHub's runner (it installs itself there when needed). **Firecrawl is only the last
+resort** ([Firecrawl](https://firecrawl.dev), `pipeline/firecrawl.py`), for a page Scrapling cannot read; that keeps
+Firecrawl's free monthly pages for the rare failure, so collection can run as often as needed without paying. Firecrawl
+needs a repository secret named `FIRECRAWL_API_KEY` (Settings > Secrets and variables > Actions); without it, Scrapling
+alone is used. The same order applies to Government of Canada postings on department sites that need a browser, and to
+CFSEU when its host shows a robot check. To check Scrapling works: **Actions > Collect jobs > Run workflow**, tick
 "Test the Scrapling backup". If neither can read a posting, the job still appears with the City's table details only.
 
 **Scrapling is also the free backup for every other job site, including ones added later.** Every reader downloads
@@ -95,8 +95,8 @@ Limits per run: 15 minutes of backup reading in total, and a site that fails 3 b
 Large sites fill in over a few runs. GC Jobs (Government of Canada, about 460 jobs) and Alberta Health Services (over
 1,000) set `max_pages_per_run` in `sources.json`: each run opens at most that many job pages, new jobs first, and a job
 still waiting shows what the job list says (title, department, place, closing date, salary) until its page is read.
-Some GC Jobs postings are advertised on the department's own site; those are read from there (Firecrawl is used only
-when that page needs a browser), and their **Apply** link goes to that site.
+Some GC Jobs postings are advertised on the department's own site; those are read from there (Scrapling's browser when
+that page needs one, Firecrawl only if Scrapling fails), and their **Apply** link goes to that site.
 
 Alberta Health Services is paused (`"enabled": false`): its site answers Job Finder's collector with "403 Forbidden"
 because the collector says honestly that it is a program, not a browser. Its reader is ready if that changes.

@@ -15,7 +15,7 @@ import re
 import time
 from urllib.parse import urlsplit
 
-from .. import firecrawl
+from .. import firecrawl, scrapling_fetch
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
@@ -125,8 +125,17 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                 note="" if rows else "No civilian jobs are posted right now.")
     except (FetchError, ParseError) as e:
         first_problem = str(e)
-    # The site's host sometimes answers GitHub's servers with a robot check (seen 2026-12-16). Firecrawl then reads the
-    # same public data, one page a day (owner approved, within the free plan's monthly ceiling in firecrawl.py).
+    # The site's host sometimes answers GitHub's servers with a robot check (seen 2026-12-16). Scrapling's browser then
+    # reads the same public data (free); Firecrawl only if that fails too (one page a day, within the free plan's
+    # monthly ceiling in firecrawl.py).
+    if scrape_fn is None and scrapling_fetch.backup_on() and robots_fn(url):
+        try:
+            got = scrapling_fetch.render_backup(url, raw=True)
+            rows = parse_posts(unwrap_json(got.body))
+            return listed_jobs.save(source, out_root, rows, listing_sha=got.sha256, limit=limit,
+                                    note="(read through Scrapling)" if rows else "No civilian jobs are posted right now.")
+        except (FetchError, ParseError) as e:
+            first_problem += f"; through Scrapling: {e}"
     scrape_fn = scrape_fn or (firecrawl.scrape if firecrawl.api_key() else None)
     if scrape_fn and robots_fn(url):
         try:

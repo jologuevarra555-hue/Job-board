@@ -160,40 +160,52 @@ PAGE_GONE = {404, 410}      # the posting itself is gone: no point asking the ba
 
 
 def read_posting(url):
-    """A portal posting as Markdown: Firecrawl first (when its key is set); Scrapling when Firecrawl has no key, is out of
-    credits, is down, or times out. A posting that is gone (404) is not retried with Scrapling."""
+    """A portal posting as Markdown: Scrapling first (free, no limit); Firecrawl only when Scrapling is not available or
+    cannot read it, so Firecrawl's monthly pages are kept for the rare page Scrapling fails on. A posting that is gone
+    (404) is not asked again of the other reader."""
     first = None
-    if firecrawl.api_key():
+    if scrapling_fetch.ready():
         try:
-            return firecrawl.scrape(url)
+            return scrapling_fetch.scrape(url)
         except FetchError as e:
-            if e.status in PAGE_GONE or not scrapling_fetch.available():
+            if e.status in PAGE_GONE or not firecrawl.api_key():
                 raise
             first = e
     try:
-        return scrapling_fetch.scrape(url)
+        return firecrawl.scrape(url)
     except FetchError as e:
-        raise FetchError(f"{first}; backup: {e}" if first else str(e), status=e.status)
+        raise FetchError(f"Scrapling: {first}; Firecrawl: {e}" if first else str(e), status=e.status)
 
 
 VERIFYING = re.compile(r"request is being verified|One moment, please", re.I)
 
 
 def fetch_source(source, out_root, **kw):
-    """Reads the City's table; and each posting through Firecrawl or, as the backup, Scrapling (portal addresses only).
+    """Reads the City's table; and each posting through Scrapling or, as the last resort, Firecrawl (portal addresses only).
     With neither available the jobs keep the table's details only."""
     global JOB_PAGES
-    JOB_PAGES = bool(firecrawl.api_key()) or scrapling_fetch.available()
+    JOB_PAGES = bool(firecrawl.api_key()) or scrapling_fetch.available() or scrapling_fetch.backup_on()
     scrape = kw.pop("scrape_fn", None) or (firecrawl.scrape if firecrawl.api_key() else None)
-    if scrape:
+    if scrape or scrapling_fetch.backup_on():
         first = kw.get("fetch_fn") or html_pages.default_fetch
 
         def checked(url, **fkw):
             # The City's site sometimes shows GitHub's computers a "please wait, verifying" page instead of the job
-            # table (seen 2026-12-15/16). Firecrawl then reads the same public page once (owner approved, inside the
-            # monthly ceiling in firecrawl.py).
+            # table (seen 2026-12-15/16). Scrapling's browser then reads the same public page; Firecrawl only if that
+            # fails too (owner approved, inside the monthly ceiling in firecrawl.py).
             got = first(url, **fkw)
             if urlsplit(url).netloc != PORTAL and VERIFYING.search(got.body[:5000].decode("utf-8", errors="replace")):
+                problem = None
+                if scrapling_fetch.backup_on():
+                    try:
+                        page = scrapling_fetch.render_backup(url, raw=True)
+                        if not VERIFYING.search(page.body[:5000].decode("utf-8", errors="replace")):
+                            return page
+                        problem = "Scrapling also got the verifying page"
+                    except FetchError as e:
+                        problem = f"Scrapling: {e}"
+                if not scrape:
+                    raise FetchError(f"{url}: the site showed a robot check ({problem})")
                 return scrape(url, raw=True)
             return got
         kw["fetch_fn"] = checked
