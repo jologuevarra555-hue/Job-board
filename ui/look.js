@@ -3,7 +3,7 @@
 // ?look=new (remembered on this device; ?look=classic switches back).
 (() => {
   "use strict";
-  const NEW_LOOK = false;
+  const NEW_LOOK = true;
   let pick = null;
   try {
     const asked = new URLSearchParams(location.search).get("look");
