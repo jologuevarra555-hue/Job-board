@@ -247,6 +247,11 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
 #calendar { padding: 20px; margin-bottom: 20px; }
 #calendar button { border-radius: 8px; }
 #calendar button:hover { background: var(--sel); }
+/* days when a starred job closes: solid red, so a deadline stands out; the picked day gets a ring */
+#calendar .days button { color: #fff; background: #c62828; font-weight: 700; }
+#calendar .days button:hover { background: #a91f1f; }
+#calendar .days button[aria-current=date] { box-shadow: inset 0 0 0 2px #fff; }
+#calendar .days button[aria-pressed=true] { background: #a91f1f; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
 .savedView .hero { display: none; }
 .savedView #results { margin-bottom: 16px; }
 @media (max-width: 1080px) {
