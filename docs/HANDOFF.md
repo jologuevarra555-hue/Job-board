@@ -70,7 +70,8 @@ what is still open, so a new chat can pick up without the old conversation.
 | Scotiabank, Bell, Imperial Oil, OPG, SaskPower | `sf_rmk` (Scotiabank and Imperial also list jobs abroad, so `"location_search": "Canada"` uses the site's own location search; OPG's list is read from its sitemap) | added 2026-12-21: 950 (300 pages a run, so it fills in over about four runs), 52, 22, 16 and 15 jobs |
 | Burlington, Leduc | `workday` (`<tenant>.wd10.myworkdayjobs.com`; the shared wd10.myworkdaysite.com address answers robots.txt with HTTP 422) | added 2026-12-21: 19 and 9 jobs |
 | Richmond, SAIT, Red Deer Polytechnic | `taleo_business`; `job_board_api` (Lever board "sait": same logo and departments as sait-jobs.multiscreensite.com, which sait.ca links to and which fills its list from Lever); `schema_jobs` (jobs.glowinthecloud.com/rd-polytech) | added 2026-12-21: 16, 15 and 19 jobs |
-| Nanaimo, North Bay | `city_pages`: plain web pages, one layout per city in the reader (`"layout"` in sources.json) | switched off until their trial (2026-12-21) |
+| Toronto Metropolitan University, AESO | `peoplesoft_cg` with `browser_list` (the plain page shows 50 of 75 jobs); `workday` (wd3, so "slow") | added 2026-12-21: 75 and 12 jobs (AESO's texts fill in over several runs) |
+| Nanaimo, North Bay, Saanich | `city_pages`: plain web pages, one layout per city in the reader (`"layout"` in sources.json) | added 2026-12-21: 16 and 10 jobs; Saanich (16) is switched off until its trial |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read

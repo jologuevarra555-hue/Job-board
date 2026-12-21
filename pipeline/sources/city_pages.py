@@ -4,6 +4,8 @@ were written from the real pages sampled on 2026-12-21 (tests/fixtures/city_page
              the job page has Department / Closing Date / Competition above the text.
  * northbay  (City of North Bay): a table (Title, Posted On, Ends); each link leads to the job's page, which names a
              Posting ID, the hours, the rate and the duration.
+ * saanich   (District of Saanich): a table (category, title, department, position type, closing date); the job page has
+             the same facts and more (competition number, salary, posted date) as "Label: value" lines above the text.
 sources.json names the layout with "layout". The fetching rules (robots.txt, waiting, what counts as closed) are
 html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
 import re
@@ -128,7 +130,37 @@ def northbay_job(html, url):
                 employment_status=_label(text, "Duration"), salary_text=_label(text, "Hourly Rate", "Salary", "Salary Range"))
 
 
-LAYOUTS = {"nanaimo": (nanaimo_listing, nanaimo_job), "northbay": (northbay_listing, northbay_job)}
+# --- District of Saanich
+
+def saanich_listing(html, base_url):
+    table = BeautifulSoup(html, "html.parser").select_one("table.jobs-table")
+    if table is None:
+        raise ParseError("the job table was not found: the page layout may have changed")
+    rows = []
+    for tr in table.select("tbody tr"):
+        a = tr.select_one(".jobs-title a[href]")
+        cell = lambda name: _text(tr.select_one(f".jobs-{name}")) or None
+        if a:
+            rows.append(_row(a, base_url, closing_text=cell("closing"), category=cell("category"),
+                             department=cell("department"), employment_status=cell("type")))
+    return _unique(rows)
+
+
+def saanich_job(html, url):
+    body = BeautifulSoup(html, "html.parser").select_one("#jobs-detail")
+    if body is None:
+        raise ParseError("the job details were not found in the page: the site layout may have changed")
+    said = {_text(p.select_one(".opportunities-detail-title")).rstrip(": "): _text(p.select_one(".opportunities-detail-value"))
+            for p in body.select(".opportunities-detail-wrapper")}
+    closing = said.get("Closing Date") or None
+    return _job(said.get("Job Title"), body, source_job_id=said.get("Competition Number") or None,
+                category=said.get("Category") or None, department=said.get("Department") or None,
+                employment_status=said.get("Position Type") or None, salary_text=said.get("Salary") or None,
+                closing_date=date_in(closing), closing_date_text=closing)
+
+
+LAYOUTS = {"nanaimo": (nanaimo_listing, nanaimo_job), "northbay": (northbay_listing, northbay_job),
+           "saanich": (saanich_listing, saanich_job)}
 
 
 def fetch_source(source, out_root, **kw):

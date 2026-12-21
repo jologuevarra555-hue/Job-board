@@ -1641,7 +1641,7 @@
       "site": "External",
       "official_domain": "aeso.ca",
       "found_on": "https://www.aeso.ca/aeso/careers/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
@@ -1661,7 +1661,7 @@
       "browser_list": true,
       "official_domain": "torontomu.ca",
       "found_on": "https://www.torontomu.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -1689,7 +1689,7 @@
       "url": "https://www.nanaimo.ca/your-government/careers/job-postings",
       "official_domain": "nanaimo.ca",
       "found_on": "https://www.nanaimo.ca/your-government/careers/job-postings",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Nanaimo, BC",
       "refresh_hours": 168
     },
@@ -1701,8 +1701,20 @@
       "url": "https://northbay.ca/city-government/careers/",
       "official_domain": "northbay.ca",
       "found_on": "https://northbay.ca/city-government/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "North Bay, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "saanich",
+      "company": "District of Saanich",
+      "adapter": "city_pages",
+      "layout": "saanich",
+      "url": "https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities.html",
+      "official_domain": "saanich.ca",
+      "found_on": "https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities.html",
+      "enabled": false,
+      "default_location": "Saanich, BC",
       "refresh_hours": 168
     }
   ]
