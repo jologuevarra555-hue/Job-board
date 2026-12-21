@@ -1,8 +1,8 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {initializeAuth, browserSessionPersistence, browserPopupRedirectResolver,
-  GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut}
+  GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, reauthenticateWithPopup, deleteUser}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove, deleteField}
+import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove, deleteField, writeBatch}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 // show(keys, settled) gets the starred job keys (settled: loaded from the server, nothing waiting to be saved); track(stages, status) gets the application tracker's stages
@@ -119,6 +119,27 @@ export function connect({project, apiKey}, show, track = () => {}) {
         await setDoc(source, {stages: entries}, {merge: true});
         return true;
       } catch { return false; }
+    },
+    // Deletes everything kept for this account, then the account itself. Resolves to what to tell the visitor.
+    // Google wants a fresh sign-in for this, so an older one is confirmed first, straight from the click.
+    async erase() {
+      const user = auth.currentUser;
+      if (!user) return "Sign in first, then delete your data.";
+      if (!(Date.now() - Date.parse(user.metadata.lastSignInTime) < 4 * 60000)) {
+        try { await reauthenticateWithPopup(user, new GoogleAuthProvider()); }
+        catch { return "Nothing was deleted. Confirm with the same Google account to delete your data."; }
+      }
+      try {
+        const batch = writeBatch(db);
+        batch.delete(doc(db, "savedJobs", user.uid));
+        batch.delete(doc(db, "applications", user.uid));
+        await batch.commit();
+      } catch { return "Nothing was deleted. Check your connection and try again."; }
+      try { await deleteUser(user); }
+      catch {
+        return "Your stars, saved postings and Tracker are deleted, but your sign-in record isn’t yet. Choose Delete my data again to finish.";
+      }
+      return "Your data and your Job Finder account are deleted.";
     },
     signIn,
     // Signed out: open the Google sign-in, then star this job.

@@ -8,7 +8,7 @@ function setup() {
   const t = {ui, writes: [], popups: 0, popupFails: false};
   const sdk = {
     document: {getElementById: id => ui[id]},
-    initializeApp: () => ({}), initializeAuth: () => ({}), getFirestore: () => ({}),
+    initializeApp: () => ({}), initializeAuth: () => (t.auth = {}), getFirestore: () => ({}),
     browserSessionPersistence: {}, browserPopupRedirectResolver: {},
     GoogleAuthProvider: function () {},
     signInWithPopup: async () => {
@@ -16,6 +16,10 @@ function setup() {
       if (t.popupFails) throw Object.assign(new Error("closed"), {code: "auth/popup-closed-by-user"});
     },
     signOut: async () => {},
+    reauthenticateWithPopup: async () => { t.confirms = (t.confirms || 0) + 1; if (t.popupFails) throw new Error("closed"); },
+    deleteUser: async user => { if (t.deleteFails) throw new Error("no"); t.deleted = user.uid; },
+    writeBatch: () => ({gone: [], delete(path) { this.gone.push(path); },
+      async commit() { if (t.batchFails) throw new Error("offline"); t.gone = this.gone; }}),
     onAuthStateChanged: (_, fn) => { t.change = fn; },
     doc: (_, ...parts) => parts.join("/"),
     onSnapshot: (path, opts, fn, fail) => {
@@ -126,4 +130,28 @@ test("a posting's copy is deleted only after its star is really off", () => {
   assert.equal(removals.length, 2);                                            // the star button and "Remove from Tracker"
   assert.match(board, /ok !== false && on && !stars\.has\(key\)\) \{\s+copied\.delete\(key\);\s+if \(stages\?\.\[key\]\) account\.setStage\(key, null\)/);
   assert.match(board, /account\.toggle\(item\.key, true\) !== false\) && await account\.setStage\(item\.key, null\)/);
+});
+
+test("Delete my data removes both documents, then the account, after a fresh sign-in", async () => {
+  const t = setup();
+  assert.match(await t.client.erase(), /Sign in first/);
+  t.auth.currentUser = {uid: "hal", metadata: {lastSignInTime: new Date().toUTCString()}};
+  t.batchFails = true;
+  assert.match(await t.client.erase(), /Nothing was deleted/);
+  assert.equal(t.deleted, undefined);                                          // the account stays while its data does
+  t.batchFails = false;
+  assert.match(await t.client.erase(), /are deleted\./);
+  assert.deepEqual([...t.gone], ["savedJobs/hal", "applications/hal"]);
+  assert.equal(t.deleted, "hal");
+  assert.equal(t.confirms, undefined);
+
+  const old = setup();
+  old.auth.currentUser = {uid: "ida", metadata: {lastSignInTime: "Mon, 01 Dec 2025 10:00:00 GMT"}};
+  old.popupFails = true;
+  assert.match(await old.client.erase(), /Nothing was deleted/);
+  assert.equal(old.gone, undefined);
+  old.popupFails = false;
+  old.deleteFails = true;
+  assert.match(await old.client.erase(), /sign-in record isn’t yet/);
+  assert.equal(old.confirms, 2);
 });
