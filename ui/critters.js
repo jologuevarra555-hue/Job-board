@@ -104,16 +104,24 @@
     if (floorFrame !== frameNo) { floorY = floorProbe.getBoundingClientRect().top; floorFrame = frameNo; }
     return floorY;
   };
+  // The bottom of the sticky header, also once a frame: nothing they work on should have them standing over it.
+  let headY = 0, headFrame = -1;
+  const headBottom = () => {
+    if (headFrame !== frameNo) { const h = document.querySelector("header.top"); headY = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; headFrame = frameNo; }
+    return headY;
+  };
   // A place to go is a function giving {x, y} (x across the screen, y up from the floor) each frame, or null when
   // it is gone; re-read every frame, so they home in on things that move or scroll.
   const floorAt = x => () => ({ x: clamp(x, 28, innerWidth - 28), y: 0 });
-  // where a helper stands to work on an element: on its top edge (or just under it, near the top of the screen)
+  // where a helper stands to work on an element: on its top edge, or just under it when that edge is up by the header;
+  // for the header's own buttons and tabs, just under the header
   const spot = (target, rel) => () => {
     const el = typeof target === "function" ? target() : target;
     if (!el || !el.isConnected) return null;
     const r = el.getBoundingClientRect();
     if (!r.width || r.bottom < 8 || r.top > innerHeight - 8) return null;
-    const fl = floorTop(), edge = r.top > 70 ? r.top : r.bottom + 2;
+    const hb = headBottom(), fl = floorTop();
+    const edge = el.closest("header.top") ? hb + 2 : r.top > Math.max(70, hb) ? r.top : Math.max(r.bottom, hb) + 2;
     const x = rel == null ? r.left + Math.min(r.width / 2, 44) : r.left + clamp(rel, 14, Math.max(14, r.width - 14));
     return { x, y: clamp(fl - edge, 0, fl - 56) };
   };
