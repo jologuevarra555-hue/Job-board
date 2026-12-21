@@ -25,6 +25,8 @@ from .listed_jobs import ParseError
 
 BASE = "https://tre.tbe.taleo.net/tre01/ats/careers/v2/"
 MAX_PAGES = 60
+# Read from the page as written: an HTML parser turns "&currentTime" in this link into "\u00a4tTime" (&curren; is a sign).
+NEXT = re.compile(r"""<a\b[^>]*href="([^"]+)"[^>]*class="jscroll-next\"""")
 LOCATION = ("location", "work location", "job location", "location of work")
 PAY = ("pay range", "salary range", "salary", "pay", "wage", "hourly rate", "rate of pay", "compensation", "pay rate")
 STATUS = ("employment duration", "employment type", "job type", "status", "employment status", "position type")
@@ -51,10 +53,10 @@ def parse_list(html: str, page_url: str, source) -> tuple:
         rid = (parse_qs(urlsplit(a["href"]).query).get("rid") or [""])[0]
         if rid.isdigit() and _t(a):
             rows.append({"url": job_url(source, rid), "job_id": rid, "title": _t(a)})
-    more = soup.select_one("a.jscroll-next[href]")
+    more = NEXT.search(html)
     if not rows and not more and "oracletaleocwsv2" not in html:
         raise ParseError("this doesn't look like a Taleo Business job list: the site layout may have changed")
-    nxt = urljoin(page_url, more["href"]) if more and rows else None
+    nxt = urljoin(page_url, more.group(1).replace("&amp;", "&")) if more and rows else None
     if nxt and urlsplit(nxt).hostname != urlsplit(BASE).hostname:
         nxt = None
     return rows, nxt

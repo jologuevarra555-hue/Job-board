@@ -31,7 +31,7 @@ function setup() {
   };
   const src = readFileSync(new URL("../ui/account.js", import.meta.url), "utf8");
   const connect = runInNewContext("(" + src.slice(src.indexOf("function connect")) + ")", sdk);
-  t.client = connect({}, keys => { t.visible = keys; }, (stages, status) => { t.stages = stages; t.stageStatus = status; });
+  t.client = connect({}, (keys, settled) => { t.visible = keys; t.settled = settled; }, (stages, status) => { t.stages = stages; t.stageStatus = status; });
   return t;
 }
 
@@ -104,4 +104,26 @@ test("application stages are kept per user in their own document", async () => {
   assert.equal(t.stageStatus, "error");
   t.change(null);
   assert.equal(t.stages, null);
+});
+
+test("copies of starred postings are merged beside the stages, once the account has loaded", async () => {
+  const t = setup();
+  t.change({uid: "gina"});
+  t.notify({metadata: {hasPendingWrites: true}, data: () => ({keys: ["job/1"]})});
+  assert.equal(t.settled, false);                                              // a star still being saved gets no copy yet
+  t.notify({metadata: {}, data: () => ({keys: ["job/1"]})});
+  assert.equal(t.settled, true);
+  const entries = {"job/1": {title: "Clerk", posting: {text: "Full text"}}};
+  assert.equal(await t.client.keepCopies(entries), false);                     // stages not loaded: nothing written
+  t.notifyStages({metadata: {}, data: () => undefined});
+  assert.equal(await t.client.keepCopies(entries), true);
+  assert.deepEqual(JSON.parse(JSON.stringify(t.writes)), [["applications/gina", entries]]);
+});
+
+test("a posting's copy is deleted only after its star is really off", () => {
+  const board = readFileSync(new URL("../ui/board.js", import.meta.url), "utf8");
+  const removals = board.match(/account\.setStage\([^;]*null\)/g);
+  assert.equal(removals.length, 2);                                            // the star button and "Remove from Tracker"
+  assert.match(board, /ok !== false && on && !stars\.has\(key\)\) \{\s+copied\.delete\(key\);\s+if \(stages\?\.\[key\]\) account\.setStage\(key, null\)/);
+  assert.match(board, /account\.toggle\(item\.key, true\) !== false\) && await account\.setStage\(item\.key, null\)/);
 });

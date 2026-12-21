@@ -11,7 +11,8 @@
   const guest = new Set();
   let stars = guest, account = null, accountFailed = false;
   // Application tracker: {jobKey: {stage, title, employer, source, url, closing, updated, applied, interviews: [dates],
-  // accepted, rejected}} from the signed-in account.
+  // accepted, rejected, posting: {text, where, salary, ...}}} from the signed-in account. "posting" is the full copy of
+  // a starred job (keepCopies below), so it can still be read on Starred and the Tracker after the job closes.
   // A starred job with no entry yet sits in the first stage.
   let stages = null, stageStatus = "ready", trackerTab = "all", movedKey = null;
   const STAGES = [
@@ -107,7 +108,9 @@
   const dayNum = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
   const todayNum = () => { const t = new Date(); return Math.max(dayNum(state.data.today), Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); };
   const fmt = s => new Date(dayNum(s) * 864e5).toLocaleDateString(undefined, {month: "short", day: "numeric", timeZone: "UTC"});
+  const over = j => !!j.saved || !!j.closing_date && dayNum(j.closing_date) < todayNum();
   function closes(j) {
+    if (j.saved && !(j.closing_date && dayNum(j.closing_date) < todayNum())) return {text: "No longer listed", cls: ""};
     if (!j.closing_date) return {text: j.closing_text || "Open until filled", cls: ""};
     const n = dayNum(j.closing_date) - todayNum();
     if (n < 0) return {text: `Closed ${fmt(j.closing_date)}`, cls: "past"};
@@ -116,6 +119,73 @@
   }
   const isNew = j => j.first_seen && todayNum() - dayNum(j.first_seen) <= 2;
   const nameOf = id => ((state.data.sources || []).find(s => s.id === id) || {}).name || id;
+  const employerOf = j => j.employer || nameOf(j.source);
+
+  // The saved copy of a job that has left the board, shaped like a job on the board; null if there is none.
+  const copies = {from: null, jobs: new Map()};
+  function copyOf(key) {
+    if (!state.byKey || state.byKey.has(key)) return null;
+    if (copies.from !== stages) { copies.from = stages; copies.jobs.clear(); }
+    if (copies.jobs.has(key)) return copies.jobs.get(key);
+    const e = stages?.[key];
+    if (!e) return held.get(key)?.job || null;     // just unstarred: it stays in place until the helper's paw comes down
+    const p = e.posting || {};
+    const j = {key, saved: true, savedOn: validDay(p.saved), title: e.title || "Untitled job", employer: e.employer || e.source || "Employer",
+      source: e.source || "", company: "", regions: {}, location: p.where || "", employment: p.employment || "", salary: p.salary || "",
+      department: p.department || "", email: p.email || "", closing_date: validDay(p.closing || e.closing), closing_text: "",
+      first_seen: validDay(p.first_seen), url: e.url || "", apply_url: p.apply_url || "", description: p.text || "",
+      check: p.check ? [p.check] : null};
+    indexJob(j);
+    copies.jobs.set(key, j);
+    return j;
+  }
+  const onHand = key => !!state.byKey && (state.byKey.has(key) || !!copyOf(key));
+
+  // Every starred job gets a full copy of its posting in the visitor's account, next to its Tracker stage. It is brought up
+  // to date while the job is on the board and removed only when the job is unstarred. Each job is written at most once per
+  // visit. A Firestore document holds 1 MiB: past TEXT_ROOM a job keeps only its details, and past
+  // COPY_ROOM nothing is added, which leaves room for stages and dates.
+  const TEXT_ROOM = 800000, COPY_ROOM = 950000;
+  const copied = new Set();
+  let starsSettled = false, copyNote = "";
+  const bytes = value => new TextEncoder().encode(JSON.stringify(value)).length;
+  function keepCopies() {
+    if (!account || !stages || stars === guest || !starsSettled || stageStatus !== "ready") return;
+    let used = null;
+    const entries = {};
+    for (const key of stars) {
+      const j = state.byKey.get(key);
+      if (!j || copied.has(key)) continue;
+      if (!j.description && j.part != null && !texts.failed.has(j.part)) continue;    // its text is still on the way
+      const old = stages[key]?.posting;
+      const posting = {text: j.description || "", where: j._where || j.location || "", salary: j.salary || "",
+        employment: j.employment || "", department: j.department || "", email: j.email || "", closing: j.closing_date || "",
+        first_seen: j.first_seen || "", apply_url: webLink(j.apply_url) || "", check: (j.check || []).join("; "),
+        saved: old?.saved || todayIso()};
+      if (old?.text && (!posting.text || j.filled)) posting.text = old.text;          // never swap the text for less
+      copied.add(key);
+      const entry = {title: j.title.slice(0, 200), employer: nameOf(j.source).slice(0, 120), source: j.source.slice(0, 80),
+        url: webLink(j.url) || webLink(j.apply_url) || "", closing: j.closing_date || "", posting};
+      used ??= bytes(stages);
+      const before = old ? bytes(old) : 0;
+      if (used - before + bytes(entry) > TEXT_ROOM) {
+        copyNote = "Your saved postings are full, so new ones can’t keep their full text. Unstar jobs you no longer need to make room.";
+        posting.text = old?.text || "";
+      }
+      const same = old && Object.keys(posting).every(k => posting[k] === old[k]) &&
+        ["title", "employer", "url", "closing"].every(k => entry[k] === stages[key][k]);
+      if (same || used - before + bytes(entry) > COPY_ROOM) continue;
+      used += bytes(entry) - before;
+      entries[key] = entry;
+    }
+    if (!Object.keys(entries).length) return;
+    account.keepCopies(entries).then(ok => {
+      if (ok !== false) return;
+      copyNote = "Some postings couldn’t be saved. Reload to try again.";
+      draw();
+    });
+  }
+  const sureToDelete = title => confirm(`“${title}” is no longer on the board. Removing it deletes your saved copy for good. Remove it?`);
 
   function filtered(f = state.filters) {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -282,15 +352,20 @@
         if (stars !== guest) {
           // the synced list confirms the change a moment later; if it could not be saved, it is put back
           const key = j.key, on = stars.has(key), mine = stars;
+          if (on && j.saved && !sureToDelete(j.title)) return;
           const again = held.delete(key);          // tapped again before the paw came down: it simply switches back
           if (on) stars.delete(key); else stars.add(key);
           account.toggle(key, on).then(ok => {
+            // the copy and the stage go only once the job is really unstarred
+            if (ok !== false && on && !stars.has(key)) {
+              copied.delete(key);
+              if (stages?.[key]) account.setStage(key, null);
+            }
             if (ok !== false || stars !== mine || stars.has(key) === on) return;
             if (on) stars.add(key); else stars.delete(key);
             held.delete(key);
             showStars();
           });
-          if (on && stages && stages[key]) account.setStage(key, null);
           if (again) {                             // the helpers hear of it, so it is not taken for a new tap
             document.dispatchEvent(new CustomEvent("jobstar", {detail: {key, cancel: true}}));
             return showStars();
@@ -304,7 +379,7 @@
             for (const b of pressed?.isConnected ? [pressed] : visible) pop(b, stars.has(key));
             if (starred()) draw();               // a job unstarred on the Starred page leaves it now
           };
-          held.set(key, {shown: on, by: ask});
+          held.set(key, {shown: on, by: ask, job: j.saved ? j : null});
           showStars();
           document.dispatchEvent(new CustomEvent("jobstar", {detail: ask}));
           if (ask.wait) setTimeout(ask.show, ask.wait); else ask.show(e.currentTarget);
@@ -317,8 +392,8 @@
   // far as the helpers have got with it.
   function showStars() {
     const count = $("saved"), before = count.textContent;
-    let n = stars.size;
-    for (const [key, h] of held) n += (h.shown ? 1 : 0) - (stars.has(key) ? 1 : 0);
+    let n = [...stars].filter(onHand).length;
+    for (const [key, h] of held) n += (h.shown ? 1 : 0) - (stars.has(key) && onHand(key) ? 1 : 0);
     count.textContent = n;
     for (const b of document.querySelectorAll(".star[data-key]")) {
       b.setAttribute("aria-pressed", String(shownOn(b.dataset.key)));
@@ -356,7 +431,7 @@
     $("tracker").hidden = !tracking();
   }
 
-  function calendar(jobs) {
+  function calendar(jobs, total) {
     const counts = new Map();
     for (const j of jobs) {
       const date = j.closing_date || "unknown";
@@ -389,13 +464,14 @@
     }
     $("calendar").replaceChildren(el("h2", null, "Starred jobs"),
       el("small", null, "Select a red day to see which jobs close. " +
-        (stars === guest ? "Sign in with Google to star jobs." : "Only open starred jobs appear here.")),
+        (stars === guest ? "Sign in with Google to star jobs." : "Closed jobs stay in your list until you unstar them.")),
+      ...(copyNote ? [el("small", {class: "copy-note", role: "status"}, copyNote)] : []),
       el("div", {class: "spread"}, arrow(-1), el("strong", {"aria-live": "polite"}, label), arrow(1)), grid,
-      el("div", {class: "spread"}, el("button", {onclick: () => { selected = ""; draw(); }}, "All dates (" + jobs.length + ")"),
+      el("div", {class: "spread"}, el("button", {onclick: () => { selected = ""; draw(); }}, "All dates (" + total + ")"),
         counts.has("unknown") ? choose("unknown", "No deadline (" + counts.get("unknown") + ")") : null));
   }
 
-  function monogram(j, name = nameOf(j.source)) {
+  function monogram(j, name = employerOf(j)) {
     const words = name.split(/\s+/).filter(w => !/^(of|the|and|de|du|&)$/i.test(w));
     const initials = words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 3).map(w => w[0]).join("");
     const hue = [...j.source].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 6;
@@ -409,8 +485,8 @@
     const href = base() + "/job/" + encodeURIComponent(j.key);
     const a = el("a", {href, class: (active ? "row sel" : "row") + (opening?.href === href ? " row-waiting" : ""),
       "aria-current": active ? "true" : null},
-      el("span", {class: "org"}, monogram(j), nameOf(j.source),
-        isNew(j) ? el("span", {class: "new"}, "New") : null),
+      el("span", {class: "org"}, monogram(j), employerOf(j),
+        j.saved ? el("span", {class: "saved-copy"}, "Saved copy") : isNew(j) ? el("span", {class: "new"}, "New") : null),
       el("span", {class: "t"}, j.title),
       el("span", {class: "meta"},
         where ? el("span", null, icon("pin"), where) : null,
@@ -418,7 +494,7 @@
       uncertain ? el("span", {class: "uncertain"}, "Multiple locations · selected area unconfirmed") : null,
       j.salary && j.salary.length < 65 ? el("span", {class: "pay"}, icon("pay"), j.salary) : null,
       el("span", {class: "cl " + c.cls}, icon("clock"), c.text),
-      j.description || j.part != null ? null : el("span", {class: "notext"}, "Posting text on employer site"));
+      j.saved || j.description || j.part != null ? null : el("span", {class: "notext"}, "Posting text on employer site"));
     return el("li", null, a, star(j));
   }
 
@@ -474,13 +550,16 @@
     showFilters(f);
     $("lensLabel").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
     document.querySelector(".sort").hidden = starred();
-    let list;
+    let list, closed = 0;
     if (starred()) {
-      list = state.data.jobs.filter(j => shownOn(j.key)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999"));
-      calendar(list);
-      if (selected) list = list.filter(j => (j.closing_date || "unknown") === selected);
+      const mine = [...state.data.jobs, ...[...new Set([...stars, ...held.keys()])].map(copyOf).filter(Boolean)].filter(j => shownOn(j.key));
+      const open = mine.filter(j => !over(j)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999"));
+      const past = mine.filter(over).sort((a, b) => (b.closing_date || "").localeCompare(a.closing_date || ""));   // latest first
+      calendar(open, mine.length);
+      list = selected ? open.filter(j => (j.closing_date || "unknown") === selected) : [...open, ...past];
+      closed = selected ? 0 : past.length;
     } else list = filtered();
-    $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (!starred() && state.q ? ` matching “${state.q}”` : "")
+    $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (closed ? ` · ${closed} closed` : "") + (!starred() && state.q ? ` matching “${state.q}”` : "")
       + (!starred() && needsText() ? " · checking posting text…" : "");
     if (needsText()) loadText();
     if (!starred() && (f.province || f.place)) {
@@ -488,9 +567,10 @@
       if (uncertain) $("count").textContent += " · " + (list.length - uncertain) + " local, " + uncertain + " unconfirmed";
     }
     const key = current();
-    const linked = key && state.data.jobs.find(j => j.key === key);
+    const linked = key && (state.byKey.get(key) || copyOf(key));
     // Opening a deep link must work even when saved filters exclude that job.
-    if (linked && !navigating && !list.includes(linked)) {
+    // A starred link waits for the stars to load, and a saved copy opens wherever it is linked from.
+    if (linked && !linked.saved && !navigating && !list.includes(linked) && !(starred() && stars !== guest && !starsSettled)) {
       history.replaceState(null, "", starred() ? "#/starred" : "#/");
     }
     const visible = list.slice(0, starred() ? list.length : state.shown);
@@ -596,8 +676,9 @@
   }
 
   async function untrack(item) {
-    const ok = await account.setStage(item.key, null);
-    if (ok && stars.has(item.key)) account.toggle(item.key, true);
+    if (!item.job && !sureToDelete(item.title)) return;
+    const ok = (!stars.has(item.key) || await account.toggle(item.key, true) !== false) && await account.setStage(item.key, null);
+    if (ok) copied.delete(item.key);
     if (!ok) $("trackerStatus").textContent = "Couldn’t remove that job. Check your connection and try again.";
   }
 
@@ -619,9 +700,10 @@
     if (!viewNames.has(item.key)) viewNames.set(item.key, "tk" + viewNames.size);
     const name = viewNames.get(item.key);
     const f = what => item.key + "|" + what;
-    const href = item.job ? (stars.has(item.key) ? "#/starred" : "#") + "/job/" + encodeURIComponent(item.key) : item.url;
-    const title = href ? el("a", {class: "t", href, target: item.job ? null : "_blank",
-      rel: item.job ? null : "noopener noreferrer"}, item.title) : el("span", {class: "t"}, item.title);
+    const here = item.job || item.saved?.posting;   // on the board, or a saved copy to read here
+    const href = here ? (stars.has(item.key) ? "#/starred" : "#") + "/job/" + encodeURIComponent(item.key) : item.url;
+    const title = href ? el("a", {class: "t", href, target: here ? null : "_blank",
+      rel: here ? null : "noopener noreferrer"}, item.title) : el("span", {class: "t"}, item.title);
     const c = item.job ? closes(item.job) : {text: "Posting closed", cls: "past-post"};
     const progress = el("div", {class: "tk-progress", "aria-hidden": "true"},
       ...[0, 1, 2, 3].map(i => el("i", {class: i <= STEP[item.stage] ? "on" : null})));
@@ -702,7 +784,7 @@
         item.interviews.length < 8 ? el("button", {class: "tk-add", "data-f": f("add"), disabled: !editable,
           onclick: () => record(item, {interviews: [...item.interviews, ""]})}, icon("plus"), "Add " + roundName(item.interviews.length).toLowerCase()) : null),
       el("div", {class: "pair"}, day("Accepted", "accepted"), day("Rejected", "rejected")),
-      el("button", {class: "tk-drop", "data-f": f("drop"), disabled: !editable, onclick: () => untrack(item)}, "Remove from tracker"));
+      el("button", {class: "tk-drop", "data-f": f("drop"), disabled: !editable, onclick: () => untrack(item)}, "Remove from Tracker and Starred"));
   }
 
   // The calendar: every date you've added, plus closing dates for jobs you haven't applied to yet.
@@ -971,9 +1053,9 @@
       el("a", {class: "back", href: starred() ? "#/starred" : "#/"}, icon("back"), starred() ? "Starred jobs" : "All jobs"),
       el("div", {class: "postbar"},
         el("div", {class: "org"}, monogram(j),
-          el("div", null, el("strong", null, nameOf(j.source)),
+          el("div", null, el("strong", null, employerOf(j)),
             j.first_seen ? el("small", null, "First seen " + fmt(j.first_seen)) : null)),
-        copyLink(j), star(j)),
+        j.saved ? null : copyLink(j), !j.saved || shownOn(j.key) ? star(j) : null),
       el("h2", null, j.title),
       el("div", {class: "meta"},
         locationText ? el("span", null, icon("pin"), locationText) : null,
@@ -983,18 +1065,22 @@
         fact("building", "Department", j.department),
         j.location && j.location !== locationText ? fact("pin", "Posting location", j.location) : null,
         fact("mail", "Apply by email", j.email)),
+      j.saved ? el("div", {class: "notice kept"}, el("p", null, "This posting is no longer on the board. " +
+        (j.description ? "This is the copy saved to your account" + (j.savedOn ? " on " + fmt(j.savedOn) : "") + ". It stays until you unstar the job." :
+          "Its details are saved to your account until you unstar the job."))) : null,
       j.check ? el("div", {class: "notice check"}, el("p", null, "Check before applying: " + j.check.join("; ") + "."),
         el("p", null, "Never pay, buy gift cards or share banking details to get a job.")) : null,
       el("div", {class: "actions"},
-        url ? action("Open on employer site", url, true) : null,
+        url ? action("Open on employer site", url, !j.saved) : null,
         applyUrl && applyUrl !== url ? action("Apply", applyUrl, !url) : null,
-        reports ? el("button", {class:"flag", onclick:() => report(j)}, "⚑ Report job") : null),
+        reports && !j.saved ? el("button", {class:"flag", onclick:() => report(j)}, "⚑ Report job") : null),
       el("h3", {class: "sectionTitle"}, "Job description"),
       j.description
         ? el("div", {class: "text"}, body(j.description))
         : j.part != null && !texts.failed.has(j.part)
         ? el("div", {class: "text-loading", role: "status"}, el("span", {class: "sr-only"}, "Loading the posting text…"),
             el("i"), el("i"), el("i"), el("i"))
+        : j.saved ? el("div", {class: "notice"}, el("p", null, "The full text of this posting wasn’t saved before it closed."))
         : el("div", {class: "notice"}, el("p", null, "This employer’s posting text can’t be shown here yet."),
             el("p", null, "Open it on the employer site to read the full posting.")));
   }
@@ -1088,8 +1174,6 @@
     state.data = data;
     data.jobs.forEach(indexJob);
     state.byKey = new Map(data.jobs.map(j => [j.key, j]));
-    const available = new Set(data.jobs.map(j => j.key));
-    for (const key of stars) if (!available.has(key)) stars.delete(key);
     const when = data.made.replace(/^(\d{4})-(\d\d)-(\d\d) /, (_, y, m, d) => fmt(`${y}-${m}-${d}`) + ", ");
     $("made").textContent = `${data.count} open jobs from ${data.sources.length} employers`;
     $("updated").textContent = "Updated " + when + " MT";
@@ -1113,14 +1197,18 @@
     if (config.project) {
       $("account").hidden = false;
       $("syncStatus").textContent = "Connecting…";
-      import("./account.js").then(module => module.connect(config, keys => {
-        stars = keys ? new Set(keys.filter(key => available.has(key))) : guest;
+      import("./account.js").then(module => module.connect(config, (keys, settled) => {
+        stars = keys ? new Set(keys) : guest;
+        starsSettled = !!keys && !!settled;
+        if (!keys) { copied.clear(); copyNote = ""; }
+        keepCopies();
         draw();
       }, (entries, status) => {
         stages = entries;
         stageStatus = status;
+        keepCopies();
         redraw();
-      })).then(client => { account = client; draw(); }).catch(() => {
+      })).then(client => { account = client; keepCopies(); draw(); }).catch(() => {
         accountFailed = true;
         draw();
         $("syncStatus").textContent = "Sign-in unavailable right now, so jobs can't be starred. Reload to try again.";
@@ -1162,6 +1250,7 @@
     const open = state.byKey.get($("pane").dataset.key);
     const reading = open && open.part === n;       // the posting on screen was waiting for this part
     if (reading) $("pane").dataset.key = "";
+    keepCopies();
     if (reading || (textReady() && (state.q || state.filters.edu || state.filters.types.length))) draw();
   }
 

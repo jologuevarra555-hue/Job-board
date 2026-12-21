@@ -5,7 +5,7 @@ import {initializeAuth, browserSessionPersistence, browserPopupRedirectResolver,
 import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove, deleteField}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// show(keys) gets the starred job keys; track(stages, status) gets the application tracker's stages
+// show(keys, settled) gets the starred job keys (settled: loaded from the server, nothing waiting to be saved); track(stages, status) gets the application tracker's stages
 // ({jobKey: {stage, title, employer, ...}}) and "loading", "ready" or "error". Both get null when signed out.
 export function connect({project, apiKey}, show, track = () => {}) {
   const app = initializeApp({projectId: project, apiKey, authDomain: project + ".firebaseapp.com"});
@@ -66,7 +66,7 @@ export function connect({project, apiKey}, show, track = () => {}) {
       }
       message((user.email || "Signed in") + " · " + (!ready ? "Waiting for connection" :
         snapshot.metadata.hasPendingWrites ? "Saving…" : "Stars synced"));
-      show([...keys]);
+      show([...keys], ready && !snapshot.metadata.hasPendingWrites);
     }, () => {
       if (source !== ref) return;
       ready = false;
@@ -108,6 +108,15 @@ export function connect({project, apiKey}, show, track = () => {}) {
       if (!stagesReady) return false;
       try {
         await setDoc(source, {stages: {[key]: entry || deleteField()}}, {merge: true});
+        return true;
+      } catch { return false; }
+    },
+    // Saves the full copies of several starred jobs in one go ({jobKey: entry}); stages and dates already there stay.
+    async keepCopies(entries) {
+      const source = stagesRef;
+      if (!stagesReady) return false;
+      try {
+        await setDoc(source, {stages: entries}, {merge: true});
         return true;
       } catch { return false; }
     },

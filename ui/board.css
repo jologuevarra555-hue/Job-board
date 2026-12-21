@@ -153,6 +153,9 @@ h1 em { color: var(--accent); }
 .cl.soon { color: var(--soon); background: var(--warm); border-radius: 7px; padding: 4px 8px; font-size: 13px; font-weight: 550; }
 .row > .cl { margin-top: 4px; }
 .cl.past { text-decoration: line-through; }
+.saved-copy { margin-left: auto; padding: 2px 9px; border: 1px solid var(--edge); border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.notice.kept { margin-top: 16px; }
+.copy-note { color: var(--soon); }
 .none { padding: 24px; }
 .more { width: 100%; margin-top: 12px; color: var(--accent); }
 
