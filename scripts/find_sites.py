@@ -6,6 +6,10 @@ For every employer in the candidates file (name + official domain), this opens t
 careers / jobs / employment link (and a few common addresses such as /careers), and records which hiring system the
 careers site uses (Workday, SuccessFactors, Taleo, Oracle, Phenom, iCIMS, ...) with the address where it was found.
 
+A candidate may carry "start": addresses on its official domain to open first (its careers page, when the home page
+does not lead there). Other sites its careers pages link to with a job word are reported as "links", for a person to look
+at: they show which hiring system is used when the finder does not know it.
+
 Trust: a hiring system only counts when the employer's own website links to it (the "found_on" page is always on the
 official domain). The script never searches the web, so look-alike or scam sites can't get in this way.
 
@@ -53,12 +57,17 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("jobvite", r"https?://jobs\.jobvite\.com/" + URL),
     ("peopleadmin", r"https?://[a-z0-9.-]*peopleadmin\.(?:com|ca)" + URL),
     ("recruitee", r"https?://[a-z0-9-]+\.recruitee\.com" + URL),
+    ("avature", r"https?://[a-z0-9-]+\.avature\.net/" + URL),
+    ("eightfold", r"https?://[a-z0-9-]+\.eightfold\.ai/" + URL),
     ("schema_jobposting", r'"@type"\s*:\s*"JobPosting"'),
 ]
 CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work (?:with|for) us|join (?:our|the) team|"
                           r"opportunit|recrut|hiring|vacanc|postings?", re.I)
 COMMON_PATHS = ("/careers", "/jobs", "/employment", "/careers/", "/en/careers", "/about/careers")
 LINK = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", re.I | re.S)
+FRAME = re.compile(r"""<iframe\b[^>]*?src\s*=\s*["']([^"']+)["']""", re.I)
+SOCIAL = re.compile(r"(^|\.)(linkedin|facebook|instagram|twitter|x|youtube|tiktok|google|googletagmanager)\.com$", re.I)
+MAX_LINKS = 10
 
 
 def official(host: str, domain: str) -> bool:
@@ -92,6 +101,20 @@ def career_links(html: str, base: str, domain: str) -> list:
     return ranked
 
 
+def outside_links(html: str, base: str, domain: str) -> list:
+    """Job-looking links and embedded frames that leave the official domain, whatever the site. Only reported."""
+    pairs = LINK.findall(html) + [(src, "") for src in FRAME.findall(html)]
+    out = []
+    for href, text in pairs:
+        url = urljoin(base, href.strip())
+        host = urlsplit(url).hostname or ""
+        if not url.startswith(("https://", "http://")) or not host or official(host, domain) or SOCIAL.search(host):
+            continue
+        if (CAREER_WORDS.search(re.sub(r"<[^>]+>", " ", text)) or CAREER_WORDS.search(url)) and url not in out:
+            out.append(url[:300])
+    return out
+
+
 def detect(html: str, url: str) -> list:
     found = []
     for name, pat in PLATFORMS:
@@ -104,8 +127,9 @@ def detect(html: str, url: str) -> list:
 def find(c: dict) -> dict:
     domain = c["domain"].lower()
     result = {**c, "status": "not_found", "careers_url": None, "platforms": [], "found_on": None, "pages": [],
-              "problems": []}
-    budget = [MAX_REQUESTS]
+              "links": [], "problems": []}
+    starts = [u for u in c.get("start") or [] if official(urlsplit(u).hostname or "", domain)]
+    budget = [MAX_REQUESTS + len(starts)]
 
     def get(url):
         if budget[0] <= 0:
@@ -124,7 +148,7 @@ def find(c: dict) -> dict:
             break
         except FetchError as e:
             result["problems"].append(str(e)[:200])
-    queue = []
+    queue = list(starts)
     if home:
         queue += career_links(home[0], home[1], domain)[:3]
     queue += [f"https://www.{domain}{p}" for p in COMMON_PATHS[:2]]
@@ -143,7 +167,9 @@ def find(c: dict) -> dict:
             result.update(status="found", careers_url=final, found_on=result.get("found_on") or result["pages"][0],
                           platforms=detect(html, final))
             return result
-        plats = [p for p in detect(html, final) if p["platform"] != "schema_jobposting" or True]
+        result["links"] += [u for u in outside_links(html, final, domain) if u not in result["links"]]
+        del result["links"][MAX_LINKS:]
+        plats = detect(html, final)
         if plats:
             result.update(status="found", careers_url=final, found_on=final, platforms=plats)
             ext = [u for u in career_links(html, final, domain) if not official(urlsplit(u).hostname or "", domain)]
@@ -254,7 +280,7 @@ def main(argv=None):
     text = "\n".join(lines) + "\n"
     for r in results:      # one line per employer in the run log too (the log is readable where downloads are not)
         print("FOUND " + json.dumps({k: r[k] for k in ("name", "domain", "kind", "province", "status", "careers_url",
-                                                      "found_on", "platforms")}, ensure_ascii=False), file=sys.stderr)
+                                                      "found_on", "platforms", "links", "problems")}, ensure_ascii=False), file=sys.stderr)
     if a.summary:
         Path(a.summary).write_text(text, encoding="utf-8")
     print(text)
