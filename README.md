@@ -73,6 +73,11 @@ It lists every saved job that is still listed and not closed, from every enabled
 read its full posting; **Open on employer site** goes to the original. A few postings have no text the app can read (pages an
 employer has taken down, for example): those say so and link to the employer site.
 
+Starring a job keeps a full copy of its posting in the visitor's own account (Firestore `applications/{uid}`, beside its
+Tracker stage), so it can still be read on Starred and the Tracker after it closes. The copy is deleted only when the job is
+unstarred or removed from the Tracker. One account holds up to 1 MiB, about 140 full postings; after that new stars keep
+only the details (`keepCopies` in `ui/board.js`).
+
 City of Grande Prairie postings live only in its applicant portal (a JavaScript app), so they are read in a browser.
 **Scrapling goes first** ([Scrapling](https://github.com/D4Vinci/Scrapling), `pipeline/scrapling_fetch.py`): free, no
 monthly limit, running in a browser on GitHub's runner (it installs itself there when needed). **Firecrawl is only the last
