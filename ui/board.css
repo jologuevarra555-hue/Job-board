@@ -567,5 +567,5 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 }
 @media (max-width: 480px) {
   .brand { white-space: nowrap; }
-  :is(#trackerLink, #explore) .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :is(#trackerLink, #explore, #library) .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }

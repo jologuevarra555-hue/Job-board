@@ -1007,6 +1007,18 @@
   $("q").addEventListener("input", e => { clearTimeout(typing); typing = setTimeout(() => { state.q = e.target.value.trim(); state.shown = PAGE; draw(); }, 120); });
   $("sort").addEventListener("change", e => { state.sort = e.target.value; save(); draw(); });
   $("more").addEventListener("click", () => { state.shown += PAGE; draw(); });
-  window.addEventListener("hashchange", route);
+  // Moving between pages: the page changes at once (taps are never held up), then its new content rises softly into
+  // place instead of cutting in. Only opacity and position move, which the browser animates off the main thread.
+  let shown = current();                       // the job on screen before this change (the address has already moved)
+  function navigate() {
+    const was = shown, view = lastView;
+    route();
+    shown = current();
+    if (!state.data || calm.matches || document.hidden || tracking() || (was === shown && view === lastView)) return;
+    const fresh = current() ? $("pane").firstElementChild : $("rows");
+    fresh?.animate([{opacity: 0, transform: "translateY(12px)"}, {opacity: 1, transform: "none"}],
+      {duration: 280, easing: "cubic-bezier(.2, .8, .2, 1)"});
+  }
+  window.addEventListener("hashchange", navigate);
   load();
 })();
