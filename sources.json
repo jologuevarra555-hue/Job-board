@@ -1056,6 +1056,36 @@
       "refresh_hours": 168
     },
     {
+      "id": "western",
+      "company": "Western University",
+      "adapter": "peoplesoft_cg",
+      "url": "https://recruit.uwo.ca/psc/hrprdwebER/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1",
+      "host": "recruit.uwo.ca",
+      "site": "hrprdwebER",
+      "node": "HRMS",
+      "site_id": "1",
+      "official_domain": "uwo.ca",
+      "found_on": "https://recruit.uwo.ca/psc/hrprdwebER/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U",
+      "enabled": true,
+      "default_location": "London, ON",
+      "refresh_hours": 168,
+      "browser_list": true,
+      "list_fields": {
+        "department": "WHR_JO_POST_WRK_WHR_DEPT_DESCR",
+        "category": "WHR_JO_POST_WRK_WHR_EMPL_GROUP"
+      },
+      "job_fields": {
+        "department": "UWO_REQ_INFO_W2_DESCR50",
+        "position_type": "UWO_REQ_INFO_W2_UWO_APPOINT_TYPE",
+        "employment_status": "UWO_REQ_INFO_W2_UWO_EMPSTAT",
+        "union": "UWO_REQ_INFO_W2_UWO_EMPL_GROUP",
+        "salary": [
+          "UWO_REQ_INFO_W2_COMPRATE",
+          "UWO_REQ_INFO_W2_COMPRATE2"
+        ]
+      }
+    },
+    {
       "id": "cochrane",
       "company": "Town of Cochrane",
       "adapter": "dayforce",

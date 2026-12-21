@@ -6,6 +6,7 @@ Rules, the same as for every other reader:
  * robots.txt is checked by the caller before any page is opened here;
  * only the page asked for is opened; images, fonts and media are not downloaded;
  * nothing is typed, submitted or signed in to: a reader may only scroll or press a page's own "next page" button;
+   (scroll_rows: lists that load more rows as you scroll, such as Western University's PeopleSoft list)
  * the browser is closed after each page.
 JF_CHROME (an environment variable) can point at another Chrome or Chromium program; otherwise Playwright's "chrome"
 channel is used. No HTTP happens here except through the browser."""
@@ -38,10 +39,35 @@ def _launch(p):
         return p.chromium.launch()
 
 
-def pages(url: str, *, wait_for: str, next_button: str = None, max_pages: int = 40) -> list:
+SCROLL_JS = """() => {
+  for (const e of document.querySelectorAll('*')) {
+    if (e.scrollHeight > e.clientHeight + 10) e.scrollTop = e.scrollHeight;
+  }
+  window.scrollTo(0, document.body.scrollHeight);
+}"""
+
+
+def _scroll_until_stable(page, rows: str, max_rounds: int = 80, settle_ms: int = 1200):
+    """Scroll the page (and every scrollable box in it) to the bottom until the number of `rows` stops growing."""
+    last, same = -1, 0
+    for _ in range(max_rounds):
+        n = page.locator(rows).count()
+        if n == last:
+            same += 1
+            if same >= 3:
+                return
+        else:
+            last, same = n, 0
+        page.mouse.wheel(0, 20000)
+        page.evaluate(SCROLL_JS)
+        page.wait_for_timeout(settle_ms)
+
+
+def pages(url: str, *, wait_for: str, next_button: str = None, max_pages: int = 40, scroll_rows: str = None) -> list:
     """The page's HTML once `wait_for` (a CSS selector) has appeared, then again after each press of `next_button` (a CSS
-    selector), until that button is gone or disabled or max_pages is reached. Raises FetchError when the browser cannot
-    start or the page does not load."""
+    selector), until that button is gone or disabled or max_pages is reached. With `scroll_rows` (a CSS selector for one
+    row), the page is first scrolled until no more rows load. Raises FetchError when the browser cannot start or the
+    page does not load."""
     if not available():
         raise FetchError(f"{url}: the browser reader is not installed (pip install playwright)")
     from playwright.sync_api import Error as PlaywrightError, sync_playwright
@@ -63,6 +89,8 @@ def pages(url: str, *, wait_for: str, next_button: str = None, max_pages: int = 
                         out.append(page.content())     # an empty list looks like this too: the reader decides
                         break
                     page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                    if scroll_rows:
+                        _scroll_until_stable(page, scroll_rows)
                     html = page.content()
                     if out and html == out[-1]:
                         break

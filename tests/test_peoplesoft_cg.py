@@ -81,6 +81,72 @@ class PeopleSoftCG(unittest.TestCase):
         self.assertEqual(locations.resolve("epsb", "Bannerman", ""), ({"AB": ["Edmonton"]}, False))
         self.assertEqual(locations.resolve("cbe", "Highfield Building", ""), ({"AB": ["Calgary"]}, False))
 
+    def test_year_first_dates(self):
+        self.assertEqual(ps.us_date("2027/01/24"), "2027-01-24")
+        self.assertEqual(ps.us_date("01/24/2027"), "2027-01-24")
+        self.assertIsNone(ps.us_date("Open Until Filled"))
+
+
+WESTERN = {**SRC, "id": "western", "company": "Western University", "host": "recruit.uwo.ca", "site": "hrprdwebER",
+           "node": "HRMS", "official_domain": "uwo.ca", "browser_list": True,
+           "list_fields": {"department": "WHR_JO_POST_WRK_WHR_DEPT_DESCR",
+                           "category": "WHR_JO_POST_WRK_WHR_EMPL_GROUP"},
+           "job_fields": {"position_type": "UWO_TYPE", "salary": ["UWO_LO", "UWO_HI"]}}
+
+
+def wrow(i, jid):
+    return (f'<span id="SCH_JOB_TITLE${i}">Job {jid}</span><span id="HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID${i}">{jid}</span>'
+            f'<span id="WHR_JO_POST_WRK_WHR_DEPT_DESCR${i}">Library</span>'
+            f'<span id="WHR_JO_POST_WRK_WHR_EMPL_GROUP${i}">Non Union</span>'
+            f'<span id="HRS_CLS_DT_DESCR${i}">2027/01/24</span>')
+
+
+class SitesWithTheirOwnFields(unittest.TestCase):
+    """Western University: its own field names, and a list that loads more rows as you scroll (read with the browser)."""
+
+    def run_western(self, render):
+        short = "<html><div>3 jobs found.</div>" + wrow(0, "315418") + "</html>"
+        job = JOB_PAGE.replace("</body>", '<div id="win0divUWO_LOlbl">Hourly Rate</div><span id="UWO_LO">$32.70</span>'
+                                          '<span id="UWO_HI">$42.70</span><span id="UWO_TYPE">Contract</span></body>')
+
+        def get(url, **kw):
+            body = short if "Page=HRS_APP_SCHJOB_FL" in url else (job if "315418" in url else JOB_PAGE)
+            return Fetched(url, url, 200, "text/html", body.encode(), "sha", "2026-12-21T00:00:00+00:00")
+        tmp = tempfile.mkdtemp()
+        r = ps.fetch_source(WESTERN, tmp, fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None, render=render)
+        saved = json.loads((Path(tmp) / "raw" / "western" / "postings.json").read_text())["postings"]
+        return r, {p["source_job_id"]: p for p in saved}
+
+    def test_browser_reads_the_whole_list(self):
+        asked = []
+
+        def render(url, **kw):
+            asked.append((url, kw))
+            return ["<html><div>3 jobs found.</div>" + wrow(0, "315418") + wrow(1, "2") + wrow(2, "3") + "</html>"]
+        r, saved = self.run_western(render)
+        self.assertEqual(set(saved), {"315418", "2", "3"})
+        self.assertEqual(asked[0][0], ps.list_url(WESTERN))
+        self.assertIn("scroll_rows", asked[0][1])
+        s = saved["315418"]["structured"]
+        self.assertEqual(s["category"], "Non Union")
+        rows, _ = ps.parse_listing(wrow(0, "7"), str, WESTERN["list_fields"])
+        self.assertEqual((rows[0]["department"], rows[0]["closing_date"]), ("Library", "2027-01-24"))
+        self.assertEqual(s["position_type"], "Contract")
+        extras = ps._job_extras('<div id="win0divUWO_LOlbl">Hourly Rate</div><span id="UWO_LO">$32.70</span>'
+                                '<span id="UWO_HI">$42.70</span>', WESTERN["job_fields"])
+        self.assertEqual(extras, {"salary_text": "Hourly Rate: $32.70 to $42.70"})
+
+    def test_without_the_browser_the_short_list_is_kept_and_nothing_closed(self):
+        def render(url, **kw):
+            raise FetchError("the browser reader is not installed")
+        r, saved = self.run_western(render)
+        self.assertEqual(set(saved), {"315418"})
+        self.assertIn("1 of the 3", r.message)
+        self.assertIn("browser could not read", r.message)
+
+    def test_western_is_in_london(self):
+        self.assertEqual(locations.LOCAL["western"], "London ON")
+
 
 if __name__ == "__main__":
     unittest.main()

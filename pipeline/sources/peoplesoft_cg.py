@@ -11,7 +11,12 @@ browser keeps (fetch.cookie_session(): in memory for one run, nothing signed in 
    date, when the site shows one), and "28 jobs found." above them;
  * one job: the same address with Page=HRS_APP_JBPST_FL&JobOpeningId=<id>&PostingSeq=1 (2 or 3 for a job posted again), read by
    calgary_peoplesoft.parse_job_page (title, job ID, location, full/part time, posting text).
-sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id". Never requested: the apply,
+sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id". Optional, for sites that name
+their fields differently (Western University, checked 2026-12-21): "list_fields" (list field name -> element id prefix, over
+FIELDS) and "job_fields" (job field -> element id on the job page; "salary": [low id, high id], labelled by the page).
+"browser_list": true reads the list with a real browser (pipeline/browser.py) when the plain page shows only part of it
+(Western shows 50 of its jobs until you scroll); without the browser, the partial list is used and nothing is marked closed.
+Never requested: the apply,
 sign-in, account or search-form actions. robots.txt is honoured. No HTTP happens in the parse functions."""
 import re
 import time
@@ -20,6 +25,7 @@ from datetime import datetime
 from bs4 import BeautifulSoup
 
 from ..fetch import FetchError, cookie_session, fetch as default_fetch, robots_allows as default_robots
+from .. import browser
 from . import calgary_peoplesoft, listed_jobs
 
 PATH = "/psc/{site}/EMPLOYEE/{node}/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL"
@@ -52,18 +58,25 @@ def job_url(source, job_id) -> str:
 
 
 def us_date(s):
-    """'12/18/2026' -> '2026-12-18'. Anything else -> None."""
-    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", _clean(s))
-    if not m:
-        return None
+    """'12/18/2026' or '2026/12/18' -> '2026-12-18'. Anything else -> None."""
+    s = _clean(s)
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+    if m:
+        y, mo, d = m.group(3), m.group(1), m.group(2)
+    else:
+        m = re.fullmatch(r"(\d{4})/(\d{1,2})/(\d{1,2})", s)
+        if not m:
+            return None
+        y, mo, d = m.groups()
     try:
-        return datetime(int(m.group(3)), int(m.group(1)), int(m.group(2))).date().isoformat()
+        return datetime(int(y), int(mo), int(d)).date().isoformat()
     except ValueError:
         return None
 
 
-def parse_listing(html: str, make_url) -> tuple:
+def parse_listing(html: str, make_url, fields=None) -> tuple:
     """([row, ...], stated total). Raises ParseError when the page is not the job list (layout changed, error page)."""
+    fields = {**FIELDS, **(fields or {})}
     soup = BeautifulSoup(html, "html.parser")
     m = re.search(r"\b(\d[\d,]*) jobs? found\b", _clean(soup.get_text(" ")))
     if not m and soup.find(id="HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID$0") is None:
@@ -76,7 +89,7 @@ def parse_listing(html: str, make_url) -> tuple:
         i = el["id"].rsplit("$", 1)[1]
 
         def field(name):
-            e = soup.find(id=f"{FIELDS[name]}${i}")
+            e = soup.find(id=f"{fields[name]}${i}")
             return _clean(e.get_text(" ")) or None if e else None
         jid = field("job_id")
         if not jid or not jid.isdigit() or jid in seen:
@@ -89,8 +102,30 @@ def parse_listing(html: str, make_url) -> tuple:
     return rows, total
 
 
-def read_job(html: str, job_id: str) -> dict:
+def _job_extras(html: str, job_fields: dict) -> dict:
+    """The site's own job-page fields (Western: department, appointment type and status, employee group, pay)."""
+    soup = BeautifulSoup(html, "html.parser")
+
+    def text(i):
+        e = soup.find(id=i)
+        return _clean(e.get_text(" ")) or None if e else None
+    out = {}
+    for key, ids in job_fields.items():
+        if key == "salary":
+            lo, hi = (text(i) for i in ids[:2])
+            label = text(f"win0div{ids[0]}lbl") or "Pay"
+            if lo and hi and lo != hi:
+                out["salary_text"] = f"{label}: {lo} to {hi}"
+            elif lo or hi:
+                out["salary_text"] = f"{label}: {lo or hi}"
+        elif text(ids):
+            out[key] = text(ids)
+    return out
+
+
+def read_job(html: str, job_id: str, job_fields=None) -> dict:
     job = calgary_peoplesoft.parse_job_page(html)
+    job.update(_job_extras(html, job_fields or {}))      # the site's own fields are more exact than the labels
     if job["source_job_id"] != job_id:
         raise ParseError(f"the page is for job {job['source_job_id']}, not {job_id}")
     for k in ("category", "posted_date"):                  # these come from the list
@@ -102,14 +137,15 @@ def read_job(html: str, job_id: str) -> dict:
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None,
-                 delay=1.0):
+                 delay=1.0, render=None):
     from ..run import RunResult      # imported here to avoid a circular import
     if fetch_fn is default_fetch:
         fetch_fn = cookie_session()   # tests pass their own downloader; real runs keep guest cookies for this run only
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     try:
         got = get(list_url(source), expect="html")
-        rows, total = parse_listing(got.body.decode("utf-8", errors="replace"), lambda j: job_url(source, j))
+        make_url, list_fields = (lambda j: job_url(source, j)), source.get("list_fields")
+        rows, total = parse_listing(got.body.decode("utf-8", errors="replace"), make_url, list_fields)
     except FetchError as e:
         kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
@@ -121,6 +157,19 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if len(rows) > MAX_JOBS:
         return RunResult("parse_failed", f"{len(rows)} jobs listed, more than the safety limit of {MAX_JOBS}. "
                                          "Saved postings were kept unchanged.")
+    browser_note = ""
+    if source.get("browser_list") and total is not None and len(rows) < total:
+        # The plain page shows only the first rows; the rest load as a visitor scrolls. robots.txt was checked above
+        # for this same address.
+        render = render or browser.pages
+        try:
+            htmls = render(list_url(source), wait_for='[id^="HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID$"]',
+                           scroll_rows='[id^="HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID$"]')
+            more, _ = parse_listing(htmls[-1], make_url, list_fields)
+            if len(more) > len(rows):
+                rows = more
+        except (FetchError, ParseError, IndexError) as e:
+            browser_note = f" The browser could not read the rest of the list ({e})."
     complete = total is None or len(rows) >= total      # a list shorter than its stated total marks nothing closed
 
     def read(row):
@@ -130,7 +179,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             url = row["url"] if seq == 1 else row["url"].replace("&PostingSeq=1", f"&PostingSeq={seq}")
             page = get(url, expect="html")
             try:
-                job = read_job(page.body.decode("utf-8", errors="replace"), row["job_id"])
+                job = read_job(page.body.decode("utf-8", errors="replace"), row["job_id"], source.get("job_fields"))
             except calgary_peoplesoft.SessionRefused:
                 raise
             except (ParseError, calgary_peoplesoft.ParseError):
@@ -141,6 +190,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 job["application_url"] = url
             return job
 
-    note = "" if complete else f"The list showed {len(rows)} of the {total} jobs it states."
+    note = ("" if complete else f"The list showed {len(rows)} of the {total} jobs it states.") + browser_note
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=complete, limit=limit,
                             parse_errors=(ParseError, calgary_peoplesoft.ParseError), note=note)
