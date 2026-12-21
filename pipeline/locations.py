@@ -30,11 +30,13 @@ LOCAL = {
     "usask": "Saskatoon SK",
     "vancouver": "Vancouver BC", "burnaby": "Burnaby BC", "delta": "Delta BC", "newwestminster": "New Westminster BC",
     "sfu": "Burnaby BC", "oakville": "Oakville ON", "stcatharines": "St. Catharines ON", "burlington": "Burlington ON",
-    "leduc": "Leduc AB", "ecsd": "Edmonton AB", "sait": "Calgary AB",
+    "leduc": "Leduc AB", "ecsd": "Edmonton AB", "sait": "Calgary AB", "richmond": "Richmond BC",
+    "lethbridge": "Lethbridge AB", "aeso": "Calgary AB", "torontomu": "Toronto ON", "rdpolytech": "Red Deer AB",
     "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
 }
 # school boards and cities whose job location is a school, building or community centre in their own city
-BUILDINGS_ONLY = {"epsb", "cbe", "ecsd", "burnaby", "oakville", "delta", "newwestminster", "stcatharines"}
+BUILDINGS_ONLY = {"epsb", "cbe", "ecsd", "burnaby", "oakville", "delta", "newwestminster", "stcatharines",
+                  "richmond", "lethbridge"}
 REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"), "AB"),
             **dict.fromkeys(("halton", "hydroone", "utoronto", "uoguelph"), "ON"),
             "mcgill": "QC", "ubc": "BC", "metrovancouver": "BC"}
