@@ -395,6 +395,19 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 #preferences .btn:not(.primary) { justify-content: flex-start; gap: 12px; }
 #preferences .icon { color: var(--accent); }
 #syncStatus { font-size: 14px; }
+#preferences { max-height: 92dvh; overflow: auto; }
+#preferences section p { font-size: 14px; margin-bottom: 6px; }
+#preferences .btn.danger { justify-content: center; color: #fff; background: #c62828; border-color: #c62828; }
+#preferences .btn.danger:hover { background: #a91f1f; }
+#eraseConfirm { margin-top: 10px; }
+
+/* The privacy page (ui/privacy.html) */
+.legal main { max-width: 68ch; margin: 0 auto; padding: 32px 20px 64px; }
+.legal h1 { font: 500 38px/1.15 fraunces, Georgia, serif; letter-spacing: -.02em; margin: 20px 0 4px; }
+.legal h2 { font-size: 19px; margin: 30px 0 6px; }
+.legal p, .legal ul { margin: 0 0 10px; }
+.legal li { margin-bottom: 6px; }
+.legal .lead { font-size: 18px; margin-top: 18px; }
 
 /* Application tracker: five stages, each with its own ink, tint and dot. */
 .stage-preparing { --st: light-dark(#8a5608, #f6cf86); --st-tint: light-dark(#fcf1dc, #33291a); --st-dot: #d99a2b; }

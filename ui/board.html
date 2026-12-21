@@ -131,6 +131,20 @@
     <p id="syncStatus" role="status"></p>
     <button class="btn primary" id="login" disabled>Sign in with Google</button>
   </section>
+  <section aria-labelledby="privacyTitle">
+    <h3 id="privacyTitle">Your data</h3>
+    <p class="muted">You don’t need an account to browse. If you sign in, we keep only your sign-in details, stars and Tracker. We never sell them or share them with employers.</p>
+    <p><a href="/ui/privacy.html">Read how your privacy is protected</a></p>
+    <div id="dataTools" hidden>
+      <button class="btn" id="erase" aria-expanded="false" aria-controls="eraseConfirm">Delete my data</button>
+      <div id="eraseConfirm" class="notice" hidden>
+        <p>This permanently deletes your stars, saved postings, Tracker and Job Finder account. It can’t be undone.</p>
+        <button class="btn danger" id="eraseYes">Delete everything</button>
+        <button class="btn" id="eraseNo">Keep my data</button>
+      </div>
+    </div>
+    <p id="eraseStatus" role="status"></p>
+  </section>
   <section aria-labelledby="supportTitle">
     <h3 id="supportTitle">Support</h3>
     <a class="btn" href="mailto:easyjobfind.support@gmail.com" title="easyjobfind.support@gmail.com">
