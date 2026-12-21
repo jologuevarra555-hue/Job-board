@@ -33,7 +33,7 @@ LOCAL = {
     "sfu": "Burnaby BC", "oakville": "Oakville ON", "stcatharines": "St. Catharines ON", "burlington": "Burlington ON",
     "leduc": "Leduc AB", "ecsd": "Edmonton AB", "sait": "Calgary AB", "richmond": "Richmond BC",
     "lethbridge": "Lethbridge AB", "aeso": "Calgary AB", "torontomu": "Toronto ON", "rdpolytech": "Red Deer AB",
-    "nanaimo": "Nanaimo BC", "northbay": "North Bay ON", "saanich": "Saanich BC",
+    "nanaimo": "Nanaimo BC", "northbay": "North Bay ON", "saanich": "Saanich BC", "brantford": "Brantford ON",
     "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
 }
 # school boards and cities whose job location is a school, building or community centre in their own city

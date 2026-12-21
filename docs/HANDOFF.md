@@ -72,6 +72,7 @@ what is still open, so a new chat can pick up without the old conversation.
 | Richmond, SAIT, Red Deer Polytechnic | `taleo_business`; `job_board_api` (Lever board "sait": same logo and departments as sait-jobs.multiscreensite.com, which sait.ca links to and which fills its list from Lever); `schema_jobs` (jobs.glowinthecloud.com/rd-polytech) | added 2026-12-21: 16, 15 and 19 jobs |
 | Toronto Metropolitan University, AESO | `peoplesoft_cg` with `browser_list` (the plain page shows 50 of 75 jobs); `workday` (wd3, so "slow") | added 2026-12-21: 75 and 12 jobs (AESO's texts fill in over several runs) |
 | Nanaimo, North Bay, Saanich | `city_pages`: plain web pages, one layout per city in the reader (`"layout"` in sources.json) | added 2026-12-21: 16, 10 and 16 jobs |
+| Brantford | `brantford_json`: the two public data files behind the city's careers pages (the lists, and every posting in full) | 30 jobs; switched off until its trial (2026-12-21) |
 | Lethbridge | `schema_jobs` on careers.lethbridge.ca (Cegid HR; its old Taleo address is gone): sitemap, `text_selector` because the job data holds only the posting's first part, `crawl_delay` 10 as its robots.txt asks | added 2026-12-21: 12 jobs |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
@@ -139,6 +140,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
     U of Alberta (www), U of Calgary, CN. Longueuil and Alberta Blue Cross answer every page with 403.
   - Coquitlam (careers.coquitlam.ca), U of Regina (urcareers.uregina.ca), U of Lethbridge (uleth.peopleadmin.ca):
     robots.txt forbids the job list.
+  - U of Manitoba (viprecprod.ad.umanitoba.ca): every address first posts a browser-check form with a token.
   - St. Albert, Okotoks, Kingston (its Njoyn list on careers.cityofkingston.ca): a robot check. KPMG's robots.txt timed
     out and BC Hydro's list answered HTTP 500: worth one more try later.
   Open:
@@ -147,7 +149,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   - Lululemon (Avature, about 940 jobs worldwide; the country is in each list row), Athabasca University (AcquireTM,
     schema.org job pages; the list's second page is an ASP.NET form post), Waterloo and Camrose (talentpoolbuilder.com, list filled in by script), Prince George, Medicine Hat and
     Yellowknife (prevueaps.ca, list filled in by script), York University (technomedia.com), Windsor and Leduc County
-    (startdate.ca; lists filled in by script), Brantford (public JSON list at int.brantford.ca), Québec City (form page).
+    (startdate.ca; lists filled in by script), Québec City (form page).
   - PDF postings only, a handful of jobs each: Sault Ste. Marie, Cape Breton (CBRM), Charlottetown, Pickering.
 - Enbridge and TC Energy list US jobs too; `applied_facets` (Workday's Country filter) can now limit them to Canada.
 
