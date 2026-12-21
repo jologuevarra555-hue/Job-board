@@ -1,43 +1,5 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://jobs.opg.com/search/
-https://jobs.opg.com/sitemap.xml => /job/
-https://www.oakville.ca/town-hall/careers/
-https://www.lethbridge.ca/council-administration-governance/careers/
-https://sait-jobs.multiscreensite.com/corporate-services
-https://jobs.glowinthecloud.com/rd-polytech/20261217001?l=en
-https://cityofwaterloo.talentpoolbuilder.com/career_pages/lib/js/cp.js
-https://cityofwaterloo.talentpoolbuilder.com/career_pages/lib/js/cp-default-js.php
-https://leduccounty.startdate.ca/robots.txt
-https://leduccounty.startdate.ca/
-https://careers.coquitlam.ca/ => (?i)job|posting|requisition
-https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities.html
-https://www.nanaimo.ca/your-government/careers/job-postings => job-postings/.
-https://stalbert.ca/cosa/careers/opportunities/ => opportunities/.
-https://www.okotoks.ca/your-government/your-town-organization/careers/job-postings => job-postings/.
-https://www.citywindsor.ca/city-hall/employment-opportunities/current-job-postings => current-job-postings/.
-https://www.cityofkingston.ca/careers-and-volunteering/career-opportunities/current-career-opportunities/ => current-career-opportunities/.
-https://www.brantford.ca/your-government/careers/current-opportunities/ => current-opportunities/.
-https://www.brantford.ca/your-government/careers/current-opportunities/full-time-opportunities/ => full-time-opportunities/.
-https://northbay.ca/city-government/careers/ => /current-employment-opportunities/.
-https://www.stonyplain.com/work/careers-with-the-town/
-https://www.macewan.ca/about-macewan/careers/opportunities/index.html
-https://urcareers.uregina.ca/ => /postings/\d
-https://urcareers.uregina.ca/postings/search => /postings/\d
-https://uleth.peopleadmin.ca/postings/search => /postings/\d
-https://umanitoba.ca/careers/careers-0
-https://www.unb.ca/hr/careers/academic.php
-https://www.torontomu.ca/content/ryerson/careers/search-available-career-opportunities.html
-https://hr.cf.torontomu.ca/ams/faculty/
-https://careers.kpmg.ca/professionals/jobs => /job
-https://careers.kpmg.ca/sitemap.xml
-https://recrutement.ville.quebec.qc.ca/default.aspx => (?i)offre|emploi|job
-https://cbrm.ns.ca/about-cbrm/employment/current-opportunities/ => current-opportunities/.
-https://www.bchydro.com/work-with-us/Careers/current-job-opportunities.html
-https://www.saskpower.com/careers/join-our-team/jobs-at-saskpower
-https://www.aeso.ca/aeso/careers/current-opportunities/
-https://www.brampton.ca/en/City-Hall/Employment/
-https://cbc.radio-canada.ca/en/working-with-us/jobs
-https://www.mun.ca/hr/careers/student-and-other-positions/
-https://jobs-ca.technomedia.com/robots.txt
-https://edmonton.taleo.net/careersection/5/jobsearch.ftl
-https://chooserichmond.ca/ => (?i)job|career
+https://sait-jobs.multiscreensite.com/ => lever
+https://www.cityofkingston.ca/careers => njoyn|careers\.cityofkingston
+https://careers.cityofkingston.ca/
+https://www.nanaimo.ca/your-government/careers/job-postings => /job-postings/

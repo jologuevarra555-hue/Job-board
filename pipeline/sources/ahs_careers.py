@@ -23,6 +23,7 @@ from . import listed_jobs
 from .listed_jobs import ParseError
 
 HOST = "careers.albertahealthservices.ca"
+HOSTS = {HOST, "careers.covenanthealth.ca"}     # Covenant Health's careers site is the same platform (2026-12-21)
 JOB_PATH = re.compile(r"^/jobs/([a-z0-9-]+)-(\d{4,})/?$")
 MAX_LIST_PAGES = 250
 
@@ -35,9 +36,9 @@ def job_link(href, base_url):
     url = canonical(absolute(base_url, href))
     s = urlsplit(url)
     m = JOB_PATH.match(s.path)
-    if s.netloc != HOST or not m:
+    if s.netloc not in HOSTS or s.netloc != urlsplit(base_url).netloc or not m:
         return None
-    return f"https://{HOST}{s.path.rstrip('/')}", m.group(2)
+    return f"https://{s.netloc}{s.path.rstrip('/')}", m.group(2)
 
 
 def place(loc: str):
@@ -135,6 +136,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             complete = False       # a later page failed: keep what was read, mark nothing as gone
             break
         sha = sha or page.sha256
+        if n == 1 and page.final_url and page.final_url.rstrip("/") != base:
+            base = page.final_url.rstrip("/")     # Covenant Health: /jobs/search makes a fresh search address each time
         total = total if total is not None else stated
         new = [r for r in got if r["url"] not in seen]
         seen.update(r["url"] for r in new)
