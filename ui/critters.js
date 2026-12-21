@@ -16,32 +16,54 @@
                   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage off */ } } };
 
   // ---------- the drawings ----------
-  const FOX = `
-    <g class="tail"><path d="M18 30C6 32 1 20 6 11c3 9 9 13 17 14Z" fill="#e8722c"/><path d="M6 11c-3 4-3 9-1 12 1-5 2-8 1-12Z" fill="#fff6ea"/></g>
-    <g class="legs back"><rect class="leg a" x="21" y="34" width="4" height="11" rx="2"/><rect class="leg b" x="26" y="34" width="4" height="11" rx="2"/></g>
-    <ellipse cx="31" cy="30" rx="14" ry="9" fill="#f08238"/><ellipse cx="34" cy="33" rx="9" ry="5" fill="#fff0de"/>
-    <g class="legs front"><rect class="leg b" x="36" y="34" width="4" height="11" rx="2"/><rect class="leg a" x="41" y="34" width="4" height="11" rx="2"/></g>
-    <g class="head"><path d="M39 17 41 4l7 9Z" fill="#f08238"/><path d="M41 15l1-7 4 6Z" fill="#5a3324"/>
-      <path d="M45 13 50 2l4 11Z" fill="#e8722c"/><path d="M47 12l3-6 2 6Z" fill="#5a3324"/>
-      <circle cx="46" cy="21" r="9" fill="#f08238"/><path d="M48 19c5 1 9 3 12 6-4 3-8 4-12 3Z" fill="#fff0de"/>
-      <circle cx="60" cy="25" r="1.8" fill="#2b1d16"/><g class="eye"><circle cx="49.5" cy="19" r="1.7" fill="#2b1d16"/><circle cx="50" cy="18.4" r=".55" fill="#fff"/></g>
-      <ellipse cx="47" cy="24" rx="2" ry="1.2" fill="#ff9e8a" opacity=".55"/></g>`;
-  const BEAVER = `
-    <g class="tail"><ellipse cx="9" cy="37" rx="10" ry="4.5" fill="#5a4332" transform="rotate(-18 9 37)"/>
-      <path d="M3 37l12-3M4 40l12-3" stroke="#3e2d21" stroke-width=".8" opacity=".6"/></g>
-    <g class="legs back"><rect class="leg a" x="19" y="36" width="5" height="9" rx="2.5"/><rect class="leg b" x="25" y="36" width="5" height="9" rx="2.5"/></g>
-    <ellipse cx="31" cy="30" rx="15" ry="11" fill="#8b5a35"/><ellipse cx="35" cy="33" rx="9" ry="7" fill="#c08a5c"/>
-    <g class="legs front"><rect class="leg b" x="35" y="36" width="5" height="9" rx="2.5"/><rect class="leg a" x="41" y="36" width="5" height="9" rx="2.5"/></g>
-    <g class="head"><circle cx="40" cy="13.5" r="3" fill="#6b4328"/><circle cx="46" cy="21" r="9.5" fill="#8b5a35"/>
-      <ellipse cx="53" cy="25" rx="5.5" ry="4.2" fill="#c99a6e"/><ellipse cx="57" cy="23" rx="2.2" ry="1.6" fill="#2b1d14"/>
-      <rect x="52.5" y="28" width="3.4" height="3.6" rx=".6" fill="#fffaf0"/><path d="M54.2 28v3.6" stroke="#d9cbb5" stroke-width=".5"/>
-      <g class="eye"><circle cx="49" cy="18.6" r="1.7" fill="#2b1d14"/><circle cx="49.5" cy="18" r=".55" fill="#fff"/></g>
-      <ellipse cx="48" cy="23" rx="1.8" ry="1.1" fill="#ff9e8a" opacity=".45"/></g>`;
+  const FOX = [   // [tag, attributes, children]: drawn with DOM calls, never parsed from text
+    ["g",{"class":"tail"},[["path",{"d":"M18 30C6 32 1 20 6 11c3 9 9 13 17 14Z","fill":"#e8722c"}],
+    ["path",{"d":"M6 11c-3 4-3 9-1 12 1-5 2-8 1-12Z","fill":"#fff6ea"}]]],
+    ["g",{"class":"legs back"},[["rect",{"class":"leg a","x":"21","y":"34","width":"4","height":"11","rx":"2"}],
+    ["rect",{"class":"leg b","x":"26","y":"34","width":"4","height":"11","rx":"2"}]]],
+    ["ellipse",{"cx":"31","cy":"30","rx":"14","ry":"9","fill":"#f08238"}],
+    ["ellipse",{"cx":"34","cy":"33","rx":"9","ry":"5","fill":"#fff0de"}],
+    ["g",{"class":"legs front"},[["rect",{"class":"leg b","x":"36","y":"34","width":"4","height":"11","rx":"2"}],
+    ["rect",{"class":"leg a","x":"41","y":"34","width":"4","height":"11","rx":"2"}]]],
+    ["g",{"class":"head"},[["path",{"d":"M39 17 41 4l7 9Z","fill":"#f08238"}],
+    ["path",{"d":"M41 15l1-7 4 6Z","fill":"#5a3324"}],
+    ["path",{"d":"M45 13 50 2l4 11Z","fill":"#e8722c"}],
+    ["path",{"d":"M47 12l3-6 2 6Z","fill":"#5a3324"}],
+    ["circle",{"cx":"46","cy":"21","r":"9","fill":"#f08238"}],
+    ["path",{"d":"M48 19c5 1 9 3 12 6-4 3-8 4-12 3Z","fill":"#fff0de"}],
+    ["circle",{"cx":"60","cy":"25","r":"1.8","fill":"#2b1d16"}],
+    ["g",{"class":"eye"},[["circle",{"cx":"49.5","cy":"19","r":"1.7","fill":"#2b1d16"}],
+    ["circle",{"cx":"50","cy":"18.4","r":".55","fill":"#fff"}]]],
+    ["ellipse",{"cx":"47","cy":"24","rx":"2","ry":"1.2","fill":"#ff9e8a","opacity":".55"}]]]];
+  const BEAVER = [   // [tag, attributes, children]: drawn with DOM calls, never parsed from text
+    ["g",{"class":"tail"},[["ellipse",{"cx":"9","cy":"37","rx":"10","ry":"4.5","fill":"#5a4332","transform":"rotate(-18 9 37)"}],
+    ["path",{"d":"M3 37l12-3M4 40l12-3","stroke":"#3e2d21","stroke-width":".8","opacity":".6"}]]],
+    ["g",{"class":"legs back"},[["rect",{"class":"leg a","x":"19","y":"36","width":"5","height":"9","rx":"2.5"}],
+    ["rect",{"class":"leg b","x":"25","y":"36","width":"5","height":"9","rx":"2.5"}]]],
+    ["ellipse",{"cx":"31","cy":"30","rx":"15","ry":"11","fill":"#8b5a35"}],
+    ["ellipse",{"cx":"35","cy":"33","rx":"9","ry":"7","fill":"#c08a5c"}],
+    ["g",{"class":"legs front"},[["rect",{"class":"leg b","x":"35","y":"36","width":"5","height":"9","rx":"2.5"}],
+    ["rect",{"class":"leg a","x":"41","y":"36","width":"5","height":"9","rx":"2.5"}]]],
+    ["g",{"class":"head"},[["circle",{"cx":"40","cy":"13.5","r":"3","fill":"#6b4328"}],
+    ["circle",{"cx":"46","cy":"21","r":"9.5","fill":"#8b5a35"}],
+    ["ellipse",{"cx":"53","cy":"25","rx":"5.5","ry":"4.2","fill":"#c99a6e"}],
+    ["ellipse",{"cx":"57","cy":"23","rx":"2.2","ry":"1.6","fill":"#2b1d14"}],
+    ["rect",{"x":"52.5","y":"28","width":"3.4","height":"3.6","rx":".6","fill":"#fffaf0"}],
+    ["path",{"d":"M54.2 28v3.6","stroke":"#d9cbb5","stroke-width":".5"}],
+    ["g",{"class":"eye"},[["circle",{"cx":"49","cy":"18.6","r":"1.7","fill":"#2b1d14"}],
+    ["circle",{"cx":"49.5","cy":"18","r":".55","fill":"#fff"}]]],
+    ["ellipse",{"cx":"48","cy":"23","rx":"1.8","ry":"1.1","fill":"#ff9e8a","opacity":".45"}]]]];
   function drawing(kind) {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 64 48");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = kind === "fox" ? FOX : BEAVER;   // fixed drawings from this file only, no outside text
+    const build = ([tag, attrs, kids = []]) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      for (const k of kids) e.append(build(k));
+      return e;
+    };
+    for (const shape of kind === "fox" ? FOX : BEAVER) svg.append(build(shape));
     return svg;
   }
   const div = (cls, text) => { const d = document.createElement("div"); d.className = cls; if (text) d.textContent = text; return d; };
