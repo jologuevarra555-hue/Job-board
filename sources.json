@@ -26,7 +26,7 @@
       "url": "https://jobpostings.alberta.ca/search/",
       "enabled": true,
       "default_location": "Alberta",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "official_domain": "alberta.ca"
     },
     {
@@ -36,7 +36,7 @@
       "url": "https://www.calgary.ca/careers.html",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "official_domain": "calgary.ca"
     },
     {
@@ -46,7 +46,7 @@
       "url": "https://bissellcentre.org/careers/",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "official_domain": "bissellcentre.org"
     },
     {
@@ -56,7 +56,7 @@
       "url": "https://www.strathcona.ca/council-county/careers/",
       "enabled": true,
       "default_location": "Sherwood Park, AB",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "crawl_delay": 4,
       "official_domain": "strathcona.ca"
     },
@@ -67,7 +67,7 @@
       "url": "https://cityofbeaumont.applytojob.com/apply",
       "enabled": true,
       "default_location": "Beaumont, AB",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "official_domain": "beaumont.ab.ca"
     },
     {
@@ -88,7 +88,7 @@
       "category_id": 764,
       "enabled": true,
       "default_location": "Surrey, BC",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "official_domain": "cfseu.bc.ca"
     },
     {
@@ -98,7 +98,7 @@
       "url": "https://www.assembly.ab.ca/about/careers/current-opportunities",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 24,
+      "refresh_hours": 168,
       "official_domain": "assembly.ab.ca"
     },
     {
@@ -124,7 +124,7 @@
       "site_name": "CAMH",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 72,
+      "refresh_hours": 168,
       "official_domain": "camh.ca"
     },
     {

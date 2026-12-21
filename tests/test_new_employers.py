@@ -209,9 +209,12 @@ class Fetching(unittest.TestCase):
         site = bissell_site(listing=changed)
         run(SOURCES["bissell"], site, self.out, now=at(4))
         self.assertEqual(len(site.asked), 2)                              # the amended job only
+        site = bissell_site(listing=changed)
+        run(SOURCES["bissell"], site, self.out, now=at(100))
+        self.assertEqual(site.asked, [SOURCES["bissell"]["url"]])         # days later, nothing changed: still the list only
         site = bissell_site()
-        run(SOURCES["bissell"], site, self.out, now=at(30))
-        self.assertEqual(len(site.asked), 17)                             # older than refresh_hours: all again
+        run(SOURCES["bissell"], site, self.out, now=at(170))
+        self.assertEqual(len(site.asked), 17)                             # older than refresh_hours (a week): all again
 
     def test_a_job_leaving_the_listing_is_kept_and_marked(self):
         run(SOURCES["bissell"], bissell_site(), self.out)
@@ -226,7 +229,7 @@ class Fetching(unittest.TestCase):
         run(SOURCES["bissell"], bissell_site(), self.out)
         url = "https://bissellcentre.org/career/team-lead-employment-readiness/"
         site = bissell_site(); site.fail.add(url)
-        run(SOURCES["bissell"], site, self.out, now=at(30))
+        run(SOURCES["bissell"], site, self.out, now=at(170))
         p = self.saved()[url]
         self.assertTrue(p["listed_now"])
         self.assertIn("HTTP 500", p["retrieval_error"])

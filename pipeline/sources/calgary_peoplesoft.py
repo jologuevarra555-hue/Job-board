@@ -14,7 +14,7 @@ How it works (checked against the real pages your probe saved on 2026-10-15, see
  * The careers page is the source of truth for "is it listed". A job missing from a careers page that was read and
    understood is marked no longer listed (kept, never deleted). If the page suddenly shows less than half of the jobs
    listed last time, it is not trusted for that: nothing is marked as no longer listed and the run says why.
- * Job pages are downloaded when new, when the saved copy is older than refresh_hours (default 24), when the careers
+ * Job pages are downloaded when new, when the saved copy is older than refresh_hours (default a week, DEFAULT_REFRESH_HOURS), when the careers
    page shows a different closing date (an amendment), or when the last attempt failed.
  * Only the careers page and recruiting.calgary.ca job pages (Page=HRS_APP_JBPST_FL) are requested: never the apply,
    sign-in or account pages."""
@@ -27,7 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
 
-from ..fetch import FetchError, cookie_session, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, cookie_session, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..htmltext import html_to_text
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
 from ..urls import absolute, canonical
@@ -177,7 +177,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     existing = read_json(out_file, default=None) or {}
     old = {p["canonical_url"]: p for p in existing.get("postings", [])}
     listing_url = source["url"]
-    refresh = float(source.get("refresh_hours", 24))
+    refresh = float(source.get("refresh_hours", DEFAULT_REFRESH_HOURS))
     kept_msg = f"Kept {len(old)} existing postings unchanged."
     requests = [0]
 

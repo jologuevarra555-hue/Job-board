@@ -210,7 +210,7 @@ class Workflow(unittest.TestCase):
 
     def test_the_rest_is_unchanged(self):
         import re
-        self.assertRegex(WORKFLOW, r'cron: "\d+ \d+ \* \* \*"')            # runs on a daily schedule (once a day since 2026-12-15)
+        self.assertRegex(WORKFLOW, r'cron: "\d+ (\d+|2-23/3) \* \* \*"')   # daily, or every 3 hours (owner's choice, 2026-12-21)
         self.assertRegex(WORKFLOW, r"timeout-minutes: (1[5-9]|[2-9]\d|1[01]\d|120)\b")    # with a time limit (90 since 2026-12-15)
         for line in ("permissions:\n  contents: write", "cancel-in-progress: false",
                      "run: python -m unittest discover -s tests -t .", "run: python -m pipeline.cli normalize",

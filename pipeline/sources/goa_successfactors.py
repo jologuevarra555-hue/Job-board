@@ -8,7 +8,7 @@ How it works (checked against the real pages your probe saved on 2026-10-14, see
    identical, so neither is used.
  * The listing is the source of truth for "is it listed". It is trusted only when every page was read and the
    number of jobs found equals the total the site announced. Otherwise nothing is marked as no longer listed.
- * Job pages are downloaded when new, or when the saved copy is older than refresh_hours (default 24).
+ * Job pages are downloaded when new, or when the saved copy is older than refresh_hours (default a week, DEFAULT_REFRESH_HOURS).
  * Closing text that is not a date ("Open until suitable candidate found") is kept as text; the closing date
    stays empty, which the filters treat as unknown, never as open.
  * Only /search/ and /job/ pages are requested: never /applybutton/, /talentcommunity/ or /services/."""
@@ -21,7 +21,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
-from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..htmltext import html_to_text
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
 from ..urls import absolute, canonical, same_site
@@ -181,7 +181,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     old = {p["canonical_url"]: p for p in existing.get("postings", [])}
     gone_old, gone = existing.get("gone") or {}, {}
     first_url = source["url"]
-    refresh = float(source.get("refresh_hours", 24))
+    refresh = float(source.get("refresh_hours", DEFAULT_REFRESH_HOURS))
     kept_msg = f"Kept {len(old)} existing postings unchanged."
     requests = [0]
 
