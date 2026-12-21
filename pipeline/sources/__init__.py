@@ -1,6 +1,6 @@
 from . import (ahs_careers, assembly_ab, beaumont_jazzhr, camh_oracle, cfseu_wordpress, gc_jobs, bissell_wordpress, calgary_peoplesoft, edmonton_phenom, goa_successfactors, grandeprairie_listing,
                job_board_api, schema_jobs, strathcona_careers, vpd_civilian, workday, sf_rmk, njoyn, avanti_listing, phenom, peoplesoft_cg, dayforce,
-               peoplesoft_classic)
+               peoplesoft_classic, sf_classic_links)
 
 ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "goa_successfactors": goa_successfactors, "calgary_peoplesoft": calgary_peoplesoft,
@@ -10,4 +10,5 @@ ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "cfseu_wordpress": cfseu_wordpress, "assembly_ab": assembly_ab, "ahs_careers": ahs_careers,
             "camh_oracle": camh_oracle, "gc_jobs": gc_jobs, "workday": workday, "sf_rmk": sf_rmk, "njoyn": njoyn,
             "avanti_listing": avanti_listing, "phenom": phenom, "peoplesoft_cg": peoplesoft_cg, "dayforce": dayforce,
-            "peoplesoft_classic": peoplesoft_classic}
+            "peoplesoft_classic": peoplesoft_classic,
+            "sf_classic_links": sf_classic_links}

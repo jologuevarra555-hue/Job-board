@@ -1114,6 +1114,65 @@
       "refresh_hours": 168
     },
     {
+      "id": "regina",
+      "company": "City of Regina",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.regina.ca",
+      "official_domain": "regina.ca",
+      "found_on": "https://www.regina.ca/about-regina/job-opportunities/",
+      "enabled": true,
+      "default_location": "Regina, SK",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "canadalife",
+      "company": "Canada Life",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.canadalife.com",
+      "official_domain": "canadalife.com",
+      "found_on": "https://www.careers.canadalife.com/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "laurier",
+      "company": "Wilfrid Laurier University",
+      "adapter": "sf_rmk",
+      "url": "https://careers.wlu.ca",
+      "official_domain": "wlu.ca",
+      "found_on": "https://www.wlu.ca/about/working-at-laurier/career-opportunities/index.html",
+      "enabled": true,
+      "default_location": "Waterloo, ON",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "cambridge",
+      "company": "City of Cambridge",
+      "adapter": "sf_classic_links",
+      "url": "https://www.cambridge.ca/jobs",
+      "sf_company": "corporcamb",
+      "official_domain": "cambridge.ca",
+      "found_on": "https://www.cambridge.ca/jobs",
+      "enabled": true,
+      "default_location": "Cambridge, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "peterborough",
+      "company": "City of Peterborough",
+      "adapter": "sf_classic_links",
+      "url": "https://www.peterborough.ca/council-city-hall/careers/",
+      "sf_company": "thecorpo01",
+      "official_domain": "peterborough.ca",
+      "found_on": "https://www.peterborough.ca/council-city-hall/careers/",
+      "enabled": true,
+      "default_location": "Peterborough, ON",
+      "refresh_hours": 168
+    },
+    {
       "id": "cochrane",
       "company": "Town of Cochrane",
       "adapter": "dayforce",
