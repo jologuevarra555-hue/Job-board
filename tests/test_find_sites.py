@@ -54,6 +54,12 @@ class FindSites(unittest.TestCase):
         self.assertEqual(r["platforms"][0]["platform"], "workday")
         self.assertEqual(r["links"], ["https://x.wd3.myworkdayjobs.com/en-US/Site"])
 
+    def test_dump_follows_only_matching_links_on_the_same_site(self):
+        html = ('<a href="/view?rid=1&amp;x=2">A</a><a href="/about">B</a><a href="https://other.example/view?rid=9">C</a>'
+                '<a href="/view?rid=2">D</a><a href="/view?rid=3">E</a>')
+        self.assertEqual(fs.follow_links(html, "https://jobs.example/list", "rid="),
+                         ["https://jobs.example/view?rid=1&x=2", "https://jobs.example/view?rid=2"])
+
     def test_detect(self):
         names = lambda html, url="https://x.ca/": [p["platform"] for p in fs.detect(html, url)]
         self.assertEqual(names("", "https://ucalgary.wd3.myworkdayjobs.com/careers"), ["workday"])

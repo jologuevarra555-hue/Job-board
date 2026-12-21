@@ -70,6 +70,14 @@ def _post_direct(url, payload, *, timeout, retries, backoff) -> Fetched:
     raise FetchError(f"{url}: gave up")  # pragma: no cover
 
 
+def page_base(source) -> str:
+    """Where visitors open the jobs. Some employers use Workday's shared address instead of one of their own:
+    https://wd10.myworkdaysite.com/recruiting/<tenant>/<site> (Burlington, Leduc); the job data's address is the same."""
+    if source["host"].endswith(".myworkdaysite.com"):
+        return f"https://{source['host']}/recruiting/{source['tenant']}/{source['site']}"
+    return f"https://{source['host']}/{source['site']}"
+
+
 def _s(v):
     v = " ".join(str(v).split()) if v not in (None, "") else ""
     return v or None
@@ -147,7 +155,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                  limit=None, delay=1.0, post_fn=post_json, clock=time.monotonic, now=time.time):
     from ..run import RunResult
     base = api_base(source)
-    page_url = lambda path: f"https://{source['host']}/{source['site']}{path}"   # noqa: E731
+    page_url = lambda path: page_base(source) + path   # noqa: E731
     delay = max(delay, float(source.get("crawl_delay", 2)))      # Workday is shared by many employers: go gently
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay)
     try:

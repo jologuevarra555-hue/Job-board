@@ -16,6 +16,7 @@ official domain). The script never searches the web, so look-alike or scam sites
 Polite: the honest robot name, robots.txt honoured, at most MAX_REQUESTS pages per employer, 12 employers at a time.
 Nothing is saved but the report."""
 import argparse
+import html as htmllib
 import json
 import re
 import sys
@@ -82,7 +83,7 @@ def career_links(html: str, base: str, domain: str) -> list:
         text = re.sub(r"<[^>]+>", " ", text)
         if not (CAREER_WORDS.search(text) or CAREER_WORDS.search(href)):
             continue
-        url = urljoin(base, href.strip())
+        url = urljoin(base, htmllib.unescape(href.strip()))
         if not url.startswith("https://") and not url.startswith("http://"):
             continue
         host = urlsplit(url).hostname or ""
@@ -106,7 +107,7 @@ def outside_links(html: str, base: str, domain: str) -> list:
     pairs = LINK.findall(html) + [(src, "") for src in FRAME.findall(html)]
     out = []
     for href, text in pairs:
-        url = urljoin(base, href.strip())
+        url = urljoin(base, htmllib.unescape(href.strip()))
         host = urlsplit(url).hostname or ""
         if not url.startswith(("https://", "http://")) or not host or official(host, domain) or SOCIAL.search(host):
             continue
@@ -228,12 +229,30 @@ def trial(ids) -> int:
     return 0
 
 
+def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:
+    """The first links (or sitemap addresses) on a page, on the same site only, whose address matches the pattern."""
+    out = []
+    for raw in re.findall(r"""href\s*=\s*["']([^"'#]+)["']|<loc>\s*([^<]+?)\s*</loc>""", text, re.I):
+        url = urljoin(base, htmllib.unescape(raw[0] or raw[1]).strip())
+        if urlsplit(url).hostname == urlsplit(base).hostname and re.search(pattern, url) and url not in out and url != base:
+            out.append(url)
+    return out[:most]
+
+
 def dump_pages(listfile: Path):
     """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
-    written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. Run with only = dump."""
+    written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. "<address> => <pattern>" also reads the
+    first two links on that page (same site) whose address matches the pattern: a job list and two of its jobs in one run.
+    Run with only = dump."""
     import base64
     import gzip
-    for url in [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]:
+    queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
+    done = set()
+    while queue:
+        url, _, pattern = (x.strip() for x in queue.pop(0).partition(" => "))
+        if url in done:
+            continue
+        done.add(url)
         try:
             if not robots_allows(url):
                 print(f"DUMP-SKIP {url} robots.txt does not allow it", file=sys.stderr)
@@ -247,6 +266,8 @@ def dump_pages(listfile: Path):
         for i in range(0, len(blob), 4000):
             print("DUMP " + blob[i:i + 4000], file=sys.stderr)
         print("DUMP-END", file=sys.stderr)
+        if pattern:
+            queue[:0] = follow_links(page.body.decode("utf-8", errors="replace"), page.final_url or url, pattern)
     return 0
 
 
