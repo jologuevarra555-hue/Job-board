@@ -770,8 +770,8 @@
     await done;
     return true;
   }
-  async function carry(c, from, to, label, rel) {   // pick it up, carry it over, throw it in
-    if (!await c.go(spot(from, rel))) return;
+  async function carry(c, from, to, label, rel) {   // pick it up (where it stands, without `from`), carry it over, throw it in
+    if (from && !await c.go(spot(from, rel))) return;
     await c.act("pick", 280);
     c.hold(label);
     c.wag(.6);
@@ -807,6 +807,7 @@
       return fox.do(() => wide ? carry(fox, row, pane, label, r) : tap(fox, () => document.querySelector(".reading .post h2")));
     }
     if (t.matches(".go")) {
+      if (performance.now() - moveAsked < 400) return;     // the board asked for this one (below)
       const stage = (t.dataset.f || "").split("|").pop();
       const tab = document.querySelector(`.tk-tabs .stage-${CSS.escape(stage)}`);
       const label = t.closest(".tk-card")?.querySelector(".t")?.textContent?.trim() || "Job";
@@ -816,53 +817,71 @@
     if (t.matches("input[type=search], input[type=text]")) return;          // typing is handled below
     fox.do(() => tap(fox, t, rel(t)));
   }
-  // A star the visitor taps (the board's "jobstar"): the beaver hurries over and presses it, and the star turns on (or
-  // off) under its paw; a star turned on is then hauled up to Starred. The board holds the star's look meanwhile, for
-  // as long as `wait` says; if the beaver does not take the job, the star changes at once.
+  // A tap the visitor makes that waits for a paw (a star, a job card, a step on the Tracker): the board asks, holding
+  // the change, and sets nothing if no helper comes (they are off, still, or the thing is off screen), so it happens at
+  // once. Otherwise the helper drops whatever it is doing, bounds over in one quick leap (shorter the closer it is) and
+  // presses it, and `ask.show` makes the change under its paw; then `after` runs. The board never waits longer than
+  // `wait`.
+  function press(c, ask, target, rel, after) {
+    ask.wait = 1300;
+    c.do(async () => {
+      const at = spot(target, rel)(), far = at ? Math.hypot(at.x - c.x, at.y - c.y) : 0;
+      const how = { reach: 4000, quick: clamp(.34 + far / 2600, .34, .6) };
+      if (!await tap(c, target, rel, () => ask.show(element(target)), how)) return ask.show();
+      await after?.();
+    }, true);
+  }
+  const ready = el => helpersOn() && !booting && !still.matches && visible(el);
+
+  // A star (the board's "jobstar"): the beaver presses it, the star turns on (or off) under its paw, and a job starred
+  // is hauled up to Starred. The list may be redrawn meanwhile, so the star is found again by its job key.
   let starAsked = 0;
   document.addEventListener("jobstar", e => {
-    const ask = e.detail, key = ask.key, label = "★ " + ask.title;
+    const ask = e.detail, key = ask.key;
     starAsked = performance.now();
-    if (ask.cancel) return;                  // tapped again before the paw came down: the trip under way just ends in a pat
-    if (!helpersOn() || booting || still.matches || !visible(ask.button)) return;
-    // the list may be redrawn meanwhile, so the button is found again by its job key: the one on screen
+    if (ask.cancel || !ready(ask.button)) return;   // a second tap before the paw came down: the trip ends in a pat
     const live = () => (ask.button.isConnected && ask.button.getClientRects().length ? ask.button : null)
       || [...document.querySelectorAll(".star")].find(b => b.dataset.key === key && b.getClientRects().length);
-    const library = document.getElementById("library");
-    if (beaver.pending) {                    // busy with another errand: the star changes now, the beaver catches up
-      return beaver.do(() => ask.on ? carry(beaver, live, library, label) : tap(beaver, live));
-    }
-    ask.wait = 1300;
-    beaver.do(async () => {
-      // one quick bound from wherever it is, straight onto the star: the flight is shorter the closer the star
-      const r = live()?.getBoundingClientRect(), far = r ? Math.hypot(r.left - beaver.x, floorTop() - r.top - beaver.y) : 0;
-      const how = { reach: 4000, quick: clamp(.34 + far / 2600, .34, .6) };
-      if (!await tap(beaver, live, null, () => ask.show(live()), how)) return ask.show();
-      if (ask.on && ask.isOn()) await carry(beaver, live, library, label);
+    press(beaver, ask, live, null, async () => {
+      if (ask.on && ask.isOn()) await carry(beaver, live, document.getElementById("library"), "★ " + ask.title);
     });
   });
 
-  // A job the visitor opens (the board's "jobopen"): the fox drops whatever it is doing, bounds onto the job's card
-  // where it was tapped and presses it, and the posting opens under its paw; then it hops onto the opened posting's
-  // title. The board holds the card meanwhile, for as long as `wait` says; if the fox does not take it, it opens at once.
+  // A job opened (the board's "jobopen"): the fox presses its card where it was tapped, the posting opens under its
+  // paw, and the fox hops onto the posting's title.
   let openAsked = 0;
   document.addEventListener("jobopen", e => {
     const ask = e.detail, href = ask.link.getAttribute("href"), r0 = visible(ask.link);
     openAsked = performance.now();
-    if (!helpersOn() || booting || still.matches || !r0) return;
+    if (!ready(ask.link)) return;
     const row = () => (ask.link.isConnected && ask.link.getClientRects().length ? ask.link : null)
       || [...document.querySelectorAll("a.row")].find(a => a.getAttribute("href") === href && a.getClientRects().length);
-    const rel = ask.at ? ask.at - r0.left : null;
-    const title = () => [...document.querySelectorAll(".post h2")].find(h => visible(h));
-    ask.wait = 1300;
-    fox.do(async () => {
-      const r = row()?.getBoundingClientRect(), x = r ? r.left + (rel ?? 44) : fox.x;
-      const far = r ? Math.hypot(x - fox.x, floorTop() - r.top - fox.y) : 0;
-      const how = { reach: 4000, quick: clamp(.34 + far / 2600, .34, .6) };
-      if (!await tap(fox, row, rel, () => ask.show(), how)) return ask.show();
+    press(fox, ask, row, ask.at ? ask.at - r0.left : null, async () => {
       await wait(160);                       // the posting rises into place
-      await tap(fox, title);
-    }, true);
+      await tap(fox, () => [...document.querySelectorAll(".post h2")].find(h => visible(h)));
+    });
+  });
+
+  // A step on the Tracker (the board's "jobmove": applied, an interview, an outcome): the beaver presses the button,
+  // the card glides to its new stage under its paw, and the beaver picks the job up and hauls it into that stage's tab;
+  // with the tabs scrolled away, after the card to its new place; if the card stayed put, it gives a little cheer.
+  let moveAsked = 0;
+  document.addEventListener("jobmove", e => {
+    const ask = e.detail;
+    moveAsked = performance.now();
+    if (!ready(ask.button)) return;
+    const live = () => ask.button.isConnected ? ask.button : document.querySelector(`[data-f="${CSS.escape(ask.f)}"]`);
+    const tab = () => document.querySelector(`.tk-tabs .stage-${CSS.escape(ask.stage)}`);   // redrawn with the board
+    // on screen and clear of the sticky header (where a tab can be tucked away)
+    const shows = el => { const r = visible(el); return r && r.bottom > headBottom() + 8 ? r : null; };
+    const card = () => document.getElementById(ask.card), top = r => r ? r.top + scrollY : null, was = top(shows(card()));
+    press(beaver, ask, live, null, async () => {
+      await wait(140);                       // the card is on its way to its new place
+      const now = top(shows(card()));
+      const to = shows(tab()) ? tab : now != null && was != null && Math.abs(now - was) > 30 ? card : null;
+      if (to) await carry(beaver, null, to, ask.title);
+      else await beaver.act("cheer", 560);
+    });
   });
 
   let typingT;

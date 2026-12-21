@@ -533,7 +533,7 @@
     const live = new Map(state.data.jobs.map(j => [j.key, j]));
     const keys = new Set([...stars, ...Object.keys(stages || {})]);
     return [...keys].map(key => {
-      const saved = (stages || {})[key];
+      const saved = steps.has(key) ? steps.get(key).saved : (stages || {})[key];
       const job = live.get(key);
       if (!job && !saved) return null;
       const stage = STAGES.some(s => s.id === saved?.stage) ? saved.stage : "preparing";
@@ -549,6 +549,33 @@
     }).filter(Boolean).sort((a, b) => STEP[a.stage] - STEP[b.stage] || (a.stage === "rejected") - (b.stage === "rejected") ||
       (b.updated || "").localeCompare(a.updated || "") || (a.closing || "9999").localeCompare(b.closing || "9999") ||
       a.title.localeCompare(b.title));
+  }
+
+  // A step on the Tracker (the buttons under a card: applied, an interview, an outcome) waits for the beaver, as a star
+  // does: it is saved at once, but the card keeps showing what it was, its button glowing softly, while the board asks
+  // (event "jobmove") and the beaver bounds over; as its paw comes down the card glides to its new stage. If no helper
+  // takes it (they are off, still, or the button is off screen) the card moves at once, and it never waits longer than
+  // the helper said it would need. A second tap moves it now.
+  const steps = new Map();                        // job key -> {saved: the entry the card shows meanwhile, by: the tap}
+  function step(e, item, changes, f) {
+    const now = steps.get(item.key)?.by;
+    now?.show();
+    if (now?.f === f) return;
+    const ask = {button: e.currentTarget, key: item.key, f, stage: changes.stage, title: item.title, card: viewNames.get(item.key), wait: 0};
+    document.dispatchEvent(new CustomEvent("jobmove", {detail: ask}));
+    if (ask.wait) {
+      ask.show = () => {                          // the paw is down (or the helper is not coming after all)
+        if (steps.get(item.key)?.by !== ask) return;
+        steps.delete(item.key);
+        deciding = null;
+        movedKey = item.key;
+        redraw();
+      };
+      steps.set(item.key, {saved: stages?.[item.key], by: ask});
+      setTimeout(ask.show, ask.wait);
+    } else deciding = null;
+    record(item, changes);
+    if (ask.wait) draw();                         // the button glows
   }
 
   // Saves the whole entry for one job: its stage, its dates, and a snapshot of the posting.
@@ -616,8 +643,9 @@
     }
 
     // The one obvious next step for each stage.
-    const go = (label, changes, primary, key) => el("button", {class: primary ? "go primary" : "go", "data-f": f(key),
-      disabled: !editable, onclick: () => { deciding = null; record(item, changes); }},
+    const go = (label, changes, primary, key) => el("button", {"data-f": f(key), disabled: !editable,
+      class: (primary ? "go primary" : "go") + (steps.get(item.key)?.by.f === f(key) ? " go-waiting" : ""),
+      onclick: e => step(e, item, changes, f(key))},
       label, primary ? icon("arrow") : null);
     const today = todayIso();
     let actions;
@@ -806,7 +834,7 @@
   // A card that changes stage glides to its new place (where the browser supports view transitions and motion is welcome).
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   function redraw() {
-    const glide = movedKey && tracking() && document.startViewTransition && !calm.matches;
+    const glide = movedKey && !steps.has(movedKey) && tracking() && document.startViewTransition && !calm.matches;
     movedKey = null;
     if (glide) document.startViewTransition(() => draw());
     else draw();
