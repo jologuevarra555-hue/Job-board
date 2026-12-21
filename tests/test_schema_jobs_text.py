@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import Fetched
+from pipeline.normalize import build_job
 from pipeline.sources import schema_jobs
 
 JOB = (Path(__file__).parent / "fixtures" / "schema_jobs_lethbridge_job.html").read_text(encoding="utf-8")
@@ -24,6 +25,19 @@ class SchemaJobsText(unittest.TestCase):
 
     def test_a_selector_that_finds_nothing_keeps_the_job_data(self):
         self.assertEqual(schema_jobs.parse_job_page(JOB, ".gone")["text"], schema_jobs.parse_job_page(JOB)["text"])
+
+    def test_a_blank_employment_type_is_not_given(self):
+        blank = JOB.replace('"employmentType":', '"employmentType": [""], "was":').replace('"employmentType" :', '"employmentType": [""], "was":')
+        self.assertNotEqual(blank, JOB)
+        self.assertIsNone(schema_jobs.parse_job_page(blank)["employment_status"])
+
+    def test_saved_blank_fields_do_not_reject_the_job(self):      # Red Deer Polytechnic, 2026-12-21: 19 jobs rejected
+        job = build_job({"canonical_url": "https://example.ca/1", "posting_url": "https://example.ca/1", "title": "Librarian",
+                         "company": "X", "listing_url": "https://example.ca/", "document_text": "Text of the job.",
+                         "first_seen": "2026-12-21T23:00:00+00:00", "last_seen": "2026-12-21T23:00:00+00:00", "listed_now": True,
+                         "structured": {"employment_status": "", "location": "Red Deer"}},
+                        {"id": "x", "company": "X", "url": "https://example.ca/"}, {})
+        self.assertIsNone(job["employment_status"])
 
     def test_crawl_delay_is_kept(self):
         waits = []

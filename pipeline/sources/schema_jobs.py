@@ -199,7 +199,7 @@ def parse_job_page(page_html: str, text_selector: "str | None" = None) -> dict:
         "source_job_id": _s(ident.get("value") if isinstance(ident, dict) else ident),
         "title": _s(j.get("title")),
         "category": _s(j.get("occupationalCategory") if isinstance(j.get("occupationalCategory"), str) else None),
-        "employment_status": ", ".join(str(e).replace("_", " ").title() for e in emp) if isinstance(emp, list)
+        "employment_status": (", ".join(str(e).replace("_", " ").title() for e in emp if _s(e)) or None) if isinstance(emp, list)
         else (_s(emp).replace("_", " ").title() if _s(emp) else None),
         "department": _s(org.get("department")) if isinstance(org, dict) and org.get("department") else None,
         "classification": None,
