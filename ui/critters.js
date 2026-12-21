@@ -157,7 +157,7 @@
       this.lying = new Spring(0, 40, 1);
       this.springs = [this.turn, this.crouch, this.stretch, this.pitch, this.head, this.tail, this.lag, this.lying, ...this.legs];
       this.k = 1; this.hw = 32; this.memo = new Map();
-      this.queue = Promise.resolve(); this.pending = 0; this.token = 0; this.scene = false; this.asleep = false;
+      this.queue = Promise.resolve(); this.pending = 0; this.token = 0; this.hurry = false; this.scene = false; this.asleep = false;
     }
     size() { const w = this.el.offsetWidth || 64; this.hw = w / 2; this.k = w / 64; }
     free() { return !this.pending && !this.scene && !this.goal && !this.pose && !this.asleep && this.ground && !this.perch && !this.prep; }
@@ -176,6 +176,7 @@
     // Head for a place; resolves true on arrival, false if it went away or another errand took over.
     go(at, o = {}) {
       this.arrive(false);
+      if (this.hurry) return Promise.resolve(false);       // dropped for something more pressing (see do)
       return new Promise(resolve => {
         this.goal = { at, resolve, pace: o.speed || "errand", lift: o.lift, reach: o.reach, quick: o.quick,
                       jump: o.lift != null, lost: 0 };
@@ -186,6 +187,7 @@
     // A short movement of the body (a paw, a nod, a play bow…); resolves when it ends.
     act(name, ms) {
       this.endPose(false);
+      if (this.hurry) return Promise.resolve(false);
       return new Promise(resolve => {
         this.pose = { name, t0: performance.now(), dur: still.matches ? 1 : ms, resolve, done: false };
         if (name === "cheer" || name === "startle") this.hop((name === "cheer" ? 28 : 20) * this.k);
@@ -449,15 +451,18 @@
       ripple(r.left + r.width / 2, r.top + r.height / 2);
       bump(target);
     }
-    // errands from the visitor run one after another; if clicks come faster than it can run, extra ones are skipped
-    do(task) {
-      if (this.pending > 1) return;
+    // errands from the visitor run one after another; if clicks come faster than it can run, extra ones are skipped.
+    // An `urgent` one (the visitor is waiting on it) is never skipped: whatever it is doing is cut short, every step
+    // still to come of earlier errands ends at once, and it starts as soon as they have.
+    do(task, urgent) {
+      if (this.pending > 1 && !urgent) return;
       this.pending++;
       this.token++; this.scene = false;
+      if (urgent) { this.hurry = true; this.arrive(false); this.endPose(false); }
       clearTimeout(this.homeT);
       if (this.asleep) wakeAll();
       crew.start();
-      this.queue = this.queue.then(() => crew.can() ? task() : null).catch(() => {})
+      this.queue = this.queue.then(() => { if (urgent) this.hurry = false; return crew.can() ? task() : null; }).catch(() => {})
         .finally(() => { this.pending--; this.homeSoon(); });
     }
     // back down to the bottom of the screen, near its friend, once nothing else is asked of it
@@ -742,12 +747,13 @@
     layer.append(d);
     setTimeout(() => d.remove(), 650);
   }
-  function bump(target) {
+  function bump(target) {                  // a little button bounces; something big (a job card) gives under the paw
     if (!target || still.matches) return;
-    target.classList.remove("critter-bump");
+    const how = target.offsetWidth > 160 || target.offsetHeight > 60 ? "critter-press" : "critter-bump";
+    target.classList.remove("critter-bump", "critter-press");
     void target.offsetWidth;
-    target.classList.add("critter-bump");
-    setTimeout(() => target.classList.remove("critter-bump"), 700);
+    target.classList.add(how);
+    setTimeout(() => target.classList.remove(how), 700);
   }
   const visible = el => { if (!el || !el.isConnected) return null; const r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight ? r : null; };
 
@@ -791,6 +797,7 @@
       return beaver.do(() => tap(beaver, t));            // signed out: the sign-in comes up, the beaver pats the star
     }
     if (t.matches("a.row")) {
+      if (performance.now() - openAsked < 400) return;     // the board asked for this one (below)
       const pane = document.getElementById("pane");
       const wide = innerWidth > 859 && pane && getComputedStyle(pane).display !== "none";
       const label = titleNear(t.querySelector(".t") || t), r = rel(t), href = t.getAttribute("href");
@@ -833,6 +840,29 @@
       if (!await tap(beaver, live, null, () => ask.show(live()), how)) return ask.show();
       if (ask.on && ask.isOn()) await carry(beaver, live, library, label);
     });
+  });
+
+  // A job the visitor opens (the board's "jobopen"): the fox drops whatever it is doing, bounds onto the job's card
+  // where it was tapped and presses it, and the posting opens under its paw; then it hops onto the opened posting's
+  // title. The board holds the card meanwhile, for as long as `wait` says; if the fox does not take it, it opens at once.
+  let openAsked = 0;
+  document.addEventListener("jobopen", e => {
+    const ask = e.detail, href = ask.link.getAttribute("href"), r0 = visible(ask.link);
+    openAsked = performance.now();
+    if (!helpersOn() || booting || still.matches || !r0) return;
+    const row = () => (ask.link.isConnected && ask.link.getClientRects().length ? ask.link : null)
+      || [...document.querySelectorAll("a.row")].find(a => a.getAttribute("href") === href && a.getClientRects().length);
+    const rel = ask.at ? ask.at - r0.left : null;
+    const title = () => [...document.querySelectorAll(".post h2")].find(h => visible(h));
+    ask.wait = 1300;
+    fox.do(async () => {
+      const r = row()?.getBoundingClientRect(), x = r ? r.left + (rel ?? 44) : fox.x;
+      const far = r ? Math.hypot(x - fox.x, floorTop() - r.top - fox.y) : 0;
+      const how = { reach: 4000, quick: clamp(.34 + far / 2600, .34, .6) };
+      if (!await tap(fox, row, rel, () => ask.show(), how)) return ask.show();
+      await wait(160);                       // the posting rises into place
+      await tap(fox, title);
+    }, true);
   });
 
   let typingT;
