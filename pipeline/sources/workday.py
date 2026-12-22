@@ -17,7 +17,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from ..abroad import abroad
+from ..abroad import abroad, names_canada
 from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
 from ..htmltext import html_to_text
 from . import listed_jobs
@@ -239,7 +239,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             complete = False
             break
         far = sum(abroad(r["location"]) for r in page) if facets and not rows else 0
-        if far and far > len(page) / 2:
+        here = sum(names_canada(r["location"]) for r in page) if far else 0
+        if far > len(page) / 2 or (far >= 3 and far > here):         # Invesco, Expedia: places like "Dublin, Leinster" are not known as abroad
             return RunResult("parse_failed", f"The site did not apply the filter {facets}: {far} of the first {len(page)} jobs "
                                              "are outside Canada. Saved postings were kept unchanged.")
         sha = sha or got.sha256

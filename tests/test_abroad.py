@@ -73,14 +73,14 @@ class FilterTest(unittest.TestCase):
     SOURCE = {"id": "x", "company": "X", "adapter": "workday", "url": "https://x.wd1.myworkdayjobs.com/s", "host": "x.wd1.myworkdayjobs.com",
               "tenant": "x", "site": "s", "applied_facets": {"locationCountry": [CANADA]}}
 
-    def run_with(self, unknown_name, box="Location_Country"):
+    def run_with(self, unknown_name, box="Location_Country", listed=("Shanghai, China Mainland", "Beaverton, Oregon", "Toronto, Canada")):
         asked = []
         facets = [{"facetParameter": "locationMainGroup", "values": [{"facetParameter": box, "values": [
             {"descriptor": "Canada", "id": CANADA, "count": 1}, {"descriptor": "China", "id": "b" * 32, "count": 2}]}]}]
 
         def post(url, payload, **kw):
             asked.append(payload["appliedFacets"])
-            places = ["Shanghai, China Mainland", "Beaverton, Oregon", "Toronto, Canada"]
+            places = list(listed)
             if payload["appliedFacets"] and list(payload["appliedFacets"]) != ["Location_Country"]:
                 if unknown_name == 400:
                     raise FetchError("HTTP 400", status=400)
@@ -108,6 +108,12 @@ class FilterTest(unittest.TestCase):
         res, _ = self.run_with("every job", box="locationCountry")
         self.assertEqual(res.status, "parse_failed")
         self.assertIn("outside Canada", res.message)
+
+    def test_also_when_most_of_its_places_are_not_known(self):              # Invesco and Expedia, 2026-12-22: 114 jobs worldwide
+        worldwide = ("Downers Grove, Illinois", "Beaverton, Oregon", "Shanghai, China", "Dublin, Leinster", "Henley-on-Thames, Oxfordshire",
+                     "Tower 7", "2 Locations", "Building K", "Toronto, Canada")
+        res, _ = self.run_with("every job", box="locationCountry", listed=worldwide)
+        self.assertEqual(res.status, "parse_failed")
 
 
 if __name__ == "__main__":

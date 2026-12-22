@@ -111,8 +111,20 @@ without a note waits for its trial.
 - **Fourth list, refused (HTTP 403 or 429, robots.txt, or no secure connection; 2026-12-22):** Birks, Rivian, Dentons, Velan, Burnbrae, AutoCanada, Mitel, TTEC, Golf Town, SoftMoc,
   Associated Engineering, New Gold, Saint-Gobain, Louis Dreyfus, Stikeman Elliott, Gildan, Athabasca Oil, Visions, Gartner, Flex-N-Gate, Lee Valley.
 - **Fourth list, address wrong or gone (HTTP 404), to look up again:** Domino's, Kia, Peyto, BMW, Constellation Software, Franklin Templeton.
-- **Fourth list, careers page without a known hiring system (sample pages: `discover/dump_private8.txt`):** Vanguard, Couche-Tard (Circle K), Lindt, The Keg, Flight Centre, Ipsos, EQ3,
+- **Fourth list, careers page without a known hiring system (sample pages: `discover/dump_private8.txt` to `dump_private10.txt`; Home Trust shows a robot check, so it is left alone):** Vanguard, Couche-Tard (Circle K), Lindt, The Keg, Flight Centre, Ipsos, EQ3,
   Baker Tilly, Baytex, Novelis, Pan American Silver, Memory Express, CIMA+, JELD-WEN, Dapper Labs, Subaru; not sampled yet: Home Trust, Trican, Dilawri, ecobee, Benjamin Moore,
   Wonderbrands, Birchcliff, Chapman's, Champion Iron, Zoom, Medline, HubSpot, Browns Shoes, White Spot, BBA, Norda Stelo, Sollio, Bee-Clean, Leclerc, La Vie en Rose, St-Hubert.
+- **Two employers on one hiring site:** jobs.exxonmobil.com also lists Imperial's 22 jobs, so they were on the board twice for an hour (2026-12-22). A job address saved for two
+  employers is now shown once (`once_each` in `pipeline/normalize.py`). Before adding an employer, check whether another entry already reads the same site.
+- **Fifth list, refused (HTTP 403, 429 or 400, robots.txt, or no secure connection; 2026-12-22):** Altitude Sports, EPAM, Fortinet, Global Payments, Epiroc, Henkel, GUESS, Fujitsu, Louis Vuitton,
+  Midas, Planet Fitness, Relic, Syneos Health, Shiseido, Triovest, Panasonic, Hermes, Amplifon, ZF. **UKG only:** Build-A-Bear, FYidoctors, STEP Energy. **iCIMS:** Booking.com, Cook Medical,
+  CarePartners. **Other systems without a reader:** Clorox (myworkdaysite.com), Dialogue (rippling), Hot Topic (paradox), Forvia (Hella's Cornerstone site), Brose, Grundfos, Metso, Novo Nordisk, Swiss Re
+  (older SuccessFactors), Kongsberg (easycruit), Societe Generale (Taleo, profile page only), Lifemark (older ADP). Bank of America's list found is for the United States.
+- **Fifth list, careers page without a known hiring system, not sampled yet:** BNP Paribas, Barclays, Bridgestone, Bouclair, Burberry, Brother, Beiersdorf, Calfrac, Continental, Ferrero, Claire's,
+  Deutsche Bank, Epson, Freedom Mobile (Quebecor's site), Garmin, Gameloft, FLSmidth, Ivanhoe Cambridge, ICICI, Humania, Jollibee, Jubilant HollisterStier, Mastermind Toys, Mitsubishi Electric,
+  LG, Konica Minolta, Moose Knuckles, Nurse Next Door, OK Tire, MTY, Moxies, LVMH, Ralph Lauren, Randstad, SAIL, Red Lobster, Sandoz, Second Cup, Snap, Thoughtworks, Tiffany, TikTok, UBS,
+  Wells Fargo, Voith, Yum, Square Enix. Canadian Western Bank is now part of National Bank.
+- **General applications** ("General application form", "talent community") are left out at JOEY, RioCan, Superior Propane, JLL, Sun Life, West Fraser, FCL, Deloitte and McElhanney
+  (`skip_titles`). Named jobs marked "future opportunities" (TD has 69) stay.
 - **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry
   (sample pages: `discover/dump_private.txt`).

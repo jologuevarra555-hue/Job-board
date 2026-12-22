@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pipeline.normalize import once_each
 from pipeline.fetch import FetchError, Fetched
 from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api
 from pipeline.sources.listed_jobs import ParseError
@@ -186,6 +187,28 @@ class GreenhouseWorldwide(unittest.TestCase):
 
     def test_an_employer_that_never_writes_it(self):
         self.assertEqual(self.titles(["Toronto", "Calgary, AB"]), ["Toronto", "Calgary, AB"])
+
+
+class SharedSiteTest(unittest.TestCase):
+    """ExxonMobil's site lists Imperial's jobs too: 22 jobs were on the board twice on 2026-12-22."""
+    WHOLE = {"id": "exxonmobil", "url": "https://jobs.example.com"}
+    PART = {"id": "imperial", "url": "https://jobs.example.com/Imperial"}
+
+    @staticmethod
+    def job(source, path):
+        url = "https://jobs.example.com" + path
+        return {"source_id": source, "job_key": url, "posting_url": url}
+
+    def test_a_job_two_employers_have_is_shown_once_under_its_own(self):
+        shared, own = "/Imperial/job/Engineer/1", "/ExxonMobil/job/Technician/2"
+        for order in ([self.WHOLE, self.PART], [self.PART, self.WHOLE]):
+            jobs = [self.job(s["id"], p) for s in order for p in ((shared, own) if s is self.WHOLE else (shared,))]
+            self.assertEqual(sorted((j["source_id"], j["posting_url"][24:]) for j in once_each(jobs, order)),
+                             [("exxonmobil", own), ("imperial", shared)])
+
+    def test_the_first_employer_keeps_it_when_neither_address_is_nearer(self):
+        jobs = [self.job("a", "/job/1"), self.job("b", "/job/1")]
+        self.assertEqual(once_each(jobs, [{"id": "a", "url": "https://a.ca"}, {"id": "b", "url": "https://b.ca"}]), jobs[:1])
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ Safety rules:
  * jobs.json is rewritten only when its contents actually change. It holds no posting texts (storage.read_jobs adds them).
  * This board is for jobs in Canada: a job whose every place is clearly abroad (abroad.py) is left out of jobs.json. Its raw
    record stays, and the run says how many were left out and whose they are.
+ * A job address saved for two employers is shown once (once_each).
  * A posting its employer's "skip_titles" leaves out (left_out.py) is not in jobs.json either, whichever reader saved it.
  * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
 import hashlib
@@ -120,6 +121,23 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
     return job
 
 
+def once_each(jobs, sources) -> list:
+    """Each address once. Two employers can share one hiring site: jobs.exxonmobil.com lists Imperial's 22 jobs, which Imperial's
+    own part of it (/Imperial) has too (2026-12-22). The job stays with the employer whose "url" is nearest to its address,
+    else with the one that comes first in sources.json."""
+    home = {s["id"]: str(s.get("url") or "") for s in sources}
+
+    def near(j):
+        url = home.get(j["source_id"], "")
+        return len(url) if url and j["posting_url"].startswith(url) else 0
+    kept = {}
+    for j in jobs:
+        old = kept.get(j["job_key"])
+        if old is None or near(j) > near(old):
+            kept[j["job_key"]] = j
+    return [j for j in jobs if kept[j["job_key"]] is j]
+
+
 def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
     root = Path(data_root)
     out_file = root / "normalized" / "jobs.json"
@@ -177,7 +195,9 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
         print(f"note: {sum(result.abroad.values())} jobs outside Canada are not shown: "
               + ", ".join(f"{i} {n}" for i, n in sorted(result.abroad.items(), key=lambda x: -x[1])))
     retained = [j for j in existing if j["source_id"] not in ok_sources]
-    final = fresh + retained
+    final = once_each(fresh + retained, sources)
+    if len(final) < len(fresh) + len(retained):
+        print(f"note: {len(fresh) + len(retained) - len(final)} jobs saved for two employers with the same address are shown once.")
     result.total = len(final)
     slim = without_texts(final, texts)
     if slim != saved:
