@@ -41,7 +41,7 @@ def parse_listing(html: str, base_url: str) -> list:
         for d in part.select(".job"):
             a = d.select_one("h3 a[href]")
             job = (parse_qs(urlsplit(a["href"]).query).get("JobID") or [""])[0] if a else ""
-            title = _t(a)
+            title = re.sub(r"^(?:#\w+|\d{4}-\d+) ", "", _t(a))           # the competition's number: "#26CU87", "2026-62"
             if not re.fullmatch(r"[\w-]+", job) or not title:
                 raise ParseError("a job in the list has no title or address: the site layout may have changed")
             if NOT_JOBS.search(category) or NOT_JOBS.search(title):

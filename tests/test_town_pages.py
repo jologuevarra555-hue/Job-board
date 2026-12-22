@@ -77,6 +77,13 @@ class PdfPostings(unittest.TestCase):
         self.assertEqual((job["title"], asked[-1]), ("Project Manager", "https://www.town.ca/up/manager-ad.pdf"))
         self.assertIn("the new water plant", job["document_text"])
 
+    def test_an_employer_in_several_towns(self):
+        """Regional District of Central Kootenay: the third line of each posting names the town."""
+        page = "<h1>Lifeguard</h1><main><p>Job Posting</p><p>Creston &amp; District Community Complex</p><p>Creston, BC</p>" + "<p>Swim.</p>" * 60
+        source = {"company": "RDCK", "place_pattern": r"^[A-Z][A-Za-z .'-]+, BC$"}
+        self.assertEqual(own_pages.parse_job_page(page, HOME, source)["location"], "Creston, BC")
+        self.assertIsNone(own_pages.parse_job_page(page.replace("<p>Creston, BC</p>", ""), HOME, source)["location"])
+
     def test_title_without_the_towns_name(self):
         page = "<title>Accounting Generalist - Region of Queens Municipality</title><main>" + "The Generalist supports us. " * 20 + "</main>"
         job = own_pages.parse_job_page(page, HOME, {"company": "Region of Queens Municipality"})
