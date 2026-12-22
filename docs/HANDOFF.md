@@ -37,7 +37,7 @@ The owner sorts every employer into one of three categories. Use these names whe
   - Switched on so far: 40 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - Still switched off in sources.json: `lcbo`, `finning`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answered 429 to every
     trial; try them one at a time), `cae` (its Canada filter has another name: a failed trial now prints the names Workday uses),
-    `bombardier` (jobs.bombardier.com did not answer), `wsib` (Oracle list answered with no jobs: probably another `site_number`),
+    `bombardier` (jobs.bombardier.com did not answer), `wsib` (Oracle list answered with no jobs although `site_number` CX_1001 is the one its careers page links to),
     `translink` (92 jobs listed; 6 of 10 job pages have another layout). New, switched off until a trial passes:
     `interiorhealth` (sitemap, 1,336 jobs, 300 pages a run), `atkinsrealis` (Canada sitemap, English pages), `stantec` (sitemap,
     only addresses in Canadian towns: about 2,050, but one job can be listed in up to 17 towns; decide how to show those first),
