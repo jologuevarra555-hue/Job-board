@@ -256,8 +256,10 @@ def list_jobs(source, fetch_fn, robots_fn):
     if not robots_fn(base):
         raise FetchError(f"robots.txt does not allow fetching {base}")
     page = fetch_fn(base, expect="html")
-    return [(u, None) for u in job_links(page.body.decode("utf-8", errors="replace"), page.final_url or base, job_path)], \
-        page.body
+    links = job_links(page.body.decode("utf-8", errors="replace"), page.final_url or base, job_path)
+    if source.get("job_pattern"):
+        links = [u for u in links if re.search(source["job_pattern"], u, re.I)]
+    return [(u, None) for u in links], page.body
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,

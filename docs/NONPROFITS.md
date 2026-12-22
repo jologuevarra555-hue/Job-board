@@ -46,12 +46,13 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   - EasyApply: TELUS Spark, Beacon Community Services, ASK Wellness. Workday (slow): CSA Group, Canadian jobs only.
   - Their own web pages: Unison, Glenbow, Perimeter Institute, Winnipeg Humane Society, Nova Scotia SPCA, Harbourfront Centre,
     Phoenix Youth Programs.
-- **In `sources.json`, still switched off, waiting for a trial or a setting:** Archway and The Ottawa Mission (new reader
-  `avanti_plus`), Reena (new reader `pinpoint`), St.Amant (Breezy, read with `schema_jobs`), Old Brewery Mission (now its French
-  list), Big Brothers Big Sisters of Canada (setting corrected), Greenpeace Canada (its deadlines say January 2026: check the
-  year), The 519 (job text not found), Canadian Women's Foundation (far too much text: needs a `text_selector`), United Way
-  Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society (read its respite posting for private
-  details first). CMHA York moved to UKG and stays off.
+- **Switched on after the fifth trial, 8 more:** Archway and The Ottawa Mission (new reader `avanti_plus`), Reena (new reader
+  `pinpoint`), St.Amant (Breezy, read with `schema_jobs`; its homeshare postings are left out, because they look for a home for
+  one particular adult), Old Brewery Mission (its French Dayforce list), Greenpeace Canada (its deadlines carry last year's
+  number, so no deadline is shown), The 519, Canadian Women's Foundation (Collage).
+- **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did not
+  answer in time: try again), United Way Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society
+  (read its respite posting for private details first). CMHA York moved to UKG and stays off.
 - **An empty list is not an error:** an employer that never had a job here and shows an empty list is reported as "empty" and does
   not turn a run red. A list that had jobs and suddenly shows none still does.
 - **Left out, not Canadian jobs:** Doctors Without Borders Canada (its list is mostly volunteer roles in Nairobi), World University

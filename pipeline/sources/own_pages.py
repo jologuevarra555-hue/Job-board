@@ -31,6 +31,8 @@ from ..urls import absolute, canonical, same_site
 from . import html_pages
 
 NEVER = re.compile(r"/(?:apply|login|sign-?in)\b", re.I)
+# a line with only the pay (Collage)
+PAY_LINE = re.compile(r"^\$[\d,.]+ ?[-–] ?\$[\d,.]+(?: CAD)? per (?:year|hour)$", re.I | re.M)
 VAGUE = re.compile(r"(?:learn|read|find out) more|apply(?: now\b.*)?|(?:view|see)(?: (?:the|full|job))* ?(?:details|posting|job|description)?|"
                    r"more (?:info|information|details)|details", re.I)
 MIN_TEXT = 200          # shorter than this is a menu or a notice, not a posting
@@ -105,6 +107,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
     place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    for dot in soup.select(".ATS-bullet-point"):          # Collage: a drawn dot between "Full Time", "Remote" and the pay
+        dot.replace_with(soup.new_tag("br"))
     body = soup.select(source["text_selector"]) if source.get("text_selector") else [soup.find("main") or soup.find("article")]
     for b in filter(None, body):
         for x in b.find_all(["script", "style", "nav", "form", "header", "footer", "noscript"]):
@@ -119,7 +123,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status"),
             "department": _said(text, "Department"), "classification": None, "location": _place(text, place),
-            "salary_text": found.get("salary_text"), "posted_date": _posted(html), "closing_date": found.get("closing_date"),
+            "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None), "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
 

@@ -3496,7 +3496,7 @@
       "url": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs",
       "official_domain": "missionoldbrewery.ca",
       "found_on": "https://www.missionoldbrewery.ca/fr/carrieres",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -3647,7 +3647,9 @@
       "slow": true,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "refresh_hours": 168,
-      "crawl_delay": 5
+      "crawl_delay": 5,
+      "skip_locations": "^colombia$",
+      "skip_locations_note": "Its one post outside Canada (2026-12-22)."
     },
     {
       "id": "plancanada",
@@ -4732,8 +4734,9 @@
       "job_path": "^/canada/en/job/\\d+/[a-z0-9-]+/?$",
       "official_domain": "greenpeace.org",
       "found_on": "https://www.greenpeace.org/canada/en/jobs/",
-      "enabled": false,
-      "refresh_hours": 168
+      "enabled": true,
+      "refresh_hours": 168,
+      "default_location": "Toronto, ON"
     },
     {
       "id": "winnipeghumane",
@@ -4766,9 +4769,11 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "the519.org",
       "found_on": "https://www.the519.org/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".block-single-job",
+      "title_selector": "h2"
     },
     {
       "id": "harbourfront",
@@ -4806,8 +4811,10 @@
       "also_official_note": "canadianwomen.org's careers page uses Collage (secure.collage.co/jobs/canadianwomen), whose page links back to it, checked 2026-12-22.",
       "official_domain": "canadianwomen.org",
       "found_on": "https://secure.collage.co/jobs/canadianwomen",
-      "enabled": false,
-      "refresh_hours": 168
+      "enabled": true,
+      "refresh_hours": 168,
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "default_location": "Toronto, ON"
     },
     {
       "id": "archway",
@@ -4820,7 +4827,7 @@
       "also_official_note": "archway.ca's careers page links to this board on plus.avanti.ca (Avanti, a Canadian payroll and hiring system), checked 2026-12-22.",
       "official_domain": "archway.ca",
       "found_on": "https://archway.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Abbotsford, BC",
       "refresh_hours": 168
     },
@@ -4835,7 +4842,7 @@
       "also_official_note": "ottawamission.com's careers page links to this board on plus.avanti.ca (Avanti, a Canadian payroll and hiring system), checked 2026-12-22.",
       "official_domain": "ottawamission.com",
       "found_on": "https://ottawamission.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -4847,7 +4854,7 @@
       "feed": "https://careers.reena.org/en/jobs.rss",
       "official_domain": "reena.org",
       "found_on": "https://careers.reena.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thornhill, ON",
       "refresh_hours": 168
     },
@@ -4863,9 +4870,11 @@
       "also_official_note": "stamant.ca's careers page links to st-amant.breezy.hr (Breezy), checked 2026-12-22.",
       "official_domain": "stamant.ca",
       "found_on": "https://stamant.ca/careers-volunteers/careers/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "job_pattern": "^(?!.*homeshare)",
+      "job_pattern_note": "Homeshare postings ask someone to take one particular adult with a disability into their home, so they are left out."
     }
   ]
 }

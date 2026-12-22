@@ -57,7 +57,7 @@ LOCAL.update({
                      "innfromthecold", "telusspark", "unisonalberta", "glenbow"), "Calgary AB"),
     **dict.fromkeys(("torontohumane", "stridestoronto", "woodgreen", "ysm", "jvstoronto", "surreyplace", "thestop",
                      "operacanada", "circleofcare", "lumenus", "cltoronto", "familyservicetoronto",
-                     "nativechild", "cifar", "the519", "harbourfront"), "Toronto ON"),
+                     "nativechild", "cifar", "the519", "harbourfront", "canadianwomen"), "Toronto ON"),
     "robinhood": "Sherwood Park AB", "banffcentre": "Banff AB", "covenanthousebc": "Vancouver BC",
     "oldbrewery": "Montréal QC", "ottawahumane": "Ottawa ON", "ysbottawa": "Ottawa ON",
     "manitobapossible": "Winnipeg MB", "assiniboinepark": "Winnipeg MB", "unitedwaywinnipeg": "Winnipeg MB",
@@ -80,7 +80,9 @@ REGIONAL.update({
 TOWN_FIRST = {"keyera", "aer"}
 CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York Campus"): "Toronto, ON",
           ("seneca", "Downsview Campus"): "Toronto, ON", ("seneca", "King Campus"): "King City, ON",
-          ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON"}
+          ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON",
+          ("greenpeace", "Anywhere in Canada, hybrid – remote. We have offices in Toronto, Montreal and Vancouver."):
+          "Toronto, ON; Montréal, QC; Vancouver, BC"}
 MORE = re.compile(r"\s*\+\s*\d+ more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
 
 

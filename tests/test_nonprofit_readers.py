@@ -99,6 +99,13 @@ class OwnPages(unittest.TestCase):
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
 
+    def test_pay_beside_drawn_dots(self):
+        dot = '<span class="ATS-bullet-point"></span>'
+        page = (f'<main><h1>Manager</h1><p><span>Full Time</span>{dot}<span>Remote</span>{dot}$77,000 - $85,000 CAD per year</p>'
+                f"<p>{'You lead the giving program. ' * 30}</p></main>")
+        job = own_pages.parse_job_page(page, self.HOME, {**self.SRC, "text_selector": "main"})
+        self.assertEqual(job["salary_text"], "$77,000 - $85,000 CAD per year")
+
     def test_the_day_the_page_was_published(self):
         def posted(head):
             return own_pages.parse_job_page(head + self.AIDE, self.HOME, self.SRC)["posted_date"]
