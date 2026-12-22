@@ -1,0 +1,114 @@
+"""Job Bank, the Government of Canada's job board (fixtures cut from the real pages, 2026-12-22)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+from pipeline import normalize, trust, validate
+from pipeline.fetch import FetchError
+from pipeline.sources import job_bank as jb
+
+FIX = Path(__file__).parent / "fixtures"
+LIST = (FIX / "job_bank_list.html").read_text(encoding="utf-8")
+DIRECT = (FIX / "job_bank_job_direct.html").read_text(encoding="utf-8")
+CIVIC = (FIX / "job_bank_job_civicjobs.html").read_text(encoding="utf-8")
+SOURCES = {s["id"]: s for s in json.loads((Path(__file__).parent.parent / "sources.json").read_text())["sources"]}
+
+
+def run(src, tmp, listing=LIST, job=DIRECT, **kw):
+    asked, waits = [], []
+
+    def fetch(url, **_):
+        asked.append(url)
+        return SimpleNamespace(body=(listing if "jobsearch?" in url else job).encode(), final_url=url, sha256="x")
+    res = jb.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=waits.append, **kw)
+    f = Path(tmp) / "raw" / src["id"] / "postings.json"
+    return res, json.loads(f.read_text()) if f.exists() else None, asked, waits
+
+
+class Parse(unittest.TestCase):
+    def test_list(self):
+        rows, total = jb.parse_listing(LIST)
+        self.assertEqual((len(rows), total), (2, 2))
+        r = rows[1]
+        self.assertEqual((r["url"], r["title"], r["employer"], r["location"], r["posted_date"], r["partner"]),
+                         ("https://www.jobbank.gc.ca/jobsearch/jobposting/50973865", "Indigenous affairs officer",
+                          "The Regional Municipality of Durham", "Whitby (ON)", "2026-12-21", "Job Bank"))
+
+    def test_job_posted_on_job_bank(self):
+        d = jb.parse_job_page(DIRECT)
+        self.assertEqual((d["title"], d["location"], d["closing_date"]),
+                         ("Indigenous affairs officer", "Whitby, ON", "2027-01-11"))
+        self.assertEqual(d["salary_text"], "$109,894 to $137,367 annually (To be negotiated)")
+
+    def test_republished_job_keeps_the_employers_title_and_link_but_no_made_up_deadline(self):
+        d = jb.parse_job_page(CIVIC)
+        self.assertEqual((d["title"], d["application_url"], d["closing_date"]),
+                         ("Chief Building Official", "https://www.civicjobs.ca/jobs?id=117727", None))
+        self.assertIn("BC Building Code", d["text"])
+
+    def test_changed_layout_is_an_error_not_an_empty_board(self):
+        for html in ("<html>Welcome</html>", '<span id="results-count">3</span>'):
+            with self.assertRaises(jb.ParseError):
+                jb.parse_listing(html)
+        with self.assertRaises(jb.ParseError):
+            jb.parse_job_page("<main>Welcome</main>")
+
+
+class Fetch(unittest.TestCase):
+    def test_only_this_employers_own_postings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, saved, asked, waits = run(SOURCES["durham"], tmp)
+        self.assertEqual(res.status, "ok")
+        self.assertEqual([p["title"] for p in saved["postings"]], ["Indigenous affairs officer"])   # not indeed.com's copy
+        self.assertEqual((len(asked), waits), (2, [5.0]))
+        with tempfile.TemporaryDirectory() as tmp:       # another employer with a similar search result
+            res, saved, _, _ = run(SOURCES["thunderbay"], tmp)
+        self.assertEqual((res.status, saved["postings"]), ("ok", []))
+
+    def test_read_once_a_day_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run(SOURCES["durham"], tmp)
+            res, saved, asked, _ = run(SOURCES["durham"], tmp)
+            self.assertEqual((res.status, asked, len(res.postings)), ("ok", [], 1))
+            _, _, asked, _ = run(SOURCES["durham"], tmp, now="2099-01-01T00:00:00+00:00")
+            self.assertEqual(len(asked), 1)              # the list again; the job page is still fresh or re-read later
+
+    def test_a_failed_list_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res, saved, _, _ = run(SOURCES["durham"], tmp, listing="<html></html>")
+        self.assertEqual((res.status, saved), ("parse_failed", None))
+
+    def test_without_a_firecrawl_key_nothing_is_read(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(jb.firecrawl, "api_key", return_value=""), \
+                mock.patch.object(jb.firecrawl, "scrape", side_effect=AssertionError("must not be called")):
+            from pipeline import fetch
+            fetch._robots_cache.clear()
+            res = jb.fetch_source(SOURCES["durham"], tmp, sleep=lambda s: None)
+        self.assertEqual(res.status, "fetch_failed")
+        self.assertIn("FIRECRAWL_API_KEY", res.message)
+
+    def test_robots_txt_is_followed(self):
+        def fetch(url, **_):
+            raise FetchError("must not be called")
+        with tempfile.TemporaryDirectory() as tmp:
+            res = jb.fetch_source(SOURCES["durham"], tmp, fetch_fn=fetch, robots_fn=lambda u: False, sleep=lambda s: None)
+        self.assertIn("robots.txt", res.message)
+
+    def test_jobs_are_valid_and_shown(self):
+        for sid, page in (("durham", DIRECT), ("cnv", CIVIC)):
+            src = SOURCES[sid]
+            listing = LIST if sid == "durham" else LIST.replace("The Regional Municipality of Durham", "City of North Vancouver")
+            self.assertEqual(trust.check_source(src), [])
+            with tempfile.TemporaryDirectory() as tmp:
+                _, saved, _, _ = run(src, tmp, listing=listing, job=page)
+            self.assertEqual(len(saved["postings"]), 1)
+            job = normalize.build_job(saved["postings"][0], src, saved)
+            self.assertEqual(validate.validate_job(job), [])
+            self.assertEqual(trust.check_job(job, src)[0], "ok")
+
+
+if __name__ == "__main__":
+    unittest.main()

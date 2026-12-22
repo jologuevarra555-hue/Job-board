@@ -2010,6 +2010,90 @@
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5
+    },
+    {
+      "id": "cnv",
+      "company": "City of North Vancouver",
+      "adapter": "job_bank",
+      "url": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+North+Vancouver&fprov=BC",
+      "employer": "City of North Vancouver",
+      "official_domain": "cnv.org",
+      "also_official": [
+        "jobbank.gc.ca",
+        "civicjobs.ca"
+      ],
+      "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (PeopleAdmin) may not be read.",
+      "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+North+Vancouver&fprov=BC",
+      "enabled": false,
+      "default_location": "North Vancouver, BC",
+      "lane": "jobbank",
+      "crawl_delay": 5,
+      "min_hours": 22,
+      "max_pages_per_run": 10,
+      "refresh_hours": 720
+    },
+    {
+      "id": "victoria",
+      "company": "City of Victoria",
+      "adapter": "job_bank",
+      "url": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Victoria&fprov=BC",
+      "employer": "City of Victoria",
+      "official_domain": "victoria.ca",
+      "also_official": [
+        "jobbank.gc.ca",
+        "civicjobs.ca"
+      ],
+      "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (iCIMS) could not be reached; use that when it is back.",
+      "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Victoria&fprov=BC",
+      "enabled": false,
+      "default_location": "Victoria, BC",
+      "lane": "jobbank",
+      "crawl_delay": 5,
+      "min_hours": 22,
+      "max_pages_per_run": 10,
+      "refresh_hours": 720
+    },
+    {
+      "id": "thunderbay",
+      "company": "City of Thunder Bay",
+      "adapter": "job_bank",
+      "url": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Thunder+Bay&fprov=ON",
+      "employer": "City of Thunder Bay",
+      "official_domain": "thunderbay.ca",
+      "also_official": [
+        "jobbank.gc.ca",
+        "civicjobs.ca"
+      ],
+      "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (iCIMS) could not be reached; use that when it is back.",
+      "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Thunder+Bay&fprov=ON",
+      "enabled": false,
+      "default_location": "Thunder Bay, ON",
+      "lane": "jobbank",
+      "crawl_delay": 5,
+      "min_hours": 22,
+      "max_pages_per_run": 10,
+      "refresh_hours": 720
+    },
+    {
+      "id": "durham",
+      "company": "Regional Municipality of Durham",
+      "adapter": "job_bank",
+      "url": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Region+of+Durham&fprov=ON",
+      "employer": "(?:The )?(?:Regional Municipality|Region) of Durham",
+      "official_domain": "durham.ca",
+      "also_official": [
+        "jobbank.gc.ca",
+        "civicjobs.ca"
+      ],
+      "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (PeopleSoft) refuses to show its robots.txt.",
+      "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Region+of+Durham&fprov=ON",
+      "enabled": false,
+      "default_location": "Whitby, ON",
+      "lane": "jobbank",
+      "crawl_delay": 5,
+      "min_hours": 22,
+      "max_pages_per_run": 10,
+      "refresh_hours": 720
     }
   ]
 }
