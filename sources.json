@@ -995,6 +995,45 @@
       "enabled": true
     },
     {
+      "id": "amazon",
+      "company": "Amazon",
+      "adapter": "amazon_jobs",
+      "url": "https://www.amazon.jobs/en/locations/canada",
+      "official_domain": "amazon.jobs",
+      "found_on": "https://www.amazon.jobs/en/",
+      "enabled": false,
+      "note": "Jobs in Canada only (the site's own country filter): offices and warehouse management. The hourly warehouse jobs are on hiring.amazon.ca, which answers 403, robots.txt included (2026-12-22): not read."
+    },
+    {
+      "id": "apple",
+      "company": "Apple",
+      "adapter": "apple_jobs",
+      "url": "https://jobs.apple.com/en-ca/search?location=canada-CANC",
+      "official_domain": "apple.com",
+      "found_on": "https://www.apple.com/careers/ca/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "puma",
+      "company": "PUMA",
+      "adapter": "workday",
+      "url": "https://puma.wd502.myworkdayjobs.com/Jobs_at_Puma",
+      "host": "puma.wd502.myworkdayjobs.com",
+      "tenant": "puma",
+      "site": "Jobs_at_Puma",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: PUMA lists jobs worldwide (Workday's own Country filter).",
+      "official_domain": "puma.com",
+      "found_on": "https://about.puma.com/en/careers/job-openings",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
       "id": "winnipeg",
       "company": "City of Winnipeg",
       "adapter": "peoplesoft_cg",

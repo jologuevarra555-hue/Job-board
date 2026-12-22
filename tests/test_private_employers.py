@@ -1,0 +1,131 @@
+"""Readers for private employers with a careers site of their own: Amazon and Apple. The fixtures are shortened copies of
+the real pages of 2026-12-22."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from pipeline.fetch import FetchError, Fetched
+from pipeline.sources import amazon_jobs, apple_jobs
+from pipeline.sources.listed_jobs import ParseError
+
+FIX = Path(__file__).parent / "fixtures"
+AMAZON = (FIX / "amazon_jobs.json").read_bytes()
+LIST = (FIX / "apple_jobs_list.html").read_bytes()
+JOB = (FIX / "apple_jobs_job.html").read_bytes()
+
+
+def run(module, source, answer, robots=lambda u: True, before=0):
+    """Runs a reader against answer(url) -> bytes; returns (result, saved file, addresses opened)."""
+    opened = []
+
+    def fetch(url, **k):
+        opened.append(url)
+        body = answer(url)
+        return Fetched(url, url, 200, "text/html", body, "sha", "2026-12-22T05:30:00+00:00")
+    with tempfile.TemporaryDirectory() as tmp:
+        r = module.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=robots, sleep=lambda s: None)
+        file = Path(tmp) / "raw" / source["id"] / "postings.json"
+        return r, json.loads(file.read_text(encoding="utf-8")) if file.exists() else None, opened
+
+
+class Amazon(unittest.TestCase):
+    source = {"id": "amazon", "company": "Amazon", "url": "https://www.amazon.jobs/en/locations/canada"}
+
+    def test_rows(self):
+        rows, count, total = amazon_jobs.parse_list(AMAZON)
+        self.assertEqual((count, total, len(rows)), (3, 343, 3))
+        jr = rows[1]
+        self.assertEqual(jr["url"], "https://www.amazon.jobs/en/jobs/10633697")       # the number only: titles get reworded
+        self.assertTrue(jr["posting_url"].startswith("https://www.amazon.jobs/en/jobs/10633697/jr-software"))
+        self.assertEqual((jr["location"], jr["employment_status"], jr["posted_date"], jr["salary_text"]),
+                         ("Vancouver, BC", "Part Time", "2026-12-18", "$48,960 per year"))
+        self.assertIn("\nBasic qualifications\n", jr["text"])
+        self.assertIsNone(rows[0]["salary_text"])
+
+    def test_pay_range_hourly_and_the_same_line_twice(self):
+        self.assertEqual(amazon_jobs._pay("Toronto, ON, CAN - 118,600.00 - 160,000.00 CAD Annually\n"
+                                          "Vancouver, BC, CAN - 118,600.00 - 160,000.00 CAD Annually"), "$118,600 to $160,000 per year")
+        self.assertEqual(amazon_jobs._pay("Whitby, ON, CAN - 24.50 CAD Hourly"), "$24.50 per hour")
+
+    def test_places_abroad_are_left_out(self):
+        data = json.loads(AMAZON)
+        place = json.loads(data["jobs"][0]["locations"][0])
+        us = json.dumps({**place, "normalizedCountryCode": "USA", "normalizedCityName": "Seattle", "region": "WA"})
+        data["jobs"][0]["locations"].append(us)
+        data["jobs"][1]["locations"] = [us]
+        rows, count, _ = amazon_jobs.parse_list(json.dumps(data).encode())
+        self.assertEqual((count, [r["location"] for r in rows]), (3, ["Whitby, ON", "Toronto, ON"]))
+
+    def test_every_page_is_read(self):
+        def answer(url):
+            data = json.loads(AMAZON)
+            start = int(url.split("offset=")[1].split("&")[0])
+            one = data["jobs"][0]
+            data["hits"] = 150
+            data["jobs"] = [dict(one, id_icims=str(n), job_path=f"/en/jobs/{n}/x") for n in range(start, min(150, start + 100))]
+            return json.dumps(data).encode()
+        r, saved, opened = run(amazon_jobs, self.source, answer)
+        self.assertEqual((r.status, len(saved["postings"]), len(opened)), ("ok", 150, 2))
+        self.assertTrue(all(p["document_text"] and not p["retrieval_error"] for p in saved["postings"]))
+
+    def test_a_changed_format_is_reported_and_nothing_saved(self):
+        for body in (b"<html>", b'{"jobs": [{"title": "x"}], "hits": 1}', b'{"error": "no", "jobs": [], "hits": 0}'):
+            r, saved, _ = run(amazon_jobs, self.source, lambda u, b=body: b)
+            self.assertEqual((r.status, saved), ("parse_failed", None))
+
+    def test_robots(self):
+        r, saved, opened = run(amazon_jobs, self.source, lambda u: AMAZON, robots=lambda u: False)
+        self.assertEqual((r.status, saved, opened), ("blocked_by_robots", None, []))
+
+
+class Apple(unittest.TestCase):
+    source = {"id": "apple", "company": "Apple", "url": "https://jobs.apple.com/en-ca/search?location=canada-CANC"}
+
+    def test_rows(self):
+        rows, total = apple_jobs.parse_list(LIST.decode())
+        self.assertEqual((len(rows), total), (5, 5))
+        self.assertEqual(rows[0]["posting_url"], "https://jobs.apple.com/en-ca/details/114438004/ca-specialist")
+        self.assertIsNone(rows[0]["posted_date"])                       # an always-open job is dated today every day
+        self.assertEqual((rows[1]["location"], rows[1]["posted_date"]), ("Montreal", "2026-12-19"))
+        self.assertEqual(rows[2]["location"], "Edmonton, AB")            # Southgate Centre
+        joined = apple_jobs.join_places(rows)
+        self.assertEqual((len(joined), joined[-1]["location"]), (4, "Montreal; Brossard, QC"))      # one job, two stores
+
+    def test_job(self):
+        job = apple_jobs.parse_job(JOB.decode(), "114438004")
+        self.assertEqual((job["title"], job["posted_date"], job["category"]), ("CA - Specialist", "2026-02-17", "Apple Retail"))
+        self.assertIn("\nMinimum qualifications\nYou should have availability", job["text"])
+        with self.assertRaises(ParseError):
+            apple_jobs.parse_job(JOB.decode(), "200695587")
+        with self.assertRaises(ParseError):
+            apple_jobs.parse_job("<html></html>", "114438004")
+
+    def test_run(self):
+        def answer(url):
+            if "/search?" in url:
+                return LIST
+            if "114438004" in url:
+                return JOB
+            raise FetchError(f"{url}: HTTP 404", status=404)
+        r, saved, opened = run(apple_jobs, self.source, answer)
+        self.assertEqual((r.status, len(saved["postings"])), ("ok", 4))
+        self.assertEqual(len(opened), 5)                                 # one list page, four jobs
+        by = {p["source_job_id"]: p for p in saved["postings"]}
+        self.assertTrue(by["114438004"]["document_text"])
+        self.assertEqual(by["200607540"]["structured"]["location"], "Montreal; Brossard, QC")
+
+    def test_a_later_page_that_fails_closes_nothing(self):
+        many = LIST.decode().replace('\\"totalRecords\\": 5', '\\"totalRecords\\": 26').encode()
+        self.assertNotEqual(many, LIST)
+
+        def answer(url):
+            if "page=2" in url:
+                raise FetchError(f"{url}: HTTP 500", status=500)
+            return many if "/search?" in url else JOB
+        r, _, _ = run(apple_jobs, self.source, answer)
+        self.assertIn("nothing was marked as no longer listed", r.message)
+
+
+if __name__ == "__main__":
+    unittest.main()

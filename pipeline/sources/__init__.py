@@ -19,3 +19,8 @@ ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "brantford_json": brantford_json, "university_affairs": university_affairs,
             "job_bank": job_bank, "hiring_platform": hiring_platform,
             "abmunis": abmunis, "municipal_network": municipal_network, "taleo_classic": taleo_classic}
+
+# careers sites with a reader of their own, on lines of their own: chats adding readers at the same time collide less
+from . import amazon_jobs, apple_jobs   # noqa: E402
+
+ADAPTERS.update(amazon_jobs=amazon_jobs, apple_jobs=apple_jobs)
