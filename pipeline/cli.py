@@ -203,8 +203,8 @@ def cmd_normalize(args):
 
 
 def cmd_report(args):
-    from .storage import read_json
-    doc = read_json(ROOT / "data" / "normalized" / "jobs.json", default=None)
+    from .storage import read_jobs
+    doc = read_jobs(ROOT / "data" / "normalized" / "jobs.json")
     if not doc:
         print("No normalized jobs yet. Run:  python -m pipeline.cli normalize")
         return 1

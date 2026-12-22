@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from .filtering import FilterError, load_filters, run_filters, today_in
-from .storage import read_json
+from .storage import read_jobs, read_json
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, FILTERS = ROOT / "data", ROOT / "filters.toml"
@@ -107,7 +107,7 @@ def cmd_compare(args):
     from .filtering import evaluate
     try:
         cfg = load_filters(FILTERS)
-        norm = read_json(DATA / "normalized" / "jobs.json", default=None)
+        norm = read_jobs(DATA / "normalized" / "jobs.json")
     except FilterError as e:
         print("Could not read the filters:", "; ".join(e.messages))
         return 1

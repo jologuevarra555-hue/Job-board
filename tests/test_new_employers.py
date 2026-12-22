@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
+from pipeline import storage
 from pipeline import board, scrapling_fetch
 from pipeline.cli import load_sources
 from pipeline.fetch import FetchError, Fetched
@@ -269,7 +270,7 @@ def collect_all(out):
         res = run(SOURCES[sid], site, out)
         assert res.ok, (sid, res.message)
     srcs = [SOURCES[s] for s in ("bissell", "strathcona", "beaumont", "grandeprairie")]
-    return normalize_all(out, srcs), read_json(out / "normalized" / "jobs.json")["jobs"]
+    return normalize_all(out, srcs), storage.read_jobs(out / "normalized" / "jobs.json")["jobs"]
 
 
 class Downstream(unittest.TestCase):

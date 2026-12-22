@@ -21,7 +21,7 @@ except ModuleNotFoundError:  # Python older than 3.11
 
 from .fetch import utcnow
 from .relevance import focus_text
-from .storage import read_json, write_json_atomic
+from .storage import read_jobs, read_json, write_json_atomic
 
 DEFAULTS = {
     "keywords": {"include": [], "include_in": ["title", "description"], "exclude_title": [], "exclude_anywhere": [],
@@ -225,7 +225,7 @@ def run_filters(data_root, filters_path, today=None) -> FilterResult:
     root = Path(data_root)
     cfg = load_filters(filters_path)                 # raises before anything is written
     try:
-        norm = read_json(root / "normalized" / "jobs.json", default=None)
+        norm = read_jobs(root / "normalized" / "jobs.json")
     except (ValueError, OSError) as e:
         raise FilterError(f"data/normalized/jobs.json could not be read ({e}). Nothing was changed.")
     if norm is None:
