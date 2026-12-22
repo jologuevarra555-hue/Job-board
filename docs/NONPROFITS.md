@@ -108,5 +108,5 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   Education, Tims Camps, MaRS, Vector Institute, Skylark, Ottawa Food Bank, Ottawa Salus, Acclaim Health, Stratford Festival,
   FoodShare (Rippling, 403). SmartRecruiters' data (David Suzuki Foundation): robots.txt says no.
 - **Jobs only on Indeed or Jobboom:** Elves Society, Welcome Hall Mission, Maison du Père.
-- **Still to do:** StartDate (Cool Aid, Canuck Place: filled in by script); HRWize (Breakfast Club: its job pages have standard job
-  data); and pages that show every job on one page (SARCAN, Dans la rue, Shaw Festival).
+- **Still to do:** StartDate (Cool Aid, Canuck Place: filled in by script), and sites that show every job
+  on one page without blocks (CTYS, Black Creek CHC, SARCAN, Dans la rue, Shaw Festival).
