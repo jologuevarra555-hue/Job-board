@@ -1,11 +1,3 @@
 # Sample pages for chat 4 (private organizations), third list. Read with Find job sites, only = dump:dump_private3
-https://www.westfraser.com/jobs?page=1
-https://www.westfraser.com/sitemap.xml
-https://careers.cognizant.com/ca-en/jobs/?location=Canada&lat=56.130366&lng=-106.346771&cname=Canada&ccode=CA&radius=100
-https://careers.cognizant.com/ca-en/jobs/?ccode=CA&cname=Canada&pagesize=50
-https://cg-job-search-microservices.azurewebsites.net/api/job-search?page=1&size=20&country_code=ca-en
-https://jobs.construction-benefits.com/sitemap.xml
-https://jobs.construction-benefits.com/Graham/sitemap.xml
-https://wendys-careers.com/caen/job-search/ => /job/
-https://careers.danone.com/en-global/jobs.html?page=2
-https://careers.danone.com/sitemap.xml
+https://careers.siennaliving.ca/job/SILICAPSWME081519EXTERNALENCA/PSW-Medication-Temporary-Part-Time-Evening-Ridge
+https://jobs.construction-benefits.com/sitemap.xml => /Graham/job/[^/]*-(?:AB|BC|ON|SK|MB)-[A-Z]\d[A-Z]
