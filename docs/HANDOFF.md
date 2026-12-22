@@ -53,7 +53,7 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 62 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Switched on so far: 63 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - `lcbo`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answer 429 to every trial): switched on 2026-12-22 without one, because the
     hourly Workday catch-up reads them a little at a time ("slow", as for TD and CIBC) and they hire only in Canada. Look at their
     first jobs once they are there.
@@ -68,11 +68,13 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
     Left out: Saskatchewan Polytechnic (robots.txt forbids the list), Fraser Health (its job site did not answer GitHub's computers),
     NSCC (its jobs are only on CareerBeacon, a job board), The Ottawa Hospital and Good Samaritan (their websites' certificates are
     incomplete, so a safe connection is refused), Nova Scotia Power / Emera (no open list found on nspower.ca).
-  - Still switched off in sources.json: `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
-    `translink` (91 jobs listed; about 4 in 10 open by their own address. The others answer with the job list again, whatever posting
-    number is asked for (tried up to 8), but open, in the layout the reader knows, when a visitor clicks them in the list; each job page
-    has a "Next Job" button, so one browser visit could read them all. pipeline/browser.py allows no such press without the owner's
-    yes: asked 2026-12-22).
+  - Still switched off in sources.json: `wsib` (its own list says 0 jobs on 2026-12-22; look again in January).
+  - `finning`, `cae`: on in the slow lane, first jobs saved 2026-12-22 (Finning 30, CAE 77); the texts follow a few at a time.
+  - `translink` is on (91 jobs, 45 job pages a run; trial 51153975242, first 45 saved 20:31 UTC on 2026-12-22). Most of its jobs do
+    not open by their own address: the site answers with the job list again, whatever posting number is asked for. The reader
+    tries the address first and otherwise opens the job by pressing it in the list, then the page's "Next Job" button
+    ("browser_jobs" in sources.json, `OpenedJobs` in peoplesoft_cg.py, `open_each` in pipeline/browser.py). The owner allowed that
+    for TransLink on 2026-12-22; ask again for any other site. For those jobs the board's link opens TransLink's job list.
   - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8. Runs 50981131117 and 50981125420: `hhs` 27, `epl` 1, `interiorhealth`
     1,336 (300 job pages a run), `atkinsrealis` 803 (200 a run).
     Run 51055658887: `bombardier`. Run 51059346908: `sunnybrook` 455. Run 51073916607: `stantec`. Run 51073931070: `mapleleaf` 108.
