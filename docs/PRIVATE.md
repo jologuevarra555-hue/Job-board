@@ -17,7 +17,7 @@ not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 - **Chat 4's lists** are `discover/candidates_private.json` (188 employers) and `discover/candidates_private2.json` (140 more; both are
   read together with `candidates.json` by `scripts/find_sites.py`). Staffing agencies and brands of a parent company that is already read
   are left out. Non-profits go to chat 3. The third list (368 more) is in four parts, `candidates_private3a.json` to `3d`, so that four
-  lookups can run at the same time (`only` = `list:private3a`, ...). The fourth (142 more) is in two parts, `private4a` and `private4b`.
+  lookups can run at the same time (`only` = `list:private3a`, ...). The fourth (142 more) is in two parts, `private4a` and `private4b`; the fifth (147 more) in `private5a` and `private5b`.
 
 ## How chat 4 works
 The same rules as everywhere: only the employer's own official job site, Canadian jobs only, robots.txt is followed, and a robot

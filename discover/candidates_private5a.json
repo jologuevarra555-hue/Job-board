@@ -1,0 +1,651 @@
+{
+ "note": "Chat 4's fifth list, part a of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Activision Blizzard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "activisionblizzard.com",
+   "start": [
+    "https://careers.activisionblizzard.com/"
+   ]
+  },
+  {
+   "name": "Altitude Sports",
+   "kind": "private",
+   "province": "CA",
+   "domain": "altitude-sports.com",
+   "start": [
+    "https://www.altitude-sports.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Amplifon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amplifon.com",
+   "start": [
+    "https://careers.amplifon.com/"
+   ]
+  },
+  {
+   "name": "Andritz Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "andritz.com",
+   "start": [
+    "https://www.andritz.com/group-en/careers"
+   ]
+  },
+  {
+   "name": "Atlas Copco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atlascopcogroup.com",
+   "start": [
+    "https://www.atlascopcogroup.com/en/careers"
+   ]
+  },
+  {
+   "name": "Atos (Eviden) Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atos.net",
+   "start": [
+    "https://jobs.atos.net/"
+   ]
+  },
+  {
+   "name": "Bacardi Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bacardilimited.com",
+   "start": [
+    "https://www.bacardilimited.com/careers/"
+   ]
+  },
+  {
+   "name": "Bank of America",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bankofamerica.com",
+   "start": [
+    "https://careers.bankofamerica.com/en-us"
+   ]
+  },
+  {
+   "name": "Barclays",
+   "kind": "private",
+   "province": "CA",
+   "domain": "barclays.com",
+   "start": [
+    "https://search.jobs.barclays/"
+   ]
+  },
+  {
+   "name": "Beenox",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beenox.com",
+   "start": [
+    "https://www.beenox.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Beiersdorf Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beiersdorf.com",
+   "start": [
+    "https://www.beiersdorf.com/career"
+   ]
+  },
+  {
+   "name": "Biogen Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "biogen.com",
+   "start": [
+    "https://www.biogen.com/careers.html"
+   ]
+  },
+  {
+   "name": "BNP Paribas",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bnpparibas.com",
+   "start": [
+    "https://group.bnpparibas/en/careers",
+    "https://bwelcome.hr.bnpparibas/"
+   ]
+  },
+  {
+   "name": "Booking.com",
+   "kind": "private",
+   "province": "CA",
+   "domain": "booking.com",
+   "start": [
+    "https://jobs.booking.com/"
+   ]
+  },
+  {
+   "name": "Bosch Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bosch.ca",
+   "start": [
+    "https://jobs.bosch.com/en/",
+    "https://careers.smartrecruiters.com/BoschGroup"
+   ]
+  },
+  {
+   "name": "Bouclair",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bouclair.com",
+   "start": []
+  },
+  {
+   "name": "Bridgestone Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bridgestone.com",
+   "start": [
+    "https://jobs.bridgestoneamericas.com/"
+   ]
+  },
+  {
+   "name": "Brose Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brose.com",
+   "start": [
+    "https://careers.brose.com/"
+   ]
+  },
+  {
+   "name": "Brother Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brother.ca",
+   "start": []
+  },
+  {
+   "name": "Bruce Power",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brucepower.com",
+   "start": [
+    "https://www.brucepower.com/careers/"
+   ]
+  },
+  {
+   "name": "Build-A-Bear Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "buildabear.com",
+   "start": [
+    "https://careers.buildabear.com/"
+   ]
+  },
+  {
+   "name": "Burberry Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "burberry.com",
+   "start": [
+    "https://burberrycareers.com/"
+   ]
+  },
+  {
+   "name": "Calfrac Well Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "calfrac.com",
+   "start": [
+    "https://calfrac.com/careers"
+   ]
+  },
+  {
+   "name": "Canadian Western Bank",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cwbank.com",
+   "start": []
+  },
+  {
+   "name": "CarePartners",
+   "kind": "private",
+   "province": "CA",
+   "domain": "carepartners.ca",
+   "start": [
+    "https://www.carepartners.ca/careers"
+   ]
+  },
+  {
+   "name": "Chanel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chanel.com",
+   "start": [
+    "https://careers.chanel.com/en_US"
+   ]
+  },
+  {
+   "name": "Church & Dwight Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "churchdwight.com",
+   "start": [
+    "https://careers.churchdwight.com/"
+   ]
+  },
+  {
+   "name": "Claire's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "claires.com",
+   "start": [
+    "https://jobs.claires.com/"
+   ]
+  },
+  {
+   "name": "Clorox Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thecloroxcompany.com",
+   "start": [
+    "https://www.thecloroxcompany.com/careers/"
+   ]
+  },
+  {
+   "name": "Coloplast Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coloplast.com",
+   "start": [
+    "https://www.coloplast.com/careers/"
+   ]
+  },
+  {
+   "name": "Continental Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "continental.com",
+   "start": [
+    "https://jobs.continental.com/en/"
+   ]
+  },
+  {
+   "name": "Cook Medical Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cookmedical.com",
+   "start": []
+  },
+  {
+   "name": "CrowdStrike",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crowdstrike.com",
+   "start": [
+    "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers"
+   ]
+  },
+  {
+   "name": "Danfoss Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "danfoss.com",
+   "start": [
+    "https://jobs.danfoss.com/"
+   ]
+  },
+  {
+   "name": "Demant",
+   "kind": "private",
+   "province": "CA",
+   "domain": "demant.com",
+   "start": [
+    "https://www.demant.com/careers"
+   ]
+  },
+  {
+   "name": "Dentsply Sirona Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dentsplysirona.com",
+   "start": [
+    "https://careers.dentsplysirona.com/"
+   ]
+  },
+  {
+   "name": "Deutsche Bank",
+   "kind": "private",
+   "province": "CA",
+   "domain": "db.com",
+   "start": [
+    "https://careers.db.com/"
+   ]
+  },
+  {
+   "name": "Dialogue Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dialogue.co",
+   "start": [
+    "https://www.dialogue.co/en/careers"
+   ]
+  },
+  {
+   "name": "Edgewell Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edgewell.com",
+   "start": [
+    "https://edgewell.com/pages/careers"
+   ]
+  },
+  {
+   "name": "EPAM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "epam.com",
+   "start": [
+    "https://www.epam.com/careers"
+   ]
+  },
+  {
+   "name": "Epiroc Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "epiroc.com",
+   "start": [
+    "https://careers.epiroc.com/"
+   ]
+  },
+  {
+   "name": "Epson Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "epson.ca",
+   "start": []
+  },
+  {
+   "name": "Ferrero Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ferrero.com",
+   "start": [
+    "https://www.ferrerocareers.com/"
+   ]
+  },
+  {
+   "name": "FLSmidth Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flsmidth.com",
+   "start": [
+    "https://careers.flsmidth.com/"
+   ]
+  },
+  {
+   "name": "Foresters Financial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "foresters.com",
+   "start": [
+    "https://www.foresters.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Fortinet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fortinet.com",
+   "start": [
+    "https://www.fortinet.com/corporate/careers"
+   ]
+  },
+  {
+   "name": "Forvia (Faurecia)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "forvia.com",
+   "start": [
+    "https://www.forvia.com/en/careers"
+   ]
+  },
+  {
+   "name": "Freedom Mobile",
+   "kind": "private",
+   "province": "CA",
+   "domain": "freedommobile.ca",
+   "start": [
+    "https://www.freedommobile.ca/en-CA/careers"
+   ]
+  },
+  {
+   "name": "Fujitsu Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fujitsu.com",
+   "start": []
+  },
+  {
+   "name": "FYihealth group (FYidoctors)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fyidoctors.com",
+   "start": [
+    "https://www.fyihealthgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Gameloft",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gameloft.com",
+   "start": [
+    "https://www.gameloft.com/careers"
+   ]
+  },
+  {
+   "name": "Garmin Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "garmin.com",
+   "start": [
+    "https://careers.garmin.com/"
+   ]
+  },
+  {
+   "name": "Global Payments",
+   "kind": "private",
+   "province": "CA",
+   "domain": "globalpayments.com",
+   "start": [
+    "https://jobs.globalpayments.com/en/"
+   ]
+  },
+  {
+   "name": "Globant Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "globant.com",
+   "start": [
+    "https://career.globant.com/"
+   ]
+  },
+  {
+   "name": "Grundfos Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grundfos.com",
+   "start": [
+    "https://careers.grundfos.com/"
+   ]
+  },
+  {
+   "name": "GUESS Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "guess.com",
+   "start": [
+    "https://careers.guess.com/"
+   ]
+  },
+  {
+   "name": "Haleon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "haleon.com",
+   "start": [
+    "https://www.haleon.com/careers"
+   ]
+  },
+  {
+   "name": "Hasbro Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hasbro.com",
+   "start": [
+    "https://jobs.hasbro.com/"
+   ]
+  },
+  {
+   "name": "HearingLife Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hearinglife.ca",
+   "start": [
+    "https://www.hearinglife.ca/careers"
+   ]
+  },
+  {
+   "name": "Henkel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "henkel.com",
+   "start": [
+    "https://www.henkel.com/careers"
+   ]
+  },
+  {
+   "name": "Hermes Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hermes.com",
+   "start": [
+    "https://talents.hermes.com/en"
+   ]
+  },
+  {
+   "name": "Hexagon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hexagon.com",
+   "start": [
+    "https://hexagon.com/company/careers"
+   ]
+  },
+  {
+   "name": "Hologic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hologic.com",
+   "start": [
+    "https://careers.hologic.com/"
+   ]
+  },
+  {
+   "name": "Hot Topic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hottopic.com",
+   "start": [
+    "https://careers.hottopic.com/"
+   ]
+  },
+  {
+   "name": "Hugo Boss Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hugoboss.com",
+   "start": [
+    "https://careers.hugoboss.com/"
+   ]
+  },
+  {
+   "name": "Humania Assurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "humania.ca",
+   "start": []
+  },
+  {
+   "name": "ICICI Bank Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "icicibank.ca",
+   "start": []
+  },
+  {
+   "name": "ICON plc Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "iconplc.com",
+   "start": [
+    "https://careers.iconplc.com/"
+   ]
+  },
+  {
+   "name": "ISS Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "issworld.com",
+   "start": []
+  },
+  {
+   "name": "Ivanhoe Cambridge",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ivanhoecambridge.com",
+   "start": []
+  },
+  {
+   "name": "ivari",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ivari.ca",
+   "start": [
+    "https://ivari.ca/careers/"
+   ]
+  },
+  {
+   "name": "Jollibee Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jollibeefoods.com",
+   "start": [
+    "https://jollibee.ca/careers"
+   ]
+  },
+  {
+   "name": "Jubilant HollisterStier (Montreal)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jublhs.com",
+   "start": []
+  },
+  {
+   "name": "JYSK Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jysk.ca",
+   "start": [
+    "https://www.jysk.ca/careers"
+   ]
+  }
+ ]
+}

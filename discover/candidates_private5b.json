@@ -1,0 +1,634 @@
+{
+ "note": "Chat 4's fifth list, part b of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Kenvue Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kenvue.com",
+   "start": [
+    "https://www.kenvue.com/careers"
+   ]
+  },
+  {
+   "name": "Kitchen Stuff Plus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kitchenstuffplus.com",
+   "start": [
+    "https://www.kitchenstuffplus.com/careers"
+   ]
+  },
+  {
+   "name": "Kongsberg",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kongsberg.com",
+   "start": [
+    "https://www.kongsberg.com/careers/"
+   ]
+  },
+  {
+   "name": "Konica Minolta Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "konicaminolta.ca",
+   "start": [
+    "https://www.konicaminolta.ca/en-ca/careers"
+   ]
+  },
+  {
+   "name": "La-Z-Boy Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "la-z-boy.com",
+   "start": [
+    "https://careers.la-z-boy.com/"
+   ]
+  },
+  {
+   "name": "LG Electronics Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lg.com",
+   "start": []
+  },
+  {
+   "name": "Lifemark Health Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lifemark.ca",
+   "start": [
+    "https://www.lifemark.ca/careers"
+   ]
+  },
+  {
+   "name": "Logitech Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "logitech.com",
+   "start": [
+    "https://jobs.logitech.com/"
+   ]
+  },
+  {
+   "name": "Louis Vuitton",
+   "kind": "private",
+   "province": "CA",
+   "domain": "louisvuitton.com",
+   "start": [
+    "https://www.louisvuitton.com/eng-ca/careers"
+   ]
+  },
+  {
+   "name": "LVMH",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lvmh.com",
+   "start": [
+    "https://www.lvmh.com/en/join-us/our-job-offers"
+   ]
+  },
+  {
+   "name": "Mastermind Toys",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mastermindtoys.com",
+   "start": [
+    "https://mastermindtoys.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Metso Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "metso.com",
+   "start": [
+    "https://www.metso.com/careers/"
+   ]
+  },
+  {
+   "name": "Michael Kors (Capri)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "michaelkors.com",
+   "start": [
+    "https://careers.michaelkors.com/"
+   ]
+  },
+  {
+   "name": "Midas Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "midas.com",
+   "start": []
+  },
+  {
+   "name": "Mitsubishi Electric Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mitsubishielectric.ca",
+   "start": []
+  },
+  {
+   "name": "Moose Knuckles",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mooseknucklescanada.com",
+   "start": []
+  },
+  {
+   "name": "Moxies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "moxies.com",
+   "start": [
+    "https://moxies.com/careers"
+   ]
+  },
+  {
+   "name": "MTY Food Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mtygroup.com",
+   "start": [
+    "https://mtygroup.com/careers/"
+   ]
+  },
+  {
+   "name": "Nintendo of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nintendo.com",
+   "start": [
+    "https://careers.nintendo.com/"
+   ]
+  },
+  {
+   "name": "Novo Nordisk Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novonordisk.com",
+   "start": [
+    "https://www.novonordisk.com/careers.html"
+   ]
+  },
+  {
+   "name": "Nurse Next Door",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nursenextdoor.com",
+   "start": []
+  },
+  {
+   "name": "OK Tire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oktire.com",
+   "start": [
+    "https://www.oktire.com/careers"
+   ]
+  },
+  {
+   "name": "Palo Alto Networks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paloaltonetworks.com",
+   "start": [
+    "https://jobs.paloaltonetworks.com/"
+   ]
+  },
+  {
+   "name": "Panasonic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "panasonic.com",
+   "start": []
+  },
+  {
+   "name": "Parexel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parexel.com",
+   "start": [
+    "https://jobs.parexel.com/"
+   ]
+  },
+  {
+   "name": "People Can Fly",
+   "kind": "private",
+   "province": "CA",
+   "domain": "peoplecanfly.com",
+   "start": [
+    "https://peoplecanfly.com/careers/"
+   ]
+  },
+  {
+   "name": "Pernod Ricard (Corby)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pernod-ricard.com",
+   "start": [
+    "https://www.pernod-ricard.com/en/careers"
+   ]
+  },
+  {
+   "name": "Pirelli",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pirelli.com",
+   "start": []
+  },
+  {
+   "name": "Pitney Bowes Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pitneybowes.com",
+   "start": [
+    "https://careers.pitneybowes.com/"
+   ]
+  },
+  {
+   "name": "Planet Fitness Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "planetfitness.com",
+   "start": [
+    "https://www.planetfitness.com/about-planet-fitness/careers"
+   ]
+  },
+  {
+   "name": "Primerica Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "primerica.com",
+   "start": []
+  },
+  {
+   "name": "Puig Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "puig.com",
+   "start": []
+  },
+  {
+   "name": "PVH (Calvin Klein, Tommy Hilfiger)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pvh.com",
+   "start": [
+    "https://careers.pvh.com/"
+   ]
+  },
+  {
+   "name": "Ralph Lauren Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ralphlauren.com",
+   "start": [
+    "https://careers.ralphlauren.com/"
+   ]
+  },
+  {
+   "name": "Randstad Canada (own jobs)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "randstad.ca",
+   "start": []
+  },
+  {
+   "name": "Red Lobster Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "redlobster.com",
+   "start": [
+    "https://www.redlobster.com/careers"
+   ]
+  },
+  {
+   "name": "Relic Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "relic.com",
+   "start": [
+    "https://www.relic.com/careers"
+   ]
+  },
+  {
+   "name": "Richardson Wealth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "richardsonwealth.com",
+   "start": []
+  },
+  {
+   "name": "Richemont",
+   "kind": "private",
+   "province": "CA",
+   "domain": "richemont.com",
+   "start": [
+    "https://jobs.richemont.com/"
+   ]
+  },
+  {
+   "name": "SAIL",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sail.ca",
+   "start": [
+    "https://www.sail.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Sandoz Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sandoz.com",
+   "start": [
+    "https://www.sandoz.com/careers/"
+   ]
+  },
+  {
+   "name": "Sandvik Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "home.sandvik",
+   "start": [
+    "https://www.home.sandvik/en/careers/"
+   ]
+  },
+  {
+   "name": "Second Cup",
+   "kind": "private",
+   "province": "CA",
+   "domain": "secondcup.com",
+   "start": []
+  },
+  {
+   "name": "Shiseido Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shiseido.com",
+   "start": [
+    "https://careers.shiseido.com/"
+   ]
+  },
+  {
+   "name": "Smith+Nephew Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smith-nephew.com",
+   "start": [
+    "https://www.smith-nephew.com/en/careers"
+   ]
+  },
+  {
+   "name": "Smucker Foods of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jmsmucker.com",
+   "start": [
+    "https://careers.jmsmucker.com/"
+   ]
+  },
+  {
+   "name": "Snap",
+   "kind": "private",
+   "province": "CA",
+   "domain": "snap.com",
+   "start": [
+    "https://careers.snap.com/"
+   ]
+  },
+  {
+   "name": "Societe Generale",
+   "kind": "private",
+   "province": "CA",
+   "domain": "societegenerale.com",
+   "start": [
+    "https://careers.societegenerale.com/en"
+   ]
+  },
+  {
+   "name": "Splunk",
+   "kind": "private",
+   "province": "CA",
+   "domain": "splunk.com",
+   "start": []
+  },
+  {
+   "name": "Square Enix Montreal",
+   "kind": "private",
+   "province": "CA",
+   "domain": "square-enix.com",
+   "start": []
+  },
+  {
+   "name": "STEP Energy Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stepenergyservices.com",
+   "start": [
+    "https://www.stepenergyservices.com/careers"
+   ]
+  },
+  {
+   "name": "Stericycle Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stericycle.com",
+   "start": [
+    "https://careers.stericycle.com/"
+   ]
+  },
+  {
+   "name": "Syneos Health Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "syneoshealth.com",
+   "start": [
+    "https://www.syneoshealth.com/careers"
+   ]
+  },
+  {
+   "name": "Tapestry (Coach, Kate Spade)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tapestry.com",
+   "start": [
+    "https://careers.tapestry.com/"
+   ]
+  },
+  {
+   "name": "Teladoc Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "teladochealth.com",
+   "start": [
+    "https://www.teladochealth.com/careers/"
+   ]
+  },
+  {
+   "name": "Tempur Sealy Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tempursealy.com",
+   "start": [
+    "https://careers.tempursealy.com/"
+   ]
+  },
+  {
+   "name": "Thoughtworks Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thoughtworks.com",
+   "start": [
+    "https://www.thoughtworks.com/careers"
+   ]
+  },
+  {
+   "name": "thyssenkrupp Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thyssenkrupp.com",
+   "start": [
+    "https://karriere.thyssenkrupp.com/en"
+   ]
+  },
+  {
+   "name": "Tiffany & Co.",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tiffany.com",
+   "start": [
+    "https://careers.tiffany.com/"
+   ]
+  },
+  {
+   "name": "TikTok",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tiktok.com",
+   "start": [
+    "https://lifeattiktok.com/"
+   ]
+  },
+  {
+   "name": "Trimble Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trimble.com",
+   "start": [
+    "https://careers.trimble.com/"
+   ]
+  },
+  {
+   "name": "Triovest",
+   "kind": "private",
+   "province": "CA",
+   "domain": "triovest.com",
+   "start": [
+    "https://triovest.com/careers/"
+   ]
+  },
+  {
+   "name": "Tripadvisor",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tripadvisor.com",
+   "start": [
+    "https://careers.tripadvisor.com/"
+   ]
+  },
+  {
+   "name": "UBS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ubs.com",
+   "start": [
+    "https://www.ubs.com/global/en/careers.html"
+   ]
+  },
+  {
+   "name": "Urban Barn",
+   "kind": "private",
+   "province": "CA",
+   "domain": "urbanbarn.com",
+   "start": [
+    "https://www.urbanbarn.com/en/careers.html"
+   ]
+  },
+  {
+   "name": "Valeo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "valeo.com",
+   "start": [
+    "https://www.valeo.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Viatris Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "viatris.com",
+   "start": [
+    "https://careers.viatris.com/"
+   ]
+  },
+  {
+   "name": "Victoria's Secret Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "victoriassecret.com",
+   "start": [
+    "https://careers.victoriassecret.com/"
+   ]
+  },
+  {
+   "name": "Voith Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "voith.com",
+   "start": [
+    "https://voith.com/corp-en/careers.html"
+   ]
+  },
+  {
+   "name": "Wells Fargo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wellsfargo.com",
+   "start": [
+    "https://www.wellsfargojobs.com/"
+   ]
+  },
+  {
+   "name": "Yum Brands (KFC, Taco Bell, Pizza Hut)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yum.com",
+   "start": [
+    "https://careers.yum.com/"
+   ]
+  },
+  {
+   "name": "ZF Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zf.com",
+   "start": [
+    "https://jobs.zf.com/"
+   ]
+  },
+  {
+   "name": "Zimmer Biomet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zimmerbiomet.com",
+   "start": [
+    "https://careers.zimmerbiomet.com/"
+   ]
+  }
+ ]
+}
