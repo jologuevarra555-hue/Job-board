@@ -1,4 +1,4 @@
-# Handoff: where Job Finder stands (updated 2026-12-22, Version 93+)
+# Handoff: where Job Finder stands (updated 2026-12-22, Version 97+)
 
 Read `CLAUDE.md` first (how to save, versions, no AI attribution, private data). This page is the state of the work and
 what is still open, so a new chat can pick up without the old conversation.
@@ -7,7 +7,8 @@ what is still open, so a new chat can pick up without the old conversation.
 - **Two chats share the work.** Chat 1 took the "New reader for one hiring system" list (see "Next sites"); chat 2 took
   "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
   them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
-- **The board:** 131 employers, about 12,250 jobs (2026-12-22). Every employer in sources.json has saved jobs except
+- **Chat 2's state, running tests and next steps** are in their own section just below ("Chat 2: state on 2026-12-22").
+- **The board:** 144 employers, all switched on, about 12,250 jobs (2026-12-22). Every employer in sources.json has saved jobs except
   the Legislative Assembly of Alberta and AGLC (0 jobs: maybe no openings; not checked yet).
 - **Chat 1's area, done 2026-12-21:** PeopleSoft (Winnipeg, Surrey, Metro Vancouver, CBE, EPSB business staff, Western,
   McMaster), SuccessFactors (Regina, Canada Life, Laurier, Cambridge, Peterborough), Dayforce (Cochrane, Rocky View,
@@ -39,6 +40,62 @@ what is still open, so a new chat can pick up without the old conversation.
   - Firecrawl through the proxy: `https://api.firecrawl.dev/v2/scrape` (v1 is gone), about 10 requests a minute.
   - Test runs: the server runs `python3 -m unittest discover -s tests`; `trial/` holds another chat's experiment and
     is not part of it.
+
+### Chat 2: state on 2026-12-22, about 03:30 UTC (Version 97)
+Chat 2's list is "Careers page found, hiring system not recognised" and "Not found from the home page". The owner asked
+last to work through the sites we had trouble with (Kelowna, Coquitlam, U of Regina, U of Lethbridge, ATB, Chilliwack,
+Suncor, Sun Life, Laval, Toronto Police, U of Alberta, U of Calgary, CN, Alberta Blue Cross, Longueuil, Kingston,
+St. Albert, Okotoks, U of Manitoba, York Region, Newmarket, Kamloops, Whitehorse, UVic, Mount Royal, Barrie, Maple Ridge)
+and to "turn on the ones that passed".
+
+**Done by chat 2:** the 27 employers of 2026-12-21 (all have jobs); Toronto Hydro; `pipeline/robots.py`, which reads
+robots.txt by the standard; `scripts/save_data.py` keeps a collection when sources.json changes while it runs; the
+workflow **New employers** (id 463255929), which reads a newly switched-on employer right after the merge and publishes it
+(worked live with Toronto Hydro, about 5 minutes); the reader `university_affairs` with 11 universities switched on; Suncor and Sun Life.
+
+**Runs that were still going. Look at them first:**
+1. New employers, run 50962398601: the first reading of the 11 universities (about 118 jobs; 10 s between pages, at most
+   10 job pages per university per run, so all texts take about 3 runs). Two were tried before (Regina, Lethbridge: every
+   job with full text). Check: do `ualberta ucalgary mtroyal ulethbridge uvic umanitoba uregina macewan yorku dalhousie
+   concordia` have jobs in `data/normalized/jobs.json`?
+2. Suncor (29 Canadian jobs on Workday's own count) and Sun Life (92): switched on in the save that added this section. Their
+   trial (run 50962465223) read both lists, but Workday slowed it down (HTTP 429) after about 20 jobs, so they are marked
+   `slow` like TD and CIBC: the list and the texts fill in over many hourly Workday catch-up runs. Check that they have jobs
+   and that the number grows.
+3. Find job sites, run 50958986217: sample pages of Canada's Job Bank for 30 employer names. Over 25 minutes without an end,
+   so Job Bank may not answer GitHub's computers (not confirmed). Look for `DUMP-SKIP` and `DUMP-BEGIN` in its log.
+
+**Next steps, easiest first:**
+1. **ATB (49 jobs): only a sources.json entry, no new reader.** The sitemap and the job pages open for our reader, and the pages
+   carry JobPosting data: adapter `schema_jobs`, `"url": "https://careers.atb.com/careers"`, `"sitemap_url":
+   "https://careers.atb.com/careers/sitemap.xml?domain=atb.com"`, `"job_path": "/careers/job/"`, `"official_domain":
+   "atb.com"`. Trap: `validThrough` on the page seen is exactly 180 days after posting, so it looks automatic, not a real
+   deadline; do not show it as the closing date (check more pages first).
+2. **Barrie (33 jobs) and Maple Ridge (19): one small new reader for HiringPlatform (VidCruiter).** Plain HTML:
+   `https://barrie.hiringplatform.ca/list/external` (it redirects to `/list/Careers`) and
+   `https://mapleridge.hiringplatform.ca/list/external`. A job is a `.vidcruiter-job-item` (link in `.vidcruiter-job-item-title`
+   to `/processes/<id>`); the job page's text is in `.vidcruiter-job-board-individual-container`, with the closing date as
+   "Application Deadline:" (Barrie) or "Closing:" (Maple Ridge). `city_pages.py` is the closest example.
+3. **Kelowna, Coquitlam, Chilliwack, Kamloops, Maple Ridge through Job Bank**, if run 3 shows it answers. Its robots.txt allows
+   it (5 s between pages). One employer's list: `https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Kelowna&fprov=BC`.
+   A web search showed recent postings there from Kelowna, Coquitlam and Chilliwack (Job Bank republishes CivicJobs.ca).
+4. **Laval:** the city's "Offres d'emploi" open data on donneesquebec.ca (CC-BY 4.0, JSON and CSV, per a web search). That site's
+   robots.txt forbids `/recherche/api/`; find the file's own address on the dataset page and check that it is allowed.
+5. **Teck (97) and Nutrien (609):** `sf_rmk` with `"list": "sitemap"` reads them, but both include jobs abroad and the sitemap has
+   no place, so a "Canada only" step is needed first.
+6. Nothing found yet: CN, Toronto Police, Longueuil, Kingston, St. Albert, Okotoks. The hiring system of York Region, Newmarket,
+   Whitehorse and Kamloops (HRSmart) allows single job pages (`/hr/ats/Posting/view/<n>`) but forbids the list.
+
+Sample pages for steps 1 and 2: log of Find job sites run 50962400294 (each page is gzip + base64 between DUMP-BEGIN and
+DUMP-END). To get new ones: put addresses in `discover/dump_urls.txt`, save, run Find job sites with `only` = `dump`.
+
+**What was agreed about "bypassing":** the owner asked for a way around these blocks. Chat 2 told the owner it would not get
+around robot checks, "forbidden" (403) answers or robots.txt, and looked for an open way in instead: the employer's
+real job site (Suncor, Sun Life), a public board where the employer posts (University Affairs, Job Bank), or open data.
+
+**Question the owner has not answered:** put Loblaw on the board? (About 2,770 jobs, many part-time store jobs; it could slow the board.)
+
+**Held branch:** `chat/1221-214946-8997-12641` is chat 2's own old copy, already in Build 78: the owner can reject it on the dashboard.
 
 ## Moved to a public repository (2026-12-15)
 - This repository, `job-board`, is a fresh public copy of the private `Job-finder` (made public for unlimited free
