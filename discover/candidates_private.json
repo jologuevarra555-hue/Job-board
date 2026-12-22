@@ -1,0 +1,1856 @@
+{
+ "note": "Chat 4's list: private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json, read together with it by scripts/find_sites.py. Its own file, so that chats adding employers at the same time do not block each other. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Nike",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nike.com",
+   "start": [
+    "https://careers.nike.com/",
+    "https://careers.nike.com/jobs"
+   ]
+  },
+  {
+   "name": "PUMA",
+   "kind": "private",
+   "province": "CA",
+   "domain": "puma.com",
+   "start": [
+    "https://about.puma.com/en/careers",
+    "https://about.puma.com/en/careers/job-openings"
+   ]
+  },
+  {
+   "name": "McDonald's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcdonalds.ca",
+   "start": [
+    "https://careers.mcdonalds.ca/",
+    "https://careers.mcdonalds.ca/jobs"
+   ]
+  },
+  {
+   "name": "Amazon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amazon.jobs",
+   "start": [
+    "https://www.amazon.jobs/en/locations/canada",
+    "https://www.amazon.jobs/en/"
+   ]
+  },
+  {
+   "name": "Amazon Canada (warehouse jobs)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amazon.ca",
+   "start": [
+    "https://hiring.amazon.ca/",
+    "https://hiring.amazon.ca/llms.txt"
+   ]
+  },
+  {
+   "name": "Apple",
+   "kind": "private",
+   "province": "CA",
+   "domain": "apple.com",
+   "start": [
+    "https://jobs.apple.com/en-ca/search?location=canada-CANC",
+    "https://www.apple.com/careers/ca/"
+   ]
+  },
+  {
+   "name": "Best Buy Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bestbuy.ca",
+   "start": [
+    "https://www.bestbuy.ca/en-ca/about/careers/blt4e7ea1a1b0e41e84",
+    "https://careers.bestbuy.ca/"
+   ]
+  },
+  {
+   "name": "IKEA Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ikea.com",
+   "start": [
+    "https://jobs.ikea.com/en",
+    "https://www.ikea.com/ca/en/this-is-ikea/work-with-us/"
+   ]
+  },
+  {
+   "name": "The Home Depot Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "homedepot.ca",
+   "start": [
+    "https://careers.homedepot.ca/"
+   ]
+  },
+  {
+   "name": "RONA",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rona.ca",
+   "start": [
+    "https://careers.rona.ca/",
+    "https://www.rona.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Staples Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "staples.ca",
+   "start": [
+    "https://careers.staples.ca/",
+    "https://www.staples.ca/a/content/careers"
+   ]
+  },
+  {
+   "name": "Dollarama",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dollarama.com",
+   "start": [
+    "https://www.dollarama.com/en-CA/corp/careers",
+    "https://jobs.dollarama.com/"
+   ]
+  },
+  {
+   "name": "Dollar Tree Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dollartreecanada.com",
+   "start": [
+    "https://www.dollartreecanada.com/careers"
+   ]
+  },
+  {
+   "name": "Giant Tiger",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gianttiger.com",
+   "start": [
+    "https://careers.gianttiger.com/",
+    "https://www.gianttiger.com/pages/careers"
+   ]
+  },
+  {
+   "name": "TJX Canada (Winners, HomeSense, Marshalls)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tjx.com",
+   "start": [
+    "https://jobs.tjx.com/canada/en",
+    "https://jobs.tjx.com/global/en"
+   ]
+  },
+  {
+   "name": "Indigo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "indigo.ca",
+   "start": [
+    "https://www.indigo.ca/en-ca/careers/",
+    "https://careers.indigo.ca/"
+   ]
+  },
+  {
+   "name": "Sephora Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sephora.com",
+   "start": [
+    "https://jobs.sephora.com/",
+    "https://jobs.sephora.com/CA/en"
+   ]
+  },
+  {
+   "name": "H&M",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hm.com",
+   "start": [
+    "https://career.hm.com/",
+    "https://career.hm.com/search/"
+   ]
+  },
+  {
+   "name": "Zara Canada (Inditex)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "inditexcareers.com",
+   "start": [
+    "https://www.inditexcareers.com/portalweb/en/home"
+   ]
+  },
+  {
+   "name": "Uniqlo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uniqlo.com",
+   "start": [
+    "https://www.uniqlo.com/ca/en/contents/corp/careers/"
+   ]
+  },
+  {
+   "name": "Gap Inc. Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gapinc.com",
+   "start": [
+    "https://jobs.gapinc.com/",
+    "https://www.gapinc.com/en-us/careers"
+   ]
+  },
+  {
+   "name": "adidas",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adidas-group.com",
+   "start": [
+    "https://careers.adidas-group.com/",
+    "https://careers.adidas-group.com/jobs"
+   ]
+  },
+  {
+   "name": "Under Armour",
+   "kind": "private",
+   "province": "CA",
+   "domain": "underarmour.com",
+   "start": [
+    "https://careers.underarmour.com/"
+   ]
+  },
+  {
+   "name": "New Balance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "newbalance.com",
+   "start": [
+    "https://jobs.newbalance.com/"
+   ]
+  },
+  {
+   "name": "Foot Locker Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "footlocker.com",
+   "start": [
+    "https://careers.footlocker.com/"
+   ]
+  },
+  {
+   "name": "Skechers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skechers.com",
+   "start": [
+    "https://careers.skechers.com/"
+   ]
+  },
+  {
+   "name": "Aritzia",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aritzia.com",
+   "start": [
+    "https://careers.aritzia.com/",
+    "https://www.aritzia.com/en/aritzia-careers"
+   ]
+  },
+  {
+   "name": "Arc'teryx",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arcteryx.com",
+   "start": [
+    "https://careers.arcteryx.com/",
+    "https://arcteryx.com/ca/en/careers"
+   ]
+  },
+  {
+   "name": "MEC",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mec.ca",
+   "start": [
+    "https://www.mec.ca/en/explore/careers",
+    "https://careers.mec.ca/"
+   ]
+  },
+  {
+   "name": "Roots",
+   "kind": "private",
+   "province": "CA",
+   "domain": "roots.com",
+   "start": [
+    "https://careers.roots.com/",
+    "https://www.roots.com/ca/en/careers.html"
+   ]
+  },
+  {
+   "name": "Canada Goose",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadagoose.com",
+   "start": [
+    "https://careers.canadagoose.com/",
+    "https://www.canadagoose.com/ca/en/careers/careers.html"
+   ]
+  },
+  {
+   "name": "Simons",
+   "kind": "private",
+   "province": "CA",
+   "domain": "simons.ca",
+   "start": [
+    "https://www.simons.ca/en/careers",
+    "https://careers.simons.ca/"
+   ]
+  },
+  {
+   "name": "Holt Renfrew",
+   "kind": "private",
+   "province": "CA",
+   "domain": "holtrenfrew.com",
+   "start": [
+    "https://www.holtrenfrew.com/en/careers",
+    "https://careers.holtrenfrew.com/"
+   ]
+  },
+  {
+   "name": "Groupe Dynamite",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupedynamite.com",
+   "start": [
+    "https://careers.groupedynamite.com/",
+    "https://www.groupedynamite.com/careers"
+   ]
+  },
+  {
+   "name": "Ardene",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ardene.com",
+   "start": [
+    "https://careers.ardene.com/",
+    "https://www.ardene.com/ca/en/careers.html"
+   ]
+  },
+  {
+   "name": "Reitmans",
+   "kind": "private",
+   "province": "CA",
+   "domain": "reitmans.com",
+   "start": [
+    "https://www.reitmans.com/en/careers",
+    "https://careers.reitmans.com/"
+   ]
+  },
+  {
+   "name": "Leon's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leons.ca",
+   "start": [
+    "https://www.leons.ca/pages/careers",
+    "https://careers.leons.ca/"
+   ]
+  },
+  {
+   "name": "The Brick",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thebrick.com",
+   "start": [
+    "https://www.thebrick.com/pages/careers",
+    "https://careers.thebrick.com/"
+   ]
+  },
+  {
+   "name": "Structube",
+   "kind": "private",
+   "province": "CA",
+   "domain": "structube.com",
+   "start": [
+    "https://www.structube.com/en_ca/careers",
+    "https://careers.structube.com/"
+   ]
+  },
+  {
+   "name": "London Drugs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "londondrugs.com",
+   "start": [
+    "https://careers.londondrugs.com/",
+    "https://www.londondrugs.com/careers/"
+   ]
+  },
+  {
+   "name": "Rexall",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rexall.ca",
+   "start": [
+    "https://www.rexall.ca/careers",
+    "https://careers.rexall.ca/"
+   ]
+  },
+  {
+   "name": "Metro Inc.",
+   "kind": "private",
+   "province": "CA",
+   "domain": "metro.ca",
+   "start": [
+    "https://corpo.metro.ca/en/careers.html",
+    "https://jobs.metro.ca/"
+   ]
+  },
+  {
+   "name": "Save-On-Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "saveonfoods.com",
+   "start": [
+    "https://careers.saveonfoods.com/",
+    "https://www.saveonfoods.com/careers/"
+   ]
+  },
+  {
+   "name": "Longo's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "longos.com",
+   "start": [
+    "https://www.longos.com/careers",
+    "https://careers.longos.com/"
+   ]
+  },
+  {
+   "name": "Farm Boy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "farmboy.ca",
+   "start": [
+    "https://www.farmboy.ca/careers/",
+    "https://careers.farmboy.ca/"
+   ]
+  },
+  {
+   "name": "T&T Supermarket",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tntsupermarket.com",
+   "start": [
+    "https://careers.tntsupermarket.com/",
+    "https://www.tntsupermarket.com/eng/careers"
+   ]
+  },
+  {
+   "name": "Circle K (Couche-Tard)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "circlek.com",
+   "start": [
+    "https://careers.circlek.com/",
+    "https://workwithus.circlek.com/ca/en"
+   ]
+  },
+  {
+   "name": "7-Eleven Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "7-eleven.ca",
+   "start": [
+    "https://careers.7-eleven.ca/",
+    "https://7-eleven.ca/careers"
+   ]
+  },
+  {
+   "name": "Princess Auto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "princessauto.com",
+   "start": [
+    "https://www.princessauto.com/en/careers",
+    "https://careers.princessauto.com/"
+   ]
+  },
+  {
+   "name": "Pet Valu",
+   "kind": "private",
+   "province": "CA",
+   "domain": "petvalu.com",
+   "start": [
+    "https://careers.petvalu.com/"
+   ]
+  },
+  {
+   "name": "PetSmart",
+   "kind": "private",
+   "province": "CA",
+   "domain": "petsmart.com",
+   "start": [
+    "https://careers.petsmart.com/",
+    "https://careers.petsmart.com/locations/canada"
+   ]
+  },
+  {
+   "name": "Michaels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "michaels.com",
+   "start": [
+    "https://careers.michaels.com/",
+    "https://careers.michaels.com/ca/en"
+   ]
+  },
+  {
+   "name": "Value Village (Savers)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "savers.com",
+   "start": [
+    "https://careers.savers.com/",
+    "https://www.savers.com/careers"
+   ]
+  },
+  {
+   "name": "Cineplex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cineplex.com",
+   "start": [
+    "https://careers.cineplex.com/",
+    "https://www.cineplex.com/careers"
+   ]
+  },
+  {
+   "name": "GoodLife Fitness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goodlifefitness.com",
+   "start": [
+    "https://careers.goodlifefitness.com/",
+    "https://www.goodlifefitness.com/careers.html"
+   ]
+  },
+  {
+   "name": "Tim Hortons",
+   "kind": "private",
+   "province": "CA",
+   "domain": "timhortons.ca",
+   "start": [
+    "https://careers.timhortons.ca/",
+    "https://www.timhortons.ca/careers"
+   ]
+  },
+  {
+   "name": "Starbucks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "starbucks.com",
+   "start": [
+    "https://careers.starbucks.com/",
+    "https://apply.starbucks.com/careers"
+   ]
+  },
+  {
+   "name": "A&W Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aw.ca",
+   "start": [
+    "https://web.aw.ca/en/careers",
+    "https://careers.aw.ca/"
+   ]
+  },
+  {
+   "name": "Recipe Unlimited",
+   "kind": "private",
+   "province": "CA",
+   "domain": "recipeunlimited.com",
+   "start": [
+    "https://careers.recipeunlimited.com/",
+    "https://www.recipeunlimited.com/careers/"
+   ]
+  },
+  {
+   "name": "Boston Pizza",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bostonpizza.com",
+   "start": [
+    "https://bostonpizza.com/en/careers.html",
+    "https://careers.bostonpizza.com/"
+   ]
+  },
+  {
+   "name": "Earls",
+   "kind": "private",
+   "province": "CA",
+   "domain": "earls.ca",
+   "start": [
+    "https://earls.ca/careers/",
+    "https://careers.earls.ca/"
+   ]
+  },
+  {
+   "name": "Cactus Club Cafe",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cactusclubcafe.com",
+   "start": [
+    "https://www.cactusclubcafe.com/careers/",
+    "https://careers.cactusclubcafe.com/"
+   ]
+  },
+  {
+   "name": "JOEY Restaurants",
+   "kind": "private",
+   "province": "CA",
+   "domain": "joeyrestaurants.com",
+   "start": [
+    "https://joeyrestaurants.com/careers",
+    "https://careers.joeyrestaurants.com/"
+   ]
+  },
+  {
+   "name": "The Keg",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thekeg.com",
+   "start": [
+    "https://thekeg.com/en/careers",
+    "https://careers.thekeg.com/"
+   ]
+  },
+  {
+   "name": "Compass Group Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "compass-canada.com",
+   "start": [
+    "https://www.compass-canada.com/careers/",
+    "https://careers.compass-canada.com/"
+   ]
+  },
+  {
+   "name": "Sodexo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sodexo.com",
+   "start": [
+    "https://careers.sodexo.com/",
+    "https://ca.sodexo.com/careers.html"
+   ]
+  },
+  {
+   "name": "Aramark Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aramark.com",
+   "start": [
+    "https://careers.aramark.com/",
+    "https://careers.aramark.com/canada/"
+   ]
+  },
+  {
+   "name": "Google",
+   "kind": "private",
+   "province": "CA",
+   "domain": "google.com",
+   "start": [
+    "https://www.google.com/about/careers/applications/jobs/results/?location=Canada"
+   ]
+  },
+  {
+   "name": "Microsoft",
+   "kind": "private",
+   "province": "CA",
+   "domain": "microsoft.com",
+   "start": [
+    "https://careers.microsoft.com/",
+    "https://apply.careers.microsoft.com/careers"
+   ]
+  },
+  {
+   "name": "IBM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ibm.com",
+   "start": [
+    "https://www.ibm.com/careers/search",
+    "https://careers.ibm.com/"
+   ]
+  },
+  {
+   "name": "SAP",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sap.com",
+   "start": [
+    "https://jobs.sap.com/",
+    "https://jobs.sap.com/search/?locationsearch=Canada"
+   ]
+  },
+  {
+   "name": "Oracle Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oracle.com",
+   "start": [
+    "https://careers.oracle.com/",
+    "https://careers.oracle.com/jobs/"
+   ]
+  },
+  {
+   "name": "Salesforce",
+   "kind": "private",
+   "province": "CA",
+   "domain": "salesforce.com",
+   "start": [
+    "https://careers.salesforce.com/en/jobs/?country=Canada"
+   ]
+  },
+  {
+   "name": "Cisco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cisco.com",
+   "start": [
+    "https://jobs.cisco.com/",
+    "https://careers.cisco.com/global/en"
+   ]
+  },
+  {
+   "name": "Adobe",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adobe.com",
+   "start": [
+    "https://careers.adobe.com/us/en"
+   ]
+  },
+  {
+   "name": "NVIDIA",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nvidia.com",
+   "start": [
+    "https://www.nvidia.com/en-us/about-nvidia/careers/",
+    "https://jobs.nvidia.com/careers"
+   ]
+  },
+  {
+   "name": "AMD",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amd.com",
+   "start": [
+    "https://careers.amd.com/careers-home/",
+    "https://careers.amd.com/"
+   ]
+  },
+  {
+   "name": "Dell Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dell.com",
+   "start": [
+    "https://jobs.dell.com/",
+    "https://jobs.dell.com/en/location/canada-jobs/375/6251999/2"
+   ]
+  },
+  {
+   "name": "Samsung Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "samsung.com",
+   "start": [
+    "https://www.samsung.com/ca/aboutsamsung/careers/"
+   ]
+  },
+  {
+   "name": "OpenText",
+   "kind": "private",
+   "province": "CA",
+   "domain": "opentext.com",
+   "start": [
+    "https://careers.opentext.com/",
+    "https://careers.opentext.com/us/en"
+   ]
+  },
+  {
+   "name": "BlackBerry",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blackberry.com",
+   "start": [
+    "https://www.blackberry.com/us/en/company/careers",
+    "https://careers.blackberry.com/"
+   ]
+  },
+  {
+   "name": "Autodesk",
+   "kind": "private",
+   "province": "CA",
+   "domain": "autodesk.com",
+   "start": [
+    "https://www.autodesk.com/careers/overview",
+    "https://careers.autodesk.com/"
+   ]
+  },
+  {
+   "name": "Electronic Arts",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ea.com",
+   "start": [
+    "https://jobs.ea.com/en_US/careers",
+    "https://www.ea.com/careers"
+   ]
+  },
+  {
+   "name": "Ubisoft",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ubisoft.com",
+   "start": [
+    "https://www.ubisoft.com/en-us/company/careers/search"
+   ]
+  },
+  {
+   "name": "Uber",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uber.com",
+   "start": [
+    "https://www.uber.com/ca/en/careers/list/"
+   ]
+  },
+  {
+   "name": "DoorDash",
+   "kind": "private",
+   "province": "CA",
+   "domain": "careersatdoordash.com",
+   "start": [
+    "https://careersatdoordash.com/",
+    "https://careersatdoordash.com/job-search/"
+   ]
+  },
+  {
+   "name": "SkipTheDishes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skipthedishes.com",
+   "start": [
+    "https://www.skipthedishes.com/careers",
+    "https://careers.skipthedishes.com/"
+   ]
+  },
+  {
+   "name": "Instacart",
+   "kind": "private",
+   "province": "CA",
+   "domain": "instacart.careers",
+   "start": [
+    "https://instacart.careers/",
+    "https://instacart.careers/current-openings/"
+   ]
+  },
+  {
+   "name": "Wealthsimple",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wealthsimple.com",
+   "start": [
+    "https://www.wealthsimple.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Questrade",
+   "kind": "private",
+   "province": "CA",
+   "domain": "questrade.com",
+   "start": [
+    "https://www.questrade.com/about-questrade/careers",
+    "https://careers.questrade.com/"
+   ]
+  },
+  {
+   "name": "Hootsuite",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hootsuite.com",
+   "start": [
+    "https://careers.hootsuite.com/",
+    "https://www.hootsuite.com/careers"
+   ]
+  },
+  {
+   "name": "Clio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clio.com",
+   "start": [
+    "https://www.clio.com/about/careers/",
+    "https://www.clio.com/about/careers/jobs/"
+   ]
+  },
+  {
+   "name": "Jobber",
+   "kind": "private",
+   "province": "CA",
+   "domain": "getjobber.com",
+   "start": [
+    "https://www.getjobber.com/about/careers/",
+    "https://getjobber.com/about/careers/"
+   ]
+  },
+  {
+   "name": "Benevity",
+   "kind": "private",
+   "province": "CA",
+   "domain": "benevity.com",
+   "start": [
+    "https://benevity.com/careers"
+   ]
+  },
+  {
+   "name": "Lightspeed",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lightspeedhq.com",
+   "start": [
+    "https://www.lightspeedhq.com/careers/",
+    "https://www.lightspeedhq.com/careers/openings/"
+   ]
+  },
+  {
+   "name": "Geotab",
+   "kind": "private",
+   "province": "CA",
+   "domain": "geotab.com",
+   "start": [
+    "https://careers.geotab.com/",
+    "https://www.geotab.com/careers/"
+   ]
+  },
+  {
+   "name": "D2L",
+   "kind": "private",
+   "province": "CA",
+   "domain": "d2l.com",
+   "start": [
+    "https://www.d2l.com/careers/",
+    "https://www.d2l.com/careers/jobs/"
+   ]
+  },
+  {
+   "name": "Kinaxis",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kinaxis.com",
+   "start": [
+    "https://www.kinaxis.com/en/careers"
+   ]
+  },
+  {
+   "name": "1Password",
+   "kind": "private",
+   "province": "CA",
+   "domain": "1password.com",
+   "start": [
+    "https://1password.com/careers",
+    "https://1password.com/jobs"
+   ]
+  },
+  {
+   "name": "Cohere",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cohere.com",
+   "start": [
+    "https://cohere.com/careers"
+   ]
+  },
+  {
+   "name": "Thomson Reuters",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thomsonreuters.com",
+   "start": [
+    "https://careers.thomsonreuters.com/us/en",
+    "https://www.thomsonreuters.com/en/careers.html"
+   ]
+  },
+  {
+   "name": "Mastercard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mastercard.com",
+   "start": [
+    "https://careers.mastercard.com/us/en"
+   ]
+  },
+  {
+   "name": "Visa",
+   "kind": "private",
+   "province": "CA",
+   "domain": "visa.com",
+   "start": [
+    "https://corporate.visa.com/en/jobs/"
+   ]
+  },
+  {
+   "name": "American Express",
+   "kind": "private",
+   "province": "CA",
+   "domain": "americanexpress.com",
+   "start": [
+    "https://www.americanexpress.com/en-us/careers/"
+   ]
+  },
+  {
+   "name": "Moneris",
+   "kind": "private",
+   "province": "CA",
+   "domain": "moneris.com",
+   "start": [
+    "https://www.moneris.com/en/about-moneris/careers",
+    "https://careers.moneris.com/"
+   ]
+  },
+  {
+   "name": "Interac",
+   "kind": "private",
+   "province": "CA",
+   "domain": "interac.ca",
+   "start": [
+    "https://www.interac.ca/en/careers/"
+   ]
+  },
+  {
+   "name": "EQ Bank (Equitable Bank)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equitablebank.ca",
+   "start": [
+    "https://www.equitablebank.ca/careers",
+    "https://careers.equitablebank.ca/"
+   ]
+  },
+  {
+   "name": "Fidelity Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fidelity.ca",
+   "start": [
+    "https://www.fidelity.ca/en/careers/",
+    "https://careers.fidelity.ca/"
+   ]
+  },
+  {
+   "name": "Edward Jones",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edwardjones.ca",
+   "start": [
+    "https://careers.edwardjones.ca/",
+    "https://www.edwardjones.ca/ca-en/careers"
+   ]
+  },
+  {
+   "name": "IGM Financial (IG Wealth, Mackenzie)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "igmfinancial.com",
+   "start": [
+    "https://www.igmfinancial.com/en/careers"
+   ]
+  },
+  {
+   "name": "Aviva Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aviva.ca",
+   "start": [
+    "https://www.aviva.ca/en/about-us/careers/",
+    "https://careers.aviva.ca/"
+   ]
+  },
+  {
+   "name": "Allstate Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "allstate.ca",
+   "start": [
+    "https://www.allstate.ca/careers",
+    "https://careers.allstate.ca/"
+   ]
+  },
+  {
+   "name": "Travelers Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "travelers.com",
+   "start": [
+    "https://careers.travelers.com/"
+   ]
+  },
+  {
+   "name": "iA Financial Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ia.ca",
+   "start": [
+    "https://ia.ca/careers",
+    "https://careers.ia.ca/"
+   ]
+  },
+  {
+   "name": "Beneva",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beneva.ca",
+   "start": [
+    "https://www.beneva.ca/en/careers",
+    "https://careers.beneva.ca/"
+   ]
+  },
+  {
+   "name": "Green Shield Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greenshield.ca",
+   "start": [
+    "https://www.greenshield.ca/en-ca/careers",
+    "https://careers.greenshield.ca/"
+   ]
+  },
+  {
+   "name": "Coast Capital Savings",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coastcapitalsavings.com",
+   "start": [
+    "https://www.coastcapitalsavings.com/careers",
+    "https://careers.coastcapitalsavings.com/"
+   ]
+  },
+  {
+   "name": "Vancity",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vancity.com",
+   "start": [
+    "https://www.vancity.com/about-vancity/careers",
+    "https://careers.vancity.com/"
+   ]
+  },
+  {
+   "name": "Meridian Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "meridiancu.ca",
+   "start": [
+    "https://www.meridiancu.ca/about-meridian/careers",
+    "https://careers.meridiancu.ca/"
+   ]
+  },
+  {
+   "name": "PwC Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pwc.com",
+   "start": [
+    "https://www.pwc.com/ca/en/careers.html",
+    "https://jobs-ca.pwc.com/ca/en"
+   ]
+  },
+  {
+   "name": "EY Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ey.com",
+   "start": [
+    "https://careers.ey.com/",
+    "https://careers.ey.com/ey/search/?locationsearch=Canada"
+   ]
+  },
+  {
+   "name": "Accenture Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "accenture.com",
+   "start": [
+    "https://www.accenture.com/ca-en/careers/jobsearch",
+    "https://www.accenture.com/ca-en/careers"
+   ]
+  },
+  {
+   "name": "MNP",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mnp.ca",
+   "start": [
+    "https://www.mnp.ca/en/careers",
+    "https://careers.mnp.ca/"
+   ]
+  },
+  {
+   "name": "BDO Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bdo.ca",
+   "start": [
+    "https://www.bdo.ca/careers",
+    "https://careers.bdo.ca/"
+   ]
+  },
+  {
+   "name": "Grant Thornton Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "doanegrantthornton.ca",
+   "start": [
+    "https://www.doanegrantthornton.ca/careers/",
+    "https://careers.doanegrantthornton.ca/"
+   ]
+  },
+  {
+   "name": "PepsiCo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pepsicojobs.com",
+   "start": [
+    "https://www.pepsicojobs.com/main/",
+    "https://www.pepsicojobs.com/canada"
+   ]
+  },
+  {
+   "name": "Coca-Cola Canada Bottling",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cokecanada.com",
+   "start": [
+    "https://www.cokecanada.com/careers",
+    "https://careers.cokecanada.com/"
+   ]
+  },
+  {
+   "name": "Nestle Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nestle.ca",
+   "start": [
+    "https://www.corporate.nestle.ca/en/jobs",
+    "https://www.nestle.ca/en/jobs"
+   ]
+  },
+  {
+   "name": "Kraft Heinz Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kraftheinzcompany.com",
+   "start": [
+    "https://careers.kraftheinzcompany.com/"
+   ]
+  },
+  {
+   "name": "Unilever Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "unilever.com",
+   "start": [
+    "https://careers.unilever.com/",
+    "https://careers.unilever.com/canada"
+   ]
+  },
+  {
+   "name": "Procter & Gamble Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pgcareers.com",
+   "start": [
+    "https://www.pgcareers.com/",
+    "https://www.pgcareers.com/global/en/canada"
+   ]
+  },
+  {
+   "name": "L'Oreal Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "loreal.com",
+   "start": [
+    "https://careers.loreal.com/en_US/jobs/SearchJobs",
+    "https://careers.loreal.com/"
+   ]
+  },
+  {
+   "name": "Mondelez Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mondelezinternational.com",
+   "start": [
+    "https://www.mondelezinternational.com/careers/jobs/"
+   ]
+  },
+  {
+   "name": "Cargill",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cargill.com",
+   "start": [
+    "https://careers.cargill.com/en",
+    "https://careers.cargill.com/en/canada-jobs"
+   ]
+  },
+  {
+   "name": "McCain Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mccain.com",
+   "start": [
+    "https://careers.mccain.com/",
+    "https://www.mccain.com/careers/"
+   ]
+  },
+  {
+   "name": "Saputo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "saputo.com",
+   "start": [
+    "https://careers.saputo.com/",
+    "https://www.saputo.com/en/careers"
+   ]
+  },
+  {
+   "name": "Molson Coors",
+   "kind": "private",
+   "province": "CA",
+   "domain": "molsoncoors.com",
+   "start": [
+    "https://jobs.molsoncoors.com/",
+    "https://www.molsoncoors.com/careers"
+   ]
+  },
+  {
+   "name": "Labatt",
+   "kind": "private",
+   "province": "CA",
+   "domain": "labatt.com",
+   "start": [
+    "https://www.labatt.com/careers/",
+    "https://careers.labatt.com/"
+   ]
+  },
+  {
+   "name": "FedEx Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fedex.com",
+   "start": [
+    "https://careers.fedex.com/",
+    "https://careers.fedex.com/canada"
+   ]
+  },
+  {
+   "name": "UPS Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jobs-ups.ca",
+   "start": [
+    "https://www.jobs-ups.ca/",
+    "https://www.jobs-ups.ca/search-jobs"
+   ]
+  },
+  {
+   "name": "DHL Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dhl.com",
+   "start": [
+    "https://careers.dhl.com/global/en",
+    "https://careers.dhl.com/amer/en"
+   ]
+  },
+  {
+   "name": "Bison Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bisontransport.com",
+   "start": [
+    "https://www.bisontransport.com/careers",
+    "https://careers.bisontransport.com/"
+   ]
+  },
+  {
+   "name": "GFL Environmental",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gflenv.com",
+   "start": [
+    "https://gflenv.com/careers/",
+    "https://jobs.gflenv.com/"
+   ]
+  },
+  {
+   "name": "WM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wm.com",
+   "start": [
+    "https://careers.wm.com/",
+    "https://careers.wm.com/canada"
+   ]
+  },
+  {
+   "name": "Flair Airlines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flyflair.com",
+   "start": [
+    "https://flyflair.com/careers",
+    "https://careers.flyflair.com/"
+   ]
+  },
+  {
+   "name": "Marriott",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marriott.com",
+   "start": [
+    "https://careers.marriott.com/",
+    "https://jobs.marriott.com/marriott/jobs?country=Canada"
+   ]
+  },
+  {
+   "name": "Hilton",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hilton.com",
+   "start": [
+    "https://jobs.hilton.com/us/en",
+    "https://jobs.hilton.com/ca/en"
+   ]
+  },
+  {
+   "name": "Fairmont (Accor)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "accor.com",
+   "start": [
+    "https://careers.accor.com/global/en",
+    "https://careers.accor.com/"
+   ]
+  },
+  {
+   "name": "Pursuit (Banff, Jasper)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pursuitcollection.com",
+   "start": [
+    "https://www.pursuitcollection.com/careers/",
+    "https://careers.pursuitcollection.com/"
+   ]
+  },
+  {
+   "name": "Toyota Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toyota.ca",
+   "start": [
+    "https://www.toyota.ca/toyota/en/about/careers",
+    "https://careers.toyota.ca/"
+   ]
+  },
+  {
+   "name": "Honda Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "honda.ca",
+   "start": [
+    "https://www.honda.ca/en/careers",
+    "https://careers.honda.ca/"
+   ]
+  },
+  {
+   "name": "Ford Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ford.com",
+   "start": [
+    "https://www.careers.ford.com/",
+    "https://corporate.ford.com/careers.html"
+   ]
+  },
+  {
+   "name": "General Motors Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gm.com",
+   "start": [
+    "https://search-careers.gm.com/en/",
+    "https://careers.gm.com/"
+   ]
+  },
+  {
+   "name": "Magna International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "magna.com",
+   "start": [
+    "https://www.magna.com/company/careers",
+    "https://careers.magna.com/"
+   ]
+  },
+  {
+   "name": "Linamar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "linamar.com",
+   "start": [
+    "https://www.linamar.com/careers",
+    "https://careers.linamar.com/"
+   ]
+  },
+  {
+   "name": "EllisDon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ellisdon.com",
+   "start": [
+    "https://www.ellisdon.com/careers",
+    "https://careers.ellisdon.com/"
+   ]
+  },
+  {
+   "name": "Aecon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aecon.com",
+   "start": [
+    "https://www.aecon.com/careers",
+    "https://careers.aecon.com/"
+   ]
+  },
+  {
+   "name": "Bird Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bird.ca",
+   "start": [
+    "https://www.bird.ca/careers",
+    "https://careers.bird.ca/"
+   ]
+  },
+  {
+   "name": "Graham Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grahambuilds.com",
+   "start": [
+    "https://www.grahambuilds.com/careers/",
+    "https://careers.grahambuilds.com/"
+   ]
+  },
+  {
+   "name": "AECOM",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aecom.jobs",
+   "start": [
+    "https://aecom.jobs/",
+    "https://aecom.jobs/canada/jobs/"
+   ]
+  },
+  {
+   "name": "Hatch",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hatch.com",
+   "start": [
+    "https://www.hatch.com/en/Careers",
+    "https://jobs.hatch.com/"
+   ]
+  },
+  {
+   "name": "Jacobs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jacobs.com",
+   "start": [
+    "https://careers.jacobs.com/",
+    "https://www.jacobs.com/careers"
+   ]
+  },
+  {
+   "name": "Siemens Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "siemens.com",
+   "start": [
+    "https://jobs.siemens.com/careers",
+    "https://www.siemens.com/ca/en/company/jobs.html"
+   ]
+  },
+  {
+   "name": "Parkland Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parkland.ca",
+   "start": [
+    "https://www.parkland.ca/en/careers",
+    "https://careers.parkland.ca/"
+   ]
+  },
+  {
+   "name": "Ovintiv",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ovintiv.com",
+   "start": [
+    "https://www.ovintiv.com/careers/",
+    "https://careers.ovintiv.com/"
+   ]
+  },
+  {
+   "name": "ConocoPhillips Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conocophillips.com",
+   "start": [
+    "https://careers.conocophillips.com/"
+   ]
+  },
+  {
+   "name": "NOVA Chemicals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novachem.com",
+   "start": [
+    "https://www.novachem.com/careers/",
+    "https://careers.novachem.com/"
+   ]
+  },
+  {
+   "name": "GardaWorld",
+   "kind": "private",
+   "province": "CA",
+   "domain": "garda.com",
+   "start": [
+    "https://jobs.garda.com/",
+    "https://www.garda.com/careers"
+   ]
+  },
+  {
+   "name": "Paladin Security",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paladinsecurity.com",
+   "start": [
+    "https://paladinsecurity.com/careers/",
+    "https://careers.paladinsecurity.com/"
+   ]
+  },
+  {
+   "name": "Securitas Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "securitas.ca",
+   "start": [
+    "https://www.securitas.ca/careers/",
+    "https://careers.securitas.ca/"
+   ]
+  },
+  {
+   "name": "CBRE Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cbre.com",
+   "start": [
+    "https://careers.cbre.com/",
+    "https://careers.cbre.com/en_US/careers/SearchJobs"
+   ]
+  },
+  {
+   "name": "Colliers Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "colliers.com",
+   "start": [
+    "https://careers.colliers.com/"
+   ]
+  },
+  {
+   "name": "FirstService Residential",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fsresidential.com",
+   "start": [
+    "https://www.fsresidential.com/british-columbia/careers/",
+    "https://careers.fsresidential.com/"
+   ]
+  },
+  {
+   "name": "Boardwalk",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bwalk.com",
+   "start": [
+    "https://www.bwalk.com/en-ca/careers",
+    "https://careers.bwalk.com/"
+   ]
+  },
+  {
+   "name": "Videotron (Quebecor)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "quebecor.com",
+   "start": [
+    "https://www.quebecor.com/en/careers",
+    "https://careers.quebecor.com/"
+   ]
+  },
+  {
+   "name": "Cogeco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cogeco.com",
+   "start": [
+    "https://corpo.cogeco.com/cgo/en/careers/",
+    "https://jobs.cogeco.com/"
+   ]
+  },
+  {
+   "name": "LifeLabs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lifelabs.com",
+   "start": [
+    "https://www.lifelabs.com/careers/",
+    "https://careers.lifelabs.com/"
+   ]
+  },
+  {
+   "name": "Dynacare",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dynacare.ca",
+   "start": [
+    "https://www.dynacare.ca/careers.aspx",
+    "https://careers.dynacare.ca/"
+   ]
+  },
+  {
+   "name": "Pfizer Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pfizer.ca",
+   "start": [
+    "https://www.pfizer.ca/careers",
+    "https://www.pfizer.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Sanofi Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sanofi.com",
+   "start": [
+    "https://jobs.sanofi.com/en",
+    "https://jobs.sanofi.com/en/location/canada-jobs/2649/6251999/2"
+   ]
+  },
+  {
+   "name": "AstraZeneca Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "astrazeneca.com",
+   "start": [
+    "https://careers.astrazeneca.com/",
+    "https://careers.astrazeneca.com/canada"
+   ]
+  },
+  {
+   "name": "Roche Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "roche.com",
+   "start": [
+    "https://careers.roche.com/global/en",
+    "https://careers.roche.com/ca/en"
+   ]
+  },
+  {
+   "name": "Apotex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "apotex.com",
+   "start": [
+    "https://careers.apotex.com/",
+    "https://www.apotex.com/ca/en/careers"
+   ]
+  },
+  {
+   "name": "Medtronic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "medtronic.com",
+   "start": [
+    "https://careers.medtronic.com/",
+    "https://jobs.medtronic.com/"
+   ]
+  },
+  {
+   "name": "Vale Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vale.com",
+   "start": [
+    "https://vale.com/careers",
+    "https://vale.com/canada/careers"
+   ]
+  },
+  {
+   "name": "Rio Tinto Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "riotinto.com",
+   "start": [
+    "https://jobs.riotinto.com/",
+    "https://www.riotinto.com/en/careers"
+   ]
+  },
+  {
+   "name": "Agnico Eagle",
+   "kind": "private",
+   "province": "CA",
+   "domain": "agnicoeagle.com",
+   "start": [
+    "https://careers.agnicoeagle.com/",
+    "https://www.agnicoeagle.com/English/careers/default.aspx"
+   ]
+  },
+  {
+   "name": "Toys R Us Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toysrus.ca",
+   "start": [
+    "https://www.toysrus.ca/en/careers.html",
+    "https://careers.toysrus.ca/"
+   ]
+  }
+ ]
+}

@@ -96,11 +96,26 @@ class FindSites(unittest.TestCase):
         self.assertEqual(fs.follow_links(html, "https://jobs.example/list", "rid="),
                          ["https://jobs.example/view?rid=1&x=2", "https://jobs.example/view?rid=2"])
 
+    def test_other_lists_are_read_too_and_a_domain_counts_once(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, rows in (("candidates", [("City", "city.ca")]), ("candidates_private", [("Shop", "shop.ca"), ("City 2", "City.ca")]),
+                               ("other", [("No", "no.ca")])):
+                (Path(tmp) / f"{name}.json").write_text(json.dumps({"candidates": [{"name": n, "domain": d} for n, d in rows]}))
+            self.assertEqual([c["name"] for c in fs.load_candidates(Path(tmp) / "candidates.json")], ["City", "Shop"])
+
+    def test_every_candidate_starts_on_its_own_website(self):
+        for c in fs.load_candidates(Path(__file__).resolve().parent.parent / "discover" / "candidates.json"):
+            self.assertTrue(c["name"] and c["kind"] and c["province"], c)
+            self.assertRegex(c["domain"], r"^[a-z0-9.-]+\.[a-z]+$")
+
     def test_detect(self):
         names = lambda html, url="https://x.ca/": [p["platform"] for p in fs.detect(html, url)]
         self.assertEqual(names("", "https://ucalgary.wd3.myworkdayjobs.com/careers"), ["workday"])
         self.assertIn("taleo", names('<a href="https://tbs.taleo.net/careersection/2/jobsearch.ftl">x</a>'))
         self.assertIn("schema_jobposting", names('{"@type": "JobPosting"}'))
+        self.assertEqual(names('<script src="https://tbcdn.talentbrew.com/x.js"></script>'), ["talentbrew"])
         self.assertEqual(names("<p>hello</p>"), [])
 
 
