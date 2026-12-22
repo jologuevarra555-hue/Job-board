@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T01:43:11+00:00",
+  "generated_at": "2026-12-22T03:34:50+00:00",
   "evaluated_on": "2026-12-21",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,11 +40,59 @@
     }
   },
   "counts": {
-    "normalized": 12257,
-    "matches": 8283,
-    "excluded": 3974
+    "normalized": 12375,
+    "matches": 8396,
+    "excluded": 3979
   },
   "matches": [
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72423",
+      "source_id": "concordia",
+      "title": "Migration and Politics- Assistant Professor",
+      "company": "Concordia University",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72423",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:33:47+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72751",
+      "source_id": "umanitoba",
+      "title": "Architecture - Assistant or Associate Professor (Landscape Architecture)",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72751",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
     {
       "job_key": "https://careers.torontomu.ca/psc/hrcgprd/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1&JobOpeningId=400494&PostingSeq=1",
       "source_id": "torontomu",
@@ -6206,6 +6254,31 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72892",
+      "source_id": "dalhousie",
+      "title": "Social Work - (2) Lecturers/Assistant Professors, Term (Mi’kmaq/Indigenous)",
+      "company": "Dalhousie University",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-22",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72892",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:33:11+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://uottawa.wd3.myworkdayjobs.com/uOttawa_External_Career_Site/job/Ottawa-ON/CUPE---H2027---AE---Centre-d-aide-en-physique----CUPE---W2027---TA---Physics-Help-Center_JR41618",
@@ -14240,6 +14313,108 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72792",
+      "source_id": "macewan",
+      "title": "Assistant Professor, Accounting",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72792",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text_fallback",
+      "flags": [
+        "employment_type_unknown",
+        "keywords_matched_in_unfocused_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72793",
+      "source_id": "macewan",
+      "title": "Assistant Professor, Design History",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72793",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text_fallback",
+      "flags": [
+        "employment_type_unknown",
+        "keywords_matched_in_unfocused_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72794",
+      "source_id": "macewan",
+      "title": "Assistant Professor, Visual Communication Design",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72794",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text_fallback",
+      "flags": [
+        "employment_type_unknown",
+        "keywords_matched_in_unfocused_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72463",
+      "source_id": "ulethbridge",
+      "title": "Education - (3) Assistant Teaching Professors, Term (Early years, Elementary, and/or Middle school)",
+      "company": "University of Lethbridge",
+      "location": "Lethbridge, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72463",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:32+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Director--Enterprise-Sustainability_2625614",
       "source_id": "cibc",
       "title": "Director, Enterprise Sustainability",
@@ -15821,6 +15996,32 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72499",
+      "source_id": "macewan",
+      "title": "Canada Research Chair, Tier 2 in Computational Biology",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72499",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text_fallback",
+      "flags": [
+        "employment_type_unknown",
+        "keywords_matched_in_unfocused_text"
+      ]
     },
     {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Data---Insights-Analyst_JR26120570-1",
@@ -25629,6 +25830,32 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72545",
+      "source_id": "macewan",
+      "title": "Business Analytics - Assistant Professor",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72545",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Calgary-Alberta-CAN/Photolink-Appraiser_R157192-1",
       "source_id": "intact",
       "title": "Photolink Appraiser",
@@ -26676,6 +26903,56 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72543",
+      "source_id": "mtroyal",
+      "title": "Archaeology - Assistant Professor",
+      "company": "Mount Royal University",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72543",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:25:45+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72544",
+      "source_id": "mtroyal",
+      "title": "Criminal Justice - Assistant Professor",
+      "company": "Mount Royal University",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72544",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:25:45+00:00",
+      "matched_terms": [
+        "research",
+        "crime",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/Surrey-BC-CAN/Client-Service-Assistant_R260031748",
       "source_id": "bmo",
       "title": "Client Service Assistant",
@@ -27346,6 +27623,55 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72887",
+      "source_id": "macewan",
+      "title": "Assistant Professor, Musicology",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72887",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72565",
+      "source_id": "umanitoba",
+      "title": "Physiology and Pathophysiology - Instructor 1",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72565",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities/manager-of-capital-construction-development.html",
@@ -28839,6 +29165,55 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72591",
+      "source_id": "yorku",
+      "title": "Sessional Assistant Professor, Teaching Stream in First-Year Engineering",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72591",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72574",
+      "source_id": "umanitoba",
+      "title": "Physics and Astronomy - Assistant Professor (Quantum Science)",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72574",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Director--Portfolio---Product-Owner_JR26120262-1",
@@ -32977,6 +33352,56 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72588",
+      "source_id": "uregina",
+      "title": "Dean, Faculty of Arts",
+      "company": "University of Regina",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72588",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:20+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72573",
+      "source_id": "umanitoba",
+      "title": "Canada Impact+ Emerging Leader in Data Science",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72573",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://aeso.wd3.myworkdayjobs.com/External/job/Calgary/Team-Lead--AI-and-Automation_R-2026960",
       "source_id": "aeso",
       "title": "Team Lead, AI and Automation",
@@ -34841,6 +35266,56 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72886",
+      "source_id": "dalhousie",
+      "title": "Canada Impact+ Emerging Leader, Underwater Acoustics; Defence and Dual Use Technologies",
+      "company": "Dalhousie University",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72886",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:33:11+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72814",
+      "source_id": "mtroyal",
+      "title": "Psychology - Assistant Professor",
+      "company": "Mount Royal University",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72814",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:25:45+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Toronto-Ontario-CAN/Business-Advisor---Change-Management-Specialist---OPL_R157289",
       "source_id": "intact",
       "title": "Business Advisor - Change Management Specialist - OPL",
@@ -36257,6 +36732,30 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72913",
+      "source_id": "umanitoba",
+      "title": "Preventive Dental Science - Assistant/Associate Professor (Pediatric Dentistry)",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72913",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://www.brantford.ca/your-government/careers/current-opportunities/job-profile?jobID=2766&jobType=student",
@@ -37740,6 +38239,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72917",
+      "source_id": "ucalgary",
+      "title": "Mechanical and Manufacturing Engineering - Assistant Professor (Mechatronic Systems Design)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72917",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Boston-Massachusetts/Head-of-Wealth-Advisor-and-Distribution-Analytics--US-_R_1528283",
@@ -44450,6 +44972,32 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72642",
+      "source_id": "yorku",
+      "title": "Assistant Professor, Teaching Stream in Managerial Accounting School of Administrative Studies, Faculty of Liberal Arts & Professional Studies",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-13",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72642",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/McGill-College-2001/Student-Affairs-Officer_JR0000084338",
       "source_id": "mcgill",
       "title": "Student Affairs Officer",
@@ -44667,6 +45215,56 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72972",
+      "source_id": "yorku",
+      "title": "Sessional Assistant Professor, Teaching Stream, Applied Human Anatomy (Biomechanics) and Physiology",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-14",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72972",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72973",
+      "source_id": "yorku",
+      "title": "Sessional Assistant Professor, Teaching Stream, Sociocultural Perspectives in Kinesiology and Health Science",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-14",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72973",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://uottawa.wd3.myworkdayjobs.com/uOttawa_External_Career_Site/job/Ottawa-ON/Teaching-Assistants-in-Microbiology_JR41790",
@@ -45015,6 +45613,123 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72651",
+      "source_id": "uregina",
+      "title": "Biology - Assistant Professor, Teaching Focused",
+      "company": "University of Regina",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72651",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:20+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72919",
+      "source_id": "ucalgary",
+      "title": "Electrical and Software Engineering - Assistant Professor (Electromagnetics)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72919",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72932",
+      "source_id": "ucalgary",
+      "title": "Electrical and Software Engineering - Assistant Professor (Controls and Robotics)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72932",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73002",
+      "source_id": "ucalgary",
+      "title": "Biological Sciences - Assistant Professor (Enzyme Design in Human Health and Biotechnology)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73002",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72980",
+      "source_id": "ucalgary",
+      "title": "Medicine - Associate Professor, Contingent Term (Urology Surgeon Scientist)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72980",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://uottawa.wd3.myworkdayjobs.com/uOttawa_External_Career_Site/job/Ottawa-ON/CORRECTOR----POR3101-A00---Winter-2027_JR41795",
@@ -46759,6 +47474,33 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73019",
+      "source_id": "macewan",
+      "title": "Psychology - Assistant Professor (Behaviour Analysis)",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-17",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73019",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text_fallback",
+      "flags": [
+        "employment_type_unknown",
+        "keywords_matched_in_unfocused_text"
+      ]
     },
     {
       "job_key": "https://www.saanich.ca/EN/main/local-government/careers-at-saanich/current-employment-opportunities/community-programmer-i-child-and-youth-services.html",
@@ -49123,6 +49865,30 @@
       ]
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72754",
+      "source_id": "uvic",
+      "title": "Canada Research Chair, Tier 1 in Aerospace Engineering",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-22",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72754",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://careers.torontomu.ca/psc/hrcgprd/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1&JobOpeningId=400614&PostingSeq=1",
       "source_id": "torontomu",
       "title": "Director, Clinical Faculty Affairs",
@@ -49322,6 +50088,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72771",
+      "source_id": "concordia",
+      "title": "Environmental Justice and Sustainable Media - Assistant Professor",
+      "company": "Concordia University",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72771",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:33:47+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Portfolio-Assistant--Private-Investment-Counsel_R260034809",
@@ -49672,6 +50461,129 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72895",
+      "source_id": "yorku",
+      "title": "Canada Research Chair, Tier 2 in Philosophy of Law",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72895",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73020",
+      "source_id": "macewan",
+      "title": "Arts and Science - Professional Faculty (Work-Integrated Learning Facilitator)",
+      "company": "MacEwan University",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73020",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:43+00:00",
+      "matched_terms": [
+        "research",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text_fallback",
+      "flags": [
+        "employment_type_unknown",
+        "keywords_matched_in_unfocused_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72783",
+      "source_id": "uregina",
+      "title": "University Librarian (Associate Professor or Professor)",
+      "company": "University of Regina",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72783",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:30:20+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72775",
+      "source_id": "umanitoba",
+      "title": "Canada Research Chair, Tier 2 in Indigenous Health, Food Security and Environmental Change in Northern Canada",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72775",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72782",
+      "source_id": "uvic",
+      "title": "CAPI China Chair (Associate/Full Professor)",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72782",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25749&siteid=5764&PageType=JobDetails&jobid=772257",
       "source_id": "halifax",
       "title": "Emergency Vehicle Technician - Eligibility List",
@@ -49818,6 +50730,54 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72806",
+      "source_id": "dalhousie",
+      "title": "Dentistry - Assistant or Associate Professor (Prosthodontist)",
+      "company": "Dalhousie University",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72806",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:33:11+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72808",
+      "source_id": "uvic",
+      "title": "Child and Youth Care - Indigenous Assistant Professor",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72808",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/MUHC-GLEN/Assistant-or-Associate-Professor--Clinical---Department-of-Pediatrics--Division-of-Adolescent-Medicine--C1-261022-_JR0000083493",
@@ -50195,6 +51155,30 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72983",
+      "source_id": "ulethbridge",
+      "title": "Academic Writing - Assistant Teaching Professor",
+      "company": "University of Lethbridge",
+      "location": "Lethbridge, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72983",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:32+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Mobile-Mortgage-Advisor---Bilingual_2625870",
@@ -50642,6 +51626,31 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73048",
+      "source_id": "yorku",
+      "title": "Associate or Full Professor and Director, Dahdaleh Institute for Global Health Research",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73048",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=TOWNOFOA&cws=43&rid=4832",
@@ -51281,6 +52290,104 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72976",
+      "source_id": "yorku",
+      "title": "Canada Research Chair (Tier 2), Disaster & Emergency Management",
+      "company": "York University",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72976",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:32:04+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72867",
+      "source_id": "umanitoba",
+      "title": "Dentistry - Assistant Professor/Associate Professor (Prosthodontics)",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72867",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72992",
+      "source_id": "uvic",
+      "title": "Finance - Assistant Professor, Tenure-Track",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72992",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72993",
+      "source_id": "uvic",
+      "title": "Business - Assistant Teaching Professor, 3-year Term (Artificial Intelligence, Machine Learning, and Data Analytics)",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72993",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Senior-Manager--Risk-Analytics-and-SAMU-Portfolio-Management_R260029377",
@@ -52229,6 +53336,30 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72868",
+      "source_id": "umanitoba",
+      "title": "Dentistry - Assistant/Associate Professor (Pediatric Dentistry)",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72868",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Plymouth-Meeting-Pennsylvania/Relationship-Banker-I---3051-Walton-Road--Plymouth-Meeting--PA--Full-Time-_R_1527465",
       "source_id": "td",
       "title": "Relationship Banker I - 3051 Walton Road, Plymouth Meeting, PA (Full Time)",
@@ -52356,6 +53487,56 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72907",
+      "source_id": "ualberta",
+      "title": "Project Manager, Sustainable Blood",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72907",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72908",
+      "source_id": "ualberta",
+      "title": "Canada Impact+ Emerging Leader in Artificial Intelligence in Education (Assistant Professor)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72908",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/St-Hyacinthe-QC-CAN/Senior-Relationship-Manager--Agriculture_R260027108",
       "source_id": "bmo",
       "title": "Senior Relationship Manager, Agriculture",
@@ -52418,6 +53599,128 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72909",
+      "source_id": "dalhousie",
+      "title": "Dean of Libraries",
+      "company": "Dalhousie University",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72909",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:33:11+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72950",
+      "source_id": "umanitoba",
+      "title": "Supply Chain Management - Faculty Appointment",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72950",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72981",
+      "source_id": "uvic",
+      "title": "Chair, Department of Electrical and Computer Engineering (Professor/Associate Professor)",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72981",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72951",
+      "source_id": "ualberta",
+      "title": "Electrical and Computer Engineering - Assistant or Associate Professor (Mechatronics & Robotics)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72951",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72952",
+      "source_id": "ualberta",
+      "title": "Indigenous Forestry - Endowed Chair (Assistant/Associate Professor)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72952",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://careers.albertahealthservices.ca/jobs/physician-assistant-internal-medicine-604705",
@@ -52590,6 +53893,30 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72962",
+      "source_id": "ualberta",
+      "title": "Education - Assistant Professor (Studies in Educational Leadership)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72962",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://careers.albertahealthservices.ca/jobs/physiotherapist-ii-pediatric-608657",
       "source_id": "ahs",
       "title": "Physiotherapist II - Pediatric",
@@ -52631,6 +53958,151 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72988",
+      "source_id": "ulethbridge",
+      "title": "Tenure Track – Professional Librarian",
+      "company": "University of Lethbridge",
+      "location": "Lethbridge, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-13",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72988",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:32+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72995",
+      "source_id": "uvic",
+      "title": "Canada Research Chair, Tier 2 in Molecular and Integrative Physiology (Assistant or Associate Professor)",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72995",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72996",
+      "source_id": "ucalgary",
+      "title": "Civil Engineering - Assistant Professor (Structural Engineering in Applied Digital and Emerging Technologies)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72996",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73012",
+      "source_id": "ualberta",
+      "title": "Electrical and Computer Engineering - Assistant or Associate Professor (Semiconductors)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73012",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73017",
+      "source_id": "ualberta",
+      "title": "Agricultural, Life & Environmental Sciences - Research Associate (Plant Genomics & Bioinformatics)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73017",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73025",
+      "source_id": "ualberta",
+      "title": "Clinical Child Psychology - Assistant Professor",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73025",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Peel-3487/Muriel-Gold-Visiting-Scholar_JR0000083756",
@@ -52716,6 +54188,128 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72937",
+      "source_id": "uvic",
+      "title": "Business - Assistant Professor (Entrepreneurship)",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72937",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72960",
+      "source_id": "uvic",
+      "title": "Marketing - Assistant Professor",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72960",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73032",
+      "source_id": "ucalgary",
+      "title": "Canada Research Chair, Tier 2 in Sustainable Soil Science for Food and Water Security",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73032",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73049",
+      "source_id": "ualberta",
+      "title": "Law, Crime and Justice Studies - Assistant Professor",
+      "company": "University of Alberta",
+      "location": "Camrose, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73049",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "crime"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73050",
+      "source_id": "ualberta",
+      "title": "Electrical and Computer Engineering - Assistant or Associate Professor (Radio Frequency Systems and Electromagnetic Resilience)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=73050",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://careers.albertahealthservices.ca/jobs/health-care-aide-604007",
@@ -53531,6 +55125,31 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72901",
+      "source_id": "uvic",
+      "title": "Don & Eleanor Rix BC Leadership Chair in Biomedical and Environmental Proteomics",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72901",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=COSC&cws=37&rid=3282",
@@ -55545,6 +57164,29 @@
       "flags": []
     },
     {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72518",
+      "source_id": "umanitoba",
+      "title": "Research Associates",
+      "company": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72518",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:28:37+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2476619",
       "source_id": "gcjobs",
       "title": "Nurse Practitioner",
@@ -56812,6 +58454,1118 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72680",
+      "source_id": "uvic",
+      "title": "Social Work - Assistant Teaching Professor",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72680",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72546",
+      "source_id": "uvic",
+      "title": "Molecular Life Sciences - Assistant Professor",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72546",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72427",
+      "source_id": "uvic",
+      "title": "Canada Impact+ Emerging Leader in AI-integrated Biomedical Devices",
+      "company": "University of Victoria",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72427",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:26:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72899",
+      "source_id": "ucalgary",
+      "title": "Mechanical and Manufacturing Engineering - Assistant Professor (Continuum Mechanics with Aerospace Applications)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72899",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72900",
+      "source_id": "ucalgary",
+      "title": "Mechanical and Manufacturing Engineering - Assistant Professor (Intelligent Mechanical Systems Design)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72900",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72865",
+      "source_id": "ucalgary",
+      "title": "Electrical and Software Engineering - Assistant Professor (Electric Machines/Power Electronics)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72865",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72866",
+      "source_id": "ucalgary",
+      "title": "Electrical and Software Engineering - Assistant Professor (Embedded Systems / Computer Engineering)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72866",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72851",
+      "source_id": "ucalgary",
+      "title": "Architecture - Assistant Professor (History and Theory)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72851",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72852",
+      "source_id": "ucalgary",
+      "title": "Planning - Assistant or Associate Professor (Housing and Sustainable Communities)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72852",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72853",
+      "source_id": "ucalgary",
+      "title": "Architecture - (2) Assistant Professors",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72853",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72831",
+      "source_id": "ucalgary",
+      "title": "Kinesiology - Assistant Professor (Sport Psychology)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72831",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72832",
+      "source_id": "ucalgary",
+      "title": "Kinesiology - Assistant Professor, Teaching (Sociocultural Dimensions of Sport and Physical Activity)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72832",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72847",
+      "source_id": "ucalgary",
+      "title": "Architecture - Assistant Professor (Building Envelope Design, Performance, and Construction)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72847",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72799",
+      "source_id": "ucalgary",
+      "title": "Education - Assistant Professor, Teaching (School & Applied Child Psychology)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72799",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72800",
+      "source_id": "ucalgary",
+      "title": "Counselling Psychology - Assistant Professor, Teaching Stream",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72800",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72773",
+      "source_id": "ucalgary",
+      "title": "Landscape Architecture - Assistant Professor (Advanced Technologies and Fabrication)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72773",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72719",
+      "source_id": "ucalgary",
+      "title": "Mathematics and Statistics - Assistant or Associate Professor (Algebra, with Applications)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72719",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72692",
+      "source_id": "ucalgary",
+      "title": "Werklund School of Education - Assistant or Associate Professor (Land/Place-based Education)",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72692",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72597",
+      "source_id": "ucalgary",
+      "title": "Multi-Sensor Systems for Autonomous and Intelligent Systems - Assistant Professor",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72597",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72575",
+      "source_id": "ucalgary",
+      "title": "Canada Research Chair, Tier II in Networked Infrastructure: Complexity, Resilience, and Micro-to-Macro Emergence",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72575",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72576",
+      "source_id": "ucalgary",
+      "title": "CIHR Canada Research Chair, Tier I in Concussion Treatment, Department of Psychology",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72576",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72347",
+      "source_id": "ucalgary",
+      "title": "Law - Assistant or Associate Professor",
+      "company": "University of Calgary",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72347",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:24:03+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72889",
+      "source_id": "ualberta",
+      "title": "Geology/Earth Sciences - Assistant Professor (Geochronology and Radiogenic Isotope Geochemistry)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72889",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72894",
+      "source_id": "ualberta",
+      "title": "Canada Research Chair, Tier 2 in Health Humanities, Equity, and Artificial Intelligence (Assistant/Associate Professor)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72894",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72850",
+      "source_id": "ualberta",
+      "title": "Computing Science - Assistant Professor (Theory)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72850",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72836",
+      "source_id": "ualberta",
+      "title": "Vice-Provost (Library & Museums) and Chief Librarian",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72836",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72825",
+      "source_id": "ualberta",
+      "title": "Dean, Faculty of Education",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72825",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72721",
+      "source_id": "ualberta",
+      "title": "Emergency Medicine - AMHSP Assistant Professor",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72721",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72694",
+      "source_id": "ualberta",
+      "title": "Mechanical Engineering - Department Chair",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72694",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72619",
+      "source_id": "ualberta",
+      "title": "Animal Physiology - Assistant Professor (focus on Arctic or Northern Biology)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72619",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72551",
+      "source_id": "ualberta",
+      "title": "Statistics - (2) Assistant Professors",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72551",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72526",
+      "source_id": "ualberta",
+      "title": "Strategy, Entrepreneurship, and Management - Faculty Appointment",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72526",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72527",
+      "source_id": "ualberta",
+      "title": "Physics - Assistant Professor (Experimental Quantum Matter)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72527",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72496",
+      "source_id": "ualberta",
+      "title": "Department Chair, Obstetrics and Gynecology",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72496",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72497",
+      "source_id": "ualberta",
+      "title": "Tenure-Track Assistant Professor Position in Community Engaged Scholarship: Department of Psychology",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72497",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72493",
+      "source_id": "ualberta",
+      "title": "Department Chair, Emergency Medicine",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72493",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72477",
+      "source_id": "ualberta",
+      "title": "Canada Impact+ Emerging Leader Assistant or Associate Professor in Sustainable Transportation Futures",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72477",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72478",
+      "source_id": "ualberta",
+      "title": "Research Associate",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72478",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72461",
+      "source_id": "ualberta",
+      "title": "Business Analytics - Academic Teaching Position",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72461",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72430",
+      "source_id": "ualberta",
+      "title": "Canada Research Chair, Tier 2 in Constitutional Pluralism",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72430",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72431",
+      "source_id": "ualberta",
+      "title": "Research Associate (Consolidation & Water Treatment)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72431",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72405",
+      "source_id": "ualberta",
+      "title": "Statistics - Max Wyman Assistant Professor, 12-month term",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72405",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72406",
+      "source_id": "ualberta",
+      "title": "AI for Health - Assistant Professor",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72406",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72407",
+      "source_id": "ualberta",
+      "title": "Computer Systems for AI and High-Performance Computing - Assistant Professor",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72407",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72373",
+      "source_id": "ualberta",
+      "title": "Mathematics - Assistant Professor (Mathematical Foundations of AI and Formal Reasoning)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72373",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72374",
+      "source_id": "ualberta",
+      "title": "Mathematical and Statistical Sciences - Assistant Professor (Analysis)",
+      "company": "University of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://universityaffairs.ca/search-jobs/?job_id=72374",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:22:11+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://jobs.torontohydro.com/job/Toronto-Governance-Counsel-ON/609123617/",
@@ -226774,6 +229528,46 @@
     {
       "job_key": "https://www.brantford.ca/your-government/careers/current-opportunities/job-profile?jobID=2780&jobType=student",
       "title": "Social Services Students (May - September 2027)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72920",
+      "title": "Electrical and Software Engineering - Assistant Professor, Teaching (Circuits and Electronics)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72942",
+      "title": "Mechanical and Manufacturing Engineering - Assistant Professor, Teaching (Energy Systems Applications of Thermo-Fluids)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72918",
+      "title": "Mechanical and Manufacturing Engineering - Assistant Professor, Teaching (Aerospace Flight Dynamics)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=73047",
+      "title": "Aviation - Assistant Professor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72931",
+      "title": "Biology - Laboratory Instructor, 2-year Term",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
