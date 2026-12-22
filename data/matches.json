@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:26:40+00:00",
+  "generated_at": "2026-12-22T22:33:46+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 54398,
-    "matches": 35091,
-    "excluded": 19307
+    "normalized": 54493,
+    "matches": 35140,
+    "excluded": 19353
   },
   "matches": [
     {
@@ -15206,6 +15206,29 @@
       "flags": []
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27508",
+      "source_id": "firstnational",
+      "title": "Security Operations Analyst",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27508",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://msd.wd5.myworkdayjobs.com/SearchJobs/job/USA---New-Jersey---Rahway/Senior-Scientist--Sterile-Product-Development--Onsite-_R424155-2",
       "source_id": "merck",
       "title": "Senior Scientist, Sterile Product Development (Onsite)",
@@ -19335,6 +19358,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27462",
+      "source_id": "firstnational",
+      "title": "Application Developer II, Application Development!",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27462",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/ensignenergy/CANDIDATEPORTAL/jobs/1456",
@@ -42034,6 +42080,52 @@
       "flags": []
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27553",
+      "source_id": "firstnational",
+      "title": "Fulfillment Analyst, Commercial Funding",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27553",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27547",
+      "source_id": "firstnational",
+      "title": "Salesforce Administrator and Business Analyst, Residential Administration",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27547",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/ensignenergy/CANDIDATEPORTAL/jobs/1435",
       "source_id": "ensignenergy",
       "title": "PROJECT ENGINEER",
@@ -44867,6 +44959,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27402",
+      "source_id": "firstnational",
+      "title": "Assistant Vice President, Strategy",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27402",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://cat.wd5.myworkdayjobs.com/CaterpillarCareers/job/Laval-Quebec/UI-Architect-Lead--MineStar-Onboard----Architecte-principal-e--d-interfaces-utilisateur--MineStar-Onboard-_R0000407205",
@@ -49530,6 +49645,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27631",
+      "source_id": "firstnational",
+      "title": "Senior Analyst, FP&A Systems and Analytics",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27631",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://msd.wd5.myworkdayjobs.com/SearchJobs/job/USA---New-Jersey---Rahway/Associate-Director-D-A-Strategy_R427421-1",
@@ -57791,6 +57929,77 @@
       "flags": []
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27496",
+      "source_id": "firstnational",
+      "title": "Analyst II, Commercial Financing",
+      "company": "First National Financial",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27496",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27392",
+      "source_id": "firstnational",
+      "title": "Senior Analyst, Commercial Financing",
+      "company": "First National Financial",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27392",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27386",
+      "source_id": "firstnational",
+      "title": "Analyst II, Commercial Financing",
+      "company": "First National Financial",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27386",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/sofinafoods/CANDIDATEPORTAL/jobs/13066",
       "source_id": "sofinafoods",
       "title": "Brand Manager",
@@ -61708,6 +61917,76 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27196",
+      "source_id": "firstnational",
+      "title": "Associate Analyst - Bilingual, Commercial Asset Management",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27196",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27615",
+      "source_id": "firstnational",
+      "title": "Application Security Analyst II",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27615",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27131",
+      "source_id": "firstnational",
+      "title": "Bilingual Portfolio Analyst, Commercial Asset Management",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27131",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/mydayforce/alljobs/jobs/104387",
@@ -89771,6 +90050,29 @@
       "flags": []
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27570",
+      "source_id": "firstnational",
+      "title": "Application Business Analyst, IT Application Management",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-19",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27570",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/mydayforce/alljobs/jobs/104870",
       "source_id": "dayforce",
       "title": "Sr. Platform Specialist",
@@ -91962,6 +92264,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27644",
+      "source_id": "firstnational",
+      "title": "Azure Cloud Engineer",
+      "company": "First National Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27644",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:28:45+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/ashbury/CANDIDATEPORTAL/jobs/305",
@@ -109459,6 +109784,850 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://house-of-friendship.hirehive.com/grounds-and-light-maintenance-worker-kitchener-on-djdLn4",
+      "source_id": "houseoffriendship",
+      "title": "Grounds and Light Maintenance Worker",
+      "company": "House of Friendship",
+      "location": "Kitchener, ON",
+      "employment_status": "Contract",
+      "listing_section": "Administrative",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://house-of-friendship.hirehive.com/grounds-and-light-maintenance-worker-kitchener-on-djdLn4",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:35+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://house-of-friendship.hirehive.com/community-safety-worker-weekends-days-kitchener-on-2R6BaV",
+      "source_id": "houseoffriendship",
+      "title": "Community Safety Worker (Weekends, Days)",
+      "company": "House of Friendship",
+      "location": "Kitchener, ON",
+      "employment_status": "Part Time",
+      "listing_section": "Housing",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://house-of-friendship.hirehive.com/community-safety-worker-weekends-days-kitchener-on-2R6BaV",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:35+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://house-of-friendship.hirehive.com/peer-worker-dt-waterloo-region-on-kbbjyC",
+      "source_id": "houseoffriendship",
+      "title": "Peer Worker (DT)",
+      "company": "House of Friendship",
+      "location": "Waterloo Region, ON",
+      "employment_status": "Full Time",
+      "listing_section": "Addictions",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://house-of-friendship.hirehive.com/peer-worker-dt-waterloo-region-on-kbbjyC",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:35+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://house-of-friendship.hirehive.com/neighbourhood-program-leader-kitchener-on-9KKiqB",
+      "source_id": "houseoffriendship",
+      "title": "Neighbourhood Program Leader",
+      "company": "House of Friendship",
+      "location": "Kitchener, ON",
+      "employment_status": "Part Time",
+      "listing_section": "Community",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://house-of-friendship.hirehive.com/neighbourhood-program-leader-kitchener-on-9KKiqB",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:35+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://caask.zohorecruit.ca/jobs/Careers/5899000000609225",
+      "source_id": "caasask",
+      "title": "Insurance Broker - Saskatoon, SK",
+      "company": "CAA Saskatchewan",
+      "location": "Saskatoon, Saskatchewan",
+      "employment_status": "Full time",
+      "listing_section": "Insurance",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caask.zohorecruit.ca/jobs/Careers/5899000000609225",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://employmenthero.com/en-ca/jobs/position/outward-bound-canada-human-resources-specialist-remote-zz920/",
+      "source_id": "outwardbound",
+      "title": "Human Resources Specialist - Remote",
+      "company": "Outward Bound Canada",
+      "location": "Toronto, Ontario",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$55,000 to $65,000 per year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://employmenthero.com/en-ca/jobs/position/outward-bound-canada-human-resources-specialist-remote-zz920/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:34+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Vancouver-Operational-Accounting-and-Reporting-Lead-BC-V6C-1G8/1291783047/",
+      "source_id": "equinoxgold",
+      "title": "Operational Accounting and Reporting Lead",
+      "company": "Equinox Gold",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Vancouver-Operational-Accounting-and-Reporting-Lead-BC-V6C-1G8/1291783047/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Cost-Analyst-ON-P0T-1M0/1290917747/",
+      "source_id": "equinoxgold",
+      "title": "Cost Analyst",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Cost-Analyst-ON-P0T-1M0/1290917747/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Tool-Crib-Attendant-ON-P0T-1M0/1291689747/",
+      "source_id": "equinoxgold",
+      "title": "Tool Crib Attendant",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Tool-Crib-Attendant-ON-P0T-1M0/1291689747/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mechanical-Supervisor-ON-P0T-1M0/1291841347/",
+      "source_id": "equinoxgold",
+      "title": "Mechanical Supervisor",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Mechanical-Supervisor-ON-P0T-1M0/1291841347/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Process-Control-Technician-ON-P0T-1M0/1291848847/",
+      "source_id": "equinoxgold",
+      "title": "Process Control Technician",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Process-Control-Technician-ON-P0T-1M0/1291848847/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Environmental-Technician-ON-P0T-1M0/1291683247/",
+      "source_id": "equinoxgold",
+      "title": "Environmental Technician",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Environmental-Technician-ON-P0T-1M0/1291683247/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Vancouver-Director%2C-Global-Accounting-BC-V6C-1G8/1291783247/",
+      "source_id": "equinoxgold",
+      "title": "Director, Global Accounting",
+      "company": "Equinox Gold",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Vancouver-Director%2C-Global-Accounting-BC-V6C-1G8/1291783247/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mill-Operator-ON-P0T-1M0/1291883047/",
+      "source_id": "equinoxgold",
+      "title": "Mill Operator",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Mill-Operator-ON-P0T-1M0/1291883047/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Road-and-Dumps-Supervisor-ON-P0T-1M0/1291886947/",
+      "source_id": "equinoxgold",
+      "title": "Road and Dumps Supervisor",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Road-and-Dumps-Supervisor-ON-P0T-1M0/1291886947/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Wash-Bay-Attendant-ON-P0T-1M0/1291544647/",
+      "source_id": "equinoxgold",
+      "title": "Wash Bay Attendant",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Wash-Bay-Attendant-ON-P0T-1M0/1291544647/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Vancouver-Director%2C-External-Reporting-&-Technical-Accounting-BC-V6C-1G8/1291790947/",
+      "source_id": "equinoxgold",
+      "title": "Director, External Reporting & Technical Accounting",
+      "company": "Equinox Gold",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Vancouver-Director%2C-External-Reporting-&-Technical-Accounting-BC-V6C-1G8/1291790947/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Human-Resources-Business-Partner-ON-P0T-1M0/1291609347/",
+      "source_id": "equinoxgold",
+      "title": "Human Resources Business Partner",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Human-Resources-Business-Partner-ON-P0T-1M0/1291609347/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Vancouver-Principal-Metallurgist-BC-V6C-1G8/1291813147/",
+      "source_id": "equinoxgold",
+      "title": "Principal Metallurgist",
+      "company": "Equinox Gold",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Vancouver-Principal-Metallurgist-BC-V6C-1G8/1291813147/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Production-Driller-ON-P0T-1M0/1291851647/",
+      "source_id": "equinoxgold",
+      "title": "Production Driller",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Production-Driller-ON-P0T-1M0/1291851647/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Support-Miner-ON-P0T-1M0/1291883347/",
+      "source_id": "equinoxgold",
+      "title": "Support Miner",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Support-Miner-ON-P0T-1M0/1291883347/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Vancouver-Director%2C-Operations-Accounting-and-Reporting%E2%80%8B-BC-V6C-1G8/1291783147/",
+      "source_id": "equinoxgold",
+      "title": "Director, Operations Accounting and Reporting",
+      "company": "Equinox Gold",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Vancouver-Director%2C-Operations-Accounting-and-Reporting%E2%80%8B-BC-V6C-1G8/1291783147/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Vancouver-Corporate-Accountant-BC-V6C-1G8/1291882747/",
+      "source_id": "equinoxgold",
+      "title": "Corporate Accountant",
+      "company": "Equinox Gold",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Vancouver-Corporate-Accountant-BC-V6C-1G8/1291882747/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Production-Miner-ON-P0T-1M0/1291720247/",
+      "source_id": "equinoxgold",
+      "title": "Production Miner",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Production-Miner-ON-P0T-1M0/1291720247/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mine-Operations-Senior-Dispatcher-ON-P0T-1M0/1291551447/",
+      "source_id": "equinoxgold",
+      "title": "Mine Operations Senior Dispatcher",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Mine-Operations-Senior-Dispatcher-ON-P0T-1M0/1291551447/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Geology-Technican-II-ON-P0T-1M0/1291585647/",
+      "source_id": "equinoxgold",
+      "title": "Geology Technican II",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Geology-Technican-II-ON-P0T-1M0/1291585647/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Millwright-Apprentice-ON-P0T-1M0/1291622947/",
+      "source_id": "equinoxgold",
+      "title": "Millwright Apprentice",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Millwright-Apprentice-ON-P0T-1M0/1291622947/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Exploration-Administator-ON-P0T-1M0/1291798947/",
+      "source_id": "equinoxgold",
+      "title": "Exploration Administator",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Exploration-Administator-ON-P0T-1M0/1291798947/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Welder-Journeyperson-ON-P0T-1M0/1291544747/",
+      "source_id": "equinoxgold",
+      "title": "Welder Journeyperson",
+      "company": "Equinox Gold",
+      "location": "Geraldton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.equinoxgold.com/job/Geraldton-Welder-Journeyperson-ON-P0T-1M0/1291544747/",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Directeur-Directrice-rclamations-complexes-en-Lignes-financire---Complex-Claims-Director--Financial-lines_JR2603985",
+      "source_id": "aig",
+      "title": "Directeur/Directrice réclamations complexes en Lignes financière / Complex Claims Director, Financial lines",
+      "company": "AIG Canada",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Directeur-Directrice-rclamations-complexes-en-Lignes-financire---Complex-Claims-Director--Financial-lines_JR2603985",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "crime"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Directeur-bilingue-en-souscription--Responsabilit-Civile---Bilingual-Underwriting-Manager-Casualty_JR2603145",
+      "source_id": "aig",
+      "title": "Directeur bilingue en souscription, Responsabilité Civile / Bilingual Underwriting Manager Casualty",
+      "company": "AIG Canada",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Directeur-bilingue-en-souscription--Responsabilit-Civile---Bilingual-Underwriting-Manager-Casualty_JR2603145",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Multinational-Client-Executive-II_JR2603649",
+      "source_id": "aig",
+      "title": "Multinational Client Executive II",
+      "company": "AIG Canada",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Multinational-Client-Executive-II_JR2603649",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Senior-Underwriting-Specialist--Construction_JR2603386",
+      "source_id": "aig",
+      "title": "Senior Underwriting Specialist, Construction",
+      "company": "AIG Canada",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Senior-Underwriting-Specialist--Construction_JR2603386",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Senior-Underwriting-Specialist--Energy_JR2603332",
+      "source_id": "aig",
+      "title": "Senior Underwriting Specialist, Energy",
+      "company": "AIG Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Senior-Underwriting-Specialist--Energy_JR2603332",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Expert-en-sinistres-bilingue--Pertes-Majeurs--Responsabilit-Civile---Bilingual-Major-Loss-Adjuster--Casualty-Claims_JR2600173",
+      "source_id": "aig",
+      "title": "Expert en sinistres bilingue, Pertes Majeurs, Responsabilité Civile / Bilingual Major Loss Adjuster, Casualty Claims",
+      "company": "AIG Canada",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Expert-en-sinistres-bilingue--Pertes-Majeurs--Responsabilit-Civile---Bilingual-Major-Loss-Adjuster--Casualty-Claims_JR2600173",
+      "application_email": null,
+      "first_seen": "2026-12-22T22:27:29+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/gayleafoods/CANDIDATEPORTAL/jobs/1387",
@@ -904657,6 +905826,134 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Maintenance-Helper-ON-P0T-1M0/1290918147/",
+      "title": "Maintenance Helper",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Electrician-II-ON-P0T-1M0/1291456347/",
+      "title": "Electrician II",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Drill-&-Blast-Field-Technician-ON-P0T-1M0/1291699847/",
+      "title": "Drill & Blast Field Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Casual-Haul-Truck-Operator-ON-P0T-1M0/1291001747/",
+      "title": "Casual Haul Truck Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Journeyperson-Heavy-Equipment-Technician-ON-P0T-1M0/1290639247/",
+      "title": "Journeyperson Heavy Equipment Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-HVAC-Technician-ON-P0T-1M0/1291671147/",
+      "title": "HVAC Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Millwright-ON-P0T-1M0/1290446747/",
+      "title": "Millwright",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mine-Haul-Truck-Operator-ON-P0T-1M0/1290506547/",
+      "title": "Mine Haul Truck Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mine-Dispatcher-ON-P0T-1M0/1290820347/",
+      "title": "Mine Dispatcher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mill-Maintenance-Powerhouse-Mechanic-ON-P0T-1M0/1291670947/",
+      "title": "Mill Maintenance Powerhouse Mechanic",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mine-Surveyor-ON-P0T-1M0/1291525747/",
+      "title": "Mine Surveyor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-HVAC-Technician-ON-P0T-1M0/1291429447/",
+      "title": "HVAC Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Shift-Metallurgy-Technician-ON-P0T-1M0/1291459547/",
+      "title": "Shift Metallurgy Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mine-Maintenance-Supervisor-ON-P0T-1M0/1291721747/",
+      "title": "Mine Maintenance Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Fuel-and-Lube-Technician-ON-P0T-1M0/1291269647/",
+      "title": "Fuel and Lube Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.equinoxgold.com/job/Geraldton-Mine-Technician-ON-P0T-1M0/1290982847/",
+      "title": "Mine Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=74c7bab4-9060-4100-92ca-f2bf9b04b0ab&ccId=19000101_000001&jobId=9205975125375_20&lang=en_CA",
       "title": "Consumables Inventory Supervisor",
       "reasons": [
@@ -904707,6 +906004,102 @@
     {
       "job_key": "https://careers.urbansystems.ca/application-form/?gh_jid=8237299003",
       "title": "Transportation Planning Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27609",
+      "title": "Associate Director, Commercial Financing",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27599",
+      "title": "Administrator II--Bilingual, Customer Administration",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27576",
+      "title": "AI Product Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27518",
+      "title": "Associate Mortgage Underwriter, Third Party Residential Underwriting - BMBE",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27490",
+      "title": "Mortgage Underwriter, Third Party Residential Underwriting – TDMS ON and Atlantic!",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27434",
+      "title": "Associate Mortgage Underwriter, Excalibur",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27427",
+      "title": "Customer Relations Agent - Bilingual, Customer Service",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27416",
+      "title": "Customer Relations Agent, Customer Service",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27360",
+      "title": "Software Test Engineer II",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27342",
+      "title": "AI Platform Lead, Application Development",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/27322",
+      "title": "AI Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/firstnational/CANDIDATEPORTAL/jobs/6139",
+      "title": "Mortgage Funder, Residential Underwriting",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -910507,6 +911900,86 @@
     {
       "job_key": "https://jobs.smartrecruiters.com/Wabtec/3743990011242036",
       "title": "Electrician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://vermilionenergy.wd10.myworkdayjobs.com/VEI_EXTERNAL/job/Drayton-Valley-AB-area/Contract-Maintenance-Planner_R-05297",
+      "title": "Contract Maintenance Planner",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Gestionnaire-du-dveloppement-des-affaires-bilingue-en-matire-d-accidents-et-de-sant---Est-du-Canada----Bilingual-Accident---Health-Business-Development-Manager---Eastern_JR2604086",
+      "title": "Gestionnaire du développement des affaires bilingue en matière d'accidents et de santé - Est du Canada // Bilingual Accident & Health Business Development Manager - Eastern",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Underwriting-I--Accident---Health--Major-Accounts-Practice-_JR2604403",
+      "title": "Underwriting I, Accident & Health (Major Accounts Practice)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Senior-Underwriter--Specialty-Lines_JR2604551",
+      "title": "Senior Underwriter, Specialty Lines",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Client-Director_JR2603422",
+      "title": "Client Director",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Montreal/Spcialiste-bilingue-en-souscription--Environnement--Construction-et-Mines---Responsabilit-civile---Bilingual-Underwriting-Specialist--Environmental--Construction---Mining---Casualty_JR2603139-1",
+      "title": "Spécialiste bilingue en souscription, Environnement, Construction et Mines – Responsabilité civile / Bilingual Underwriting Specialist, Environmental, Construction & Mining - Casualty",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Vancouver/Broker-Director--Western-Canada_JR2603421-1",
+      "title": "Broker Director, Western Canada",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Underwriting-Specialist--Casualty_JR2603008",
+      "title": "Underwriting Specialist, Casualty",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Underwriting-Manager-Specialty-Lines--Head-of-Construction-_JR2603370",
+      "title": "Underwriting Manager Specialty Lines (Head of Construction)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://aig.wd1.myworkdayjobs.com/aig/job/Toronto/Energy-Underwriting-Specialist_JR2603339",
+      "title": "Energy Underwriting Specialist",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -984952,6 +986425,38 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496752/ville-de-saint-lambert/postes-cadres/monteregie/contremaitre-mecanique.html",
+      "title": "Contremaître mécanique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496126/ville-de-saint-lambert/postes-techniques/monteregie/inspecteur-trice-municipal.html",
+      "title": "Inspecteur(trice) municipal",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496125/ville-de-saint-lambert/postes-techniques/monteregie/inspecteur-trice-municipal.html",
+      "title": "Inspecteur(trice) municipal",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496031/ville-de-saint-lambert/postes-cadres/monteregie/chef-fe-de-division-aquatique-et-evenements-speciaux.html",
+      "title": "Chef(fe) de division aquatique et événements spéciaux",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496725/sunshine-coast-regional-district-/facilities-maintenance-development/british-columbia/facility-services-operator-i.html",
       "title": "Facility Services Operator I",
       "reasons": [
@@ -985394,6 +986899,38 @@
     {
       "job_key": "https://www.eeq.ca/carrieres/conseillere-conformite-verification",
       "title": "Conseiller ou conseillère, conformité et vérification",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caask.zohorecruit.ca/jobs/Careers/5899000000348041",
+      "title": "Travel Consultant - Regina, SK",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caask.zohorecruit.ca/jobs/Careers/5899000000609204",
+      "title": "Member Services Representative - Moose Jaw, SK",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caask.zohorecruit.ca/jobs/Careers/5899000000623002",
+      "title": "Member Services Representative - Saskatoon, SK",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://employmenthero.com/en-ca/jobs/position/outward-bound-canada-obc-instructor-3tptl/",
+      "title": "OBC Instructor",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
