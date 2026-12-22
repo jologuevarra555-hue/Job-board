@@ -54,7 +54,8 @@ def _value(raw: str) -> str:
     """A value as the page writes it: backslash escapes, and "!*!" in front of percent-encoded HTML."""
     text = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), raw)
     text = re.sub(r"\\(.)", r"\1", text, flags=re.S)
-    return html_to_text(unquote(text[3:])).strip() if text.startswith("!*!") else " ".join(text.split())
+    text = unquote(text)                            # short values too: "Children%27s Hospital"; a lone "%" stays
+    return html_to_text(text[3:]).strip() if text.startswith("!*!") else " ".join(text.split())
 
 
 def fields(html: str) -> dict:

@@ -3687,7 +3687,9 @@
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "list": "sitemap",
-      "canada_only": true
+      "canada_only": true,
+      "language_from_text": true,
+      "place_without_label": true
     },
     {
       "id": "keyera",
@@ -4238,7 +4240,7 @@
       "section": "2",
       "official_domain": "hamiltonhealthsciences.ca",
       "found_on": "https://www.hamiltonhealthsciences.ca/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 200,
       "refresh_hours": 336
     },
@@ -4251,8 +4253,24 @@
       "section": "epl-ext",
       "official_domain": "epl.ca",
       "found_on": "https://www.epl.ca/careers/",
+      "enabled": true,
+      "refresh_hours": 168,
+      "default_location": "Edmonton, AB"
+    },
+    {
+      "id": "sunnybrook",
+      "company": "Sunnybrook Health Sciences Centre",
+      "adapter": "talcura",
+      "url": "https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en",
+      "official_domain": "sunnybrook.ca",
+      "also_official": [
+        "sunnybrook.talcura.com"
+      ],
+      "also_official_note": "sunnybrook.ca's Current Opportunities page shows sunnybrook.talcura.com in a frame, checked 2026-12-22.",
+      "found_on": "https://sunnybrook.ca/join-our-team/current-opportunities/",
       "enabled": false,
-      "refresh_hours": 168
+      "max_pages_per_run": 200,
+      "refresh_hours": 336
     },
     {
       "id": "interiorhealth",
@@ -4265,7 +4283,7 @@
       "max_pages_per_run": 300,
       "official_domain": "interiorhealth.ca",
       "found_on": "https://jobs.interiorhealth.ca/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 336
     },
     {
@@ -4279,7 +4297,8 @@
       "max_pages_per_run": 200,
       "official_domain": "atkinsrealis.com",
       "found_on": "https://careers.atkinsrealis.com/sitemapindex.xml",
-      "enabled": false,
+      "enabled": true,
+      "automatic_deadline_days": 90,
       "refresh_hours": 336
     },
     {
