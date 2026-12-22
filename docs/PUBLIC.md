@@ -21,6 +21,8 @@ The federal reader `gc_jobs` brings in every "open to the public" job from GC Jo
 CRA (10), National Defence, CSE, RCMP, Parks Canada, the House of Commons, the Senate, NRC, OSFI, the Royal Canadian Mint and
 about 60 more. Do not add a second reader for one of them unless its own site shows jobs that GC Jobs does not have:
 the same job would then be on the board twice.
+- When GC Jobs only links to an agency's own site and that site is read too (Bank of Canada, CMHC), the board shows the job
+  once, from the agency's own site (`without_copies` in `pipeline/board.py`, compared by the address of the job page).
 
 ## State
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.

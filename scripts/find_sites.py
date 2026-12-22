@@ -6,8 +6,8 @@ For every employer in the candidates file (name + official domain), this opens t
 careers / jobs / employment link (and a few common addresses such as /careers), and records which hiring system the
 careers site uses (Workday, SuccessFactors, Taleo, Oracle, Phenom, iCIMS, ...) with the address where it was found.
 
-Each chat can keep its own list next to candidates.json: --only list:towns checks discover/candidates_towns.json instead
-(more names after it, only those employers of that list).
+Each chat can keep its own list next to candidates.json (candidates_<name>.json); all of them are read together.
+--only list:towns checks just discover/candidates_towns.json (more names after it: only those employers of that list).
 
 A candidate may carry "start": addresses on its official domain to open first (its careers page, when the home page
 does not lead there). Other sites its careers pages link to with a job word are reported as "links", for a person to look
@@ -64,6 +64,11 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("recruitee", r"https?://[a-z0-9-]+\.recruitee\.com" + URL),
     ("avature", r"https?://[a-z0-9-]+\.avature\.net/" + URL),
     ("eightfold", r"https?://[a-z0-9-]+\.eightfold\.ai/" + URL),
+    ("talentbrew", r"tbcdn\.talentbrew\.com|talentbrew\.com/" + URL),      # Radancy: careers sites of large companies
+    ("jibe", r"https?://[a-z0-9.-]*\.jibe(?:cdn|apply)\.com" + URL),       # iCIMS careers sites under the employer's name
+    ("paradox", r"https?://[a-z0-9.-]*paradox\.ai" + URL),
+    ("eightfold_site", r"https?://[a-z0-9.-]*(?:vscdn\.net|eightfold\.ai)" + URL),
+    ("avature_site", r"https?://[a-z0-9.-]*avacdn\.net" + URL),
     ("schema_jobposting", r'"@type"\s*:\s*"JobPosting"'),
 ]
 CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work (?:with|for) us|join (?:our|the) team|"
@@ -317,6 +322,16 @@ def dump_pages(listfile: Path):
     return 0
 
 
+def load_candidates(path: Path) -> list:
+    """The employers in candidates.json, then those in candidates_<name>.json beside it (a chat can keep its own list
+    there, so that chats adding employers at the same time do not block each other). A domain listed twice counts once."""
+    found = {}
+    for file in [path] + sorted(path.parent.glob(f"{path.stem}_*.json")):
+        for c in json.loads(file.read_text(encoding="utf-8"))["candidates"]:
+            found.setdefault(c["domain"].lower(), c)
+    return list(found.values())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("candidates")
@@ -330,10 +345,11 @@ def main(argv=None):
         return trial([a.only[0][6:]] + a.only[1:], pages=10)
     if a.only and re.fullmatch(r"dump(:[a-z0-9_]+)?", a.only[0]):
         return dump_pages(Path(a.candidates).parent / f"{a.only[0].partition(':')[2] or 'dump_urls'}.txt")
-    listfile = Path(a.candidates)
     if a.only and (own := re.fullmatch(r"list:([a-z0-9_]+)", a.only[0])):
-        listfile, a.only = listfile.with_name(f"candidates_{own[1]}.json"), a.only[1:]
-    cands = json.loads(listfile.read_text(encoding="utf-8"))["candidates"]
+        cands = json.loads(Path(a.candidates).with_name(f"candidates_{own[1]}.json").read_text(encoding="utf-8"))["candidates"]
+        a.only = a.only[1:]
+    else:
+        cands = load_candidates(Path(a.candidates))
     if a.only:
         cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]
     with ThreadPoolExecutor(12) as pool:

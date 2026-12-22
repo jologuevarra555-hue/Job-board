@@ -1,0 +1,103 @@
+# Chat 3's sample pages, non-profits (scripts/find_sites.py, only = dump:dump_urls_chat3). "<address> => <pattern>" also reads two matching links.
+https://www.ncsa.ca/careers
+https://www.familycentre.org/about-us/careers
+https://www.norwoodcentre.com/careers
+https://www.winnifredstewart.com/community-opportunities
+https://chrysalis.ca/careers/
+https://www.skillssociety.ca/get-involved/work-for-us
+https://www.edmontonsfoodbank.com/careers
+https://hopemission.com/careers/
+https://www.shepherdscare.org/get-involved/careers/
+https://www.hullservices.ca/careers
+https://closertohome.com/careers/
+https://www.cupscalgary.com/get-involved/careers/
+https://www.centrefornewcomers.ca/careers
+https://www.vecova.ca/careers
+https://www.immigrantservicescalgary.ca/jobs/
+https://www.calgaryhomeless.com/about-us/careers/
+https://www.calgaryhumane.ca/careers/
+https://www.calgaryunitedway.org/careers
+https://hfh.org/about/careers/
+https://www.ymcacalgary.org/about/careers-and-volunteers
+https://bentarrow.ca/careers/
+https://www.silvera.ca/careers/
+https://www.ymca.ca/careers
+https://distresscentre.com/get-involved/careers/
+https://ccisab.ca/careers/
+https://alzheimer.ca/en/about-us/career-opportunities
+https://www.unitedway.ca/careers/
+https://www.easterseals.ca/careers
+https://mscanada.ca/careers
+https://arthritis.ca/about-us/careers/
+https://www.care.ca/careers
+https://www.oxfam.ca/who-we-are/our-people/careers/
+https://ywcacanada.ca/who-are-we/currentopportunities/
+https://www.bgccan.com/en/careers/
+https://bigbrothersbigsisters.ca/career-opportunities/
+https://sja.ca/en/careers
+https://cmha.ca/careers/
+https://wwf.ca/careers/
+https://davidsuzuki.org/careers/
+https://www.makeawish.ca/careers
+https://www.madd.ca/careers
+https://www.specialolympics.ca/work-with-us/
+https://www.uwbc.ca/careers
+https://www.mosaicbc.org/careers
+https://ywcabc.org/careers
+https://terryfox.org/workwithus/
+https://foodbankscanada.ca/about-us/careers/
+https://www.phs.ca/careers/
+https://www.posabilities.ca/careers
+https://issbc.org/join-us/jobs/
+https://archway.ca/careers/
+https://www.develop.bc.ca/careers
+https://www.scienceworld.ca/join-our-team
+https://www.saskabilities.ca/careers
+https://www.siloam.ca/careers
+https://www.newdirections.mb.ca/careers
+https://careers.sehc.com/
+https://ywcahamilton.org/about/careers
+https://www.ymcaofsimcoemuskoka.ca/careers
+https://www.ymcaottawa.ca/careers
+https://www.toronto.cmha.ca/careers
+https://www.ywcatoronto.org/aboutus/careersatywcatoronto
+https://www.fredvictor.org/careers
+https://www.unitedwaygt.org/careers/
+https://www.ymcahbb.ca/careers
+https://dixonhall.org/careers/
+https://www.tngcommunityto.org/careers
+https://www.ysm.ca/get-involved/careers/
+https://kerrysplace.org/careers/
+https://www.jvstoronto.org/careers/
+https://goodshepherdcentres.ca/jobs/
+https://cotainspires.ca/opportunities/
+https://ottawamission.com/careers/
+https://cltoronto.ca/get-involved/careers/
+https://www.centraide-mtl.org/careers
+https://ymcahfx.ca/careers/
+https://reena.org/careers/
+https://www.ronaldmcdonaldhouse.ca/ => career|job
+https://www.ywcaedmonton.org/ => career|job|employ
+https://www.prospectnow.ca/ => career|job|work-with
+https://www.dailybread.ca/ => career|job|employ
+https://www.salvationarmy.ca/ => career|job|employ
+https://e4calberta.org/careers/
+https://caryacalgary.ca/about/careers/
+https://edmonton.cmha.ca/get-involved/careers/
+https://www.unicef.ca/en/careers
+https://winnifredstewart.easyapply.co/robots.txt
+https://winnifredstewart.easyapply.co/ => /job/
+https://ywcahamilton.easyapply.co/
+https://plus.avanti.ca/robots.txt
+https://plus.avanti.ca/job-board/bfc701da-25f6-454b-b10e-4d472a2cc284
+https://work.doctorswithoutborders.ca/robots.txt
+https://work.doctorswithoutborders.ca/jobs => /jobs/\d+
+https://goodshepherdcentres.applicantpro.com/robots.txt
+https://goodshepherdcentres.applicantpro.com/jobs/ => /jobs/\d+
+https://cota-external.scouterecruit.net/
+https://curos.ca/robots.txt
+https://curos.ca/curos/SIL2403/V/TRBJO_PUBLIC
+https://ywcacanada.applytojobs.ca/robots.txt
+https://ywcacanada.applytojobs.ca/ => /\d+
+https://cmha.calgary.ab.ca/careers/ => /job/
+https://ymcacalgary.myavanti.ca/robots.txt
