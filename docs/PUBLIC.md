@@ -61,10 +61,13 @@ the same job would then be on the board twice.
   (Owen Sound and Brockville, which had no open jobs; Essex County, MD of Greenview, Boucherville, Magog,
   Victoriaville, Blainville, Town of Bonnyville, Lac La Biche); New Brunswick's government (form pages); Saskatchewan's
   (Oracle, `saskgov`, answered "not found"); BC Securities Commission; Peel police; Toronto Public Library (needs a login).
-- **Waiting for the owner's answer:** the two shared boards where municipalities post jobs themselves (municipalinfonet.com and its
-  French side rimq.qc.ca; abmunis.ca) are not the towns' own sites. Ten cities already use them (chat 2). They would also give
-  Penticton, Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc County, Lévis, Gatineau, Terrebonne,
-  Trois-Rivières, Olds, Taber, Edson, and towns with a robot check: Saguenay, Shawinigan, Drummondville, Saint-Jérôme,
-  Saint-Lambert, Campbell River, Sunshine Coast Regional District. On 2026-12-22 the English board had 264 jobs of
-  76 employers and the French one 372 jobs of 140 (list: `discover/dump_urls_chat5g.txt`).
+- **The shared municipal boards** (municipalinfonet.com and its French side rimq.qc.ca; abmunis.ca), where municipalities post jobs
+  themselves: on 2026-12-22 the owner said yes to 14 more towns there. A look at each town's own site first showed that seven
+  have an official one that can be read, so those are read there: Prince George, Medicine Hat, Yellowknife (PrevueAPS),
+  Terrebonne (Njoyn), Olds (Avanti), Taber and Lévis (own pages). On the shared boards: Penticton (its PrevueAPS site is switched
+  off by the provider), West Kelowna (its page lists job titles and "Open" or "Closed", no postings), Leduc County
+  (startdate.ca, filled in by script), Edson (all text on one page), Drumheller (its own page shows committee seats only),
+  Trois-Rivières (SuccessFactors, forbidden by robots.txt) and Gatineau. Each town is on one board only, so no job shows twice.
+- **Not added, needs the owner's yes:** towns whose own site answers with a robot check and that also post on those boards:
+  Saguenay, Shawinigan, Drummondville, Saint-Jérôme, Saint-Lambert, Campbell River, Sunshine Coast Regional District.
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.
