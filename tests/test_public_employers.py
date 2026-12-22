@@ -4,9 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.fetch import Fetched
+from pipeline.fetch import Fetched, FetchError
 from pipeline.locations import resolve
-from pipeline.sources import camh_oracle, hiring_platform as hp, listed_jobs
+from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, prevueaps, schema_jobs,
+                              scout_talent)
 
 FIX = Path(__file__).parent / "fixtures"
 NOW = "2026-12-22T12:00:00+00:00"
@@ -60,6 +61,78 @@ class PublicEmployers(unittest.TestCase):
             listed_jobs.save({"id": "x", "company": "X", "url": "https://x.ca", "skip_titles": "internal applicants only"}, tmp, rows)
             saved = json.loads((Path(tmp) / "raw" / "x" / "postings.json").read_text(encoding="utf-8"))
         self.assertEqual([p["title"] for p in saved["postings"]], ["Experienced Police Officer"])
+
+    def test_a_list_on_two_pages(self):
+        """Orillia has more jobs than one HiringPlatform page shows; without its second page they would look closed."""
+        page = (FIX / "hiring_platform_barrie_list.html").read_text(encoding="utf-8")
+        first = page.replace("</body>", '<div class="paginate"><a class="next_page" href="/list/careers?page=2">Next</a></div></body>')
+        second = page.replace("/processes/", "/processes/2-")
+        job = (FIX / "hiring_platform_barrie_job.html").read_text(encoding="utf-8")
+        base, broken = "https://orillia.hiringplatform.ca/list/careers", []
+
+        def fetch(url, **kw):
+            if broken and "page=2" in url:
+                raise FetchError("HTTP 500")
+            body = first if url == base else second if url.endswith("?page=2") else job
+            return Fetched(url, url, 200, "text/html", body.encode(), "sha", NOW)
+        run = lambda out: hp.fetch_source({"id": "orillia", "company": "City of Orillia", "url": base}, out, fetch_fn=fetch,
+                                          robots_fn=lambda u: True, sleep=lambda s: None)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(run(tmp).status, "ok")
+            saved = json.loads((Path(tmp) / "raw" / "orillia" / "postings.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(saved["postings"]), 2 * len(hp.parse_listing(page, base)))
+            broken.append(True)
+            self.assertEqual(run(tmp).status, "fetch_failed")
+
+    def test_manitoba(self):
+        rows = manitoba.parse_listing((FIX / "manitoba_list.html").read_text(encoding="utf-8"), "https://jobsearch.gov.mb.ca/search.action")
+        self.assertEqual(rows[0], {
+            "url": "https://jobsearch.gov.mb.ca/advancedResult.action?ID=130060", "job_id": "45517",
+            "title": "Child and Family Service Worker", "department": "Department of Families", "location": "Winnipeg, MB",
+            "posted_date": "2026-12-21", "closing_date": "2027-01-10", "closing_text": "2027-01-10"})
+        self.assertTrue(rows[1]["location"].startswith("Ashern, MB; Cowan, MB; Dauphin, MB"))
+        job = manitoba.parse_job_page((FIX / "manitoba_job.html").read_text(encoding="utf-8"))
+        self.assertEqual((job["title"], job["employment_status"]), (rows[0]["title"], "Regular/full-time"))
+        self.assertIn("$66,139.00 - $94,055.00 per year", job["salary_text"])
+        self.assertIn("Post secondary degree in social sciences", job["text"])
+        self.assertNotIn("Back to Search Result", job["text"])
+        with self.assertRaises(manitoba.ParseError):
+            manitoba.parse_listing("<html><body>Service unavailable</body></html>", "https://jobsearch.gov.mb.ca/search.action")
+
+    def test_prevueaps(self):
+        base, body = "https://northcowichan.prevueaps.ca/jobs/", (FIX / "prevueaps_list.json").read_bytes()
+        first, last = prevueaps.parse_list(body, base)
+        self.assertEqual((first["title"], first["location"], first["posted_date"]),
+                         ("CAC Maintenance Worker (Casual)", "North Cowichan, BC", "2026-10-01"))
+        self.assertEqual((first["closing_date"], first["salary_text"]), (None, None))      # until filled; only the highest pay
+        self.assertEqual(last["salary_text"], "$121,610 to $132,886 per year")
+        dated = json.loads(body)
+        dated["data"]["jobs"][0].update(untilFilled=0, endDateRef="Jan 15, 2027")
+        self.assertEqual(prevueaps.parse_list(json.dumps(dated).encode(), base)[0]["closing_date"], "2027-01-15")
+        with self.assertRaises(prevueaps.ParseError):
+            prevueaps.parse_list(b"<html>", base)
+        self.assertEqual(prevueaps.site_number('var x = { rootDomainId : 30, domainId : 849, domainName : "prevueaps.ca" }'), "849")
+        page = schema_jobs.parse_job_page((FIX / "prevueaps_job.html").read_text(encoding="utf-8"))
+        self.assertIn("permanent, full-time position based in Castlegar", page["text"])
+
+    def test_scout_talent(self):
+        html = (FIX / "scout_talent_list.html").read_text(encoding="utf-8")
+        rows = scout_talent.parse_listing(html, "https://rdos.scouterecruit.net/")
+        self.assertEqual(len(rows), 3)
+        self.assertEqual({k: rows[0][k] for k in ("job_id", "title", "location", "posted_date", "closing_date")}, {
+            "job_id": "EXT2652", "title": "Scale Attendant (Part-Time Temporary)", "location": "Keremeos and Oliver, BC",
+            "posted_date": "2026-12-09", "closing_date": "2026-12-24"})
+        own_staff = scout_talent.parse_listing(html.replace('data-external="true"', 'data-external="false"', 1), "https://rdos.scouterecruit.net/")
+        self.assertEqual(len(own_staff), 2)
+        job = scout_talent.parse_job_page((FIX / "scout_talent_job.html").read_text(encoding="utf-8"))
+        self.assertIn("$32.59 plus 15% in lieu of benefits", job["text"])
+        self.assertFalse(job["text"].endswith("Apply Now"))
+
+    def test_text_written_as_html_twice(self):
+        """applytojobs.ca (Thompson, Colchester, Pier 21) encodes the posting's own HTML a second time."""
+        data = {"@type": "JobPosting", "title": "Ice Plant Operator", "description": "&lt;div&gt;&lt;strong&gt;Job Type&lt;/strong&gt;: Full-time&lt;/div&gt;"}
+        page = f'<script type="application/ld+json">{json.dumps(data)}</script>'
+        self.assertEqual(schema_jobs.parse_job_page(page)["text"], "Job Type: Full-time")
 
 
 if __name__ == "__main__":

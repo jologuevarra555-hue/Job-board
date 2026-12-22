@@ -1488,6 +1488,137 @@
       "refresh_hours": 168
     },
     {
+      "id": "manitoba",
+      "company": "Government of Manitoba",
+      "adapter": "manitoba",
+      "url": "https://jobsearch.gov.mb.ca/search.action",
+      "official_domain": "gov.mb.ca",
+      "found_on": "https://www.gov.mb.ca/govjobs/",
+      "enabled": false,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nwtgov",
+      "company": "Government of the Northwest Territories",
+      "adapter": "peoplesoft_cg",
+      "url": "https://hcm.fin.gov.nt.ca/psc/hcmprdgt/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1",
+      "official_domain": "gov.nt.ca",
+      "found_on": "https://www.gov.nt.ca/careers/en",
+      "enabled": false,
+      "default_location": "Yellowknife, NT",
+      "host": "hcm.fin.gov.nt.ca",
+      "site": "hcmprdgt",
+      "node": "HRMS",
+      "site_id": "1",
+      "refresh_hours": 168
+    },
+    {
+      "id": "northcowichan",
+      "company": "Municipality of North Cowichan",
+      "adapter": "prevueaps",
+      "url": "https://northcowichan.prevueaps.ca/jobs/",
+      "official_domain": "northcowichan.ca",
+      "found_on": "https://www.northcowichan.ca/careers",
+      "enabled": false,
+      "default_location": "Duncan, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "northcowichan.prevueaps.ca"
+      ],
+      "also_official_note": "northcowichan.ca's careers page links to northcowichan.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "rdffg",
+      "company": "Regional District of Fraser-Fort George",
+      "adapter": "prevueaps",
+      "url": "https://rdffg.prevueaps.ca/jobs/",
+      "official_domain": "rdffg.ca",
+      "found_on": "https://www.rdffg.ca/careers",
+      "enabled": false,
+      "default_location": "Prince George, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "rdffg.prevueaps.ca"
+      ],
+      "also_official_note": "rdffg.ca's careers page links to rdffg.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "martensville",
+      "company": "City of Martensville",
+      "adapter": "prevueaps",
+      "url": "https://martensville.prevueaps.com/jobs/",
+      "official_domain": "martensville.ca",
+      "found_on": "https://www.martensville.ca/pages-city_hall-html/employment2/",
+      "enabled": false,
+      "default_location": "Martensville, SK",
+      "refresh_hours": 168,
+      "also_official": [
+        "martensville.prevueaps.com"
+      ],
+      "also_official_note": "martensville.ca's careers page links to martensville.prevueaps.com, checked 2026-12-22."
+    },
+    {
+      "id": "columbiabasin",
+      "company": "Columbia Basin Trust",
+      "adapter": "prevueaps",
+      "url": "https://columbiabasintrust.prevueaps.ca/jobs/",
+      "official_domain": "ourtrust.org",
+      "found_on": "https://ourtrust.org/about/careers/",
+      "enabled": false,
+      "default_location": "Castlegar, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "columbiabasintrust.prevueaps.ca"
+      ],
+      "also_official_note": "ourtrust.org's careers page links to columbiabasintrust.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "clbc",
+      "company": "Community Living BC",
+      "adapter": "prevueaps",
+      "url": "https://communitylivingbc.prevueaps.ca/jobs/",
+      "official_domain": "communitylivingbc.ca",
+      "found_on": "https://www.communitylivingbc.ca/about-us/careers-at-clbc/",
+      "enabled": false,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "communitylivingbc.prevueaps.ca"
+      ],
+      "also_official_note": "communitylivingbc.ca's careers page links to communitylivingbc.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "qulliq",
+      "company": "Qulliq Energy Corporation",
+      "adapter": "prevueaps",
+      "url": "https://qeccareers.prevueaps.ca/jobs/",
+      "official_domain": "qec.nu.ca",
+      "found_on": "https://www.qec.nu.ca/careers",
+      "enabled": false,
+      "default_location": "Iqaluit, NU",
+      "refresh_hours": 168,
+      "also_official": [
+        "qeccareers.prevueaps.ca"
+      ],
+      "also_official_note": "qec.nu.ca's careers page links to qeccareers.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "rdos",
+      "company": "Regional District of Okanagan-Similkameen",
+      "adapter": "scout_talent",
+      "url": "https://rdos.scouterecruit.net/",
+      "official_domain": "rdos.bc.ca",
+      "found_on": "https://www.rdos.bc.ca/regional-government/employment-opportunities",
+      "enabled": false,
+      "default_location": "Penticton, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "rdos.scouterecruit.net"
+      ],
+      "also_official_note": "rdos.bc.ca's careers page links to rdos.scouterecruit.net, checked 2026-12-22."
+    },
+    {
       "id": "peelpolice",
       "company": "Peel Regional Police",
       "adapter": "peoplesoft_cg",
@@ -1524,7 +1655,7 @@
       "url": "https://cityofthompson.applytojobs.ca/",
       "official_domain": "thompson.ca",
       "found_on": "https://www.thompson.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thompson, MB",
       "job_path": "/",
       "job_pattern": "/\\d{4,}$",
@@ -1541,7 +1672,7 @@
       "url": "https://colchester.applytojobs.ca/",
       "official_domain": "colchester.ca",
       "found_on": "https://www.colchester.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Truro, NS",
       "job_path": "/",
       "job_pattern": "/\\d{4,}$",
@@ -1558,7 +1689,7 @@
       "url": "https://pier21jobs.applytojobs.ca/",
       "official_domain": "pier21.ca",
       "found_on": "https://pier21.ca/about/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Halifax, NS",
       "job_path": "/",
       "job_pattern": "/\\d{4,}$",
@@ -1575,7 +1706,7 @@
       "url": "https://plus.avanti.ca/job-board/af9e4f85-3404-45ae-bf8a-50ca6e9a02b1",
       "official_domain": "dawsoncreek.ca",
       "found_on": "https://www.dawsoncreek.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Dawson Creek, BC",
       "also_official": [
         "plus.avanti.ca"
@@ -1590,7 +1721,7 @@
       "url": "https://plus.avanti.ca/job-board/db7136ea-6087-4dbd-aa9b-d1981dadef93",
       "official_domain": "banff.ca",
       "found_on": "https://www.banff.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Banff, AB",
       "also_official": [
         "plus.avanti.ca"
