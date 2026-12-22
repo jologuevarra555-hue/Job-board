@@ -12,8 +12,10 @@ How it works:
      "sitemap_url": "https://careers.example.org/sitemap.xml", "job_path": "/job/", "enabled": true}
 
 Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable" (with "refresh_hours", see below),
-"crawl_delay" (seconds between requests, when the site's robots.txt asks for more than one) and "text_selector" (CSS: the
-parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's).
+"crawl_delay" (seconds between requests, when the site's robots.txt asks for more than one), "text_selector" (CSS: the
+parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's)
+and "automatic_deadline_days" (ATB: 180): the site gives every job a validThrough exactly that long after its posting time.
+That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is.
 
 No HTTP happens in the parsing functions, only in fetch_source."""
 import hashlib
@@ -21,6 +23,7 @@ import json
 import re
 import time
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -40,7 +43,6 @@ HREF_RE = re.compile(r"<a\b[^>]*\bhref\s*=\s*[\"']([^\"'#]+)[\"']", re.I)
 
 
 def _hours_since(iso, now_iso) -> float:
-    from datetime import datetime
     try:
         return (datetime.fromisoformat(now_iso) - datetime.fromisoformat(iso)).total_seconds() / 3600
     except (TypeError, ValueError):
@@ -150,7 +152,7 @@ def _place(loc):
     a = loc.get("address") or {}
     if isinstance(a, str):
         return _s(a)
-    region = a.get("addressRegion")
+    region = re.sub(r",\s*CA$", "", _s(a.get("addressRegion")) or "")      # ATB: "AB,CA" (Alberta, Canada)
     return ", ".join(x for x in (_s(a.get("addressLocality")), _s(region)) if x) or _s(loc.get("name"))
 
 
@@ -177,7 +179,15 @@ def _date(v):
     return m.group(1) if m else None
 
 
-def parse_job_page(page_html: str, text_selector: "str | None" = None) -> dict:
+def _automatic(posted, until, days) -> bool:
+    """True when `until` is exactly `days` days after `posted`, to the second: a date no person chose."""
+    try:
+        return bool(days) and datetime.fromisoformat(until) - datetime.fromisoformat(posted) == timedelta(days=days)
+    except (TypeError, ValueError):
+        return False
+
+
+def parse_job_page(page_html: str, text_selector: "str | None" = None, automatic_deadline_days=None) -> dict:
     """The job's fields from its JobPosting data. Raises ParseError when the page has none (reported as a retrieval
     problem, never treated as 'the job closed')."""
     posts = [p for p in find_postings(page_html) if _s(p.get("title"))]
@@ -195,6 +205,7 @@ def parse_job_page(page_html: str, text_selector: "str | None" = None) -> dict:
     ident = j.get("identifier")
     org = j.get("hiringOrganization")
     emp = j.get("employmentType")
+    until = None if _automatic(j.get("datePosted"), j.get("validThrough"), automatic_deadline_days) else j.get("validThrough")
     return {
         "source_job_id": _s(ident.get("value") if isinstance(ident, dict) else ident),
         "title": _s(j.get("title")),
@@ -206,8 +217,8 @@ def parse_job_page(page_html: str, text_selector: "str | None" = None) -> dict:
         "location": _place(j.get("jobLocation")) or ("Remote" if j.get("jobLocationType") == "TELECOMMUTE" else None),
         "salary_text": _salary(j.get("baseSalary")),
         "posted_date": _date(j.get("datePosted")),
-        "closing_date": _date(j.get("validThrough")),
-        "closing_date_text": _s(j.get("validThrough")),
+        "closing_date": _date(until),
+        "closing_date_text": _s(until),
         "application_url": _s(j.get("url")),
         "text": text.strip()[:MAX_CHARS] or None,
     }
@@ -297,7 +308,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                     sleep(delay)
                 fetched_n += 1
                 page = fetch_fn(url, expect="html")
-                job = parse_job_page(page.body.decode("utf-8", errors="replace"), source.get("text_selector"))
+                job = parse_job_page(page.body.decode("utf-8", errors="replace"), source.get("text_selector"),
+                                     source.get("automatic_deadline_days"))
                 text = job.pop("text")
                 rec.update(source_job_id=job["source_job_id"], title=job["title"], section=job["category"],
                            application_url=job["application_url"] or url, document_text=text,

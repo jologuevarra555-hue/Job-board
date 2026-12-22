@@ -2094,6 +2094,33 @@
       "min_hours": 22,
       "max_pages_per_run": 10,
       "refresh_hours": 720
+    },
+    {
+      "id": "atb",
+      "company": "ATB Financial",
+      "adapter": "schema_jobs",
+      "url": "https://careers.atb.com/careers",
+      "sitemap_url": "https://careers.atb.com/careers/sitemap.xml?domain=atb.com",
+      "job_path": "/careers/job/",
+      "automatic_deadline_days": 180,
+      "official_domain": "atb.com",
+      "found_on": "https://www.atb.com/company/careers/",
+      "enabled": true
+    },
+    {
+      "id": "barrie",
+      "company": "City of Barrie",
+      "adapter": "hiring_platform",
+      "url": "https://barrie.hiringplatform.ca/list/external",
+      "official_domain": "barrie.ca",
+      "also_official": [
+        "barrie.hiringplatform.ca"
+      ],
+      "also_official_note": "barrie.ca's employment page links to barrie.hiringplatform.ca (HiringPlatform by VidCruiter), checked 2026-12-21.",
+      "found_on": "https://www.barrie.ca/government-news/employment-opportunities",
+      "enabled": true,
+      "default_location": "Barrie, ON",
+      "refresh_hours": 168
     }
   ]
 }
