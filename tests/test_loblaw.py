@@ -58,6 +58,15 @@ class Loblaw(unittest.TestCase):
             self.assertEqual(validate.validate_job(j), [])
             self.assertNotEqual(trust.check_job(j, SRC)[0], "hide")
 
+    def test_a_job_abroad_is_not_shown_and_names_are_written_out(self):
+        self.pages[MECHANIC] = self.pages[MECHANIC].replace("Goderich", "Oak Brook").replace('"ON"', '"IL"')
+        self.pages[CASHIER] = self.pages[CASHIER].replace("Nofrills", "Your Ind Grocer")
+        _, saved = self.run_once()
+        self.assertEqual([(p["listed_now"], p["structured"]["department"]) for p in saved["postings"]],
+                         [(True, "Your Independent Grocer"), (False, None)])
+        for place, abroad in (("Oak Brook, IL; Toronto, ON", False), ("Toronto", False), (None, False), ("Reno, NV", True)):
+            self.assertIs(schema_jobs._abroad(place), abroad)
+
     def test_addresses_without_accents_stay_as_they_are(self):
         for url in (MECHANIC, CASHIER, SITE + "/a%20b/job/R1?x=1&y=%2F"):
             self.assertEqual(ascii_url(url), url)

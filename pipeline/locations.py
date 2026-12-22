@@ -173,6 +173,12 @@ PREFERRED = {key(n): c for c, names in {
     "MB": ["Winnipeg"], "NS": ["Halifax"], "NB": ["Saint John"],
 }.items() for n in names}
 ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal"}
+# how employers shorten a town's name; only tried when the province is given and the name as written is unknown there
+SHORT = {"st": "Saint", "ste": "Sainte", "n": "North", "s": "South", "e": "East", "w": "West"}
+FORMER = {("QC", key(old)): new for old, new in (             # towns that joined a larger one, still used in addresses
+    ("Chicoutimi", "Saguenay"), ("Chicoutimi-Nord", "Saguenay"), ("Jonquière", "Saguenay"), ("Giffard", "Québec"),
+    ("Sainte-Foy", "Québec"), ("Cap-de-la-Madeleine", "Trois-Rivières"), ("Saint-Jean-Richelieu", "Saint-Jean-sur-Richelieu"),
+    ("Saint-Augustin", ""))}                                  # "St-Augustin" can be two towns: only the province is shown
 CODES = {key(v): c for c, v in PROVINCES.items()}
 CODES.update(nouveaubrunswick="NB", terreneuve="NL")
 # regions that lie wholly in one province: the province is known, the town is not. They say nothing about the places next to
@@ -215,7 +221,7 @@ def sites(text, hint):
     text = re.sub(r"^(?:various|multiple|several|any|all)(?: locations?)? (?:in|across|throughout) ", "", text, flags=re.I)
     text = re.sub(r"\b[A-Z]\d[A-Z] *\d[A-Z]\d\b", "", text)
     text = re.sub(r"Newfoundland and Labrador", "NL", text, flags=re.I)
-    parts = [v.strip(" .:") for v in re.split(r"[,();/|&\n]| +[-–—] +|\b(?:or|and|ou|et|including)\b", text, flags=re.I) if v.strip(" .:")]
+    parts = [v.strip(" .:") for v in re.split(r"[,();/|&\n]| +[-–—] +|(?<!d['’])\b(?:or|and|ou|et|including)\b", text, flags=re.I) if v.strip(" .:")]
     codes = [province(p) for p in parts]
     common = set(filter(None, codes))
     default = next(iter(common)) if len(common) == 1 else hint
@@ -244,6 +250,11 @@ def sites(text, hint):
             continue
         k = ALIASES.get(k, k)
         options = CITIES.get(k, {})
+        if following and following not in options:
+            m = re.match(r"(St|Ste|[NSEW])\b[-. ]*(?=\w)", part, re.I)
+            full = key(SHORT[m[1].lower()] + part[m.end():]) if m else k
+            known = FORMER.get((following, full), CITIES.get(full, {}).get(following))
+            options = {following: known} if known else options
         code = following or default
         if code not in options and not following and not common:
             code = PREFERRED.get(k) or (next(iter(options)) if len(options) == 1 else area)

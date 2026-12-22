@@ -42,6 +42,17 @@ class Locations(unittest.TestCase):
                              ("Edmonton; Greater Toronto Area", {"AB": ["Edmonton"], "ON": []})):
             self.assertEqual(resolve("", said, "")[0], places)
 
+    def test_shortened_town_names(self):
+        for written, code, town in (("Val-D'Or, QC", "QC", "Val-d'Or"), ("St-Georges, QC", "QC", "Saint-Georges"),
+                                    ("Ste. Julie, QC", "QC", "Sainte-Julie"), ("N Vancouver, BC", "BC", "North Vancouver"),
+                                    ("Chicoutimi Nord, QC", "QC", "Saguenay"), ("Ste-Foy, QC", "QC", "Québec"),
+                                    ("St. Albert, AB", "AB", "St. Albert"), ("St Catharines, ON", "ON", "St. Catharines"),
+                                    ("Sault Ste. Marie, ON", "ON", "Sault Ste. Marie")):
+            self.assertEqual(resolve("x", written, ""), ({code: [town]}, False))
+        for unclear in ("St-Augustin, QC", "St-Nowhere, QC"):
+            self.assertEqual(resolve("x", unclear, ""), ({"QC": []}, False))
+        self.assertEqual(resolve("x", "Calgary or Edmonton, AB", "")[0], {"AB": ["Calgary", "Edmonton"]})
+
     def test_town_then_building(self):
         self.assertEqual(resolve("keyera", "Calgary Suncor Building", "")[0], {"AB": ["Calgary"]})
         self.assertEqual(resolve("keyera", "South Cheecham", "")[0], {"AB": []})

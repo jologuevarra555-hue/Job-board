@@ -154,6 +154,7 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 Real Canadian Superstore, Maxi, Provigo, Zehrs, Joe Fresh ...; not Shoppers Drug Mart). robots.txt allows everything. The sitemap's change
 dates are real, so a page is read once and again only when it changed; `max_pages_per_run` spreads the first reading over several
 collections. The job data has no pay and no store name: `salary_pattern` and `department_selector` take them from the page.
+First reading: 400 jobs, all but 3 with text, 362 with pay. A few jobs are in the United States: `canada_only` leaves them out.
 
 **Held branch:** `chat/1221-214946-8997-12641` is chat 2's own old copy, already in Build 78: the owner can reject it on the dashboard.
 
