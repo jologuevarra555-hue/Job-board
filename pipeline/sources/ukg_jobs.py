@@ -35,7 +35,9 @@ def parse_listing(html: str, base_url: str) -> list:
         url = canonical(urljoin(base_url, a["href"].strip()))
         m = JOB.match(url)
         if m:
-            title = " ".join(a.get_text(" ").split())
+            card = a.find_parent("article")                  # YW Calgary: a card with the title, and a link "Learn More"
+            head = card and card.find(["h2", "h3", "h4", "h5", "h6"])
+            title = " ".join((head or a).get_text(" ").split())
             row = rows.setdefault(url, {"url": url, "job_id": m[1], "title": title})
             row["title"] = max(row["title"], title, key=len)
     return [r for r in rows.values() if r["title"]]

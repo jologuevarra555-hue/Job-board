@@ -10,7 +10,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pdf_list, pinpoint
+from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pdf_list, pinpoint, ukg_jobs
 
 FIX = Path(__file__).parent / "fixtures"
 LONG = "<p>" + "Provides care and support to residents. " * 8 + "</p>"
@@ -47,6 +47,16 @@ class EasyApply(unittest.TestCase):
         self.assertIsNone(nxt)
         with self.assertRaises(easyapply.ParseError):
             easyapply.parse_list("<html>Not found</html>", self.HOME)
+
+    def test_an_employers_own_page_can_be_the_list(self):
+        """YWCA Prince Albert's careers page links to each job; "/a/12/apply" and other sites are not job pages."""
+        links = "".join(f'<p>One opening, click <a href="{u}">here</a></p>' for u in (
+            "https://easyapply.co/job/cook-2?rcid=ywca", "https://easyapply.co/job/cook-2?rcid=home", "https://easyapply.co/job/driver",
+            "https://easyapply.co/a/12/apply", "https://elsewhere.example/job/clerk"))
+        rows = easyapply.parse_own_list(f"<main>{LONG}{links}</main>")
+        self.assertEqual([r["url"] for r in rows], ["https://easyapply.co/job/cook-2", "https://easyapply.co/job/driver"])
+        with self.assertRaises(easyapply.ParseError):
+            easyapply.parse_own_list("<html>Just a moment...</html>")
 
     def test_job_has_no_made_up_deadline(self):
         j = easyapply.parse_job(self.JOB)
@@ -375,6 +385,17 @@ class PdfList(unittest.TestCase):
         page = {self.URL: '<main><a href="/a.pdf">Cook</a></main>'}
         _, jobs = self.go(self.SRC, page, robots=lambda u: not u.endswith(".pdf"))
         self.assertIn("robots.txt", jobs["Cook"]["retrieval_error"])
+
+
+class UkgCards(unittest.TestCase):
+    def test_the_title_stands_on_the_card_when_the_link_says_learn_more(self):
+        """YW Calgary: without its title a practicum could not be left out by "skip_titles"."""
+        job = ("https://recruiting.ultipro.ca/ABC1000YW/JobBoard/e680e1fa-7418-48fc-b6dc-39c22c9f3110/OpportunityDetail?opportunityId="
+               "504381d7-b27c-45a0-9970-402d0991da0")
+        page = LONG + "".join(f'<article><h6>{name}</h6><p>About it.</p><a href="{job}{n}">Learn More</a></article>'
+                              for n, name in ((1, "Childcare Worker"), (2, "Childcare Practicum")))
+        rows = ukg_jobs.parse_listing(page, "https://org.example/careers/")
+        self.assertEqual([r["title"] for r in rows], ["Childcare Worker", "Childcare Practicum"])
 
 
 class OnePage(unittest.TestCase):

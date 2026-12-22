@@ -10,7 +10,9 @@ These sites all share one layout (the Government of Alberta's site is one too, w
    A closing date is read from the posting text when the employer writes one ("Closing Date: January 9, 2027").
 sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). "location_search"
 (optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad.
-"date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "canada_only": true, with
+"date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "sitemap_url": for a
+job site shared by several companies (Graham, https://<host>/Graham): the site's own sitemap, of which only the addresses
+under "url" are read. "canada_only": true, with
 "list": "sitemap" (Teck, Nutrien: jobs in several countries, and the sitemap does not say where): the job page's own
 "Location:" line decides, and an address ending in a US ZIP code is not opened at all. CN lists each job in English and in
 French under one "Req Id": it is shown once (listed_jobs.save_in_countries); "place_without_label": true for Bombardier, whose
@@ -162,7 +164,8 @@ def canadian_places(place: str) -> str:
         return "; ".join(dict.fromkeys(f"{re.sub(r' HQ$', '', m.group(1))}, {m.group(2)}" for m in dashed if m.group(2) in CA_CODE))
     if "," not in (place or ""):
         raise ParseError("the job page does not say in which country the job is")
-    found = [m.group(1) for p in place.split("|") if (m := re.match(r"\s*(.*?),?\s*\b(?:Canada|CAN)\b", p, re.I))]
+    found = [m.group(1) for p in place.split("|") if (m := re.match(r"\s*(.*?),?\s*\b(?:Canada|CAN)\b", p, re.I)
+                                                      or re.match(rf"\s*(.*?, (?:{'|'.join(sorted(CA_CODE))})), CA\b", p))]
     return "; ".join(dict.fromkeys(f or "Canada" for f in found))
 
 
@@ -319,8 +322,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
 
     if source.get("list") == "sitemap":          # sites whose search page is filled in by the browser
         try:
-            got = get(base.rstrip("/") + "/sitemap.xml")
+            got = get(source.get("sitemap_url") or base.rstrip("/") + "/sitemap.xml")
             rows = parse_sitemap(got.body, base)
+            if source.get("sitemap_url"):                 # a sitemap shared by several companies: only this one's part
+                rows = [r for r in rows if r["url"].startswith(base.rstrip("/") + "/")]
         except (FetchError, ParseError) as e:
             kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
             return RunResult(kind, f"{e}. Saved postings were kept unchanged.")

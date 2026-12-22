@@ -1,14 +1,2 @@
 # Chat 1's sample pages (scripts/find_sites.py, only = dump:dump_urls_chat1). "<address> => <pattern>" also reads two matching links.
-https://sgi.sk.ca/careers
-https://www.uhn.ca/corporate/Careers
-https://careers.saskpolytech.ca/postings/search => /postings/\d+$
-https://employment.conestogac.on.ca/ => ViewCompetition\.aspx\?id=\d+
-https://www.tourmalineoil.com/careers => tourmalineoil\.com/careers/[a-z0-9-]+$
-https://www.kpu.ca/hr/employmentopportunity/faculty-positions
-https://careers.definityfinancial.com/ => /jobs?/
-https://jobs.fraserhealth.ca/ => /jobs/\d+
-https://jobs.fraserhealth.ca/robots.txt
-https://www.ottawahospital.on.ca/en/career-opportunities/
-https://nspower.ca/careers
-https://flyyeg.com/corporate/careers/jobs/
-https://rockyview.ab.ca/careers/current-opportunities
+https://rockyview.simplication.com/Applicant/jobposting/jobdetails.aspx?JOB_POSTING_ID=bbd3db61-63b5-4778-9465-b23fd97a2b53&locale=en

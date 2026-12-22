@@ -80,6 +80,19 @@ class CanadaOnly(unittest.TestCase):
         r = sf_rmk.fetch_source(self.src, self.tmp, fetch_fn=got, robots_fn=lambda u: True, sleep=lambda s: None)
         self.assertEqual([(p["title"], p["structured"]["location"]) for p in r.postings], [("Engineer", "Toronto, ON, CA, M5H 0A9")])
 
+    def test_a_sitemap_shared_by_several_companies(self):          # Graham
+        ours, other = SASKATOON, SITE + "/Other-Company/job/Regina-Clerk-SK-S4P-0A1/608934999/"
+        self.pages[ours] = job("Analyst, Data Services", "Saskatoon, SK, CA, S7K 5R6", "About us")
+        def fetch(url, **kw):
+            self.asked.append(url)
+            body = "<urlset>" + "".join(f"<url><loc>{u}</loc></url>" for u in (ours, other)) + "</urlset>" if url.endswith("/sitemap.xml") \
+                else self.pages[url]
+            return Fetched(url, url, 200, "text/html", body.encode(), "sha", "2026-12-22T04:00:00+00:00")
+        r = sf_rmk.fetch_source({**self.src, "url": SITE + "/North-America", "sitemap_url": SITE + "/sitemap.xml"}, self.tmp, fetch_fn=fetch,
+                                robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual(self.asked, [SITE + "/sitemap.xml", ours])
+        self.assertEqual([p["structured"]["location"] for p in r.postings], ["Saskatoon, SK"])
+
     def test_places(self):
         self.assertEqual(sf_rmk.canadian_places("Trail, BC, Canada"), "Trail, BC")
         self.assertEqual(sf_rmk.canadian_places("Reno, NV, USA, 89501 | Delta, BC, CAN, V4G 1B6"), "Delta, BC")

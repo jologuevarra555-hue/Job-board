@@ -20,7 +20,7 @@ from .storage import write_bytes_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_WORDS = ("/apply", "jobcart", "chatbot")          # never requested, even if someone passes such a link
-LD_RE = re.compile(r"<script[^>]+type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
+LD_RE = re.compile(r"<script[^>]+type\s*=\s*[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 JOB_FIELDS = ("title", "identifier", "datePosted", "validThrough", "employmentType", "hiringOrganization",
               "jobLocation", "baseSalary", "description", "url", "directApply")

@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import avature, classet_jobs, hm_jobs, paged_jobs, smartrecruiters, taleo_business
+from pipeline.sources import avature, classet_jobs, hm_jobs, paged_jobs, sitemap_pages, smartrecruiters, taleo_business
 
 
 def page(url, body):
@@ -62,6 +62,43 @@ class HM(unittest.TestCase):
         self.assertEqual(run(hm_jobs, self.SOURCE, post_fn=self.site([]), robots_fn=lambda u: False)[0].status, "blocked_by_robots")
 
 
+class WestFraser(unittest.TestCase):
+    SITE = "https://www.westfraser.com"
+    SOURCE = {"id": "westfraser", "company": "West Fraser", "url": SITE + "/careers", "sitemap_url": SITE + "/sitemap.xml",
+              "job_path": "^/jobs/([a-z0-9-]+)$", "text_selector": ".node--type-job-posting .copy-max",
+              "place_selector": ".node--type-job-posting .address", "facts_selector": ".node--type-job-posting"}
+    PLACES = {"millwright": ("Chetwynd", "BC", "Canada"), "operator": ("Blackshear", "GA", "United States"), "clerk": ("Quesnel", "BC", "")}
+
+    def fetch(self, url, **k):
+        self.asked.append(url)
+        if url.endswith("/sitemap.xml"):
+            paths = ["/careers", "/news/jobs/x", *(f"/jobs/{n}" for n in self.PLACES)]
+            return page(url, '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
+                f"<url><loc>{self.SITE}{p}</loc><lastmod>2026-12-15T10:00Z</lastmod></url>" for p in paths) + "</urlset>")
+        name = url.rsplit("/", 1)[1]
+        town, region, country = self.PLACES[name]
+        return page(url, f'<article class="node--type-job-posting"><div>Posted Dec 5,  2026</div><div>Full-Time</div><div><span>Requisition number:'
+                         f'</span> CERTI018352</div><p class="address"><span class="address-line1">The Mill</span> <span class="locality">{town}</span>, '
+                         f'<span class="administrative-area">{region}</span> <span class="country">{country}</span></p><h1>{name.title()}</h1>'
+                         f'<div class="copy-max"><p>{"Repair the saws. " * 12}</p></div><div>Apply Now</div></article>')
+
+    def test_canadian_jobs_only(self):
+        self.asked = []
+        r, saved, elsewhere = run(sitemap_pages, self.SOURCE, fetch_fn=self.fetch)
+        self.assertEqual((r.status, len(self.asked)), ("ok", 4), r.message)
+        self.assertEqual([(p["title"], p["structured"]["location"], p["structured"]["posted_date"], p["structured"]["employment_status"])
+                          for p in saved], [("Millwright", "Chetwynd, BC", "2026-12-05", "Full-Time")])
+        self.assertNotIn("Apply Now", saved[0]["document_text"])
+        self.assertEqual([v["countries"] for v in elsewhere.values()], [["United States"]])
+        self.assertIn("does not say in which country", r.message)               # Quesnel without a country: reported, not shown
+
+    def test_refusals_and_changes(self):
+        empty = lambda u, **k: page(u, "<urlset></urlset>")
+        self.assertEqual(run(sitemap_pages, self.SOURCE, fetch_fn=empty)[0].status, "no_postings_found")
+        self.assertEqual(run(sitemap_pages, self.SOURCE, fetch_fn=lambda u, **k: page(u, "<html><p>"))[0].status, "parse_failed")
+        self.assertEqual(run(sitemap_pages, self.SOURCE, fetch_fn=empty, robots_fn=lambda u: False)[0].status, "blocked_by_robots")
+
+
 class GM(unittest.TestCase):
     SOURCE = {"id": "gm", "company": "General Motors Canada", "url": "https://search-careers.gm.com/en/jobs/",
               "list_url": "https://search-careers.gm.com/en/jobs/?page={page}&country=Canada", "row_selector": ".card-job",
@@ -92,6 +129,11 @@ class GM(unittest.TestCase):
         self.assertFalse(any("/jr-2/" in u for u in self.asked))               # Toledo, Ohio is not opened at all
         self.assertEqual([v["countries"] for v in elsewhere.values()], [["Brazil"]])
         self.assertEqual(sum("?page=" in u for u in self.asked), 3)
+
+    def test_a_site_that_counts_its_pages_from_zero(self):                      # Ferrero
+        self.asked = []
+        run(paged_jobs, {**self.SOURCE, "first_list_page": 0}, fetch_fn=self.fetch)
+        self.assertEqual([u.split("page=")[1].split("&")[0] for u in self.asked if "?page=" in u][0], "0")
 
     def test_refusals_and_changes(self):
         def no(url, **k):
