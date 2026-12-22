@@ -238,6 +238,23 @@ class FetchBudget(unittest.TestCase):
         self.assertEqual([r[2] for r in rows], ["success", "failure"])
         self.assertIn("out_of_time", rows[1][3])
 
+    def test_within_a_lane_the_one_that_waited_longest_goes_first(self):
+        order = []
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": i, "company": i, "url": f"https://{i}.ca/", "lane": "one"} for i in ("recent", "older", "never", "broken")]}))
+            for i, body in (("recent", '{"retrieved_at": "2026-12-22T04:00:00Z"}'), ("older", '{"retrieved_at": "2026-12-20T04:00:00Z"}'),
+                            ("broken", "not json")):
+                (Path(tmp) / "data/raw" / i).mkdir(parents=True)
+                (Path(tmp) / "data/raw" / i / "postings.json").write_text(body)
+
+            def fake(s, out, delay):
+                order.append(s["id"])
+                return RunResult("ok", "fine")
+            rows, _, _ = cli.fetch_enabled(Path(tmp), run=fake, say=lambda *a, **k: None)
+        self.assertEqual(order, ["never", "broken", "older", "recent"])
+        self.assertEqual([r[0] for r in rows], ["recent", "older", "never", "broken"])       # the summary keeps its order
+
 
 class OnlySlow(unittest.TestCase):
     def test_only_slow_sources(self):
