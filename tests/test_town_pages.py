@@ -100,6 +100,8 @@ class PdfPostings(unittest.TestCase):
                "504381d7-b27c-45a0-9970-402d0991da0")
         page = (f'<p>{"Work with us. " * 30}</p><a href="{job}4">Nurse</a><a href="{job}4">Apply</a><a href="{job}5">Planner</a>'
                 '<a href="https://recruiting.ultipro.ca/ABC1000TOWN/JobBoard/94fe342c-80bc-4a0d-a1a7-2c820290d10d/?q=">All jobs</a>')
+        with self.assertRaisesRegex(listed_jobs.ParseError, "One moment, please"):              # not "no jobs"
+            ukg_jobs.parse_listing("<title>One moment, please...</title>", HOME)
         rows = ukg_jobs.parse_listing(page, HOME)
         self.assertEqual([(r["title"], r["url"][-1]) for r in rows], [("Nurse", "4"), ("Planner", "5")])
         data = {"Title": "Nurse", "Description": "<p>Care for our residents.</p><p>Closing Date: January 20, 2027</p>", "FullTime": False,

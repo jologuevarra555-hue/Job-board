@@ -36,13 +36,15 @@ the same job would then be on the board twice.
     explained at the top of `pipeline/sources/own_pages.py`. A posting that is a scanned PDF is shown with its title only.
   - **Towns on CivicPlus** (`civicplus`): 14. Their job pages are filled in by the visitor's browser and their robots.txt
     says that links and short excerpts may be used: the board shows the start of the text and links to the town's own page.
-  - **All jobs on one page** (`one_page`, chat 3's reader): Wilmot, Kincardine, Frontenac County.
-  - **UKG, only where the employer's own site links to each job** (`ukg_jobs`): Muskoka. UKG's robots.txt allows the job pages and
-    forbids the service that fills the job list, so the list must come from the employer's own site.
+  - **All jobs on one page** (`one_page`, chat 3's reader): Wilmot, Kincardine.
   - Merritt and County of Grande Prairie (`smartrecruiters`, one plain list for small employers).
   - York Regional Police, WCB Nova Scotia, Hydro Ottawa; OSC and Ontario Health when Workday's slow server answers.
 - **Prepared, but off:** Collingwood, Niagara-on-the-Lake, Oromocto, Camrose County and Prince Edward County (Ontario) read
   correctly on one try and answered with a robot check on another: that is a no. PSP Investments (Workday's slow server; also hires abroad).
+  - Muskoka (`ukg_jobs`, for UKG employers whose own site links to each job: UKG's robots.txt allows the job pages and forbids
+    the service that fills the job list). Its reader works, but the District's own page came back empty on two of four tries.
+  - Frontenac County (`one_page`): on 2026-12-22 all 13 postings were an "Internal Competition". Switch it on only with a way to
+    leave those out (chat 3's waiting "skip_text" option can: "^Internal Competition").
 - **Not readable, their choice (do not work around it):**
   - robots.txt or the site refuses: Québec, Yukon and Nunavut governments, Surrey, Durham and Hamilton Police, Port of Vancouver,
     Trans Mountain, Sépaq, NSLC, ROM. Ontario's robots.txt forbids its page of all jobs.

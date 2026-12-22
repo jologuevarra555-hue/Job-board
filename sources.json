@@ -12050,7 +12050,8 @@
       "enabled": true,
       "default_location": "Nelson, BC",
       "refresh_hours": 168,
-      "place_pattern": "^[A-Z][A-Za-z .'-]+, BC$"
+      "place_pattern": "^[A-Z][A-Za-z .'-]+, BC$",
+      "skip_titles": "^Regional Fire Service Trainers$"
     },
     {
       "id": "prrd",
@@ -12636,7 +12637,7 @@
       "title_prefix": "[A-Z]{4,8} – ",
       "official_domain": "frontenaccounty.ca",
       "found_on": "https://www.frontenaccounty.ca/government/careers/current-opportunities/",
-      "enabled": true,
+      "enabled": false,
       "default_location": "Glenburnie, ON",
       "refresh_hours": 168
     },
@@ -12647,7 +12648,7 @@
       "url": "https://www.muskoka.on.ca/careers/job-opportunities",
       "official_domain": "muskoka.on.ca",
       "found_on": "https://www.muskoka.on.ca/careers/job-opportunities",
-      "enabled": true,
+      "enabled": false,
       "default_location": "Bracebridge, ON",
       "refresh_hours": 168
     },
