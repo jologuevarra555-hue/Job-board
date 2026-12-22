@@ -16,8 +16,9 @@ their fields differently (Western University, checked 2026-12-21): "list_fields"
 FIELDS) and "job_fields" (job field -> element id on the job page; "salary": [low id, high id], labelled by the page).
 "browser_list": true reads the list with a real browser (pipeline/browser.py) when the plain page shows only part of it
 (Western shows 50 of its jobs until you scroll); without the browser, the partial list is used and nothing is marked closed.
-Never requested: the apply,
-sign-in, account or search-form actions. robots.txt is honoured. No HTTP happens in the parse functions."""
+"browser_jobs": true (TransLink; the owner allowed it on 2026-12-22): a job whose own address answers with the job list
+again is opened in that browser by pressing it in the list, and the ones after it with the page's "Next Job" button.
+Never requested: the apply, sign-in, account or search-form actions. robots.txt is honoured. No HTTP happens in the parse functions."""
 import re
 import time
 from datetime import datetime
@@ -31,6 +32,8 @@ from . import calgary_peoplesoft, listed_jobs
 PATH = "/psc/{site}/EMPLOYEE/{node}/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL"
 MAX_JOBS = 1000
 MAX_POSTING_SEQ = 3
+ROW = "HRS_AGNT_RSLT_I$0_row_"                       # one job in the list
+JOB_ID = "HRS_SCH_WRK2_HRS_JOB_OPENING_ID"            # the job ID on a job page
 FIELDS = {"title": "SCH_JOB_TITLE", "job_id": "HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID", "location": "LOCATION",
           "department": "HRS_APP_JBSCH_I_HRS_DEPT_DESCR", "category": "JOB_FAMILY_LABEL", "opened": "SCH_OPENED",
           "closes": "HRS_CLS_DT_DESCR"}
@@ -136,8 +139,54 @@ def read_job(html: str, job_id: str, job_fields=None) -> dict:
     return job
 
 
+class OpenedJobs:
+    """Job pages that open only when pressed in the list ("browser_jobs"). One browser visit, started by the first job that
+    needs it, walks down the list from there and keeps each page it passes; it goes no further than the jobs asked for."""
+
+    def __init__(self, source, rows, visit=browser.visit):
+        self.source, self.order, self._visit = source, [r["job_id"] for r in rows], visit
+        self.pages, self._context, self._walk, self._why = {}, None, None, None
+
+    def _start(self, job_id):
+        self._context = self._visit()
+        self._walk = self._context.__enter__().open_each(
+            list_url(self.source), row=f'[id="{ROW}{self.order.index(job_id)}"]', rows=f'[id^="{ROW}"]', shown=f"#{JOB_ID}",
+            next_button="#DERIVED_HRS_FLU_HRS_NEXT_PB", max_pages=len(self.order))
+
+    def html(self, job_id) -> str:
+        """The page of one job. FetchError when the browser cannot start or the walk ended before it."""
+        if self._why:
+            raise self._why
+        try:
+            if self._walk is None:
+                self._start(job_id)
+            while job_id not in self.pages:
+                if listed_jobs.exhausted():
+                    raise FetchError(f"job {job_id} was not opened this run: the time budget was used")
+                page = next(self._walk, None)
+                if page is None:
+                    raise FetchError(f"job {job_id} did not come up in the list's \"Next Job\" order")
+                e = BeautifulSoup(page, "html.parser").find(id=JOB_ID)
+                self.pages[_clean(e.get_text()) if e else ""] = page
+        except FetchError as e:
+            if self._walk is None:
+                self._why = e                      # no browser: not tried again for every job
+            raise
+        return self.pages.pop(job_id)
+
+    def close(self):
+        if self._walk is not None:
+            self._walk.close()
+        if self._context is not None:
+            context, self._context = self._context, None
+            try:
+                context.__exit__(None, None, None)
+            except FetchError:
+                pass                               # closing only: every page that was read is already kept
+
+
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None,
-                 delay=1.0, render=None):
+                 delay=1.0, render=None, visit=browser.visit):
     from ..run import RunResult      # imported here to avoid a circular import
     if fetch_fn is default_fetch:
         fetch_fn = cookie_session()   # tests pass their own downloader; real runs keep guest cookies for this run only
@@ -172,6 +221,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             browser_note = f" The browser could not read the rest of the list ({e})."
     complete = total is None or len(rows) >= total      # a list shorter than its stated total marks nothing closed
 
+    opened = OpenedJobs(source, rows, visit) if source.get("browser_jobs") else None
+
     def read(row):
         # A job posted again keeps its job ID with a higher posting number (PostingSeq=2, 3): when posting 1 is not a
         # job page, the next ones are tried, and the job's link points at the one that is.
@@ -184,13 +235,19 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             except calgary_peoplesoft.SessionRefused:
                 raise
             except (ParseError, calgary_peoplesoft.ParseError):
-                if seq == last:
+                if seq < last:
+                    continue
+                if opened is None:
                     raise
-                continue
+                return read_job(opened.html(row["job_id"]), row["job_id"], source.get("job_fields"))
             if seq > 1:
                 job["application_url"] = url
             return job
 
     note = ("" if complete else f"The list showed {len(rows)} of the {total} jobs it states.") + browser_note
-    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=complete, limit=limit,
-                            parse_errors=(ParseError, calgary_peoplesoft.ParseError), note=note)
+    try:
+        return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=complete, limit=limit,
+                                parse_errors=(ParseError, calgary_peoplesoft.ParseError), note=note)
+    finally:
+        if opened:
+            opened.close()

@@ -230,5 +230,22 @@ class CompareCommandTests(unittest.TestCase):
             self.assertEqual(snap, {p: p.read_bytes() for p in root.rglob("*") if p.is_file()})
 
 
+class QuickLook(unittest.TestCase):
+    """The plain-text look that comes before the patterns (2026-12-22) must never miss what a pattern finds."""
+
+    def test_odd_letters_and_capitals_are_still_found(self):
+        from pipeline.filtering import find_terms
+        terms = ["policy", "crime", "risk", "Santé", "C++"]
+        self.assertEqual(find_terms("POL\u0130CY, cr\u0131me, r\u0131\u017f\u212a; SANTÉ. c++", terms), terms)
+        self.assertEqual(find_terms("Policyholder crimes", terms), [])
+        self.assertEqual(find_terms(None, terms), [])
+
+    def test_every_standard_statement_is_still_left_out(self):
+        for line in ("See HTTPS://x.example", "WWW.example.org", "at Bit.ly/x", "Equity, Diversity", "EQUAL OPPORTUNITY employer",
+                     "Employment Equ\u0131ty", "We THANK all applicants", "may require an accommodation"):
+            self.assertEqual(focus_text(f"Duties\nPlan the work\n{line}"), ("Duties\nPlan the work", "sections"), line)
+        self.assertEqual(focus_text("Duties\nhttp requests")[0], "Duties\nhttp requests")
+
+
 if __name__ == "__main__":
     unittest.main()

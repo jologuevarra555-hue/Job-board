@@ -26,6 +26,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
+from ..abroad import STATE_CODES
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..urls import absolute, canonical
@@ -135,6 +136,19 @@ def _bare_place(facts: str):
     """Bombardier writes the place without a label, right above the posting: 'Dorval, QC, CAN, H4S 1Y9', one line each.
     Graham the same: 'Calgary, AB Canada'."""
     return " | ".join(PLACE_LINE.findall(facts[:600])) or None
+
+
+def _region_in_address(url: str, title: str):
+    """Some of Graham's pages name no place, but their address ends in the province or state: "/job/Saskatoon-HSE-Administrator-
+    Industrial-SK/1451945500/" -> "Saskatoon, SK, CAN", "/job/Lima-HSE-Coordinator-OH/1451810600/" -> "OH, USA". Else None."""
+    m = re.search(r"/job/([^/]+)-([A-Z]{2})/\d+/?$", unquote(url or ""))
+    if not m or m.group(2) not in CA_CODE | STATE_CODES:
+        return None
+    if m.group(2) in STATE_CODES:
+        return f"{m.group(2)}, USA"
+    slug, words = (re.sub(r"[^\w']+", "-", x or "").strip("-") for x in (m.group(1), title))
+    cut = slug.lower().find(f"-{words.lower()}") if words else -1
+    return f"{slug[:cut].replace('-', ' ')}, {m.group(2)}, CAN" if cut > 0 else f"{m.group(2)}, CAN"
 
 
 def posting_dates(facts: str):
@@ -307,6 +321,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         # Bombardier's own text can say "Location: Global 7500/8000" (an aircraft), so there the bare line is the only one used
         place = _bare_place(facts) if source.get("place_without_label") else \
             _fact(facts, "Location", "Job Location", "Ubicación", "Emplacement de l.emploi")
+        place = place or _region_in_address(row["url"], job.get("title"))
         job["location"] = canadian_places(place)
         if not job["location"]:
             raise listed_jobs.Elsewhere([place])

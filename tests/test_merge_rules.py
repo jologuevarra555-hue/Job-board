@@ -134,6 +134,43 @@ class SavingAndMerging(unittest.TestCase):
         self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(),
                          ["Build 4: two-files", "Build 3: two", "Build 2: one", "Build 1: start"])
 
+    def lands_while_testing(self, path, body):
+        """Someone else's save of that file reaches main during the first test, so the robot's push is refused."""
+        other = self.clone("other")
+        (other / path).parent.mkdir(parents=True, exist_ok=True)
+        (other / path).write_text(body)
+        self.run_in(other, "git", "add", "-A")
+        self.run_in(other, "git", "commit", "-qm", "Update job data [skip ci]")
+        self.run_in(other, "git", "push", "-q", "origin", "HEAD:refs/heads/later")
+        hook = self.dir / "hub/hooks/pre-receive"
+        hook.write_text("#!/bin/bash\nread old new ref\n"
+                        f'[ "$ref" = refs/heads/main ] && [ ! -e "{self.dir}/landed" ] || exit 0\ntouch "{self.dir}/landed"\n'
+                        "for v in $(git rev-parse --local-env-vars) GIT_QUARANTINE_PATH; do unset $v; done\n"
+                        f'git -C "{self.dir}/hub" update-ref refs/heads/main refs/heads/later; exit 1\n')
+        hook.chmod(0o755)
+
+    def test_job_data_saved_meanwhile_does_not_cost_a_second_test(self):
+        self.branch("one", (A, B, X))
+        self.push("one")
+        self.lands_while_testing("data/raw/a/postings.json", "{}\n")
+        said = self.robot()
+        self.assertIn("Only job data was saved on main meanwhile", said)
+        self.assertNotIn("main moved while testing", said)
+        self.assertEqual(self.waiting(), [], said)
+        self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(),
+                         ["Build 2: one", "Update job data [skip ci]", "Build 1: start"])
+        self.assertEqual(self.hub("log", "-1", "--format=%b", "main").strip(), "From chat/one")
+        self.assertEqual(self.hub("show", "main:data/raw/a/postings.json"), "{}")
+
+    def test_anything_else_saved_meanwhile_is_tested_again(self):
+        self.branch("one", (A, B, X))
+        self.push("one")
+        self.lands_while_testing("pipeline/new.py", "x = 1\n")
+        said = self.robot()
+        self.assertEqual(said.count("main moved while testing"), 1, said)
+        self.assertNotIn("Only job data", said)
+        self.assertEqual(self.waiting(), [], said)
+
     def test_another_file_changed_by_two_chats_still_waits(self):
         self.branch("one", (A, B, X), notes_md="one\ntwo\n")
         self.branch("two", (A, B, Y), notes_md="zero\none\n")

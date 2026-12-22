@@ -148,5 +148,61 @@ class SitesWithTheirOwnFields(unittest.TestCase):
         self.assertEqual(locations.LOCAL["western"], "London ON")
 
 
+class JobsOpenedFromTheList(unittest.TestCase):
+    """TransLink: some jobs' own addresses answer with the job list again; the owner allowed pressing them (2026-12-22)."""
+    SOURCE = {**SRC, "id": "translink", "company": "TransLink", "browser_jobs": True, "max_posting_seq": 1}
+    LIST = "<html><div>4 jobs found.</div>" + "".join(wrow(i, str(j)) for i, j in enumerate((11, 12, 13, 14))) + "</html>"
+
+    @staticmethod
+    def job(jid):
+        return JOB_PAGE.replace("315418", str(jid))
+
+    def go(self, walk, direct=()):
+        test, self.asked, self.closed = self, [], []
+
+        class Visit:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                test.closed.append(1)
+
+            def open_each(self, url, **kw):
+                test.asked.append(kw["row"])
+                yield from walk(int(kw["row"].rstrip('"]').rpartition("_")[2]))
+
+        def get(url, **kw):
+            jid = url.partition("JobOpeningId=")[2].partition("&")[0]
+            body = self.job(jid) if jid in direct else self.LIST
+            return Fetched(url, url, 200, "text/html", body.encode(), "sha", "2026-12-22T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as d:
+            r = ps.fetch_source(self.SOURCE, d, fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None, visit=Visit)
+            saved = json.loads((Path(d) / "raw" / "translink" / "postings.json").read_text())["postings"]
+        return r, {p["source_job_id"]: p for p in saved}
+
+    def test_one_walk_reads_the_jobs_that_do_not_open_by_address(self):
+        steps = []
+
+        def walk(first):
+            for jid in (11, 12, 13, 14)[first:]:
+                steps.append(jid)
+                yield self.job(jid)
+        r, saved = self.go(walk, direct=("11", "14"))
+        self.assertTrue(all(p["document_text"] for p in saved.values()), r.message)
+        self.assertEqual((self.asked, steps, self.closed), (['[id="HRS_AGNT_RSLT_I$0_row_1"]'], [12, 13], [1]))
+
+    def test_no_browser_when_every_job_opens(self):
+        self.go(lambda first: iter(()), direct=("11", "12", "13", "14"))
+        self.assertEqual((self.asked, self.closed), ([], []))
+
+    def test_a_walk_that_ends_early_keeps_the_rest_for_the_next_run(self):
+        r, saved = self.go(lambda first: iter([self.job(11), self.job(12)]))
+        self.assertEqual([bool(saved[j]["document_text"]) for j in ("11", "12", "13", "14")], [True, True, False, False])
+        self.assertIn("Next Job", saved["13"]["retrieval_error"])
+        self.assertTrue(all(p["listed_now"] for p in saved.values()))
+        self.assertEqual(self.closed, [1])
+
+
+
 if __name__ == "__main__":
     unittest.main()
