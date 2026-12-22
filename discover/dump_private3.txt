@@ -1,0 +1,17 @@
+# Sample pages for chat 4 (private organizations), third list. Read with Find job sites, only = dump:dump_private3
+https://jobs.kinross.com/search/?q=
+https://jobs.kinross.com/platform/js/j2w/min/j2w.searchResultsUnify.min.js
+POST https://jobs.kinross.com/services/recruiting/v1/jobs {"locale":"en_US","pageNumber":0,"sortBy":"","keywords":"","location":"","facetFilters":{},"brand":"","skills":[],"categoryId":0,"alertId":"","rcmCandidateId":""}
+https://jobs.kinross.com/sitemap.xml => /job/
+https://careers.servicenow.com/jobs/?search=&country=Canada&pagesize=20 => /jobs/jr
+https://careers.cognizant.com/ca-en/jobs/ => /jobs/\d+
+https://careers.cognizant.com/ca-en/jobs/?location=Canada&radius=100&cname=Canada&ccode=CA&pagesize=10
+https://www.westfraser.com/careers => ^https://www.westfraser.com/jobs/
+https://www.westfraser.com/jobs
+https://www.ferrerocareers.com/int/en/jobs?page=1 => /en/jobs/[a-z]
+https://careers.danone.com/en-global/jobs.html?country=Canada => /en-global/jobs/[a-z]
+https://careers.siennaliving.ca/
+https://careers.jdirving.com/
+https://wendys-careers.com/caen/
+https://www.capgemini.com/ca-en/careers/join-capgemini/job-search/?country_code=ca-en
+https://careers.redbull.com/

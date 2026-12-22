@@ -12,7 +12,7 @@ not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
   Cameco, Federated Co-operatives, The Co-operators, Definity, Wawanesa, CGI, WSP, AtkinsRéalis, Bombardier, CAE,
   Maple Leaf Foods, Porter Airlines, Emera.
 - **From chat 2's old list, given to chat 4 on 2026-12-22:** Costco, Sobeys, Lululemon, Shopify, KPMG, ATCO, CPKC, Home Hardware.
-  Costco, Lululemon and ATCO have entries in `sources.json` now; the rest stand in `candidates.json` still (see "Not read").
+  Costco, Lululemon, ATCO, Sobeys and Shopify have entries in `sources.json` now; the rest stand in `candidates.json` still (see "Not read").
   **Loblaw and its banners (Shoppers Drug Mart, No Frills, Real Canadian Superstore) stay with chat 2**, which is doing them.
 - **Chat 4's list** is `discover/candidates_private.json` (188 employers, its own file; `scripts/find_sites.py` reads it
   together with `candidates.json`). Non-profits go to chat 3.
@@ -34,7 +34,24 @@ without a note waits for its trial.
 - **Readers written for this list:** `amazon_jobs`, `apple_jobs`; `paradox_jobs` (McDonald's, Rexall, GFL, FedEx; McDonald's has about
   4,800 posts, so the same post in one town is shown once); `talentbrew` (IKEA, Ford, L'Oréal, Sanofi, Cargill, Unilever); `ashby_pages`
   (Wealthsimple, 1Password, Jobber, Cohere, Benevity) and `smartrecruiters` (Aecon, Indigo, Videotron, Reitmans, Sodexo): the public pages, which
-  robots.txt allows, not the two systems' data addresses, which it does not; `cadient_jobs` (Costco).
+  robots.txt allows, not the two systems' data addresses, which it does not; `cadient_jobs` (Costco); `sobeys_jobs` (Sobeys, Safeway, IGA,
+  FreshCo, Foodland, Lawtons: the site's own search form, 100 jobs with their text per request, 10 seconds apart as robots.txt asks);
+  `hm_jobs` (H&M: its own search with the Location box on Canada, full text in the answer); `paged_jobs` (GM: ordinary list pages of a
+  worldwide employer; made for others too); `classet_jobs` (Paladin Security); `avature` with `places_on_page` (Siemens: the job page says where).
+  `taleo_business` also reads pages without standard job data (Doane Grant Thornton).
+- **Employers with jobs around the world, Canadian ones only:** `job_pattern` on the job's address does it for `schema_jobs` (Lightspeed's
+  "?office=Toronto", Accor's "...-banff-canada-jid-123", Hootsuite), `list_selector` for `own_pages` (D2L's `data-location`).
+  Shopify names no towns, only "Remote - Americas".
+- **Jobs abroad never reach the board (`pipeline/abroad.py`, every employer):** a job whose every place is clearly outside Canada is left
+  out when the job list is worked out; the raw file keeps it. Unclear places ("London", "2 Locations", "Remote") stay. The run says how
+  many ("note: 472 jobs outside Canada are not shown: td 228, nike 117, ..."). Reason: Nike's Workday site ignored its Country filter and
+  120 jobs in Shanghai, Oregon and Germany were on the board for half an hour on 2026-12-22.
+- **Workday's Country filter:** the id of Canada is the same everywhere, the filter's name is not. `workday.py` finds the name in the site's
+  own answer, corrects it (and says so in the run, so that `applied_facets` can be corrected too), and refuses a list where the filter did
+  nothing. **Switch a Workday employer on only after a trial that listed Canadian jobs, not after one that was refused (HTTP 429).**
+- **Long lists:** McDonald's list is about 480 pages. `list.json` keeps what was read, and the next run goes on from that page.
+- **SuccessFactors sites (`sf_rmk`)** build a job's address as town, title, postal code. The town is taken from it when the page shows no place
+  (Coast Capital, Vancouver, Regina, Richmond Hill...): on 1,848 jobs that show both, 1,831 agreed and the rest were spelling.
 - **Costco lists positions, not openings:** "a pool of candidates for hiring needs Costco may have in the next 90 days". The board shows one
   posting per position, with all its towns, "(candidate pool)" in the title and Costco's sentence first in the text.
 - **Options added to readers others use:** `"country": "CA"` in `camh_oracle` (Hilton, Marriott, Staples); `canada_only` for Greenhouse boards;
@@ -50,5 +67,8 @@ without a note waits for its trial.
   Flair, Simons, MEC, DoorDash, Clio, Pet Valu, Aritzia, 7-Eleven, Questrade, Moneris, Vale, Toys R Us, Cogeco, Uber, CPKC, Mackenzie.
 - **No answer or too busy:** PetSmart, PepsiCo, Vancity, Groupe Dynamite.
 - **No jobs in the page itself** (drawn by a script): Tim Hortons, Metro (talent.metro.ca names sitemaps that answer 404).
-- **Still to look at:** Sobeys, KPMG (careers.kpmg.ca does not answer), Home Hardware (homehardware.ca/en/landing/careers), Shopify,
-  Lightspeed, D2L, Hootsuite, Accor, adidas, H&M (career.hm.com), Dell, Oracle.
+- **No fit (tried 2026-12-22):** Compass Group (its job site answers 403), UPS (no secure connection), Gap (jobs.gapinc.com has no list page),
+  Aramark (its list opens on Denver; not looked at further), Graham (a newer SuccessFactors page drawn by a script), Google (robots.txt
+  allows only the first page: 20 of 42 jobs), Earls and Cactus Club (drawn by a script), Foot Locker and AMD (no answer).
+- **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script), adidas, Dell; then the names in `candidates_private.json` without an entry
+  (sample pages: `discover/dump_private.txt`).

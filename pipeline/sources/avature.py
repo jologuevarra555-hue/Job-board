@@ -10,6 +10,10 @@ Lululemon and EA show the list as blocks (article.article--result) instead of a 
 Toronto" or "Vancouver, British Columbia, Canada". They hire all over the world, so sources.json gives "canada_only": true
 (only jobs whose place in the list names Canada are opened), and can give the site's own filter, "search": {"1173": "15150"}
 (Lululemon's Location = Canada), and "per_page" where the site shows fewer jobs a page than 20.
+Siemens (jobs.siemens.com, checked 2026-12-22) lists what a search for the word "Canada" finds, six jobs a page, with its own names
+for the page ("page_names": ["folderRecordsPerPage", "folderOffset"]), and says "Multiple Locations" for many jobs. With
+"places_on_page": true the list of places on each job's own page decides: only Canadian ones are shown, and a job without one is
+remembered (elsewhere.json) and not opened again.
 A job whose place names a US state or country outside Canada is left out (jobvite.where). A closing date is read from the
 posting text when the employer writes one. robots.txt is honoured (it forbids addresses with "qtvc=", never used here).
 No HTTP happens in the parse functions."""
@@ -18,6 +22,7 @@ import time
 
 from bs4 import BeautifulSoup
 
+from ..abroad import abroad as is_abroad
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from . import listed_jobs
@@ -36,7 +41,13 @@ def _clean(s) -> str:
 
 def page_url(source, offset: int) -> str:
     chosen = "".join(f"{k}={v}&" for k, v in (source.get("search") or {}).items())
-    return f"{source['url'].rstrip('/')}/?{chosen}jobRecordsPerPage={source.get('per_page', PER_PAGE)}&jobOffset={offset}"
+    size, start = source.get("page_names") or ("jobRecordsPerPage", "jobOffset")
+    return f"{source['url'].rstrip('/')}/?{chosen}{size}={source.get('per_page', PER_PAGE)}&{start}={offset}"
+
+
+def places_on_page(html: str) -> list:
+    """Siemens: ["Toronto - Ontario - Canada", ...], or ["Canada"] under "Any Siemens location in"."""
+    return [_clean(li.get_text(" ")) for li in BeautifulSoup(html, "html.parser").select(".tf_locations .list--locations li")]
 
 
 def place(text: str) -> "str | None":
@@ -62,8 +73,8 @@ def _blocks(soup) -> list:
 def parse_list(html: str) -> tuple:
     """([row, ...], stated total or None)."""
     soup = BeautifulSoup(html, "html.parser")
-    m = re.search(r"\bof\s+(\d[\d,]*)\b", _clean(soup.get_text(" ")))
-    total = int(m.group(1).replace(",", "")) if m else None
+    m = re.search(r"\bof\s+(\d[\d,]*)\b(?! results?)|\b(\d[\d,]*) results?\b", _clean(soup.get_text(" ")))
+    total = int((m.group(1) or m.group(2)).replace(",", "")) if m else None
     table = soup.select_one("table.table--jobs")
     if table is None:
         if blocks := _blocks(soup):
@@ -169,7 +180,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                          "Saved postings were kept unchanged.")
     if total is not None and len(rows) < total:
         complete = False
-    if source.get("canada_only"):
+    if source.get("places_on_page"):
+        kept = [r for r in rows if not is_abroad(r["location"])]
+    elif source.get("canada_only"):
         kept = [dict(r, location=re.sub(r",? *Canada$", "", r["location"]) or "Canada") for r in rows
                 if re.search(r"\bCanada\b", r["location"] or "")]
         if not kept:
@@ -180,7 +193,16 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     abroad = len(rows) - len(kept)
 
     def read(row):
-        job = parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace"), row["job_id"])
+        html = get(row["url"], expect="html").body.decode("utf-8", errors="replace")
+        job = parse_job(html, row["job_id"])
+        if source.get("places_on_page"):
+            places = places_on_page(html)
+            here = [", ".join(p.split(" - ")[:-1]) or "Canada" for p in places if p.split(" - ")[-1] == "Canada"]
+            if not places:
+                raise ParseError("the job page names no place: the site layout may have changed")
+            if not here:
+                raise listed_jobs.Elsewhere(list(dict.fromkeys(p.split(" - ")[-1] for p in places)))
+            job["location"] = "; ".join(here)
         if re.search(r"possible locations", row.get("location") or "", re.I) and job.get("work_address"):
             job["location"] = job["work_address"]      # "3 possible locations": the page names them
         return job
@@ -188,5 +210,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     note = f"{abroad} job(s) outside Canada left out." if abroad else ""
     if not complete:
         note = (note + f" The list showed {len(rows)} of the {total} jobs it states.").strip()
+    if source.get("places_on_page"):
+        return listed_jobs.save_in_countries(source, out_root, kept, read=read, wanted=["Canada"], listing_sha=sha,
+                                             complete=complete, limit=limit, parse_errors=(ParseError,), note=note)
     return listed_jobs.save(source, out_root, kept, read=read, listing_sha=sha, complete=complete, limit=limit,
                             parse_errors=(ParseError,), note=note)
