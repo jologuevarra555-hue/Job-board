@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 276 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11, listed below by trial). An empty list is normal for a
+- **Total: 280 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -70,6 +70,12 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Switched on after the ninth trial, 11 more:** Elizabeth Fry Society of Greater Vancouver, Eva's, Habitat for Humanity Edmonton,
   Discovery House, Dr. Peter Centre, Huron-Perth CAS, Algoma CAS (PDF); Lynwood Charlton, Universities Canada, Montreal Museum of Fine
   Arts, Pathstone (own pages).
+- **Switched on with an empty or short list, 4 more:** Alberta Cancer Foundation, South Riverdale CHC, Intercultural Association of
+  Greater Victoria (empty that day), Nanaimo Association for Community Living.
+- **Fourth list, looked up 2026-12-22** (`discover/candidates_nonprofits4a.json`, `4b`, `4c`: 272 names). About 100 did not answer, have
+  no careers page, or were written with an old address. 15 lead to a hiring system there is a reader for (entries from `clessex` to
+  `trellis`). Not readable: UKG (Hands TheFamilyHelpNetwork, YWCA Banff, Ranch Ehrlo). humewoodhouse.com now belongs to a stranger:
+  never use it. The other careers pages are sampled with `discover/dump_urls_chat3h.txt`, `3i`, `3j`.
 - **Left out on purpose:** SACLA (Lethbridge) and Spectrum Society (Vancouver): their postings describe the people who live in one home.
 - **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
   not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the

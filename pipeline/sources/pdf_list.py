@@ -34,6 +34,7 @@ from .vpd_civilian import ExtractError, pdf_to_text
 
 DOCUMENT = r"\.(?:pdf|docx?)$"
 MIN_TEXT = 200                       # shorter than this is a cover page or a scan with a stamp, not a posting
+MAX_TITLE = 150                      # a longer text above a link describes the job, it does not name it
 MAX_UNPACKED = 20_000_000            # a Word file is a zip: never unpack more than this
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _ACTION = (r"(?:please )?(?:click|tap)?(?: ?here)?(?: ?(?:to|for))? ?(?:view|see|read|learn|find out|download|open|get)?"
@@ -148,7 +149,7 @@ def parse_listing(html: str, url: str, source) -> list:
         for el in part.find_all(True):
             if id(el) in marks:
                 words = _text(el)
-                if words and not VAGUE.fullmatch(words):
+                if words and len(words) <= MAX_TITLE and not VAGUE.fullmatch(words):
                     above = words
             if el.name != "a" or not el.get("href"):
                 continue

@@ -104,6 +104,9 @@ REGIONAL.update({
                      "carefirst", "bluedoor", "everymind", "goodshepherdhamilton"), "ON"),
     **dict.fromkeys(("lfsfamily", "abconservation", "gef"), "AB"),
     **dict.fromkeys(("dogguides", "shawfestival", "lynwoodcharlton"), "ON"), "danslarue": "QC", "lechainon": "QC",
+    **dict.fromkeys(("clessex", "clsarnia", "clhamilton", "cldufferin", "deafblindontario", "streethaven", "wocrc", "amhskfla", "slcslondon",
+                     "empowersimcoe"), "ON"),
+    "arcprograms": "BC", "vacfss": "BC", "trellis": "AB",
 })
 # chat 4's private employers that work in one province and write a branch's name ("Burquitlam Branch")
 REGIONAL["coastcapital"] = "BC"

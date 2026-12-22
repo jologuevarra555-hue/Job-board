@@ -8871,9 +8871,11 @@
       "adapter": "pdf_list",
       "url": "https://www.nanaimoacl.com/careers",
       "title_selector": "h1",
+      "skip_titles": "\\(homeshare exclusively\\)$",
+      "skip_titles_note": "The job description of a posting that is on the same page by its number.",
       "official_domain": "nanaimoacl.com",
       "found_on": "https://www.nanaimoacl.com/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Nanaimo, BC",
       "refresh_hours": 168
     },
@@ -8950,6 +8952,7 @@
       "company": "Resource Assistance for Youth",
       "adapter": "pdf_list",
       "url": "https://www.rayinc.ca/jobs",
+      "title_selector": "p.font_7 span.color_42",
       "official_domain": "rayinc.ca",
       "found_on": "https://www.rayinc.ca/jobs",
       "enabled": false,
@@ -8997,7 +9000,8 @@
       "company": "The Working Centre",
       "adapter": "pdf_list",
       "url": "https://www.theworkingcentre.org/get-involved/join-our-team/",
-      "title_selector": "h1",
+      "job_selector": ".e-con-inner:has(> a[href$=\".pdf\"])",
+      "title_selector": ".elementor-widget-heading",
       "official_domain": "theworkingcentre.org",
       "found_on": "https://www.theworkingcentre.org/get-involved/join-our-team/",
       "enabled": false,
@@ -9265,7 +9269,7 @@
       "url": "https://albertacancer.bamboohr.com/careers",
       "official_domain": "albertacancer.ca",
       "found_on": "https://albertacancer.ca/who-we-are/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -9275,7 +9279,7 @@
       "url": "https://srchc.bamboohr.com/careers",
       "official_domain": "srchc.ca",
       "found_on": "https://www.srchc.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -9398,7 +9402,7 @@
       "also_official_note": "icavictoria.org's careers page links to ica.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "icavictoria.org",
       "found_on": "https://www.icavictoria.org/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168
     },
@@ -9623,6 +9627,195 @@
       "found_on": "https://www.rexdalechc.com/health-care-services-careers/job-openings",
       "enabled": false,
       "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "clessex",
+      "company": "Community Living Essex County",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5bc85228-7b30-40a1-97d8-ac9bd40248af&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "5bc85228-7b30-40a1-97d8-ac9bd40248af",
+      "ccId": "19000101_000001",
+      "official_domain": "communitylivingessex.org",
+      "found_on": "https://www.communitylivingessex.org/footer/job-opportunities/",
+      "enabled": false,
+      "default_location": "Essex, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "clsarnia",
+      "company": "Community Living Sarnia-Lambton",
+      "adapter": "bamboohr",
+      "url": "https://communitylivingsarnia.bamboohr.com/careers",
+      "official_domain": "communitylivingsarnia.org",
+      "found_on": "https://communitylivingsarnia.org/",
+      "enabled": false,
+      "default_location": "Sarnia, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "clhamilton",
+      "company": "Community Living Hamilton",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://communitylivinghamilton.applytojob.com/apply",
+      "official_domain": "communitylivinghamilton.com",
+      "found_on": "https://communitylivinghamilton.com/",
+      "enabled": false,
+      "default_location": "Hamilton, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cldufferin",
+      "company": "Community Living Dufferin",
+      "adapter": "bamboohr",
+      "url": "https://communitylivingdufferin.bamboohr.com/careers",
+      "official_domain": "communitylivingdufferin.ca",
+      "found_on": "https://communitylivingdufferin.ca/",
+      "enabled": false,
+      "default_location": "Orangeville, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "deafblindontario",
+      "company": "DeafBlind Ontario Services",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/deafblindontarioservices/CANDIDATEPORTAL/jobs",
+      "official_domain": "deafblindontario.com",
+      "found_on": "https://deafblindontario.com/",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "streethaven",
+      "company": "Street Haven",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6798518e-b30f-46ef-93cc-2aa7b7547c16&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "6798518e-b30f-46ef-93cc-2aa7b7547c16",
+      "ccId": "19000101_000001",
+      "official_domain": "streethaven.org",
+      "found_on": "https://streethaven.org/job-opening/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "wocrc",
+      "company": "Western Ottawa Community Resource Centre",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/wocrc/CANDIDATEPORTAL/jobs",
+      "official_domain": "wocrc.ca",
+      "found_on": "https://wocrc.ca/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "amhskfla",
+      "company": "Addiction and Mental Health Services KFLA",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=43fc6d9b-9b8e-49c8-8c15-38908b598990&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "43fc6d9b-9b8e-49c8-8c15-38908b598990",
+      "ccId": "19000101_000001",
+      "official_domain": "amhs-kfla.ca",
+      "found_on": "https://amhs-kfla.ca/careers-volunteering/careers/",
+      "enabled": false,
+      "default_location": "Kingston, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "slcslondon",
+      "company": "St. Leonard's Community Services London",
+      "adapter": "bamboohr",
+      "url": "https://slcs.bamboohr.com/careers",
+      "official_domain": "slcs.ca",
+      "found_on": "https://www.slcs.ca/careers/ft-case-worker-supported-independent-living-sil/",
+      "enabled": false,
+      "default_location": "London, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "empowersimcoe",
+      "company": "Empower Simcoe",
+      "adapter": "prevueaps",
+      "url": "https://empowersimcoe.prevueaps.ca/jobs/",
+      "also_official": [
+        "empowersimcoe.prevueaps.ca"
+      ],
+      "also_official_note": "empowersimcoe.ca's careers page links to empowersimcoe.prevueaps.ca, checked 2026-12-22.",
+      "official_domain": "empowersimcoe.ca",
+      "found_on": "https://www.empowersimcoe.ca/careers/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ymcamedicinehat",
+      "company": "YMCA of Medicine Hat",
+      "adapter": "avanti_plus",
+      "url": "https://plus.avanti.ca/job-board/9182d78f-3dcc-44e9-bb4b-869377c7cce1",
+      "also_official": [
+        "plus.avanti.ca"
+      ],
+      "also_official_note": "medicinehatymca.ca's employment page links to this board on plus.avanti.ca (Avanti, a Canadian payroll and hiring system), checked 2026-12-22.",
+      "official_domain": "medicinehatymca.ca",
+      "found_on": "https://medicinehatymca.ca/employment-services",
+      "enabled": false,
+      "default_location": "Medicine Hat, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "vacfss",
+      "company": "Vancouver Aboriginal Child and Family Services Society",
+      "adapter": "easyapply",
+      "url": "https://vacfsscareers.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "vacfss.com's careers page links to vacfsscareers.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "vacfss.com",
+      "found_on": "https://vacfss.com/careers",
+      "enabled": false,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "arcprograms",
+      "company": "ARC Programs",
+      "adapter": "bamboohr",
+      "url": "https://arcprograms.bamboohr.com/careers",
+      "official_domain": "arcprograms.com",
+      "found_on": "https://www.arcprograms.com/careers/",
+      "enabled": false,
+      "default_location": "Kelowna, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "pgnfc",
+      "company": "Prince George Native Friendship Centre",
+      "adapter": "prevueaps",
+      "url": "https://pgnfc.prevueaps.com/jobs/",
+      "also_official": [
+        "pgnfc.prevueaps.com"
+      ],
+      "also_official_note": "pgnfc.com's careers page links to pgnfc.prevueaps.com (PrevueAPS), checked 2026-12-22.",
+      "official_domain": "pgnfc.com",
+      "found_on": "https://www.pgnfc.com/employment-and-training",
+      "enabled": false,
+      "default_location": "Prince George, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "trellis",
+      "company": "Trellis Society",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=0afe6f8f-fea2-46e8-8bd5-cb6cfc82ba4d&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "0afe6f8f-fea2-46e8-8bd5-cb6cfc82ba4d",
+      "ccId": "19000101_000001",
+      "official_domain": "growwithtrellis.ca",
+      "found_on": "https://www.growwithtrellis.ca/careers/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
     {
