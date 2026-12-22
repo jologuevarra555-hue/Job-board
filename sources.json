@@ -9976,7 +9976,10 @@
       "found_on": "https://larche.ca/work-with-us/",
       "enabled": true,
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Courtney, BC": "Courtenay, BC"
+      }
     },
     {
       "id": "guelphchc",
@@ -10171,7 +10174,10 @@
       "max_pages_per_run": 150,
       "refresh_hours": 168,
       "skip_titles": "volunt",
-      "skip_titles_note": "Volunteer roles are not jobs, so they are left out."
+      "skip_titles_note": "Volunteer roles are not jobs, so they are left out.",
+      "places": {
+        "Mississauga Office": "Mississauga, ON"
+      }
     },
     {
       "id": "yeehong",
@@ -10185,7 +10191,10 @@
       "found_on": "https://www.yeehong.com/centre/careers/",
       "enabled": true,
       "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Scarborough McNicoll; Scarborough Finch": "Toronto, ON"
+      }
     },
     {
       "id": "erinoakkids",
@@ -11815,7 +11824,10 @@
       "refresh_hours": 168,
       "slow": true,
       "crawl_delay": 5,
-      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "places": {
+        "Saint-Agathe-des-Monts": "Sainte-Agathe-des-Monts, QC"
+      }
     },
     {
       "id": "caaclubgroup",
@@ -12123,7 +12135,10 @@
       "enabled": true,
       "default_location": "Kitchener, ON",
       "refresh_hours": 168,
-      "text_selector": ".elementor-location-single"
+      "text_selector": ".elementor-location-single",
+      "places": {
+        "Kitchener-Waterloo, ON": "Kitchener, ON; Waterloo, ON"
+      }
     },
     {
       "id": "breakthrought1d",
@@ -15603,7 +15618,10 @@
       "refresh_hours": 168,
       "slow": true,
       "crawl_delay": 5,
-      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "places": {
+        "\\*?Head Office": "Burnaby, BC"
+      }
     },
     {
       "id": "eeq",

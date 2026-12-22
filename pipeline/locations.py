@@ -299,6 +299,20 @@ def town_first(location, code):
     return "; ".join(towns)
 
 
+PROVINCE_FIRST = re.compile(r"(?:[A-Z]{3} )?(%s) (?=[A-Z])([^,()]+)" % "|".join(PROVINCES))
+
+
+def province_first(location):
+    """'NS Truro; NS Telehealth Dartmouth' (Medavie) -> 'Truro, NS; Dartmouth, NS': the town each part ends with."""
+    parts = [p.strip() for p in location.split(";")]
+    for i, part in enumerate(parts):
+        if m := PROVINCE_FIRST.fullmatch(part):
+            words = m[2].split()
+            town = next((t for n in range(len(words)) if (t := CITIES.get(key(" ".join(words[n:])), {}).get(m[1]))), None)
+            parts[i] = f"{town}, {m[1]}" if town else part
+    return "; ".join(parts)
+
+
 PLACES = {}         # {employer: {its own words for a place (a pattern): the town they mean}}
 
 
@@ -349,6 +363,7 @@ def resolve(source, location, description, url="", title=""):
         if re.fullmatch(words, location, re.I) or not location and re.search(words, title, re.I):
             location, description = meant, description.replace(location, meant) if location else description     # its text says "Location: Peel/Dufferin" too
             break
+    location = province_first(location)
     if source in BUILDINGS_ONLY:
         # the location is a school or building name ("Bannerman", "Highfield Building"), and some school names are
         # also neighbourhoods or hamlets elsewhere: these employers work in one city only

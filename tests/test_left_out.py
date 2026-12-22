@@ -73,6 +73,18 @@ class Places(unittest.TestCase):
         self.assertEqual(locations.resolve("autism", "Georgina", "")[0], {"ON": ["Georgina"]})
 
 
+class ProvinceFirst(unittest.TestCase):
+    def test_medavie_writes_the_province_before_the_town(self):
+        for said, towns in (("NS Truro", {"NS": ["Truro"]}), ("NS Telehealth Dartmouth; NS Telehealth MCC Dartmouth", {"NS": ["Dartmouth"]}),
+                            ("PE Summerside", {"PE": ["Summerside"]}), ("ON St. Thomas", {"ON": ["St. Thomas"]}),
+                            ("MBC NB Head Office Moncton; Ontario, Canada", {"NB": ["Moncton"], "ON": []})):
+            self.assertEqual(locations.resolve("", said, "")[0], towns, said)
+
+    def test_other_places_stay_as_they_are(self):
+        for said in ("Truro, NS", "ON", "ON, CA", "NS Something Unknown", "Toronto, ON; Ottawa, ON", "QC Montréal, QC", ""):
+            self.assertEqual(locations.province_first(said), said)
+
+
 class DocumentPlace(unittest.TestCase):
     def test_the_labels_after_a_location_are_not_part_of_it(self):         # Elizabeth Fry Society of Greater Vancouver
         patch = mock.patch.dict(locations.REGIONAL, {"efry": "BC"})
