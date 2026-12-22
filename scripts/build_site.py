@@ -36,7 +36,9 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
 UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js", "drive.js",
             "privacy.html", "look.js", "glass.css", "sky.js", "labour.js", "critters.js",
-            "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt")
+            "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt",
+            "translate.js", "translate-engine.js", "translate-engine.gz", "translate-model.gz", "translate-words.gz",
+            "translate-vocab.gz", "translate.txt")
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")

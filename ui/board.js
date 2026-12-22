@@ -940,8 +940,8 @@
       const bullet = line.match(/^[•\-–*·▪●]\s*(.+)$/);
       if (bullet) { if (!ul) out.push(ul = el("ul")); ul.append(el("li", null, bullet[1])); continue; }
       ul = null;
-      const heading = line.length <= 70 && !/[.,;!?]$/.test(line) && !/:./.test(line) && /^[A-Z0-9]/.test(line) && line.split(" ").length <= 9;
-      const lv = !heading && line.match(/^([A-Z][^:]{1,40}):\s+(.+)$/);
+      const heading = line.length <= 70 && !/[.,;!?]$/.test(line) && !/:./.test(line) && /^[A-ZÀ-ÖØ-Þ0-9]/.test(line) && line.split(" ").length <= 9;
+      const lv = !heading && line.match(/^([A-ZÀ-ÖØ-Þ][^:]{1,40}):\s+(.+)$/);
       out.push(heading ? el("h3", null, line.replace(/:$/, "")) : lv ? el("p", null, el("strong", null, lv[1] + ": "), lv[2]) : el("p", null, line));
     }
     return out;
@@ -949,6 +949,82 @@
 
   function fact(symbol, label, value) {
     return value ? el("div", {class: "fact"}, el("dt", null, icon(symbol), label), el("dd", null, value)) : null;
+  }
+
+  // French postings in English. A posting always opens in French; its button swaps it for an automatic translation and back.
+  // translate.js does the work on this device, in the background; what it has done so far shows at once.
+  const english = new Map();             // {key: {on, state: "loading" | "working" | "done" | "failed", percent, why, title, employment, department, text}}
+  const here = document.currentScript.src;
+  let translator = null, resting;
+  const textComing = j => !j.description && j.part != null && !texts.failed.has(j.part);
+  const inEnglish = j => { const e = english.get(j.key); return e?.on && e.text != null ? e : null; };
+  const TROUBLE = {download: "Couldn’t get the translator. Check your connection and try again.",
+    browser: "This browser can’t translate here. You can still open the posting on the employer site."};
+
+  function translate(j) {
+    const e = english.get(j.key);
+    if (e?.state === "loading" || e?.state === "working" || textComing(j)) return;
+    if (e?.state === "done") { e.on = !e.on; return showLanguage(j.key); }
+    for (const [key, other] of english) if (other.state !== "done") english.delete(key);      // one at a time
+    english.set(j.key, {on: true, state: "loading", percent: 0});
+    showLanguage(j.key);
+    clearTimeout(resting);
+    const stop = why => {
+      translator?.terminate();
+      translator = null;
+      for (const [key, e] of english) if (e.state !== "done") { Object.assign(e, {on: false, state: "failed", why}); showLanguage(key); }
+    };
+    try {
+      if (!translator) {
+        translator = new Worker(new URL("translate.js", here));
+        translator.onerror = () => stop("browser");
+        translator.onmessage = ({data}) => {
+          const e = english.get(data.id);
+          if (!e) return;
+          if (data.error) return stop(data.error);
+          if (data.got != null) Object.assign(e, {percent: Math.floor(data.got * 100), first: data.first || e.first});
+          else {
+            const {title, employment, department, text, part} = data;
+            Object.assign(e, {title, employment, department, text, state: part === 1 ? "done" : "working", percent: Math.floor(part * 100)});
+          }
+          if (e.state === "done") resting = setTimeout(() => { translator?.terminate(); translator = null; }, 120000);   // gives its memory back
+          showLanguage(data.id);
+        };
+      }
+      translator.postMessage({id: j.key, title: j.title, employment: j.employment, department: j.department, text: j.description || ""});
+    } catch (err) { stop("browser"); }
+  }
+
+  function languageBar(j) {
+    const button = el("button", {class: "btn translate", onclick: () => translate(j)});
+    const bar = el("div", {class: "langbar"}, frenchMark(j), button, el("span", {class: "sr-only", role: "status"}), el("span", {class: "langnote"}));
+    dressBar(bar, j);
+    return bar;
+  }
+  function dressBar(bar, j) {
+    const e = english.get(j.key), busy = e?.state === "loading" || e?.state === "working";
+    const [button, status, note] = [".translate", "[role=status]", ".langnote"].map(s => bar.querySelector(s));
+    const text = busy ? (e.state === "loading" ? "Getting the translator" : "Translating") :
+      e?.state === "failed" ? TROUBLE[e.why] : e?.on ? "Automatic translation, may contain mistakes." : "";
+    button.textContent = busy ? "Translating…" : e?.on ? "Show original" : "Translate to English";
+    button.setAttribute("aria-disabled", String(busy || textComing(j)));
+    if (status.textContent !== text) status.textContent = text;
+    note.setAttribute("aria-hidden", "true");
+    note.textContent = busy ? text + (e.first && e.state === "loading" ? " (28 MB, first time only)" : "") + ": " + e.percent + "%" : text;
+  }
+  // Swaps the words of the posting on screen, leaving the reader's place and the focus alone.
+  function showLanguage(key) {
+    const j = state.byKey.get(key) || copyOf(key), post = $("pane").querySelector(".post");
+    if (!j || !post || $("pane").dataset.key !== key) return;
+    const e = inEnglish(j), title = post.querySelector("h2"), text = post.querySelector(".text"), lang = e ? "en" : "fr";
+    dressBar(post.querySelector(".langbar"), j);
+    if (english.get(key)?.state === "loading") return;           // still in French: nothing to swap yet
+    title.textContent = e ? e.title : j.title;
+    title.lang = lang;
+    post.querySelector(".facts").replaceWith(facts(j));
+    if (!text) return;
+    text.replaceChildren(...body(e ? e.text : j.description));
+    text.lang = lang;
   }
 
   function copyLink(j) {
@@ -1111,12 +1187,21 @@
     };
   }
 
+  function facts(j) {
+    const words = inEnglish(j) || j;
+    return el("dl", {class: "facts"},
+      fact("pay", "Salary", j.salary), fact("job", "Job type", words.employment),
+      fact("building", "Department", words.department),
+      j.location && j.location !== (j._where || j.location) ? fact("pin", "Posting location", j.location) : null,
+      fact("mail", "Apply by email", j.email));
+  }
+
   function detail(j) {
     const c = closes(j);
     const url = webLink(j.url), applyUrl = webLink(j.apply_url);
     const action = (label, href, primary) => el("a", {class: primary ? "btn primary" : "btn",
       href, target: "_blank", rel: "noopener noreferrer"}, label, icon("external"));
-    const locationText = j._where || j.location;
+    const locationText = j._where || j.location, translated = inEnglish(j), lang = translated ? "en" : j.lang;
     return el("article", {class: "post"},
       el("a", {class: "back", href: starred() ? "#/starred" : "#/"}, icon("back"), starred() ? "Starred jobs" : "All jobs"),
       el("div", {class: "postbar"},
@@ -1124,16 +1209,12 @@
           el("div", null, el("strong", null, employerOf(j)),
             j.first_seen ? el("small", null, "First seen " + fmt(j.first_seen)) : null)),
         j.saved ? null : copyLink(j), !j.saved || shownOn(j.key) ? star(j) : null),
-      j.lang === "fr" ? el("div", {class: "langbar"}, frenchMark(j)) : null,
-      el("h2", {lang: j.lang}, j.title),
+      j.lang === "fr" ? languageBar(j) : null,
+      el("h2", {lang}, translated ? translated.title : j.title),
       el("div", {class: "meta"},
         locationText ? el("span", null, icon("pin"), locationText) : null,
         el("span", {class: "cl " + c.cls}, icon("calendar"), c.text)),
-      el("dl", {class: "facts"},
-        fact("pay", "Salary", j.salary), fact("job", "Job type", j.employment),
-        fact("building", "Department", j.department),
-        j.location && j.location !== locationText ? fact("pin", "Posting location", j.location) : null,
-        fact("mail", "Apply by email", j.email)),
+      facts(j),
       j.saved ? el("div", {class: "notice kept"}, el("p", null, "This posting is no longer on the board. " +
         (j.description ? "This is the copy saved to your account" + (j.savedOn ? " on " + fmt(j.savedOn) : "") + ". It stays until you unstar the job." :
           "Its details are saved to your account until you unstar the job."))) : null,
@@ -1145,7 +1226,7 @@
         reports && !j.saved ? el("button", {class:"flag", onclick:() => report(j)}, "⚑ Report job") : null),
       el("h3", {class: "sectionTitle"}, "Job description"),
       j.description
-        ? el("div", {class: "text", lang: j.lang}, body(j.description))
+        ? el("div", {class: "text", lang}, body(translated ? translated.text : j.description))
         : j.part != null && !texts.failed.has(j.part)
         ? el("div", {class: "text-loading", role: "status"}, el("span", {class: "sr-only"}, "Loading the posting text…"),
             el("i"), el("i"), el("i"), el("i"))

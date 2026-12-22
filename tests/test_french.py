@@ -1,5 +1,8 @@
 """French postings (pipeline/french.py): which ones are marked "French" on the board, and the pay they name."""
+import gzip
+import hashlib
 import json
+import re
 import tempfile
 import unittest
 from datetime import date
@@ -7,6 +10,8 @@ from pathlib import Path
 
 from pipeline.board import build_board
 from pipeline.french import language, pay
+from pipeline.web import ui_file
+from scripts import build_site
 
 ROOT = Path(__file__).resolve().parent.parent
 FRENCH = ("La Ville est à la recherche d'une personne pour le poste de commis à la bibliothèque. Vous travaillerez avec une équipe "
@@ -92,6 +97,31 @@ class OnTheBoard(unittest.TestCase):
         j = self.build(title="Library Clerk", description=ENGLISH + "\nSalary: $25.50 per hour")
         self.assertNotIn("lang", j)
         self.assertEqual(j["salary"], "")
+
+
+class Translator(unittest.TestCase):
+    """The "Translate to English" button (ui/translate.js). e2e/board_check.py presses it in a real browser."""
+
+    def test_its_files_are_the_ones_it_expects(self):
+        script = (ROOT / "ui" / "translate.js").read_text(encoding="utf-8")
+        notice = (ROOT / "ui" / "translate.txt").read_text(encoding="utf-8")
+        files = re.findall(r'^  (\w+): \[(\d+), "([0-9a-f]{64})"\]', script, re.M)
+        self.assertEqual([name for name, _, _ in files], ["engine", "model", "words", "vocab"])
+        for name, size, digest in files:
+            packed = (ROOT / "ui" / f"translate-{name}.gz").read_bytes()
+            self.assertEqual((len(packed), hashlib.sha256(gzip.decompress(packed)).hexdigest()), (int(size), digest), name)
+            self.assertIn(digest, notice)
+
+    def test_every_part_is_published_and_served_locally(self):
+        for name in ("translate.js", "translate-engine.js", "translate-engine.gz", "translate-model.gz", "translate-words.gz",
+                     "translate-vocab.gz", "translate.txt"):
+            self.assertIn(name, build_site.UI_FILES)
+            if not name.endswith(".txt"):
+                self.assertIsNotNone(ui_file(name), name)
+
+    def test_the_page_itself_gains_no_new_rights(self):
+        self.assertNotIn("wasm", build_site.CSP)
+        self.assertNotIn("http", (ROOT / "ui" / "translate.js").read_text(encoding="utf-8"))      # it fetches its own files only
 
 
 if __name__ == "__main__":
