@@ -1,26 +1,98 @@
 # Chat 3's sample pages, non-profits (scripts/find_sites.py, only = dump:dump_urls_chat3). "<address> => <pattern>" also reads two matching links.
-https://woodgreencommunityservices.applytojob.com/apply => /apply/[A-Za-z0-9]{6,20}/[A-Za-z0-9-]+$
-https://casaservices.applytojob.com/apply => /apply/[A-Za-z0-9]{6,20}/[A-Za-z0-9-]+$
-https://cityofbeaumont.applytojob.com/apply/spHUWi7VUZ/City-Of-Beaumont-Design-Review-Committee
-https://easyapply.co/robots.txt
-https://easyapply.co/job/ft-support-coordinator-home-services-h16-middle-37-5-hrs-wk-1
-https://easyapply.co/job/residential-support-worker-heg-14
-https://hopemission.com/careers/ => ^https://hopemission\.com/jobs/
-https://www.shepherdscare.org/get-involved/careers/ => shepherdscare\.org/careers/[a-z0-9-]+/$
-https://www.phs.ca/careers/mental-health-worker-vancouver/
-https://www.phs.ca/careers/dental-assistant-vancouver/
-https://ywcabc.org/careers => /careers/[a-z0-9-]+$
-https://cltoronto.ca/get-involved/careers/ => /job-listing/
-https://bentarrow.ca/careers/ => bentarrow\.ca/careers-
-https://bigbrothersbigsisters.ca/career-opportunities/ => /careers-[a-z]
-https://www.unitedway.ca/careers/ => /career/[a-z0-9-]+/$
-https://sja.ca/en/careers => /job-postings/[a-z0-9-]+$
-https://www.skillssociety.ca/job-postings => /job-postings/
-https://www.ymcahbb.ca/work-y/current-opportunities => /(job|career|current-opportunities)[a-z-]*/[a-z0-9-]+
-https://careers.reena.org/en => /(job|posting|position)s?/
-https://ymcahfx.ca/ => career|employment|work-with|jobs
-https://plus.avanti.ca/assets/index-Br8KTAIM.js
-https://goodshepherdcentres.applicantpro.com/jobs/ => /jobs/[0-9]+
-https://easyapply.co/a/e48e33df-b8ea-45b5-895f-c1605b5fb416
-https://salvationarmyca.wd3.myworkdayjobs.com/robots.txt
-https://work.doctorswithoutborders.ca/sitemap.xml
+https://plus.avanti.ca/api/public/companies/9e71907e-f17b-4a59-a9d4-cc05d8010a29/job-posts
+https://plus.avanti.ca/api/public/companies/9e71907e-f17b-4a59-a9d4-cc05d8010a29/job-posts/687e7369-91b9-4065-8103-c63259f7dd2a
+https://familyservicetoronto.org/get-involved/employment/
+https://nativechild.org/about-us/careers/
+https://e4calberta.org/careers/
+https://wingkeicarecentre.org/work-with-us/
+https://discoveryhouse.ca/careers-practicums/
+https://innfromthecold.org/careers/
+https://www.thebsf.ca/ => career|employ|join
+https://alberta.cmha.ca/ => career|employ|job
+https://unisonalberta.com/careers/
+https://emow.ca/about-us/careers/
+https://www.stollerykids.com/ => career|employ
+https://www.ofss.org/ => career|employ|job
+https://glenbow.org/about/careers/
+https://werklundcentre.ca/our-story/who-we-are/careers-volunteers
+https://ronaldmcdonaldhousealberta.org/ => career|employ|job
+https://upcs.org/careers/
+https://ecf.ca/who-we-are/careers/
+https://www.studiobell.ca/careers
+https://calgaryfoundation.org/careers/
+https://enviros.org/careers/
+https://mcmancalgary.ca/careers/
+https://www.sparkscience.ca/careers
+https://www.elves-society.org/job-opportunities
+https://www.thekettle.ca/ => career|employ|job
+https://www.coolaid.org/careers/
+https://beaconcs.ca/careers/
+https://www.ourplacesociety.com/careers/
+https://www.sourcesbc.ca/careers/
+https://askwellness.ca/careers/
+https://interiorcommunityservices.bc.ca/careers/
+https://www.canuckplace.org/careers/
+https://ecojustice.ca/join-our-team/
+https://naturecanada.ca/about/careers/
+https://warchild.ca/ => career|employ|job
+https://wusc.ca/careers/
+https://foodgrainsbank.ca/ => career|employ|job
+https://kinvia.ca/who/work-with-us/
+https://careers.risepeople.com/robots.txt
+https://careers.risepeople.com/crohns-and-colitis-canada/en
+https://lunghealth.ca/careers/
+https://communityfoundations.ca/ => career|employ|job
+https://kidney.ca/about-us/careers
+https://www.unitedforliteracy.ca/ => career|employ|job
+https://secure.collage.co/robots.txt
+https://secure.collage.co/jobs/canadianwomen
+https://cysticfibrosis.ca/careers
+https://www.breakfastclubcanada.org/careers
+https://login.hrwize.com/robots.txt
+https://perimeterinstitute.ca/careers
+https://muscle.ca/ => career|employ|job
+https://jacanada.org/careers/
+https://cifar.ca/career/
+https://eco.ca/about-us/leadership/careers/
+https://www.greenpeace.org/canada/en/jobs/
+https://winnipeghumanesociety.ca/about/who-we-are/careers/
+https://www.harvestmanitoba.ca/ => career|employ|job
+https://ofe.ca/careers
+https://www.mamawi.com/ => career|employ|job
+https://stamant.ca/careers-volunteers/careers/current-opportunities/
+https://klinic.mb.ca/get-involved/careers-at-klinic/
+https://swnb.ymca.ca/about/careers/
+https://www.choicesforyouth.ca/ => career|employ|job
+https://www.phoenixyouth.ca/ => career|employ|job
+https://feednovascotia.ca/career-postings/
+https://www.novascotiaspca.ca/careers/
+https://www.northwood.ca/careers
+https://isans.ca/careers/
+https://www.ywcahalifax.com/about/careers/
+https://www.ywcanwt.ca/ => career|employ|job
+https://www.evas.ca/ => career|employ|job
+https://ats.rippling.com/robots.txt
+https://ats.rippling.com/en-CA/foodshare-careers/jobs => /foodshare-careers/jobs/[0-9a-f-]{36}
+https://www.torontocas.ca/careers/
+https://www.the519.org/about/careers/
+https://www.shawfest.com/about/careers/
+https://www.tiff.net/careers
+https://feedontario.ca/ => career|employ|job
+https://homesfirst.on.ca/ => career|employ|job
+https://harbourfrontcentre.com/careers/
+https://houseoffriendship.org/about-us/careers/
+https://welcomehallmission.com/jobs/
+https://maisondupere.org/ => emploi|carriere
+https://littlebrothers.ca/about-us/careers/
+https://danslarue.org/ => emploi|carriere
+https://portage.ca/fr/ => emploi|carriere
+https://oxfam.qc.ca/ => emploi|carriere
+https://cosmoindustries.com/ => career|employ|job
+https://ranchehrlo.ca/ => career|employ|job
+https://www.reginafoodbank.ca/careers
+https://ywcaregina.com/careers/
+https://sarcan.ca/about-sarcan/careers/
+https://careers.reena.org/robots.txt
+https://careers.reena.org/en/jobs.rss
+https://careers-carefor.icims.com/robots.txt
+https://api.smartrecruiters.com/robots.txt

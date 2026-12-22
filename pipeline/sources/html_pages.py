@@ -16,7 +16,8 @@ A site module provides:
   parse_job_page(html, url)     -> {"title", "source_job_id", "employment_status", "department", "classification",
                                     "location", "salary_text", "closing_date", "closing_date_text", "text", ...}
   ParseError
-and sets JOB_PAGES = False when the site has no readable job pages (the listing row is then all there is)."""
+and sets JOB_PAGES = False when the site has no readable job pages (the listing row is then all there is), and
+DROP_MISSING = True to leave out a new job whose page does not exist (HTTP 404 or 410)."""
 import hashlib
 import time
 from datetime import datetime, timedelta
@@ -122,6 +123,8 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
                                document_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest() if text else None,
                                structured=job)
                 except FetchError as e:
+                    if getattr(site, "DROP_MISSING", False) and e.status in (404, 410) and not prior:
+                        continue                        # a dead link on the careers page
                     rec["retrieval_error"] = str(e)     # previous text, if any, is kept above
                 except site.ParseError as e:
                     rec["retrieval_error"] = str(e)
