@@ -165,6 +165,10 @@ class Bombardier(unittest.TestCase):
         self.assertEqual([(q["canonical_url"], q["structured"]["location"], q["structured"]["posted_date"]) for q in got.postings],
                          [(english, "Mississauga, ON", "2026-11-17"), (french_only, "Dorval, QC", "2026-11-17")])
 
+    def test_place_written_in_the_posting(self):                     # BC Transit, 2026-12-22
+        self.assertEqual([sf_rmk._written_place(x) for x in ("About us\nLocation: Victoria, BC\nEmployment Type: Full-Time", "Location: "
+                          "Global 7500/8000", "Location: Remote, or in one of our offices", None)], ["Victoria, BC", None, None, None])
+
     def test_a_sentence_is_never_taken_for_a_place(self):
         self.assertIsNone(sf_rmk._bare_place("Requisition ID:\n5\nWe work in Dorval, Montreal and the USA, so join us\nHello, dear YOU all"))
 

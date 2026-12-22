@@ -167,6 +167,13 @@ def canadian_places(place: str) -> str:
     return "; ".join(dict.fromkeys(f or "Canada" for f in found))
 
 
+def _written_place(text: str):
+    """"Location: Victoria, BC" at the start of a line of the posting (BC Transit, whose site gives no place). Only a town
+    with its province counts: Bombardier writes "Location: Global 7500/8000"."""
+    m = re.search(rf"(?m)^Location\s*:\s*([A-Z][A-Za-zÀ-ÿ .'’-]{{1,40}}, ({'|'.join(sorted(CA_CODE))}))\s*$", text or "")
+    return m.group(1) if m else None
+
+
 def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
     """date_order "mdy": this employer writes its closing dates as numbers, month first ("Closing Date: 12/31/2026",
     Saskatoon). Never guessed: without it such a date is left as text."""
@@ -195,7 +202,7 @@ def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
         closing = None
     return {
         "title": title,
-        "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")),
+        "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")) or _written_place(text),
         "posted_date": posted,
         "closing_date": closing,
         "closing_date_text": closing_text,
