@@ -36,11 +36,7 @@ LOCAL = {
     "nanaimo": "Nanaimo BC", "northbay": "North Bay ON", "saanich": "Saanich BC", "brantford": "Brantford ON", "barrie": "Barrie ON",
     "okotoks": "Okotoks AB", "stalbert": "St. Albert AB",
     "nwpolytech": "Grande Prairie AB", "langara": "Vancouver BC", "oldscollege": "Olds AB", "algonquin": "Ottawa ON",
-<<<<<<< HEAD
     "georgebrown": "Toronto ON", "apsc": "Edmonton AB",
-=======
-    "georgebrown": "Toronto ON", "sickkids": "Toronto ON", "apsc": "Edmonton AB",
->>>>>>> origin/main
     "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
 }
 # school boards and cities whose job location is a school, building or community centre in their own city
@@ -52,7 +48,6 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             **dict.fromkeys(("keyera", "aer", "afsc", "albertainnovates", "altalink", "lakeland"), "AB"),
             **dict.fromkeys(("bcferries", "bclc", "bctransit", "translink"), "BC"),
             **dict.fromkeys(("lcbo", "olg", "wsib", "metrolinx", "seneca", "sheridan", "thp"), "ON"),
-<<<<<<< HEAD
             "sasktel": "SK", "nshealth": "NS", "novascotia": "NS"}
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
@@ -60,11 +55,6 @@ CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York C
           ("seneca", "Downsview Campus"): "Toronto, ON", ("seneca", "King Campus"): "King City, ON",
           ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON"}
 MORE = re.compile(r"\s*\+\s*\d+ more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
-=======
-            "sasktel": "SK", "nshealth": "NS", "novascotia": "NS", "nbpower": "NB"}
-# employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
-TOWN_FIRST = {"keyera", "aer"}
->>>>>>> origin/main
 
 
 def key(s):
@@ -201,10 +191,7 @@ def resolve(source, location, description, url="", title=""):
         add("Edmonton, AB")
     if source in TOWN_FIRST:
         add(town_first(location, hint))
-<<<<<<< HEAD
     location = CAMPUS.get((source, location)) or MORE.sub("", location)
-=======
->>>>>>> origin/main
     add(location)
     multi = MULTI.search(location)
     if not any(regions.values()) or multi or not local or len(regions) > 1:
