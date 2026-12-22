@@ -1,0 +1,24 @@
+# Chat 3's sample pages: one job page of each site whose title or text did not come out right, and two hiring systems
+https://univcan.ca/career/payroll-and-benefits-specialist/
+https://www.mbam.qc.ca/fr/carrieres/agent-e-de-musee/
+https://pathstonementalhealth.ca/career/registered-therapist-1-intake/
+https://liver.ca/careers/ => ^/(?:careers?|jobs?)/[a-z0-9-]+/?$
+https://www.rexdalechc.com/jobs/amani-mental-health-therapist
+https://www.spectrumsociety.org/job-posting/26-41-community-support-worker/
+https://www.spectrumsociety.org/job-posting/25-49-community-support-worker/
+https://burnabynh.ca/employment/ => ^/job/[a-z0-9-]+/?$
+https://www.froghollow.bc.ca/careers => ^/careers/[a-z0-9-]+/?$
+https://highlandshorescas.com/working-with-us/employment-opportunities/ => ^/jobs/[a-z0-9-]+/?$
+https://johnhoward.on.ca/employment-opportunities/ => ^/employment-opportunities/[a-z0-9-]+/?$
+https://www.ab-conservation.com/about/careers/ => ^/about/careers/[a-z0-9-]+/?$
+https://www.lfsfamily.ca/careers => ^/careers/[a-z0-9-]+/?$
+https://kanikanichihk.ca/careers/ => ^/career/[a-z0-9-]+/?$
+https://www.collingwood.org/careers/
+https://careers.bethesdaservices.com/robots.txt
+https://careers.bethesdaservices.com/
+https://citadeltheatre.com/get-involved/employment/ => ^/employment/[a-z0-9-]+/?$
+https://cmha.calgary.ab.ca/job/2-8/
+https://www.lynwoodcharlton.ca/finance-manager
+https://danslarue.org/a-propos-de-nous/carrieres/
+https://www.shawfest.com/about/careers/
+https://www.genevacentre.ca/careers/current-opportunities => ^/careers/current-opportunities_/

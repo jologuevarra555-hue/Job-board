@@ -1,0 +1,19 @@
+# Chat 3's sample pages: the pages behind "View current openings" links, and one job page of sites whose text was not found
+https://calgaryphil.com/about/careers/administration-positions/
+https://www.spectrumsociety.org/careers/current-job-postings/
+https://www.communitylivingyorksouth.ca/job-postings
+https://www.bethesdaservices.com/en/corporate/careers
+https://www.facswaterloo.org/careers/current-openings
+https://careers-carrieres.casott.on.ca/robots.txt
+https://careers-carrieres.casott.on.ca/
+https://www.khcas.on.ca/careers/job-openings/
+https://careers.tikinagan.org/robots.txt
+https://careers.tikinagan.org/careers/
+https://www.rexdalechc.com/health-care-services-careers/job-openings
+https://lampchc.org/get-involved/employment/ => ^/20\d\d/|/[a-z0-9-]+-[a-z0-9-]+/?$
+https://univcan.ca/about-universities-canada/careers/ => ^/career/
+https://liver.ca/careers/ => ^/career/
+https://www.mbam.qc.ca/fr/carrieres/ => ^/fr/carrieres/[a-z0-9-]+/?$
+https://pathstonementalhealth.ca/careers/ => ^/career/
+https://www.theworkingcentre.org/get-involved/join-our-team/
+https://housingjobmatch.ca/robots.txt

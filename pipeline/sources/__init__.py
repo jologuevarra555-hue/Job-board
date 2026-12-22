@@ -26,9 +26,9 @@ from . import amazon_jobs, apple_jobs   # noqa: E402
 
 ADAPTERS.update(amazon_jobs=amazon_jobs, apple_jobs=apple_jobs)
 
-from . import avanti_plus, one_page, pinpoint   # noqa: E402
+from . import avanti_plus, one_page, pdf_list, pinpoint   # noqa: E402
 
-ADAPTERS.update(avanti_plus=avanti_plus, one_page=one_page, pinpoint=pinpoint)
+ADAPTERS.update(avanti_plus=avanti_plus, one_page=one_page, pdf_list=pdf_list, pinpoint=pinpoint)
 
 from . import ashby_pages, cadient_jobs   # noqa: E402
 

@@ -40,7 +40,9 @@ def parse_listing(html: str, base_url: str) -> list:
     for d in soup.select(".jobblock"):
         url, title = canonical(d.get("data-url") or ""), " ".join((d.get("data-title") or "").split())
         where = urlsplit(url)
-        if not title or where.scheme != "https" or (where.hostname or "") != urlsplit(base_url).hostname:
+        # the list and the jobs may stand on two addresses (MPA Society: new-opportunites., mpa-society.scouterecruit.net)
+        hosts = {"same" if (h or "").endswith(".scouterecruit.net") else h for h in (where.hostname, urlsplit(base_url).hostname)}
+        if not title or where.scheme != "https" or len(hosts) != 1:
             raise ParseError("a job in the list has no title or address: the site layout may have changed")
         if d.get("data-external") == "false" or (d.get("data-country") or "Canada") != "Canada":
             continue
