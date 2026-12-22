@@ -325,7 +325,12 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         place = _bare_place(facts) if source.get("place_without_label") else \
             _fact(facts, "Location", "Job Location", "Ubicación", "Emplacement de l.emploi")
         place = place or _region_in_address(row["url"], job.get("title"))
-        job["location"] = canadian_places(place)
+        try:
+            job["location"] = canadian_places(place)
+        except ParseError:          # Eldorado Gold: "Vancouver, Brit, V6C 2B5", no country; the address ends in a Canadian postal code
+            job["location"] = _place_in_address(row["url"], job.get("title")) if source.get("canadian_addresses") else None
+            if not job["location"]:
+                raise
         if not job["location"]:
             raise listed_jobs.Elsewhere([place])
         job["employment_status"] = _fact(facts, "Job Type", "Employment Type")

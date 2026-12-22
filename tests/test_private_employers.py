@@ -172,6 +172,17 @@ class GreenhouseWorldwide(unittest.TestCase):
         self.assertEqual(self.titles(places), places[:2])
         self.assertEqual(self.titles(places, canada_only=False), places)
 
+    def test_towns_abroad_without_their_country(self):             # Achievers: "Chennai"; PlayStation: "Japan, Tokyo"
+        places = ["Toronto", "Remote or Mississauga", "San Francisco, CA • Toronto, ON", "Chennai", "Japan, Tokyo", "San Francisco, CA • New York, NY", None]
+        self.assertEqual(self.titles(places, canadian_places_only=True), places[:3])
+
+    def test_the_safety_limit_counts_the_whole_list(self):
+        jobs = [{"id": n, "title": "x", "absolute_url": f"https://job-boards.greenhouse.io/geotab/jobs/{n}", "content": "text",
+                 "location": {"name": "Toronto"}} for n in range(1, 503)]
+        answer = lambda u: json.dumps({"jobs": jobs}).encode()      # noqa: E731
+        self.assertEqual(run(job_board_api, self.source, answer)[0].status, "parse_failed")
+        self.assertEqual(run(job_board_api, {**self.source, "max_jobs": 600}, answer)[0].status, "ok")
+
     def test_an_employer_that_never_writes_it(self):
         self.assertEqual(self.titles(["Toronto", "Calgary, AB"]), ["Toronto", "Calgary, AB"])
 

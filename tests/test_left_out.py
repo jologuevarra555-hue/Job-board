@@ -80,8 +80,12 @@ class ProvinceFirst(unittest.TestCase):
                             ("MBC NB Head Office Moncton; Ontario, Canada", {"NB": ["Moncton"], "ON": []})):
             self.assertEqual(locations.resolve("", said, "")[0], towns, said)
 
+    def test_a_hyphen_between_them(self):                                 # Bayshore, Dollar Tree
+        for said, towns in (("ON-Markham", {"ON": ["Markham"]}), ("ON-Niagara Falls", {"ON": ["Niagara Falls"]})):
+            self.assertEqual(locations.resolve("", said, "")[0], towns, said)
+
     def test_other_places_stay_as_they_are(self):
-        for said in ("Truro, NS", "ON", "ON, CA", "NS Something Unknown", "Toronto, ON; Ottawa, ON", "QC Montréal, QC", ""):
+        for said in ("ON-Something Unknown", "Truro, NS", "ON", "ON, CA", "NS Something Unknown", "Toronto, ON; Ottawa, ON", "QC Montréal, QC", ""):
             self.assertEqual(locations.province_first(said), said)
 
 

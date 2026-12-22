@@ -7,7 +7,8 @@ How it works, read-only, with the pages Taleo makes for visitors and search engi
  * one job: https://<host>/careersection/<section>/jobdetail.ftl?job=<number>&lang=en. The page carries its data as two lists,
    "_hlid" (the field names: reqlistitem.title, .primarylocation, .postingdate, .description ...) and "fillList" (their values,
    in the same order). Fields the employer added have a number for a name; their visible label is not used.
-sources.json gives "host" and "section". No HTTP happens in the parse functions."""
+sources.json gives "host" and "section"; "canada_only": true for an employer that also hires abroad (Bell Textron: its places read
+"CA-Quebec-Mirabel" and "US-Texas-Fort Worth"). No HTTP happens in the parse functions."""
 import re
 import time
 from datetime import datetime
@@ -23,6 +24,8 @@ STRING = re.compile(r"'((?:[^'\\]|\\.)*)'", re.S)
 MAX_JOBS = 1500
 CA = {"Ontario", "Alberta", "British Columbia", "Quebec", "Québec", "Manitoba", "Saskatchewan", "Nova Scotia", "New Brunswick",
       "Newfoundland and Labrador", "Prince Edward Island", "Yukon", "Northwest Territories", "Nunavut"}
+
+CODES = set("AB BC MB NB NL NS NT NU ON PE QC SK YT".split())
 
 
 def list_url(source) -> str:
@@ -85,11 +88,22 @@ def _day(s):
 
 
 def place(s):
-    """'Ontario-Hamilton' -> 'Hamilton, Ontario'; 'Canada-Alberta-Edmonton' -> 'Edmonton, Alberta'."""
-    parts = [p.strip() for p in re.split(r"\s*-\s*", s or "") if p.strip() and p.strip() != "Canada"]
+    """'Ontario-Hamilton' -> 'Hamilton, Ontario'; 'Canada-Alberta-Edmonton', 'CA-Alberta-Edmonton' -> 'Edmonton, Alberta'."""
+    parts = [p.strip() for p in re.split(r"\s*-\s*", s or "") if p.strip() and p.strip() not in ("Canada", "CA")]
     if len(parts) > 1 and parts[0] in CA:
         return f"{'-'.join(parts[1:])}, {parts[0]}"
+    if len(parts) > 1 and parts[0] in CODES:                    # Jazz: "CA-ON-Toronto", "CA-TBD-TBD" (not decided)
+        return f"{'-'.join(parts[1:])}, {parts[0]}"
+    if parts and set(parts) == {"TBD"}:
+        return None
     return s or None
+
+
+def in_canada(s) -> bool:
+    """Whether a place as Taleo writes it, country or province first, is in Canada. A page without a place counts as one:
+    it is then shown without a place, as for every other employer."""
+    first = re.split(r"\s*-\s*", (s or "").strip())[0]
+    return not first or first in CA or first in ("Canada", "CA")
 
 
 def _pay(got):
@@ -137,7 +151,15 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                          "Saved postings were kept unchanged.")
 
     def read(row):
-        page = get(row["url"], expect="html")
-        return parse_job_page(page.body.decode("utf-8", errors="replace"), row["job_id"])
+        html = get(row["url"], expect="html").body.decode("utf-8", errors="replace")
+        if source.get("canada_only"):
+            where = fields(html).get("primarylocation", (False, ""))[1]
+            if not in_canada(where):
+                raise listed_jobs.Elsewhere([where])
+        return parse_job_page(html, row["job_id"])
+
+    if source.get("canada_only"):
+        return listed_jobs.save_in_countries(source, out_root, rows, read=read, wanted=["Canada"], listing_sha=got.sha256,
+                                             complete=True, limit=limit, parse_errors=(ParseError,))
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=True, limit=limit,
                             parse_errors=(ParseError,))

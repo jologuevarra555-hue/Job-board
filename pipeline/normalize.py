@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from .abroad import abroad
+from .abroad import abroad, places_here
 from .extract import check_fields, extract_fields
 from .fetch import utcnow
 from .left_out import left_out
@@ -158,6 +158,7 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
             if abroad(job["location"]):
                 result.abroad[src["id"]] = result.abroad.get(src["id"], 0) + 1
                 continue
+            job["location"] = places_here(job["location"])
             built.append(job)
         ids = {}
         for j in built:

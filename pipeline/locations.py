@@ -304,11 +304,12 @@ def town_first(location, code):
     return "; ".join(towns)
 
 
-PROVINCE_FIRST = re.compile(r"(?:[A-Z]{3} )?(%s) (?=[A-Z])([^,()]+)" % "|".join(PROVINCES))
+PROVINCE_FIRST = re.compile(r"(?:[A-Z]{3} )?(%s)[ -](?=[A-Z])([^,()]+)" % "|".join(PROVINCES))
 
 
 def province_first(location):
-    """'NS Truro; NS Telehealth Dartmouth' (Medavie) -> 'Truro, NS; Dartmouth, NS': the town each part ends with."""
+    """'NS Truro; NS Telehealth Dartmouth' (Medavie) -> 'Truro, NS; Dartmouth, NS': the town each part ends with.
+    'ON-Markham' (Bayshore) -> 'Markham, ON'."""
     parts = [p.strip() for p in location.split(";")]
     for i, part in enumerate(parts):
         if m := PROVINCE_FIRST.fullmatch(part):

@@ -59,3 +59,21 @@ def abroad(location) -> bool:
         return False
     verdicts = [_one(p) for p in re.split(r"[;\n]|\s\|\s|\bor\b", location) if p.strip()]
     return bool(verdicts) and all(v is True for v in verdicts)
+
+
+def names_canada(location) -> bool:
+    """Whether at least one place is Canadian by its own words: "Toronto", "Remote or Mississauga", "Canada; United States"."""
+    return any(_one(p) is False for p in re.split(r"[;\n•]|\s\|\s|\bor\b", location or "") if p.strip())
+
+
+def places_here(location):
+    """The place without its towns abroad, for a job open here and abroad: "Bellevue, WA, United States; Toronto, ON, Canada" ->
+    "Toronto, ON, Canada" (Okta, Manulife, Enbridge). Only when one place is Canadian and another clearly is not. A place
+    with brackets stays as written: "Remote (United States | Canada)", "Sudbury (MT)" (Desjardins; not Montana)."""
+    if not isinstance(location, str) or "(" in location or OPEN_ENDED.search(location):
+        return location
+    places = [p.strip() for p in re.split(r"[;\n]|\s\|\s|\bor\b", location) if p.strip()]
+    verdicts = [_one(p) for p in places]
+    if True not in verdicts or False not in verdicts:
+        return location
+    return "; ".join(p for p, v in zip(places, verdicts) if v is not True)

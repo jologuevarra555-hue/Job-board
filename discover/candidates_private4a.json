@@ -1,0 +1,502 @@
+{
+ "note": "Chat 4's fourth list, part a of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "AIG Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aig.com",
+   "start": []
+  },
+  {
+   "name": "Signet (Peoples Jewellers)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "signetjewelers.com",
+   "start": []
+  },
+  {
+   "name": "Five Guys Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fiveguys.ca",
+   "start": []
+  },
+  {
+   "name": "CMA CGM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cmacgm-group.com",
+   "start": []
+  },
+  {
+   "name": "Trican Well Service",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tricanwellservice.com",
+   "start": []
+  },
+  {
+   "name": "First Quantum Minerals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "first-quantum.com",
+   "start": []
+  },
+  {
+   "name": "Sunrise Farms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunrisefarms.ca",
+   "start": []
+  },
+  {
+   "name": "Home Trust",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hometrust.ca",
+   "start": []
+  },
+  {
+   "name": "Invesco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "invesco.com",
+   "start": []
+  },
+  {
+   "name": "Cowan Insurance Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cowangroup.ca",
+   "start": []
+  },
+  {
+   "name": "Schlegel Villages",
+   "kind": "private",
+   "province": "CA",
+   "domain": "schlegelvillages.com",
+   "start": []
+  },
+  {
+   "name": "Disney",
+   "kind": "private",
+   "province": "CA",
+   "domain": "disneycareers.com",
+   "start": []
+  },
+  {
+   "name": "Zoom",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zoom.com",
+   "start": []
+  },
+  {
+   "name": "BMW Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bmwgroup.com",
+   "start": []
+  },
+  {
+   "name": "Porsche Cars Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "porsche.com",
+   "start": []
+  },
+  {
+   "name": "Mazda Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mazda.ca",
+   "start": []
+  },
+  {
+   "name": "LKQ Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lkqcorp.com",
+   "start": []
+  },
+  {
+   "name": "Dilawri Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dilawri.ca",
+   "start": []
+  },
+  {
+   "name": "Fresenius Medical Care Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "freseniusmedicalcare.com",
+   "start": []
+  },
+  {
+   "name": "ecobee",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ecobee.com",
+   "start": []
+  },
+  {
+   "name": "Herschel Supply",
+   "kind": "private",
+   "province": "CA",
+   "domain": "herschel.ca",
+   "start": []
+  },
+  {
+   "name": "Benjamin Moore Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "benjaminmoore.com",
+   "start": []
+  },
+  {
+   "name": "Intertape Polymer Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "itape.com",
+   "start": []
+  },
+  {
+   "name": "Premier Tech",
+   "kind": "private",
+   "province": "CA",
+   "domain": "premiertech.com",
+   "start": []
+  },
+  {
+   "name": "Sollio Cooperative Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sollio.coop",
+   "start": []
+  },
+  {
+   "name": "Gildan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gildan.com",
+   "start": []
+  },
+  {
+   "name": "Stikeman Elliott",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stikeman.com",
+   "start": []
+  },
+  {
+   "name": "Bennett Jones",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bennettjones.com",
+   "start": []
+  },
+  {
+   "name": "Miller Thomson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "millerthomson.com",
+   "start": []
+  },
+  {
+   "name": "Equinox Fitness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equinox.com",
+   "start": []
+  },
+  {
+   "name": "Clean Harbors Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cleanharbors.com",
+   "start": []
+  },
+  {
+   "name": "Wonderbrands (Weston Foods)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wonderbrands.com",
+   "start": []
+  },
+  {
+   "name": "Chapman's Ice Cream",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chapmans.ca",
+   "start": []
+  },
+  {
+   "name": "Nature's Path",
+   "kind": "private",
+   "province": "CA",
+   "domain": "naturespath.com",
+   "start": []
+  },
+  {
+   "name": "Gay Lea Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gaylea.com",
+   "start": []
+  },
+  {
+   "name": "Campbell's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "campbellsoup.ca",
+   "start": []
+  },
+  {
+   "name": "Civeo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "civeo.com",
+   "start": []
+  },
+  {
+   "name": "Athabasca Oil",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atha.com",
+   "start": []
+  },
+  {
+   "name": "Birchcliff Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "birchcliffenergy.com",
+   "start": []
+  },
+  {
+   "name": "Vermilion Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vermilionenergy.com",
+   "start": []
+  },
+  {
+   "name": "Taseko Mines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tasekomines.com",
+   "start": []
+  },
+  {
+   "name": "Wesdome Gold Mines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wesdome.com",
+   "start": []
+  },
+  {
+   "name": "Champion Iron",
+   "kind": "private",
+   "province": "CA",
+   "domain": "championiron.com",
+   "start": []
+  },
+  {
+   "name": "ATS Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atsautomation.com",
+   "start": []
+  },
+  {
+   "name": "Dana Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dana.com",
+   "start": []
+  },
+  {
+   "name": "Flex-N-Gate Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flexngate.com",
+   "start": []
+  },
+  {
+   "name": "Alstom Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alstom.com",
+   "start": []
+  },
+  {
+   "name": "Wabtec Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wabteccorp.com",
+   "start": []
+  },
+  {
+   "name": "IKO Industries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "iko.com",
+   "start": []
+  },
+  {
+   "name": "Owens Corning Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "owenscorning.com",
+   "start": []
+  },
+  {
+   "name": "Constellation Software",
+   "kind": "private",
+   "province": "CA",
+   "domain": "csisoftware.com",
+   "start": []
+  },
+  {
+   "name": "Ribbon Communications",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ribboncommunications.com",
+   "start": []
+  },
+  {
+   "name": "Absolute Security",
+   "kind": "private",
+   "province": "CA",
+   "domain": "absolute.com",
+   "start": []
+  },
+  {
+   "name": "HubSpot",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hubspot.com",
+   "start": []
+  },
+  {
+   "name": "Long View Systems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "longviewsystems.com",
+   "start": []
+  },
+  {
+   "name": "Medline Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "medline.ca",
+   "start": []
+  },
+  {
+   "name": "Browns Shoes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brownsshoes.com",
+   "start": []
+  },
+  {
+   "name": "Linen Chest",
+   "kind": "private",
+   "province": "CA",
+   "domain": "linenchest.com",
+   "start": []
+  },
+  {
+   "name": "Bass Pro Shops and Cabela's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "basspro.com",
+   "start": []
+  },
+  {
+   "name": "Visions Electronics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "visions.ca",
+   "start": []
+  },
+  {
+   "name": "Lee Valley Tools",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leevalley.com",
+   "start": []
+  },
+  {
+   "name": "Freson Bros.",
+   "kind": "private",
+   "province": "CA",
+   "domain": "freson.com",
+   "start": []
+  },
+  {
+   "name": "White Spot",
+   "kind": "private",
+   "province": "CA",
+   "domain": "whitespot.ca",
+   "start": []
+  },
+  {
+   "name": "G Adventures",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gadventures.com",
+   "start": []
+  },
+  {
+   "name": "Expedia Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "expediagroup.com",
+   "start": []
+  },
+  {
+   "name": "Franklin Templeton Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "franklintempleton.ca",
+   "start": []
+  },
+  {
+   "name": "Swiss Re Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "swissre.com",
+   "start": []
+  },
+  {
+   "name": "Gartner",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gartner.com",
+   "start": []
+  },
+  {
+   "name": "NielsenIQ Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nielseniq.com",
+   "start": []
+  },
+  {
+   "name": "BBA Consultants",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bba.ca",
+   "start": []
+  },
+  {
+   "name": "Norda Stelo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "norda.com",
+   "start": []
+  }
+ ]
+}

@@ -21,6 +21,8 @@ from .. import browser
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..urls import canonical
+from ..abroad import names_canada
+from ..locations import province
 from . import listed_jobs
 
 LIST_LINK = 'a[href*="/jobs/"]'
@@ -88,9 +90,11 @@ def parse_job_page(html: str, canada_only: bool = False) -> dict:
     text = "\n".join(t for t in (html_to_text(content.get(k) or "") for k in
                                  ("jobDescriptionHeader", "jobDescription", "jobDescriptionFooter")) if t)
     places = []
-    here = [x for x in job.get("postingLocations") or [] if not canada_only or x.get("isoCountryCode") in ("CA", None, "")]
-    if canada_only and job.get("postingLocations") and not here:
-        raise listed_jobs.Elsewhere(sorted({str(x.get("isoCountryCode")) for x in job["postingLocations"]}))
+    here = [x for x in job.get("postingLocations") or [] if not canada_only or x.get("isoCountryCode") == "CA"
+            or not x.get("isoCountryCode") and (province(x.get("stateCode") or "") or names_canada(x.get("formattedAddress")))]
+    if canada_only and job.get("postingLocations") and not here:         # no country: Ensign's "Rocky Mountains" (Utah, Wyoming)
+        raise listed_jobs.Elsewhere(sorted({str(x.get("isoCountryCode") or x.get("formattedAddress") or x.get("cityName") or "no country named")
+                                            for x in job["postingLocations"]}))
     for loc in here:
         place = ", ".join(x for x in (loc.get("cityName"), loc.get("stateCode")) if x) or loc.get("formattedAddress")
         if place and place not in places:

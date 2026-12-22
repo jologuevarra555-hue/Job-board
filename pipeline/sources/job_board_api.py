@@ -11,6 +11,9 @@ host (jobs.lever.co/acme -> "acme"):
      "url": "https://jobs.lever.co/acme", "enabled": true, "default_location": "Calgary, AB"}
 
 board_from_url() finds the service and board name in a pasted address, or in a careers page that embeds the board.
+"canada_only": true leaves out a job whose country the board names as another one. "canadian_places_only": true is for an
+employer that writes towns without a country ("Chennai", "Japan, Tokyo"; Achievers, Cloudflare): only jobs with a place that is
+Canadian by its own words stay. "max_jobs" raises the safety limit for a large employer (Cloudflare lists 558).
 These services list no closing date, so their jobs show "Closing date not confirmed" until they leave the list.
 
 No HTTP happens in the parsing functions, only in fetch_source."""
@@ -26,6 +29,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..htmltext import html_to_text
 from ..storage import read_json, write_json_atomic
 from ..urls import canonical
+from ..abroad import names_canada
 from .sf_rmk import CLOSING, parse_date
 
 MAX_JOBS = 500            # more than this means the board is not one employer's list (or the data changed): stop
@@ -289,20 +293,22 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("parse_failed", f"{e}. {kept_msg}")
     # Greenhouse has no field for the country. An employer that writes it in the place ("Oakville, Ontario - Canada", Geotab)
     # does so for all its places: there a place that does not name Canada is abroad.
-    writes_canada = any(j.get("names_canada") for j in jobs)
+    listed, writes_canada = len(jobs), any(j.get("names_canada") for j in jobs)
     for j in list(jobs):
         countries = j.pop("countries", None)
         if j.pop("names_canada", None) is False and writes_canada:
             countries = ["not Canada"]
         if source.get("canada_only") and countries and "Canada" not in countries:
             jobs.remove(j)                          # an office abroad (EDC: Seoul)
+        elif source.get("canadian_places_only") and not names_canada(j.get("location")):
+            jobs.remove(j)
     if source.get("french_copies"):
         jobs = without_french_copies(jobs)
     if not jobs:
         return RunResult("no_postings_found", f"The {PLATFORMS[platform]} board answered with no jobs. Not treating "
                                               f"that as 'all closed'. {kept_msg}")
-    if len(jobs) > MAX_JOBS:
-        return RunResult("parse_failed", f"The board lists {len(jobs)} jobs, more than the safety limit of {MAX_JOBS}. "
+    if listed > (most := int(source.get("max_jobs", MAX_JOBS))):
+        return RunResult("parse_failed", f"The board lists {listed} jobs, more than the safety limit of {most}. "
                                          f"Nothing was changed. {kept_msg}")
     now, records = utcnow(), {}
     for job in jobs[:limit] if limit else jobs:

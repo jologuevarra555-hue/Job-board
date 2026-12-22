@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from pipeline.abroad import FOREIGN, abroad
+from pipeline.abroad import FOREIGN, abroad, places_here
 from pipeline.fetch import FetchError
 from pipeline.normalize import normalize_all
 from pipeline.sources import workday
@@ -14,6 +14,16 @@ CANADA = "a30a87ed25634629aa6c3958aa2b91ea"
 
 
 class PlaceTest(unittest.TestCase):
+    def test_a_job_open_here_and_abroad_shows_its_places_here(self):
+        for place, shown in (("Bellevue, WA, United States; Chicago, Illinois, United States; Toronto, ON, Canada", "Toronto, ON, Canada"),
+                             ("Edmonton, AB, CAN; Calgary, AB, CAN; Houston, TX, USA", "Edmonton, AB, CAN; Calgary, AB, CAN"),
+                             ("Ottawa, Canada or Bethesda, US", "Ottawa, Canada"), ("Mobile Area, AL; Mirabel", "Mirabel"),
+                             ("Vaughan Distribution Centre; Georgetown, ON; Milwaukee, WI", "Vaughan Distribution Centre; Georgetown, ON")):
+            self.assertEqual(places_here(place), shown)
+        for same in ("Remote (United States | Canada)", "40, rue Elm, Sudbury (MT); Val Caron", "London; Paris", "Halifax, NS", "Reno, NV", "", None,
+                     "Toronto, ON, Canada; Reno, NV +20 more"):
+            self.assertEqual(places_here(same), same)
+
     def test_clearly_abroad(self):
         for p in ("Shanghai, China Mainland", "Rottendorf, Germany", "Beaverton, Oregon", "Chicago, IL; New York, NY", "Park City, UT",
                   "Mercedes, TX, US, 78570", "Marratxi, Baleares, ES, 7141", "Houston, TX, USA", "Welwyn, Hertfordshire, United Kingdom",

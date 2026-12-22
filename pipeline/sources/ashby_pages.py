@@ -6,7 +6,7 @@ the public site allows its job pages, and each page carries its content as data 
  * the job list, jobs.ashbyhq.com/<company>: jobBoard.jobPostings (id, title, place names, kind of work, pay in short);
  * one job, jobs.ashbyhq.com/<company>/<id>: posting (text, department, deadline) and a schema.org JobPosting with the country.
 These employers also hire abroad: a job is shown only when its page places it in Canada; the others are remembered and not
-opened again. No HTTP happens in the parse functions."""
+opened again. "place_names": {"KOHO (CAN)": "Canada"} says what an employer's own name for a place means. No HTTP happens in the parse functions."""
 import json
 import re
 import time
@@ -105,6 +105,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if not rows:
         return RunResult("no_postings_found", "The job list shows no jobs. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
-    return listed_jobs.save_in_countries(
-        source, out_root, rows, wanted=["Canada"], listing_sha=got.sha256, limit=limit, parse_errors=(ParseError,),
-        read=lambda row: parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace")))
+
+    def read(row):
+        job = parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace"))
+        job["location"] = (source.get("place_names") or {}).get(job["location"], job["location"])
+        return job
+    return listed_jobs.save_in_countries(source, out_root, rows, wanted=["Canada"], listing_sha=got.sha256, limit=limit,
+                                         parse_errors=(ParseError,), read=read)

@@ -1,0 +1,502 @@
+{
+ "note": "Chat 4's fourth list, part b of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Birks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maisonbirks.com",
+   "start": []
+  },
+  {
+   "name": "Domino's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dominos.ca",
+   "start": []
+  },
+  {
+   "name": "Maersk Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maersk.com",
+   "start": []
+  },
+  {
+   "name": "DuPont Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dupont.com",
+   "start": []
+  },
+  {
+   "name": "Lundin Mining",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lundinmining.com",
+   "start": []
+  },
+  {
+   "name": "Maple Lodge Farms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maplelodgefarms.com",
+   "start": []
+  },
+  {
+   "name": "Louis Dreyfus Company Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ldc.com",
+   "start": []
+  },
+  {
+   "name": "Vanguard Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vanguard.ca",
+   "start": []
+  },
+  {
+   "name": "Canaccord Genuity",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canaccordgenuity.com",
+   "start": []
+  },
+  {
+   "name": "Bee-Clean Building Maintenance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bee-clean.com",
+   "start": []
+  },
+  {
+   "name": "EQ3",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eq3.com",
+   "start": []
+  },
+  {
+   "name": "Warner Bros. Discovery",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wbd.com",
+   "start": []
+  },
+  {
+   "name": "Rivian",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rivian.com",
+   "start": []
+  },
+  {
+   "name": "Volkswagen Group Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vw.ca",
+   "start": []
+  },
+  {
+   "name": "Kia Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kia.ca",
+   "start": []
+  },
+  {
+   "name": "Subaru Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "subaru.ca",
+   "start": []
+  },
+  {
+   "name": "AutoCanada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "autocan.ca",
+   "start": []
+  },
+  {
+   "name": "StandardAero",
+   "kind": "private",
+   "province": "CA",
+   "domain": "standardaero.com",
+   "start": []
+  },
+  {
+   "name": "Dapper Labs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dapperlabs.com",
+   "start": []
+  },
+  {
+   "name": "Saje Natural Wellness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "saje.com",
+   "start": []
+  },
+  {
+   "name": "Sherwin-Williams Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sherwin-williams.com",
+   "start": []
+  },
+  {
+   "name": "Winpak",
+   "kind": "private",
+   "province": "CA",
+   "domain": "winpak.com",
+   "start": []
+  },
+  {
+   "name": "Dorel Industries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dorel.com",
+   "start": []
+  },
+  {
+   "name": "Couche-Tard (Circle K)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "couche-tard.com",
+   "start": []
+  },
+  {
+   "name": "Velan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "velan.com",
+   "start": []
+  },
+  {
+   "name": "Groupe Robert",
+   "kind": "private",
+   "province": "CA",
+   "domain": "robert.ca",
+   "start": []
+  },
+  {
+   "name": "Torys",
+   "kind": "private",
+   "province": "CA",
+   "domain": "torys.com",
+   "start": []
+  },
+  {
+   "name": "Dentons Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dentons.com",
+   "start": []
+  },
+  {
+   "name": "Baker Tilly Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bakertilly.ca",
+   "start": []
+  },
+  {
+   "name": "Park Lawn",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parklawncorp.com",
+   "start": []
+  },
+  {
+   "name": "Emterra Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "emterra.ca",
+   "start": []
+  },
+  {
+   "name": "Leclerc Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leclerc.ca",
+   "start": []
+  },
+  {
+   "name": "Burnbrae Farms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "burnbraefarms.com",
+   "start": []
+  },
+  {
+   "name": "Daiya Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "daiyafoods.com",
+   "start": []
+  },
+  {
+   "name": "Lindt & Sprungli Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lindt.ca",
+   "start": []
+  },
+  {
+   "name": "Refresco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "refresco-na.com",
+   "start": []
+  },
+  {
+   "name": "Paramount Resources",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paramountres.com",
+   "start": []
+  },
+  {
+   "name": "Peyto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "peyto.com",
+   "start": []
+  },
+  {
+   "name": "Baytex Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "baytexenergy.com",
+   "start": []
+  },
+  {
+   "name": "New Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "newgold.com",
+   "start": []
+  },
+  {
+   "name": "Equinox Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equinoxgold.com",
+   "start": []
+  },
+  {
+   "name": "Pan American Silver",
+   "kind": "private",
+   "province": "CA",
+   "domain": "panamericansilver.com",
+   "start": []
+  },
+  {
+   "name": "Compass Minerals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "compassminerals.com",
+   "start": []
+  },
+  {
+   "name": "Denso Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "denso.com",
+   "start": []
+  },
+  {
+   "name": "Lear Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lear.com",
+   "start": []
+  },
+  {
+   "name": "Novelis Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novelis.com",
+   "start": []
+  },
+  {
+   "name": "Hitachi Rail Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hitachirail.com",
+   "start": []
+  },
+  {
+   "name": "JELD-WEN Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jeld-wen.ca",
+   "start": []
+  },
+  {
+   "name": "Heidelberg Materials Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "heidelbergmaterials.us",
+   "start": []
+  },
+  {
+   "name": "Saint-Gobain Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "saint-gobain.ca",
+   "start": []
+  },
+  {
+   "name": "Semtech (Sierra Wireless)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "semtech.com",
+   "start": []
+  },
+  {
+   "name": "Mitel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mitel.com",
+   "start": []
+  },
+  {
+   "name": "Trend Micro Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trendmicro.com",
+   "start": []
+  },
+  {
+   "name": "Xerox Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "xerox.com",
+   "start": []
+  },
+  {
+   "name": "TTEC Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ttec.com",
+   "start": []
+  },
+  {
+   "name": "La Vie en Rose",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lavieenrose.com",
+   "start": []
+  },
+  {
+   "name": "SoftMoc",
+   "kind": "private",
+   "province": "CA",
+   "domain": "softmoc.com",
+   "start": []
+  },
+  {
+   "name": "Golf Town",
+   "kind": "private",
+   "province": "CA",
+   "domain": "golftown.com",
+   "start": []
+  },
+  {
+   "name": "Long & McQuade",
+   "kind": "private",
+   "province": "CA",
+   "domain": "long-mcquade.com",
+   "start": []
+  },
+  {
+   "name": "Memory Express",
+   "kind": "private",
+   "province": "CA",
+   "domain": "memoryexpress.com",
+   "start": []
+  },
+  {
+   "name": "Calgary Co-op",
+   "kind": "private",
+   "province": "CA",
+   "domain": "calgarycoop.com",
+   "start": []
+  },
+  {
+   "name": "The Keg Steakhouse",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kegsteakhouse.com",
+   "start": []
+  },
+  {
+   "name": "St-Hubert",
+   "kind": "private",
+   "province": "CA",
+   "domain": "st-hubert.com",
+   "start": []
+  },
+  {
+   "name": "Flight Centre Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flightcentre.ca",
+   "start": []
+  },
+  {
+   "name": "First National Financial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "firstnational.ca",
+   "start": []
+  },
+  {
+   "name": "Munich Re Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "munichre.com",
+   "start": []
+  },
+  {
+   "name": "Element Fleet Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "elementfleet.com",
+   "start": []
+  },
+  {
+   "name": "Ipsos Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ipsos.com",
+   "start": []
+  },
+  {
+   "name": "Urban Systems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "urbansystems.ca",
+   "start": []
+  },
+  {
+   "name": "CIMA+",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cima.ca",
+   "start": []
+  },
+  {
+   "name": "Associated Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ae.ca",
+   "start": []
+  }
+ ]
+}

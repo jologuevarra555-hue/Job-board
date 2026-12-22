@@ -68,6 +68,12 @@ class Ashby(unittest.TestCase):
         self.assertEqual([p["document_text"] is not None for p in saved.values()].count(True), 1)
         self.assertIn("outside Canada", r.message)
 
+    def test_an_employers_own_name_for_a_place(self):                # KOHO: "KOHO (CAN)"
+        first = ashby_pages.parse_list(page("ashby_list.html"), "wealthsimple")[0]["url"]
+        r, saved, _ = run(ashby_pages, {**self.source, "place_names": {"Remote (Canada)": "Canada"}},
+                          lambda u: page("ashby_list.html") if u != first else page("ashby_job.html"))
+        self.assertEqual([p["structured"]["location"] for p in saved.values() if p["document_text"]], ["Canada"])
+
     def test_a_job_without_a_country_is_not_guessed(self):
         unknown = page("ashby_job.html").replace("Remote (Canada)", "Hybrid").replace('"addressCountry": "Canada"', '"x": ""') \
             .replace('"name": "Canada"', '"name": ""')

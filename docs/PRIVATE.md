@@ -17,7 +17,7 @@ not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 - **Chat 4's lists** are `discover/candidates_private.json` (188 employers) and `discover/candidates_private2.json` (140 more; both are
   read together with `candidates.json` by `scripts/find_sites.py`). Staffing agencies and brands of a parent company that is already read
   are left out. Non-profits go to chat 3. The third list (368 more) is in four parts, `candidates_private3a.json` to `3d`, so that four
-  lookups can run at the same time (`only` = `list:private3a`, ...).
+  lookups can run at the same time (`only` = `list:private3a`, ...). The fourth (142 more) is in two parts, `private4a` and `private4b`.
 
 ## How chat 4 works
 The same rules as everywhere: only the employer's own official job site, Canadian jobs only, robots.txt is followed, and a robot
@@ -49,6 +49,12 @@ without a note waits for its trial.
   ends with a province, "CAN" or a Canadian postal code.
 - **Dayforce employers that also hire abroad** (Klohn, Ensign): `"canada_only": true`; the job page names the country of each place.
 - **A job open here and abroad** (`phenom`: Marsh, Baker Hughes) shows its places in Canada, not the first one, which was Chicago or Houston.
+  For every other reader `places_here` (`pipeline/abroad.py`) does the same when the job list is worked out: "Bellevue, WA; Toronto, ON, Canada"
+  is shown as "Toronto, ON, Canada". Places written with brackets stay as they are.
+- **Greenhouse and Lever boards of worldwide employers:** many write "Chennai" or "Japan, Tokyo" without a country, which the board cannot
+  recognise as abroad. `"canadian_places_only": true` keeps only jobs with a place that is Canadian by its own words.
+- **Taleo employers that also hire abroad** (Bell Textron): `"canada_only": true` for `taleo_classic`.
+- **Breezy and CATS One sites** (Black & McDonald, Bimbo): ordinary job links, tried with `schema_jobs`.
 - **Employers with jobs around the world, Canadian ones only:** `job_pattern` on the job's address does it for `schema_jobs` (Lightspeed's
   "?office=Toronto", Accor's "...-banff-canada-jid-123", Hootsuite), `list_selector` for `own_pages` (D2L's `data-location`).
   Shopify names no towns, only "Remote - Americas".
