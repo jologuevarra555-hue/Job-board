@@ -3,8 +3,25 @@
 Read `CLAUDE.md` first (how to save, versions, no AI attribution, private data). This page is the state of the work and
 what is still open, so a new chat can pick up without the old conversation.
 
+## The three categories (owner's plan, 2026-12-22)
+The owner sorts every employer into one of three categories. Use these names when you talk to the owner or plan new sites.
+
+| # | Category | What belongs in it |
+|---|---|---|
+| 1 | **Public organizations** | government at every level: federal, provincial and municipal |
+| 2 | **Private organizations** | businesses, such as Walmart, Costco, McDonald's, Staples, TD and RBC |
+| 3 | **Non-profit and charitable organizations** | charities, community agencies, foundations, such as Bissell Centre |
+
+- **Who does what:** chat 3 (new on 2026-12-22) looks for category 3 and keeps its list and state in `docs/NONPROFITS.md`.
+  Chats 1 and 2 keep their own lists below, which are categories 1 and 2. If you meet a non-profit that is not on your list,
+  leave it to chat 3; chat 3 leaves government and businesses to chats 1 and 2.
+- **All three categories:** Canadian jobs only, from the employer's own official job site.
+- **In-between cases (chat 3's suggestion, the owner has not confirmed it):** Crown corporations, police, school boards, public
+  colleges and universities, health authorities and hospitals count as public; credit unions and co-ops as private.
+- The categories are a plan for the chats. They are not in `sources.json` and the board has no filter for them (not asked for yet).
+
 ## Start here, new chat (2026-12-22)
-- **Two chats share the work.** Chat 1 took the "New reader for one hiring system" list (see "Next sites"); chat 2 took
+- **Three chats share the work** (chat 3: non-profits, see `docs/NONPROFITS.md`). Chat 1 took the "New reader for one hiring system" list (see "Next sites"); chat 2 took
   "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
   them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
 - **Chat 2's state, running tests and next steps** are in their own section just below ("Chat 2: state on 2026-12-22").
