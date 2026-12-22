@@ -138,6 +138,11 @@ class PublicEmployers(unittest.TestCase):
         dated = json.loads(body)
         dated["data"]["jobs"][0].update(untilFilled=0, endDateRef="Jan 15, 2027")
         self.assertEqual(prevueaps.parse_list(json.dumps(dated).encode(), base)[0]["closing_date"], "2027-01-15")
+        dated["data"]["jobs"][0]["title"] = "Safety &amp; Training Officer - (Internal/External- #26/145) (Casual)"
+        noise = r"\s*-?\s*\(Internal/External\s*-?\s*#[\d/]+\)"
+        self.assertEqual(prevueaps.parse_list(json.dumps(dated).encode(), base)[0]["title"],
+                         "Safety & Training Officer - (Internal/External- #26/145) (Casual)")
+        self.assertEqual(prevueaps.parse_list(json.dumps(dated).encode(), base, noise)[0]["title"], "Safety & Training Officer (Casual)")
         with self.assertRaises(prevueaps.ParseError):
             prevueaps.parse_list(b"<html>", base)
         self.assertEqual(prevueaps.site_number('var x = { rootDomainId : 30, domainId : 849, domainName : "prevueaps.ca" }'), "849")

@@ -5,7 +5,9 @@ allows /jobs/ and names a site map of the jobs. Public pages only, no HTTP happe
  * /core/jobs/<number>?getParams=..., the list that page fills itself with: every open job as data;
  * https://<name>.prevueaps.ca/jobs/<job number>, one job, with standard job data (JobPosting).
 A job "open until filled" carries an end date five years ahead that nobody chose: it is not shown as a closing date.
+sources.json: "title_noise" (optional) is a pattern cut from titles ("(Internal/External- #26/145)", Prince George).
 Never requested: sign-in, applying, posts for the employer's own staff ("isInternal")."""
+import html
 import json
 import re
 import time
@@ -31,8 +33,14 @@ def _day(v):
         return None
 
 
-def site_number(html: str) -> str:
-    m = re.search(r"\bdomainId\s*:\s*\"?(\d+)", html)
+def _title(v, noise=None):
+    """Some titles come escaped twice ("Safety &amp; Training", Yellowknife)."""
+    title = html.unescape(_s(v) or "")
+    return _s(re.sub(noise, " ", title)) if noise else _s(title)
+
+
+def site_number(page: str) -> str:
+    m = re.search(r"\bdomainId\s*:\s*\"?(\d+)", page)
     if not m:
         raise ParseError("the careers page does not say its site number (domainId): the site may have changed")
     return m[1]
@@ -47,14 +55,14 @@ def _pay(j):
     return f"{' to '.join(amounts)} {per or ''}".strip() if low and high and amounts else None
 
 
-def parse_list(body: bytes, base_url: str) -> list:
+def parse_list(body: bytes, base_url: str, noise=None) -> list:
     try:
         jobs = json.loads(body.decode("utf-8", errors="replace"))["data"]["jobs"]
     except (ValueError, KeyError, TypeError) as e:
         raise ParseError(f"the PrevueAPS job list is not readable data ({e!r}): the site may have changed") from e
     rows, host = [], urlsplit(base_url).hostname
     for j in jobs or []:
-        url, title = _s(j.get("jobUrl")), _s(j.get("title"))
+        url, title = _s(j.get("jobUrl")), _title(j.get("title"), noise)
         if not title or not url or urlsplit(url).hostname != host or not re.fullmatch(r"/jobs/\d+", urlsplit(url).path):
             raise ParseError("a job in the PrevueAPS list has no title or address: the site may have changed")
         if (j.get("iso3") or "CAN") != "CAN":
@@ -75,7 +83,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     try:
         number = site_number(get(base, expect="html").body.decode("utf-8", errors="replace"))
         got = get(re.sub(r"/jobs/$", "", base) + f"/core/jobs/{number}?getParams={quote(ASK)}")
-        rows = parse_list(got.body, base)
+        rows = parse_list(got.body, base, source.get("title_noise"))
     except (FetchError, ParseError) as e:
         kind = "parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
@@ -83,6 +91,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     def read(row):
         page = schema_jobs.parse_job_page(get(row["url"], expect="html").body.decode("utf-8", errors="replace"))
         found, _ = extract_fields(page["text"] or "")               # the list says the rest better: dates, department, place
-        return {"title": page["title"], "text": page["text"], "salary_text": row["salary_text"] or found.get("salary_text")}
+        return {"title": _title(page["title"], source.get("title_noise")), "text": page["text"], "salary_text": row["salary_text"] or found.get("salary_text")}
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, limit=limit,
                             parse_errors=(schema_jobs.ParseError,))
