@@ -3814,12 +3814,11 @@
       "url": "https://jobs.bombardier.com",
       "official_domain": "bombardier.com",
       "found_on": "https://jobs.bombardier.com/?locale=en_CA",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "list": "sitemap",
       "canada_only": true,
-      "language_from_text": true,
       "place_without_label": true
     },
     {
