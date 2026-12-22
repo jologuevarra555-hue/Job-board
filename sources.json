@@ -1739,6 +1739,260 @@
       "default_location": "Toronto, ON",
       "max_pages_per_run": 300,
       "refresh_hours": 168
+    },
+    {
+      "id": "ualberta",
+      "company": "University of Alberta",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "University of Alberta(?: - .*)?",
+      "official_domain": "ualberta.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "campuses": {
+        "Augustana": "Camrose, AB"
+      },
+      "default_location": "Edmonton, AB",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ucalgary",
+      "company": "University of Calgary",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "University of Calgary(?: - .*)?",
+      "official_domain": "ucalgary.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mtroyal",
+      "company": "Mount Royal University",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "Mount Royal University",
+      "official_domain": "mtroyal.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ulethbridge",
+      "company": "University of Lethbridge",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "University of Lethbridge(?: - .*)?",
+      "official_domain": "ulethbridge.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Lethbridge, AB",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "uvic",
+      "company": "University of Victoria",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "University of Victoria",
+      "official_domain": "uvic.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Victoria, BC",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "umanitoba",
+      "company": "University of Manitoba",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "University of Manitoba",
+      "official_domain": "umanitoba.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Winnipeg, MB",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "uregina",
+      "company": "University of Regina",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "University of Regina",
+      "official_domain": "uregina.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Regina, SK",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "macewan",
+      "company": "MacEwan University",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "MacEwan University",
+      "official_domain": "macewan.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Edmonton, AB",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "yorku",
+      "company": "York University",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "York University",
+      "official_domain": "yorku.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "dalhousie",
+      "company": "Dalhousie University",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "Dalhousie University",
+      "official_domain": "dal.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Halifax, NS",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "concordia",
+      "company": "Concordia University",
+      "adapter": "university_affairs",
+      "url": "https://universityaffairs.ca/search-jobs/",
+      "institution": "Concordia University",
+      "official_domain": "concordia.ca",
+      "also_official": [
+        "universityaffairs.ca"
+      ],
+      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "enabled": false,
+      "default_location": "Montreal, QC",
+      "lane": "universityaffairs",
+      "crawl_delay": 10,
+      "max_pages_per_run": 10,
+      "refresh_hours": 168
+    },
+    {
+      "id": "suncor",
+      "company": "Suncor",
+      "adapter": "workday",
+      "url": "https://suncor.wd1.myworkdayjobs.com/Suncor_External",
+      "host": "suncor.wd1.myworkdayjobs.com",
+      "tenant": "suncor",
+      "site": "Suncor_External",
+      "official_domain": "suncor.com",
+      "found_on": "https://www.suncor.com/en-ca/careers/how-to-apply",
+      "enabled": false,
+      "max_pages_per_run": 150,
+      "refresh_hours": 168,
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: Suncor also lists US jobs (Workday's own Country filter)."
+    },
+    {
+      "id": "sunlife",
+      "company": "Sun Life",
+      "adapter": "workday",
+      "url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs",
+      "host": "sunlife.wd3.myworkdayjobs.com",
+      "tenant": "sunlife",
+      "site": "Experienced-Jobs",
+      "official_domain": "sunlife.ca",
+      "found_on": "https://www.sunlife.ca/en/careers/",
+      "enabled": false,
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: Sun Life lists jobs in several countries (Workday's own Country filter).",
+      "slow": true,
+      "crawl_delay": 5
     }
   ]
 }

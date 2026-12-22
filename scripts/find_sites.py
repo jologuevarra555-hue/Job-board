@@ -259,7 +259,7 @@ def dump_pages(listfile: Path):
             time.sleep(5)                 # several pages of one site: at the pace its robots.txt may ask for (Job Bank: 5 s)
         seen_hosts.add(host)
         try:
-            if not robots_allows(url):
+            if urlsplit(url).path != "/robots.txt" and not robots_allows(url):
                 print(f"DUMP-SKIP {url} robots.txt does not allow it", file=sys.stderr)
                 continue
             page = fetch(url, timeout=30, retries=1)
