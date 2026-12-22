@@ -14863,15 +14863,18 @@
     {
       "id": "penticton",
       "company": "City of Penticton",
-      "adapter": "own_pages",
-      "url": "https://www.penticton.ca/city-hall/career-opportunities",
-      "job_path": "^/city-hall/career-opportunities/[a-z0-9-]+$",
+      "adapter": "scout_talent",
+      "url": "https://penticton.scouterecruit.net/",
       "official_domain": "penticton.ca",
       "found_on": "https://www.penticton.ca/city-hall/career-opportunities",
       "enabled": false,
       "home": "Penticton BC",
       "default_location": "Penticton, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "also_official": [
+        "penticton.scouterecruit.net"
+      ],
+      "also_official_note": "penticton.ca's Career Opportunities page shows penticton.scouterecruit.net, checked 2026-12-22."
     },
     {
       "id": "princegeorge",
@@ -15063,7 +15066,7 @@
         "levisrecrute.com"
       ],
       "also_official_note": "levis.ca's careers page links to levisrecrute.com, the city's own job site, checked 2026-12-22.",
-      "enabled": false,
+      "enabled": true,
       "home": "Lévis QC",
       "default_location": "Lévis, QC",
       "refresh_hours": 168,
