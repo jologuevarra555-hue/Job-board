@@ -34,7 +34,7 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
        'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\'; '
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
-UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js",
+UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js", "drive.js",
             "privacy.html", "look.js", "glass.css", "sky.js", "labour.js", "critters.js",
             "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt")
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
@@ -90,7 +90,8 @@ def page(src: Path) -> str:
             raise ValueError("Invalid Firebase web configuration")
         s = s.replace('data-board="board.json"', f'data-board="board.json" data-project="{FIREBASE_PROJECT}" data-api-key="{FIREBASE_API_KEY}"')
         policy = policy.replace("script-src 'self'", "script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com")
-        policy = policy.replace("connect-src 'self'", "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com")
+        policy = policy.replace("connect-src 'self'", "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com "
+                                "https://www.googleapis.com/drive/v3/ https://www.googleapis.com/upload/drive/v3/")
         policy = policy.replace("object-src", f"frame-src https://{FIREBASE_PROJECT}.firebaseapp.com; object-src")
     if REPORTS or INBOX:
         if REPORTS == INBOX or not all(re.fullmatch(r"[A-Za-z0-9_-]{20,200}", v) for v in (REPORTS, INBOX)):

@@ -40,10 +40,13 @@ class PublishedSite(unittest.TestCase):
         for page in self.mod.PAGES:
             html = (self.out / page).read_text(encoding="utf-8")
             settings = html.split('<dialog id="preferences"', 1)[1].split("</dialog>", 1)[0]
-            for control in ('id="login"', 'id="syncStatus"', 'href="mailto:', 'id="siteIssue"', 'href="ui/privacy.html"',
-                            'id="erase"'):
+            for control in ('id="login"', 'id="syncStatus"', 'href="mailto:', 'id="siteIssue"', 'id="erase"', 'id="storageOpen"'):
                 self.assertEqual(html.count(control), 1)
                 self.assertIn(control, settings)
+            self.assertIn('href="ui/privacy.html"', settings)
+            choice = html.split('<dialog id="storage"', 1)[1].split("</dialog>", 1)[0]     # Google Drive or Job Finder
+            for control in ('id="useDrive"', 'id="useOurs"', 'href="ui/privacy.html"'):
+                self.assertIn(control, choice)
             self.assertIn('src="ui/board.js?v=', html)
 
     def test_the_privacy_page_is_published_and_runs_nothing(self):
@@ -51,6 +54,15 @@ class PublishedSite(unittest.TestCase):
         for said in ("Delete my data", "easyjobfind.support@gmail.com", "email address", "outside Canada"):
             self.assertIn(said, page)
         self.assertNotIn("<script", page)
+
+    def test_google_drive_addresses_survive_publishing(self):
+        # publishing rewrites "/" inside scripts to "./" (LINKS), which would break an address built from it
+        source = (self.mod.ROOT / "ui" / "drive.js").read_text(encoding="utf-8")
+        self.assertEqual((self.out / "ui" / "drive.js").read_text(encoding="utf-8"), source)
+        from unittest.mock import patch
+        with patch.object(self.mod, "FIREBASE_API_KEY", "AIza" + "a" * 35):
+            html = self.mod.page(self.mod.PAGES["index.html"])
+        self.assertIn("https://www.googleapis.com/drive/v3/ https://www.googleapis.com/upload/drive/v3/", html)
 
     def test_pages_and_files(self):
         for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "ui/range.svg", "ui/dm-sans.woff2",
