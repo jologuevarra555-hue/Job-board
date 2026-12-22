@@ -397,6 +397,9 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 #syncStatus { font-size: 14px; }
 #preferences { max-height: 92dvh; overflow: auto; }
 #preferences section p { font-size: 14px; margin-bottom: 6px; }
+#about details { margin-top: 12px; }
+#about summary { min-height: 24px; font-size: 14px; }
+#about h4 { font-size: 14px; margin: 16px 0 4px; }
 #preferences .btn.danger { justify-content: center; color: #fff; background: #c62828; border-color: #c62828; }
 #preferences .btn.danger:hover { background: #a91f1f; }
 #eraseConfirm { margin-top: 10px; }

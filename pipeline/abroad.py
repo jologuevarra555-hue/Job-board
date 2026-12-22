@@ -1,0 +1,60 @@
+"""Is a job clearly outside Canada? This board is for jobs in Canada, and employers that hire in many countries are read
+through their own site's "Canada" filter. When such a filter fails (Nike's did on 2026-12-22: 120 jobs in Shanghai, Oregon,
+Rottendorf...), the jobs must not reach the board, so normalize.py asks this module about every job.
+
+Only a place that says so itself counts as abroad: it ends with another country or a US state, and nothing in it is Canadian.
+"London", "2 Locations", "Remote", "Hoboken, NJ +20 more" or an address without a country stay: they cannot be judged."""
+import re
+
+from .locations import CITIES, PROVINCES, key, province
+
+US_STATES = """Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois
+Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska
+Nevada New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island
+South_Carolina South_Dakota Tennessee Texas Utah Vermont Virginia Washington West_Virginia Wisconsin Wyoming""".split()
+COUNTRIES = """United_States United_States_of_America USA U.S.A. US U.S. Puerto_Rico Mexico United_Kingdom UK Great_Britain England
+Scotland Wales Northern_Ireland Ireland France Germany Deutschland Spain Portugal Italy Netherlands The_Netherlands Belgium
+Luxembourg Switzerland Austria Poland Czech_Republic Czechia Slovakia Hungary Romania Bulgaria Greece Turkey Türkiye Denmark
+Sweden Norway Finland Iceland Estonia Latvia Lithuania Ukraine Serbia Croatia Slovenia Malta Cyprus Russia Israel Egypt Morocco
+Tunisia Algeria Nigeria Ghana Kenya South_Africa Saudi_Arabia United_Arab_Emirates UAE Qatar Kuwait Bahrain Oman Jordan Lebanon
+India Pakistan Bangladesh Sri_Lanka Nepal China China_Mainland Mainland_China Hong_Kong Hong_Kong_SAR Taiwan Japan South_Korea
+Korea Republic_of_Korea Singapore Malaysia Thailand Vietnam Viet_Nam Indonesia Philippines Australia New_Zealand Brazil Argentina
+Chile Colombia Peru Ecuador Uruguay Paraguay Bolivia Venezuela Costa_Rica Panama Guatemala Honduras El_Salvador Nicaragua
+Dominican_Republic Jamaica Bahamas Barbados Trinidad_and_Tobago Bermuda Cayman_Islands Kazakhstan Uzbekistan""".split()
+FOREIGN = {key(n) for n in (*US_STATES, *COUNTRIES)}
+# two-letter US states, only in capitals and after a comma ("VAUGHAN DC" is a distribution centre); "CA" is left out (sites write it for Canada too)
+STATE_CODES = set("AL AK AZ AR CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA "
+                  "RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
+COUNTRY_CODES = set("US USA GB UK FR DE ES IT CH AT PL CZ HU RO SE NO FI DK IE PT GR TR IN CN HK TW JP KR SG MY TH VN PH AU NZ BR "
+                    "AR CL CO MX ZA AE SA IL".split())
+BIG = {key(c) for c in ("Toronto", "Montréal", "Ottawa", "Calgary", "Edmonton", "Winnipeg", "Mississauga", "Québec")}
+OPEN_ENDED = re.compile(r"\+\s*\d+\s*more|\b(?:\d+|multiple|various|several)\s+(?:possible\s+)?(?:locations?|lieux|sites?)\b", re.I)
+POSTAL = re.compile(r"\b[ABCEGHJ-NPRSTVXY]\d[A-Z] ?\d[A-Z]\d\b")
+
+
+def _one(place: str) -> "bool | None":
+    """True: abroad. False: Canadian. None: the words do not say."""
+    if POSTAL.search(place) or re.search(r"\bCanad(?:a|ian)\b|\bCAN\b", place, re.I):
+        return False
+    parts = [p.strip(" .") for p in re.split(r"[,()/|]|\s[-–—·]\s", place) if p.strip(" .")]
+    # what comes last names the region; a ZIP code after it does not ("Mercedes, TX, US, 78570")
+    while len(parts) > 1 and re.fullmatch(r"[\d -]+", parts[-1]):
+        parts.pop()
+    if not parts:
+        return None
+    if any(province(p) or key(p) in BIG or re.search(r"\s(?:%s)$" % "|".join(PROVINCES), p) for p in parts):
+        return False
+    last = parts[-1]
+    if key(last) in FOREIGN:
+        return True
+    if len(parts) > 1 and (last in STATE_CODES or last in COUNTRY_CODES):
+        return True
+    return False if key(last) in CITIES else None
+
+
+def abroad(location) -> bool:
+    """Whether every place this job names is outside Canada, by its own words."""
+    if not isinstance(location, str) or not location.strip() or OPEN_ENDED.search(location):
+        return False
+    verdicts = [_one(p) for p in re.split(r"[;\n]|\s\|\s|\bor\b", location) if p.strip()]
+    return bool(verdicts) and all(v is True for v in verdicts)

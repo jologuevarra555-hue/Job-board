@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 379 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4, listed below by trial). An empty list is normal for a
+- **Total: 382 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -104,9 +104,14 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
     (Victoria Cool Aid), Teamtailor links on the own page (Food Banks Canada).
   - No jobs open that day: Calgary Foundation, SOS Children's Villages, JA Canada, Katimavik, Saskatoon Food Bank, Opportunities for
     Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
-- **Still off after the trial of 2026-12-22** (the other 41 of the two groups above are on): McConnell Foundation (its BambooHR gives no list),
-  National Music Centre and Our Place Society (text blocks corrected on samples; they need one more trial).
+- **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
   WUSC is read without its consultancies abroad.
+- **Second lookup of 215 names, 2026-12-22:** Canadian Centre for Architecture on (SmartRecruiters' public pages, as in PRIVATE.md); Kiwassa (ADP),
+  KCR Community Resources and Threshold Housing (BambooHR) prepared, off until their trial. Read by hand and left off: jobs only on Indeed (Downtown
+  Mission of Windsor, Hiatus House, Kamloops Aboriginal Friendship Society, Thresholds Homes and Supports), UKG (YMCA-YWCA of Winnipeg), robots.txt
+  says no (Winspear Centre), other employers' jobs (Manitoba Metis Federation), nothing open or no list in the page (Kinvia, Yukon Conservation
+  Society, Gardiner Museum, David Suzuki Foundation, Clements Centre, Meals on Wheels Edmonton, McMan Calgary, Citadel Theatre: a request for
+  proposals only). World Renew's Breezy page is for jobs abroad.
 - **`scripts/find_sites.py` now puts an organization's own "Careers" before its "Employment services"**, and looks on "About us", "Get
   involved" and "Contact" when the home page has no careers link. Earlier misses are worth a second lookup.
 - **Community Living Essex County:** its "PTI SW - Kingsville" postings tell the care needs of the people at one house. They are

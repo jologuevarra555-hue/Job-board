@@ -68,5 +68,12 @@
     "errors": [
       "posting_url is not a web address"
     ]
+  },
+  {
+    "job_key": "https://hfh.org/wp-content/uploads/2026/07/Strategic-Partnerships-Manager-Job-Posting_2026.07.pdf",
+    "source_id": "habitatedmonton",
+    "errors": [
+      "title must be non-empty text"
+    ]
   }
 ]

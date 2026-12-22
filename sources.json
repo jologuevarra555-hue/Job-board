@@ -9644,6 +9644,41 @@
       "refresh_hours": 168
     },
     {
+      "id": "kiwassa",
+      "company": "Kiwassa Neighbourhood House",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=832ccaec-717c-48c0-93c1-d0b43bdae11f&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "832ccaec-717c-48c0-93c1-d0b43bdae11f",
+      "ccId": "19000101_000001",
+      "official_domain": "kiwassa.ca",
+      "found_on": "https://www.kiwassa.ca/career-opportunities/",
+      "enabled": false,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "kcr",
+      "company": "KCR Community Resources",
+      "adapter": "bamboohr",
+      "url": "https://kcrcommunity.bamboohr.com/careers",
+      "official_domain": "kcr.ca",
+      "found_on": "https://kcr.ca/about-us/careers/",
+      "enabled": false,
+      "default_location": "Kelowna, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "thresholdhousing",
+      "company": "Threshold Housing Society",
+      "adapter": "bamboohr",
+      "url": "https://thresholdhousing.bamboohr.com/careers",
+      "official_domain": "thresholdhousing.ca",
+      "found_on": "https://www.thresholdhousing.ca/",
+      "enabled": false,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168
+    },
+    {
       "id": "cca",
       "company": "Canadian Centre for Architecture",
       "adapter": "smartrecruiters",
@@ -9651,7 +9686,7 @@
       "board": "CCA1",
       "official_domain": "cca.qc.ca",
       "found_on": "https://www.cca.qc.ca/en/opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montreal, QC",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -10364,7 +10399,7 @@
       "title_prefix": "# ?\\d+\\.\\d+ ?[–-] ?",
       "official_domain": "ourplacesociety.com",
       "found_on": "https://www.ourplacesociety.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
       "text_selector": "#main .entry-content-wrapper"
@@ -10415,7 +10450,7 @@
       "list_selector": ".columnblock",
       "official_domain": "studiobell.ca",
       "found_on": "https://www.studiobell.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
       "text_selector": ".content .columnblock"
