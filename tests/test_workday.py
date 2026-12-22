@@ -72,6 +72,16 @@ class Workday(unittest.TestCase):
         self.assertTrue(all(u.startswith("https://td.wd3.myworkdayjobs.com/wday/cxs/td/TD_Bank_Careers/job/") for u in gets))
         self.assertEqual(len(saved["postings"]), 2)
 
+    def test_places_left_out(self):
+        first = {**LIST, "jobPostings": [{**LIST["jobPostings"][0], "locationsText": "Colombia"}, *LIST["jobPostings"][1:]]}
+        with tempfile.TemporaryDirectory() as tmp:
+            r = workday.fetch_source({**SRC, "skip_locations": "^colombia$"}, tmp, fetch_fn=lambda u, **k: fetched(DETAIL, u),
+                                     robots_fn=lambda u: True, sleep=lambda s: None,
+                                     post_fn=lambda u, p: fetched(first if p["offset"] == 0 else {"total": 0, "jobPostings": []}))
+            self.assertEqual(r.status, "ok", r.message)
+            saved = json.loads((Path(tmp) / "raw" / "td" / "postings.json").read_text())
+        self.assertEqual([p["source_job_id"] for p in saved["postings"]], ["R1002"])
+
     def test_applied_facets_filter_the_list_like_the_careers_page(self):
         sent = []
 

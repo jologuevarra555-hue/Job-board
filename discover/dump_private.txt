@@ -1,19 +1,12 @@
 # Sample pages for chat 4 (private organizations). Read with Find job sites, only = dump:dump_private
-https://www.amazon.jobs/robots.txt
-https://www.amazon.jobs/en/search.json?normalized_country_code%5B%5D=CAN&result_limit=10&offset=0&sort=recent
-https://hiring.amazon.ca/robots.txt
-https://hiring.amazon.ca/llms.txt
-https://jobs.apple.com/robots.txt
-https://jobs.apple.com/en-ca/search?location=canada-CANC => /en-ca/details/
-https://careers.nike.com/robots.txt
-https://careers.nike.com/sitemap.xml
-https://careers.nike.com/lead-merchant-nike-canada/job/R-72462
-https://careers.mcdonalds.ca/robots.txt
-https://careers.mcdonalds.ca/sitemap.xml
-https://careers.mcdonalds.ca/ => /job/
-https://about.puma.com/robots.txt
-https://about.puma.com/en/careers
-https://about.puma.com/en/taxonomy/term/126
-https://about.puma.com/node/8332
-https://www.costco.ca/robots.txt
-https://www.costco.ca/f/-/jobs
+# Amazon, Apple and Puma were read in run 50980842017 (2026-12-22): their readers are written.
+https://careers.nike.com/sitemap-08018534-en.xml => /job/
+https://careers.nike.com/ => job
+https://careers.mcdonalds.ca/sitemap-11bf6db7-en.xml => /job/
+https://careers.mcdonalds.ca/sitemap-024d8943-en.xml
+https://careers.mcdonalds.ca/sitemap-0407dbbc-en.xml
+https://careers.mcdonalds.ca/sitemap-04c0f4ed-en.xml
+https://careers.mcdonalds.ca/restaurant-jobs
+https://cta.cadienttalent.com/robots.txt
+https://cta.cadienttalent.com/index.jsp?SOURCEINFO=JobFamilies.Warehouse
+https://cta.cadienttalent.com/index.jsp?SOURCEINFO=JobFamilies.Office

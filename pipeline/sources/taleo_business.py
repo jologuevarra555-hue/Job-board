@@ -8,8 +8,7 @@ Oakville, Burnaby, Delta, New Westminster, St. Catharines, Edmonton Catholic Sch
    for one run, nothing signed in to), one page after another, exactly as the page's own scrolling does;
  * one job: viewRequisition?org=..&cws=..&rid=.., plain HTML with a schema.org JobPosting (title, dates, description) and
    labelled fields beside it ("Closing Date", "Pay range:", "Union/Affiliation:", ...).
-sources.json gives "org" and "cws" (both in the address the employer's website links to) and "url" (the list). Taleo keeps
-some employers on another of its servers (exo: phh.tbe.taleo.net/phh04): "base" is then the address up to ".../careers/v2/".
+sources.json gives "org" and "cws" (both in the address the employer's website links to) and "url" (the list).
 The employers share one server, so they share the lane "taleo_business" and are read one after another.
 No HTTP happens in the parse functions."""
 import re
@@ -25,6 +24,8 @@ from . import listed_jobs, schema_jobs
 from .listed_jobs import ParseError
 
 BASE = "https://tre.tbe.taleo.net/tre01/ats/careers/v2/"
+# Taleo keeps its customers on several servers: Banff Centre's jobs are on phe.tbe.taleo.net/phe02.
+SERVER = re.compile(r"https://[a-z0-9]+\.tbe\.taleo\.net/[a-z0-9]+/ats/careers/v2/")
 MAX_PAGES = 60
 # Read from the page as written: an HTML parser turns "&currentTime" in this link into "\u00a4tTime" (&curren; is a sign).
 NEXT = re.compile(r"""<a\b[^>]*href="([^"]+)"[^>]*class="jscroll-next\"""")
@@ -39,7 +40,9 @@ def _t(el):
 
 
 def base(source) -> str:
-    return source.get("base") or BASE
+    """The Taleo server this employer is on, from the job list's address in sources.json."""
+    m = SERVER.match(source.get("url") or "")
+    return m.group(0) if m else BASE
 
 
 def list_url(source) -> str:

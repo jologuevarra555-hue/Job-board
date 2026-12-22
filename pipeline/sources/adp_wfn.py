@@ -10,8 +10,16 @@ The careers page is filled in from ADP's public, read-only job data, the same ad
 A job's link is the careers page with &jobId=<itemID>, the form of ADP's own share links. sources.json gives "cid" and
 "ccId" (both in the careers page address the employer links to) and "url" (that page). workforcenow.adp.com has no
 robots.txt (it redirects to ADP's sign-in page), which the robots check reads as allowing. No HTTP happens in the
-parse functions."""
+parse functions.
+
+Optional: "skip_titles", a pattern (upper or lower case alike) for jobs that are never read or saved. Robin Hood
+Association (2026-12-22) uses it for home support jobs whose text describes the one person the worker would live with.
+
+Optional: "lang": "fr_CA" for an employer that posts in French only: the English list is then empty (Renaissance Québec,
+2026-12-22: 0 jobs in English, 46 in French).
+"""
 import json
+import re
 import time
 
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
@@ -26,8 +34,12 @@ PER_PAGE = 20
 MAX_JOBS = 500
 
 
+def _lang(source) -> str:
+    return source.get("lang") or "en_CA"
+
+
 def _query(source) -> str:
-    return f"cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&lang=en_CA&locale=en_CA"
+    return f"cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&lang={_lang(source)}&locale={_lang(source)}"
 
 
 def list_url(source, skip: int) -> str:
@@ -39,7 +51,7 @@ def detail_url(source, item_id: str) -> str:
 
 
 def job_link(source, item_id: str) -> str:
-    return f"{PAGE}?cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&jobId={item_id}&lang=en_CA"
+    return f"{PAGE}?cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&jobId={item_id}&lang={_lang(source)}"
 
 
 def _place(req) -> str:
@@ -108,6 +120,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     from ..run import RunResult      # imported here to avoid a circular import
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     rows, seen, total, sha = [], set(), None, None
+    skip = re.compile(source["skip_titles"], re.I) if source.get("skip_titles") else None
     try:
         while len(rows) < MAX_JOBS + 1:
             got = get(list_url(source, len(rows)))
@@ -130,11 +143,17 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if len(rows) > MAX_JOBS:
         return RunResult("parse_failed", f"more than {MAX_JOBS} jobs listed (the safety limit). "
                                          "Saved postings were kept unchanged.")
-    complete = total is None or len(rows) >= total
+    complete = total is None or len(rows) >= total      # counted before the skipped titles are left out
+    listed = len(rows)
+    if skip:
+        rows = [r for r in rows if not skip.search(r["title"])]
+        if not rows:
+            return RunResult("no_postings_found", "Every job listed is one this source skips. "
+                                                  "Saved postings were kept unchanged.")
 
     def read(r):
         return parse_detail(get(detail_url(source, r["item_id"])).body)
 
-    note = "" if complete else f"The list showed {len(rows)} of the {total} jobs it states."
+    note = "" if complete else f"The list showed {listed} of the {total} jobs it states."
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit,
                             parse_errors=(ParseError,), note=note)

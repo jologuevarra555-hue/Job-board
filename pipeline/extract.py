@@ -133,6 +133,15 @@ PAY_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d{2})?(?:\s*(?:-|–|—|to)\s*\$?\s?\d
                     re.I)
 
 
+def _is_pay(line: str) -> bool:
+    """A line whose only amounts are yearly ones under $5,000 is a benefit ("$2,000 annually in mental health services",
+    "Bilingualism Bonus of $800 per year"), not what the job pays."""
+    hits = [m.group(0) for m in PAY_RE.finditer(line)]
+    if any(not re.search(r"year|annum|annual|/\s*yr", h, re.I) for h in hits):
+        return True
+    return bool(hits) and max(float(n.replace(",", "")) for n in re.findall(r"\$\s?(\d[\d,]*(?:\.\d+)?)", line)) >= 5000
+
+
 def extract_salary(text: str, labels: dict):
     v = labels.get("SALARY")
     if v:
@@ -142,9 +151,9 @@ def extract_salary(text: str, labels: dict):
     while i < len(lines):
         one = lines[i]
         two = one + " " + lines[i + 1] if i + 1 < len(lines) else None
-        if len(one) <= 160 and PAY_RE.search(one):
+        if len(one) <= 160 and _is_pay(one):
             hit, step = one, 1
-        elif two and "$" in one and len(two) <= 200 and PAY_RE.search(two):   # "$40.34 to" / "$47.62 per hour"
+        elif two and "$" in one and len(two) <= 200 and _is_pay(two):   # "$40.34 to" / "$47.62 per hour"
             hit, step = two, 2
         else:
             i += 1

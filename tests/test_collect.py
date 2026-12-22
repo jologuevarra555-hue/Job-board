@@ -266,6 +266,20 @@ class OnlySlow(unittest.TestCase):
                                            say=lambda *a, **k: None, only_slow=True)
         self.assertEqual([r[0] for r in rows], ["b"])
 
+    def test_an_empty_list_is_a_failure_only_when_there_were_jobs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ids = ("never", "had", "over", "broken")
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": i, "company": i, "url": f"https://{i}.ca/"} for i in ids]}))
+            for i, saved in (("had", '{"postings": [{"listed_now": true}]}'), ("over", '{"postings": [{"listed_now": false}]}'),
+                             ("broken", "{")):
+                (Path(tmp) / "data/raw" / i).mkdir(parents=True)
+                (Path(tmp) / "data/raw" / i / "postings.json").write_text(saved)
+            rows, any_ok, any_failed = cli.fetch_enabled(Path(tmp), run=lambda s, out, delay: RunResult("no_postings_found", "none"),
+                                                         say=lambda *a, **k: None)
+        self.assertEqual({r[0]: r[2] for r in rows}, {"never": "empty", "had": "failure", "over": "empty", "broken": "failure"})
+        self.assertEqual((any_ok, any_failed), (False, True))
+
     def test_only_new_employers(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [

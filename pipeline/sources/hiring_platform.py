@@ -29,8 +29,16 @@ def parse_listing(html, base_url):
         raise ParseError("the job list was not found: the page layout may have changed")
     if soup.select_one(".paginate a[href]"):           # never seen: without the other pages, open jobs would look closed
         raise ParseError("the job list now has more than one page, which this reader does not read yet")
-    return _unique(_row(a, base_url, employment_status=_text(item.select_one(".vidcruiter-job-item-description-title")) or None)
+    return _unique(_row(a, base_url, **_second_line(item))
                    for item in items if (a := item.select_one('.vidcruiter-job-item-title a[href*="/processes/"]')))
+
+
+def _second_line(item) -> dict:
+    """The line under a job's title: the kind of job (Barrie) or, in Saugeen Shores, "Closing Date: January 22, 2027"."""
+    text = _text(item.select_one(".vidcruiter-job-item-description-title"))
+    if text.lower().startswith("closing date"):
+        return {"closing_text": text.partition(":")[2].strip()}
+    return {"employment_status": text or None}
 
 
 def parse_job_page(html, url):

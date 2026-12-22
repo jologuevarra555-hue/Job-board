@@ -16,8 +16,9 @@ The owner sorts every employer into one of three categories. Use these names whe
   Chats 1 and 2 keep their own lists below, which are categories 1 and 2. If you meet a non-profit that is not on your list,
   leave it to chat 3; chat 3 leaves government and businesses to chats 1 and 2.
 - **All three categories:** Canadian jobs only, from the employer's own official job site.
-- **In-between cases (chat 3's suggestion, the owner has not confirmed it):** Crown corporations, police, school boards, public
-  colleges and universities, health authorities and hospitals count as public; credit unions and co-ops as private.
+- **In-between cases:** hospitals, universities and Crown corporations count as **public** (the owner decided this on 2026-12-22).
+  Chat 3 treats the same way, not asked yet: police, school boards, public colleges and health authorities as public; credit
+  unions and co-ops as private.
 - The categories are a plan for the chats. They are not in `sources.json` and the board has no filter for them (not asked for yet).
 
 ## Start here, new chat (2026-12-22)

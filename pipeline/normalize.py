@@ -10,6 +10,7 @@ Safety rules:
  * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
 import hashlib
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from .extract import check_fields, extract_fields
@@ -29,6 +30,16 @@ class NormalizeResult:
     rejected: list = field(default_factory=list)
 
 
+def _year_typo(posted, closing) -> bool:
+    """A deadline nine months or more before the day the job was posted: the employer typed the old year ("closes January 4,
+    2026", posted December 17, 2026). The date is then not used, or the job would be hidden as closed; the employer's words
+    stay. A deadline shortly before the posting date can be a real one on a job that was posted again."""
+    try:
+        return (date.fromisoformat(str(posted)[:10]) - date.fromisoformat(closing)).days >= 270
+    except (TypeError, ValueError):
+        return False
+
+
 def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
     text = p.get("document_text") or None
     st = p.get("structured")
@@ -40,6 +51,9 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
                   "closing_date_text": st.get("closing_date_text"), "application_email": None,
                   "document_location": st.get("location")}
         fields = {k: None if isinstance(v, str) and not v.strip() else v for k, v in fields.items()}   # blank = not given
+        if _year_typo(st.get("posted_date"), fields["closing_date"]):
+            fields["closing_date_text"] = fields["closing_date_text"] or fields["closing_date"]
+            fields["closing_date"] = None
         by = {k: "structured" for k, v in fields.items() if v and k != "document_location"}
     else:
         fields, by = extract_fields(text)

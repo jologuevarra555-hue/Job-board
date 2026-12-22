@@ -1,0 +1,1865 @@
+{
+ "note": "Chat 3's second list: non-profits and charities (category 3 of the owner's plan, see docs/NONPROFITS.md), 2026-12-22. Same format as candidates.json, read together with it by scripts/find_sites.py. The first list is in candidates.json (\"kind\": \"nonprofit\"). The web addresses were written from memory: check that a site really is the organization's before switching it on.",
+ "candidates": [
+  {
+   "name": "CMHA Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "alberta.cmha.ca",
+   "start": [
+    "https://alberta.cmha.ca/careers",
+    "https://alberta.cmha.ca/"
+   ]
+  },
+  {
+   "name": "Inn from the Cold",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "innfromthecold.org",
+   "start": [
+    "https://www.innfromthecold.org/careers",
+    "https://innfromthecold.org/"
+   ]
+  },
+  {
+   "name": "Discovery House",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "discoveryhouse.ca",
+   "start": [
+    "https://www.discoveryhouse.ca/careers",
+    "https://discoveryhouse.ca/"
+   ]
+  },
+  {
+   "name": "Calgary Women's Emergency Shelter",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgarywomensshelter.com",
+   "start": [
+    "https://www.calgarywomensshelter.com/careers",
+    "https://calgarywomensshelter.com/"
+   ]
+  },
+  {
+   "name": "The Alex Community Health Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "thealex.ca",
+   "start": [
+    "https://www.thealex.ca/careers",
+    "https://thealex.ca/"
+   ]
+  },
+  {
+   "name": "Aspen Family and Community Network",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "aspenfamily.org",
+   "start": [
+    "https://www.aspenfamily.org/careers",
+    "https://aspenfamily.org/"
+   ]
+  },
+  {
+   "name": "Enviros",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "enviros.org",
+   "start": [
+    "https://www.enviros.org/careers",
+    "https://enviros.org/"
+   ]
+  },
+  {
+   "name": "McMan Calgary and Area",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "mcmancalgary.ca",
+   "start": [
+    "https://www.mcmancalgary.ca/careers",
+    "https://mcmancalgary.ca/"
+   ]
+  },
+  {
+   "name": "Accessible Housing",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "accessiblehousing.ca",
+   "start": [
+    "https://www.accessiblehousing.ca/careers",
+    "https://accessiblehousing.ca/"
+   ]
+  },
+  {
+   "name": "The Brenda Strafford Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "thebsf.ca",
+   "start": [
+    "https://www.thebsf.ca/careers",
+    "https://thebsf.ca/"
+   ]
+  },
+  {
+   "name": "Wing Kei",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "wingkei.org",
+   "start": [
+    "https://www.wingkei.org/careers",
+    "https://wingkei.org/"
+   ]
+  },
+  {
+   "name": "Unison at Kerby Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "unisonalberta.com",
+   "start": [
+    "https://www.unisonalberta.com/careers",
+    "https://unisonalberta.com/"
+   ]
+  },
+  {
+   "name": "WIN House",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "winhouse.org",
+   "start": [
+    "https://www.winhouse.org/careers",
+    "https://winhouse.org/"
+   ]
+  },
+  {
+   "name": "Meals on Wheels Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "mealsonwheelsedmonton.org",
+   "start": [
+    "https://www.mealsonwheelsedmonton.org/careers",
+    "https://mealsonwheelsedmonton.org/"
+   ]
+  },
+  {
+   "name": "Youth Empowerment and Support Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "yess.org",
+   "start": [
+    "https://www.yess.org/careers",
+    "https://yess.org/"
+   ]
+  },
+  {
+   "name": "iHuman Youth Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ihumanyouthsociety.org",
+   "start": [
+    "https://www.ihumanyouthsociety.org/careers",
+    "https://ihumanyouthsociety.org/"
+   ]
+  },
+  {
+   "name": "Operation Friendship Seniors Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ofss.org",
+   "start": [
+    "https://www.ofss.org/careers",
+    "https://ofss.org/"
+   ]
+  },
+  {
+   "name": "Stollery Children's Hospital Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "stollerykids.com",
+   "start": [
+    "https://www.stollerykids.com/careers",
+    "https://stollerykids.com/"
+   ]
+  },
+  {
+   "name": "Ronald McDonald House Charities Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "rmhcalberta.org",
+   "start": [
+    "https://www.rmhcalberta.org/careers",
+    "https://rmhcalberta.org/"
+   ]
+  },
+  {
+   "name": "Fort Edmonton Park",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "fortedmontonpark.ca",
+   "start": [
+    "https://www.fortedmontonpark.ca/careers",
+    "https://fortedmontonpark.ca/"
+   ]
+  },
+  {
+   "name": "TELUS World of Science Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "telusworldofscienceedmonton.ca",
+   "start": [
+    "https://www.telusworldofscienceedmonton.ca/careers",
+    "https://telusworldofscienceedmonton.ca/"
+   ]
+  },
+  {
+   "name": "Citadel Theatre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "citadeltheatre.com",
+   "start": [
+    "https://www.citadeltheatre.com/careers",
+    "https://citadeltheatre.com/"
+   ]
+  },
+  {
+   "name": "Edmonton Symphony and Winspear Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "winspearcentre.com",
+   "start": [
+    "https://www.winspearcentre.com/careers",
+    "https://winspearcentre.com/"
+   ]
+  },
+  {
+   "name": "Glenbow",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "glenbow.org",
+   "start": [
+    "https://www.glenbow.org/careers",
+    "https://glenbow.org/"
+   ]
+  },
+  {
+   "name": "Heritage Park",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "heritagepark.ca",
+   "start": [
+    "https://www.heritagepark.ca/careers",
+    "https://heritagepark.ca/"
+   ]
+  },
+  {
+   "name": "Wilder Institute and Calgary Zoo",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryzoo.com",
+   "start": [
+    "https://www.calgaryzoo.com/careers",
+    "https://calgaryzoo.com/"
+   ]
+  },
+  {
+   "name": "TELUS Spark",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "sparkscience.ca",
+   "start": [
+    "https://www.sparkscience.ca/careers",
+    "https://sparkscience.ca/"
+   ]
+  },
+  {
+   "name": "Arts Commons",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "artscommons.ca",
+   "start": [
+    "https://www.artscommons.ca/careers",
+    "https://artscommons.ca/"
+   ]
+  },
+  {
+   "name": "National Music Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "studiobell.ca",
+   "start": [
+    "https://www.studiobell.ca/careers",
+    "https://studiobell.ca/"
+   ]
+  },
+  {
+   "name": "Calgary Stampede",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgarystampede.com",
+   "start": [
+    "https://www.calgarystampede.com/careers",
+    "https://calgarystampede.com/"
+   ]
+  },
+  {
+   "name": "Unlimited Potential Community Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "upcs.org",
+   "start": [
+    "https://www.upcs.org/careers",
+    "https://upcs.org/"
+   ]
+  },
+  {
+   "name": "SCOPE Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "scopesociety.ca",
+   "start": [
+    "https://www.scopesociety.ca/careers",
+    "https://scopesociety.ca/"
+   ]
+  },
+  {
+   "name": "Rehoboth",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "rehoboth.ca",
+   "start": [
+    "https://www.rehoboth.ca/careers",
+    "https://rehoboth.ca/"
+   ]
+  },
+  {
+   "name": "Excel Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "excelsociety.org",
+   "start": [
+    "https://www.excelsociety.org/careers",
+    "https://excelsociety.org/"
+   ]
+  },
+  {
+   "name": "Elves Special Needs Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "elves-society.com",
+   "start": [
+    "https://www.elves-society.com/careers",
+    "https://elves-society.com/"
+   ]
+  },
+  {
+   "name": "ABC Head Start",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "abcheadstart.org",
+   "start": [
+    "https://www.abcheadstart.org/careers",
+    "https://abcheadstart.org/"
+   ]
+  },
+  {
+   "name": "REDI Enterprises",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "redi.ca",
+   "start": [
+    "https://www.redi.ca/careers",
+    "https://redi.ca/"
+   ]
+  },
+  {
+   "name": "Parkland CLASS",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "parklandclass.org",
+   "start": [
+    "https://www.parklandclass.org/careers",
+    "https://parklandclass.org/"
+   ]
+  },
+  {
+   "name": "Calgary Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryfoundation.org",
+   "start": [
+    "https://www.calgaryfoundation.org/careers",
+    "https://calgaryfoundation.org/"
+   ]
+  },
+  {
+   "name": "Edmonton Community Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ecfoundation.org",
+   "start": [
+    "https://www.ecfoundation.org/careers",
+    "https://ecfoundation.org/"
+   ]
+  },
+  {
+   "name": "Amii",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "amii.ca",
+   "start": [
+    "https://www.amii.ca/careers",
+    "https://amii.ca/"
+   ]
+  },
+  {
+   "name": "Nature Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "naturecanada.ca",
+   "start": [
+    "https://www.naturecanada.ca/careers",
+    "https://naturecanada.ca/"
+   ]
+  },
+  {
+   "name": "Ecojustice",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "ecojustice.ca",
+   "start": [
+    "https://www.ecojustice.ca/careers",
+    "https://ecojustice.ca/"
+   ]
+  },
+  {
+   "name": "Greenpeace Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "greenpeace.ca",
+   "start": [
+    "https://www.greenpeace.ca/careers",
+    "https://greenpeace.ca/"
+   ]
+  },
+  {
+   "name": "Amnesty International Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "amnesty.ca",
+   "start": [
+    "https://www.amnesty.ca/careers",
+    "https://amnesty.ca/"
+   ]
+  },
+  {
+   "name": "Cuso International",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cusointernational.org",
+   "start": [
+    "https://www.cusointernational.org/careers",
+    "https://cusointernational.org/"
+   ]
+  },
+  {
+   "name": "WUSC",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "wusc.ca",
+   "start": [
+    "https://www.wusc.ca/careers",
+    "https://wusc.ca/"
+   ]
+  },
+  {
+   "name": "Right To Play",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "righttoplay.ca",
+   "start": [
+    "https://www.righttoplay.ca/careers",
+    "https://righttoplay.ca/"
+   ]
+  },
+  {
+   "name": "War Child Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "warchild.ca",
+   "start": [
+    "https://www.warchild.ca/careers",
+    "https://warchild.ca/"
+   ]
+  },
+  {
+   "name": "SOS Children's Villages Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "soschildrensvillages.ca",
+   "start": [
+    "https://www.soschildrensvillages.ca/careers",
+    "https://soschildrensvillages.ca/"
+   ]
+  },
+  {
+   "name": "Compassion Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "compassion.ca",
+   "start": [
+    "https://www.compassion.ca/careers",
+    "https://compassion.ca/"
+   ]
+  },
+  {
+   "name": "Samaritan's Purse Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "samaritanspurse.ca",
+   "start": [
+    "https://www.samaritanspurse.ca/careers",
+    "https://samaritanspurse.ca/"
+   ]
+  },
+  {
+   "name": "Canadian Foodgrains Bank",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "foodgrainsbank.ca",
+   "start": [
+    "https://www.foodgrainsbank.ca/careers",
+    "https://foodgrainsbank.ca/"
+   ]
+  },
+  {
+   "name": "Canadian Feed The Children",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "canadianfeedthechildren.ca",
+   "start": [
+    "https://www.canadianfeedthechildren.ca/careers",
+    "https://canadianfeedthechildren.ca/"
+   ]
+  },
+  {
+   "name": "Parkinson Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "parkinson.ca",
+   "start": [
+    "https://www.parkinson.ca/careers",
+    "https://parkinson.ca/"
+   ]
+  },
+  {
+   "name": "Crohn's and Colitis Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "crohnsandcolitis.ca",
+   "start": [
+    "https://www.crohnsandcolitis.ca/careers",
+    "https://crohnsandcolitis.ca/"
+   ]
+  },
+  {
+   "name": "Kidney Foundation of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "kidney.ca",
+   "start": [
+    "https://www.kidney.ca/careers",
+    "https://kidney.ca/"
+   ]
+  },
+  {
+   "name": "Lung Health Foundation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "lunghealth.ca",
+   "start": [
+    "https://www.lunghealth.ca/careers",
+    "https://lunghealth.ca/"
+   ]
+  },
+  {
+   "name": "Cystic Fibrosis Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cysticfibrosis.ca",
+   "start": [
+    "https://www.cysticfibrosis.ca/careers",
+    "https://cysticfibrosis.ca/"
+   ]
+  },
+  {
+   "name": "Muscular Dystrophy Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "muscle.ca",
+   "start": [
+    "https://www.muscle.ca/careers",
+    "https://muscle.ca/"
+   ]
+  },
+  {
+   "name": "ALS Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "als.ca",
+   "start": [
+    "https://www.als.ca/careers",
+    "https://als.ca/"
+   ]
+  },
+  {
+   "name": "Breakthrough T1D Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "breakthrought1d.ca",
+   "start": [
+    "https://www.breakthrought1d.ca/careers",
+    "https://breakthrought1d.ca/"
+   ]
+  },
+  {
+   "name": "Canadian Hearing Services",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "chs.ca",
+   "start": [
+    "https://www.chs.ca/careers",
+    "https://chs.ca/"
+   ]
+  },
+  {
+   "name": "Vision Loss Rehabilitation Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "visionlossrehab.ca",
+   "start": [
+    "https://www.visionlossrehab.ca/careers",
+    "https://visionlossrehab.ca/"
+   ]
+  },
+  {
+   "name": "Canadian Women's Foundation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "canadianwomen.org",
+   "start": [
+    "https://www.canadianwomen.org/careers",
+    "https://canadianwomen.org/"
+   ]
+  },
+  {
+   "name": "Community Foundations of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "communityfoundations.ca",
+   "start": [
+    "https://www.communityfoundations.ca/careers",
+    "https://communityfoundations.ca/"
+   ]
+  },
+  {
+   "name": "United for Literacy",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "unitedforliteracy.ca",
+   "start": [
+    "https://www.unitedforliteracy.ca/careers",
+    "https://unitedforliteracy.ca/"
+   ]
+  },
+  {
+   "name": "Pathways to Education",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "pathwaystoeducation.ca",
+   "start": [
+    "https://www.pathwaystoeducation.ca/careers",
+    "https://pathwaystoeducation.ca/"
+   ]
+  },
+  {
+   "name": "JA Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "jacanada.org",
+   "start": [
+    "https://www.jacanada.org/careers",
+    "https://jacanada.org/"
+   ]
+  },
+  {
+   "name": "Outward Bound Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "outwardbound.ca",
+   "start": [
+    "https://www.outwardbound.ca/careers",
+    "https://outwardbound.ca/"
+   ]
+  },
+  {
+   "name": "Katimavik",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "katimavik.org",
+   "start": [
+    "https://www.katimavik.org/careers",
+    "https://katimavik.org/"
+   ]
+  },
+  {
+   "name": "Tims Camps",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "timscamps.com",
+   "start": [
+    "https://www.timscamps.com/careers",
+    "https://timscamps.com/"
+   ]
+  },
+  {
+   "name": "Breakfast Club of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "breakfastclubcanada.org",
+   "start": [
+    "https://www.breakfastclubcanada.org/careers",
+    "https://breakfastclubcanada.org/"
+   ]
+  },
+  {
+   "name": "Egale Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "egale.ca",
+   "start": [
+    "https://www.egale.ca/careers",
+    "https://egale.ca/"
+   ]
+  },
+  {
+   "name": "Mental Health Commission of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "mentalhealthcommission.ca",
+   "start": [
+    "https://www.mentalhealthcommission.ca/careers",
+    "https://mentalhealthcommission.ca/"
+   ]
+  },
+  {
+   "name": "Mitacs",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "mitacs.ca",
+   "start": [
+    "https://www.mitacs.ca/careers",
+    "https://mitacs.ca/"
+   ]
+  },
+  {
+   "name": "MaRS Discovery District",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "marsdd.com",
+   "start": [
+    "https://www.marsdd.com/careers",
+    "https://marsdd.com/"
+   ]
+  },
+  {
+   "name": "Perimeter Institute",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "perimeterinstitute.ca",
+   "start": [
+    "https://www.perimeterinstitute.ca/careers",
+    "https://perimeterinstitute.ca/"
+   ]
+  },
+  {
+   "name": "CIFAR",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cifar.ca",
+   "start": [
+    "https://www.cifar.ca/careers",
+    "https://cifar.ca/"
+   ]
+  },
+  {
+   "name": "Vector Institute",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "vectorinstitute.ai",
+   "start": [
+    "https://www.vectorinstitute.ai/careers",
+    "https://vectorinstitute.ai/"
+   ]
+  },
+  {
+   "name": "ECO Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "eco.ca",
+   "start": [
+    "https://www.eco.ca/careers",
+    "https://eco.ca/"
+   ]
+  },
+  {
+   "name": "CSA Group",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "csagroup.org",
+   "start": [
+    "https://www.csagroup.org/careers",
+    "https://csagroup.org/"
+   ]
+  },
+  {
+   "name": "Engineers Without Borders Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "ewb.ca",
+   "start": [
+    "https://www.ewb.ca/careers",
+    "https://ewb.ca/"
+   ]
+  },
+  {
+   "name": "Kinsight",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kinsight.org",
+   "start": [
+    "https://www.kinsight.org/careers",
+    "https://kinsight.org/"
+   ]
+  },
+  {
+   "name": "The Kettle Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "thekettle.ca",
+   "start": [
+    "https://www.thekettle.ca/careers",
+    "https://thekettle.ca/"
+   ]
+  },
+  {
+   "name": "MPA Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "mpa-society.org",
+   "start": [
+    "https://www.mpa-society.org/careers",
+    "https://mpa-society.org/"
+   ]
+  },
+  {
+   "name": "Elizabeth Fry Society of Greater Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "elizabethfry.com",
+   "start": [
+    "https://www.elizabethfry.com/careers",
+    "https://elizabethfry.com/"
+   ]
+  },
+  {
+   "name": "Our Place Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ourplacesociety.com",
+   "start": [
+    "https://www.ourplacesociety.com/careers",
+    "https://ourplacesociety.com/"
+   ]
+  },
+  {
+   "name": "Victoria Cool Aid Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "coolaid.org",
+   "start": [
+    "https://www.coolaid.org/careers",
+    "https://coolaid.org/"
+   ]
+  },
+  {
+   "name": "Beacon Community Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "beaconcs.ca",
+   "start": [
+    "https://www.beaconcs.ca/careers",
+    "https://beaconcs.ca/"
+   ]
+  },
+  {
+   "name": "Greater Vancouver Food Bank",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "foodbank.bc.ca",
+   "start": [
+    "https://foodbank.bc.ca/careers",
+    "https://foodbank.bc.ca/"
+   ]
+  },
+  {
+   "name": "Canuck Place",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "canuckplace.org",
+   "start": [
+    "https://www.canuckplace.org/careers",
+    "https://canuckplace.org/"
+   ]
+  },
+  {
+   "name": "BC Children's Hospital Foundation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcchf.ca",
+   "start": [
+    "https://www.bcchf.ca/careers",
+    "https://bcchf.ca/"
+   ]
+  },
+  {
+   "name": "Vancouver Aquarium",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vanaqua.org",
+   "start": [
+    "https://www.vanaqua.org/careers",
+    "https://vanaqua.org/"
+   ]
+  },
+  {
+   "name": "Sources Community Resources",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "sourcesbc.ca",
+   "start": [
+    "https://www.sourcesbc.ca/careers",
+    "https://sourcesbc.ca/"
+   ]
+  },
+  {
+   "name": "Fraserside Community Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "fraserside.bc.ca",
+   "start": [
+    "https://fraserside.bc.ca/careers",
+    "https://fraserside.bc.ca/"
+   ]
+  },
+  {
+   "name": "Community Living Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "communitylivingsociety.ca",
+   "start": [
+    "https://www.communitylivingsociety.ca/careers",
+    "https://communitylivingsociety.ca/"
+   ]
+  },
+  {
+   "name": "Strive Living Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "striveliving.ca",
+   "start": [
+    "https://www.striveliving.ca/careers",
+    "https://striveliving.ca/"
+   ]
+  },
+  {
+   "name": "Connective",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "connective.ca",
+   "start": [
+    "https://www.connective.ca/careers",
+    "https://connective.ca/"
+   ]
+  },
+  {
+   "name": "ASK Wellness Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "askwellness.ca",
+   "start": [
+    "https://www.askwellness.ca/careers",
+    "https://askwellness.ca/"
+   ]
+  },
+  {
+   "name": "Interior Community Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "interiorcommunityservices.bc.ca",
+   "start": [
+    "https://interiorcommunityservices.bc.ca/careers",
+    "https://interiorcommunityservices.bc.ca/"
+   ]
+  },
+  {
+   "name": "Phoenix Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "phoenixsociety.com",
+   "start": [
+    "https://www.phoenixsociety.com/careers",
+    "https://phoenixsociety.com/"
+   ]
+  },
+  {
+   "name": "Baptist Housing",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "baptisthousing.org",
+   "start": [
+    "https://www.baptisthousing.org/careers",
+    "https://baptisthousing.org/"
+   ]
+  },
+  {
+   "name": "Vancouver Foundation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vancouverfoundation.ca",
+   "start": [
+    "https://www.vancouverfoundation.ca/careers",
+    "https://vancouverfoundation.ca/"
+   ]
+  },
+  {
+   "name": "YWCA Regina",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "ywcaregina.com",
+   "start": [
+    "https://www.ywcaregina.com/careers",
+    "https://ywcaregina.com/"
+   ]
+  },
+  {
+   "name": "YWCA Saskatoon",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "ywcasaskatoon.com",
+   "start": [
+    "https://www.ywcasaskatoon.com/careers",
+    "https://ywcasaskatoon.com/"
+   ]
+  },
+  {
+   "name": "Cosmopolitan Industries",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "cosmoindustries.com",
+   "start": [
+    "https://www.cosmoindustries.com/careers",
+    "https://cosmoindustries.com/"
+   ]
+  },
+  {
+   "name": "Creative Options Regina",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "creativeoptionsregina.ca",
+   "start": [
+    "https://www.creativeoptionsregina.ca/careers",
+    "https://creativeoptionsregina.ca/"
+   ]
+  },
+  {
+   "name": "SARCAN Recycling",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "sarcan.ca",
+   "start": [
+    "https://www.sarcan.ca/careers",
+    "https://sarcan.ca/"
+   ]
+  },
+  {
+   "name": "Ranch Ehrlo Society",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "ranchehrlo.ca",
+   "start": [
+    "https://www.ranchehrlo.ca/careers",
+    "https://ranchehrlo.ca/"
+   ]
+  },
+  {
+   "name": "Regina Food Bank",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "reginafoodbank.ca",
+   "start": [
+    "https://www.reginafoodbank.ca/careers",
+    "https://reginafoodbank.ca/"
+   ]
+  },
+  {
+   "name": "Saskatoon Food Bank",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "saskatoonfoodbank.org",
+   "start": [
+    "https://www.saskatoonfoodbank.org/careers",
+    "https://saskatoonfoodbank.org/"
+   ]
+  },
+  {
+   "name": "St.Amant",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "stamant.ca",
+   "start": [
+    "https://www.stamant.ca/careers",
+    "https://stamant.ca/"
+   ]
+  },
+  {
+   "name": "Ma Mawi Wi Chi Itata Centre",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "mamawi.com",
+   "start": [
+    "https://www.mamawi.com/careers",
+    "https://mamawi.com/"
+   ]
+  },
+  {
+   "name": "Klinic Community Health",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "klinic.mb.ca",
+   "start": [
+    "https://klinic.mb.ca/careers",
+    "https://klinic.mb.ca/"
+   ]
+  },
+  {
+   "name": "YMCA-YWCA of Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ymcaywca.mb.ca",
+   "start": [
+    "https://ymcaywca.mb.ca/careers",
+    "https://ymcaywca.mb.ca/"
+   ]
+  },
+  {
+   "name": "United Way Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "unitedwaywinnipeg.ca",
+   "start": [
+    "https://www.unitedwaywinnipeg.ca/careers",
+    "https://unitedwaywinnipeg.ca/"
+   ]
+  },
+  {
+   "name": "Assiniboine Park Conservancy",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "assiniboinepark.ca",
+   "start": [
+    "https://www.assiniboinepark.ca/careers",
+    "https://assiniboinepark.ca/"
+   ]
+  },
+  {
+   "name": "Manitoba Possible",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "manitobapossible.ca",
+   "start": [
+    "https://www.manitobapossible.ca/careers",
+    "https://manitobapossible.ca/"
+   ]
+  },
+  {
+   "name": "Main Street Project",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "mainstreetproject.ca",
+   "start": [
+    "https://www.mainstreetproject.ca/careers",
+    "https://mainstreetproject.ca/"
+   ]
+  },
+  {
+   "name": "Harvest Manitoba",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "harvestmanitoba.ca",
+   "start": [
+    "https://www.harvestmanitoba.ca/careers",
+    "https://harvestmanitoba.ca/"
+   ]
+  },
+  {
+   "name": "Winnipeg Humane Society",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "winnipeghumanesociety.ca",
+   "start": [
+    "https://www.winnipeghumanesociety.ca/careers",
+    "https://winnipeghumanesociety.ca/"
+   ]
+  },
+  {
+   "name": "Opportunities for Employment",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ofe.ca",
+   "start": [
+    "https://www.ofe.ca/careers",
+    "https://ofe.ca/"
+   ]
+  },
+  {
+   "name": "Karis Disability Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "karis.org",
+   "start": [
+    "https://www.karis.org/careers",
+    "https://karis.org/"
+   ]
+  },
+  {
+   "name": "Surrey Place",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "surreyplace.ca",
+   "start": [
+    "https://www.surreyplace.ca/careers",
+    "https://surreyplace.ca/"
+   ]
+  },
+  {
+   "name": "Homes First Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "homesfirst.on.ca",
+   "start": [
+    "https://homesfirst.on.ca/careers",
+    "https://homesfirst.on.ca/"
+   ]
+  },
+  {
+   "name": "Eva's Initiatives",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "evas.ca",
+   "start": [
+    "https://www.evas.ca/careers",
+    "https://evas.ca/"
+   ]
+  },
+  {
+   "name": "The Stop Community Food Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "thestop.org",
+   "start": [
+    "https://www.thestop.org/careers",
+    "https://thestop.org/"
+   ]
+  },
+  {
+   "name": "FoodShare Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "foodshare.net",
+   "start": [
+    "https://www.foodshare.net/careers",
+    "https://foodshare.net/"
+   ]
+  },
+  {
+   "name": "Children's Aid Society of Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "torontocas.ca",
+   "start": [
+    "https://www.torontocas.ca/careers",
+    "https://torontocas.ca/"
+   ]
+  },
+  {
+   "name": "Native Child and Family Services of Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "nativechild.org",
+   "start": [
+    "https://www.nativechild.org/careers",
+    "https://nativechild.org/"
+   ]
+  },
+  {
+   "name": "Peel Children's Aid Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "peelcas.org",
+   "start": [
+    "https://www.peelcas.org/careers",
+    "https://peelcas.org/"
+   ]
+  },
+  {
+   "name": "Family Service Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "familyservicetoronto.org",
+   "start": [
+    "https://www.familyservicetoronto.org/careers",
+    "https://familyservicetoronto.org/"
+   ]
+  },
+  {
+   "name": "Skylark Children, Youth and Families",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "skylarkyouth.org",
+   "start": [
+    "https://www.skylarkyouth.org/careers",
+    "https://skylarkyouth.org/"
+   ]
+  },
+  {
+   "name": "SickKids Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sickkidsfoundation.com",
+   "start": [
+    "https://www.sickkidsfoundation.com/careers",
+    "https://sickkidsfoundation.com/"
+   ]
+  },
+  {
+   "name": "Princess Margaret Cancer Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "thepmcf.ca",
+   "start": [
+    "https://www.thepmcf.ca/careers",
+    "https://thepmcf.ca/"
+   ]
+  },
+  {
+   "name": "The 519",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "the519.org",
+   "start": [
+    "https://www.the519.org/careers",
+    "https://the519.org/"
+   ]
+  },
+  {
+   "name": "Ottawa Food Bank",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ottawafoodbank.ca",
+   "start": [
+    "https://www.ottawafoodbank.ca/careers",
+    "https://ottawafoodbank.ca/"
+   ]
+  },
+  {
+   "name": "Ottawa Humane Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ottawahumane.ca",
+   "start": [
+    "https://www.ottawahumane.ca/careers",
+    "https://ottawahumane.ca/"
+   ]
+  },
+  {
+   "name": "Youth Services Bureau of Ottawa",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ysb.ca",
+   "start": [
+    "https://www.ysb.ca/careers",
+    "https://ysb.ca/"
+   ]
+  },
+  {
+   "name": "John Howard Society of Ottawa",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ottawa.johnhoward.ca",
+   "start": [
+    "https://ottawa.johnhoward.ca/careers",
+    "https://ottawa.johnhoward.ca/"
+   ]
+  },
+  {
+   "name": "Ottawa Salus",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "salusottawa.org",
+   "start": [
+    "https://www.salusottawa.org/careers",
+    "https://salusottawa.org/"
+   ]
+  },
+  {
+   "name": "Carefor Health and Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "carefor.ca",
+   "start": [
+    "https://www.carefor.ca/careers",
+    "https://carefor.ca/"
+   ]
+  },
+  {
+   "name": "Circle of Care",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "circleofcare.com",
+   "start": [
+    "https://www.circleofcare.com/careers",
+    "https://circleofcare.com/"
+   ]
+  },
+  {
+   "name": "Acclaim Health",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "acclaimhealth.ca",
+   "start": [
+    "https://www.acclaimhealth.ca/careers",
+    "https://acclaimhealth.ca/"
+   ]
+  },
+  {
+   "name": "Lumenus Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "lumenus.ca",
+   "start": [
+    "https://www.lumenus.ca/careers",
+    "https://lumenus.ca/"
+   ]
+  },
+  {
+   "name": "Royal Botanical Gardens",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "rbg.ca",
+   "start": [
+    "https://www.rbg.ca/careers",
+    "https://rbg.ca/"
+   ]
+  },
+  {
+   "name": "Shaw Festival",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "shawfest.com",
+   "start": [
+    "https://www.shawfest.com/careers",
+    "https://shawfest.com/"
+   ]
+  },
+  {
+   "name": "Stratford Festival",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stratfordfestival.ca",
+   "start": [
+    "https://www.stratfordfestival.ca/careers",
+    "https://stratfordfestival.ca/"
+   ]
+  },
+  {
+   "name": "Canadian Opera Company",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "coc.ca",
+   "start": [
+    "https://www.coc.ca/careers",
+    "https://coc.ca/"
+   ]
+  },
+  {
+   "name": "National Ballet of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "national.ballet.ca",
+   "start": [
+    "https://national.ballet.ca/careers",
+    "https://national.ballet.ca/"
+   ]
+  },
+  {
+   "name": "TIFF",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tiff.net",
+   "start": [
+    "https://www.tiff.net/careers",
+    "https://tiff.net/"
+   ]
+  },
+  {
+   "name": "Harbourfront Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "harbourfrontcentre.com",
+   "start": [
+    "https://www.harbourfrontcentre.com/careers",
+    "https://harbourfrontcentre.com/"
+   ]
+  },
+  {
+   "name": "Evergreen",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "evergreen.ca",
+   "start": [
+    "https://www.evergreen.ca/careers",
+    "https://evergreen.ca/"
+   ]
+  },
+  {
+   "name": "Feed Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "feedontario.ca",
+   "start": [
+    "https://www.feedontario.ca/careers",
+    "https://feedontario.ca/"
+   ]
+  },
+  {
+   "name": "House of Friendship",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "houseoffriendship.org",
+   "start": [
+    "https://www.houseoffriendship.org/careers",
+    "https://houseoffriendship.org/"
+   ]
+  },
+  {
+   "name": "Mission Services of Hamilton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mission-services.com",
+   "start": [
+    "https://www.mission-services.com/careers",
+    "https://mission-services.com/"
+   ]
+  },
+  {
+   "name": "Thresholds Homes and Supports",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "thresholdshomes.org",
+   "start": [
+    "https://www.thresholdshomes.org/careers",
+    "https://thresholdshomes.org/"
+   ]
+  },
+  {
+   "name": "Wesley Urban Ministries",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wesley.ca",
+   "start": [
+    "https://www.wesley.ca/careers",
+    "https://wesley.ca/"
+   ]
+  },
+  {
+   "name": "Indwell",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "indwell.ca",
+   "start": [
+    "https://www.indwell.ca/careers",
+    "https://indwell.ca/"
+   ]
+  },
+  {
+   "name": "CMHA York Region",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cmha-yr.on.ca",
+   "start": [
+    "https://cmha-yr.on.ca/careers",
+    "https://cmha-yr.on.ca/"
+   ]
+  },
+  {
+   "name": "CMHA Thames Valley",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cmhatv.ca",
+   "start": [
+    "https://www.cmhatv.ca/careers",
+    "https://cmhatv.ca/"
+   ]
+  },
+  {
+   "name": "CMHA Waterloo Wellington",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cmhaww.ca",
+   "start": [
+    "https://www.cmhaww.ca/careers",
+    "https://cmhaww.ca/"
+   ]
+  },
+  {
+   "name": "Moisson Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "moissonmontreal.org",
+   "start": [
+    "https://www.moissonmontreal.org/careers",
+    "https://moissonmontreal.org/"
+   ]
+  },
+  {
+   "name": "Welcome Hall Mission",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "missionbonaccueil.com",
+   "start": [
+    "https://www.missionbonaccueil.com/careers",
+    "https://missionbonaccueil.com/"
+   ]
+  },
+  {
+   "name": "Maison du Père",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "maisondupere.org",
+   "start": [
+    "https://www.maisondupere.org/careers",
+    "https://maisondupere.org/"
+   ]
+  },
+  {
+   "name": "SPCA de Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "spca.com",
+   "start": [
+    "https://www.spca.com/careers",
+    "https://spca.com/"
+   ]
+  },
+  {
+   "name": "Équiterre",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "equiterre.org",
+   "start": [
+    "https://www.equiterre.org/careers",
+    "https://equiterre.org/"
+   ]
+  },
+  {
+   "name": "Oxfam-Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "oxfam.qc.ca",
+   "start": [
+    "https://oxfam.qc.ca/careers",
+    "https://oxfam.qc.ca/"
+   ]
+  },
+  {
+   "name": "Dans la rue",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "danslarue.org",
+   "start": [
+    "https://www.danslarue.org/careers",
+    "https://danslarue.org/"
+   ]
+  },
+  {
+   "name": "Renaissance",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "renaissancequebec.ca",
+   "start": [
+    "https://www.renaissancequebec.ca/careers",
+    "https://renaissancequebec.ca/"
+   ]
+  },
+  {
+   "name": "Portage",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "portage.ca",
+   "start": [
+    "https://www.portage.ca/careers",
+    "https://portage.ca/"
+   ]
+  },
+  {
+   "name": "Les Petits Frères",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "petitsfreres.ca",
+   "start": [
+    "https://www.petitsfreres.ca/careers",
+    "https://petitsfreres.ca/"
+   ]
+  },
+  {
+   "name": "Phoenix Youth Programs",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "phoenixyouth.ca",
+   "start": [
+    "https://www.phoenixyouth.ca/careers",
+    "https://phoenixyouth.ca/"
+   ]
+  },
+  {
+   "name": "Shelter Nova Scotia",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "shelternovascotia.com",
+   "start": [
+    "https://www.shelternovascotia.com/careers",
+    "https://shelternovascotia.com/"
+   ]
+  },
+  {
+   "name": "Feed Nova Scotia",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "feednovascotia.ca",
+   "start": [
+    "https://www.feednovascotia.ca/careers",
+    "https://feednovascotia.ca/"
+   ]
+  },
+  {
+   "name": "Nova Scotia SPCA",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "novascotiaspca.ca",
+   "start": [
+    "https://www.novascotiaspca.ca/careers",
+    "https://novascotiaspca.ca/"
+   ]
+  },
+  {
+   "name": "YWCA Halifax",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "ywcahalifax.com",
+   "start": [
+    "https://www.ywcahalifax.com/careers",
+    "https://ywcahalifax.com/"
+   ]
+  },
+  {
+   "name": "ISANS",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "isans.ca",
+   "start": [
+    "https://www.isans.ca/careers",
+    "https://isans.ca/"
+   ]
+  },
+  {
+   "name": "Northwood",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "northwood.ca",
+   "start": [
+    "https://www.northwood.ca/careers",
+    "https://northwood.ca/"
+   ]
+  },
+  {
+   "name": "YMCA of Greater Saint John",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "saintjohny.com",
+   "start": [
+    "https://www.saintjohny.com/careers",
+    "https://saintjohny.com/"
+   ]
+  },
+  {
+   "name": "MAGMA",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "magma-amgm.org",
+   "start": [
+    "https://www.magma-amgm.org/careers",
+    "https://magma-amgm.org/"
+   ]
+  },
+  {
+   "name": "Stella's Circle",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "stellascircle.ca",
+   "start": [
+    "https://www.stellascircle.ca/careers",
+    "https://stellascircle.ca/"
+   ]
+  },
+  {
+   "name": "Choices for Youth",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "choicesforyouth.ca",
+   "start": [
+    "https://www.choicesforyouth.ca/careers",
+    "https://choicesforyouth.ca/"
+   ]
+  },
+  {
+   "name": "Association for New Canadians",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "ancnl.ca",
+   "start": [
+    "https://www.ancnl.ca/careers",
+    "https://ancnl.ca/"
+   ]
+  },
+  {
+   "name": "YWCA NWT",
+   "kind": "nonprofit",
+   "province": "NT",
+   "domain": "ywcanwt.ca",
+   "start": [
+    "https://www.ywcanwt.ca/careers",
+    "https://ywcanwt.ca/"
+   ]
+  }
+ ]
+}

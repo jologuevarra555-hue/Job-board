@@ -198,6 +198,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "closed'. Saved postings were kept unchanged.")
     if total and len(rows) < total * 0.95:
         complete = False
+    # Optional "skip_locations": a pattern for places outside Canada, for a small employer whose board has no Country box
+    if source.get("skip_locations"):
+        rows = [r for r in rows if not re.search(source["skip_locations"], r["location"] or "", re.I)]
 
     # Workday's shared servers can refuse an employer for an hour once asked too often. Waiting out every refusal made
     # one employer take an hour (2026-12-15), so after a few refusals in a row, or after SOURCE_BUDGET, the remaining

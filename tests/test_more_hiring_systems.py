@@ -99,6 +99,13 @@ class Jobvite(unittest.TestCase):
         self.assertEqual(saved["aaa1"]["structured"]["closing_date"], "2027-01-15")
         self.assertIn("Edmonton, Alberta", saved["ccc3"]["structured"]["location"])
 
+    def test_a_job_number_is_not_a_place(self):
+        row = '<tr><td><a href="/epcor/job/{}">{}</a></td>{}</tr>'
+        html = ('<table class="jv-job-list">' + row.format("aaa1", "Nurse", "<td>ReqID: 45618</td>")
+                + row.format("aaa2", "Cook", "<td>ReqID: 45619</td><td>Trenton, Ontario</td>")
+                + row.format("aaa3", "Clerk", "<td>Sarnia, Ontario</td>") + "</table>")
+        self.assertEqual([r["location"] for r in jobvite.parse_list(html, self.SRC)], [None, "Trenton, Ontario", "Sarnia, Ontario"])
+
     def test_where(self):
         self.assertEqual(jobvite.where("Regina, Saskatchewan"), "canada")
         self.assertEqual(jobvite.where("Edmonton, AB"), "canada")
@@ -189,6 +196,26 @@ class AdpWorkforceNow(unittest.TestCase):
         self.assertEqual(saved["2"]["structured"]["salary_text"], "$40.00 to $50.00 an hour")
         self.assertTrue(all(u.startswith("https://workforcenow.adp.com/mascsr/default/careercenter/public/")
                             for u in asked))
+
+    def test_skipped_titles_are_never_read(self):
+        p0 = json.dumps({"jobRequisitions": [self.req("92_1", "Support Home Contractor - North"), self.req("92_2", "Cook")],
+                         "meta": {"totalNumber": 2}})
+        pages = {"job-requisitions/92_2?": json.dumps({**self.req("92_2", "Cook"), "requisitionDescription": "<p>Cook.</p>"}),
+                 "$skip=0": p0}
+        r, saved, asked = run(adp_wfn, {**self.SRC, "skip_titles": "support home contractor"}, pages)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(set(saved), {"2"})
+        self.assertNotIn("The list showed", r.message)                 # the list was read whole
+        self.assertFalse([u for u in asked if "92_1?" in u])
+
+    def test_an_employer_that_posts_in_french_only(self):
+        p0 = json.dumps({"jobRequisitions": [self.req("92_1", "Commis")], "meta": {"totalNumber": 1}})
+        pages = {"job-requisitions/92_1?": json.dumps({**self.req("92_1", "Commis"), "requisitionDescription": "<p>Trier.</p>"}),
+                 "$skip=0": p0}
+        r, saved, asked = run(adp_wfn, {**self.SRC, "lang": "fr_CA"}, pages)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertTrue(all("lang=fr_CA&locale=fr_CA" in u for u in asked))
+        self.assertTrue(saved["1"]["posting_url"].endswith("&lang=fr_CA"))
 
 
 if __name__ == "__main__":
