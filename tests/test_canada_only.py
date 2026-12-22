@@ -106,6 +106,12 @@ class CanadaOnly(unittest.TestCase):
         r = sf_rmk.fetch_source(dict(self.src, canadian_addresses=True), self.tmp, fetch_fn=got, robots_fn=lambda u: True, sleep=lambda s: None)
         self.assertEqual((r.status, len(asked)), ("no_postings_found", 1))
 
+    def test_a_jobs_number_under_its_label_in_any_language(self):             # CNH (six languages), Bausch Health
+        for line in ("Job Requisition ID:\n5626", "Identifiant de la demande:\n5626", "Anf.-Kennung: 5626", "ID de la demande: 5626"):
+            self.assertEqual(sf_rmk.REQUISITION.search(f"Test Engineer I\n{line}\nCalgary - Alberta - Canada")[1], "5626", line)
+        for line in ("Shift: 5626", "Compensation:\n35.29", "ID: about 5626", "Postal code: 12345"):
+            self.assertIsNone(sf_rmk.REQUISITION.search(f"Test Engineer I\n{line}\n"), line)
+
     def test_places(self):
         self.assertEqual(sf_rmk.canadian_places("Trail, BC, Canada"), "Trail, BC")
         self.assertEqual(sf_rmk.canadian_places("Reno, NV, USA, 89501 | Delta, BC, CAN, V4G 1B6"), "Delta, BC")

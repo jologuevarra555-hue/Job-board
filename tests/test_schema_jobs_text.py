@@ -23,6 +23,14 @@ class SchemaJobsText(unittest.TestCase):
         self.assertEqual((full["title"], full["location"]), ("Manager, External Relations", "Lethbridge, Alberta"))
         self.assertIsNone(full["salary_text"])                      # the data names a currency but no amount
 
+    def test_only_the_rows_that_name_canada(self):                # Uline: every job in North America on one page
+        row = '<li><a href="/JobDetails?culture=en&jobid=R{0}&jobtitle=Driver"><span class="jobLocation">{1}</span></a></li>'
+        page = "<ul>" + row.format(1, "Milton, Ontario, Canada") + row.format(2, "Ontario, California") + "</ul>"
+        got = Fetched("https://www.uline.jobs/x", "https://www.uline.jobs/x", 200, "text/html", page.encode(), "s", "2026-12-22T00:00:00+00:00")
+        src = {"url": "https://www.uline.jobs/x", "job_path": "/JobDetails", "list_selector": 'li:has(.jobLocation:-soup-contains(", Canada"))'}
+        rows, _ = schema_jobs.list_jobs(src, lambda u, **k: got, lambda u: True)
+        self.assertEqual(rows, [("https://www.uline.jobs/JobDetails?culture=en&jobid=R1&jobtitle=Driver", None)])
+
     def test_a_selector_that_finds_nothing_keeps_the_job_data(self):
         self.assertEqual(schema_jobs.parse_job_page(JOB, ".gone")["text"], schema_jobs.parse_job_page(JOB)["text"])
 

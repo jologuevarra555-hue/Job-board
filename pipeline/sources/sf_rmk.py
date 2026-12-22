@@ -37,6 +37,9 @@ from .listed_jobs import ParseError
 JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})(?:-[a-z]{2}_[A-Z]{2})?/?$")
 CA_CODE = {"AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"}      # none is a US state
 US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Student-NC-27806/606580217/
+# a job's number under its label in any language, at the top of the page: CNH lists each job in six languages ("Identifiant de la
+# demande: 5626", "Anf.-Kennung: 5626"), Bausch Health in two
+REQUISITION = re.compile(r"(?mi)^[^\n:]{0,30}(?:\bID\b|ident|kennung|requisi|demande|solicitud|requisição)[^\n:]{0,30}:\s*(\d{3,8})\s*$")
 # the end of a job's address when it is in Canada: "...-AB/1367232055/", "...-CAN-M5X-1E3/1380146555/", "...-Brit-V6C-2B5/608441517/"
 CANADIAN_ADDRESS = re.compile(r"-(?:(?:AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT|CAN)(?:-[A-Z]\d[A-Z][- ]?\d[A-Z]\d)?|[A-Z]\d[A-Z][- ]?\d[A-Z]\d)/\d+/?$")
 # the first letter of a Canadian postal code; X is both the Northwest Territories and Nunavut, so it says nothing here
@@ -339,7 +342,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             job["posted_date"] = start
         if end and not job["closing_date"]:
             job["closing_date"], job["closing_date_text"] = end, written
-        requisition = _fact(facts, "Req Id", "Requisition ID", "ID de dem\\.", "ID de la réquisition")
+        requisition = _fact(facts, "Req Id", "Requisition ID", "ID de dem\\.", "ID de la réquisition") or \
+            (m.group(1) if (m := REQUISITION.search(facts[:800])) else None)
         if requisition:
             job["requisition"], job["language"] = requisition, (soup.html.get("lang") or "")[:2].lower() if soup.html else ""
         return job

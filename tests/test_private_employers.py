@@ -173,8 +173,9 @@ class GreenhouseWorldwide(unittest.TestCase):
         self.assertEqual(self.titles(places, canada_only=False), places)
 
     def test_towns_abroad_without_their_country(self):             # Achievers: "Chennai"; PlayStation: "Japan, Tokyo"
-        places = ["Toronto", "Remote or Mississauga", "San Francisco, CA • Toronto, ON", "Chennai", "Japan, Tokyo", "San Francisco, CA • New York, NY", None]
-        self.assertEqual(self.titles(places, canadian_places_only=True), places[:3])
+        places = ["Toronto", "Remote or Mississauga", "San Francisco, CA • Toronto, ON", "London, Ontario", "Chennai", "Japan, Tokyo", "San Francisco, CA • New York, NY",
+                  "Paris", "Sydney; Warsaw", None]
+        self.assertEqual(self.titles(places, canadian_places_only=True), places[:4])
 
     def test_the_safety_limit_counts_the_whole_list(self):
         jobs = [{"id": n, "title": "x", "absolute_url": f"https://job-boards.greenhouse.io/geotab/jobs/{n}", "content": "text",

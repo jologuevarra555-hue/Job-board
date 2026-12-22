@@ -103,5 +103,16 @@ without a note waits for its trial.
   Wesco, Grainger, EMCO, Univar, PowerCo, JPMorgan Chase.
 - **Third list, address in the list was wrong or gone (HTTP 404), to look up again:** Evraz, Hyundai, Orano, Nissan, Toromont, John Deere, SMS Equipment,
   Hilti, CCL, Capital One, Blakes, Philips, VCA, Spin Master, Rothmans, Corteva, M&M Food Market (it led to another company's site).
+- **Worldwide lists where a bare city is not enough:** Asana (its "Paris", "Warsaw" and "Sydney" are the cities abroad, and also towns in Canada). Such names alone no longer
+  count as Canada for `canadian_places_only` (`SHARED` in `pipeline/abroad.py`).
+- **Third list, no reader for the page (drawn by a script, or no sign of a hiring system):** Datadog, Lyft, Affirm, MongoDB, Elastic, Rockstar, Behaviour, Coveo, Descartes, DXC,
+  Laurentian Bank, Syngenta, Cirque du Soleil. Equifax and Dropbox (Happydance) and Michelin list the world without naming the place in the address.
+- **Fourth list, UKG only (its robots.txt forbids the list):** Groupe Robert, Park Lawn, Winpak, Schlegel Villages, Mazda, Nature's Path, Compass Minerals. **iCIMS:** Torys.
+- **Fourth list, refused (HTTP 403 or 429, robots.txt, or no secure connection; 2026-12-22):** Birks, Rivian, Dentons, Velan, Burnbrae, AutoCanada, Mitel, TTEC, Golf Town, SoftMoc,
+  Associated Engineering, New Gold, Saint-Gobain, Louis Dreyfus, Stikeman Elliott, Gildan, Athabasca Oil, Visions, Gartner, Flex-N-Gate, Lee Valley.
+- **Fourth list, address wrong or gone (HTTP 404), to look up again:** Domino's, Kia, Peyto, BMW, Constellation Software, Franklin Templeton.
+- **Fourth list, careers page without a known hiring system (sample pages: `discover/dump_private8.txt`):** Vanguard, Couche-Tard (Circle K), Lindt, The Keg, Flight Centre, Ipsos, EQ3,
+  Baker Tilly, Baytex, Novelis, Pan American Silver, Memory Express, CIMA+, JELD-WEN, Dapper Labs, Subaru; not sampled yet: Home Trust, Trican, Dilawri, ecobee, Benjamin Moore,
+  Wonderbrands, Birchcliff, Chapman's, Champion Iron, Zoom, Medline, HubSpot, Browns Shoes, White Spot, BBA, Norda Stelo, Sollio, Bee-Clean, Leclerc, La Vie en Rose, St-Hubert.
 - **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry
   (sample pages: `discover/dump_private.txt`).

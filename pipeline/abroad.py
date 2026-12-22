@@ -61,9 +61,18 @@ def abroad(location) -> bool:
     return bool(verdicts) and all(v is True for v in verdicts)
 
 
+# also towns in Canada, but alone on a worldwide employer's list they are the cities abroad (Asana: "Paris", "Warsaw", "Sydney")
+SHARED = {key(c) for c in """London Paris Warsaw Sydney Cambridge Manchester Birmingham Melbourne Perth Brisbane Adelaide Wellington Brussels
+Zurich Milan Lisbon Athens Cairo Delhi Moscow Stockholm Copenhagen Glasgow Belfast Cardiff Bristol Leeds Liverpool Oxford Reading Newcastle
+Cork Limerick Leipzig Dresden Bordeaux Nantes Strasbourg Boston Dallas Houston Austin Denver Atlanta Miami Nashville Cleveland Raleigh Durham
+Washington Baltimore Lexington Louisville Lincoln Albany Hartford Odessa Florence Verona Turin Palermo""".split()}
+
+
 def names_canada(location) -> bool:
-    """Whether at least one place is Canadian by its own words: "Toronto", "Remote or Mississauga", "Canada; United States"."""
-    return any(_one(p) is False for p in re.split(r"[;\n•]|\s\|\s|\bor\b", location or "") if p.strip())
+    """Whether at least one place is Canadian by its own words: "Toronto", "Remote or Mississauga", "Canada; United States",
+    "London, Ontario"; not "London" alone."""
+    places = [p.strip() for p in re.split(r"[;\n•]|\s\|\s|\bor\b", location or "") if p.strip()]
+    return any(_one(p) is False and key(p) not in SHARED for p in places)
 
 
 def places_here(location):

@@ -18,6 +18,8 @@ parts of the job page that hold the posting, for a site whose JobPosting data ha
 That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is.
 "max_pages_per_run": at most this many job pages per run, new jobs first (Interior Health lists over 1,300);
 "job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
+"list_selector" (CSS; without a sitemap): only links in these parts of the list page, such as the rows that name Canada for an
+employer that also hires abroad (Uline: 'li:has(.jobLocation:-soup-contains(", Canada"))');
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
 Loblaw, whose data has neither the pay nor the store: "salary_pattern" (regular expression: its groups are the pay, looked
 for in the posting's own text) and "department_selector" (CSS: the logo or the words that name the store; "department_names"
@@ -263,7 +265,10 @@ def list_jobs(source, fetch_fn, robots_fn):
     if not robots_fn(base):
         raise FetchError(f"robots.txt does not allow fetching {base}")
     page = fetch_fn(base, expect="html")
-    links = job_links(page.body.decode("utf-8", errors="replace"), page.final_url or base, job_path)
+    html = page.body.decode("utf-8", errors="replace")
+    if source.get("list_selector"):
+        html = "".join(x.decode(formatter=None) for x in BeautifulSoup(html, "html.parser").select(source["list_selector"]))
+    links = job_links(html, page.final_url or base, job_path)
     if source.get("job_pattern"):
         links = [u for u in links if re.search(source["job_pattern"], u, re.I)]
     return [(u, None) for u in links], page.body
