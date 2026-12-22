@@ -54,6 +54,34 @@ class FindSites(unittest.TestCase):
         self.assertEqual(r["platforms"][0]["platform"], "workday")
         self.assertEqual(r["links"], ["https://x.wd3.myworkdayjobs.com/en-US/Site"])
 
+    def test_a_chat_can_keep_its_own_list(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, towns in (("candidates", ["Shared"]), ("candidates_towns", ["Aville", "Beeville"])):
+                (Path(tmp) / f"{name}.json").write_text(json.dumps(
+                    {"candidates": [{"name": t, "domain": t.lower() + ".ca"} for t in towns]}))
+            seen = []
+            odd = {"platforms": [], "status": "not_found", "careers_url": None}
+            with mock.patch.object(fs, "find_one", lambda c: seen.append(c["name"]) or {**c, **odd}), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                for only in ([], ["--only", "list:towns"], ["--only", "list:towns", "beeville.ca"]):
+                    fs.main([f"{tmp}/candidates.json", f"{tmp}/found.json", *only])
+                    seen.append("|")
+        self.assertEqual(sorted("".join(seen).split("|")[1].split("ville")), ["", "A", "Bee"])
+        self.assertEqual((seen[0], seen[-2:]), ("Shared", ["Beeville", "|"]))
+
+    def test_no_employer_is_on_two_lists(self):
+        import json
+        seen = {}
+        for f in sorted((Path(__file__).resolve().parent.parent / "discover").glob("candidates*.json")):
+            for c in json.loads(f.read_text(encoding="utf-8"))["candidates"]:
+                first = seen.setdefault(c["domain"], f.name)
+                self.assertEqual(first, f.name, f"{c['name']} is on two lists: keep it on one")
+
     def test_one_odd_page_does_not_stop_the_others(self):
         import contextlib
         import io
