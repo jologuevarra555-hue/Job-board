@@ -6,7 +6,10 @@ with no page of its own per job. One reader for all of them; what differs is sai
 
  * "job_selector" (CSS): the block that holds one job, its title and its text.
  * "title_selector" (CSS, default: the block's first heading): the title inside that block.
+ * "title_before" (CSS): the element just before the block that holds the title, when the title stands outside the block (the
+   towns' "Govstack" sites: p.tab, then div.info, for each job).
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
+ * "title_prefix": a pattern for what stands before the title in every posting ("FMTDAD – ").
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
 A job's address is the page's address and its title ("https://example.org/careers/#cook"), so a job keeps its record from
 one run to the next; visitors open the page itself. A block that is too short to be a posting is not a job. When no block at
@@ -41,8 +44,13 @@ def parse_page(html: str, url: str, source) -> list:
     rows, used = [], {}
     blocks = soup.select(source["job_selector"])
     for block in blocks:
-        head = block.select_one(source.get("title_selector") or "h1, h2, h3, h4, h5, h6, summary")
+        if source.get("title_before"):
+            head = next((x for x in block.find_previous_siblings() if x.css.match(source["title_before"])), None)
+        else:
+            head = block.select_one(source.get("title_selector") or "h1, h2, h3, h4, h5, h6, summary")
         title = _text(head)
+        if source.get("title_prefix"):
+            title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
         if not title:
             continue
         links = [(urljoin(url, a["href"]), _text(a)) for a in block.find_all("a", href=True)]
