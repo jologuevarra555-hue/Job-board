@@ -79,7 +79,8 @@ def _job_data(html: str):
     return None
 
 
-def parse_job_page(html: str) -> dict:
+def parse_job_page(html: str, canada_only: bool = False) -> dict:
+    """The job's fields. canada_only: a job without a place in Canada raises Elsewhere, and places abroad are not named."""
     job = _job_data(html)
     if not isinstance(job, dict) or not job.get("jobPostingId") or not _clean(job.get("jobTitle")):
         raise ParseError("no job data (__NEXT_DATA__ 'jobs') in the page: the site layout may have changed")
@@ -87,7 +88,10 @@ def parse_job_page(html: str) -> dict:
     text = "\n".join(t for t in (html_to_text(content.get(k) or "") for k in
                                  ("jobDescriptionHeader", "jobDescription", "jobDescriptionFooter")) if t)
     places = []
-    for loc in job.get("postingLocations") or []:
+    here = [x for x in job.get("postingLocations") or [] if not canada_only or x.get("isoCountryCode") in ("CA", None, "")]
+    if canada_only and job.get("postingLocations") and not here:
+        raise listed_jobs.Elsewhere(sorted({str(x.get("isoCountryCode")) for x in job["postingLocations"]}))
+    for loc in here:
         place = ", ".join(x for x in (loc.get("cityName"), loc.get("stateCode")) if x) or loc.get("formattedAddress")
         if place and place not in places:
             places.append(place)
@@ -130,7 +134,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("parse_failed", f"{len(rows)} jobs listed, more than the safety limit. Nothing was changed.")
 
     def read(row):
-        return parse_job_page(get(row["url"], expect="html").body.decode("utf-8", errors="replace"))
+        return parse_job_page(get(row["url"], expect="html").body.decode("utf-8", errors="replace"), bool(source.get("canada_only")))
 
+    if source.get("canada_only"):           # an employer that also hires abroad (Klohn Crippen Berger: Australia)
+        return listed_jobs.save_in_countries(source, out_root, rows, read=read, wanted=["Canada"], listing_sha=None, complete=True,
+                                             limit=limit, parse_errors=(ParseError,))
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=None, complete=True, limit=limit,
                             parse_errors=(ParseError,))

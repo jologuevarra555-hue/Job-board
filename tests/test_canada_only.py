@@ -93,6 +93,19 @@ class CanadaOnly(unittest.TestCase):
         self.assertEqual(self.asked, [SITE + "/sitemap.xml", ours])
         self.assertEqual([p["structured"]["location"] for p in r.postings], ["Saskatoon, SK"])
 
+    def test_a_long_worldwide_sitemap_is_read_by_its_addresses(self):          # Wipro, CNH, Eldorado Gold
+        here = ["Toronto-Analyst-CAN-M5X-1E3/1/", "Ontario-Project-Manager-CAN/2/", "Calgary-Test-Engineer-I-AB/3/", "Vancouver-Geologist-Brit-V6C-2B5/4/"]
+        away = ["Chennai-Architect-L1-IND-600119/5/", "Oak-Brook-Test-Manager-IL-60521/6/", "Izmir-HR-Administrator/7/", "Vancouver-Developer-USA-98660/8/"]
+        self.assertEqual([bool(sf_rmk.CANADIAN_ADDRESS.search(f"{SITE}/job/{x}")) for x in here + away], [True] * 4 + [False] * 4)
+        asked = []
+
+        def got(url, **kw):
+            asked.append(url)
+            return Fetched(url, url, 200, "text/xml", ("<urlset>" + "".join(f"<url><loc>{SITE}/job/{x}</loc></url>" for x in away) + "</urlset>").encode(),
+                           "sha", "2026-12-22T00:00:00+00:00")
+        r = sf_rmk.fetch_source(dict(self.src, canadian_addresses=True), self.tmp, fetch_fn=got, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual((r.status, len(asked)), ("no_postings_found", 1))
+
     def test_places(self):
         self.assertEqual(sf_rmk.canadian_places("Trail, BC, Canada"), "Trail, BC")
         self.assertEqual(sf_rmk.canadian_places("Reno, NV, USA, 89501 | Delta, BC, CAN, V4G 1B6"), "Delta, BC")

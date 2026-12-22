@@ -12,7 +12,8 @@ sources.json gives "url" (the site's base address, for example https://jobs.toro
 (optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad.
 "date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "sitemap_url": for a
 job site shared by several companies (Graham, https://<host>/Graham): the site's own sitemap, of which only the addresses
-under "url" are read. "canada_only": true, with
+under "url" are read. "canadian_addresses": true, with "canada_only": of a long worldwide sitemap (Wipro) only the jobs whose
+address ends with a province, "CAN" or a Canadian postal code are opened. "canada_only": true, with
 "list": "sitemap" (Teck, Nutrien: jobs in several countries, and the sitemap does not say where): the job page's own
 "Location:" line decides, and an address ending in a US ZIP code is not opened at all. CN lists each job in English and in
 French under one "Req Id": it is shown once (listed_jobs.save_in_countries); "place_without_label": true for Bombardier, whose
@@ -36,6 +37,8 @@ from .listed_jobs import ParseError
 JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})(?:-[a-z]{2}_[A-Z]{2})?/?$")
 CA_CODE = {"AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"}      # none is a US state
 US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Student-NC-27806/606580217/
+# the end of a job's address when it is in Canada: "...-AB/1367232055/", "...-CAN-M5X-1E3/1380146555/", "...-Brit-V6C-2B5/608441517/"
+CANADIAN_ADDRESS = re.compile(r"-(?:(?:AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT|CAN)(?:-[A-Z]\d[A-Z][- ]?\d[A-Z]\d)?|[A-Z]\d[A-Z][- ]?\d[A-Z]\d)/\d+/?$")
 # the first letter of a Canadian postal code; X is both the Northwest Territories and Nunavut, so it says nothing here
 POSTAL_PROVINCE = {"A": "NL", "B": "NS", "C": "PE", "E": "NB", **dict.fromkeys("GHJ", "QC"), **dict.fromkeys("KLMNP", "ON"),
                    "R": "MB", "S": "SK", "T": "AB", "V": "BC", "Y": "YT"}
@@ -348,6 +351,11 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         if source.get("canada_only"):
             # a feed names each job's place, and its jobs are never opened: that place decides
             rows = [r for r in rows if (in_canada(r["location"]) if r["location"] else not US_ZIP.search(r["url"]))]
+            if source.get("canadian_addresses"):          # Wipro: 6,199 jobs, 20 of them here. The others are not opened
+                rows = [r for r in rows if CANADIAN_ADDRESS.search(unquote(r["url"]))]
+            if not rows:
+                return RunResult("no_postings_found", "The site lists no jobs in Canada. Not treating that as 'all closed'. "
+                                                      "Saved postings were kept unchanged.")
             return listed_jobs.save_in_countries(source, out_root, rows,
                                                  read=read_canadian, wanted=["Canada"], listing_sha=got.sha256,
                                                  complete=True, limit=limit)

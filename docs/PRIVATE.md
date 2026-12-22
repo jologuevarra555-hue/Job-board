@@ -16,7 +16,8 @@ not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
   **Loblaw and its banners (Shoppers Drug Mart, No Frills, Real Canadian Superstore) stay with chat 2**, which is doing them.
 - **Chat 4's lists** are `discover/candidates_private.json` (188 employers) and `discover/candidates_private2.json` (140 more; both are
   read together with `candidates.json` by `scripts/find_sites.py`). Staffing agencies and brands of a parent company that is already read
-  are left out. Non-profits go to chat 3.
+  are left out. Non-profits go to chat 3. The third list (368 more) is in four parts, `candidates_private3a.json` to `3d`, so that four
+  lookups can run at the same time (`only` = `list:private3a`, ...).
 
 ## How chat 4 works
 The same rules as everywhere: only the employer's own official job site, Canadian jobs only, robots.txt is followed, and a robot
@@ -43,6 +44,11 @@ without a note waits for its trial.
 - **Newer SuccessFactors sites** (search page drawn by a script) are read through their sitemap, which is often a feed with every job's full
   text: `"list": "sitemap", "canada_only": true` (Cascades, Kinross, Colgate). The feed's own country decides, no job page is opened.
   `sitemap_url` when several companies share one job site (Graham). `sitemap_pages` reads West Fraser (sitemap, plain job pages).
+- **`eightfold`** (Eaton, Worley, Morgan Stanley...): the site's own search with its Location box on Canada; robots.txt allows it by name.
+- **Long worldwide SuccessFactors sitemaps** (Wipro: 6,199 jobs, about 20 here): `"canadian_addresses": true` opens only the jobs whose address
+  ends with a province, "CAN" or a Canadian postal code.
+- **Dayforce employers that also hire abroad** (Klohn, Ensign): `"canada_only": true`; the job page names the country of each place.
+- **A job open here and abroad** (`phenom`: Marsh, Baker Hughes) shows its places in Canada, not the first one, which was Chicago or Houston.
 - **Employers with jobs around the world, Canadian ones only:** `job_pattern` on the job's address does it for `schema_jobs` (Lightspeed's
   "?office=Toronto", Accor's "...-banff-canada-jid-123", Hootsuite), `list_selector` for `own_pages` (D2L's `data-location`).
   Shopify names no towns, only "Remote - Americas".
@@ -78,7 +84,18 @@ without a note waits for its trial.
   Raymond James (no jobs in Canada in the list; try again later).
 - **Second list, refused (2026-12-22):** Pfizer, Savers, 3M, Tesla, Novartis, Kimberly-Clark, Challenger, Cadillac Fairview, Pratt & Whitney,
   General Dynamics, ArcelorMittal, SAS, Bath & Body Works, Kraft Heinz, IG Wealth, Algoma, Meridian.
-- **Second list, no reader yet:** eightfold (Arcadis, Estée Lauder, Lockheed Martin, Qualcomm, Ericsson), iCIMS (Avison Young, Danone), Infosys
-  (brassring), Pandora and Wayfair (paradox), McKinsey, Capgemini, Bain, Wendy's, Decathlon, Stellantis, Enterprise.
+- **Second list, no reader yet:** Infosys (brassring), Pandora and Wayfair (paradox), McKinsey, Capgemini, Bain, Wendy's, Decathlon,
+  Stellantis, Enterprise.
+- **iCIMS (*.icims.com) does not answer GitHub's computers at all** (the address is unknown there, 2026-12-22): Avison Young, Danone, Alamos Gold,
+  FGF Brands, Trimac, CSL, Dillon, CAPREIT, Secure, Fountain Tire, Canon, Urban Outfitters.
+- **Third list, UKG only (its robots.txt forbids the list):** Brandt, Wajax, High Liner, Menzies, Russel Metals, Conexus, Assiniboine, Alterna,
+  Osler, Modern Niagara, GDI.
+- **Third list, refused (HTTP 403 or 429, robots.txt, or no secure connection; 2026-12-22):** Stelco, Air Liquide, Goodyear, Safran, Mercer, Richardson,
+  Pizza Pizza, Sporting Life, JD Sports, Specsavers, Ciena, Thinkific, Epic Games, Faire, Reddit, Pinterest, Canva, FreshBooks, League, Eastlink,
+  Torstar, The Globe and Mail, Live Nation, BrokerLink, goeasy, PayPal, Fasken, McCarthy Tétrault, Minto, Killam, bp, TransUnion, S&P Global,
+  C.H. Robinson, Canadian North, Manitoulin, Best Western, Baxter, AbbVie, Lilly, Avis Budget, Gateway Casinos, Imperial Tobacco, Rentokil, Veolia,
+  Wesco, Grainger, EMCO, Univar, PowerCo, JPMorgan Chase.
+- **Third list, address in the list was wrong or gone (HTTP 404), to look up again:** Evraz, Hyundai, Orano, Nissan, Toromont, John Deere, SMS Equipment,
+  Hilti, CCL, Capital One, Blakes, Philips, VCA, Spin Master, Rothmans, Corteva, M&M Food Market (it led to another company's site).
 - **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry
   (sample pages: `discover/dump_private.txt`).

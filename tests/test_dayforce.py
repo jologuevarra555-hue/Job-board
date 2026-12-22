@@ -38,6 +38,17 @@ class Dayforce(unittest.TestCase):
         self.assertEqual([(r["job_id"], r["title"]) for r in rows],
                          [("4107", "Executive Director, Corporate Services"), ("4103", "Clerk")])
 
+    def test_canada_only(self):
+        page = job_page(4107, 469, "Engineer")
+        town = {"cityName": "Brisbane", "stateCode": "QLD", "isoCountryCode": "AU"}
+        both = page.replace('"postingLocations": [', '"postingLocations": [' + json.dumps(town) + ", ")
+        self.assertEqual(dayforce.parse_job_page(both)["location"], "Brisbane, QLD; Rocky View County, AB")
+        self.assertEqual(dayforce.parse_job_page(both, True)["location"], "Rocky View County, AB")
+        abroad = page.replace('"formattedAddress": "County Hall"', '"formattedAddress": "x", "isoCountryCode": "US"')
+        self.assertTrue(dayforce.parse_job_page(abroad))
+        with self.assertRaises(dayforce.listed_jobs.Elsewhere):
+            dayforce.parse_job_page(abroad, True)
+
     def test_job_page(self):
         j = dayforce.parse_job_page(job_page(4107, 469, "Executive Director"))
         self.assertEqual((j["source_job_id"], j["title"], j["location"], j["posted_date"], j["closing_date"]),
