@@ -11276,6 +11276,160 @@
       "refresh_hours": 168
     },
     {
+      "id": "ridley",
+      "company": "Ridley College",
+      "adapter": "easyapply",
+      "url": "https://ridleycollege.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "ridleycollege.com's careers page links to ridleycollege.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "ridleycollege.com",
+      "found_on": "https://www.ridleycollege.com/about-ridley/careers",
+      "enabled": false,
+      "default_location": "St. Catharines, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ywcapa",
+      "company": "YWCA Prince Albert",
+      "adapter": "easyapply",
+      "url": "https://www.ywcaprincealbert.ca/careers",
+      "own_list": true,
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "ywcaprincealbert.ca's careers page links to each job on easyapply.co (EasyApply by GetHired), checked 2026-12-22.",
+      "official_domain": "ywcaprincealbert.ca",
+      "found_on": "https://www.ywcaprincealbert.ca/careers",
+      "enabled": false,
+      "default_location": "Prince Albert, SK",
+      "refresh_hours": 168
+    },
+    {
+      "id": "havergal",
+      "company": "Havergal College",
+      "adapter": "own_pages",
+      "url": "https://www.havergal.on.ca/careers/",
+      "job_path": "^/career/[^/]+/?$",
+      "official_domain": "havergal.on.ca",
+      "found_on": "https://www.havergal.on.ca/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "shad",
+      "company": "Shad Canada",
+      "adapter": "own_pages",
+      "url": "https://www.shad.ca/careers/",
+      "job_path": "^/careers/job/[^/]+/?$",
+      "official_domain": "shad.ca",
+      "found_on": "https://www.shad.ca/careers/",
+      "enabled": false,
+      "default_location": "Waterloo, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ywcacambridge",
+      "company": "YWCA Cambridge",
+      "adapter": "own_pages",
+      "url": "https://ywcacambridge.ca/careers-at-ywca-cambridge/",
+      "job_path": "^/[^/]+/?$",
+      "list_selector": "article.et_pb_post h2",
+      "official_domain": "ywcacambridge.ca",
+      "found_on": "https://ywcacambridge.ca/careers-at-ywca-cambridge/",
+      "enabled": false,
+      "default_location": "Cambridge, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "webberacademy",
+      "company": "Webber Academy",
+      "adapter": "one_page",
+      "url": "https://www.webberacademy.ca/careers",
+      "heading_selector": "p.sqsrte-large:has(strong):not(:-soup-contains(\"Career Opportunities\"))",
+      "official_domain": "webberacademy.ca",
+      "found_on": "https://www.webberacademy.ca/careers",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "halifaxgrammar",
+      "company": "Halifax Grammar School",
+      "adapter": "one_page",
+      "url": "https://www.halifaxgrammar.ca/about-us/careers",
+      "job_selector": ".content.lists li.group",
+      "title_selector": "h4",
+      "official_domain": "halifaxgrammar.ca",
+      "found_on": "https://www.halifaxgrammar.ca/about-us/careers",
+      "enabled": false,
+      "default_location": "Halifax, NS",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tarragon",
+      "company": "Tarragon Theatre",
+      "adapter": "one_page",
+      "url": "https://tarragontheatre.com/artists/work-with-us/",
+      "heading_selector": ".wpb_text_column h3",
+      "until": "h2",
+      "skip_titles": "fifty-year|introduce yourself",
+      "official_domain": "tarragontheatre.com",
+      "found_on": "https://tarragontheatre.com/artists/work-with-us/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "rugbycanada",
+      "company": "Rugby Canada",
+      "adapter": "pdf_list",
+      "url": "https://rugby.ca/en/about/careers",
+      "list_selector": ".c-content-table_row_linked",
+      "official_domain": "rugby.ca",
+      "found_on": "https://rugby.ca/en/about/careers",
+      "enabled": false,
+      "default_location": "Langford, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ontariosoccer",
+      "company": "Ontario Soccer",
+      "adapter": "pdf_list",
+      "url": "https://www.ontariosoccer.net/jobs",
+      "list_selector": ".layout-33-33-33",
+      "official_domain": "ontariosoccer.net",
+      "found_on": "https://www.ontariosoccer.net/jobs",
+      "enabled": false,
+      "default_location": "Vaughan, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "canoemuseum",
+      "company": "Canadian Canoe Museum",
+      "adapter": "pdf_list",
+      "url": "https://canoemuseum.ca/about/employment-opportunities/",
+      "official_domain": "canoemuseum.ca",
+      "found_on": "https://canoemuseum.ca/about/employment-opportunities/",
+      "enabled": false,
+      "default_location": "Peterborough, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "prospercanada",
+      "company": "Prosper Canada",
+      "adapter": "pdf_list",
+      "url": "https://prospercanada.org/en/about-us/careers",
+      "official_domain": "prospercanada.org",
+      "found_on": "https://prospercanada.org/en/about-us/careers",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168,
+      "title_selector": "p.large"
+    },
+    {
       "id": "psac",
       "company": "Public Service Alliance of Canada",
       "adapter": "workday",
@@ -11285,7 +11439,7 @@
       "site": "psac",
       "official_domain": "psacunion.ca",
       "found_on": "https://psacunion.ca/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 150,
       "refresh_hours": 168
     },
@@ -11299,7 +11453,7 @@
       "site": "Careers",
       "official_domain": "cno.org",
       "found_on": "https://www.cno.org/what-is-cno/careers-at-cno",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "max_pages_per_run": 150,
       "refresh_hours": 168
@@ -11314,7 +11468,7 @@
       "site": "careers-at-triumf-job-postings",
       "official_domain": "triumf.ca",
       "found_on": "https://triumf.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "max_pages_per_run": 150,
       "refresh_hours": 168
@@ -11329,7 +11483,7 @@
       "site": "Medavie_External",
       "official_domain": "medaviebc.ca",
       "found_on": "https://www.medaviebc.ca/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 150,
       "refresh_hours": 168
     },
@@ -11359,7 +11513,7 @@
       "also_official_note": "The careers links of caasco.com and caamanitoba.com lead to jobs.caaclubgroup.ca (SAP SuccessFactors), checked 2026-12-22.",
       "official_domain": "caasco.com",
       "found_on": "https://jobs.caaclubgroup.ca/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -11381,7 +11535,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/cpsbc/CANDIDATEPORTAL/jobs",
       "official_domain": "cpsbc.ca",
       "found_on": "https://www.cpsbc.ca/about/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11393,7 +11547,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/apega/CANDIDATEPORTAL/jobs",
       "official_domain": "apega.ca",
       "found_on": "https://www.apega.ca/about-apega/apega-careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11405,7 +11559,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/lawsocietybc/CANDIDATEPORTAL/jobs",
       "official_domain": "lawsociety.bc.ca",
       "found_on": "https://www.lawsociety.bc.ca/about-us/careers-at-the-law-society/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11417,7 +11571,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/cfibfcei/CANDIDATEPORTAL/jobs",
       "official_domain": "cfib-fcei.ca",
       "found_on": "https://www.cfib-fcei.ca/en/careers",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
       "refresh_hours": 168
     },
@@ -11428,7 +11582,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/bluerewards/CANDIDATEPORTAL/jobs",
       "official_domain": "mb.bluecross.ca",
       "found_on": "https://www.mb.bluecross.ca/about-us/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11440,7 +11594,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/ashbury/CANDIDATEPORTAL/jobs",
       "official_domain": "ashbury.ca",
       "found_on": "https://ashbury.ca/join-ashbury/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11454,7 +11608,7 @@
       "ccId": "2632555064_1521",
       "official_domain": "bot.com",
       "found_on": "https://www.bot.com/About/Careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -11467,7 +11621,7 @@
       "ccId": "19000101_000001",
       "official_domain": "cba.org",
       "found_on": "https://cba.org/career/work-at-the-cba/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -11480,7 +11634,7 @@
       "ccId": "19000101_000001",
       "official_domain": "bss.on.ca",
       "found_on": "https://www.bss.on.ca/discover/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -11493,7 +11647,7 @@
       "ccId": "19000101_000001",
       "official_domain": "branksome.on.ca",
       "found_on": "https://branksome.on.ca/about/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -11506,9 +11660,10 @@
       "ccId": "9200875793764_2",
       "official_domain": "yorkhouse.ca",
       "found_on": "https://www.yorkhouse.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Vancouver BC"
     },
     {
       "id": "pipsc",
@@ -11519,7 +11674,7 @@
       "ccId": "19000101_000001",
       "official_domain": "pipsc.ca",
       "found_on": "https://pipsc.ca/about-pipsc/about-the-institute/careers-at-pipsc/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -11530,7 +11685,7 @@
       "url": "https://ices.bamboohr.com/careers",
       "official_domain": "ices.on.ca",
       "found_on": "https://www.ices.on.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -11541,9 +11696,10 @@
       "url": "https://shawniganlakeschool.bamboohr.com/careers",
       "official_domain": "shawnigan.ca",
       "found_on": "https://www.shawnigan.ca/about/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Shawnigan Lake, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "future roles|prospective candidates"
     },
     {
       "id": "nafc",
@@ -11552,7 +11708,7 @@
       "url": "https://nafc.bamboohr.com/careers",
       "official_domain": "nafc.ca",
       "found_on": "https://nafc.ca/contact-us/careers?lang=en",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -11563,9 +11719,10 @@
       "url": "https://advantageontario.bamboohr.com/careers",
       "official_domain": "advantageontario.ca",
       "found_on": "https://www.advantageontario.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Woodbridge, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^volunteer"
     },
     {
       "id": "fotfcanada",
@@ -11578,7 +11735,7 @@
       "also_official_note": "focusonthefamily.ca's careers page links to focusonthefamilycanada.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "focusonthefamily.ca",
       "found_on": "https://www.focusonthefamily.ca/about/our-team",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Langley, BC",
       "refresh_hours": 168
     },
@@ -11648,7 +11805,7 @@
       "job_path": "^/join-us/careers-at-kw-habilitation-2/(?!job-application)[^/]+/?$",
       "official_domain": "kwhab.ca",
       "found_on": "https://kwhab.ca/join-us/careers-at-kw-habilitation-2/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kitchener, ON",
       "refresh_hours": 168,
       "text_selector": ".elementor-location-single"

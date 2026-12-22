@@ -3,6 +3,8 @@ other non-profits. Written from their real pages of 2026-12-22 (tests/fixtures/e
 
  * the job list: https://<name>.easyapply.co/, plain HTML: one a.job_apply_link per job (the title; a second link says "View
    Job"), with the town and the hours as tags. A longer list goes on at /2, /3, ... (the "Next" link of ul.pagination);
+ * "own_list": true in sources.json: "url" is the employer's own careers page, which links straight to each job on easyapply.co
+   (YWCA Prince Albert); the title is then the job page's own.
  * one job: https://easyapply.co/job/<name-of-the-job>, which forwards to /a/<id>: plain HTML with a schema.org JobPosting
    (title, description, posted date, town, pay). Its validThrough is always 30 days after the day the page is opened: the
    system's own default, not the employer's deadline, so it is not used. A deadline is taken from the text only.
@@ -47,6 +49,15 @@ def parse_list(html: str, page_url: str) -> tuple:
     return list(rows.values()), nxt
 
 
+def parse_own_list(html: str) -> list:
+    """The jobs that an employer's own careers page links to: "https://easyapply.co/job/cook-2?rcid=our_site"."""
+    soup = BeautifulSoup(html, "html.parser")
+    if len(_t(soup)) < 200:
+        raise ParseError("the careers page has no text: the site may have changed")
+    urls = (a["href"].strip().partition("?")[0] for a in soup.select("a[href]"))
+    return [{"url": u, "job_id": None, "title": None} for u in dict.fromkeys(urls) if JOB.match(u)]
+
+
 def parse_job(html: str) -> dict:
     job = schema_jobs.parse_job_page(html)
     found, _ = extract_fields(job["text"])
@@ -68,7 +79,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         asked.add(url)
         try:
             got = get(url, expect="html")
-            page, url = parse_list(got.body.decode("utf-8", errors="replace"), got.final_url or url)
+            html = got.body.decode("utf-8", errors="replace")
+            page, url = (parse_own_list(html), None) if source.get("own_list") else parse_list(html, got.final_url or url)
         except (FetchError, ParseError) as e:
             if not rows:
                 kind = "parse_failed" if isinstance(e, ParseError) else \
