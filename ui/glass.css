@@ -74,6 +74,11 @@ nav a[aria-current]::after { bottom: 8px; left: 50%; width: 5px; height: 5px; bo
   box-shadow: 0 0 12px var(--accent); }
 #saved { background: var(--accent); color: var(--accent-ink); }
 #theme { border-color: var(--glass-rim); background: var(--glass-soft); }
+/* Big monitors: the page grows with the screen (up to a readable limit) instead of sitting in a narrow middle strip */
+@media (min-width: 1600px) {
+  .wrap { width: min(1640px, 78vw); }
+  .top { width: calc(min(1640px, 78vw) + 30px); }
+}
 
 /* Hero: no panel of its own, it sits in the open sky */
 .hero { background: none; overflow: visible; }
@@ -83,7 +88,8 @@ nav a[aria-current]::after { bottom: 8px; left: 50%; width: 5px; height: 5px; bo
 .intro::before { content: ""; position: absolute; z-index: -1; inset: -20px auto 20px -10%; width: min(860px, 80%);
   background: radial-gradient(closest-side, light-dark(rgb(198 224 220 / .94), rgb(20 44 72 / .82)) 55%, transparent);
   filter: blur(6px); }
-h1 { font-size: clamp(48px, 5.4vw, 86px); line-height: 1.02; text-wrap: balance; }
+/* sized by the window's width and, on short windows (a laptop split in half, a phone on its side), by its height too */
+h1 { font-size: clamp(42px, min(5.4vw, 10.5vh), 86px); line-height: 1.02; text-wrap: balance; }
 h1 em { color: light-dark(#075847, #9ff0d1); }
 #made { color: light-dark(#2e4a47, #d4e7e0); font-size: 17px; }
 
@@ -209,16 +215,20 @@ details { border-color: var(--glass-line); }
 }
 @media (prefers-reduced-motion: reduce) { .row:hover, .row:active { translate: none; scale: none; } }
 
-/* "Canada at work" (ui/labour.js): a compact card beside "Find your future", where the mountains used to stand */
-.intro.with-pulse { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 48px; align-items: center;
-  padding: 26px 0 64px; }
+/* "Canada at work" (ui/labour.js): a card beside "Find your future", where the mountains used to stand. Together they
+   fill the whole width of the page at every window size: the headline takes the room it needs (wrapping onto two lines
+   when space is short) and the card stretches over the rest, edge to edge with the search bar below. On narrow windows
+   the card moves under the headline and spans the full width. */
+.intro.with-pulse { display: grid; grid-template-columns: fit-content(58%) minmax(min(400px, 100%), 1fr);
+  gap: 14px clamp(28px, 4vw, 64px); align-items: center; padding: clamp(16px, 3.4vh, 30px) 0 clamp(56px, 8vh, 72px); }
 .intro.with-pulse::before { width: min(620px, 50%); }
 .intro.with-pulse > h1, .intro.with-pulse > #made { grid-column: 1; }
 .intro.with-pulse > h1 { align-self: end; }
 .intro.with-pulse > #made { align-self: start; }
-.intro.with-pulse > .pulse { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: min(100%, 500px); }
+.intro.with-pulse > .pulse { grid-column: 2; grid-row: 1 / span 2; justify-self: stretch; width: auto; min-width: 0; }
 .pulse, .pulse-pop { --good: light-dark(#1d8a6d, #6fe0b9); --bad: light-dark(#c4581f, #ffad7d); }
 .pulse {
+  container-type: inline-size;             /* the figures below grow and shrink with the card, not the window */
   position: relative; overflow: hidden; display: grid; gap: 10px; padding: 12px 12px 12px; border-radius: 20px;
   background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
   border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift);
@@ -277,6 +287,16 @@ details { border-color: var(--glass-line); }
 .pulse .pulse-card:nth-child(2), .pulse-pop .pulse-card:nth-child(2) { animation-delay: .08s; }
 .pulse .pulse-card:nth-child(3), .pulse-pop .pulse-card:nth-child(3) { animation-delay: .16s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+/* in the hero card, text and spacing follow the card's own width (cqi), so a wide card is filled, never sparse */
+.pulse h2 { font-size: clamp(16px, 3.2cqi, 21px); }
+.pulse .pulse-sub { font-size: clamp(11.5px, 2.1cqi, 13px); }
+.pulse .pulse-cards { gap: clamp(6px, 1.6cqi, 12px); }
+.pulse .pulse-card { padding: clamp(7px, 2.2cqi, 16px) clamp(7px, 2.4cqi, 18px) clamp(7px, 2cqi, 14px); container-type: inline-size; }
+/* each figure box is measured on its own: the longest figure ("$1,358/wk") is under 5em wide and the longest label under
+   10em, so these sizes always fit inside the box, from a 320px phone to an ultrawide monitor */
+.pulse .pc-k { font-size: clamp(10px, 9.8cqi, 14px); }
+.pulse .pc-v { font-size: clamp(12px, 20cqi, 34px); }
+.pulse .pc-d { font-size: clamp(9.5px, 8.6cqi, 13px); }
 
 .pulse-detail { display: grid; gap: 6px; }
 .pulse-what { font-size: 13px; line-height: 1.45; color: var(--ink); min-height: 2.9em; }
@@ -310,11 +330,12 @@ details { border-color: var(--glass-line); }
 @media (prefers-reduced-motion: reduce) {
   .pulse, .pulse.in .pulse-card, .pulse-pop[open], .pulse-pop[open] .pulse-card, .pulse.in::after, .pc-end, .pulse-dot, .pulse-what.show { animation: none; transition: none; opacity: 1; translate: none; scale: none; }
 }
-@media (max-width: 1100px) {
-  .intro.with-pulse { grid-template-columns: 1fr; }
-  .intro.with-pulse > .pulse { grid-column: 1; grid-row: auto; justify-self: stretch; width: auto; max-width: 560px; margin-top: 8px; }
+@media (max-width: 859px) {
+  .intro.with-pulse { grid-template-columns: minmax(0, 1fr); }
+  .intro.with-pulse > .pulse { grid-column: 1; grid-row: auto; margin-top: 8px; }
   .intro.with-pulse::before { width: 100%; }
 }
+@media (max-width: 640px) { h1 { font-size: clamp(34px, 11.4vw, 52px); } }
 @media (max-width: 600px) {
   .pulse { padding: 10px 10px 10px; border-radius: 18px; }
   .pulse-pop[open] { padding: 16px 14px 12px; }
@@ -322,7 +343,6 @@ details { border-color: var(--glass-line); }
   .pulse-cards { gap: 6px; }
   .pulse-card { padding: 9px 8px 8px; }
   .pc-k { font-size: 10.5px; white-space: normal; line-height: 1.2; min-height: 2.4em; }
-  .pc-v { font-size: 19px; }
   .pc-d { font-size: 10px; }
   .pc-m { display: none; }                 /* the month is in the definition's chart and tooltip instead */
 }

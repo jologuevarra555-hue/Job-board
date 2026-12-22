@@ -16,8 +16,62 @@
   const gctx = glow.getContext("2d");
 
   let W = 0, H = 0, sea = 0, dark = false, scrolling = false, stars = [], wisps = [], glints = [], shoot = null, nextShoot = 0;
+  let orbSpot = { x: 0, y: 0, r: 26 };
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const orbAt = () => ({ x: W * (W < 1100 ? .8 : .3), y: sea * (W < 1100 ? .2 : .72), r: Math.max(26, Math.min(W, 1500) * .034) });
+  const orbAt = () => orbSpot;
+
+  // The sun or moon sits in the widest patch of open sky, whatever the size or shape of the window: beside
+  // "Find your future." when the headline leaves room, in the empty sky at the sides of a wide screen (where its
+  // glitter path falls on the lake beside the job list), or else glowing through the frosted header in its emptiest
+  // gap. Measured from the page itself (as laid out at the top of the page, since the sky is fixed), so it is never
+  // stuck behind the search bar or the job list, and it moves whenever the layout does.
+  const box = (e) => { if (typeof e === "string") e = document.querySelector(e); const r = e && e.getBoundingClientRect();
+    return r && r.width && r.height ? { l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY } : null; };
+  function inHeader(base) {
+    const head = box(".top");
+    const parts = [".brand", ".top nav", ".tools"].map(box).filter(Boolean).sort((a, b) => a.l - b.l);
+    let best = null;
+    for (const a of parts) for (const b of parts) {
+      if (a === b || b.l < a.r || a.b <= b.t || b.b <= a.t) continue;   // b must be to the right of a, on the same row
+      if (parts.some(c => c !== a && c !== b && c.l >= a.r && c.r <= b.l && c.t < a.b && c.b > a.t)) continue;
+      const gap = b.l - a.r;
+      if (!best || gap > best.gap) best = { gap, x: (a.r + b.l) / 2, y: (Math.max(a.t, b.t) + Math.min(a.b, b.b)) / 2 };
+    }
+    const nav = box(".top nav"), brand = box(".brand");
+    const stacked = nav && brand && nav.t >= brand.b - 2;          // a phone's header: the tabs on a row of their own
+    if (best && best.gap > 40 && !stacked) return { x: best.x, y: best.y, r: Math.max(16, Math.min(base, best.gap * .4)) };
+    // on a phone, rising from under the header's bottom edge into the gap above the headline
+    return { x: W * .8, y: head ? head.b + 2 : Math.max(base * 1.4, sea * .14), r: base };
+  }
+  function place() {
+    const base = Math.max(20, Math.min(W, 1500) * .034);
+    const intro = box(".hero .intro"), h1 = document.querySelector(".hero h1");
+    const head = box(".top"), card = box(".hero .pulse"), slab = box(".controls");
+    const spots = [];
+    if (intro && h1) {
+      const range = document.createRange(); range.selectNodeContents(h1);
+      const lines = [...range.getClientRects()].filter(q => q.width > 1);
+      const top = head ? head.b : intro.t, floor = Math.min(slab ? slab.t : intro.b, sea - 10);
+      if (lines.length) {
+        const text = { r: Math.max(...lines.map(q => q.right)), b: Math.max(...lines.map(q => q.bottom)) + scrollY };
+        const beside = card && card.t < text.b && card.l > text.r;   // the card stands to the right of the headline
+        spots.push({ l: text.r, r: beside ? card.l : intro.r, t: top, b: beside ? floor : Math.min(card ? card.t : floor, floor) });
+        if (beside) spots.push({ l: card.l, r: card.r, t: top, b: card.t });
+      }
+      const inner = Math.max(intro.r, head ? head.r : 0), outer = Math.min(intro.l, head ? head.l : W);
+      spots.push({ l: inner + 6, r: W, t: 0, b: sea - 10 }, { l: 0, r: outer - 6, t: 0, b: sea - 10 });
+    }
+    let best = null, room = 0;
+    for (const s of spots) {
+      const fit = Math.min(s.r - s.l, s.b - s.t);
+      if (fit > room) { room = fit; best = s; }
+    }
+    if (!best || room < 90) { orbSpot = inHeader(base); return; }
+    const r = Math.max(16, Math.min(base * 1.25, room * .26));
+    // in a tall strip at the side, hang it in the upper sky rather than the middle
+    const y = best.b - best.t > (best.r - best.l) * 1.6 ? best.t + (best.b - best.t) * .3 : (best.t + best.b) / 2;
+    orbSpot = { x: (best.l + best.r) / 2, y: Math.max(r * 1.3, y), r };
+  }
 
   // one soft vertical stroke per aurora colour, stamped many times along each curtain
   const strip = (rgb) => {
@@ -33,10 +87,14 @@
     { s: strip("160,120,250"), base: .38, amp: 40, f: .0024, sp: .12, tall: .8, a: .45, ph: 4 },
   ];
 
+  // The canvas's drawing is made at exactly the size it is shown, and redone whenever that size changes for any reason:
+  // the window resized, snapped to half the screen, zoomed, a phone turned, or the stylesheet arriving after this script
+  // first ran (which used to leave a 150px-tall drawing stretched over the whole sky, with an oval moon).
+  const size = () => { const r = canvas.getBoundingClientRect(); return { w: Math.round(r.width) || innerWidth, h: Math.round(r.height) || 560 }; };
   function layout() {
-    W = innerWidth; H = canvas.getBoundingClientRect().height || 560; sea = H - 150;
+    ({ w: W, h: H } = size()); sea = Math.max(H - 150, H * .6);
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     glow.width = Math.ceil(W / 6); glow.height = Math.ceil(sea / 6);
     dark = root.classList.contains("dark");
@@ -44,6 +102,7 @@
       x: rnd(0, W), y: sea * rnd(0, 1) ** 1.6, r: rnd(.4, 1.4), p: rnd(0, 6.3), v: rnd(.6, 2.2), a: rnd(.35, 1) }));
     wisps = Array.from({ length: 18 }, () => ({ x: rnd(-200, W), y: sea * rnd(.06, .8), k: rnd(.9, 2.4), v: rnd(5, 14) }));
     glints = Array.from({ length: Math.round(W / 9) }, () => ({ x: rnd(0, W), y: rnd(0, 1), w: rnd(8, 40), p: rnd(0, 6.3), v: rnd(.8, 2.4) }));
+    place();
     frame(performance.now(), true);
   }
 
@@ -156,6 +215,7 @@
 
   let last = 0, raf = 0;
   function frame(now, force) {
+    if (force && raf) cancelAnimationFrame(raf);  // a forced redraw replaces the one already waiting, never doubles it
     raf = 0;
     if (!force && now - last < 33) return loop();
     last = now;
@@ -182,13 +242,27 @@
 
   nextShoot = performance.now() + 2500;
   layout();
-  // A phone's toolbar sliding in or out also fires "resize"; only a real change of size redraws the scene.
-  addEventListener("resize", () => {
+  // A phone's toolbar sliding in or out also fires "resize"; only a real change of the canvas's size redraws the scene.
+  const resized = () => {
     clearTimeout(layout.t);
-    layout.t = setTimeout(() => {
-      if (innerWidth !== W || Math.abs((canvas.getBoundingClientRect().height || 560) - H) > 1) layout();
-    }, 120);
-  });
+    layout.t = setTimeout(() => { const s = size(); if (s.w !== W || Math.abs(s.h - H) > 1) layout(); }, 80);
+  };
+  addEventListener("resize", resized);
+  // The headline, the "Canada at work" card (it arrives a moment after the page) and the fonts move the open patch of
+  // sky; the sun or moon follows them there without redrawing the stars and clouds.
+  const moved = () => {
+    clearTimeout(place.t);
+    place.t = setTimeout(() => { const o = orbSpot; place(); if (o.x !== orbSpot.x || o.y !== orbSpot.y || o.r !== orbSpot.r) frame(performance.now(), true); }, 80);
+  };
+  if (window.ResizeObserver) {
+    new ResizeObserver(resized).observe(canvas);
+    const watch = new ResizeObserver(moved);
+    for (const sel of [".hero .intro", ".hero h1", ".top", ".controls"]) { const e = document.querySelector(sel); if (e) watch.observe(e); }
+    const intro = document.querySelector(".hero .intro");
+    if (intro) new MutationObserver(() => { const c = intro.querySelector(".pulse"); if (c) watch.observe(c); moved(); })
+      .observe(intro, { childList: true });
+  }
+  if (document.fonts) document.fonts.ready.then(moved);
   addEventListener("scroll", scrolled, { passive: true });
   document.addEventListener("visibilitychange", loop);
   still.addEventListener("change", () => frame(performance.now(), true));
