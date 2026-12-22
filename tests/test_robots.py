@@ -1,6 +1,7 @@
 """robots.txt is read the way its standard says (RFC 9309)."""
 import unittest
 
+from pipeline.fetch import Fetched, crawl_delay, robots_allows
 from pipeline.robots import Robots
 
 ATB = """User-agent: *
@@ -58,6 +59,12 @@ class Rules(unittest.TestCase):
 
     def test_crawl_delay(self):
         self.assertEqual(Robots("User-agent: *\nCrawl-delay: 5").crawl_delay("job-pipeline"), 5)
+
+    def test_a_site_already_asked_gives_its_delay(self):
+        site, answer = "https://delay.example.ca", Fetched("", "", 200, "text/plain", b"User-agent: *\nCrawl-Delay: 10", "", "")
+        self.assertEqual(crawl_delay(site + "/jobs"), 0)                 # not asked yet: nothing is fetched to find out
+        self.assertTrue(robots_allows(site + "/jobs", fetch_fn=lambda url, **kw: answer))
+        self.assertEqual(crawl_delay(site + "/jobs"), 10)
 
 
 if __name__ == "__main__":

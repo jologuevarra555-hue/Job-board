@@ -1,6 +1,6 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://barrie.hiringplatform.ca/list/external => /processes/\d+
-https://mapleridge.hiringplatform.ca/list/external => /processes/\d+
-https://careers.atb.com/careers/sitemap.xml?domain=atb.com => /careers/job/\d+
-https://careers.atb.com/careers/sitemap_index.xml?domain=atb.com => sitemap
-https://careers.atb.com/api/pcsx/search?domain=atb.com&query=&location=&start=0
+https://www.donneesquebec.ca/recherche/dataset/offres-d-emploi => /download/[^/]+\.(json|csv)$
+https://jobs.teck.com/search/?q=&locationsearch=Canada&sortColumn=referencedate&sortDirection=desc&startrow=0
+https://jobs.teck.com/sitemap.xml => /job/.+/\d+
+https://jobs.nutrien.com/search/?q=&locationsearch=Canada&sortColumn=referencedate&sortDirection=desc&startrow=0
+https://jobs.nutrien.com/sitemap.xml => /job/.+/\d+

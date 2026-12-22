@@ -151,3 +151,11 @@ def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
                 raise
         _robots_cache[key] = parser
     return _robots_cache[key].can_fetch(agent, url)
+
+
+def crawl_delay(url, agent=AGENT) -> float:
+    """The seconds robots.txt asks for between two requests (0 when it asks for none). Fetches nothing: call it after
+    robots_allows() has read that site's robots.txt."""
+    s = urlsplit(url)
+    parser = _robots_cache.get((f"{s.scheme}://{s.netloc}", agent))
+    return (parser.crawl_delay(agent) if parser else None) or 0.0

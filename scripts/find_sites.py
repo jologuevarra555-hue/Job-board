@@ -27,7 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline.fetch import FetchError, fetch, robots_allows  # noqa: E402
+from pipeline.fetch import FetchError, crawl_delay, fetch, robots_allows  # noqa: E402
 
 MAX_REQUESTS = 8
 URL = r"""[^\s"'<>\\)]*"""
@@ -256,7 +256,7 @@ def dump_pages(listfile: Path):
         done.add(url)
         host = urlsplit(url).hostname
         if host in seen_hosts:
-            time.sleep(5)                 # several pages of one site: at the pace its robots.txt may ask for (Job Bank: 5 s)
+            time.sleep(max(5, crawl_delay(url)))      # several pages of one site: at the pace its robots.txt asks for
         seen_hosts.add(host)
         try:
             if urlsplit(url).path != "/robots.txt" and not robots_allows(url):
