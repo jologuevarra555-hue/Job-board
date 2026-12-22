@@ -108,6 +108,8 @@ class BoardAddresses(unittest.TestCase):
         self.assertEqual(jb.board_from_url("https://jobs.lever.co/acme/aaa-111"), ("lever", "acme"))
         self.assertEqual(jb.board_from_url("https://jobs.ashbyhq.com/acme"), ("ashby", "acme"))
         self.assertIsNone(jb.board_from_url("https://www.acme.com/careers"))
+        self.assertEqual(jb.board_from_url("https://acme-inc.hirehive.com/cook-x1"), ("hirehive", "acme-inc"))
+        self.assertIsNone(jb.board_from_url("https://cdn1.hirehive.com/web-components/x.js"))
         self.assertIsNone(jb.board_from_url("https://jobs.lever.co/"))
 
     def test_boards_embedded_in_a_careers_page(self):
@@ -115,6 +117,21 @@ class BoardAddresses(unittest.TestCase):
                 '<a href="https://jobs.lever.co/other">x</a>')
         self.assertEqual(jb.boards_in_page(page)[0], ("greenhouse", "acme"))
         self.assertIn(("lever", "other"), jb.boards_in_page(page))
+
+    def test_hirehive(self):
+        page = ('<script src="https://cdn1.hirehive.com/web-components/x.js"></script>'
+                '<hirehive-job-listing subdomain="acme-inc" take="500"></hirehive-job-listing>')
+        self.assertEqual(jb.boards_in_page(page), [("hirehive", "acme-inc")])
+        self.assertEqual(jb.api_url("hirehive", "acme-inc"), "https://acme-inc.hirehive.com/api/v1/jobs")
+        data = {"jobs": [{"id": 7, "title": "Peer Worker", "location": "Kitchener, ON", "country": {"name": "Canada", "code": "CA"},
+                          "salary": None, "description": {"html": "<p>Help out.</p><p>Closing Date: January 9, 2027</p>"},
+                          "category": "Addictions", "type": {"name": "Full Time"}, "publishedDate": 1797283380,
+                          "hostedUrl": "https://acme-inc.hirehive.com/peer-worker-x1"}], "nextPage": None}
+        [job] = jb.parse_board("hirehive", json.dumps(data).encode())
+        self.assertEqual((job["title"], job["location"], job["department"], job["employment_status"], job["posted_date"], job["closing_date"]),
+                         ("Peer Worker", "Kitchener, ON", "Addictions", "Full Time", "2026-12-14", "2027-01-09"))
+        with self.assertRaises(jb.ParseError):                         # a list with more pages is not taken for the whole list
+            jb.parse_board("hirehive", json.dumps({**data, "nextPage": "/api/v1/jobs?page=2"}).encode())
 
     def test_api_addresses(self):
         self.assertEqual(jb.api_url("greenhouse", "acme"), "https://boards-api.greenhouse.io/v1/boards/acme/jobs?content=true")

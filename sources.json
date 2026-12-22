@@ -19647,6 +19647,52 @@
       "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
+    },
+    {
+      "id": "houseoffriendship",
+      "company": "House of Friendship",
+      "adapter": "job_board_api",
+      "platform": "hirehive",
+      "board": "house-of-friendship",
+      "url": "https://house-of-friendship.hirehive.com/",
+      "official_domain": "houseoffriendship.org",
+      "found_on": "https://houseoffriendship.org/about-us/careers/",
+      "enabled": true,
+      "canada_only": true,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168,
+      "also_official": [
+        "house-of-friendship.hirehive.com"
+      ]
+    },
+    {
+      "id": "caasask",
+      "company": "CAA Saskatchewan",
+      "adapter": "zoho_recruit",
+      "url": "https://caask.zohorecruit.ca/jobs/Careers",
+      "official_domain": "caask.ca",
+      "found_on": "https://caask.zohorecruit.ca/jobs/Careers",
+      "enabled": true,
+      "refresh_hours": 168,
+      "also_official": [
+        "caask.zohorecruit.ca"
+      ]
+    },
+    {
+      "id": "outwardbound",
+      "company": "Outward Bound Canada",
+      "adapter": "schema_jobs",
+      "url": "https://www.outwardbound.ca/about/careers/",
+      "job_host": "employmenthero.com",
+      "job_path": "/en-ca/jobs/position/outward-bound-canada-",
+      "official_domain": "outwardbound.ca",
+      "found_on": "https://www.outwardbound.ca/about/careers/",
+      "enabled": true,
+      "crawl_delay": 10,
+      "refresh_hours": 168,
+      "also_official": [
+        "employmenthero.com"
+      ]
     }
   ]
 }

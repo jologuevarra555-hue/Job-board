@@ -1,5 +1,6 @@
 """Readers written for the non-profits: EasyApply, organizations' own pages, and JazzHR pages without job data
 (real pages of 2026-12-22, trimmed)."""
+import html
 import io
 import json
 import tempfile
@@ -10,7 +11,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, listed_jobs, one_page, own_pages, pdf_list, pinpoint, ukg_jobs
+from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, listed_jobs, one_page, own_pages, pdf_list, pinpoint, schema_jobs, ukg_jobs, zoho_recruit
 
 FIX = Path(__file__).parent / "fixtures"
 LONG = "<p>" + "Provides care and support to residents. " * 8 + "</p>"
@@ -222,6 +223,61 @@ class Pinpoint(unittest.TestCase):
         for body in (b"<html><p>", b'<!DOCTYPE x [<!ENTITY a "b">]><rss><channel/></rss>', b"<rss/>"):
             with self.assertRaises(pinpoint.ParseError):
                 pinpoint.parse_feed(body, self.SRC)
+
+
+class ZohoRecruit(unittest.TestCase):
+    URL = "https://caask.zohorecruit.ca/jobs/Careers"
+    SRC = {"id": "caasask", "company": "CAA Saskatchewan", "url": URL}
+
+    @staticmethod
+    def job(number, title, city, **more):
+        return {"id": number, "Posting_Title": title, "City": city, "Country": "Canada", "Job_Type": "Full time", "Publish": True, **more}
+
+    def listing(self, *jobs):
+        return f'<input type="hidden" value="{html.escape(json.dumps(jobs))}" id="jobs">'
+
+    def detail(self, job):                                             # written the way the page's own script writes it
+        data = json.dumps([job]).replace("\\", "\\\\").replace('"', "\\x22").replace("-", "\\-").replace("'", "\\'")
+        return f"<script>var jobs = JSON.parse('{data}');</script>"
+
+    def test_list_and_job_page(self):
+        broker = self.job("12", "Insurance Broker - Saskatoon, SK", "Saskatoon")
+        full = {**broker, "State": "Saskatchewan", "Date_Opened": "2026-12-15",
+                "Job_Description": '<h4 style="font-weight:600">What you\'ll do</h4><p>Sell "auto" insurance - daily.</p><p>Closing Date: January 9, 2027</p>'}
+        london = self.job("13", "Executive", "London", Country="United Kingdom")
+        with_text = self.job("14", "Travel Consultant", "Regina", Job_Description="<p>Plan trips.</p>")
+        hidden = self.job("15", "Not shown", "Regina", Publish=False)
+        r, saved, asked = run(zoho_recruit, self.SRC, {self.URL: self.listing(broker, london, with_text, hidden),
+                                                       self.URL + "/12": self.detail(full)})
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(asked, [self.URL, self.URL + "/12"])          # job 14's posting is on the list already
+        saved = {p["source_job_id"]: p for p in saved}
+        self.assertEqual({k: p["title"] for k, p in saved.items()}, {"12": "Insurance Broker - Saskatoon, SK", "14": "Travel Consultant"})
+        job = saved["12"]
+        self.assertEqual(job["structured"]["location"], "Saskatoon, Saskatchewan")
+        self.assertEqual((job["structured"]["posted_date"], job["structured"]["closing_date"]), ("2026-12-15", "2027-01-09"))
+        self.assertIn("What you'll do", job["document_text"])
+        self.assertIn('Sell "auto" insurance - daily.', job["document_text"])
+
+    def test_empty_changed_and_wrong_pages(self):
+        self.assertEqual(run(zoho_recruit, self.SRC, {self.URL: self.listing()})[0].status, "no_postings_found")
+        self.assertEqual(run(zoho_recruit, self.SRC, {self.URL: "<p>Careers</p>"})[0].status, "parse_failed")
+        r, _, asked = run(zoho_recruit, {**self.SRC, "url": "https://example.com/jobs/Careers"}, {})
+        self.assertEqual((r.status, asked), ("parse_failed", []))
+
+
+class JobsOnANamedHiringSite(unittest.TestCase):
+    """Outward Bound Canada's own page links to its postings on employmenthero.com."""
+
+    def test_only_links_to_that_host_and_path_count(self):
+        page = "".join(f'<a href="{u}">x</a>' for u in (
+            "https://employmenthero.com/en-ca/jobs/position/outward-bound-canada-instructor-3t/", "/en-ca/jobs/position/outward-bound-canada-x/",
+            "https://employmenthero.com/en-ca/jobs/position/other-org-cook-9z/",
+            "https://example.com/en-ca/jobs/position/outward-bound-canada-y/"))
+        base, path = "https://www.outwardbound.ca/about/careers/", "/en-ca/jobs/position/outward-bound-canada-"
+        self.assertEqual(schema_jobs.job_links(page, base, path, "employmenthero.com"),
+                         ["https://employmenthero.com/en-ca/jobs/position/outward-bound-canada-instructor-3t/"])
+        self.assertEqual(len(schema_jobs.job_links(page, base, path)), 1)      # without it: the page's own site only
 
 
 class Registered(unittest.TestCase):

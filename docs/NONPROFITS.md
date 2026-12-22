@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 467 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5 + 1, listed below by trial). An empty list is normal for a
+- **Total: 470 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5 + 1 + 3, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -100,8 +100,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   (own pages, the last one on Collage); Distress Centre Calgary (ADP), ECO Canada (EasyApply), WUSC (BambooHR).
   - Only on Indeed: Accessible Housing, URSA, Safehaven, Unionville Home Society, Reconnect, Anova, Rideauwood, Community Living Cambridge.
   - Not readable: applytojobs.ca (Pacific Salmon Foundation, FH Canada, Toronto Symphony), Rise (More Than a Roof), Avanti (CAS London).
-  - No reader yet: HireHive (House of Friendship), Employment Hero (Between Friends, Outward Bound Canada), Curos (Silvera), StartDate
-    (Victoria Cool Aid), Teamtailor links on the own page (Food Banks Canada).
+  - Not readable: Curos (Silvera) and StartDate (Victoria Cool Aid): their pages say "noindex". No reader yet: Teamtailor links on the own page (Food Banks Canada).
   - No jobs open that day: Calgary Foundation, SOS Children's Villages, JA Canada, Katimavik, Saskatoon Food Bank, Opportunities for
     Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
 - **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
@@ -131,6 +130,10 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
     en_US now. A job's title can differ between the two lists.
   - ADP in French (`dump_urls_chat3af.txt`): 14 jobs at four of 101 employers were on the French list only (Leon's 7, L'Arche 4, The Brick 2, Tennis
     Canada 1). The reader now reads the Canadian English and the French list of every ADP site, each job once; U.S. English when both are empty.
+- **Three hiring systems that had no reader, 2026-12-22** (`dump_urls_chat3ah.txt`, `3ai`): House of Friendship (HireHive, `job_board_api`),
+  CAA Saskatchewan (`zoho_recruit`), Outward Bound Canada (its own page links to Employment Hero postings: `schema_jobs` with "job_host"). Between
+  Friends has nothing open on Employment Hero; Community Foundations of Canada's Zoho page holds one job of another organization, in London.
+  Place des Arts (Workland): the list is filled in by script.
 - **Eighth list, 2026-12-22** (`candidates_nonprofits8.json`): 29 names. Of 245 well-known names tried for it (arts, sport, nature, shelters, settlement,
   health foundations, international aid), 208 were already on a list: new names are nearly used up. What is left to gain is in careers pages the
   lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). On: Tungasuvvingat Inuit; the

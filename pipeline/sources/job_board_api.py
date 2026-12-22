@@ -1,4 +1,4 @@
-"""Job boards that publish their jobs as public data: Greenhouse, Lever, Ashby and Workable.
+"""Job boards that publish their jobs as public data: Greenhouse, Lever, Ashby, Workable and HireHive.
 
 Many employers' careers pages are hosted by one of these job-board services. Each service offers an official, public,
 read-only job list (made for employers to show their jobs on their own websites), so one request returns every open
@@ -34,7 +34,8 @@ from .sf_rmk import CLOSING, parse_date
 
 MAX_JOBS = 500            # more than this means the board is not one employer's list (or the data changed): stop
 MAX_CHARS = 60_000
-PLATFORMS = {"greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby", "workable": "Workable"}
+PLATFORMS = {"greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby", "workable": "Workable",
+             "hirehive": "HireHive"}
 BOARD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 
 
@@ -59,6 +60,8 @@ _IN_PAGE = [  # links or embed scripts on an employer's own careers page
     ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9._-]+)")),
     ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9._%-]+)")),
     ("workable", re.compile(r"apply\.workable\.com/([A-Za-z0-9._-]+)")),
+    ("hirehive", re.compile(r"<hirehive-job-listing\b[^>]*\bsubdomain=[\"']([A-Za-z0-9-]+)")),
+    ("hirehive", re.compile(r"//(?!cdn|www\.|api\.)([A-Za-z0-9-]+)\.hirehive\.com")),
 ]
 _NOT_BOARDS = {"embed", "j", "api", "v0", "v1", "static", "assets", "favicon.ico", "robots.txt", "posting-api"}
 
@@ -71,6 +74,9 @@ def board_from_url(url: str):
     """(platform, board) for an address on a job-board service, else None."""
     s = urlsplit(url.strip())
     host = (s.hostname or "").lower()
+    if host.endswith(".hirehive.com"):              # the board is the first part of the host
+        b = host[:-len(".hirehive.com")]
+        return ("hirehive", b) if _ok_board(b) and "." not in b and b not in ("www", "api", "cdn1") else None
     for platform, host_rx, path_rx in _HOSTED:
         if host_rx.match(host):
             if platform == "greenhouse" and s.path.startswith("/embed/"):
@@ -103,6 +109,8 @@ def api_url(platform: str, board: str, eu: bool = False) -> str:
         return f"https://api.ashbyhq.com/posting-api/job-board/{b}?includeCompensation=true"
     if platform == "workable":                  # the list Workable gives employers for their own websites
         return f"https://apply.workable.com/api/v1/widget/accounts/{b}?details=true"
+    if platform == "hirehive":                  # the list its widget shows on the employer's own page
+        return f"https://{b}.hirehive.com/api/v1/jobs"
     raise ParseError(f"unknown job board service {platform!r}")
 
 
@@ -244,7 +252,28 @@ def _workable(data):
     return out
 
 
-READERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable}
+def _hirehive(data):
+    """House of Friendship, 2026-12-22. One answer holds all jobs unless it names a next page, which has not been seen yet."""
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    if not isinstance(jobs, list):
+        raise ParseError("HireHive answer has no job list")
+    if data.get("nextPage"):
+        raise ParseError("the HireHive list has a second page, which this reader does not read yet")
+    out = []
+    for j in jobs:
+        text = _text((j.get("description") or {}).get("html"))
+        closes, country = CLOSING.search(text or ""), _s((j.get("country") or {}).get("name"))
+        out.append(_job(j.get("id"), j.get("title"), j.get("hostedUrl"),
+                        closing_date=parse_date(closes.group(1)) if closes else None,
+                        closing_date_text=closes.group(0) if closes else None,
+                        department=_s(j.get("category")), employment_status=_s((j.get("type") or {}).get("name")),
+                        location=_s(j.get("location")), salary_text=_s(j.get("salary")),
+                        posted_date=_date((j.get("publishedDate") or 0) * 1000), countries=[country] if country else [],
+                        text=text))
+    return out
+
+
+READERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable, "hirehive": _hirehive}
 
 
 def parse_board(platform: str, body: bytes) -> list:

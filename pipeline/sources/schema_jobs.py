@@ -17,6 +17,7 @@ parts of the job page that hold the posting, for a site whose JobPosting data ha
 "automatic_deadline_days" (ATB: 180): the site gives every job a validThrough exactly that long after its posting time.
 That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is.
 "max_pages_per_run": at most this many job pages per run, new jobs first (Interior Health lists over 1,300);
+"job_host": the hiring site the employer's own page links to, when the job pages are there (Outward Bound Canada: employmenthero.com);
 "job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
 "list_selector" (CSS; without a sitemap): only links in these parts of the list page, such as the rows that name Canada for an
 employer that also hires abroad (Uline: 'li:has(.jobLocation:-soup-contains(", Canada"))');
@@ -94,15 +95,16 @@ def is_job_url(url: str, job_path: str, base: str) -> bool:
             and not any(w in path for w in SKIP_WORDS) and path.rstrip("/") != job_path.lower().rstrip("/"))
 
 
-def job_links(page_html: str, base_url: str, job_path: str) -> list:
-    """Job page links on a careers page: [canonical url], in page order, without repeats."""
+def job_links(page_html: str, base_url: str, job_path: str, job_host: str = None) -> list:
+    """Job page links on a careers page: [canonical url], in page order, without repeats. They are on the careers page's own
+    site, or on "job_host" when that is given."""
     out, seen = [], set()
     for href in HREF_RE.findall(page_html or ""):
         try:
             u = canonical(ascii_url(absolute(base_url, href)))
         except ValueError:
             continue
-        if u not in seen and is_job_url(u, job_path, base_url):
+        if u not in seen and is_job_url(u, job_path, f"https://{job_host}/" if job_host else base_url):
             seen.add(u)
             out.append(u)
     return out
@@ -268,7 +270,7 @@ def list_jobs(source, fetch_fn, robots_fn):
     html = page.body.decode("utf-8", errors="replace")
     if source.get("list_selector"):
         html = "".join(x.decode(formatter=None) for x in BeautifulSoup(html, "html.parser").select(source["list_selector"]))
-    links = job_links(html, page.final_url or base, job_path)
+    links = job_links(html, page.final_url or base, job_path, source.get("job_host"))
     if source.get("job_pattern"):
         links = [u for u in links if re.search(source["job_pattern"], u, re.I)]
     return [(u, None) for u in links], page.body
