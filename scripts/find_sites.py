@@ -23,7 +23,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -137,6 +137,7 @@ def find(c: dict) -> dict:
         if budget[0] <= 0:
             raise FetchError("request budget used up")
         budget[0] -= 1
+        url = quote(url, safe="%/:=&?~#+!$,;'@()*[]")         # some sites write spaces or accents in their links
         if not robots_allows(url):
             raise FetchError(f"{url}: robots.txt does not allow it")
         page = fetch(url, timeout=15, retries=0, max_bytes=4_000_000)
@@ -192,6 +193,20 @@ def find(c: dict) -> dict:
             if nxt not in tried and nxt not in queue:
                 queue.append(nxt)
     return result
+
+
+def find_one(c: dict) -> dict:
+    """find(), but one employer's odd page never stops the others, and its line is printed as soon as it is known."""
+    try:
+        r = find(c)
+    except Exception as e:
+        r = {**c, "status": "crashed", "careers_url": None, "platforms": [], "found_on": None, "pages": [], "links": [],
+             "problems": [f"{e.__class__.__name__}: {e}"[:200]]}
+    # one line per employer in the run log (the log is readable where downloads are not)
+    print("FOUND " + json.dumps({k: r[k] for k in ("name", "domain", "kind", "province", "status", "careers_url",
+                                                  "found_on", "platforms", "links", "problems")}, ensure_ascii=False) + "\n",
+          end="", file=sys.stderr, flush=True)
+    return r
 
 
 def trial(ids) -> int:
@@ -291,7 +306,7 @@ def main(argv=None):
     if a.only:
         cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]
     with ThreadPoolExecutor(12) as pool:
-        results = list(pool.map(find, cands))
+        results = list(pool.map(find_one, cands))
     Path(a.out).write_text(json.dumps({"results": results}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = {}
     for r in results:
@@ -304,9 +319,6 @@ def main(argv=None):
         plat = ", ".join(p["platform"] for p in r["platforms"]) or r["status"]
         lines.append(f"| {r['name']} | {plat} | {r['careers_url'] or ''} |")
     text = "\n".join(lines) + "\n"
-    for r in results:      # one line per employer in the run log too (the log is readable where downloads are not)
-        print("FOUND " + json.dumps({k: r[k] for k in ("name", "domain", "kind", "province", "status", "careers_url",
-                                                      "found_on", "platforms", "links", "problems")}, ensure_ascii=False), file=sys.stderr)
     if a.summary:
         Path(a.summary).write_text(text, encoding="utf-8")
     print(text)

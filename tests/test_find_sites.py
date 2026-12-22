@@ -54,6 +54,29 @@ class FindSites(unittest.TestCase):
         self.assertEqual(r["platforms"][0]["platform"], "workday")
         self.assertEqual(r["links"], ["https://x.wd3.myworkdayjobs.com/en-US/Site"])
 
+    def test_one_odd_page_does_not_stop_the_others(self):
+        import contextlib
+        import io
+        from unittest import mock
+        opened = []
+
+        class Page:
+            def __init__(self, url):
+                self.final_url = url
+                self.body = b'<a href="/jobs/open jobs.html">Jobs</a>' if url.endswith(".ca/") else b""
+
+        def fetch(url, **k):
+            opened.append(url)
+            if "odd" in url:
+                raise ValueError("something nobody expected")
+            return Page(url)
+        with mock.patch.object(fs, "fetch", fetch), mock.patch.object(fs, "robots_allows", return_value=True), \
+                contextlib.redirect_stderr(io.StringIO()) as log:
+            got = [fs.find_one({"name": n, "kind": "city", "province": "AB", "domain": f"{n}.ca"}) for n in ("odd", "town")]
+        self.assertEqual([r["status"] for r in got], ["crashed", "careers_page_only"])
+        self.assertIn("https://www.town.ca/jobs/open%20jobs.html", opened)
+        self.assertEqual(log.getvalue().count("FOUND {"), 2)
+
     def test_dump_follows_only_matching_links_on_the_same_site(self):
         html = ('<a href="/view?rid=1&amp;x=2">A</a><a href="/about">B</a><a href="https://other.example/view?rid=9">C</a>'
                 '<a href="/view?rid=2">D</a><a href="/view?rid=3">E</a>')
