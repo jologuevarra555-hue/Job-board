@@ -35,9 +35,12 @@ The owner sorts every employer into one of three categories. Use these names whe
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 45 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
-  - Still switched off in sources.json: `lcbo`, `finning`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answered 429 to every
-    trial; try them one at a time), `cae` (its Canada filter has another name: a failed trial now prints the names Workday uses),
+  - Switched on so far: 49 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - `lcbo`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answer 429 to every trial): switched on 2026-12-22 without one, because the
+    hourly Workday catch-up reads them a little at a time ("slow", as for TD and CIBC) and they hire only in Canada. Look at their
+    first jobs once they are there.
+  - Still switched off in sources.json: `finning` and `cae` (same servers, but they hire abroad too, so their Canada filter must be
+    seen working first; CAE's was refused with 400: a failed trial prints the names Workday uses),
     `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
     `translink` (92 jobs listed; 6 of 10 job pages have another layout). New, switched off until a trial passes:
     `sunnybrook` (455 jobs, new reader `talcura`), `stantec` (sitemap, only addresses in Canadian towns: about 2,050, but its job
