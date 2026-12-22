@@ -112,9 +112,14 @@ class NeverExpiredEarly(unittest.TestCase):
 
 class WhatTheBoardIsTold(unittest.TestCase):
     def test_the_board_names_the_day_and_edmonton_time(self):
+        import json
+        import tempfile
         from pathlib import Path
-        root = Path(__file__).resolve().parent.parent
-        data = board.build_board(root, date(2026, 11, 3))
+        with tempfile.TemporaryDirectory() as tmp:           # one job is enough: this is about the stamp, not the jobs
+            jobs = Path(tmp) / "jobs.json"
+            jobs.write_text(json.dumps({"jobs": [dict(job("2026-11-03"), job_key="a", listed_now=True)]}))
+            data = board.build_board(Path(__file__).resolve().parent.parent, date(2026, 11, 3), str(jobs))
+        self.assertEqual(data["count"], 1)
         self.assertEqual(data["today"], "2026-11-03")
         self.assertEqual(board.DISPLAY_ZONE, "America/Edmonton")
         datetime.strptime(data["made"], "%Y-%m-%d %H:%M")    # the stamp is in Edmonton time, not the server's own zone

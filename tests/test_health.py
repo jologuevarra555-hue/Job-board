@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from pipeline import health
+from tests.real_board import real_board
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = datetime(2026, 12, 16, 18, tzinfo=timezone.utc)
@@ -126,7 +127,7 @@ class Health(unittest.TestCase):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         out = self.root / "site"
-        with patch.object(mod.health, "report", side_effect=RuntimeError("boom")):
+        with patch.object(mod, "build_board", real_board), patch.object(mod.health, "report", side_effect=RuntimeError("boom")):
             mod.build(out)
         self.assertTrue((out / "board.json").is_file())
         self.assertFalse((out / "health.json").exists())
