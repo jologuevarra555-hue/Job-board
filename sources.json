@@ -2203,7 +2203,9 @@
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "list": "sitemap",
-      "canada_only": true
+      "canada_only": true,
+      "language_from_text": true,
+      "place_without_label": true
     },
     {
       "id": "keyera",
@@ -2772,6 +2774,21 @@
       "default_location": "Edmonton, AB"
     },
     {
+      "id": "sunnybrook",
+      "company": "Sunnybrook Health Sciences Centre",
+      "adapter": "talcura",
+      "url": "https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en",
+      "official_domain": "sunnybrook.ca",
+      "also_official": [
+        "sunnybrook.talcura.com"
+      ],
+      "also_official_note": "sunnybrook.ca's Current Opportunities page shows sunnybrook.talcura.com in a frame, checked 2026-12-22.",
+      "found_on": "https://sunnybrook.ca/join-our-team/current-opportunities/",
+      "enabled": false,
+      "max_pages_per_run": 200,
+      "refresh_hours": 336
+    },
+    {
       "id": "interiorhealth",
       "company": "Interior Health",
       "adapter": "schema_jobs",
@@ -2796,7 +2813,8 @@
       "max_pages_per_run": 200,
       "official_domain": "atkinsrealis.com",
       "found_on": "https://careers.atkinsrealis.com/sitemapindex.xml",
-      "enabled": false,
+      "enabled": true,
+      "automatic_deadline_days": 90,
       "refresh_hours": 336
     },
     {

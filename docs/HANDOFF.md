@@ -34,20 +34,21 @@ The owner sorts every employer into one of three categories. Use these names whe
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 40 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Switched on so far: 44 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - Still switched off in sources.json: `lcbo`, `finning`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answered 429 to every
     trial; try them one at a time), `cae` (its Canada filter has another name: a failed trial now prints the names Workday uses),
-    `bombardier` (jobs.bombardier.com did not answer), `wsib` (Oracle list answered with no jobs although `site_number` CX_1001 is the one its careers page links to),
+    `bombardier` (sitemap, 784 of 1,036 addresses in Canada, many jobs in English and French: `place_without_label`,
+    `language_from_text`; waits for a trial), `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
     `translink` (92 jobs listed; 6 of 10 job pages have another layout). New, switched off until a trial passes:
-    `interiorhealth` (sitemap, 1,336 jobs, 300 pages a run), `atkinsrealis` (Canada sitemap, English pages), `stantec` (sitemap,
-    only addresses in Canadian towns: about 2,050, but one job can be listed in up to 17 towns; decide how to show those first),
-    `hhs` (Hamilton Health Sciences) and `epl` (Edmonton Public Library) with the new reader `taleo_classic`.
-  - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8.
+    `sunnybrook` (455 jobs, new reader `talcura`), `stantec` (sitemap, only addresses in Canadian towns: about 2,050, but its job
+    pages are empty without a browser, and one job can be listed in up to 17 towns: decide how to show those first).
+  - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8. Runs 50981131117 and 50981125420: `hhs` 27, `epl` 1, `interiorhealth`
+    1,336 (300 job pages a run), `atkinsrealis` 803 (200 a run).
   - Refused, so left out: SickKids, NB Power, PHSA (jobs.phsa.ca) and Horizon Health (their robots.txt cannot be read); Explore Edmonton,
     Calgary Catholic, Shell Canada, Vancouver Coastal Health, Humber, YVR, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT,
     Lethbridge Polytechnic, Island Health, Co-operators, Cameco, TTC and WorkSafeBC (robots.txt forbids the job list); Elk Island
     Public Schools (ApplyToEducation: only after signing in); LHSC (PeopleSoft sign-in page).
-  - Would need a new reader: Sunnybrook (sunnybrook.talcura.com), Maple Leaf Foods, Unity Health (Infor). Calgary Public Library
+  - Would need a new reader: Maple Leaf Foods, Unity Health (Infor). Calgary Public Library
     (gjobs.neogov.ca) had only two "future opportunities" on 2026-12-22.
 - **Chat 1's area, still open:**
   - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
@@ -238,6 +239,9 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 | AFSC, Alberta Innovates, Sagen, Alberta Pensions Services, Calgary Airport (YYC) | `dayforce` | added 2026-12-22: 5, 4, 8, 6 and 8 jobs |
 | ICBC, Canadian Blood Services | `sf_rmk` | added 2026-12-22: 4 and 46 jobs |
 | AltaLink, Export Development Canada | `job_board_api`, platform `workable` (public widget data; closing dates only when the text states one). EDC lists each job in English and French and some abroad: `french_copies`, `canada_only` | added 2026-12-22: 17 and 15 jobs |
+| Hamilton Health Sciences, Edmonton Public Library | `taleo_classic` (Oracle Taleo Enterprise, <company>.taleo.net: the site's own sitemap `sitemap.jss?portalCode=<section>`, then one page per job whose data is two lists, field names and values) | added 2026-12-22: 27 and 1 jobs |
+| Interior Health | `schema_jobs` (`max_pages_per_run` 300, new jobs first) | added 2026-12-22: 1,336 jobs, filling in over a few runs |
+| AtkinsRéalis | `schema_jobs` on its Canada sitemap, English pages only. Its closing date is always 90 days after posting, so it is not shown (`automatic_deadline_days`) | added 2026-12-22: 803 jobs, filling in over a few runs |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read

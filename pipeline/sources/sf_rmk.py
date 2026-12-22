@@ -13,7 +13,8 @@ sources.json gives "url" (the site's base address, for example https://jobs.toro
 "date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "canada_only": true, with
 "list": "sitemap" (Teck, Nutrien: jobs in several countries, and the sitemap does not say where): the job page's own
 "Location:" line decides, and an address ending in a US ZIP code is not opened at all. CN lists each job in English and in
-French under one "Req Id": it is shown once (listed_jobs.save_in_countries). Only /search/ and /job/ pages are
+French under one "Req Id": it is shown once (listed_jobs.save_in_countries); "language_from_text": true for Bombardier, whose
+pages always say they are in English, and "place_without_label": true, because they give the place on a line of its own. Only /search/ and /job/ pages are
 requested. No HTTP happens in the parse functions."""
 import html as htmllib
 import re
@@ -118,6 +119,20 @@ def _fact(text: str, *labels):
     """The value after "Label:" in the job's own text, on the same line or the next; "| more" lines belong to it."""
     m = re.search(rf"(?mi)^(?:{'|'.join(labels)})\s*:\s*([^\n:]+(?:\n\|[^\n:]+)*)$", text)
     return " ".join(m.group(1).split()) if m else None
+
+
+PLACE_LINE = re.compile(r"(?m)^([^\n:]{2,60}, (?:[A-Z]{2,3}, )?[A-Z]{3}(?:, [A-Z\d][A-Z\d -]{2,9})?)$")
+
+
+def _bare_place(facts: str):
+    """Bombardier writes the place without a label, right above the posting: 'Dorval, QC, CAN, H4S 1Y9', one line each."""
+    return " | ".join(PLACE_LINE.findall(facts[:600])) or None
+
+
+def written_in(text: str) -> str:
+    """'fr' or 'en', by the small words of the text."""
+    count = lambda words: len(re.findall(rf"\b(?:{words})\b", text or "", re.I))
+    return "fr" if count("le|la|les|des|et|une|vous|pour|avec|du|dans") > count("the|and|of|to|in|with|for|you|our|is") else "en"
 
 
 def posting_dates(facts: str):
@@ -254,7 +269,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         job = parse_job_page(html, row["url"], source.get("date_order", ""))
         soup = BeautifulSoup(html, "html.parser")
         facts = html_to_text(str(soup.select_one(".job") or ""))
-        place = _fact(facts, "Location", "Job Location", "Ubicación", "Emplacement de l.emploi")
+        # Bombardier's own text can say "Location: Global 7500/8000" (an aircraft), so there the bare line is the only one used
+        place = _bare_place(facts) if source.get("place_without_label") else \
+            _fact(facts, "Location", "Job Location", "Ubicación", "Emplacement de l.emploi")
         job["location"] = canadian_places(place)
         if not job["location"]:
             raise listed_jobs.Elsewhere([place])
@@ -264,9 +281,11 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             job["posted_date"] = start
         if end and not job["closing_date"]:
             job["closing_date"], job["closing_date_text"] = end, written
-        requisition = _fact(facts, "Req Id", "ID de dem\\.")
+        requisition = _fact(facts, "Req Id", "Requisition ID", "ID de dem\\.")
         if requisition:
             job["requisition"], job["language"] = requisition, (soup.html.get("lang") or "")[:2].lower() if soup.html else ""
+            if source.get("language_from_text"):
+                job["language"] = written_in(job["text"])
         return job
 
     if source.get("list") == "sitemap":          # sites whose search page is filled in by the browser
