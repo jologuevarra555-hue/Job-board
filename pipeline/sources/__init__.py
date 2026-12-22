@@ -1,7 +1,7 @@
 from . import (ahs_careers, assembly_ab, beaumont_jazzhr, camh_oracle, cfseu_wordpress, gc_jobs, bissell_wordpress, calgary_peoplesoft, edmonton_phenom, goa_successfactors, grandeprairie_listing,
                job_board_api, schema_jobs, strathcona_careers, vpd_civilian, workday, sf_rmk, njoyn, avanti_listing, phenom, peoplesoft_cg, dayforce,
                peoplesoft_classic, sf_classic_links, bamboohr, jobvite, avature, adp_wfn,
-               cornerstone, taleo_business, brassring, city_pages, brantford_json, university_affairs, job_bank, hiring_platform, abmunis, municipal_network, taleo_classic, talcura)
+               cornerstone, taleo_business, brassring, city_pages, brantford_json, university_affairs, job_bank, hiring_platform, abmunis, municipal_network, taleo_classic)
 
 ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "goa_successfactors": goa_successfactors, "calgary_peoplesoft": calgary_peoplesoft,
@@ -18,4 +18,11 @@ ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
             "brassring": brassring, "city_pages": city_pages,
             "brantford_json": brantford_json, "university_affairs": university_affairs,
             "job_bank": job_bank, "hiring_platform": hiring_platform,
-            "abmunis": abmunis, "municipal_network": municipal_network, "taleo_classic": taleo_classic, "talcura": talcura}
+            "abmunis": abmunis, "municipal_network": municipal_network, "taleo_classic": taleo_classic}
+
+# careers sites with a reader of their own, on lines of their own: chats adding readers at the same time collide less
+from . import amazon_jobs, apple_jobs   # noqa: E402
+from . import talcura   # noqa: E402
+
+ADAPTERS.update(amazon_jobs=amazon_jobs, apple_jobs=apple_jobs)
+ADAPTERS.update(talcura=talcura)

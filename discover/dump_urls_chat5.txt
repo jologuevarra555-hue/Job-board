@@ -1,0 +1,23 @@
+# chat 5: sample pages of the provinces' and territories' own job sites (run Find job sites with only = dump:dump_urls_chat5)
+https://jobsearch.gov.mb.ca/robots.txt
+https://jobsearch.gov.mb.ca/search.action => (?i)ID=\d+|jobdetail|posting
+https://www.ere.gnb.ca/robots.txt
+https://www.ere.gnb.ca/competition.aspx => (?i)competitionStatus|viewcomp|lngid|\.pdf|id=\d+
+https://www.gov.nt.ca/robots.txt
+https://www.gov.nt.ca/careers/en => /careers/en/job/\d+
+https://yukon.ca/robots.txt
+https://yukon.ca/en/government-yukon-job-listings
+https://www.hiring.gov.nl.ca/robots.txt
+https://www.hiring.gov.nl.ca/ => (?i)job|competition|vacanc
+https://www.saskatchewan.ca/robots.txt
+https://www.saskatchewan.ca/residents/jobs-working-and-training/find-and-apply-for-jobs/jobs-in-the-saskatchewan-public-service/jobs-available-to-the-public => jobs-available-to-the-public/.+
+https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/current-job-postings
+https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/current-job-postings/search
+https://www.gojobs.gov.on.ca/robots.txt
+https://www.gojobs.gov.on.ca/Jobs.aspx => (?i)Preview\.aspx|Job\.aspx
+https://recrutement.carrieres.gouv.qc.ca/robots.txt
+https://recrutement.carrieres.gouv.qc.ca/
+https://www.princeedwardisland.ca/robots.txt
+https://www.princeedwardisland.ca/en/topic/jobs-pei
+https://www.gov.nu.ca/robots.txt
+https://www.gov.nu.ca/en/public-jobs => (?i)/en/.*(job|position|career)

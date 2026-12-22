@@ -6,6 +6,9 @@ For every employer in the candidates file (name + official domain), this opens t
 careers / jobs / employment link (and a few common addresses such as /careers), and records which hiring system the
 careers site uses (Workday, SuccessFactors, Taleo, Oracle, Phenom, iCIMS, ...) with the address where it was found.
 
+Each chat can keep its own list next to candidates.json (candidates_<name>.json); all of them are read together.
+--only list:towns checks just discover/candidates_towns.json (more names after it: only those employers of that list).
+
 A candidate may carry "start": addresses on its official domain to open first (its careers page, when the home page
 does not lead there). Other sites its careers pages link to with a job word are reported as "links", for a person to look
 at: they show which hiring system is used when the finder does not know it.
@@ -366,7 +369,11 @@ def main(argv=None):
         return trial([a.only[0][6:]] + a.only[1:], pages=10)
     if a.only and re.fullmatch(r"dump(:[a-z0-9_]+)?", a.only[0]):
         return dump_pages(Path(a.candidates).parent / f"{a.only[0].partition(':')[2] or 'dump_urls'}.txt")
-    cands = load_candidates(Path(a.candidates))
+    if a.only and (own := re.fullmatch(r"list:([a-z0-9_]+)", a.only[0])):
+        cands = json.loads(Path(a.candidates).with_name(f"candidates_{own[1]}.json").read_text(encoding="utf-8"))["candidates"]
+        a.only = a.only[1:]
+    else:
+        cands = load_candidates(Path(a.candidates))
     if a.only:
         cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]
     with ThreadPoolExecutor(12) as pool:
