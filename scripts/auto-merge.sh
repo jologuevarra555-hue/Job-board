@@ -7,11 +7,13 @@
 #     and the run turns red. Tests that main already fails (for example after new job data) don't block a branch;
 #     the run lists them so they get fixed.
 #   - each merged branch is published and deleted at once, so a restart or a stopped run never loses finished work
+#   - a branch whose work is all inside a newer waiting branch (a chat that saved again before the first save went in)
+#     is not tested or merged by itself: it goes in, and is deleted, together with the newer one
 # Because it handles ALL waiting branches in one go, it doesn't matter if GitHub skips
 # a queued run: the next run picks everything up.
 #
 # Security: a chat branch is untrusted code, and this job holds a token that can push to main. So:
-#   - this script and check_overlap.py run from a copy taken from main before any branch is merged in,
+#   - this script, check_overlap.py and run_tests.py run from a copy taken from main before any branch is merged in,
 #     so a branch cannot change them while they run;
 #   - a branch's code (its tests and any packages it adds) only runs inside a throwaway Docker container that gets
 #     a plain copy of the files in a new git repository: no history, no remote, no token, no secrets.
@@ -24,7 +26,7 @@ set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 if [ -z "${AUTO_MERGE_COPY:-}" ]; then
   AUTO_MERGE_COPY=$(mktemp -d) || exit 1
-  cp scripts/auto-merge.sh scripts/check_overlap.py scripts/review_check.py "$AUTO_MERGE_COPY/" || exit 1
+  cp scripts/auto-merge.sh scripts/check_overlap.py scripts/review_check.py scripts/run_tests.py "$AUTO_MERGE_COPY/" || exit 1
   AUTO_MERGE_COPY="$AUTO_MERGE_COPY" exec bash "$AUTO_MERGE_COPY/auto-merge.sh" "$@"
 fi
 git config user.name  "jologuevarra555-hue"
@@ -87,17 +89,18 @@ run_tests() {
   (cd "$W" && git init -q && git add -A -f .) || { rm -rf "$W"; return 1; }
   if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
     # Fresh container: only the plain files, run as this user, no extra privileges, a time limit.
-    timeout 20m docker run --rm -v "$W:/w" -w /w -e HOME=/tmp --user "$(id -u):$(id -g)" \
+    # run_tests.py (several test files at once) is main's copy, read-only: a branch cannot swap in its own.
+    timeout 20m docker run --rm -v "$W:/w" -v "$AUTO_MERGE_COPY/run_tests.py:/run_tests.py:ro" -w /w -e HOME=/tmp --user "$(id -u):$(id -g)" \
       --cap-drop ALL --security-opt no-new-privileges --pids-limit 1024 "$TEST_IMAGE" sh -c \
       'pip install -q --user --no-warn-script-location -r requirements.txt >/tmp/pip.out 2>&1 ||
          { echo "Could not install requirements.txt:"; tail -15 /tmp/pip.out; exit 1; }
-       python3 -m unittest discover -s tests' >"$2" 2>&1
+       python3 /run_tests.py' >"$2" 2>&1
     rc=$?
   elif [ "${GITHUB_ACTIONS:-}" = "true" ]; then
     echo "Docker is not available, so the tests cannot run safely. Nothing is merged." >"$2"; rc=1
   else
     # By hand on your own computer: the tests run here, as before.
-    (cd "$W" && python3 -m unittest discover -s tests) >"$2" 2>&1; rc=$?
+    (cd "$W" && python3 "$AUTO_MERGE_COPY/run_tests.py") >"$2" 2>&1; rc=$?
   fi
   rm -rf "$W"
   return $rc
@@ -133,6 +136,25 @@ remove_branch() {
   }
 }
 
+# A newer waiting branch that holds everything in branch $1, if there is one. Of two branches at the same commit, the
+# last by name counts as the newer.
+newer_copy() {
+  local c
+  for c in $(git for-each-ref --format='%(refname)' --contains "refs/remotes/origin/$1" refs/remotes/origin/chat/ | sort -r); do
+    c=${c#refs/remotes/origin/}
+    [ "$c" = "$1" ] && continue
+    if [ "$(git rev-parse "refs/remotes/origin/$c")" = "$(git rev-parse "refs/remotes/origin/$1")" ] && [[ "$c" < "$1" ]]
+    then continue; fi
+    echo "$c"; return 0
+  done
+  return 1
+}
+# The other waiting branches whose work is all inside branch $1: they go in together with it.
+older_copies() {
+  git for-each-ref --format='%(refname)' --merged "refs/remotes/origin/$1" refs/remotes/origin/chat/ \
+    | sed 's#^refs/remotes/origin/##' | grep -vxF "$1"
+}
+
 MAIN_RED=""; MERGED=""; KEPT=""; FIRST=""; GAVE_UP=""; tries=0
 TIME_LIMIT=${TIME_LIMIT:-720}      # seconds; GitHub stops this job after 20 minutes, so no new test run starts after 12
 while :; do
@@ -143,7 +165,12 @@ while :; do
   [ -z "$BRANCHES" ] && echo "Nothing waiting."
   FAILED=""; LATER=""; MOVED=""; : >"$QLINES"
   for b in $BRANCHES; do
+    git rev-parse -q --verify "refs/remotes/origin/$b" >/dev/null || continue        # went in with a newer copy just now
     if [ "$(git rev-list --count HEAD..origin/$b)" = "0" ]; then remove_branch "$b"; continue; fi  # already in main
+    if NEWER=$(newer_copy "$b") && ! approved "$b"; then
+      echo "$b: everything in it is also in $NEWER, which is waiting too. It goes in with that one."; continue
+    fi
+    OLDER=$(older_copies "$b")
     # the chat's own description: its newest commit that is not a merge (safe-push.sh merges main in after the wip commit)
     SUBJ=$(git log -1 --no-merges --format=%s origin/main..origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
     [ -n "$SUBJ" ] || SUBJ=$(git log -1 --format=%s origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
@@ -158,7 +185,7 @@ while :; do
       { echo "Files changed by both:"; git diff --name-only --diff-filter=U; } >/tmp/hold.details 2>/dev/null
       git merge --abort 2>/dev/null; git reset -q --hard "$PREV"; hold "$b" conflict /tmp/hold.details; continue
     fi
-    if git diff --cached --quiet; then remove_branch "$b"; continue; fi   # nothing new
+    if git diff --cached --quiet; then for o in $b $OLDER; do remove_branch "$o"; done; continue; fi   # nothing new
     # The Actions token is not allowed to change workflow files, so those need the owner.
     if git diff --cached --name-only | grep -q '^\.github/workflows/'; then
       echo "$b changes .github/workflows/ - GitHub only lets the owner merge that (open a pull request). Branch kept."
@@ -166,7 +193,7 @@ while :; do
       git reset -q --hard "$PREV"; hold "$b" workflow /tmp/hold.details; continue
     fi
     # The merge rules themselves run with that token, so a change to them needs the owner too.
-    RULES='scripts/(auto-merge\.sh|check_overlap\.py|review_check\.py)'
+    RULES='scripts/(auto-merge\.sh|check_overlap\.py|review_check\.py|run_tests\.py)'
     if git diff --cached --name-only | grep -qxE "$RULES" && ! approved "$b"; then
       echo "$b changes the merge rules - waiting for the owner's review on the dashboard. Branch kept."
       git diff --cached --name-only | grep -xE "$RULES" >/tmp/hold.details
@@ -188,13 +215,14 @@ while :; do
     if [ "$SECONDS" -gt "$TIME_LIMIT" ]; then git reset -q --hard "$PREV"; LATER="$LATER $b"; continue; fi
     LAST=$(git log --format=%s | grep -io '^build [0-9]*' | grep -o '[0-9]*' | sort -n | tail -1)
     N=$(( ${LAST:-0} + 1 ))
-    git commit -q -m "Build $N: $SUBJ" -m "From $b" || exit 1        # safe-push.sh looks for this line to know its work is in main
+    # safe-push.sh looks for its "From" line to know its work is in main
+    git commit -q -m "Build $N: $SUBJ" -m "$(printf 'From %s\n' $b $OLDER)" || exit 1
     if ! checks; then
       echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details; continue
     fi
     git push -q origin HEAD:main || { MOVED=1; break; }
     MERGED="$MERGED $b=$N"; tries=0; echo "Merged $b as Build $N"
-    remove_branch "$b"
+    for o in $b $OLDER; do remove_branch "$o"; done
   done
   [ -n "$MOVED" ] || break
   tries=$((tries + 1)); echo "main moved while testing $b (try $tries) - testing it again on top of it"
