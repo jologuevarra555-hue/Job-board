@@ -2536,7 +2536,11 @@
       "salary_pattern": "\\n(\\$[\\d,.]+(?: - \\$[\\d,.]+)?) / [^(\\n]*\\((per (?:hour|day|week|month|year))\\b",
       "department_selector": "header.job-header img[alt]",
       "department_names": {
-        "Nofrills": "No Frills"
+        "Nofrills": "No Frills",
+        "Superstore": "Real Canadian Superstore",
+        "Your Ind Grocer": "Your Independent Grocer",
+        "Atl Your Ind Grocer": "Your Independent Grocer",
+        "Joe Fresh Standalone": "Joe Fresh"
       },
       "enabled": true
     },
