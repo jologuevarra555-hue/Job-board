@@ -42,12 +42,32 @@ class Parse(unittest.TestCase):
         self.assertEqual((d["title"], d["location"], d["closing_date"]),
                          ("Indigenous affairs officer", "Whitby, ON", "2027-01-11"))
         self.assertEqual(d["salary_text"], "$109,894 to $137,367 annually (To be negotiated)")
+        self.assertIn("\nWork setting\nGovernment department and/or agency\n", d["text"])
+        self.assertIsNone(d["application_url"])          # its "Learn more" link is only the Region's home page
+
+    def test_learn_more_link_to_the_employers_own_posting(self):
+        own = "https://careers.thunderbay.ca/careers-home/jobs?keywords=Planner"
+        page = DIRECT.replace("http://www.durham.ca/", own)
+        d = jb.parse_job_page(page)
+        self.assertEqual((d["application_url"], d["closing_date"]), (own, "2027-01-11"))
+        listing = LIST.replace("The Regional Municipality of Durham", "City of Thunder Bay")
+        for link, kept in ((own, own), ("https://unknown.example/apply", None)):
+            with tempfile.TemporaryDirectory() as tmp:
+                _, saved, _, _ = run(SOURCES["thunderbay"], tmp, listing=listing, job=page.replace(own, link))
+            self.assertEqual(saved["postings"][0]["application_url"], kept)
 
     def test_republished_job_keeps_the_employers_title_and_link_but_no_made_up_deadline(self):
         d = jb.parse_job_page(CIVIC)
         self.assertEqual((d["title"], d["application_url"], d["closing_date"]),
                          ("Chief Building Official", "https://www.civicjobs.ca/jobs?id=117727", None))
         self.assertIn("BC Building Code", d["text"])
+
+    def test_a_text_job_bank_cut_says_where_the_rest_is(self):
+        self.assertNotIn("first part", jb.parse_job_page(CIVIC)["text"])
+        long = CIVIC.replace("BC Building Code,", "BC Building Code, " + "and more " * 60).replace("December 4, 2026", "Salary is under r")
+        text = jb.parse_job_page(long)["text"]
+        self.assertTrue(text.endswith("Salary is under r…\n\nJob Bank shows only the first part of this posting. "
+                                      "The full posting: https://www.civicjobs.ca/jobs?id=117727"), text[-300:])
 
     def test_changed_layout_is_an_error_not_an_empty_board(self):
         for html in ("<html>Welcome</html>", '<span id="results-count">3</span>'):
@@ -89,6 +109,14 @@ class Fetch(unittest.TestCase):
             res = jb.fetch_source(SOURCES["durham"], tmp, sleep=lambda s: None)
         self.assertEqual(res.status, "fetch_failed")
         self.assertIn("FIRECRAWL_API_KEY", res.message)
+
+    def test_new_employers_run_without_a_key_leaves_them_to_collect_jobs(self):
+        from pipeline import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            for key, want in (("", ["regina"]), ("k", ["durham", "regina"])):
+                with mock.patch.object(jb.firecrawl, "api_key", return_value=key):
+                    got = cli.new_sources(tmp, [dict(SOURCES["durham"], enabled=True), SOURCES["regina"]])
+                self.assertEqual([s["id"] for s in got], want)
 
     def test_robots_txt_is_followed(self):
         def fetch(url, **_):

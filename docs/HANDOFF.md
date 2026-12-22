@@ -18,14 +18,17 @@ what is still open, so a new chat can pick up without the old conversation.
   - iCIMS (Guelph, Thunder Bay, Region of Peel, Victoria): retried 2026-12-22, still no DNS answer from here or from
     Firecrawl (also careersen-thunderbay.icims.com), while guelph.ca still links there. Try again later; a reader is needed then.
     Victoria and Thunder Bay can come from Job Bank meanwhile (next point).
-  - **Job Bank (reader `job_bank`, built and tested on real pages 2026-12-22, switched off: waits for the owner).** Its robots.txt
-    allows everything (5 s between pages), but its firewall drops GitHub's computers without an answer (run 50958986217: 18
-    time-outs of 18; Collect jobs, 2026-12-21: only a browser look-alike got through). Firecrawl reads it normally, so the
-    reader uses Firecrawl, once a day per employer (about 6 to 8 pages a day for four employers, ceiling 400 a month).
-    Open jobs there on 2026-12-22: City of North Vancouver 6, Victoria 6, Thunder Bay 5, Durham Region 1 (`cnv`, `victoria`,
-    `thunderbay`, `durham` in sources.json). None for Niagara Region, Dalhousie, Servus, Lacombe, Guelph, Peel; Chatham-Kent only
-    other local employers; Home Hardware only its dealers' stores. If the owner says yes: set `"enabled": true`. Chat 2's cities
-    (Kelowna, Coquitlam, ...) need only a sources.json entry each with this reader, but count the Firecrawl pages first.
+  - **Job Bank (reader `job_bank`): switched on 2026-12-22, the owner said yes to reading it through Firecrawl.** Its robots.txt allows
+    everything (5 s between pages), but its firewall drops GitHub's computers without an answer (run 50958986217: 18 time-outs
+    of 18), so the reader uses Firecrawl, once a day per employer (about 6 to 8 pages a day for four employers, ceiling 400 a
+    month in `pipeline/firecrawl.py`). Only Collect jobs has the Firecrawl key: the New employers workflow skips these employers
+    (`NEEDS_FIRECRAWL`), so a new one appears after the next Collect jobs run, not right after the merge.
+    Open jobs on 2026-12-22: City of North Vancouver 6, Victoria 6, Thunder Bay 5, Durham Region 1 (`cnv`, `victoria`,
+    `thunderbay`, `durham`). None for Niagara Region, Dalhousie, Servus, Lacombe, Guelph, Peel; Chatham-Kent only other local
+    employers; Home Hardware only its dealers' stores. Limits: Job Bank cuts texts republished from CivicJobs.ca at about 4,000
+    characters (the posting then says so and gives the full address), and Thunder Bay writes only a few lines there (its job
+    links to the city's own posting). Chat 2's cities (Kelowna, Coquitlam, ...) need only a sources.json entry each with this
+    reader, but count the Firecrawl pages first.
   - The owner could help find the right page: Greater Sudbury (only a staff-only page found), EPSB teacher postings,
     Penticton (the finder matched Dynacare's board).
   - Not readable, do not retry without a change on their side: UKG (Chatham-Kent, Lacombe, Servus), City of
@@ -186,6 +189,7 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 | Brantford | `brantford_json`: the two public data files behind the city's careers pages (the lists, and every posting in full) | added 2026-12-21: 30 jobs |
 | Lethbridge | `schema_jobs` on careers.lethbridge.ca (Cegid HR; its old Taleo address is gone): sitemap, `text_selector` because the job data holds only the posting's first part, `crawl_delay` 10 as its robots.txt asks | added 2026-12-21: 12 jobs |
 | City of Saskatoon | `sf_rmk` on careers.saskatoon.ca (`"date_order": "mdy"`: closing dates written 12/31/2026; its job pages have no heading, so the title is the page's og:title) | added 2026-12-22: 21 jobs |
+| City of North Vancouver, City of Victoria, City of Thunder Bay, Durham Region | `job_bank` (Canada's Job Bank, read through Firecrawl once a day; `employer` is the name pattern, `partners` the origins accepted) | switched on 2026-12-22: 6, 6, 5 and 1 jobs |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -286,8 +290,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
 2. **AHS:** decided 2026-12-15: read as a browser (done).
 3. **"Collect now" button:** decided 2026-12-22: not wanted. The owner (on Windows) is happy with the collection every
    3 hours. Do not build it unless they ask again.
-4. **Job Bank through Firecrawl** (City of North Vancouver, Victoria, Thunder Bay, Durham Region: 18 jobs on 2026-12-22): yes or no? See
-   chat 1's area at the top.
+4. **Job Bank through Firecrawl:** decided 2026-12-22: yes (done, see chat 1's area at the top).
 5. The owner said they want to think about a better overall plan before more is built.
 
 ## Housekeeping

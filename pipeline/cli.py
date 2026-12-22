@@ -63,8 +63,12 @@ def lane(source) -> str:
 
 
 def new_sources(root, sources) -> list:
-    """The employers that are switched on and have no saved jobs file yet."""
+    """The employers that are switched on and have no saved jobs file yet. Those read only through Firecrawl (Job Bank) are
+    left to Collect jobs when this run has no Firecrawl key."""
+    from . import firecrawl
+    from .sources import ADAPTERS
     return [s for s in sources if s.get("enabled", True) is not False
+            and (firecrawl.api_key() or not getattr(ADAPTERS.get(s.get("adapter")), "NEEDS_FIRECRAWL", False))
             and not (Path(root) / "data" / "raw" / s["id"] / "postings.json").exists()]
 
 

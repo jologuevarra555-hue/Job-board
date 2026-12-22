@@ -7,12 +7,15 @@ Its robots.txt allows every page and asks for 5 seconds between requests (checke
    where the posting came from) and the number of results. The search also finds similar names, so "employer" in
    sources.json is a pattern the employer's name must match in full;
  * one job: /jobsearch/jobposting/<n>, with schema.org properties (title, description, address, pay, validThrough) and,
-   for a republished posting, the employer's own title and the link to the full posting.
+   for a republished posting, the employer's own title and the link to the full posting. A posting made on Job Bank itself
+   has its details in headed sections (some employers write very little there: Thunder Bay) and often a "Learn more about
+   this job" link to the employer's own posting.
 Jobs Job Bank copied from private boards (indeed.com, ...) are left out unless "partners" in sources.json names them.
 
 How it is read: Job Bank's firewall does not answer GitHub's computers (connection dropped, 2026-12-21 and -22), so the
 pages are read through Firecrawl, within firecrawl.py's monthly ceiling, and an employer's list at most once every
-"min_hours" (default 22). Without a Firecrawl key nothing is read. No HTTP happens in the parse functions."""
+"min_hours" (default 22; owner's decision 2026-12-22). Without a Firecrawl key nothing is read, so the New employers
+workflow, which has none, leaves these employers to Collect jobs (NEEDS_FIRECRAWL). No HTTP happens in the parse functions."""
 import re
 import time
 from datetime import datetime, timedelta
@@ -21,9 +24,10 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
-from .. import firecrawl
+from .. import firecrawl, trust
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..storage import read_json
+from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
 from .sf_rmk import parse_date
@@ -32,6 +36,8 @@ HOST = "www.jobbank.gc.ca"
 PER_PAGE = 25
 MAX_LIST_PAGES = 4
 PARTNERS = ("Job Bank", "CivicJobs.ca")
+NEEDS_FIRECRAWL = True
+CUT_AT = 3900                       # Job Bank stops a republished text at about 4,000 characters, mid-sentence
 
 
 def _t(el):
@@ -79,18 +85,27 @@ def parse_job_page(html: str) -> dict:
     if own:
         title = own.group(1).strip()
     link = main.select_one("a#externalJobLink[href]")
+    republished = bool(own or link)
+    link = link or main.select_one(".external-job a[href]")
     link = link["href"].strip() if link else ""
+    if not link.startswith("https://") or not urlsplit(link).path.strip("/"):
+        link = ""                                     # nothing, or only the employer's home page
+    if not republished:
+        sections = "\n\n".join(html_to_text(str(x)).strip() for x in main.select(".job-posting-detail-requirements"))
+        text = sections or text
+    elif link and len(text) >= CUT_AT and text[-1] not in ".!?":
+        text = f"{text}…\n\nJob Bank shows only the first part of this posting. The full posting: {link}"
     city, region = (_t(main.select_one(f'[property="{p}"]')) for p in ("addressLocality", "addressRegion"))
     pay = _t(main.select_one('[property="baseSalary"] [property="value"]'))
     pay = re.sub(r"\b(?:YEAR|HOUR|MONTH|WEEK|DAY)\s+(?=[a-z])", "", re.sub(r"\$\s+", "$", pay)).strip()
     until = _t(main.select_one('[property="validThrough"]'))
     # The republished posting seen (2026-12-22) was "advertised until" exactly a month after posting, which looks like Job
     # Bank's own default, not the employer's deadline: so only a posting made on Job Bank itself gives a closing date.
-    closing = parse_date(until) if not own and not link else None
+    closing = None if republished else parse_date(until)
     return {"title": title, "location": ", ".join(x for x in (city, region) if x) or None, "salary_text": pay or None,
             "employment_status": _t(main.select_one('[property="employmentType"]')) or None,
             "closing_date": closing, "closing_date_text": f"Advertised until {closing}" if closing else None,
-            "application_url": link if link.startswith("https://") else None, "text": text}
+            "application_url": link or None, "text": text}
 
 
 def _through_firecrawl(url, **kw):
@@ -146,7 +161,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     rows = [r for r in found.values() if re.fullmatch(source["employer"], r["employer"], re.I) and r["partner"] in partners]
 
     def read(row):
-        return parse_job_page(get(row["url"]).body.decode("utf-8", errors="replace"))
+        job = parse_job_page(get(row["url"]).body.decode("utf-8", errors="replace"))
+        if job["application_url"] and not trust.trusted_host(trust.host_of(job["application_url"]), source):
+            job["application_url"] = None             # an address we don't know: the job stays, without that link
+        return job
 
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit,
                             note="" if rows else f"{source['company']} has no jobs on Job Bank right now.")
