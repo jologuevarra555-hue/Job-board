@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup
 from .budget import deadline
 from .run import run_source
 from .sources import ADAPTERS
-from .storage import write_bytes_atomic
+from .storage import read_jobs, read_json, write_bytes_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -72,6 +72,14 @@ def new_sources(root, sources) -> list:
             and not (Path(root) / "data" / "raw" / s["id"] / "postings.json").exists()]
 
 
+def last_read(root, source) -> str:
+    """When this employer's saved jobs were last read ("" = never), to let the one that waited longest go first."""
+    try:
+        return read_json(Path(root) / "data" / "raw" / source["id"] / "postings.json", default={}).get("retrieved_at") or ""
+    except (ValueError, OSError, AttributeError):
+        return ""
+
+
 def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False,
                   only_new=False):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
@@ -107,6 +115,11 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
     lanes = {}
     for s in sources:
         lanes.setdefault(lane(s), []).append(s)
+    # The time budget often ends before a long lane does (Workday's wd3, 2026-12-21: the last seven employers were skipped
+    # run after run), so within a lane the employer that waited longest goes first.
+    for name, members in lanes.items():
+        if len(members) > 1:
+            lanes[name] = sorted(members, key=lambda s: last_read(root, s))
     # A time budget for the whole fetch, so Collect jobs always has time left to save what was read (a run cancelled by
     # its time limit saves nothing). A source not started in time keeps its saved jobs and is read on the next run.
     budget, started = float(os.environ.get("JF_FETCH_BUDGET", str(60 * 60))), clock()
@@ -203,7 +216,6 @@ def cmd_normalize(args):
 
 
 def cmd_report(args):
-    from .storage import read_jobs
     doc = read_jobs(ROOT / "data" / "normalized" / "jobs.json")
     if not doc:
         print("No normalized jobs yet. Run:  python -m pipeline.cli normalize")

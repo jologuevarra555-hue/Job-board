@@ -2202,8 +2202,8 @@
       "enabled": false,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "location_search": "Canada",
-      "location_search_note": "Canada only (the site's own location search, 2026-12-22): it also lists jobs abroad."
+      "list": "sitemap",
+      "canada_only": true
     },
     {
       "id": "keyera",
@@ -2349,7 +2349,7 @@
       "site_name": "CX_1",
       "official_domain": "bcferries.com",
       "found_on": "https://www.bcferries.com/careers",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2362,7 +2362,8 @@
       "site_name": "CX_1",
       "official_domain": "fcl.crs",
       "found_on": "https://www.fcl.crs/careers/current-opportunities",
-      "enabled": false,
+      "enabled": true,
+      "max_pages_per_run": 150,
       "refresh_hours": 168
     },
     {
@@ -2388,7 +2389,8 @@
       "site_name": "CX_4001",
       "official_domain": "thp.ca",
       "found_on": "https://www.thp.ca/careers/welcome/A/index.html",
-      "enabled": false,
+      "enabled": true,
+      "max_pages_per_run": 150,
       "refresh_hours": 168,
       "default_location": "Mississauga, ON"
     },
@@ -2399,7 +2401,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/apsc/EXTERNALCANDIDATEPORTAL/jobs",
       "official_domain": "apsc.ca",
       "found_on": "https://www.apsc.ca/page/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -2422,7 +2424,7 @@
       "url": "https://sheridan.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55117&lang=1",
       "official_domain": "sheridancollege.ca",
       "found_on": "https://www.sheridancollege.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2435,7 +2437,7 @@
       "cws": "42",
       "official_domain": "senecapolytechnic.ca",
       "found_on": "https://www.senecapolytechnic.ca/human-resources/careers.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "taleo_business",
       "max_pages_per_run": 150,
@@ -2448,7 +2450,7 @@
       "url": "https://georgebrown.csod.com/ux/ats/careersite/4/home?c=georgebrown",
       "official_domain": "georgebrown.ca",
       "found_on": "https://www.georgebrown.ca/about/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -2461,7 +2463,7 @@
       "ccId": "19000101_000001",
       "official_domain": "oldscollege.ca",
       "found_on": "https://www.oldscollege.ca/about-us/work-at-olds-college.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Olds, AB",
       "refresh_hours": 168
     },
@@ -2497,7 +2499,7 @@
       "site_name": "CX_1",
       "official_domain": "metrolinx.com",
       "found_on": "https://www.metrolinx.com/en/about-us/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -2508,7 +2510,7 @@
       "url": "https://careers.arcresources.com",
       "official_domain": "arcresources.com",
       "found_on": "https://careers.arcresources.com",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2519,7 +2521,7 @@
       "url": "https://jobs.bctransit.com",
       "official_domain": "bctransit.com",
       "found_on": "https://jobs.bctransit.com",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2530,7 +2532,7 @@
       "url": "https://careers.viarail.ca",
       "official_domain": "viarail.ca",
       "found_on": "https://careers.viarail.ca/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2541,7 +2543,7 @@
       "url": "https://careers.cmhc-schl.gc.ca",
       "official_domain": "cmhc-schl.gc.ca",
       "found_on": "https://careers.cmhc-schl.gc.ca/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2552,7 +2554,7 @@
       "url": "https://jobs.sasktel.com",
       "official_domain": "sasktel.com",
       "found_on": "https://jobs.sasktel.com/go/Current-Opportunities/2684517/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2563,7 +2565,7 @@
       "url": "https://jobs.novascotia.ca",
       "official_domain": "novascotia.ca",
       "found_on": "https://jobs.novascotia.ca",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2574,7 +2576,7 @@
       "url": "https://jobs.wawanesa.com",
       "official_domain": "wawanesa.com",
       "found_on": "https://jobs.wawanesa.com/search/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -2674,7 +2676,7 @@
       "url": "https://apply.workable.com/altalink/",
       "official_domain": "altalink.ca",
       "found_on": "https://www.altalink.ca/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2686,7 +2688,9 @@
       "url": "https://apply.workable.com/export-development-canada/",
       "official_domain": "edc.ca",
       "found_on": "https://www.edc.ca/en/about-us/careers.html",
-      "enabled": false,
+      "enabled": true,
+      "french_copies": true,
+      "canada_only": true,
       "refresh_hours": 168
     },
     {
@@ -2701,6 +2705,8 @@
       "official_domain": "translink.ca",
       "found_on": "https://www.translink.ca/careers",
       "enabled": false,
+      "browser_list": true,
+      "max_posting_seq": 8,
       "refresh_hours": 168,
       "default_location": "New Westminster, BC",
       "also_official": [
@@ -2709,18 +2715,108 @@
       "also_official_note": "translink.ca's careers page links to careersconnect.translink.bc.ca, checked 2026-12-22."
     },
     {
-      "id": "nbpower",
-      "company": "NB Power",
-      "adapter": "peoplesoft_cg",
-      "url": "https://www.careers.nbpower.com/psc/prod/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2",
-      "host": "www.careers.nbpower.com",
-      "site": "prod",
-      "node": "HRMS",
-      "site_id": "2",
-      "official_domain": "nbpower.com",
-      "found_on": "https://www.nbpower.com/careers",
+      "id": "icbc",
+      "company": "ICBC",
+      "adapter": "sf_rmk",
+      "url": "https://careers.icbc.com",
+      "official_domain": "icbc.com",
+      "found_on": "https://careers.icbc.com/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "bloodservices",
+      "company": "Canadian Blood Services",
+      "adapter": "sf_rmk",
+      "url": "https://careers.blood.ca",
+      "official_domain": "blood.ca",
+      "found_on": "https://careers.blood.ca/robots.txt",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "yyc",
+      "company": "Calgary Airport Authority",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/yyc/CANDIDATEPORTAL/jobs",
+      "official_domain": "yyc.careers",
+      "found_on": "https://yyc.careers/Opportunities.aspx",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "hhs",
+      "company": "Hamilton Health Sciences",
+      "adapter": "taleo_classic",
+      "url": "https://hhsc.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+      "host": "hhsc.taleo.net",
+      "section": "2",
+      "official_domain": "hamiltonhealthsciences.ca",
+      "found_on": "https://www.hamiltonhealthsciences.ca/",
+      "enabled": false,
+      "max_pages_per_run": 200,
+      "refresh_hours": 336
+    },
+    {
+      "id": "epl",
+      "company": "Edmonton Public Library",
+      "adapter": "taleo_classic",
+      "url": "https://edmonton.taleo.net/careersection/epl-ext/jobsearch.ftl?lang=en",
+      "host": "edmonton.taleo.net",
+      "section": "epl-ext",
+      "official_domain": "epl.ca",
+      "found_on": "https://www.epl.ca/careers/",
       "enabled": false,
       "refresh_hours": 168
+    },
+    {
+      "id": "interiorhealth",
+      "company": "Interior Health",
+      "adapter": "schema_jobs",
+      "url": "https://jobs.interiorhealth.ca/",
+      "sitemap_url": "https://jobs.interiorhealth.ca/sitemap.xml",
+      "job_path": "/ViewJobPosting/",
+      "max_jobs": 3000,
+      "max_pages_per_run": 300,
+      "official_domain": "interiorhealth.ca",
+      "found_on": "https://jobs.interiorhealth.ca/",
+      "enabled": false,
+      "refresh_hours": 336
+    },
+    {
+      "id": "atkinsrealis",
+      "company": "AtkinsRéalis",
+      "adapter": "schema_jobs",
+      "url": "https://careers.atkinsrealis.com/",
+      "sitemap_url": "https://careers.atkinsrealis.com/sitemap-jobs-ca.xml",
+      "job_path": "/en/jobs/",
+      "max_jobs": 2000,
+      "max_pages_per_run": 200,
+      "official_domain": "atkinsrealis.com",
+      "found_on": "https://careers.atkinsrealis.com/sitemapindex.xml",
+      "enabled": false,
+      "refresh_hours": 336
+    },
+    {
+      "id": "stantec",
+      "company": "Stantec",
+      "adapter": "schema_jobs",
+      "url": "https://stantec.jobs/",
+      "sitemap_url": "https://stantec.jobs/sitemaps/index.xml",
+      "job_path": "/job/",
+      "job_pattern": "^https://stantec\\.jobs/[^/]*-(ab|bc|mb|nb|nl|ns|nt|nu|on|pe|qc|sk|yt|can)/",
+      "sitemap_lastmod_unreliable": true,
+      "max_jobs": 4000,
+      "max_pages_per_run": 200,
+      "official_domain": "stantec.com",
+      "also_official": [
+        "stantec.jobs"
+      ],
+      "also_official_note": "stantec.com's careers page leads to stantec.jobs (checked 2026-12-22).",
+      "found_on": "https://stantec.jobs/",
+      "enabled": false,
+      "refresh_hours": 336
     },
     {
       "id": "lakeland",
@@ -2733,24 +2829,8 @@
       "site_id": "2",
       "official_domain": "lakelandcollege.ca",
       "found_on": "https://www.lakelandcollege.ca/about/working-at-lakeland/careers.html",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
-    },
-    {
-      "id": "sickkids",
-      "company": "SickKids (The Hospital for Sick Children)",
-      "adapter": "peoplesoft_cg",
-      "url": "https://career.sickkids.ca:8001/psc/CRHCMPRD/CAREER/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1",
-      "host": "career.sickkids.ca:8001",
-      "site": "CRHCMPRD",
-      "node": "HRMS",
-      "site_id": "1",
-      "official_domain": "sickkids.ca",
-      "found_on": "https://www.sickkids.ca/en/careers-volunteer/careers/",
-      "enabled": false,
-      "refresh_hours": 168,
-      "default_location": "Toronto, ON",
-      "portal": "CAREER"
     },
     {
       "id": "atb",

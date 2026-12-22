@@ -246,7 +246,8 @@ def trial(ids, pages=None) -> int:
                 continue
             errs = collections.Counter((p.get("retrieval_error") or "")[:160] for p in posts if p.get("retrieval_error"))
             for msg, n in errs.most_common(3):
-                print(f"TRIAL   {n} x {msg}", file=sys.stderr)
+                where = next((p.get("url") or p.get("detail_url") for p in posts if (p.get("retrieval_error") or "")[:160] == msg), None)
+                print(f"TRIAL   {n} x {msg}" + (f" (for example {where})" if where else ""), file=sys.stderr)
             withtext = [p for p in posts if p.get("document_text")]
             print(f"TRIAL   {len(withtext)}/{len(posts)} with full text"
                   + (f"; sample: {withtext[0].get('title')!r}, {len(withtext[0]['document_text'])} characters" if withtext else ""),
@@ -264,13 +265,36 @@ def trial(ids, pages=None) -> int:
                     except Exception as e:
                         shown = [p.get("title"), f"{e.__class__.__name__}: {e}"]
                     print("TRIAL     " + " | ".join(map(str, shown)), file=sys.stderr)
-                places = collections.Counter(p.get("location") or "(none)" for p in posts)
-                print(f"TRIAL   places: {places.most_common(25)}", file=sys.stderr)
+                if source["adapter"] == "workday" and source.get("applied_facets") and r.status != "ok":
+                    print(f"TRIAL   Canada filters: {canada_filters(source)}", file=sys.stderr)
                 continue
             for p in withtext[:8]:
                 st = p.get("structured") or {}
                 print(f"TRIAL     {p.get('title')} | {st.get('location')} | closes {st.get('closing_date')}", file=sys.stderr)
     return 0
+
+
+def canada_filters(source) -> list:
+    """The names this employer's Workday site gives its "Canada" filter ("applied_facets" in sources.json)."""
+    from pipeline.sources import workday
+    found = []
+
+    def walk(node, name=None):
+        if isinstance(node, dict):
+            name = node.get("facetParameter") or name
+            if node.get("descriptor") == "Canada" and node.get("id"):
+                found.append((name, node["id"], node.get("count")))
+            node = list(node.values())
+        if isinstance(node, list):
+            for x in node:
+                walk(x, name)
+    try:
+        got = workday.post_json(workday.api_base(source) + "/jobs",
+                                {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}, retries=0)
+        walk(json.loads(got.body).get("facets"))
+    except (FetchError, ValueError) as e:
+        return [str(e)[:200]]
+    return found
 
 
 def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:
