@@ -1,0 +1,677 @@
+{
+ "note": "Chat 4's third list, part c of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Urban Outfitters",
+   "kind": "private",
+   "province": "CA",
+   "domain": "urbn.com",
+   "start": []
+  },
+  {
+   "name": "Abercrombie & Fitch",
+   "kind": "private",
+   "province": "CA",
+   "domain": "abercrombie.com",
+   "start": [
+    "https://careers.abercrombie.com/"
+   ]
+  },
+  {
+   "name": "Levi Strauss Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "levistrauss.com",
+   "start": []
+  },
+  {
+   "name": "JD Sports Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jdsports.ca",
+   "start": []
+  },
+  {
+   "name": "Sporting Life",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sportinglife.ca",
+   "start": []
+  },
+  {
+   "name": "Columbia Sportswear",
+   "kind": "private",
+   "province": "CA",
+   "domain": "columbia.com",
+   "start": []
+  },
+  {
+   "name": "Swarovski",
+   "kind": "private",
+   "province": "CA",
+   "domain": "swarovski.com",
+   "start": [
+    "https://careers.swarovski.com/"
+   ]
+  },
+  {
+   "name": "UAP NAPA Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uapinc.com",
+   "start": []
+  },
+  {
+   "name": "Lordco Auto Parts",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lordco.com",
+   "start": []
+  },
+  {
+   "name": "Kal Tire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kaltire.com",
+   "start": []
+  },
+  {
+   "name": "Fountain Tire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fountaintire.com",
+   "start": []
+  },
+  {
+   "name": "Mr. Lube",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mrlube.com",
+   "start": []
+  },
+  {
+   "name": "Familiprix",
+   "kind": "private",
+   "province": "CA",
+   "domain": "familiprix.com",
+   "start": []
+  },
+  {
+   "name": "Pharmasave",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pharmasave.com",
+   "start": []
+  },
+  {
+   "name": "Specsavers Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "specsavers.ca",
+   "start": []
+  },
+  {
+   "name": "EssilorLuxottica",
+   "kind": "private",
+   "province": "CA",
+   "domain": "essilorluxottica.com",
+   "start": []
+  },
+  {
+   "name": "FYihealth group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fyihealth.com",
+   "start": []
+  },
+  {
+   "name": "New Look Vision Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "newlookvision.ca",
+   "start": []
+  },
+  {
+   "name": "Bulk Barn",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bulkbarn.ca",
+   "start": []
+  },
+  {
+   "name": "M&M Food Market",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mmfoodmarket.com",
+   "start": []
+  },
+  {
+   "name": "Ashley HomeStore Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ashleyfurniture.com",
+   "start": []
+  },
+  {
+   "name": "UFA",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ufa.com",
+   "start": []
+  },
+  {
+   "name": "Purdys Chocolatier",
+   "kind": "private",
+   "province": "CA",
+   "domain": "purdys.com",
+   "start": []
+  },
+  {
+   "name": "Intel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "intel.com",
+   "start": [
+    "https://jobs.intel.com/"
+   ]
+  },
+  {
+   "name": "Sony Interactive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "playstation.com",
+   "start": []
+  },
+  {
+   "name": "HP Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hp.com",
+   "start": [
+    "https://jobs.hp.com/"
+   ]
+  },
+  {
+   "name": "Hewlett Packard Enterprise",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hpe.com",
+   "start": [
+    "https://careers.hpe.com/"
+   ]
+  },
+  {
+   "name": "Lenovo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lenovo.com",
+   "start": [
+    "https://jobs.lenovo.com/"
+   ]
+  },
+  {
+   "name": "Broadcom",
+   "kind": "private",
+   "province": "CA",
+   "domain": "broadcom.com",
+   "start": []
+  },
+  {
+   "name": "Huawei Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "huawei.ca",
+   "start": []
+  },
+  {
+   "name": "Ciena",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ciena.com",
+   "start": []
+  },
+  {
+   "name": "Descartes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "descartes.com",
+   "start": []
+  },
+  {
+   "name": "Coveo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coveo.com",
+   "start": []
+  },
+  {
+   "name": "Thinkific",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thinkific.com",
+   "start": []
+  },
+  {
+   "name": "Behaviour Interactive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bhvr.com",
+   "start": []
+  },
+  {
+   "name": "Eidos",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eidosmontreal.com",
+   "start": []
+  },
+  {
+   "name": "Unity",
+   "kind": "private",
+   "province": "CA",
+   "domain": "unity.com",
+   "start": []
+  },
+  {
+   "name": "Epic Games",
+   "kind": "private",
+   "province": "CA",
+   "domain": "epicgames.com",
+   "start": []
+  },
+  {
+   "name": "Rockstar Games",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockstargames.com",
+   "start": []
+  },
+  {
+   "name": "Faire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "faire.com",
+   "start": []
+  },
+  {
+   "name": "Lyft",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lyft.com",
+   "start": []
+  },
+  {
+   "name": "Pinterest",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pinterest.com",
+   "start": [
+    "https://www.pinterestcareers.com/"
+   ]
+  },
+  {
+   "name": "Reddit",
+   "kind": "private",
+   "province": "CA",
+   "domain": "reddit.com",
+   "start": [
+    "https://redditinc.com/careers"
+   ]
+  },
+  {
+   "name": "Dropbox",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dropbox.com",
+   "start": [
+    "https://jobs.dropbox.com/"
+   ]
+  },
+  {
+   "name": "Atlassian",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atlassian.com",
+   "start": []
+  },
+  {
+   "name": "Datadog",
+   "kind": "private",
+   "province": "CA",
+   "domain": "datadoghq.com",
+   "start": [
+    "https://careers.datadoghq.com/"
+   ]
+  },
+  {
+   "name": "Snowflake",
+   "kind": "private",
+   "province": "CA",
+   "domain": "snowflake.com",
+   "start": [
+    "https://careers.snowflake.com/"
+   ]
+  },
+  {
+   "name": "Databricks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "databricks.com",
+   "start": []
+  },
+  {
+   "name": "Block",
+   "kind": "private",
+   "province": "CA",
+   "domain": "block.xyz",
+   "start": []
+  },
+  {
+   "name": "Affirm",
+   "kind": "private",
+   "province": "CA",
+   "domain": "affirm.com",
+   "start": []
+  },
+  {
+   "name": "Coinbase",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coinbase.com",
+   "start": []
+  },
+  {
+   "name": "Okta",
+   "kind": "private",
+   "province": "CA",
+   "domain": "okta.com",
+   "start": []
+  },
+  {
+   "name": "Twilio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "twilio.com",
+   "start": []
+  },
+  {
+   "name": "MongoDB",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mongodb.com",
+   "start": []
+  },
+  {
+   "name": "Elastic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "elastic.co",
+   "start": [
+    "https://jobs.elastic.co/"
+   ]
+  },
+  {
+   "name": "GitLab",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gitlab.com",
+   "start": [
+    "https://about.gitlab.com/jobs/"
+   ]
+  },
+  {
+   "name": "Cloudflare",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cloudflare.com",
+   "start": []
+  },
+  {
+   "name": "Asana",
+   "kind": "private",
+   "province": "CA",
+   "domain": "asana.com",
+   "start": []
+  },
+  {
+   "name": "Figma",
+   "kind": "private",
+   "province": "CA",
+   "domain": "figma.com",
+   "start": []
+  },
+  {
+   "name": "Canva",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canva.com",
+   "start": [
+    "https://www.lifeatcanva.com/"
+   ]
+  },
+  {
+   "name": "Arctic Wolf",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arcticwolf.com",
+   "start": []
+  },
+  {
+   "name": "eSentire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "esentire.com",
+   "start": []
+  },
+  {
+   "name": "Magnet Forensics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "magnetforensics.com",
+   "start": []
+  },
+  {
+   "name": "ApplyBoard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "applyboard.com",
+   "start": []
+  },
+  {
+   "name": "Miovision",
+   "kind": "private",
+   "province": "CA",
+   "domain": "miovision.com",
+   "start": []
+  },
+  {
+   "name": "Auvik",
+   "kind": "private",
+   "province": "CA",
+   "domain": "auvik.com",
+   "start": []
+  },
+  {
+   "name": "FreshBooks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "freshbooks.com",
+   "start": []
+  },
+  {
+   "name": "Achievers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "achievers.com",
+   "start": []
+  },
+  {
+   "name": "Dayforce",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dayforce.com",
+   "start": []
+  },
+  {
+   "name": "Wave",
+   "kind": "private",
+   "province": "CA",
+   "domain": "waveapps.com",
+   "start": []
+  },
+  {
+   "name": "KOHO",
+   "kind": "private",
+   "province": "CA",
+   "domain": "koho.ca",
+   "start": []
+  },
+  {
+   "name": "Neo Financial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "neofinancial.com",
+   "start": []
+  },
+  {
+   "name": "League",
+   "kind": "private",
+   "province": "CA",
+   "domain": "league.com",
+   "start": []
+  },
+  {
+   "name": "PointClickCare",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pointclickcare.com",
+   "start": []
+  },
+  {
+   "name": "StackAdapt",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stackadapt.com",
+   "start": []
+  },
+  {
+   "name": "Genesys",
+   "kind": "private",
+   "province": "CA",
+   "domain": "genesys.com",
+   "start": []
+  },
+  {
+   "name": "Trulioo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trulioo.com",
+   "start": []
+  },
+  {
+   "name": "Visier",
+   "kind": "private",
+   "province": "CA",
+   "domain": "visier.com",
+   "start": []
+  },
+  {
+   "name": "Diligent",
+   "kind": "private",
+   "province": "CA",
+   "domain": "diligent.com",
+   "start": []
+  },
+  {
+   "name": "Waabi",
+   "kind": "private",
+   "province": "CA",
+   "domain": "waabi.ai",
+   "start": []
+  },
+  {
+   "name": "Ricoh Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ricoh.ca",
+   "start": []
+  },
+  {
+   "name": "Canon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canon.ca",
+   "start": []
+  },
+  {
+   "name": "Iron Mountain Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ironmountain.com",
+   "start": []
+  },
+  {
+   "name": "Eastlink",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eastlink.ca",
+   "start": []
+  },
+  {
+   "name": "Xplore",
+   "kind": "private",
+   "province": "CA",
+   "domain": "xplore.ca",
+   "start": []
+  },
+  {
+   "name": "Torstar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "torstar.com",
+   "start": []
+  },
+  {
+   "name": "The Globe and Mail",
+   "kind": "private",
+   "province": "CA",
+   "domain": "theglobeandmail.com",
+   "start": []
+  },
+  {
+   "name": "Lionsgate",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lionsgate.com",
+   "start": []
+  },
+  {
+   "name": "Cirque du Soleil",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cirquedusoleil.com",
+   "start": []
+  },
+  {
+   "name": "Live Nation Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "livenationentertainment.com",
+   "start": []
+  },
+  {
+   "name": "Maple Leaf Sports & Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mlse.com",
+   "start": []
+  },
+  {
+   "name": "Jazz Aviation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flyjazz.ca",
+   "start": []
+  }
+ ]
+}

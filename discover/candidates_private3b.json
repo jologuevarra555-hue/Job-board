@@ -1,0 +1,681 @@
+{
+ "note": "Chat 4's third list, part b of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Northland Power",
+   "kind": "private",
+   "province": "CA",
+   "domain": "northlandpower.com",
+   "start": []
+  },
+  {
+   "name": "Innergex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "innergex.com",
+   "start": []
+  },
+  {
+   "name": "Boralex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boralex.com",
+   "start": []
+  },
+  {
+   "name": "Superior Propane",
+   "kind": "private",
+   "province": "CA",
+   "domain": "superiorpropane.com",
+   "start": []
+  },
+  {
+   "name": "IAMGOLD",
+   "kind": "private",
+   "province": "CA",
+   "domain": "iamgold.com",
+   "start": []
+  },
+  {
+   "name": "Hudbay Minerals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hudbayminerals.com",
+   "start": []
+  },
+  {
+   "name": "Eldorado Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eldoradogold.com",
+   "start": []
+  },
+  {
+   "name": "Alamos Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alamosgold.com",
+   "start": []
+  },
+  {
+   "name": "Centerra Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "centerragold.com",
+   "start": []
+  },
+  {
+   "name": "Orano Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oranocanada.com",
+   "start": []
+  },
+  {
+   "name": "K+S Potash Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ks-potashcanada.com",
+   "start": []
+  },
+  {
+   "name": "Stelco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stelco.com",
+   "start": []
+  },
+  {
+   "name": "Evraz North America",
+   "kind": "private",
+   "province": "CA",
+   "domain": "evrazna.com",
+   "start": []
+  },
+  {
+   "name": "Gerdau",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gerdau.com",
+   "start": []
+  },
+  {
+   "name": "Alcoa",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alcoa.com",
+   "start": []
+  },
+  {
+   "name": "CF Industries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cfindustries.com",
+   "start": []
+  },
+  {
+   "name": "Dow Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dow.com",
+   "start": []
+  },
+  {
+   "name": "BASF Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "basf.com",
+   "start": [
+    "https://careers.basf.com/"
+   ]
+  },
+  {
+   "name": "Air Liquide Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "airliquide.com",
+   "start": []
+  },
+  {
+   "name": "Linde Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lindecanada.ca",
+   "start": [
+    "https://www.lindecareers.com/"
+   ]
+  },
+  {
+   "name": "Hyundai Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hyundaicanada.com",
+   "start": []
+  },
+  {
+   "name": "Nissan Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nissan.ca",
+   "start": []
+  },
+  {
+   "name": "Mercedes-Benz Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mercedes-benz.ca",
+   "start": []
+  },
+  {
+   "name": "PowerCo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "powerco.de",
+   "start": []
+  },
+  {
+   "name": "Michelin Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "michelin.ca",
+   "start": [
+    "https://jobs.michelinman.com/"
+   ]
+  },
+  {
+   "name": "Goodyear Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goodyear.ca",
+   "start": [
+    "https://jobs.goodyear.com/"
+   ]
+  },
+  {
+   "name": "Bridgestone Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bridgestone.ca",
+   "start": []
+  },
+  {
+   "name": "NFI Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nfigroup.com",
+   "start": []
+  },
+  {
+   "name": "Volvo Group Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "volvogroup.com",
+   "start": [
+    "https://jobs.volvogroup.com/"
+   ]
+  },
+  {
+   "name": "BRP",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brp.com",
+   "start": []
+  },
+  {
+   "name": "Safran Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "safran-group.com",
+   "start": []
+  },
+  {
+   "name": "Heroux-Devtek",
+   "kind": "private",
+   "province": "CA",
+   "domain": "herouxdevtek.com",
+   "start": []
+  },
+  {
+   "name": "Magellan Aerospace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "magellan.aero",
+   "start": []
+  },
+  {
+   "name": "Bell Textron Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bellflight.com",
+   "start": []
+  },
+  {
+   "name": "De Havilland Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dehavilland.com",
+   "start": []
+  },
+  {
+   "name": "IMP Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "impgroup.com",
+   "start": []
+  },
+  {
+   "name": "Eaton Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eaton.com",
+   "start": [
+    "https://jobs.eaton.com/"
+   ]
+  },
+  {
+   "name": "Emerson Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "emerson.com",
+   "start": []
+  },
+  {
+   "name": "Rockwell Automation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockwellautomation.com",
+   "start": []
+  },
+  {
+   "name": "Hitachi Energy Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hitachienergy.com",
+   "start": []
+  },
+  {
+   "name": "Johnson Controls Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "johnsoncontrols.com",
+   "start": [
+    "https://jobs.johnsoncontrols.com/"
+   ]
+  },
+  {
+   "name": "Carrier",
+   "kind": "private",
+   "province": "CA",
+   "domain": "carrier.com",
+   "start": [
+    "https://jobs.carrier.com/"
+   ]
+  },
+  {
+   "name": "Otis Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "otis.com",
+   "start": []
+  },
+  {
+   "name": "Schindler Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "schindler.com",
+   "start": [
+    "https://job.schindler.com/"
+   ]
+  },
+  {
+   "name": "KONE Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kone.ca",
+   "start": []
+  },
+  {
+   "name": "TK Elevator Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tkelevator.com",
+   "start": []
+  },
+  {
+   "name": "Trane Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tranetechnologies.com",
+   "start": [
+    "https://careers.tranetechnologies.com/"
+   ]
+  },
+  {
+   "name": "Caterpillar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "caterpillar.com",
+   "start": [
+    "https://careers.caterpillar.com/"
+   ]
+  },
+  {
+   "name": "Toromont",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toromont.com",
+   "start": []
+  },
+  {
+   "name": "Komatsu",
+   "kind": "private",
+   "province": "CA",
+   "domain": "komatsu.com",
+   "start": []
+  },
+  {
+   "name": "John Deere Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "deere.ca",
+   "start": []
+  },
+  {
+   "name": "CNH Industrial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cnh.com",
+   "start": []
+  },
+  {
+   "name": "Brandt Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brandt.ca",
+   "start": []
+  },
+  {
+   "name": "Wajax",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wajax.com",
+   "start": []
+  },
+  {
+   "name": "SMS Equipment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smsequip.com",
+   "start": []
+  },
+  {
+   "name": "Hilti Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hilti.ca",
+   "start": [
+    "https://careers.hilti.group/"
+   ]
+  },
+  {
+   "name": "Stanley Black & Decker",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stanleyblackanddecker.com",
+   "start": []
+  },
+  {
+   "name": "Canam Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canam.com",
+   "start": []
+  },
+  {
+   "name": "CCL Industries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cclind.com",
+   "start": []
+  },
+  {
+   "name": "TC Transcontinental",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tctranscontinental.com",
+   "start": []
+  },
+  {
+   "name": "Mercer International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mercerint.com",
+   "start": []
+  },
+  {
+   "name": "Weyerhaeuser",
+   "kind": "private",
+   "province": "CA",
+   "domain": "weyerhaeuser.com",
+   "start": []
+  },
+  {
+   "name": "Celestica",
+   "kind": "private",
+   "province": "CA",
+   "domain": "celestica.com",
+   "start": []
+  },
+  {
+   "name": "WK Kellogg",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wkkellogg.com",
+   "start": []
+  },
+  {
+   "name": "Conagra Brands Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conagrabrands.com",
+   "start": [
+    "https://careers.conagrabrands.com/"
+   ]
+  },
+  {
+   "name": "Olymel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "olymel.ca",
+   "start": []
+  },
+  {
+   "name": "Exceldor",
+   "kind": "private",
+   "province": "CA",
+   "domain": "exceldor.ca",
+   "start": []
+  },
+  {
+   "name": "Sofina Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sofinafoods.com",
+   "start": []
+  },
+  {
+   "name": "JBS Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jbsfoodscanada.com",
+   "start": []
+  },
+  {
+   "name": "ADM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adm.com",
+   "start": []
+  },
+  {
+   "name": "Bunge",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bunge.com",
+   "start": []
+  },
+  {
+   "name": "Richardson International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "richardson.ca",
+   "start": []
+  },
+  {
+   "name": "Parrish & Heimbecker",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parrishandheimbecker.com",
+   "start": []
+  },
+  {
+   "name": "G3 Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "g3.ca",
+   "start": []
+  },
+  {
+   "name": "FGF Brands",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fgfbrands.com",
+   "start": []
+  },
+  {
+   "name": "Bimbo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bimbocanada.com",
+   "start": []
+  },
+  {
+   "name": "Dare Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "darefoods.com",
+   "start": []
+  },
+  {
+   "name": "Premium Brands",
+   "kind": "private",
+   "province": "CA",
+   "domain": "premiumbrandsholdings.com",
+   "start": []
+  },
+  {
+   "name": "High Liner Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "highlinerfoods.com",
+   "start": []
+  },
+  {
+   "name": "Clearwater Seafoods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clearwater.ca",
+   "start": []
+  },
+  {
+   "name": "Cooke",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cookeseafood.com",
+   "start": []
+  },
+  {
+   "name": "Lassonde Industries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lassonde.com",
+   "start": []
+  },
+  {
+   "name": "Sleeman Breweries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sleemanbreweries.ca",
+   "start": []
+  },
+  {
+   "name": "Andrew Peller",
+   "kind": "private",
+   "province": "CA",
+   "domain": "andrewpeller.com",
+   "start": []
+  },
+  {
+   "name": "Arterra Wines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arterracanada.com",
+   "start": []
+  },
+  {
+   "name": "Restaurant Brands International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rbi.com",
+   "start": [
+    "https://careers.rbi.com/"
+   ]
+  },
+  {
+   "name": "Pizza Pizza",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pizzapizza.ca",
+   "start": []
+  },
+  {
+   "name": "Northland Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "northland.ca",
+   "start": []
+  },
+  {
+   "name": "Whole Foods Market Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wholefoodsmarket.com",
+   "start": [
+    "https://careers.wholefoodsmarket.com/"
+   ]
+  },
+  {
+   "name": "Dormez-vous",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dormezvous.com",
+   "start": []
+  },
+  {
+   "name": "Inditex Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "inditex.com",
+   "start": [
+    "https://www.inditexcareers.com/"
+   ]
+  },
+  {
+   "name": "American Eagle",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ae.com",
+   "start": []
+  }
+ ]
+}

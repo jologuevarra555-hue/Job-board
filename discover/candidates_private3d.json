@@ -1,0 +1,701 @@
+{
+ "note": "Chat 4's third list, part d of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Swissport Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "swissport.com",
+   "start": []
+  },
+  {
+   "name": "Menzies Aviation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "menziesaviation.com",
+   "start": []
+  },
+  {
+   "name": "Canadian North",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadiannorth.com",
+   "start": []
+  },
+  {
+   "name": "Harbour Air",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harbourair.com",
+   "start": []
+  },
+  {
+   "name": "Canada Cartage",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadacartage.com",
+   "start": []
+  },
+  {
+   "name": "Mullen Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mullen-group.com",
+   "start": []
+  },
+  {
+   "name": "Kriska",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kriska.com",
+   "start": []
+  },
+  {
+   "name": "Manitoulin Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "manitoulintransport.com",
+   "start": []
+  },
+  {
+   "name": "Trimac",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trimac.com",
+   "start": []
+  },
+  {
+   "name": "Ryder Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ryder.com",
+   "start": []
+  },
+  {
+   "name": "Penske",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gopenske.com",
+   "start": []
+  },
+  {
+   "name": "C.H. Robinson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chrobinson.com",
+   "start": []
+  },
+  {
+   "name": "Kuehne+Nagel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kuehne-nagel.com",
+   "start": [
+    "https://jobs.kuehne-nagel.com/"
+   ]
+  },
+  {
+   "name": "DSV Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dsv.com",
+   "start": []
+  },
+  {
+   "name": "Livingston International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "livingstonintl.com",
+   "start": []
+  },
+  {
+   "name": "Expeditors",
+   "kind": "private",
+   "province": "CA",
+   "domain": "expeditors.com",
+   "start": []
+  },
+  {
+   "name": "CSL Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cslships.com",
+   "start": []
+  },
+  {
+   "name": "Seaspan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "seaspan.com",
+   "start": []
+  },
+  {
+   "name": "DP World Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dpworld.com",
+   "start": []
+  },
+  {
+   "name": "First Student Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "firststudentinc.com",
+   "start": []
+  },
+  {
+   "name": "Avis Budget Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "avisbudgetgroup.com",
+   "start": [
+    "https://jobs.avisbudgetgroup.com/"
+   ]
+  },
+  {
+   "name": "Hertz Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hertz.com",
+   "start": []
+  },
+  {
+   "name": "Best Western Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bestwestern.com",
+   "start": []
+  },
+  {
+   "name": "Coast Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coasthotels.com",
+   "start": []
+  },
+  {
+   "name": "Great Canadian Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greatcanadian.com",
+   "start": [
+    "https://gcgaming.com/careers/"
+   ]
+  },
+  {
+   "name": "Gateway Casinos",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gatewaycasinos.com",
+   "start": []
+  },
+  {
+   "name": "Whistler Blackcomb",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vailresorts.com",
+   "start": [
+    "https://jobs.vailresorts.com/"
+   ]
+  },
+  {
+   "name": "Mont Tremblant",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tremblant.ca",
+   "start": []
+  },
+  {
+   "name": "Blue Mountain Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bluemountain.ca",
+   "start": []
+  },
+  {
+   "name": "Revera",
+   "kind": "private",
+   "province": "CA",
+   "domain": "reveraliving.com",
+   "start": []
+  },
+  {
+   "name": "ParaMed",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paramed.com",
+   "start": []
+  },
+  {
+   "name": "Abbott Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "abbott.ca",
+   "start": [
+    "https://www.jobs.abbott/"
+   ]
+  },
+  {
+   "name": "AbbVie Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "abbvie.ca",
+   "start": [
+    "https://careers.abbvie.com/"
+   ]
+  },
+  {
+   "name": "Baxter Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "baxter.ca",
+   "start": [
+    "https://jobs.baxter.com/"
+   ]
+  },
+  {
+   "name": "BD Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bd.com",
+   "start": [
+    "https://jobs.bd.com/"
+   ]
+  },
+  {
+   "name": "Boston Scientific",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bostonscientific.com",
+   "start": [
+    "https://jobs.bostonscientific.com/"
+   ]
+  },
+  {
+   "name": "Stryker Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stryker.com",
+   "start": [
+    "https://careers.stryker.com/"
+   ]
+  },
+  {
+   "name": "Bristol Myers Squibb Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bms.com",
+   "start": [
+    "https://careers.bms.com/"
+   ]
+  },
+  {
+   "name": "Amgen Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amgen.ca",
+   "start": [
+    "https://careers.amgen.com/"
+   ]
+  },
+  {
+   "name": "Gilead",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gilead.com",
+   "start": []
+  },
+  {
+   "name": "Novo Nordisk Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novonordisk.ca",
+   "start": []
+  },
+  {
+   "name": "Teva Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tevacanada.com",
+   "start": []
+  },
+  {
+   "name": "Sandoz Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sandoz.ca",
+   "start": []
+  },
+  {
+   "name": "Bausch Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bauschhealth.com",
+   "start": []
+  },
+  {
+   "name": "Pharmascience",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pharmascience.com",
+   "start": []
+  },
+  {
+   "name": "McKesson Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mckesson.ca",
+   "start": [
+    "https://careers.mckesson.com/"
+   ]
+  },
+  {
+   "name": "Cardinal Health Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cardinalhealth.ca",
+   "start": [
+    "https://jobs.cardinalhealth.com/"
+   ]
+  },
+  {
+   "name": "Thermo Fisher Scientific",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thermofisher.com",
+   "start": [
+    "https://jobs.thermofisher.com/"
+   ]
+  },
+  {
+   "name": "Charles River Laboratories",
+   "kind": "private",
+   "province": "CA",
+   "domain": "criver.com",
+   "start": [
+    "https://jobs.criver.com/"
+   ]
+  },
+  {
+   "name": "IQVIA",
+   "kind": "private",
+   "province": "CA",
+   "domain": "iqvia.com",
+   "start": [
+    "https://jobs.iqvia.com/"
+   ]
+  },
+  {
+   "name": "Philips Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "philips.ca",
+   "start": [
+    "https://www.careers.philips.com/"
+   ]
+  },
+  {
+   "name": "dentalcorp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dentalcorp.ca",
+   "start": []
+  },
+  {
+   "name": "VCA Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vcacanada.com",
+   "start": []
+  },
+  {
+   "name": "Eli Lilly Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lilly.com",
+   "start": [
+    "https://careers.lilly.com/"
+   ]
+  },
+  {
+   "name": "Alcon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alcon.com",
+   "start": []
+  },
+  {
+   "name": "Bausch + Lomb",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bausch.com",
+   "start": []
+  },
+  {
+   "name": "Siemens Healthineers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "siemens-healthineers.com",
+   "start": []
+  },
+  {
+   "name": "Jamieson Wellness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jamiesonwellness.com",
+   "start": []
+  },
+  {
+   "name": "Henkel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "henkel.ca",
+   "start": []
+  },
+  {
+   "name": "SC Johnson Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scjohnson.com",
+   "start": [
+    "https://jobs.scjohnson.com/"
+   ]
+  },
+  {
+   "name": "Reckitt",
+   "kind": "private",
+   "province": "CA",
+   "domain": "reckitt.com",
+   "start": [
+    "https://careers.reckitt.com/"
+   ]
+  },
+  {
+   "name": "Coty",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coty.com",
+   "start": []
+  },
+  {
+   "name": "Mattel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mattel.com",
+   "start": []
+  },
+  {
+   "name": "LEGO",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lego.com",
+   "start": []
+  },
+  {
+   "name": "Spin Master",
+   "kind": "private",
+   "province": "CA",
+   "domain": "spinmaster.com",
+   "start": []
+  },
+  {
+   "name": "Imperial Tobacco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "imperialtobaccocanada.com",
+   "start": []
+  },
+  {
+   "name": "Rothmans Benson & Hedges",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rbhinc.ca",
+   "start": []
+  },
+  {
+   "name": "Canopy Growth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canopygrowth.com",
+   "start": []
+  },
+  {
+   "name": "Tilray",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tilray.com",
+   "start": []
+  },
+  {
+   "name": "Cintas Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cintas.com",
+   "start": [
+    "https://careers.cintas.com/"
+   ]
+  },
+  {
+   "name": "Ecolab Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ecolab.com",
+   "start": [
+    "https://jobs.ecolab.com/"
+   ]
+  },
+  {
+   "name": "Rentokil Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rentokil.com",
+   "start": []
+  },
+  {
+   "name": "Waste Connections of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wasteconnections.com",
+   "start": []
+  },
+  {
+   "name": "Veolia",
+   "kind": "private",
+   "province": "CA",
+   "domain": "veolia.ca",
+   "start": []
+  },
+  {
+   "name": "ServiceMaster",
+   "kind": "private",
+   "province": "CA",
+   "domain": "servicemaster.ca",
+   "start": []
+  },
+  {
+   "name": "Sunbelt Rentals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunbeltrentals.com",
+   "start": []
+  },
+  {
+   "name": "United Rentals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "unitedrentals.com",
+   "start": [
+    "https://jobs.unitedrentals.com/"
+   ]
+  },
+  {
+   "name": "Wesco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wesco.com",
+   "start": []
+  },
+  {
+   "name": "Guillevin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "guillevin.com",
+   "start": []
+  },
+  {
+   "name": "EMCO",
+   "kind": "private",
+   "province": "CA",
+   "domain": "emcoltd.com",
+   "start": []
+  },
+  {
+   "name": "Wolseley Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wolseleyinc.ca",
+   "start": []
+  },
+  {
+   "name": "Fastenal",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fastenal.com",
+   "start": []
+  },
+  {
+   "name": "Acklands Grainger",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grainger.ca",
+   "start": []
+  },
+  {
+   "name": "Uline Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uline.ca",
+   "start": []
+  },
+  {
+   "name": "Rexel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rexel.ca",
+   "start": []
+  },
+  {
+   "name": "Russel Metals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "russelmetals.com",
+   "start": []
+  },
+  {
+   "name": "Samuel, Son & Co.",
+   "kind": "private",
+   "province": "CA",
+   "domain": "samuel.com",
+   "start": []
+  },
+  {
+   "name": "Univar Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "univarsolutions.com",
+   "start": []
+  },
+  {
+   "name": "Corteva",
+   "kind": "private",
+   "province": "CA",
+   "domain": "corteva.ca",
+   "start": [
+    "https://careers.corteva.com/"
+   ]
+  },
+  {
+   "name": "Syngenta Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "syngenta.ca",
+   "start": []
+  },
+  {
+   "name": "Bonduelle Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bonduelle.com",
+   "start": []
+  },
+  {
+   "name": "Labcorp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "labcorp.com",
+   "start": [
+    "https://careers.labcorp.com/"
+   ]
+  }
+ ]
+}

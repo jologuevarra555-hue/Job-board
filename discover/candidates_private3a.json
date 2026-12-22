@@ -1,0 +1,705 @@
+{
+ "note": "Chat 4's third list, part a of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Laurentian Bank",
+   "kind": "private",
+   "province": "CA",
+   "domain": "laurentianbank.ca",
+   "start": []
+  },
+  {
+   "name": "Alterna Savings",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alterna.ca",
+   "start": []
+  },
+  {
+   "name": "FirstOntario Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "firstontario.com",
+   "start": []
+  },
+  {
+   "name": "Libro Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "libro.ca",
+   "start": []
+  },
+  {
+   "name": "Assiniboine Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "acu.ca",
+   "start": []
+  },
+  {
+   "name": "Conexus Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conexus.ca",
+   "start": []
+  },
+  {
+   "name": "First West Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "firstwestcu.ca",
+   "start": []
+  },
+  {
+   "name": "Empire Life",
+   "kind": "private",
+   "province": "CA",
+   "domain": "empire.ca",
+   "start": []
+  },
+  {
+   "name": "Equitable Life of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equitable.ca",
+   "start": []
+  },
+  {
+   "name": "Gore Mutual",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goremutual.ca",
+   "start": []
+  },
+  {
+   "name": "Northbridge Financial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nbfc.com",
+   "start": []
+  },
+  {
+   "name": "BrokerLink",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brokerlink.ca",
+   "start": []
+  },
+  {
+   "name": "HUB International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hubinternational.com",
+   "start": []
+  },
+  {
+   "name": "Marsh McLennan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marshmclennan.com",
+   "start": [
+    "https://careers.marshmclennan.com/"
+   ]
+  },
+  {
+   "name": "Gallagher Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ajg.com",
+   "start": [
+    "https://jobs.ajg.com/"
+   ]
+  },
+  {
+   "name": "CI Financial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cifinancial.com",
+   "start": []
+  },
+  {
+   "name": "AGF",
+   "kind": "private",
+   "province": "CA",
+   "domain": "agf.com",
+   "start": []
+  },
+  {
+   "name": "BlackRock",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blackrock.com",
+   "start": [
+    "https://careers.blackrock.com/"
+   ]
+  },
+  {
+   "name": "Morgan Stanley",
+   "kind": "private",
+   "province": "CA",
+   "domain": "morganstanley.com",
+   "start": []
+  },
+  {
+   "name": "JPMorgan Chase",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jpmorganchase.com",
+   "start": [
+    "https://careers.jpmorganchase.com/"
+   ]
+  },
+  {
+   "name": "Goldman Sachs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goldmansachs.com",
+   "start": []
+  },
+  {
+   "name": "Citi",
+   "kind": "private",
+   "province": "CA",
+   "domain": "citi.com",
+   "start": [
+    "https://jobs.citi.com/"
+   ]
+  },
+  {
+   "name": "State Street",
+   "kind": "private",
+   "province": "CA",
+   "domain": "statestreet.com",
+   "start": [
+    "https://careers.statestreet.com/"
+   ]
+  },
+  {
+   "name": "Northern Trust",
+   "kind": "private",
+   "province": "CA",
+   "domain": "northerntrust.com",
+   "start": []
+  },
+  {
+   "name": "Capital One Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "capitalone.com",
+   "start": [
+    "https://www.capitalonecareers.com/"
+   ]
+  },
+  {
+   "name": "PayPal Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paypal.com",
+   "start": [
+    "https://careers.pypl.com/"
+   ]
+  },
+  {
+   "name": "Fiserv",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fiserv.com",
+   "start": [
+    "https://careers.fiserv.com/"
+   ]
+  },
+  {
+   "name": "Equifax Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equifax.com",
+   "start": [
+    "https://careers.equifax.com/"
+   ]
+  },
+  {
+   "name": "TransUnion Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "transunion.com",
+   "start": [
+    "https://careers.transunion.com/"
+   ]
+  },
+  {
+   "name": "Morningstar DBRS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "morningstar.com",
+   "start": []
+  },
+  {
+   "name": "S&P Global",
+   "kind": "private",
+   "province": "CA",
+   "domain": "spglobal.com",
+   "start": [
+    "https://careers.spglobal.com/"
+   ]
+  },
+  {
+   "name": "Moody's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "moodys.com",
+   "start": [
+    "https://careers.moodys.com/"
+   ]
+  },
+  {
+   "name": "goeasy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goeasy.com",
+   "start": []
+  },
+  {
+   "name": "TMX Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tmx.com",
+   "start": []
+  },
+  {
+   "name": "RSM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rsmcanada.com",
+   "start": []
+  },
+  {
+   "name": "Oliver Wyman",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oliverwyman.com",
+   "start": [
+    "https://careers.marshmclennan.com/"
+   ]
+  },
+  {
+   "name": "Wipro Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wipro.com",
+   "start": [
+    "https://careers.wipro.com/"
+   ]
+  },
+  {
+   "name": "HCLTech Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hcltech.com",
+   "start": []
+  },
+  {
+   "name": "DXC Technology",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dxc.com",
+   "start": [
+    "https://careers.dxc.com/"
+   ]
+  },
+  {
+   "name": "NTT DATA Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nttdata.com",
+   "start": [
+    "https://careers.nttdata.com/"
+   ]
+  },
+  {
+   "name": "Kyndryl Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kyndryl.com",
+   "start": []
+  },
+  {
+   "name": "Slalom",
+   "kind": "private",
+   "province": "CA",
+   "domain": "slalom.com",
+   "start": [
+    "https://jobs.slalom.com/"
+   ]
+  },
+  {
+   "name": "Norton Rose Fulbright Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nortonrosefulbright.com",
+   "start": []
+  },
+  {
+   "name": "Osler",
+   "kind": "private",
+   "province": "CA",
+   "domain": "osler.com",
+   "start": []
+  },
+  {
+   "name": "Blakes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blakes.com",
+   "start": []
+  },
+  {
+   "name": "Borden Ladner Gervais",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blg.com",
+   "start": []
+  },
+  {
+   "name": "Gowling WLG",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gowlingwlg.com",
+   "start": []
+  },
+  {
+   "name": "McCarthy Tetrault",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mccarthy.ca",
+   "start": []
+  },
+  {
+   "name": "Fasken",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fasken.com",
+   "start": []
+  },
+  {
+   "name": "Arup",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arup.com",
+   "start": [
+    "https://careers.arup.com/"
+   ]
+  },
+  {
+   "name": "Worley",
+   "kind": "private",
+   "province": "CA",
+   "domain": "worley.com",
+   "start": [
+    "https://jobs.worley.com/"
+   ]
+  },
+  {
+   "name": "Fluor Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fluor.com",
+   "start": []
+  },
+  {
+   "name": "Parsons",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parsons.com",
+   "start": [
+    "https://jobs.parsons.com/"
+   ]
+  },
+  {
+   "name": "KBR Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kbr.com",
+   "start": [
+    "https://careers.kbr.com/"
+   ]
+  },
+  {
+   "name": "Englobe",
+   "kind": "private",
+   "province": "CA",
+   "domain": "englobecorp.com",
+   "start": []
+  },
+  {
+   "name": "exp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "exp.com",
+   "start": [
+    "https://careers.exp.com/"
+   ]
+  },
+  {
+   "name": "Dillon Consulting",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dillon.ca",
+   "start": []
+  },
+  {
+   "name": "McElhanney",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcelhanney.com",
+   "start": []
+  },
+  {
+   "name": "Klohn Crippen Berger",
+   "kind": "private",
+   "province": "CA",
+   "domain": "klohn.com",
+   "start": []
+  },
+  {
+   "name": "Pomerleau",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pomerleau.ca",
+   "start": []
+  },
+  {
+   "name": "Dragados Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dragados.ca",
+   "start": []
+  },
+  {
+   "name": "Acciona Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "acciona.ca",
+   "start": []
+  },
+  {
+   "name": "Green Infrastructure Partners",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gipi.com",
+   "start": []
+  },
+  {
+   "name": "Black & McDonald",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blackandmcdonald.com",
+   "start": []
+  },
+  {
+   "name": "Modern Niagara",
+   "kind": "private",
+   "province": "CA",
+   "domain": "modernniagara.com",
+   "start": []
+  },
+  {
+   "name": "Colas Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "colascanada.ca",
+   "start": []
+  },
+  {
+   "name": "Brookfield Residential",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brookfieldresidential.com",
+   "start": []
+  },
+  {
+   "name": "Minto Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "minto.com",
+   "start": []
+  },
+  {
+   "name": "RioCan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "riocan.com",
+   "start": []
+  },
+  {
+   "name": "SmartCentres",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smartcentres.com",
+   "start": []
+  },
+  {
+   "name": "QuadReal",
+   "kind": "private",
+   "province": "CA",
+   "domain": "quadreal.com",
+   "start": []
+  },
+  {
+   "name": "Tricon Residential",
+   "kind": "private",
+   "province": "CA",
+   "domain": "triconresidential.com",
+   "start": []
+  },
+  {
+   "name": "CAPREIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "capreit.ca",
+   "start": []
+  },
+  {
+   "name": "Killam",
+   "kind": "private",
+   "province": "CA",
+   "domain": "killamreit.com",
+   "start": []
+  },
+  {
+   "name": "BGIS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bgis.com",
+   "start": []
+  },
+  {
+   "name": "GDI Integrated Facility Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gdi.com",
+   "start": []
+  },
+  {
+   "name": "Dexterra Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dexterra.com",
+   "start": []
+  },
+  {
+   "name": "Chevron Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chevron.com",
+   "start": [
+    "https://careers.chevron.com/"
+   ]
+  },
+  {
+   "name": "ExxonMobil Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "exxonmobil.com",
+   "start": [
+    "https://jobs.exxonmobil.com/"
+   ]
+  },
+  {
+   "name": "bp Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bp.com",
+   "start": []
+  },
+  {
+   "name": "Whitecap Resources",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wcap.ca",
+   "start": []
+  },
+  {
+   "name": "Strathcona Resources",
+   "kind": "private",
+   "province": "CA",
+   "domain": "strathconaresources.com",
+   "start": []
+  },
+  {
+   "name": "Precision Drilling",
+   "kind": "private",
+   "province": "CA",
+   "domain": "precisiondrilling.com",
+   "start": []
+  },
+  {
+   "name": "Ensign Energy Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ensignenergy.com",
+   "start": []
+  },
+  {
+   "name": "Halliburton",
+   "kind": "private",
+   "province": "CA",
+   "domain": "halliburton.com",
+   "start": [
+    "https://jobs.halliburton.com/"
+   ]
+  },
+  {
+   "name": "SLB",
+   "kind": "private",
+   "province": "CA",
+   "domain": "slb.com",
+   "start": [
+    "https://careers.slb.com/"
+   ]
+  },
+  {
+   "name": "Baker Hughes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bakerhughes.com",
+   "start": [
+    "https://careers.bakerhughes.com/"
+   ]
+  },
+  {
+   "name": "Weatherford",
+   "kind": "private",
+   "province": "CA",
+   "domain": "weatherford.com",
+   "start": []
+  },
+  {
+   "name": "NOV",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nov.com",
+   "start": []
+  },
+  {
+   "name": "Enerflex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "enerflex.com",
+   "start": []
+  },
+  {
+   "name": "Secure Waste Infrastructure",
+   "kind": "private",
+   "province": "CA",
+   "domain": "secure.ca",
+   "start": []
+  },
+  {
+   "name": "Algonquin Power and Liberty",
+   "kind": "private",
+   "province": "CA",
+   "domain": "algonquinpower.com",
+   "start": []
+  }
+ ]
+}
