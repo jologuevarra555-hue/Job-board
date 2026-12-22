@@ -18,6 +18,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
  * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
+ * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
 text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
@@ -40,7 +41,7 @@ from ..extract import extract_fields
 from ..fetch import fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..locations import resolve
-from ..urls import absolute, canonical, same_site
+from ..urls import absolute, canonical, page_base, same_site
 from . import html_pages
 from .vpd_civilian import ExtractError, pdf_to_text
 
@@ -152,9 +153,9 @@ def parse_listing(html: str, base_url: str, source) -> list:
     where_listed = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
     if not where_listed:
         raise ParseError("the part of the careers page with the jobs was not found: the site layout may have changed")
-    rows, headings = {}, {}
+    rows, headings, base = {}, {}, page_base(soup, base_url)
     for a in (a for part in where_listed for a in part.find_all("a", href=True)):
-        url = canonical(absolute(base_url, a["href"].strip()).partition("#")[0])
+        url = canonical(absolute(base, a["href"].strip()).partition("#")[0])
         pdf = _is_pdf(url)
         url = url.partition("?")[0] if pdf or source.get("drop_query") else url    # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)
@@ -218,6 +219,12 @@ def parse_job_page(html: str, url: str, source) -> dict:
     named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
     named = named[0].strip() if named else None
     found, _ = extract_fields(text)
+    if source.get("day_first") and not found.get("closing_date") and (
+            m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline") or "")):
+        try:
+            found.update(closing_date=date(int(m[3]), int(m[2]), int(m[1])).isoformat(), closing_date_text=m[0])
+        except ValueError:                                # not a day of the calendar: say nothing
+            pass
     status = found.get("employment_status") or ""
     if re.fullmatch(r"(?:open|closed|active)\b.*", status, re.I):            # the posting's status, not the job's
         status = ""

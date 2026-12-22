@@ -26,7 +26,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
-from ..urls import absolute, same_site
+from ..urls import absolute, page_base, same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
 from .own_pages import _place, _said, _text
@@ -125,6 +125,7 @@ def document_text(body: bytes) -> str:
 
 def parse_listing(html: str, url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
+    base = page_base(soup, url)
     for x in soup.find_all(["script", "style", "nav", "header", "footer", "noscript"]):
         if not (x.name == "header" and x.find_parent("article")):
             x.decompose()
@@ -137,10 +138,11 @@ def parse_listing(html: str, url: str, source) -> list:
         for card in soup.select(source["job_selector"]):
             title = next((t for t in map(_text, card.select(heads)) if t and not VAGUE.fullmatch(t)), "")
             for el in card.find_all("a", href=True):
-                link = absolute(url, el["href"].strip()).partition("#")[0]
+                link = absolute(base, el["href"].strip()).partition("#")[0]
                 if link.startswith("https://") and path.search(urlsplit(link).path) and not skip.search(unquote(link)):
                     link = quote(link, safe="%/:?&=~+,;@!$'()*")
-                    rows[link], order[link] = title, ""
+                    if link not in rows:                  # a second job that links to the first one's document by mistake
+                        rows[link], order[link] = title, ""
                     break
         parts = []
     for part in parts:
@@ -153,7 +155,7 @@ def parse_listing(html: str, url: str, source) -> list:
                     above = words
             if el.name != "a" or not el.get("href"):
                 continue
-            link = absolute(url, el["href"].strip()).partition("#")[0]
+            link = absolute(base, el["href"].strip()).partition("#")[0]
             if link.startswith("http://") and same_site(link, url):      # an old link to its own, now secure, website
                 link = "https" + link[4:]
             link, words = quote(link, safe="%/:?&=~+,;@!$'()*"), _text(el)       # some file names hold spaces

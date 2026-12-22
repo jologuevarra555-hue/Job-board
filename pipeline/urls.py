@@ -8,6 +8,14 @@ def absolute(base: str, href: str) -> str:
     return urljoin(base, href.strip())
 
 
+def page_base(soup, url: str) -> str:
+    """What the page's short links start from: its own address, unless the page names another one on the same site
+    (<base href="https://www.cldn.ca/">), as a browser does."""
+    tag = soup.find("base", href=True)
+    base = absolute(url, tag["href"]) if tag else url
+    return base if same_site(base, url) else url
+
+
 def ascii_url(url: str) -> str:
     """'…/caissière/job/1' -> '…/caissi%C3%A8re/job/1': the form in which an address can be asked for. No other change."""
     return url if url.isascii() else "".join(c if c.isascii() else quote(c) for c in url)

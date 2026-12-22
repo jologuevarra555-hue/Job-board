@@ -101,6 +101,11 @@ class OwnPages(unittest.TestCase):
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
 
+    def test_a_date_with_the_day_first_is_only_read_where_the_site_is_known_for_it(self):
+        page = "<main><h1>Aide</h1><p>" + "The aide supports people at home and in town. " * 6 + "</p><h4>Closing Date</h4><h4>{} 4:30 pm</h4></main>"
+        said = lambda day, **more: own_pages.parse_job_page(page.format(day), self.HOME, dict(self.SRC, **more))["closing_date"]
+        self.assertEqual([said("29/12/2026"), said("05/01/2027", day_first=True), said("31/02/2027", day_first=True)], [None, "2027-01-05", None])
+
     def test_pay_beside_drawn_dots(self):
         dot = '<span class="ATS-bullet-point"></span>'
         page = (f'<main><h1>Manager</h1><p><span>Full Time</span>{dot}<span>Remote</span>{dot}$77,000 - $85,000 CAD per year</p>'
@@ -314,11 +319,27 @@ class PdfList(unittest.TestCase):
         page = '<main><a href="/media/Social Worker (Full Time) 2026.pdf">Social Worker</a></main>'
         self.assertEqual(pdf_list.parse_listing(page, self.URL, {})[0]["url"].rsplit("/", 1)[1], "Social%20Worker%20(Full%20Time)%202026.pdf")
 
+    def test_short_links_start_where_the_page_says(self):
+        """Durham North's page has <base href="https://www.cldn.ca/">; an address on another site is not followed."""
+        page = '<base href="{}"><h3>Team Leader</h3><a href="docs/leader.pdf">Read more</a>'
+        for base, wanted in (("https://org.example/", "https://org.example/docs/leader.pdf"), ("", "https://org.example/about/docs/leader.pdf"),
+                             ("https://elsewhere.example/", "https://org.example/about/docs/leader.pdf")):
+            rows = pdf_list.parse_listing(page.format(base), "https://org.example/about/careers", {})
+            self.assertEqual([r["url"] for r in rows], [wanted], base)
+        rows = own_pages.parse_listing('<base href="/"><a href="jobs/cook">Cook</a>', "https://org.example/about/careers", {"job_path": "^/jobs/"})
+        self.assertEqual([r["url"] for r in rows], ["https://org.example/jobs/cook"])
+
     def test_cards_with_the_title_below_the_link(self):
         page = """<div class="card"><a href="/a.pdf">Job Posting</a><h4>Director</h4></div>
                   <div class="card"><a href="/b.pdf">Job Posting</a><h4>Usher</h4></div>"""
         rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, job_selector=".card"))
         self.assertEqual([(r["title"], r["url"][-6:]) for r in rows], [("Director", "/a.pdf"), ("Usher", "/b.pdf")])
+
+    def test_a_job_that_links_to_another_jobs_document_does_not_rename_it(self):
+        card = '<li class="card"><a class="name">{}</a><div><a href="{}">See the posting here</a></div></li>'
+        page = card.format("Accountant", "/a.pdf") + card.format("Peer Worker", "/a.pdf") + card.format("Cook", "/b.pdf")
+        rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, job_selector=".card", title_selector=".name"))
+        self.assertEqual([(r["title"], r["url"].rsplit("/", 1)[1]) for r in rows], [("Accountant", "a.pdf"), ("Cook", "b.pdf")])
 
     def test_a_document_that_cannot_be_read_is_reported(self):
         for body in (b"<html>", docx("Short"), docx(*self.DUTIES)[:60], docx(*self.DUTIES, head="<!DOCTYPE x>"), b"\xd0\xcf\x11\xe0old"):
@@ -374,6 +395,11 @@ class OnePage(unittest.TestCase):
         self.assertNotIn("Our address", rows[1]["text"])
         rows = one_page.parse_page(self.block("Support Worker (Click to Expand)"), self.URL, self.SRC)
         self.assertEqual(rows[0]["title"], "Support Worker")
+
+    def test_a_job_marked_as_filled_is_left_out(self):
+        page = self.block("Cook") + self.block("Navigator").replace("<p>", "<p>(POSITION FILLED)</p><p>", 1)
+        self.assertEqual([r["title"] for r in one_page.parse_page(page, self.URL, self.SRC)], ["Cook", "Navigator"])
+        self.assertEqual([r["title"] for r in one_page.parse_page(page, self.URL, dict(self.SRC, skip_text="position filled"))], ["Cook"])
 
     def test_a_block_with_only_a_link_is_read_from_its_document(self):
         doc = "https://ymca.example/media/4977"

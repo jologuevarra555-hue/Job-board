@@ -79,6 +79,33 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   them have entries (from `ahwc` to `fsottawa`). Not used: YMCA of Lethbridge (Rippling answers HTTP 403 = no), bgcsac.com (now a
   stranger's site), Tamir (its page asks not to be indexed), Pillar Nonprofit (a job board for others), and those that post only on
   Indeed or SaskJobs (BGC Greater Halifax, McMan, Elizabeth Fry Kamloops, Kamloops Friendship Society, Phoenix Residential Society).
+- **Fifth list, looked up 2026-12-22** (`discover/candidates_nonprofits5a.json`, `5b`: 91 well-known names nobody had looked at; found by
+  comparing a list of well-known organizations with `sources.json`). Prepared from it (off until their trial): Surrey Hospitals
+  Foundation, Ontario Medical Association, Daily Bread (JazzHR); Ontario Brain Institute, OICR, Inuit Tapiriit Kanatami, Praxis, Athletics
+  Canada, Swimming Canada, McConnell Foundation, St. Michael's Homes, Otipemisiwak Métis Government (BambooHR); Métis Nation-Saskatchewan (ADP);
+  The Neighbourhood Group (53 jobs), JGH Foundation, Victoria Hospitals Foundation, Toronto International Festival of Authors, Shalom Village,
+  CancerCare Manitoba Foundation, EmployAbilities, Elizabeth Fry Ottawa (PDF); CHEO Foundation, Good Shepherd Ministries, Goodwill Ontario
+  Great Lakes, Kerry's Place, Muscular Dystrophy Canada (own pages); Toronto Wildlife Centre, Vancouver Aboriginal Friendship Centre (one page).
+  - **A first lookup can land on the wrong page:** Dixon Hall's and TNG's "employment services" help other people find work. Look for
+    "careers" or "join our team" on the site itself before writing an organization off.
+  - Not readable: UKG (Doctors of BC, Métis Nation British Columbia, Coast Mental Health, Prospect); applytojobs.ca, robots.txt says no
+    (Amnesty International Canada); Rippling (Closer to Home); HTTP 403 (Law Society of Ontario, CPA Ontario, Professional Engineers
+    Ontario, CanLearn). Paycor has no reader yet (United Way Greater Toronto). Only on Indeed or Jobillico: Canadian Nurses Association, Homes First,
+    Phare Enfants et Familles. The SHN Foundation's jobs are in the hospital's own Workday list (public, chat 5).
+  - No jobs open that day: WWF-Canada, Luminato, VIFF, C.D. Howe Institute, Rainbow Railroad, Zebra Centre, HSC Foundation, St. Boniface
+    Hospital Foundation, Children's Hospital Foundation of Manitoba, Alzheimer Calgary, Moisson Montréal, Right To Play Canada. Look again.
+  - The list is filled in by script: Dixon Hall, YWCA Toronto, TIFF, Renascent, United Church, Anglican Church, Own the Podium.
+- **53 careers pages from the earlier lists that nobody had read, sampled 2026-12-22.** Prepared (off until their trial): Norwood, Renfrew
+  Educational Services, BGC London (PDF); Our Place Society, National Music Centre, Vibrant Community Health, Interior Community Services
+  (own pages, the last one on Collage); Distress Centre Calgary (ADP), ECO Canada (EasyApply), WUSC (BambooHR).
+  - Only on Indeed: Accessible Housing, URSA, Safehaven, Unionville Home Society, Reconnect, Anova, Rideauwood, Community Living Cambridge.
+  - Not readable: applytojobs.ca (Pacific Salmon Foundation, FH Canada, Toronto Symphony), Rise (More Than a Roof), Avanti (CAS London).
+  - No reader yet: HireHive (House of Friendship), Employment Hero (Between Friends, Outward Bound Canada), Curos (Silvera), StartDate
+    (Victoria Cool Aid), Teamtailor links on the own page (Food Banks Canada).
+  - No jobs open that day: Calgary Foundation, SOS Children's Villages, JA Canada, Katimavik, Saskatoon Food Bank, Opportunities for
+    Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
+- **`scripts/find_sites.py` now puts an organization's own "Careers" before its "Employment services"**, and looks on "About us", "Get
+  involved" and "Contact" when the home page has no careers link. Earlier misses are worth a second lookup.
 - **Community Living Essex County:** its "PTI SW - Kingsville" postings tell the care needs of the people at one house. They are
   left out by title (`skip_titles`); the other jobs are read. The trial's "READ FIRST" check now knows this wording.
 - **Left out on purpose:** SACLA (Lethbridge) and Spectrum Society (Vancouver): their postings describe the people who live in one home.
