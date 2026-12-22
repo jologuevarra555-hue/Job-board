@@ -26,9 +26,13 @@ from . import amazon_jobs, apple_jobs   # noqa: E402
 
 ADAPTERS.update(amazon_jobs=amazon_jobs, apple_jobs=apple_jobs)
 
-from . import avanti_plus, pinpoint   # noqa: E402
+from . import avanti_plus, one_page, pinpoint   # noqa: E402
 
-ADAPTERS.update(avanti_plus=avanti_plus, pinpoint=pinpoint)
+ADAPTERS.update(avanti_plus=avanti_plus, one_page=one_page, pinpoint=pinpoint)
+
+from . import paradox_jobs, smartrecruiters, talentbrew   # noqa: E402
+
+ADAPTERS.update(paradox_jobs=paradox_jobs, smartrecruiters=smartrecruiters, talentbrew=talentbrew)
 
 from . import talcura   # noqa: E402
 

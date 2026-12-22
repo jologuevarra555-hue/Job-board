@@ -1,0 +1,60 @@
+# chat 5: a list page and two job pages of each town that lists jobs on its own site (only = dump:dump_urls_chat5e)
+https://www.huroncounty.ca/jobs/ => /jobs/[a-z0-9-]+/?
+https://www.huntsville.ca/news/careers/ => /news/posts/[a-z0-9-]+/?
+https://northumberland.ca/county-government/careers/ => /job/[a-z0-9-]+/?
+https://rimouski.ca/ville/administration/emplois => /ville/administration/emplois/[a-z0-9-]+
+https://www.easthants.ca/employment/ => /employment/[a-z0-9-]+/?
+https://www.conceptionbaysouth.ca/careers/ => /careers/[a-z0-9-]+/?
+https://www.swiftcurrent.ca/divisions/corporate-services/human-resources/employment-opportunities => /Home/Components/JobPosts/Job/\d+/\d+
+https://www.collingwood.ca/governance-engagement/careers-employment => /governance-engagement/careers-employment/[a-z0-9-]+
+https://www.oxfordcounty.ca/your-government/career-opportunities => /careers/posts/[a-z0-9-]+/?
+https://www.notl.com/apply-job => /employment-opportunities/[a-z0-9-]+
+https://www.thecounty.ca/residents/employment/ => /county_employment/[a-z0-9-]+/?
+https://trail.ca/city-hall/careers-job-postings/ => /job/[a-z0-9-]+/?
+https://www.terrace.ca/city-hall/employment-opportunities => /city-hall/employment-opportunities/[a-z0-9-]+
+https://www.foothillscountyab.ca/careers => /jobs/[a-z0-9-]+
+https://www.oakbay.ca/council-administration/job-openings/ => /job/[a-z0-9-]+/?
+https://www.temiskamingshores.ca/city-hall/employment-opportunities/ => /news/posts/employment-opportunity[a-z0-9-]*/?
+https://www.ville.sorel-tracy.qc.ca/emplois => /emploi/[a-z0-9-]+
+https://www.fernie.ca/EN/main/city/job-opportunities.html => /EN/main/city/job-opportunities/[a-z0-9-]+\.html
+https://www.barrhead.ca/p/employment => /p/job-opportunity[a-z0-9-]*
+https://www.regionofqueens.com/municipal-services/employment/ => /municipal-services/employment/[a-z0-9-]+/?
+https://ville.ddo.qc.ca/travailler/offres-demploi/ => /emplois/[a-z0-9-]+/?
+https://westmount.org/fr/emplois => /fr/emplois/\d[a-z0-9-]+
+https://www.ville.alma.qc.ca/offres-demploi/ => /offre-demploi-[a-z0-9-]+/?
+https://www.strathmore.ca/municipal-centre/working-in-strathmore-careers/ => /municipal-centre/working-in-strathmore-careers/[a-z0-9-]+/?
+https://www.estevan.ca/careers/ => /20\d\d/\d\d/\d\d/[a-z0-9-]+/?
+https://www.city-plap.com/council-administration/careers/ => /news/posts/[a-z0-9-]+/?
+https://grandfallswindsor.com/category/career-opportunities/ => /[a-z0-9-]+-\d+/?
+https://hayriver.com/opportunity-category/employment/ => /opportunity/[a-z0-9-]+/?
+https://www.salmonarm.ca/Jobs.aspx => JobID=
+https://www.rdcounty.ca/Jobs.aspx => JobID=
+https://www.kneehillcounty.com/Jobs.aspx => JobID=
+https://www.whiterockcity.ca/Jobs.aspx
+https://www.williamslake.ca/Jobs.aspx?CID=98
+https://www.uxbridge.ca/town-hall/careers/current-employment-opportunities => current-employment-opportunities/[a-z0-9-]+
+https://www.scugog.ca/council-and-administration/careers-and-volunteering/current-opportunities/ => /careers/|/news/posts/|/jobs?/
+https://www.grimsby.ca/town-hall/careers/current-opportunities/ => /careers/posts/|/news/posts/|/jobs?/
+https://www.haldimandcounty.ca/government-administration/careers-and-volunteering/current-opportunities/ => /careers/posts/|/news/posts/|/jobs?/
+https://www.countyofessex.ca/county-government/careers-and-volunteering/career-opportunities/ => /careers/posts/|/news/posts/|/jobs?/
+https://www.frontenaccounty.ca/government/careers/current-opportunities/ => /current-opportunities/[a-z0-9-]+|/jobs?/
+https://www.wilmot.ca/township-office/jobs-and-volunteering/job-opportunities/ => /careers/posts/|/news/posts/|/jobs?/
+https://www.sooke.ca/municipal-hall/careers-and-volunteering/current-opportunities/ => /careers/posts/|/news/posts/|/jobs?/
+https://brockville.com/careers/ => /careers?/[a-z0-9-]+|/jobs?/
+https://squamish.ca/government-and-administration/district-information/careers/job-postings/ => /job-postings/[a-z0-9-]+
+https://www.fvrd.ca/EN/meta/careers/jobs.html => /jobs/[a-z0-9-]+
+https://www.cariboord.ca/news/career-opportunities/ => /news/posts/
+https://www.comoxvalleyrd.ca/about/careers/current-opportunities => /current-opportunities/[a-z0-9-]+|/jobs?/
+https://county.camrose.ab.ca/careers/employment-opportunities/ => /employment-opportunities/[a-z0-9-]+|/jobs?/
+https://www.westlock.ca/town-hall/employment/postings/ => /careers/posts/|/news/posts/|/jobs?/
+https://mdgreenview.ab.ca/jobs/ => /jobs?/[a-z0-9-]+
+https://www.cityofnb.ca/news/current-employment-opportunities/ => /news/posts/
+https://sjsr.ca/emplois/postes-offerts/ => /emplois?/[a-z0-9-]+
+https://www.boucherville.ca/offres-demploi/ => /offres?-demplois?/[a-z0-9-]+
+https://www.saint-georges.ca/emplois => /emplois/[a-z0-9-]+
+https://www.essatownship.on.ca/business-employment/employment-and-volunteering/
+https://carrieres.ville.magog.qc.ca/fr_CA/annonces => /annonces?/
+https://recrutement.victoriaville.ca/default
+https://town.bonnyville.ab.ca/employment-opportunities/
+https://emplois.blainville.ca/
+https://www.portmoody.com/en/city-hall/careers.aspx

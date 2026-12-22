@@ -36,7 +36,7 @@ class BrowserIdentity(unittest.TestCase):
 
         class R:
             status = 200
-            headers = type("H", (), {"get_content_type": lambda self: "text/html"})()
+            headers = type("H", (), {"get_content_type": lambda self: "text/html", "get": lambda self, name: None})()
             def __enter__(self): return self
             def __exit__(self, *a): return False
             def read(self, n): return b"<html></html>"

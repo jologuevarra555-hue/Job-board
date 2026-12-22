@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 131 organizations switched on by chat 3** (54 + 49 + 20 + 8, listed below by trial). An empty list is normal for a
+- **Total: 163 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -56,8 +56,24 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   one particular adult), Old Brewery Mission (its French Dayforce list), Greenpeace Canada (its deadlines carry last year's
   number, so no deadline is shown), The 519, Canadian Women's Foundation (Collage).
 - **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
-  not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society
-  (read its respite posting for private details first). CMHA York moved to UKG and stays off.
+  not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the
+  third list's entries that are being tried (2026-12-22), and L'Arche (its postings are read for private details first). CMHA York moved to UKG and stays off.
+- **SCOPE Society is on**, without its respite postings (`skip_titles`): the one of 2026-10-29 describes the person who would stay
+  in the worker's home. `skip_titles` now works for every reader that saves through `listed_jobs.py`.
+- **Third list, 447 names** (`discover/candidates_nonprofits3a.json`, `3b`), looked up 2026-12-22. New reader `one_page`: all jobs on
+  one page of the organization's own site, each in a block that opens (YMCA of Hamilton | Burlington | Brantford).
+- **Switched on from the third list, 31 more:**
+  - ADP: CHATS, CMHA Halton, Food Bank of Waterloo Region; Nucleus, CCSA, Canadian Olympic Committee, Tennis Canada (empty that day).
+  - BambooHR: Guelph CHC, CMHA Peel Dufferin, CMHA HKPR, CMHA Windsor-Essex, Human Concern International, UJA Federation, Healthcare
+    Excellence Canada, Birds Canada, Jack.org; Food Banks Mississauga and Skate Canada (empty).
+  - Dayforce: SOAHAC, 360°kids, Power to Change; ACCES Employment and Newcomer Centre of Peel (empty). Workday: VHA, Yee Hong.
+  - Breakfast Club (HRWize, read with `own_pages`), Mila, Osteoporosis Canada, CIHI, Langs, ErinoakKids.
+- **Volunteer roles and unpaid placements are not jobs:** left out with `skip_titles`.
+- **Rise People may not be read.** Its robots.txt forbids everything, but it is sent compressed, and `fetch.py` read it as a file without
+  rules until 2026-12-22 (a few empty sample pages were opened). `fetch.py` now unpacks it, and rules that cannot be read mean stop.
+  This rules out Crohn's and Colitis Canada, ALS Canada, Autism Nova Scotia, Hockey Canada, AARCS and More Than A Roof. Kinsight
+  (Ballistic) and The Royal Conservatory (hrsmart) forbid reading too. Victoria Native Friendship Centre's link leads to Canada Post.
+- **A trial names postings to read first** ("READ FIRST, may describe one person"): `scripts/find_sites.py`, `about_one_person`.
 - **An empty list is not an error:** an employer that never had a job here and shows an empty list is reported as "empty" and does
   not turn a run red. A list that had jobs and suddenly shows none still does.
 - **Left out, not Canadian jobs:** Doctors Without Borders Canada (its list is mostly volunteer roles in Nairobi), World University
@@ -83,5 +99,5 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   FoodShare (Rippling, 403). SmartRecruiters' data (David Suzuki Foundation): robots.txt says no.
 - **Jobs only on Indeed or Jobboom:** Elves Society, Welcome Hall Mission, Maison du Père.
 - **Still to do:** StartDate (Cool Aid, Canuck Place: filled in by script); HRWize (Breakfast Club: its job pages have standard job
-  data); Rise People (Crohn's and Colitis, ALS); postings that are PDF files (Eva's, YWCA Regina, ISANS, Kidney Foundation, Klinic,
+  data); postings that are PDF files (Eva's, YWCA Regina, ISANS, Kidney Foundation, Klinic,
   Foodgrains Bank, UP Community Services); and pages that show every job on one page (SARCAN, Dans la rue, Shaw Festival).

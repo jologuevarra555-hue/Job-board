@@ -1,7 +1,12 @@
 """robots.txt is read the way its standard says (RFC 9309)."""
+import gzip
 import unittest
+import zlib
+from email.message import Message
+from unittest import mock
 
-from pipeline.fetch import Fetched, crawl_delay, robots_allows
+from pipeline import fetch
+from pipeline.fetch import Fetched, FetchError, crawl_delay, robots_allows, unpacked
 from pipeline.robots import Robots
 
 ATB = """User-agent: *
@@ -65,6 +70,40 @@ class Rules(unittest.TestCase):
         self.assertEqual(crawl_delay(site + "/jobs"), 0)                 # not asked yet: nothing is fetched to find out
         self.assertTrue(robots_allows(site + "/jobs", fetch_fn=lambda url, **kw: answer))
         self.assertEqual(crawl_delay(site + "/jobs"), 10)
+
+
+class Compressed(unittest.TestCase):
+    """Rise People sends a compressed robots.txt although nobody asked for one (2026-12-22)."""
+    RULES = b"User-agent: *\nDisallow: /\n"
+
+    def answer(self, body, encoding):
+        head = Message()
+        head["Content-Type"] = "text/plain"
+        if encoding:
+            head["Content-Encoding"] = encoding
+
+        class R:
+            status, headers = 200, head
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n): return body
+            def geturl(self): return "https://zipped.test/robots.txt"
+        return mock.patch.object(fetch, "urlopen", lambda req, timeout: R())
+
+    def test_compressed_rules_are_followed(self):
+        for i, (body, encoding) in enumerate(((gzip.compress(self.RULES), "gzip"), (zlib.compress(self.RULES), "deflate"),
+                                              (self.RULES, None))):
+            with self.answer(body, encoding):
+                self.assertFalse(robots_allows(f"https://zipped{i}.test/jobs"), encoding)
+
+    def test_rules_that_cannot_be_read_mean_stop(self):
+        for i, (body, encoding) in enumerate(((b"\x0b\x02\x80", "br"), (gzip.compress(self.RULES), None), (b"broken", "gzip"))):
+            with self.answer(body, encoding), self.assertRaises(FetchError):
+                robots_allows(f"https://unread{i}.test/jobs")
+
+    def test_a_small_answer_that_unpacks_to_a_huge_one_is_refused(self):
+        with self.assertRaises(FetchError):
+            unpacked(gzip.compress(b"a" * 100_000), "gzip", 50_000, "https://x.test/")
 
 
 if __name__ == "__main__":

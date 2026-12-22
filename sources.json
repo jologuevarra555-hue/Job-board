@@ -2571,13 +2571,31 @@
       "enabled": true
     },
     {
+      "id": "loblaw",
+      "company": "Loblaw",
+      "adapter": "schema_jobs",
+      "url": "https://careers.loblaw.ca/jobs",
+      "sitemap_url": "https://careers.loblaw.ca/sitemap.xml",
+      "job_path": "/job/R",
+      "max_jobs": 4500,
+      "max_pages_per_run": 400,
+      "official_domain": "loblaw.ca",
+      "found_on": "https://www.loblaw.ca/",
+      "salary_pattern": "\\n(\\$[\\d,.]+(?: - \\$[\\d,.]+)?) / [^(\\n]*\\((per (?:hour|day|week|month|year))\\b",
+      "department_selector": "header.job-header img[alt]",
+      "department_names": {
+        "Nofrills": "No Frills"
+      },
+      "enabled": true
+    },
+    {
       "id": "amazon",
       "company": "Amazon",
       "adapter": "amazon_jobs",
       "url": "https://www.amazon.jobs/en/locations/canada",
       "official_domain": "amazon.jobs",
       "found_on": "https://www.amazon.jobs/en/",
-      "enabled": false,
+      "enabled": true,
       "note": "Jobs in Canada only (the site's own country filter): offices and warehouse management. The hourly warehouse jobs are on hiring.amazon.ca, which answers 403, robots.txt included (2026-12-22): not read."
     },
     {
@@ -2586,8 +2604,8 @@
       "adapter": "apple_jobs",
       "url": "https://jobs.apple.com/en-ca/search?location=canada-CANC",
       "official_domain": "apple.com",
-      "found_on": "https://www.apple.com/careers/ca/",
-      "enabled": false,
+      "found_on": "https://jobs.apple.com/en-ca/search?location=canada-CANC",
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2599,14 +2617,1466 @@
       "tenant": "puma",
       "site": "Jobs_at_Puma",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
       "applied_facets_note": "Canada only: PUMA lists jobs worldwide (Workday's own Country filter).",
       "official_domain": "puma.com",
-      "found_on": "https://about.puma.com/en/careers/job-openings",
+      "found_on": "https://about.puma.com/en/careers",
       "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "nike",
+      "company": "Nike",
+      "adapter": "workday",
+      "url": "https://nike.wd1.myworkdayjobs.com/nke",
+      "official_domain": "nike.com",
+      "found_on": "https://careers.nike.com/",
+      "enabled": false,
+      "host": "nike.wd1.myworkdayjobs.com",
+      "tenant": "nike",
+      "site": "nke",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "bestbuy",
+      "company": "Best Buy Canada",
+      "adapter": "workday",
+      "url": "https://bestbuycanada.wd3.myworkdayjobs.com/BestBuyCA_Career",
+      "official_domain": "bestbuy.ca",
+      "found_on": "https://www.bestbuy.ca/en-ca/careers/",
+      "enabled": false,
+      "host": "bestbuycanada.wd3.myworkdayjobs.com",
+      "tenant": "bestbuycanada",
+      "site": "BestBuyCA_Career",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "homedepot",
+      "company": "The Home Depot Canada",
+      "adapter": "workday",
+      "url": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada",
+      "official_domain": "homedepot.ca",
+      "found_on": "https://careers.homedepot.ca/",
+      "enabled": false,
+      "host": "homedepot.wd5.myworkdayjobs.com",
+      "tenant": "homedepot",
+      "site": "CareerDepotCanada",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "nvidia",
+      "company": "NVIDIA",
+      "adapter": "workday",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "official_domain": "nvidia.com",
+      "found_on": "https://jobs.nvidia.com/careers",
+      "enabled": false,
+      "host": "nvidia.wd5.myworkdayjobs.com",
+      "tenant": "nvidia",
+      "site": "NVIDIAExternalCareerSite",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "beneva",
+      "company": "Beneva",
+      "adapter": "workday",
+      "url": "https://beneva.wd10.myworkdayjobs.com/BenevaSite_carriere",
+      "official_domain": "beneva.ca",
+      "found_on": "https://www.beneva.ca/en/jobs",
+      "enabled": false,
+      "host": "beneva.wd10.myworkdayjobs.com",
+      "tenant": "beneva",
+      "site": "BenevaSite_carriere",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "samsung",
+      "company": "Samsung Canada",
+      "adapter": "workday",
+      "url": "https://sec.wd3.myworkdayjobs.com/Samsung_Careers",
+      "official_domain": "samsung.com",
+      "found_on": "https://www.samsung.com/us/careers/",
+      "enabled": false,
+      "host": "sec.wd3.myworkdayjobs.com",
+      "tenant": "sec",
+      "site": "Samsung_Careers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "saputo",
+      "company": "Saputo",
+      "adapter": "workday",
+      "url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers",
+      "official_domain": "saputo.com",
+      "found_on": "https://www.saputo.com/en/careers",
+      "enabled": false,
+      "host": "saputo.wd5.myworkdayjobs.com",
+      "tenant": "saputo",
+      "site": "Saputo_External_Careers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "visa",
+      "company": "Visa",
+      "adapter": "workday",
+      "url": "https://visa.wd5.myworkdayjobs.com/Visa",
+      "official_domain": "visa.com",
+      "found_on": "https://corporate.visa.com/en/careers.html",
+      "enabled": false,
+      "host": "visa.wd5.myworkdayjobs.com",
+      "tenant": "visa",
+      "site": "Visa",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "dollartree",
+      "company": "Dollar Tree Canada",
+      "adapter": "workday",
+      "url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
+      "official_domain": "dollartreecanada.com",
+      "found_on": "https://www.dollartreecanada.com/careers/",
+      "enabled": false,
+      "host": "dollartree.wd5.myworkdayjobs.com",
+      "tenant": "dollartree",
+      "site": "dollartreeca",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "conocophillips",
+      "company": "ConocoPhillips Canada",
+      "adapter": "workday",
+      "url": "https://conocophillips.wd1.myworkdayjobs.com/External",
+      "official_domain": "conocophillips.com",
+      "found_on": "https://careers.conocophillips.com/",
+      "enabled": false,
+      "host": "conocophillips.wd1.myworkdayjobs.com",
+      "tenant": "conocophillips",
+      "site": "External",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "magna",
+      "company": "Magna International",
+      "adapter": "workday",
+      "url": "https://wd3.myworkdaysite.com/recruiting/magna/Magna",
+      "official_domain": "magna.com",
+      "found_on": "https://www.magna.com/careers",
+      "enabled": false,
+      "host": "wd3.myworkdaysite.com",
+      "tenant": "magna",
+      "site": "Magna",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "unilever",
+      "company": "Unilever Canada",
+      "adapter": "workday",
+      "url": "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals",
+      "official_domain": "unilever.com",
+      "found_on": "https://careers.unilever.com/en",
+      "enabled": false,
+      "host": "unilever.wd3.myworkdayjobs.com",
+      "tenant": "unilever",
+      "site": "Unilever_Experienced_Professionals",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "canadagoose",
+      "company": "Canada Goose",
+      "adapter": "workday",
+      "url": "https://canadagoose.wd3.myworkdayjobs.com/CanadaGooseCareers",
+      "official_domain": "canadagoose.com",
+      "found_on": "https://www.canadagoose.com/en-ca/pages/careers",
+      "enabled": false,
+      "host": "canadagoose.wd3.myworkdayjobs.com",
+      "tenant": "canadagoose",
+      "site": "CanadaGooseCareers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "goodlife",
+      "company": "GoodLife Fitness",
+      "adapter": "workday",
+      "url": "https://goodlifefitness.wd3.myworkdayjobs.com/Careers",
+      "official_domain": "goodlifefitness.com",
+      "found_on": "https://jobs.goodlifefitness.com/",
+      "enabled": false,
+      "host": "goodlifefitness.wd3.myworkdayjobs.com",
+      "tenant": "goodlifefitness",
+      "site": "Careers",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "interac",
+      "company": "Interac",
+      "adapter": "workday",
+      "url": "https://interac.wd3.myworkdayjobs.com/Interac",
+      "official_domain": "interac.ca",
+      "found_on": "https://www.interac.ca/en/company/careers/careers-at-interac/",
+      "enabled": false,
+      "host": "interac.wd3.myworkdayjobs.com",
+      "tenant": "interac",
+      "site": "Interac",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "allstate",
+      "company": "Allstate Canada",
+      "adapter": "workday",
+      "url": "https://allstate.wd5.myworkdayjobs.com/allstate_careers",
+      "official_domain": "allstate.ca",
+      "found_on": "https://www.allstate.ca/careers",
+      "enabled": false,
+      "host": "allstate.wd5.myworkdayjobs.com",
+      "tenant": "allstate",
+      "site": "allstate_careers",
+      "applied_facets": {
+        "Country": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "medtronic",
+      "company": "Medtronic Canada",
+      "adapter": "workday",
+      "url": "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers",
+      "official_domain": "medtronic.com",
+      "found_on": "https://www.medtronic.com/en-us/index.html",
+      "enabled": false,
+      "host": "medtronic.wd1.myworkdayjobs.com",
+      "tenant": "medtronic",
+      "site": "MedtronicCareers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "colliers",
+      "company": "Colliers Canada",
+      "adapter": "workday",
+      "url": "https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site",
+      "official_domain": "colliers.com",
+      "found_on": "https://www.colliers.com/en/careers",
+      "enabled": false,
+      "host": "colliers.wd3.myworkdayjobs.com",
+      "tenant": "colliers",
+      "site": "Colliers-External-Career-Site",
+      "applied_facets": {
+        "Location_Country": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "thomsonreuters",
+      "company": "Thomson Reuters",
+      "adapter": "workday",
+      "url": "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site",
+      "official_domain": "thomsonreuters.com",
+      "found_on": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site",
+      "enabled": false,
+      "host": "thomsonreuters.wd5.myworkdayjobs.com",
+      "tenant": "thomsonreuters",
+      "site": "External_Career_Site",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "travelers",
+      "company": "Travelers Canada",
+      "adapter": "workday",
+      "url": "https://travelers.wd5.myworkdayjobs.com/External",
+      "official_domain": "travelers.com",
+      "found_on": "https://careers.travelers.com/",
+      "enabled": false,
+      "host": "travelers.wd5.myworkdayjobs.com",
+      "tenant": "travelers",
+      "site": "External",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "accenture",
+      "company": "Accenture Canada",
+      "adapter": "workday",
+      "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+      "official_domain": "accenture.com",
+      "found_on": "https://www.accenture.com/ca-en/careers/jobsearch",
+      "enabled": false,
+      "host": "accenture.wd103.myworkdayjobs.com",
+      "tenant": "accenture",
+      "site": "AccentureCareers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "aviva",
+      "company": "Aviva Canada",
+      "adapter": "workday",
+      "url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "official_domain": "aviva.ca",
+      "found_on": "https://www.aviva.ca/en/careers/",
+      "enabled": false,
+      "host": "aviva.wd1.myworkdayjobs.com",
+      "tenant": "aviva",
+      "site": "External",
+      "applied_facets": {
+        "Location_Country": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "blackberry",
+      "company": "BlackBerry",
+      "adapter": "workday",
+      "url": "https://bb.wd3.myworkdayjobs.com/BlackBerry",
+      "official_domain": "blackberry.com",
+      "found_on": "https://www.blackberry.com/en/careers",
+      "enabled": false,
+      "host": "bb.wd3.myworkdayjobs.com",
+      "tenant": "bb",
+      "site": "BlackBerry",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "toyota",
+      "company": "Toyota Canada",
+      "adapter": "workday",
+      "url": "https://toyota.wd503.myworkdayjobs.com/Toyota_CA",
+      "official_domain": "toyota.ca",
+      "found_on": "https://www.toyota.ca/en/discover/careers",
+      "enabled": false,
+      "host": "toyota.wd503.myworkdayjobs.com",
+      "tenant": "toyota",
+      "site": "Toyota_CA",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ovintiv",
+      "company": "Ovintiv",
+      "adapter": "workday",
+      "url": "https://ovintiv.wd3.myworkdayjobs.com/ovintivcareers",
+      "official_domain": "ovintiv.com",
+      "found_on": "https://www.ovintiv.com/careers/",
+      "enabled": false,
+      "host": "ovintiv.wd3.myworkdayjobs.com",
+      "tenant": "ovintiv",
+      "site": "ovintivcareers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ellisdon",
+      "company": "EllisDon",
+      "adapter": "workday",
+      "url": "https://ellisdon.wd3.myworkdayjobs.com/Ellis-Don",
+      "official_domain": "ellisdon.com",
+      "found_on": "https://www.ellisdon.com/work-with-us",
+      "enabled": false,
+      "host": "ellisdon.wd3.myworkdayjobs.com",
+      "tenant": "ellisdon",
+      "site": "Ellis-Don",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "holtrenfrew",
+      "company": "Holt Renfrew",
+      "adapter": "workday",
+      "url": "https://myview.wd3.myworkdayjobs.com/Holt_Renfrew_External_Career_Site",
+      "official_domain": "holtrenfrew.com",
+      "found_on": "https://www.holtrenfrew.com/en/about-us#work-with-us-careers",
+      "enabled": false,
+      "host": "myview.wd3.myworkdayjobs.com",
+      "tenant": "myview",
+      "site": "Holt_Renfrew_External_Career_Site",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "cineplex",
+      "company": "Cineplex",
+      "adapter": "workday",
+      "url": "https://cineplex.wd3.myworkdayjobs.com/Cineplex",
+      "official_domain": "cineplex.com",
+      "found_on": "https://corp.cineplex.com/careers",
+      "enabled": false,
+      "host": "cineplex.wd3.myworkdayjobs.com",
+      "tenant": "cineplex",
+      "site": "Cineplex",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "fidelity",
+      "company": "Fidelity Canada",
+      "adapter": "workday",
+      "url": "https://fil.wd3.myworkdayjobs.com/fidelitycanada",
+      "official_domain": "fidelity.ca",
+      "found_on": "https://careers.fidelity.ca/en/index/",
+      "enabled": false,
+      "host": "fil.wd3.myworkdayjobs.com",
+      "tenant": "fil",
+      "site": "fidelitycanada",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ia",
+      "company": "iA Financial Group",
+      "adapter": "workday",
+      "url": "https://ia.wd3.myworkdayjobs.com/Professional",
+      "official_domain": "ia.ca",
+      "found_on": "https://ia.ca/jobs",
+      "enabled": false,
+      "host": "ia.wd3.myworkdayjobs.com",
+      "tenant": "ia",
+      "site": "Professional",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mastercard",
+      "company": "Mastercard",
+      "adapter": "workday",
+      "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+      "official_domain": "mastercard.com",
+      "found_on": "https://careers.mastercard.com/us/en",
+      "enabled": false,
+      "host": "mastercard.wd1.myworkdayjobs.com",
+      "tenant": "mastercard",
+      "site": "CorporateCareers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "riotinto",
+      "company": "Rio Tinto Canada",
+      "adapter": "workday",
+      "url": "https://wd3.myworkdaysite.com/recruiting/riotinto/RioTinto_Careers",
+      "official_domain": "riotinto.com",
+      "found_on": "https://wd3.myworkdaysite.com/en-US/recruiting/riotinto/RioTinto_Careers",
+      "enabled": false,
+      "host": "wd3.myworkdaysite.com",
+      "tenant": "riotinto",
+      "site": "RioTinto_Careers",
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ey",
+      "company": "EY Canada",
+      "adapter": "sf_rmk",
+      "url": "https://careers.ey.com/ey",
+      "official_domain": "ey.com",
+      "found_on": "https://careers.ey.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "underarmour",
+      "company": "Under Armour",
+      "adapter": "sf_rmk",
+      "url": "https://careers.underarmour.com",
+      "official_domain": "underarmour.com",
+      "found_on": "https://careers.underarmour.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sephora",
+      "company": "Sephora Canada",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.sephora.com",
+      "official_domain": "sephora.com",
+      "found_on": "https://jobs.sephora.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sap",
+      "company": "SAP",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.sap.com",
+      "official_domain": "sap.com",
+      "found_on": "https://careers.sap.com/",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt forbids the site's search pages: not read. Kept off.",
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "molsoncoors",
+      "company": "Molson Coors",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.molsoncoors.com",
+      "official_domain": "molsoncoors.com",
+      "found_on": "https://jobs.molsoncoors.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "hatch",
+      "company": "Hatch",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.hatch.com",
+      "official_domain": "hatch.com",
+      "found_on": "https://jobs.hatch.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "novachem",
+      "company": "NOVA Chemicals",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.novachem.com",
+      "official_domain": "novachem.com",
+      "found_on": "https://jobs.novachem.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "dollarama",
+      "company": "Dollarama",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.dollarama.com",
+      "official_domain": "dollarama.com",
+      "found_on": "https://jobs.dollarama.com/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "metro",
+      "company": "Metro Inc. (Metro, Food Basics, Jean Coutu)",
+      "adapter": "sf_rmk",
+      "url": "https://talent.metro.ca",
+      "official_domain": "metro.ca",
+      "found_on": "https://talent.metro.ca/fr",
+      "enabled": false,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "coastcapital",
+      "company": "Coast Capital Savings",
+      "adapter": "sf_rmk",
+      "url": "https://careers.coastcapitalsavings.com",
+      "official_domain": "coastcapitalsavings.com",
+      "found_on": "https://careers.coastcapitalsavings.com/",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "gardaworld",
+      "company": "GardaWorld",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.garda.com",
+      "official_domain": "garda.com",
+      "found_on": "https://jobs.garda.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "apotex",
+      "company": "Apotex",
+      "adapter": "sf_rmk",
+      "url": "https://careers.apotex.com",
+      "official_domain": "apotex.com",
+      "found_on": "https://careers.apotex.com/",
+      "enabled": true,
+      "location_search": "Canada",
+      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "michaels",
+      "company": "Michaels",
+      "adapter": "phenom",
+      "url": "https://careers.michaels.com/us/en",
+      "official_domain": "michaels.com",
+      "found_on": "https://careers.michaels.com/us/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.michaels.com/us/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "bisontransport",
+      "company": "Bison Transport",
+      "adapter": "phenom",
+      "url": "https://careers.bisontransport.com/ca/en",
+      "official_domain": "bisontransport.com",
+      "found_on": "https://careers.bisontransport.com/ca/en",
+      "enabled": true,
+      "sitemap_url": "https://careers.bisontransport.com/ca/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "skechers",
+      "company": "Skechers",
+      "adapter": "phenom",
+      "url": "https://careers.skechers.com/us/en",
+      "official_domain": "skechers.com",
+      "found_on": "https://careers.skechers.com/us/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.skechers.com/us/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "cisco",
+      "company": "Cisco",
+      "adapter": "phenom",
+      "url": "https://careers.cisco.com/global/en",
+      "official_domain": "cisco.com",
+      "found_on": "https://careers.cisco.com/global/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.cisco.com/global/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "opentext",
+      "company": "OpenText",
+      "adapter": "phenom",
+      "url": "https://careers.opentext.com/us/en",
+      "official_domain": "opentext.com",
+      "found_on": "https://careers.opentext.com/us/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.opentext.com/us/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "circlek",
+      "company": "Circle K (Couche-Tard)",
+      "adapter": "phenom",
+      "url": "https://workwithus.circlek.com/ca/en",
+      "official_domain": "circlek.com",
+      "found_on": "https://workwithus.circlek.com/ca/en",
+      "enabled": false,
+      "sitemap_url": "https://workwithus.circlek.com/ca/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "pg",
+      "company": "Procter & Gamble Canada",
+      "adapter": "phenom",
+      "url": "https://www.pgcareers.com/us/en",
+      "official_domain": "pgcareers.com",
+      "found_on": "https://www.pgcareers.com/us/en",
+      "enabled": false,
+      "sitemap_url": "https://www.pgcareers.com/us/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "birdconstruction",
+      "company": "Bird Construction",
+      "adapter": "phenom",
+      "url": "https://careers.bird.ca/ca/en",
+      "official_domain": "bird.ca",
+      "found_on": "https://careers.bird.ca/ca/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.bird.ca/ca/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "roche",
+      "company": "Roche Canada",
+      "adapter": "phenom",
+      "url": "https://careers.roche.com/global/en",
+      "official_domain": "roche.com",
+      "found_on": "https://careers.roche.com/global/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.roche.com/global/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "tjx",
+      "company": "TJX Canada (Winners, HomeSense, Marshalls)",
+      "adapter": "phenom",
+      "url": "https://jobs.tjx.com/global/en",
+      "official_domain": "tjx.com",
+      "found_on": "https://jobs.tjx.com/global/en",
+      "enabled": false,
+      "sitemap_url": "https://jobs.tjx.com/global/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "newbalance",
+      "company": "New Balance",
+      "adapter": "phenom",
+      "url": "https://jobs.newbalance.com/global/en",
+      "official_domain": "newbalance.com",
+      "found_on": "https://jobs.newbalance.com/global/en",
+      "enabled": false,
+      "sitemap_url": "https://jobs.newbalance.com/global/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "adobe",
+      "company": "Adobe",
+      "adapter": "phenom",
+      "url": "https://careers.adobe.com/us/en",
+      "official_domain": "adobe.com",
+      "found_on": "https://careers.adobe.com/us/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.adobe.com/us/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mccain",
+      "company": "McCain Foods",
+      "adapter": "phenom",
+      "url": "https://careers.mccain.com/us/en",
+      "official_domain": "mccain.com",
+      "found_on": "https://careers.mccain.com/us/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.mccain.com/us/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "dhl",
+      "company": "DHL Canada",
+      "adapter": "phenom",
+      "url": "https://careers.dhl.com/global/en",
+      "official_domain": "dhl.com",
+      "found_on": "https://careers.dhl.com/global/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.dhl.com/global/en/sitemap_index.xml",
+      "countries": [
+        "Canada"
+      ],
+      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "edwardjones",
+      "company": "Edward Jones",
+      "adapter": "camh_oracle",
+      "url": "https://edwardjones-iaynqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+      "official_domain": "edwardjones.ca",
+      "found_on": "https://careers.edwardjones.com/",
+      "enabled": true,
+      "host": "edwardjones-iaynqy.fa.ocs.oraclecloud.com",
+      "site_number": "CX_1001",
+      "site_name": "CX_1001",
+      "country": "CA",
+      "country_note": "Canada only: it lists jobs in several countries.",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "securitas",
+      "company": "Securitas Canada",
+      "adapter": "camh_oracle",
+      "url": "https://ekaw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+      "official_domain": "securitas.ca",
+      "found_on": "https://www.securitas.ca:443/career/",
+      "enabled": true,
+      "host": "ekaw.fa.us2.oraclecloud.com",
+      "site_number": "CX_1001",
+      "site_name": "CX_1001",
+      "country": "CA",
+      "country_note": "Canada only: it lists jobs in several countries.",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "linamar",
+      "company": "Linamar",
+      "adapter": "camh_oracle",
+      "url": "https://fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/jobs",
+      "official_domain": "linamar.com",
+      "found_on": "https://www.linamar.com/",
+      "enabled": true,
+      "host": "fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site_number": "CX_3001",
+      "site_name": "CX_3001",
+      "country": "CA",
+      "country_note": "Canada only: it lists jobs in several countries.",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "staples",
+      "company": "Staples Canada",
+      "adapter": "camh_oracle",
+      "url": "https://careers.staples.ca/hcmUI/CandidateExperience/en/sites/StaplesCanada/jobs",
+      "official_domain": "staples.ca",
+      "found_on": "https://careers.staples.ca/hcmUI/CandidateExperience/en/sites/StaplesCanada",
+      "enabled": false,
+      "country": "CA",
+      "host": "careers.staples.ca",
+      "site_number": "StaplesCanada",
+      "site_name": "StaplesCanada",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "marriott",
+      "company": "Marriott",
+      "adapter": "camh_oracle",
+      "url": "https://ejwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs",
+      "official_domain": "marriott.com",
+      "found_on": "https://careers.marriott.com/",
+      "enabled": false,
+      "max_jobs": 15000,
+      "host": "ejwl.fa.us2.oraclecloud.com",
+      "site_number": "CX",
+      "site_name": "CX",
+      "country": "CA",
+      "country_note": "Canada only: it lists jobs in several countries.",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "hilton",
+      "company": "Hilton",
+      "adapter": "camh_oracle",
+      "url": "https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/jobs",
+      "official_domain": "hilton.com",
+      "found_on": "https://jobs.hilton.com/",
+      "enabled": false,
+      "max_jobs": 8000,
+      "host": "efet.fa.us2.oraclecloud.com",
+      "site_number": "CX_1009",
+      "site_name": "CX_1009",
+      "country": "CA",
+      "country_note": "Canada only: it lists jobs in several countries.",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "wm",
+      "company": "WM (Waste Management) Canada",
+      "adapter": "camh_oracle",
+      "url": "https://emcm.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMCareers/jobs",
+      "official_domain": "wm.com",
+      "found_on": "https://emcm.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMCareers",
+      "enabled": true,
+      "host": "emcm.fa.us2.oraclecloud.com",
+      "site_number": "WMCareers",
+      "site_name": "WMCareers",
+      "country": "CA",
+      "country_note": "Canada only: it lists jobs in several countries.",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "benevity",
+      "company": "Benevity",
+      "adapter": "job_board_api",
+      "url": "https://jobs.ashbyhq.com/benevity",
+      "official_domain": "benevity.com",
+      "found_on": "https://benevity.com/careers",
+      "enabled": false,
+      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
+      "platform": "ashby",
+      "board": "benevity",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "cohere",
+      "company": "Cohere",
+      "adapter": "job_board_api",
+      "url": "https://jobs.ashbyhq.com/cohere",
+      "official_domain": "cohere.com",
+      "found_on": "https://cohere.com/careers",
+      "enabled": false,
+      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
+      "platform": "ashby",
+      "board": "cohere",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "wealthsimple",
+      "company": "Wealthsimple",
+      "adapter": "job_board_api",
+      "url": "https://jobs.ashbyhq.com/wealthsimple",
+      "official_domain": "wealthsimple.com",
+      "found_on": "https://www.wealthsimple.com/en-ca/careers",
+      "enabled": false,
+      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
+      "platform": "ashby",
+      "board": "wealthsimple",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "jobber",
+      "company": "Jobber",
+      "adapter": "job_board_api",
+      "url": "https://jobs.ashbyhq.com/jobber",
+      "official_domain": "getjobber.com",
+      "found_on": "https://www.getjobber.com/careers/account-executive-outbound-hybrid-canada-17b5f86d/?ashby_jid=17b5f86d-acee-4779-97de-dd2d825e56ce",
+      "enabled": false,
+      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
+      "platform": "ashby",
+      "board": "jobber",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "1password",
+      "company": "1Password",
+      "adapter": "job_board_api",
+      "url": "https://jobs.ashbyhq.com/1password",
+      "official_domain": "1password.com",
+      "found_on": "https://1password.com/careers",
+      "enabled": false,
+      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
+      "platform": "ashby",
+      "board": "1password",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "geotab",
+      "company": "Geotab",
+      "adapter": "job_board_api",
+      "url": "https://job-boards.greenhouse.io/geotab",
+      "official_domain": "geotab.com",
+      "found_on": "https://careers.geotab.com/jobs/",
+      "enabled": true,
+      "platform": "greenhouse",
+      "board": "geotab",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "joey",
+      "company": "JOEY Restaurants",
+      "adapter": "job_board_api",
+      "url": "https://apply.workable.com/joey-restaurants-1/",
+      "official_domain": "joeyrestaurants.com",
+      "found_on": "https://joeyrestaurants.com/careers",
+      "enabled": true,
+      "platform": "workable",
+      "board": "joey-restaurants-1",
+      "canada_only": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "dynacare",
+      "company": "Dynacare",
+      "adapter": "jobvite",
+      "url": "https://jobs.jobvite.com/dynacare/jobs",
+      "official_domain": "dynacare.ca",
+      "found_on": "https://www.dynacare.ca/careers/dynacare-careers.aspx",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "longos",
+      "company": "Longo's",
+      "adapter": "jobvite",
+      "url": "https://jobs.jobvite.com/longos/jobs",
+      "official_domain": "longos.com",
+      "found_on": "https://www.longos.com/about-us/careers/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "leons",
+      "company": "Leon's",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1f61ac33-4f1e-45b1-8ea9-8376227e765a&ccId=9201201083952_3&lang=en_CA",
+      "official_domain": "leons.ca",
+      "found_on": "https://careers.leons.ca/",
+      "enabled": true,
+      "cid": "1f61ac33-4f1e-45b1-8ea9-8376227e765a",
+      "ccId": "9201201083952_3",
+      "refresh_hours": 168
+    },
+    {
+      "id": "thebrick",
+      "company": "The Brick",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1f61ac33-4f1e-45b1-8ea9-8376227e765a&ccId=9201203589312_3&lang=en_CA",
+      "official_domain": "thebrick.com",
+      "found_on": "https://www.thebrick.com/pages/careers-home",
+      "enabled": true,
+      "cid": "1f61ac33-4f1e-45b1-8ea9-8376227e765a",
+      "ccId": "9201203589312_3",
+      "refresh_hours": 168
+    },
+    {
+      "id": "recipe",
+      "company": "Recipe Unlimited (Swiss Chalet, Harvey's, Montana's)",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/recipecareers/jobs",
+      "official_domain": "recipeunlimited.com",
+      "found_on": "https://www.recipeunlimited.com/en/careers/corporate-roles.html",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "roots",
+      "company": "Roots",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/roots/CANDIDATEPORTAL/jobs",
+      "official_domain": "roots.com",
+      "found_on": "https://www.roots.com/us/en/careers-page.html",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "boardwalk",
+      "company": "Boardwalk",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/boardwalkreit/CANDIDATEPORTAL/jobs",
+      "official_domain": "bwalk.com",
+      "found_on": "https://www.bwalk.com/en-ca/careers/",
+      "enabled": false,
+      "note": "2026-12-22: the Dayforce list shows no jobs. Kept off until it does.",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "lifelabs",
+      "company": "LifeLabs",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/lifelabs/CANDIDATEPORTAL/jobs",
+      "official_domain": "lifelabs.com",
+      "found_on": "https://www.lifelabs.com/careers/",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "greenshield",
+      "company": "Green Shield Canada",
+      "adapter": "cornerstone",
+      "url": "https://greenshield.csod.com/ux/ats/careersite/4/home?c=greenshield",
+      "official_domain": "greenshield.ca",
+      "found_on": "https://www.greenshield.ca/en-ca/about/careers",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "agnicoeagle",
+      "company": "Agnico Eagle",
+      "adapter": "taleo_classic",
+      "url": "https://agnicoeagle.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+      "official_domain": "agnicoeagle.com",
+      "found_on": "https://www.agnicoeagle.com/English/careers/overview/default.aspx",
+      "enabled": true,
+      "host": "agnicoeagle.taleo.net",
+      "section": "2",
+      "max_pages_per_run": 200,
+      "refresh_hours": 168
+    },
+    {
+      "id": "aecon",
+      "company": "Aecon",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/AeconConstructionGroupInc",
+      "board": "AeconConstructionGroupInc",
+      "official_domain": "aecon.com",
+      "found_on": "https://www.aecon.com/join-our-team",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "indigo",
+      "company": "Indigo",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/IndigoBooksMusic",
+      "board": "IndigoBooksMusic",
+      "official_domain": "indigo.ca",
+      "found_on": "https://www.indigo.ca/pages/careers",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "videotron",
+      "company": "Videotron (Quebecor)",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/Videotron",
+      "board": "Videotron",
+      "official_domain": "quebecor.com",
+      "found_on": "https://www.quebecor.com/en/careers",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "reitmans",
+      "company": "Reitmans (RW&CO., Penningtons)",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/ReitmansCanadaLteLtd",
+      "board": "ReitmansCanadaLteLtd",
+      "official_domain": "reitmans.com",
+      "found_on": "https://careers.smartrecruiters.com/ReitmansCanadaLteLtd/en",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sodexo",
+      "company": "Sodexo Canada",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/SodexoCanadaLtd",
+      "board": "SodexoCanadaLtd",
+      "official_domain": "sodexo.com",
+      "found_on": "https://ca.sodexo.com/careers",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "hm",
+      "company": "H&M",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/HMGroup",
+      "board": "HMGroup",
+      "official_domain": "hm.com",
+      "found_on": "https://career.hm.com/",
+      "enabled": false,
+      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mcdonalds",
+      "company": "McDonald's Canada",
+      "adapter": "paradox_jobs",
+      "url": "https://careers.mcdonalds.ca/restaurant-jobs",
+      "official_domain": "mcdonalds.ca",
+      "found_on": "https://careers.mcdonalds.ca/",
+      "enabled": false,
+      "join_towns": true,
+      "join_towns_note": "About 4,800 jobs, the same few posts at every restaurant: the same post in one town is shown once, with a link to each restaurant's own page.",
+      "list_hours": 20,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "rexall",
+      "company": "Rexall",
+      "adapter": "paradox_jobs",
+      "url": "https://careers.rexall.ca/jobs",
+      "official_domain": "rexall.ca",
+      "found_on": "https://careers.rexall.ca/",
+      "enabled": false,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "gfl",
+      "company": "GFL Environmental",
+      "adapter": "paradox_jobs",
+      "url": "https://careers.gflenv.com/jobs",
+      "official_domain": "gflenv.com",
+      "found_on": "https://careers.gflenv.com/",
+      "enabled": false,
+      "countries_note": "It also lists US jobs; only jobs with a place in Canada are shown.",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "fedex",
+      "company": "FedEx Canada",
+      "adapter": "paradox_jobs",
+      "url": "https://careers.fedex.com/jobs",
+      "official_domain": "fedex.com",
+      "found_on": "https://careers.fedex.com/",
+      "enabled": false,
+      "countries_note": "It lists jobs worldwide; only jobs with a place in Canada are shown.",
+      "list_hours": 20,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ikea",
+      "company": "IKEA Canada",
+      "adapter": "talentbrew",
+      "url": "https://jobs.ikea.com/en",
+      "official_domain": "ikea.com",
+      "found_on": "https://jobs.ikea.com/en",
+      "enabled": false,
+      "sitemap_url": "https://jobs.ikea.com/en/sitemap.xml",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "ford",
+      "company": "Ford Canada",
+      "adapter": "talentbrew",
+      "url": "https://www.careers.ford.com/en",
+      "official_domain": "ford.com",
+      "found_on": "https://www.careers.ford.com/en",
+      "enabled": false,
+      "sitemap_url": "https://www.careers.ford.com/en/sitemap.xml",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "loreal",
+      "company": "L'Oréal Canada",
+      "adapter": "talentbrew",
+      "url": "https://careers.loreal.com/en",
+      "official_domain": "loreal.com",
+      "found_on": "https://careers.loreal.com/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.loreal.com/en/sitemap.xml",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sanofi",
+      "company": "Sanofi Canada",
+      "adapter": "talentbrew",
+      "url": "https://jobs.sanofi.com/en",
+      "official_domain": "sanofi.com",
+      "found_on": "https://jobs.sanofi.com/en",
+      "enabled": false,
+      "sitemap_url": "https://jobs.sanofi.com/en/sitemap.xml",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "cargill",
+      "company": "Cargill Canada",
+      "adapter": "talentbrew",
+      "url": "https://careers.cargill.com/en",
+      "official_domain": "cargill.com",
+      "found_on": "https://careers.cargill.com/en",
+      "enabled": false,
+      "sitemap_url": "https://careers.cargill.com/en/sitemap.xml",
+      "max_pages_per_run": 300,
       "refresh_hours": 168
     },
     {
@@ -4978,7 +6448,9 @@
       "enabled": true,
       "default_location": "Edmonton, AB",
       "lane": "dayforce",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "community disability outreach worker",
+      "skip_titles_note": "Its posting describes the one young woman who would be supported, so it is left out."
     },
     {
       "id": "homewardtrust",
@@ -5654,9 +7126,11 @@
       "url": "https://calgaryscope.bamboohr.com/careers",
       "official_domain": "scopesociety.ca",
       "found_on": "https://scopesociety.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "respite",
+      "skip_titles_note": "Its respite posting (2026-10-29) describes the one person who would stay in the worker's home, so respite postings are left out."
     },
     {
       "id": "amii",
@@ -6470,6 +7944,879 @@
       "refresh_hours": 168,
       "job_pattern": "^(?!.*homeshare)",
       "job_pattern_note": "Homeshare postings ask someone to take one particular adult with a disability into their home, so they are left out."
+    },
+    {
+      "id": "ymcahbb",
+      "company": "YMCA of Hamilton | Burlington | Brantford",
+      "adapter": "one_page",
+      "url": "https://www.ymcahbb.ca/work-y/current-opportunities/child-care-positions",
+      "pages": [
+        "https://www.ymcahbb.ca/work-y/current-opportunities/health-fitness-aquatics-openings",
+        "https://www.ymcahbb.ca/camp-outdoor-education-openings",
+        "https://www.ymcahbb.ca/work-y/current-opportunities/community-outreach-openings",
+        "https://www.ymcahbb.ca/work-y/current-opportunities/employment-education-immigrant-services-openings",
+        "https://www.ymcahbb.ca/administration-employment-opportunities"
+      ],
+      "job_selector": ".accordion-item",
+      "title_selector": "h4",
+      "official_domain": "ymcahbb.ca",
+      "found_on": "https://www.ymcahbb.ca/work-y/current-opportunities",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "breakfastclub",
+      "company": "Breakfast Club of Canada",
+      "adapter": "own_pages",
+      "url": "https://login.hrwize.com/hr/recruitment/roles/148a7b4eeeec7d0e49a94c6c1b609583",
+      "job_path": "^/hr/recruitment/role/148a7b4eeeec7d0e49a94c6c1b609583/\\d+$",
+      "title_selector": ".job_title_heading",
+      "text_selector": ".sidebar-widget .widget-content, .job-detail",
+      "location_selector": ".job-info li",
+      "official_domain": "breakfastclubcanada.org",
+      "found_on": "https://www.breakfastclubcanada.org/careers",
+      "enabled": true,
+      "refresh_hours": 168,
+      "also_official": [
+        "login.hrwize.com"
+      ],
+      "also_official_note": "breakfastclubcanada.org's careers page links to this board on login.hrwize.com (HRWize, a Canadian HR system), checked 2026-12-22."
+    },
+    {
+      "id": "chats",
+      "company": "CHATS",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a7b47bb9-b6c0-42da-acaf-665c75f74ae4&ccId=9200143515998_2&lang=en_CA",
+      "cid": "a7b47bb9-b6c0-42da-acaf-665c75f74ae4",
+      "ccId": "9200143515998_2",
+      "official_domain": "chats.on.ca",
+      "found_on": "https://chats.on.ca/careers/",
+      "enabled": true,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nucleus",
+      "company": "Nucleus Independent Living",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=0278434a-30cb-4dc7-a6c7-fc1d55535151&ccId=9200721605187_2&lang=en_CA",
+      "cid": "0278434a-30cb-4dc7-a6c7-fc1d55535151",
+      "ccId": "9200721605187_2",
+      "official_domain": "nucleusonline.ca",
+      "found_on": "https://www.nucleusonline.ca/join-our-team",
+      "enabled": true,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cmhahalton",
+      "company": "CMHA Halton Region",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=2edb0cf3-0951-4fb8-87e9-ac6caa497e2a&ccId=19000101_000001&lang=en_CA",
+      "cid": "2edb0cf3-0951-4fb8-87e9-ac6caa497e2a",
+      "ccId": "19000101_000001",
+      "official_domain": "halton.cmha.ca",
+      "found_on": "https://halton.cmha.ca/get-involved/careers/",
+      "enabled": true,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "foodbankwaterloo",
+      "company": "The Food Bank of Waterloo Region",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6e086e00-decf-4da8-b2c8-fa55446b8d5d&ccId=19000101_000001&lang=en_CA",
+      "cid": "6e086e00-decf-4da8-b2c8-fa55446b8d5d",
+      "ccId": "19000101_000001",
+      "official_domain": "thefoodbank.ca",
+      "found_on": "https://www.thefoodbank.ca/careers/",
+      "enabled": true,
+      "default_location": "Kitchener, ON",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ccsa",
+      "company": "Canadian Centre on Substance Use and Addiction",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=729f8cb3-773b-480b-b9d2-dbb13ef9e5b2&ccId=19000101_000001&lang=en_CA",
+      "cid": "729f8cb3-773b-480b-b9d2-dbb13ef9e5b2",
+      "ccId": "19000101_000001",
+      "official_domain": "ccsa.ca",
+      "found_on": "https://www.ccsa.ca/en/careers",
+      "enabled": true,
+      "default_location": "Ottawa, ON",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "olympic",
+      "company": "Canadian Olympic Committee",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d7c4caa8-0371-4bbf-8980-c1cdc2738eec&ccId=19000101_000001&lang=en_CA",
+      "cid": "d7c4caa8-0371-4bbf-8980-c1cdc2738eec",
+      "ccId": "19000101_000001",
+      "official_domain": "olympic.ca",
+      "found_on": "https://olympic.ca/employment/",
+      "enabled": true,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tenniscanada",
+      "company": "Tennis Canada",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=005d0c68-e465-45b2-a8da-f8620647eac8&ccId=9200345910604_2&lang=en_CA",
+      "cid": "005d0c68-e465-45b2-a8da-f8620647eac8",
+      "ccId": "9200345910604_2",
+      "official_domain": "tenniscanada.com",
+      "found_on": "https://www.tenniscanada.com/careers",
+      "enabled": true,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "larche",
+      "company": "L'Arche Canada",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=b819cd6c-7031-46d9-906f-cee53ca863af&ccId=9200909054831_2&lang=en_CA",
+      "cid": "b819cd6c-7031-46d9-906f-cee53ca863af",
+      "ccId": "9200909054831_2",
+      "official_domain": "larche.ca",
+      "found_on": "https://larche.ca/work-with-us/",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "guelphchc",
+      "company": "Guelph Community Health Centre",
+      "adapter": "bamboohr",
+      "url": "https://gchc.bamboohr.com/careers",
+      "official_domain": "gchc.ca",
+      "found_on": "https://gchc.ca/get-involved/careers/",
+      "enabled": true,
+      "default_location": "Guelph, ON",
+      "refresh_hours": 168,
+      "skip_titles": "student placement",
+      "skip_titles_note": "Its open call for unpaid student placements is not a job."
+    },
+    {
+      "id": "cmhapeel",
+      "company": "CMHA Peel Dufferin",
+      "adapter": "bamboohr",
+      "url": "https://cmhapeel.bamboohr.com/careers",
+      "official_domain": "cmhapeeldufferin.ca",
+      "found_on": "https://cmhapeeldufferin.ca/home/careers/",
+      "enabled": true,
+      "refresh_hours": 168,
+      "skip_titles": "volunteer",
+      "skip_titles_note": "Volunteer roles are not jobs, so they are left out."
+    },
+    {
+      "id": "cmhahkpr",
+      "company": "CMHA Haliburton, Kawartha, Pine Ridge",
+      "adapter": "bamboohr",
+      "url": "https://cmhahkpr.bamboohr.com/careers",
+      "official_domain": "cmhahkpr.ca",
+      "found_on": "https://cmhahkpr.ca/careers/",
+      "enabled": true,
+      "refresh_hours": 168,
+      "skip_titles": "volunteer|board of directors",
+      "skip_titles_note": "Volunteer roles are not jobs, so they are left out."
+    },
+    {
+      "id": "foodbanksmississauga",
+      "company": "Food Banks Mississauga",
+      "adapter": "bamboohr",
+      "url": "https://foodbanksmississauga.bamboohr.com/careers",
+      "official_domain": "foodbanksmississauga.ca",
+      "found_on": "https://www.foodbanksmississauga.ca/",
+      "enabled": true,
+      "default_location": "Mississauga, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cmhawindsor",
+      "company": "CMHA Windsor-Essex County",
+      "adapter": "bamboohr",
+      "url": "https://cmhawecb.bamboohr.com/careers",
+      "official_domain": "windsoressex.cmha.ca",
+      "found_on": "https://windsoressex.cmha.ca/careers-at-cmha/",
+      "enabled": true,
+      "default_location": "Windsor, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "humanconcern",
+      "company": "Human Concern International",
+      "adapter": "bamboohr",
+      "url": "https://hci.bamboohr.com/careers",
+      "official_domain": "humanconcern.org",
+      "found_on": "https://humanconcern.org/careers/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "uja",
+      "company": "UJA Federation of Greater Toronto",
+      "adapter": "bamboohr",
+      "url": "https://uja.bamboohr.com/careers",
+      "official_domain": "jewishtoronto.com",
+      "found_on": "https://www.jewishtoronto.com/careers",
+      "enabled": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "healthcareexcellence",
+      "company": "Healthcare Excellence Canada",
+      "adapter": "bamboohr",
+      "url": "https://hecesc.bamboohr.com/careers",
+      "official_domain": "healthcareexcellence.ca",
+      "found_on": "https://www.healthcareexcellence.ca/careers/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "birdscanada",
+      "company": "Birds Canada",
+      "adapter": "bamboohr",
+      "url": "https://birdscanada.bamboohr.com/careers",
+      "official_domain": "birdscanada.org",
+      "found_on": "https://www.birdscanada.org/uploads/Files/Job-Posting-Ontario-Programs-Biologist-2026.pdf",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "jackorg",
+      "company": "Jack.org",
+      "adapter": "bamboohr",
+      "url": "https://jackorg.bamboohr.com/careers",
+      "official_domain": "jack.org",
+      "found_on": "https://www.jack.org/careers",
+      "enabled": true,
+      "refresh_hours": 168,
+      "skip_titles": "volunteer",
+      "skip_titles_note": "Volunteer roles are not jobs, so they are left out."
+    },
+    {
+      "id": "skatecanada",
+      "company": "Skate Canada",
+      "adapter": "bamboohr",
+      "url": "https://skatecanada.bamboohr.com/careers",
+      "official_domain": "skatecanada.ca",
+      "found_on": "https://skatecanada.ca/about/careers/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "soahac",
+      "company": "SOAHAC",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/soahac/CANDIDATEPORTAL/jobs",
+      "official_domain": "soahac.on.ca",
+      "found_on": "https://www.soahac.on.ca/about/careers",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "360kids",
+      "company": "360°kids",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/kss/CANDIDATEPORTAL/jobs",
+      "official_domain": "360kids.ca",
+      "found_on": "https://www.360kids.ca/careers/",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "acces",
+      "company": "ACCES Employment",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/acces/CANDIDATEPORTAL/jobs",
+      "official_domain": "accesemployment.ca",
+      "found_on": "https://accesemployment.ca/learn-about-us/work-with-us",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ncpeel",
+      "company": "Newcomer Centre of Peel",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/pp4u514/CANDIDATEPORTAL/jobs",
+      "official_domain": "ncpeel.ca",
+      "found_on": "https://ncpeel.ca/look-for-employment/",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "powertochange",
+      "company": "Power to Change",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/p2c/P2CS/jobs",
+      "official_domain": "p2c.com",
+      "found_on": "https://p2c.com/opportunities/",
+      "enabled": true,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "skip_titles": "applying for|application:|commissioned|(?:global|short term) intern",
+      "skip_titles_note": "Application forms for its own staff and for interns who raise their own pay are not jobs."
+    },
+    {
+      "id": "vha",
+      "company": "VHA Home HealthCare",
+      "adapter": "workday",
+      "url": "https://vhaca.wd10.myworkdayjobs.com/VHA",
+      "host": "vhaca.wd10.myworkdayjobs.com",
+      "tenant": "vhaca",
+      "site": "VHA",
+      "official_domain": "vha.ca",
+      "found_on": "https://www.vha.ca/careers/",
+      "enabled": true,
+      "max_pages_per_run": 150,
+      "refresh_hours": 168,
+      "skip_titles": "volunt",
+      "skip_titles_note": "Volunteer roles are not jobs, so they are left out."
+    },
+    {
+      "id": "yeehong",
+      "company": "Yee Hong Centre for Geriatric Care",
+      "adapter": "workday",
+      "url": "https://yeehong.wd10.myworkdayjobs.com/Yee_Hong",
+      "host": "yeehong.wd10.myworkdayjobs.com",
+      "tenant": "yeehong",
+      "site": "Yee_Hong",
+      "official_domain": "yeehong.com",
+      "found_on": "https://www.yeehong.com/centre/careers/",
+      "enabled": true,
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "erinoakkids",
+      "company": "ErinoakKids",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://erinoakkidscenterfortreatmentanddevelopment.applytojob.com/apply",
+      "official_domain": "erinoakkids.ca",
+      "found_on": "https://www.erinoakkids.ca/careers-and-volunteering/careers/join-our-team",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "langs",
+      "company": "Langs",
+      "adapter": "avanti_plus",
+      "url": "https://plus.avanti.ca/job-board/5f289043-6ffc-42c8-8ed2-3432ea032f25",
+      "also_official": [
+        "plus.avanti.ca"
+      ],
+      "also_official_note": "langs.org's careers page links to this board on plus.avanti.ca (Avanti, a Canadian payroll and hiring system), checked 2026-12-22.",
+      "official_domain": "langs.org",
+      "found_on": "https://www.langs.org/careers",
+      "enabled": true,
+      "default_location": "Cambridge, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cihi",
+      "company": "Canadian Institute for Health Information",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/cl3/xweb/xweb.asp?page=joblisting&CLID=53103&lang=1",
+      "official_domain": "cihi.ca",
+      "found_on": "https://www.cihi.ca/en/about-cihi/careers",
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mila",
+      "company": "Mila",
+      "adapter": "job_board_api",
+      "url": "https://apply.workable.com/mila-2/",
+      "platform": "workable",
+      "board": "mila-2",
+      "official_domain": "mila.quebec",
+      "found_on": "https://mila.quebec/en",
+      "enabled": true,
+      "default_location": "Montréal, QC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "osteoporosis",
+      "company": "Osteoporosis Canada",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/osteoporosiscanada",
+      "job_path": "^/jobs/osteoporosiscanada/\\d+/?$",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "osteoporosis.ca's careers page links to its jobs on Collage (secure.collage.co/jobs/osteoporosiscanada), checked 2026-12-22.",
+      "official_domain": "osteoporosis.ca",
+      "found_on": "https://osteoporosis.ca/careers/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "islamicfamily",
+      "company": "Islamic Family",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/islamicfamily",
+      "job_path": "^/jobs/islamicfamily/\\d+/?$",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "islamicfamily.ca's careers page links to its jobs on Collage (secure.collage.co/jobs/islamicfamily), checked 2026-12-22.",
+      "official_domain": "islamicfamily.ca",
+      "found_on": "https://www.islamicfamily.ca/join-our-team",
+      "enabled": false,
+      "default_location": "Edmonton, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stars",
+      "company": "STARS Air Ambulance",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://stars.applytojob.com/apply",
+      "official_domain": "stars.ca",
+      "found_on": "https://www.stars.ca/careers",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "kidscancercare",
+      "company": "Kids Cancer Care",
+      "adapter": "easyapply",
+      "url": "https://kidscancercarefoundationofalbe.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "kidscancercare.ab.ca's careers page links to kidscancercarefoundationofalbe.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "kidscancercare.ab.ca",
+      "found_on": "https://www.kidscancercare.ab.ca/about/about-kids-cancer-care/careers/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "canucksautism",
+      "company": "Canucks Autism Network",
+      "adapter": "easyapply",
+      "url": "https://canucksautismnetworksociety.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "canucksautism.ca's careers page links to canucksautismnetworksociety.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "canucksautism.ca",
+      "found_on": "https://canucksautismnetworksociety.easyapply.co/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "calgaryhealthfoundation",
+      "company": "Calgary Health Foundation",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f5f38021-5c4e-438e-9914-d6ebe6be3b34&ccId=9201370175848_2&lang=en_CA",
+      "cid": "f5f38021-5c4e-438e-9914-d6ebe6be3b34",
+      "ccId": "9201370175848_2",
+      "official_domain": "calgaryhealthfoundation.ca",
+      "found_on": "https://www.calgaryhealthfoundation.ca/work-with-us/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "baci",
+      "company": "BACI",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6d857d5b-a7e5-4498-b453-993a610cd331&ccId=19000101_000001&lang=en_CA",
+      "cid": "6d857d5b-a7e5-4498-b453-993a610cd331",
+      "ccId": "19000101_000001",
+      "official_domain": "gobaci.com",
+      "found_on": "https://gobaci.com/careers/",
+      "enabled": false,
+      "default_location": "Burnaby, BC",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "inclusionlangley",
+      "company": "Inclusion Langley Society",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a35b0011-5c16-4885-a30d-43f4a22859a1&ccId=9201739722285_2&lang=en_CA",
+      "cid": "a35b0011-5c16-4885-a30d-43f4a22859a1",
+      "ccId": "9201739722285_2",
+      "official_domain": "inclusionlangley.com",
+      "found_on": "https://inclusionlangley.com/careers/",
+      "enabled": false,
+      "default_location": "Langley, BC",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "pacificahousing",
+      "company": "Pacifica Housing",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f9591e7-cc87-424f-9d47-098215837f81&ccId=19000101_000001&lang=en_CA",
+      "cid": "5f9591e7-cc87-424f-9d47-098215837f81",
+      "ccId": "19000101_000001",
+      "official_domain": "pacificahousing.ca",
+      "found_on": "https://pacificahousing.ca/join-our-team.php",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "bccfa",
+      "company": "BC Centre for Ability",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1e20e2eb-738c-4c13-b495-ca09f4326217&ccId=19000101_000001&lang=en_CA",
+      "cid": "1e20e2eb-738c-4c13-b495-ca09f4326217",
+      "ccId": "19000101_000001",
+      "official_domain": "bc-cfa.org",
+      "found_on": "https://www.bc-cfa.org/about-us/careers",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "jfcs",
+      "company": "Jewish Family and Child Service",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=11d11336-3734-4f2c-8441-6a65dbd18af6&ccId=19000101_000001&lang=en_CA",
+      "cid": "11d11336-3734-4f2c-8441-6a65dbd18af6",
+      "ccId": "19000101_000001",
+      "official_domain": "jfandcs.com",
+      "found_on": "https://www.jfandcs.com/jobs",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "yorkcas",
+      "company": "York Region Children's Aid Society",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cde5c983-fb41-4db1-904a-85f406d7a6a3&ccId=19000101_000001&lang=en_CA",
+      "cid": "cde5c983-fb41-4db1-904a-85f406d7a6a3",
+      "ccId": "19000101_000001",
+      "official_domain": "yorkcas.org",
+      "found_on": "https://www.yorkcas.org/careers/",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "familyconnexions",
+      "company": "Simcoe Muskoka Family Connexions",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6875ea1c-2588-4b42-9700-0a2da6e4f7b7&ccId=19000101_000001&lang=en_CA",
+      "cid": "6875ea1c-2588-4b42-9700-0a2da6e4f7b7",
+      "ccId": "19000101_000001",
+      "official_domain": "familyconnexions.ca",
+      "found_on": "https://familyconnexions.ca/current-jobs/",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "dilico",
+      "company": "Dilico Anishinabek Family Care",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=e61e0976-532d-44b7-958c-4b2d6240d510&ccId=19000101_000001&lang=en_CA",
+      "cid": "e61e0976-532d-44b7-958c-4b2d6240d510",
+      "ccId": "19000101_000001",
+      "official_domain": "dilico.com",
+      "found_on": "https://www.dilico.com/careers/",
+      "enabled": false,
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "bgcokanagan",
+      "company": "BGC Okanagan",
+      "adapter": "bamboohr",
+      "url": "https://bgcokanagan.bamboohr.com/careers",
+      "official_domain": "bgco.ca",
+      "found_on": "https://www.bgco.ca/career/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "caminowellbeing",
+      "company": "Camino Wellbeing + Mental Health",
+      "adapter": "bamboohr",
+      "url": "https://caminowellbeing.bamboohr.com/careers",
+      "official_domain": "caminowellbeing.ca",
+      "found_on": "https://www.caminowellbeing.ca/make-an-impact/careers",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "swchc",
+      "company": "Somerset West Community Health Centre",
+      "adapter": "bamboohr",
+      "url": "https://swchc.bamboohr.com/careers",
+      "official_domain": "swchc.on.ca",
+      "found_on": "https://www.swchc.on.ca/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "makeway",
+      "company": "MakeWay",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/makeway/MAKEWAY/jobs",
+      "official_domain": "makeway.org",
+      "found_on": "https://makeway.org/job/northern-program-specialist-makeway/",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ymcaoakville",
+      "company": "YMCA of Oakville",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/ymcaofoakville/CANDIDATEPORTAL/jobs",
+      "official_domain": "ymcaofoakville.org",
+      "found_on": "https://ymcaofoakville.org/careers/job-postings/",
+      "enabled": false,
+      "default_location": "Oakville, ON",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ymcaneo",
+      "company": "YMCA of Northeastern Ontario",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/ymcanorth/CANDIDATEPORTAL/jobs",
+      "official_domain": "ymcaneo.ca",
+      "found_on": "https://ymcaneo.ca/careers/",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "durhamcas",
+      "company": "Durham Children's Aid Society",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/durhamcas/CANDIDATEPORTAL/jobs",
+      "official_domain": "durhamcas.ca",
+      "found_on": "https://durhamcas.ca/careers/",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "pqchc",
+      "company": "Pinecrest-Queensway Community Health Centre",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/pqchc/CANDIDATEPORTAL/jobs",
+      "official_domain": "pqchc.com",
+      "found_on": "https://www.pqchc.com/careers",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "pembinainstitute",
+      "company": "Pembina Institute",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://pembina.applytojob.com/apply",
+      "official_domain": "pembina.org",
+      "found_on": "https://www.pembina.org/careers",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "seochc",
+      "company": "South-East Ottawa Community Health Centre",
+      "adapter": "bamboohr",
+      "url": "https://seochc.bamboohr.com/careers",
+      "official_domain": "seochc.on.ca",
+      "found_on": "https://www.seochc.on.ca/join-us/careers/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "rock",
+      "company": "Reach Out Centre for Kids (ROCK)",
+      "adapter": "bamboohr",
+      "url": "https://rock.bamboohr.com/careers",
+      "official_domain": "rockonline.ca",
+      "found_on": "https://rockonline.ca/get-involved/careers-and-volunteering/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "receptionhouse",
+      "company": "Reception House Waterloo Region",
+      "adapter": "bamboohr",
+      "url": "https://receptionhouse.bamboohr.com/careers",
+      "official_domain": "receptionhouse.ca",
+      "found_on": "https://receptionhouse.ca/about-us/careers-at-reception-house/",
+      "enabled": false,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "woodview",
+      "company": "Woodview Mental Health and Autism Services",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/woodviewhcm/CANDIDATEPORTAL/jobs",
+      "official_domain": "woodview.ca",
+      "found_on": "https://woodview.ca/careers/",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "habitatgta",
+      "company": "Habitat for Humanity Greater Toronto Area",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/habitatgta/CANDIDATEPORTAL/jobs",
+      "official_domain": "habitatgta.ca",
+      "found_on": "https://habitatgta.ca/careers/",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nbs",
+      "company": "Canada's National Ballet School",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://canadasnationalballetschool.applytojob.com/apply",
+      "official_domain": "nbs-enb.ca",
+      "found_on": "https://www.nbs-enb.ca/about-us/career-opportunities/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "wabano",
+      "company": "Wabano Centre for Aboriginal Health",
+      "adapter": "own_pages",
+      "url": "https://wabano.com/careers/",
+      "job_path": "^/job/[a-z0-9-]+/?$",
+      "official_domain": "wabano.com",
+      "found_on": "https://wabano.com/careers/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tvcc",
+      "company": "TVCC",
+      "adapter": "own_pages",
+      "url": "https://www.tvcc.on.ca/careers",
+      "job_path": "^/career/[a-z0-9-]+/?$",
+      "official_domain": "tvcc.on.ca",
+      "found_on": "https://www.tvcc.on.ca/careers",
+      "enabled": false,
+      "default_location": "London, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "lansdowne",
+      "company": "Lansdowne Children's Centre",
+      "adapter": "own_pages",
+      "url": "https://www.lansdownecentre.ca/workwithus",
+      "job_path": "^/job-postings/[a-z0-9-]+/?$",
+      "official_domain": "lansdownecentre.ca",
+      "found_on": "https://www.lansdownecentre.ca/workwithus",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "westnh",
+      "company": "West Neighbourhood House",
+      "adapter": "own_pages",
+      "url": "https://www.westnh.org/jobopportunities/",
+      "job_path": "^/jobopportunities/[a-z0-9-]+/?$",
+      "official_domain": "westnh.org",
+      "found_on": "https://www.westnh.org/jobopportunities/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "pathstone",
+      "company": "Pathstone Mental Health",
+      "adapter": "own_pages",
+      "url": "https://pathstonementalhealth.ca/careers/",
+      "job_path": "^/career/[a-z0-9-]+/?$",
+      "official_domain": "pathstonementalhealth.ca",
+      "found_on": "https://pathstonementalhealth.ca/careers/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "hotdocs",
+      "company": "Hot Docs",
+      "adapter": "own_pages",
+      "url": "https://hotdocs.ca/about/careers",
+      "job_path": "^/about/careers/[a-z0-9-]+/?$",
+      "official_domain": "hotdocs.ca",
+      "found_on": "https://hotdocs.ca/about/careers",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "univcan",
+      "company": "Universities Canada",
+      "adapter": "own_pages",
+      "url": "https://univcan.ca/about-universities-canada/careers/",
+      "job_path": "^/career/[a-z0-9-]+/?$",
+      "official_domain": "univcan.ca",
+      "found_on": "https://univcan.ca/about-universities-canada/careers/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "liver",
+      "company": "Canadian Liver Foundation",
+      "adapter": "own_pages",
+      "url": "https://liver.ca/careers/",
+      "job_path": "^/career/[a-z0-9-]+/?$",
+      "official_domain": "liver.ca",
+      "found_on": "https://liver.ca/careers/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mbam",
+      "company": "Montreal Museum of Fine Arts",
+      "adapter": "own_pages",
+      "url": "https://www.mbam.qc.ca/fr/carrieres/",
+      "job_path": "^/fr/carrieres/[a-z0-9-]+/?$",
+      "official_domain": "mbam.qc.ca",
+      "found_on": "https://www.mbam.qc.ca/fr/carrieres/",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "veloquebec",
+      "company": "Vélo Québec",
+      "adapter": "schema_jobs",
+      "url": "https://www.velo.qc.ca/a-propos/emplois/",
+      "job_path": "/emploi/",
+      "official_domain": "velo.qc.ca",
+      "found_on": "https://www.velo.qc.ca/a-propos/emplois/",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "refresh_hours": 168
     }
   ]
 }
