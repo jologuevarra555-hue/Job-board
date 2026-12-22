@@ -7,11 +7,14 @@
 Rules:
  * Only the files in PATTERNS are ever staged. Nothing else (ZIPs, code, notes) can be committed by this script.
  * A file whose only differences are timestamps is left alone. Otherwise every run would make a commit.
- * If the push is rejected because someone else pushed first, it syncs and tries again (up to 4 times).
+ * If the push is rejected because someone else pushed first, it syncs and tries again (up to 8 times).
    Retry only this run's real changes. A conflicting batch fails together, preserving the remote version.
  * The job list and matches (DERIVED) are worked out from the employers' files and sources.json. When any of those
    changed on GitHub during the run (a chat added an employer), they are worked out again on top of the newest version, so
-   what this run read is kept (until 2026-12-21 the whole run was thrown away). Two runs that read the same brand-new
+   what this run read is kept (until 2026-12-21 the whole run was thrown away). That takes over a minute, and the merge
+   queue publishes a build every two minutes: so it is done only when something the job list is made of really changed.
+   An employer added without saved jobs changes nothing in it (on 2026-12-22 one run was lost in
+   this race and the next one was saved on its last try). Two runs that read the same brand-new
    employer keep the copy saved first; two different versions of an employer that was already saved still stop the save.
  * The commit message contains [skip ci], and the workflow has no push trigger for data files."""
 import argparse
@@ -30,7 +33,7 @@ DERIVED = {"data/normalized/jobs.json", "data/normalized/rejected.json", "data/m
 VOLATILE = {"retrieved_at", "last_seen", "document_fetched_at", "generated_at", "evaluated_on", "listing_sha256"}
 MESSAGE = "Update job data [skip ci]"
 IDENT = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
-ATTEMPTS = 4
+ATTEMPTS = 8
 
 
 def git(repo, *args, check=True, capture=False):
@@ -119,14 +122,17 @@ def save(repo, dry_run=False, push=True, sleep=time.sleep, rebuild=rebuild_deriv
         return 0
     branch = branch_name(repo)
     mine = git(repo, "rev-parse", "HEAD", capture=True).stdout.strip()
-    base = mine + '^'
+    base = git(repo, "rev-parse", mine + "^", capture=True).stdout.strip()
+    built, built_on = mine, base                  # the commit with the newest job list, and the version it was worked out on
     for attempt in range(1, ATTEMPTS + 1):
         if git(repo, "push", "origin", f"HEAD:refs/heads/{branch}", check=False).returncode == 0:
             print("Pushed.")
             return 0
         if attempt == ATTEMPTS:
             break
+        sleep(attempt)                            # never between working out the job list and the push: others push meanwhile
         git(repo, "fetch", "origin", branch)
+        newest = git(repo, "rev-parse", "FETCH_HEAD", capture=True).stdout.strip()
         changed = set(git(repo, "diff", "--name-only", base, "FETCH_HEAD", capture=True).stdout.splitlines())
         pending, derived = [], [p for p in real if p in DERIVED]
         for path in real:
@@ -140,17 +146,19 @@ def save(repo, dry_run=False, push=True, sleep=time.sleep, rebuild=rebuild_deriv
                 print(f"Concurrent update to {path}. Skipping the entire batch.", file=sys.stderr)
                 return 1
         # Derived files must not be published against another run's different inputs: work them out again.
-        again = bool(derived) and any(p.startswith(("data/raw/", "data/normalized/")) or p in DERIVED
-                                      or p in ("sources.json", "filters.toml") for p in changed)
-        if again:
-            pending = [p for p in pending if p not in DERIVED]
-        if not pending and not again:
+        again = bool(derived) and _inputs_changed(repo, built_on, newest, pending)
+        pending = [p for p in pending if p not in DERIVED]
+        lists = [] if again or not derived else sorted(DERIVED & set(
+            git(repo, "diff", "--name-only", built + "^", built, capture=True).stdout.splitlines()))
+        if not pending and not lists and not again:
             print("The remote already has this data.")
             return 0
         # Detached retry leaves the original local commit available. Never reset the checkout.
-        git(repo, "switch", "--detach", "FETCH_HEAD")
-        if pending:
-            git(repo, "restore", "--source", mine, "--staged", "--worktree", "--", *pending)
+        git(repo, "switch", "--detach", newest)
+        for source, paths in ((mine, pending), (built, lists)):
+            if paths:
+                git(repo, "restore", "--source", source, "--staged", "--worktree", "--", *paths)
+        pending += lists
         if again:
             print("The employer list or its data changed during this run: working out the job list again with it.")
             try:
@@ -163,9 +171,29 @@ def save(repo, dry_run=False, push=True, sleep=time.sleep, rebuild=rebuild_deriv
                 print("The remote already has this data.")
                 return 0
         git(repo, *IDENT, "commit", "--only", "-m", MESSAGE, "--", *pending)
-        sleep(attempt * 3)
+        if again:
+            built, built_on = git(repo, "rev-parse", "HEAD", capture=True).stdout.strip(), newest
     print("Could not push after several attempts. The data files were NOT saved to GitHub.", file=sys.stderr)
     return 1
+
+
+def _inputs_changed(repo, old, new, mine):
+    """Did anything the job list is made of change between two versions? The employers' files, the filters, or, in
+    sources.json, an employer with saved jobs (`mine`: this run's own files). The order of those employers counts too."""
+    changed = git(repo, "diff", "--name-only", old, new, capture=True).stdout.splitlines()
+    if any(p.startswith(("data/raw/", "data/normalized/")) or p in DERIVED or p == "filters.toml" for p in changed):
+        return True
+    if "sources.json" not in changed:
+        return False
+    files = git(repo, "ls-tree", "-r", "--name-only", new, "--", "data/raw", capture=True).stdout.splitlines() + list(mine)
+    ids = {p.split("/")[2] for p in files if p.startswith("data/raw/") and p.endswith("/postings.json")}
+
+    def with_jobs(ref):
+        return [s for s in json.loads(git(repo, "show", f"{ref}:sources.json", capture=True).stdout)["sources"] if s["id"] in ids]
+    try:
+        return with_jobs(old) != with_jobs(new)
+    except (ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+        return True
 
 
 def _exists(repo, ref, path):

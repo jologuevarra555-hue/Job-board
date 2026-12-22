@@ -213,7 +213,9 @@ First reading: 400 jobs, all but 3 with text, 362 with pay. One was in the Unite
   longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).
   Saving (`scripts/save_data.py`): when a chat changes sources.json, or another run saves data, while a collection is
   reading, the job list is worked out again on top of the newest version and the collection is kept (before 2026-12-22 all
-  of it was thrown away). It still stops when two runs hold different versions of an employer that was already saved.
+  of it was thrown away). That takes over a minute, and the merge queue publishes a build every two minutes, so since
+  2026-12-22 it is only done when the job list can really differ (an employer with saved jobs, their files or filters.toml
+  changed; not for an employer just added), and up to 8 tries are made. It still stops when two runs hold different versions of an employer that was already saved.
 - **New employers** (`.github/workflows/new-employers.yml`): after every merge it reads only
   the employers just switched on that have no saved jobs yet (`fetch-enabled --only-new`), then publishes the board.
 - **Find job sites** (`scripts/find_sites.py`, manual): checks `discover/candidates.json` (199 employers) and prints a
