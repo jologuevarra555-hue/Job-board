@@ -6,8 +6,8 @@ from pathlib import Path
 
 from pipeline.fetch import Fetched, FetchError
 from pipeline.locations import resolve
-from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, prevueaps, schema_jobs,
-                              scout_talent)
+from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, newfoundland,
+                              prevueaps, schema_jobs, scout_talent, sf_rmk)
 
 FIX = Path(__file__).parent / "fixtures"
 NOW = "2026-12-22T12:00:00+00:00"
@@ -98,6 +98,35 @@ class PublicEmployers(unittest.TestCase):
         self.assertNotIn("Back to Search Result", job["text"])
         with self.assertRaises(manitoba.ParseError):
             manitoba.parse_listing("<html><body>Service unavailable</body></html>", "https://jobsearch.gov.mb.ca/search.action")
+
+    def test_whose_job_it_is_on_a_shared_site(self):
+        """careers.wrha.mb.ca lists the jobs of all of Manitoba's health regions."""
+        row = """<table id="searchresults"><tr class="data-row"><td><a class="jobTitle-link" href="/job/Brandon-Nurse-2-MB/608992217/">Nurse 2</a>
+              </td><td><span class="jobFacility">Prairie Mountain Health</span></td><td><span class="jobLocation">Brandon, MB, CA</span></td></tr></table>"""
+        rows, _ = sf_rmk.parse_listing(row, "https://careers.wrha.mb.ca/search/")
+        self.assertEqual((rows[0]["title"], rows[0]["department"]), ("Nurse 2", "Prairie Mountain Health"))
+
+    def test_newfoundland(self):
+        base, body = "https://www.hiring.gov.nl.ca/Competitions/Public", (FIX / "newfoundland_list.json").read_bytes()
+        rows = newfoundland.parse_list(body, base)
+        self.assertEqual({k: rows[1][k] for k in ("url", "job_id", "title", "location", "closing_date", "employment_status")}, {
+            "url": "https://www.hiring.gov.nl.ca/Competitions/Details/33287", "job_id": "EECD.26.27.0902",
+            "title": "Program Development Specialist B", "location": "St. John's, NL", "closing_date": "2027-01-07",
+            "employment_status": "Permanent"})
+        self.assertEqual((rows[0]["location"], rows[0]["closing_date"]), ("Newfoundland and Labrador", None))
+        self.assertIn("Grand Falls-Windsor, NL", rows[2]["location"])
+        for change in ({"isInternal": True}, {"isCancelled": True}):
+            jobs = json.loads(body)
+            jobs[0].update(change)
+            self.assertEqual(len(newfoundland.parse_list(json.dumps(jobs).encode(), base)), 2)
+        with self.assertRaises(newfoundland.ParseError):
+            newfoundland.parse_list(b'{"error": "x"}', base)
+        text = newfoundland.parse_job_page((FIX / "newfoundland_job.html").read_text(encoding="utf-8"))["text"]
+        self.assertIn("Reporting to the Director of Evaluation and Research", text)
+        for menu in ("Public Career Opportunities", "Apply Now"):
+            self.assertNotIn(menu, text)
+        with self.assertRaises(newfoundland.ParseError):
+            newfoundland.parse_job_page('<body class="competition-details"><main>This competition has closed.</main></body>')
 
     def test_prevueaps(self):
         base, body = "https://northcowichan.prevueaps.ca/jobs/", (FIX / "prevueaps_list.json").read_bytes()
