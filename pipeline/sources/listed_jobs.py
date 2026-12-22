@@ -195,12 +195,15 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
     """save() for a list that does not say where a job is, of an employer that also hires abroad (RBC, Teck). Only jobs
     whose page was read and found in a wanted country are kept on the board. The others (read raises Elsewhere) are
     remembered in elsewhere.json and not read again while they stay listed; with lastmods ({url: the sitemap's time for
-    it}) not until the site changes them."""
+    it}) not until the site changes them. A job listed once in English and once in French (CN: same "requisition", another
+    "language" on the job page) is shown once, in English; the copy is remembered there too, as long as the English one
+    stays listed. A job in French only is shown."""
     out_dir = Path(out_root) / "raw" / source["id"]
     elsewhere_file, out_file = out_dir / "elsewhere.json", out_dir / "postings.json"
     listed = {r["url"] for r in rows}
     elsewhere = {u: v for u, v in (read_json(elsewhere_file, default=None) or {}).items()
-                 if u in listed and (lastmods is None or v.get("sitemap_lastmod") == lastmods[u])}
+                 if u in listed and v.get("copy_of", u) in listed
+                 and (lastmods is None or v.get("sitemap_lastmod") == lastmods[u])}
     found = {}
 
     def checked(row):
@@ -214,20 +217,26 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
 
     result = save(source, out_root, [r for r in rows if r["url"] not in elsewhere], read=checked,
                   parse_errors=(Elsewhere, *parse_errors), **kw)
-    elsewhere.update(found)
-    write_json_atomic(elsewhere_file, elsewhere)
     saved = read_json(out_file, default=None) or {}
+    facts = {p["canonical_url"]: p.get("structured") or {} for p in saved.get("postings", []) if p.get("listed_now")}
+    english = {st["requisition"]: u for u, st in facts.items() if st.get("requisition") and st.get("language") == "en"}
+    copies = {u: {"copy_of": english[st["requisition"]]} for u, st in facts.items()
+              if st.get("language") not in (None, "en") and st.get("requisition") in english}
+    elsewhere.update(found)
+    elsewhere.update(copies)
+    write_json_atomic(elsewhere_file, elsewhere)
     here = [p for p in saved.get("postings", []) if p["canonical_url"] not in elsewhere]
     keep = [p for p in here if p.get("document_text") or p.get("document_fetched_at")]
     # their country is not known yet: not shown, tried again next run, and named so that a layout change is noticed
     unread = [p for p in here if p not in keep]
     saved["postings"] = keep
-    # the next run's list is without the jobs just found abroad: that must not look like "half the list is gone"
-    saved["listing_count"] = max(0, (saved.get("listing_count") or 0) - len(found))
+    # the next run's list is without the jobs just left off: that must not look like "half the list is gone"
+    saved["listing_count"] = max(0, (saved.get("listing_count") or 0) - len(found) - len(copies))
     write_json_atomic(out_file, saved)
     result.postings = keep
-    result.message += (f" {len(elsewhere)} jobs outside {', '.join(wanted)} left off ({len(found)} found this run, "
-                       f"counted as failed above). Shown: {len(keep)}.")
+    twins = sum("copy_of" in v for v in elsewhere.values())
+    result.message += (f" {len(elsewhere) - twins} jobs outside {', '.join(wanted)} left off ({len(found)} found this run, "
+                       f"counted as failed above)" + (f", and {twins} French copies" if twins else "") + f". Shown: {len(keep)}.")
     if unread:
         result.message += (f" {len(unread)} could not be read and are not shown yet, such as {unread[0]['canonical_url']}: "
                            f"{unread[0].get('retrieval_error')}.")

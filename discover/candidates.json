@@ -1,5 +1,5 @@
 {
- "note": "Employers to look for (owner's request 2026-12-15: cities and towns across Canada, well-known organizations, universities). Only each employer's official website is used as the starting point. \"start\": pages on that official website to open first (its careers page). From \"Pembina Pipeline\" on: chat 1's batch of 2026-12-22 (hospitals, colleges, Crown corporations, energy and engineering companies).",
+ "note": "Employers to look for (owner's request 2026-12-15: cities and towns across Canada, well-known organizations, universities). Only each employer's official website is used as the starting point. \"start\": pages on that official website to open first (its careers page). From \"Pembina Pipeline\" on: chat 1's batch of 2026-12-22 (hospitals, colleges, Crown corporations, energy and engineering companies). kind \"nonprofit\" (from \"Boyle Street Community Services\" on): chat 3's batch of 2026-12-22, non-profit and charitable organizations, see docs/NONPROFITS.md.",
  "candidates": [
   {
    "name": "City of Toronto",
@@ -2119,6 +2119,966 @@
    "kind": "health",
    "province": "NB",
    "domain": "horizonnb.ca"
+  },
+  {
+   "name": "Boyle Street Community Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "boylestreet.org"
+  },
+  {
+   "name": "Homeward Trust Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "homewardtrust.ca"
+  },
+  {
+   "name": "Catholic Social Services (Alberta)",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "cssalberta.ca"
+  },
+  {
+   "name": "Edmonton Mennonite Centre for Newcomers",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "emcn.ab.ca"
+  },
+  {
+   "name": "e4c Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "e4calberta.org"
+  },
+  {
+   "name": "The Mustard Seed",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "theseed.ca"
+  },
+  {
+   "name": "Hope Mission",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "hopemission.com"
+  },
+  {
+   "name": "BGC Big Brothers Big Sisters of Edmonton & Area",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bgcbigs.ca"
+  },
+  {
+   "name": "George Spady Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "gspady.ca"
+  },
+  {
+   "name": "Bent Arrow Traditional Healing Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bentarrow.ca"
+  },
+  {
+   "name": "Native Counselling Services of Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ncsa.ca"
+  },
+  {
+   "name": "The Family Centre (Edmonton)",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "familycentre.org"
+  },
+  {
+   "name": "Chrysalis",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "chrysalis.ca"
+  },
+  {
+   "name": "Robin Hood Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "robinhoodassoc.com"
+  },
+  {
+   "name": "Skills Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "skillssociety.ca"
+  },
+  {
+   "name": "Winnifred Stewart Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "winnifredstewart.com"
+  },
+  {
+   "name": "CASA Mental Health",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "casamentalhealth.org"
+  },
+  {
+   "name": "Norwood Child & Family Resource Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "norwoodcentre.com"
+  },
+  {
+   "name": "Goodwill Industries of Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "goodwill.ab.ca"
+  },
+  {
+   "name": "Edmonton's Food Bank",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmontonsfoodbank.com"
+  },
+  {
+   "name": "Edmonton Humane Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmontonhumanesociety.com"
+  },
+  {
+   "name": "YWCA Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ywcaedmonton.org"
+  },
+  {
+   "name": "YMCA of Northern Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "northernalberta.ymca.ca"
+  },
+  {
+   "name": "United Way of the Alberta Capital Region",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "myunitedway.ca"
+  },
+  {
+   "name": "Habitat for Humanity Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "hfh.org"
+  },
+  {
+   "name": "CMHA Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmonton.cmha.ca"
+  },
+  {
+   "name": "Shepherd's Care Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "shepherdscare.org"
+  },
+  {
+   "name": "CapitalCare Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "capitalcarefoundation.com"
+  },
+  {
+   "name": "CUPS Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "cupscalgary.com"
+  },
+  {
+   "name": "Calgary Drop-In Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgarydropin.ca"
+  },
+  {
+   "name": "Alpha House Society (Calgary)",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "alphahousecalgary.com"
+  },
+  {
+   "name": "Trellis Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "trellissociety.ca"
+  },
+  {
+   "name": "Hull Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "hullservices.ca"
+  },
+  {
+   "name": "Closer to Home Community Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "closertohome.com"
+  },
+  {
+   "name": "Wood's Homes",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "woodshomes.ca"
+  },
+  {
+   "name": "The Centre for Newcomers (Calgary)",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "centrefornewcomers.ca"
+  },
+  {
+   "name": "Calgary Catholic Immigration Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ccisab.ca"
+  },
+  {
+   "name": "Immigrant Services Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "immigrantservicescalgary.ca"
+  },
+  {
+   "name": "carya Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "caryacalgary.ca"
+  },
+  {
+   "name": "Vecova",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "vecova.ca"
+  },
+  {
+   "name": "Prospect Human Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "prospectnow.ca"
+  },
+  {
+   "name": "Calgary Homeless Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryhomeless.com"
+  },
+  {
+   "name": "Calgary Food Bank",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryfoodbank.com"
+  },
+  {
+   "name": "Calgary Humane Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryhumane.ca"
+  },
+  {
+   "name": "YMCA Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ymcacalgary.org"
+  },
+  {
+   "name": "YW Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ywcalgary.ca"
+  },
+  {
+   "name": "United Way of Calgary and Area",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryunitedway.org"
+  },
+  {
+   "name": "CMHA Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "cmha.calgary.ab.ca"
+  },
+  {
+   "name": "Distress Centre Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "distresscentre.com"
+  },
+  {
+   "name": "Silvera for Seniors",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "silvera.ca"
+  },
+  {
+   "name": "Bethany Care Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bethanyseniors.com"
+  },
+  {
+   "name": "Banff Centre for Arts and Creativity",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "banffcentre.ca"
+  },
+  {
+   "name": "Canadian Red Cross",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "redcross.ca"
+  },
+  {
+   "name": "The Salvation Army in Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "salvationarmy.ca"
+  },
+  {
+   "name": "YMCA Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "ymca.ca"
+  },
+  {
+   "name": "YWCA Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "ywcacanada.ca"
+  },
+  {
+   "name": "United Way Centraide Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "unitedway.ca"
+  },
+  {
+   "name": "Canadian Cancer Society",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cancer.ca"
+  },
+  {
+   "name": "Heart and Stroke Foundation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "heartandstroke.ca"
+  },
+  {
+   "name": "Diabetes Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "diabetes.ca"
+  },
+  {
+   "name": "Alzheimer Society of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "alzheimer.ca"
+  },
+  {
+   "name": "MS Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "mscanada.ca"
+  },
+  {
+   "name": "Arthritis Society Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "arthritis.ca"
+  },
+  {
+   "name": "CNIB",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cnib.ca"
+  },
+  {
+   "name": "March of Dimes Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "marchofdimes.ca"
+  },
+  {
+   "name": "Easter Seals Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "easterseals.ca"
+  },
+  {
+   "name": "Canadian Mental Health Association (national)",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cmha.ca"
+  },
+  {
+   "name": "Habitat for Humanity Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "habitat.ca"
+  },
+  {
+   "name": "World Vision Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "worldvision.ca"
+  },
+  {
+   "name": "Plan International Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "plancanada.ca"
+  },
+  {
+   "name": "Save the Children Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "savethechildren.ca"
+  },
+  {
+   "name": "UNICEF Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "unicef.ca"
+  },
+  {
+   "name": "Oxfam Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "oxfam.ca"
+  },
+  {
+   "name": "CARE Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "care.ca"
+  },
+  {
+   "name": "Doctors Without Borders Canada (MSF)",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "doctorswithoutborders.ca"
+  },
+  {
+   "name": "Islamic Relief Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "islamicreliefcanada.org"
+  },
+  {
+   "name": "Big Brothers Big Sisters of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "bigbrothersbigsisters.ca"
+  },
+  {
+   "name": "BGC Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "bgccan.com"
+  },
+  {
+   "name": "Scouts Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "scouts.ca"
+  },
+  {
+   "name": "Girl Guides of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "girlguides.ca"
+  },
+  {
+   "name": "St. John Ambulance Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "sja.ca"
+  },
+  {
+   "name": "VON Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "von.ca"
+  },
+  {
+   "name": "SE Health",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "sehc.com"
+  },
+  {
+   "name": "Nature Conservancy of Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "natureconservancy.ca"
+  },
+  {
+   "name": "Ducks Unlimited Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "ducks.ca"
+  },
+  {
+   "name": "WWF-Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "wwf.ca"
+  },
+  {
+   "name": "David Suzuki Foundation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "davidsuzuki.org"
+  },
+  {
+   "name": "Canadian Wildlife Federation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "cwf-fcf.org"
+  },
+  {
+   "name": "Imagine Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "imaginecanada.ca"
+  },
+  {
+   "name": "Kids Help Phone",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "kidshelpphone.ca"
+  },
+  {
+   "name": "Food Banks Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "foodbankscanada.ca"
+  },
+  {
+   "name": "Second Harvest",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "secondharvest.ca"
+  },
+  {
+   "name": "Ronald McDonald House Charities Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "rmhccanada.ca"
+  },
+  {
+   "name": "Make-A-Wish Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "makeawish.ca"
+  },
+  {
+   "name": "Terry Fox Foundation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "terryfox.org"
+  },
+  {
+   "name": "Rick Hansen Foundation",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "rickhansen.com"
+  },
+  {
+   "name": "MADD Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "madd.ca"
+  },
+  {
+   "name": "Special Olympics Canada",
+   "kind": "nonprofit",
+   "province": "CA",
+   "domain": "specialolympics.ca"
+  },
+  {
+   "name": "YMCA BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "gv.ymca.ca"
+  },
+  {
+   "name": "YWCA Metro Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ywcavan.org"
+  },
+  {
+   "name": "United Way British Columbia",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "uwbc.ca"
+  },
+  {
+   "name": "BC SPCA",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "spca.bc.ca"
+  },
+  {
+   "name": "Options Community Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "options.bc.ca"
+  },
+  {
+   "name": "MOSAIC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "mosaicbc.org"
+  },
+  {
+   "name": "Immigrant Services Society of BC (ISSofBC)",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "issbc.org"
+  },
+  {
+   "name": "S.U.C.C.E.S.S.",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "successbc.ca"
+  },
+  {
+   "name": "PHS Community Services Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "phs.ca"
+  },
+  {
+   "name": "RainCity Housing",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "raincityhousing.org"
+  },
+  {
+   "name": "Lookout Housing and Health Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "lookoutsociety.ca"
+  },
+  {
+   "name": "Pacific Community Resources Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pcrs.ca"
+  },
+  {
+   "name": "Union Gospel Mission",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ugm.ca"
+  },
+  {
+   "name": "posAbilities",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "posabilities.ca"
+  },
+  {
+   "name": "DIVERSEcity Community Resources Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "dcrs.ca"
+  },
+  {
+   "name": "Archway Community Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "archway.ca"
+  },
+  {
+   "name": "Coast Mental Health",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "coastmentalhealth.com"
+  },
+  {
+   "name": "Atira Women's Resource Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "atira.bc.ca"
+  },
+  {
+   "name": "Developmental Disabilities Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "develop.bc.ca"
+  },
+  {
+   "name": "Covenant House Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "covenanthousebc.org"
+  },
+  {
+   "name": "CMHA British Columbia",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bc.cmha.ca"
+  },
+  {
+   "name": "Science World",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "scienceworld.ca"
+  },
+  {
+   "name": "SaskAbilities",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "saskabilities.ca"
+  },
+  {
+   "name": "Siloam Mission",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "siloam.ca"
+  },
+  {
+   "name": "New Directions",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "newdirections.mb.ca"
+  },
+  {
+   "name": "YMCA-YWCA of Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ymcawpg.ca"
+  },
+  {
+   "name": "YMCA of Greater Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcagta.org"
+  },
+  {
+   "name": "YWCA Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcatoronto.org"
+  },
+  {
+   "name": "YWCA Hamilton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcahamilton.org"
+  },
+  {
+   "name": "YMCA of Hamilton Burlington Brantford",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcahbb.ca"
+  },
+  {
+   "name": "YMCA of Three Rivers",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcathreerivers.ca"
+  },
+  {
+   "name": "YMCA of Southwestern Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcaswo.ca"
+  },
+  {
+   "name": "YMCA of Simcoe/Muskoka",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcaofsimcoemuskoka.ca"
+  },
+  {
+   "name": "YMCA of the National Capital Region",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcaottawa.ca"
+  },
+  {
+   "name": "United Way Greater Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "unitedwaygt.org"
+  },
+  {
+   "name": "CMHA Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ontario.cmha.ca"
+  },
+  {
+   "name": "CMHA Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "toronto.cmha.ca"
+  },
+  {
+   "name": "Covenant House Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "covenanthousetoronto.ca"
+  },
+  {
+   "name": "Fred Victor",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fredvictor.org"
+  },
+  {
+   "name": "WoodGreen Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "woodgreen.org"
+  },
+  {
+   "name": "Dixon Hall",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dixonhall.org"
+  },
+  {
+   "name": "The Neighbourhood Group",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tngcommunityto.org"
+  },
+  {
+   "name": "COSTI Immigrant Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "costi.org"
+  },
+  {
+   "name": "Yonge Street Mission",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ysm.ca"
+  },
+  {
+   "name": "Daily Bread Food Bank",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dailybread.ca"
+  },
+  {
+   "name": "Reena",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "reena.org"
+  },
+  {
+   "name": "JVS Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "jvstoronto.org"
+  },
+  {
+   "name": "Kerry's Place Autism Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kerrysplace.org"
+  },
+  {
+   "name": "Cota",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cotainspires.ca"
+  },
+  {
+   "name": "LOFT Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "loftcs.org"
+  },
+  {
+   "name": "Good Shepherd Centres",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "goodshepherdcentres.ca"
+  },
+  {
+   "name": "Community Living Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cltoronto.ca"
+  },
+  {
+   "name": "Kinark Child and Family Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kinark.on.ca"
+  },
+  {
+   "name": "Strides Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stridestoronto.ca"
+  },
+  {
+   "name": "Ontario SPCA and Humane Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ontariospca.ca"
+  },
+  {
+   "name": "Toronto Humane Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "torontohumanesociety.com"
+  },
+  {
+   "name": "The Ottawa Mission",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ottawamission.com"
+  },
+  {
+   "name": "Shepherds of Good Hope",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sghottawa.com"
+  },
+  {
+   "name": "Old Brewery Mission",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "missionoldbrewery.ca"
+  },
+  {
+   "name": "YMCAs of Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ymcaquebec.org"
+  },
+  {
+   "name": "Centraide of Greater Montreal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "centraide-mtl.org"
+  },
+  {
+   "name": "YMCA of Greater Halifax/Dartmouth",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "ymcahfx.ca"
   }
  ]
 }
