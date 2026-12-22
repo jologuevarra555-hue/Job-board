@@ -6,7 +6,8 @@ for 20 seconds between pages (checked 2026-12-22): "crawl_delay": 20.
    address holds the employer: /job/opportunity/municipal/<number>/<employer>/<category>/<province>/<title>.html, or
    /offre/emplois/municipal/<number>/<employer>/... in French. The employers' own pages there answer HTTP 500: not used;
  * one job: a schema.org JobPosting with title, place and post date; the deadline as shown on the page; the posting text
-   in titled boxes (Description, Requirements, Salary & Benefits, Contact). Some cities add only a PDF: then that is read.
+   in titled boxes (Description, Requirements, Salary & Benefits, Contact). Most cities add a PDF instead of a description:
+   then that is read too.
 
 sources.json: "employer" is a pattern the employer's name in the address must match in full ("city-of-kelowna"). All
 sources of one board share a lane, and one run reads its list once. No HTTP happens in the parse functions."""
@@ -28,7 +29,7 @@ from .vpd_civilian import ExtractError, pdf_to_text
 
 LIST_AGE = 3600                    # seconds a board's list is reused by its other cities in the same run
 JOB = re.compile(r"/(?:job/opportunity|offre/emplois)/municipal/(\d+)/([^/]+)/(?:[^/]+/)*([^/]+)\.html$")
-DEADLINE = ("application deadline", "date limite", "date limite pour postuler", "date limite de candidature")
+DEADLINE, KIND = ("application deadline", "fin du concours"), ("type", "type du poste")
 FRENCH = {m: i for i, m in enumerate(("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
                                       "octobre", "novembre", "décembre"), 1)}
 _lists = {}
@@ -56,8 +57,8 @@ def parse_list(xml: str, page_url: str) -> list:
 
 
 def _day(text):
-    """'January 11, 2027 before 12:00' or '11 janvier 2027 avant 12:00' -> '2027-01-11'"""
-    m = re.match(r"(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(20\d\d)\b", text or "", re.I)
+    """'January 11, 2027 before 12:00' or 'Le lundi 11 janvier 2027 avant 12:00' -> '2027-01-11'"""
+    m = re.match(r"(?:le\s+)?(?:[a-z]+di\s+|dimanche\s+)?(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(20\d\d)\b", text or "", re.I)
     if m and m.group(2).lower() in FRENCH:
         return f"{m.group(3)}-{FRENCH[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
     m = re.match(r"([A-Za-z]+ \d{1,2}, 20\d\d)\b", text or "")
@@ -91,10 +92,10 @@ def parse_job_page(html: str, url: str) -> dict:
             described = described or name.casefold() == "description"
             parts.append(text if name.casefold() == "description" else f"{name}\n{text}")
     pdf = page.select_one('embed[type="application/pdf"][src]')
-    deadline = next((facts[k] for k in DEADLINE if facts.get(k)), None)
+    deadline, kind = (next((facts[k] for k in labels if facts.get(k)), None) for labels in (DEADLINE, KIND))
     place = (posting.get("jobLocation") or {}).get("address") or {}
-    city, province = place.get("addressLocality"), place.get("addressRegion")
-    return {"title": title, "text": "\n\n".join(parts) or None, "employment_status": facts.get("type") or None,
+    city, province = (place.get("addressLocality") or "").strip(" ,"), place.get("addressRegion")
+    return {"title": title, "text": "\n\n".join(parts) or None, "employment_status": re.sub(r"^\(([^()]*)\)$", r"\1", kind or "") or None,
             "location": f"{city}, {province}" if city and province else None,
             "posted_date": (re.match(r"20\d\d-\d\d-\d\d", posting.get("datePosted") or "") or [None])[0],
             "closing_date": _day(deadline), "closing_date_text": deadline,
@@ -124,7 +125,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         pdf = job.pop("pdf")
         if pdf and same_site(pdf, row["url"]):
             text, _ = pdf_to_text(get(pdf, expect="pdf").body)
-            job["text"] = "\n\n".join(x for x in ((text or "").strip(), job["text"]) if x) or None
+            text = (text or "").strip() or f"The full posting is a scanned PDF: {pdf}"         # Maple Ridge
+            job["text"] = "\n\n".join(x for x in (text, job["text"]) if x)
         return job
 
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=True, limit=limit,

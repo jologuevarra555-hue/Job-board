@@ -25,7 +25,7 @@ The owner sorts every employer into one of three categories. Use these names whe
   "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
   them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
 - **Chat 2's state, running tests and next steps** are in their own section just below ("Chat 2: state on 2026-12-22").
-- **The board:** 144 employers, all switched on, about 12,250 jobs (2026-12-22). Every employer in sources.json has saved jobs except
+- **The board:** 181 employers switched on (31 more prepared, still off), about 13,900 jobs (2026-12-22). Every employer in sources.json has saved jobs except
   the Legislative Assembly of Alberta and AGLC (0 jobs: maybe no openings; not checked yet).
 - **Chat 1's area, done 2026-12-21:** PeopleSoft (Winnipeg, Surrey, Metro Vancouver, CBE, EPSB business staff, Western,
   McMaster), SuccessFactors (Regina, Canada Life, Laurier, Cambridge, Peterborough), Dayforce (Cochrane, Rocky View,
@@ -117,11 +117,13 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
 - `abmunis` = Alberta Municipalities' board (abmunis.ca/jobs, 44 jobs): **Okotoks** (1 job) and **St. Albert** (none today).
 - `municipal_network` = the Municipal Information Network, English (municipalinfonet.com, 264 jobs) and French (rimq.qc.ca, 372):
   **Kamloops** (25), **Kelowna** (3), **Maple Ridge** (2), **Longueuil** (3), **Laval** (2); **Coquitlam**, **Chilliwack** and **Kingston**
-  post there too but have none today. 20 s between pages, so 10 job pages a run. This makes Job Bank through Firecrawl unnecessary
-  for these cities (it may still list a few more of their jobs).
+  post there too but have none today. 20 s between pages and most postings are a PDF (two pages each), so 8 jobs a run.
+  Job Bank through Firecrawl is no longer needed for these cities. These two boards are not the employers' own sites: the cities
+  post there themselves (`also_official` in sources.json says so); the owner was told on 2026-12-22.
 - A city with 0 jobs in the last three lines is normal: it appears by itself when it posts there.
 - **CN:** cn.ca refuses, but its own job site careers.cn.ca allows reading (`sf_rmk`, sitemap, `canada_only`). Every job is there in
-  English and in French under one "Req Id": shown once, in English; a job in French only is shown too.
+  English and in French under one "Req Id": shown once, in English; a job in French only is shown too. First reading: 138 jobs in Canada, all with full text.
+- **Teck** 52 and **Nutrien** 162 jobs at the first reading, Canada only.
 - **Toronto Police: a clear no.** careers.tps.ca answers "forbidden" (403), robots.txt included. Do not go around it.
 
 **Next steps, easiest first:**
@@ -130,9 +132,7 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
    its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off.
 2. **More towns from the same two boards**, one sources.json entry each: Penticton (4 jobs), Prince George, Yellowknife, West Kelowna,
    Medicine Hat, Leduc County; Lévis, Gatineau, Terrebonne, Trois-Rivières; and on abmunis.ca Olds, Drumheller, Taber, Edson.
-3. **data/normalized/jobs.json is 82 MB and GitHub refuses files over 100 MB** (about 16,000 jobs). When that happens no
-   collection can be saved. 62 MB of it is the posting texts, which are also in data/raw/. Fix this before adding Loblaw or
-   chat 1's next 100 employers.
+3. (Done by another chat in Build 118: the job list file went from 89 to 20 MB, so its size no longer holds back Loblaw.)
 4. Still blocked: York Region, Newmarket, Whitehorse (HRSmart allows single job pages, `/hr/ats/Posting/view/<n>`, but forbids the
    list) and Toronto Police.
 
@@ -314,6 +314,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
     Suncor and Sun Life: only their main websites refuse; their job lists are on Workday, which allows reading.
   - careers.ualberta.ca, careers.ucalgary.ca, emplois.laval.ca and careers.ab.bluecross.ca answer our reader with 403
     (checked 2026-12-22). That is a no: do not go around it.
+  - (Many of these now come from an open board or their real job site instead: see "Chat 2" above.)
   - robots.txt itself refused (HTTP 403 or 429), so nothing on these sites may be read (Suncor and Sun Life: see above): Laval, Toronto Police,
     U of Alberta (www), U of Calgary, CN. Longueuil and Alberta Blue Cross answer every page with 403.
   - Coquitlam (careers.coquitlam.ca), U of Regina (urcareers.uregina.ca), U of Lethbridge (uleth.peopleadmin.ca):

@@ -100,7 +100,7 @@ class English(unittest.TestCase):
         self.asked, self.pages = [], {
             ENGLISH: rail("en-US", "Track Foreperson", "1320", "Smithers - BC", "12/10/26", "11/30/2026 11:59 EDT"),
             FRENCH: rail("fr-CA", "Contremaître", "1320", "Smithers - BC", "2026-12-10", "11/30/2026 11:59 EDT"),
-            FRENCH_ONLY: rail("fr-CA", "Stage", "1572", "Montreal - QC, Homewood - IL", "2026-12-11", "02/27/27"),
+            FRENCH_ONLY: rail("fr-CA", "Stage", "1572", "Montreal HQ - QC, Homewood - IL", "2026-12-11", "02/27/27"),
             CHICAGO: rail("en-US", "Engineer", "1600", "Homewood - IL", "12/11/26", "02/27/27")}
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
