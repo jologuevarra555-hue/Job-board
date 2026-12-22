@@ -13,6 +13,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
    and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
+ * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
@@ -153,7 +154,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
     for a in (a for part in where_listed for a in part.find_all("a", href=True)):
         url = canonical(absolute(base_url, a["href"].strip()).partition("#")[0])
         pdf = _is_pdf(url)
-        url = url.partition("?")[0] if pdf else url                  # "?sfvrsn=3a1e" only names the file's version
+        url = url.partition("?")[0] if pdf or source.get("drop_query") else url    # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)
         if not url.startswith("https://") or not same_site(url, base_url) or where.query:
             continue

@@ -308,6 +308,9 @@ class PdfList(unittest.TestCase):
         self.assertTrue(pdf_list.VAGUE.fullmatch("Closing date"))
         page = '<main><p>Case Manager</p><p>' + 'The case manager supports young people. ' * 5 + '</p><a href="/a.pdf">LEARN MORE</a></main>'
         self.assertEqual(pdf_list.parse_listing(page, self.URL, {"title_selector": "p"})[0]["title"], "Case Manager")
+        for vague in ("Learn more + apply", "Read the job posting for details."):
+            self.assertTrue(pdf_list.VAGUE.fullmatch(vague), vague)
+        self.assertEqual(pdf_list.tidy_title("Offre d’emploi – Créateur.trice de contenu"), "Créateur.trice de contenu")
         page = '<main><a href="/media/Social Worker (Full Time) 2026.pdf">Social Worker</a></main>'
         self.assertEqual(pdf_list.parse_listing(page, self.URL, {})[0]["url"].rsplit("/", 1)[1], "Social%20Worker%20(Full%20Time)%202026.pdf")
 

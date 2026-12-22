@@ -124,6 +124,7 @@ class OnePerson(unittest.TestCase):
         for text in ("Our client is a 24-year-old man who loves swimming.", "help a young lady maneuver herself with a walker",
                      "He enjoys music and uses a wheelchair.", "The individual lives in the south of the city."):
             self.assertTrue(fs.about_one_person(text), text)
+        self.assertTrue(fs.about_one_person("Location Description: Extensive health care needs and personal care. Feeding tubes."))
         for text in ("Applicants must be at least 16 years old.", "He/she is responsible for the site.",
                      "Support individuals with disabilities in their homes.", ""):
             self.assertEqual(fs.about_one_person(text), [], text)

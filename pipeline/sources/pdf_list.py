@@ -38,7 +38,7 @@ MAX_TITLE = 150                      # a longer text above a link describes the 
 MAX_UNPACKED = 20_000_000            # a Word file is a zip: never unpack more than this
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _ACTION = (r"(?:please )?(?:click|tap)?(?: ?here)?(?: ?(?:to|for))? ?(?:view|see|read|learn|find out|download|open|get)?"
-           r"(?: ?(?:the|this|our|a|an|full|complete|more|about|(?:and|&|to) apply|job|position|opportunity|posting|description|details?|information|"
+           r"(?: ?(?:the|this|our|a|an|full|complete|more|about|(?:and|&|\+|to) apply|job|position|opportunity|posting|description|(?:for )?details?|information|"
            r"info|\(?pdf\)?|\(?docx?\)?|word|version|here|file|in|english))*")
 _FRENCH = r"(?:cliquez ici|voir|lire|télécharger|consulter|en savoir plus)(?: (?:plus|le|la|l['’]offre|poste|offre|pdf|description|complète|du|d['’]emploi))*"
 _SECTION = (r"(?:(?:our|current(?:ly)?|open|available|job|employment|career|staff|work|join|at|the|team|hiring) ?)*"
@@ -53,7 +53,7 @@ APPLY_BY = re.compile(r"[\s\-–—|:(]*\bapply (?:by|before) ([^)]*\d{4})\)?\s*
 TAIL = re.compile(r"[\s\-–—|:]*(?:\(?\b(?:view|download|open|read)\b(?: the| full| job)*(?: posting| description| details)?(?: ?\(?pdf\)?)?|"
                   r"\((?:pdf|docx?)[^)]*\)|\bpdf|:? word document|\.pdf|\.docx?)\s*$", re.I)
 # what a title carries besides the title: "Position: ...", "... | Deadline: December 15, 2026", "... (Office: 8210 Yellowhead Trail NW)"
-LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
+LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|offre d['’]emploi|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
 EXTRA = re.compile(r"[\s|–—-]*(?:\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
                    r"\((?:job description attached|internal ?(?:/|&|and) ?external|external|internal/external posting)\)|"
                    r"(?:\||[–—-]) ?(?:application )?(?:deadline|closing date|closes)\b.*|"
