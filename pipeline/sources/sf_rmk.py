@@ -10,13 +10,15 @@ These sites all share one layout (the Government of Alberta's site is one too, w
    A closing date is read from the posting text when the employer writes one ("Closing Date: January 9, 2027").
 sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). "location_search"
 (optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad.
-"date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). Only /search/ and /job/
-pages are requested. No HTTP happens in the parse functions."""
+"date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "canada_only": true, with
+"list": "sitemap" (Teck, Nutrien: jobs in several countries, and the sitemap does not say where): the job page's own
+"Location:" line decides, and an address ending in a US ZIP code is not opened at all. Only /search/ and /job/ pages are
+requested. No HTTP happens in the parse functions."""
 import html as htmllib
 import re
 import time
 from datetime import datetime
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -27,6 +29,7 @@ from . import listed_jobs
 from .listed_jobs import ParseError
 
 JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})(?:-[a-z]{2}_[A-Z]{2})?/?$")
+US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Student-NC-27806/606580217/
 MAX_LIST_PAGES = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
@@ -109,18 +112,36 @@ def parse_listing(html: str, page_url: str) -> tuple:
     return rows, total
 
 
+def _fact(text: str, *labels):
+    """The value after "Label:" in the job's own text, on the same line or the next; "| more" lines belong to it."""
+    m = re.search(rf"(?mi)^(?:{'|'.join(labels)})\s*:\s*([^\n:]+(?:\n\|[^\n:]+)*)$", text)
+    return " ".join(m.group(1).split()) if m else None
+
+
+def canadian_places(place: str) -> str:
+    """'Calgary, AB, CAN, T2J 7E8 | Reno, NV, USA, 89501' -> 'Calgary, AB': the places in Canada, without country and
+    postal code; '' when the line names other countries only. A line that is no place raises ParseError."""
+    if "," not in (place or ""):
+        raise ParseError("the job page does not say in which country the job is")
+    found = [m.group(1) for p in place.split("|") if (m := re.match(r"\s*(.*?),?\s*\b(?:Canada|CAN)\b", p, re.I))]
+    return "; ".join(dict.fromkeys(f or "Canada" for f in found))
+
+
 def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
     """date_order "mdy": this employer writes its closing dates as numbers, month first ("Closing Date: 12/31/2026",
     Saskatoon). Never guessed: without it such a date is left as text."""
     soup = BeautifulSoup(html, "html.parser")
-    desc = soup.select_one(".jobdescription") or soup.select_one("[itemprop=description]")
+    # some layouts cut the posting into several description blocks, and Teck's repeats them all (wide and narrow screens)
+    blocks = soup.select(".jobdescription")[:1] or [
+        d for d in soup.select("[itemprop=description]") if not d.find_parent(attrs={"itemprop": "description"})]
+    desc = blocks[0] if blocks else None
     title = _t(soup.select_one("#job-title") or soup.select_one("[itemprop=title]") or soup.select_one("h1"))
     if not title and desc is not None:       # Saskatoon's pages have no heading, only the page's own og:title
         og = soup.select_one('meta[property="og:title"]')
         title = " ".join((og.get("content") or "").split()) if og else None
     if desc is None or not title:
         raise ParseError("job details not found in the page: the site layout may have changed")
-    text = html_to_text(str(desc))
+    text = "\n".join(t for t in dict.fromkeys(html_to_text(str(b)) for b in blocks) if t)
     m = CLOSING.search(text)
     closing_text = m.group(0).strip() if m else None
     closing = parse_date(m.group(1)) if m else None
@@ -183,8 +204,8 @@ def parse_sitemap(body: bytes, base: str) -> list:
             if m and urlsplit(url).hostname == host and url not in seen:
                 seen.add(url)
                 slug = urlsplit(url).path.rstrip("/").split("/")[-2]      # until the job page is read
-                rows.append({"url": url, "job_id": m.group(1), "title": slug.replace("-", " "), "location": None,
-                             "posted_date": None})
+                rows.append({"url": url, "job_id": m.group(1), "title": unquote(slug).replace("-", " "),
+                             "title_from_address": True, "location": None, "posted_date": None})
         return rows
     raise ParseError("the SuccessFactors sitemap is neither a job feed nor a list of job addresses: the site may have changed")
 
@@ -199,6 +220,18 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         page = get(row["url"], expect="html")
         return parse_job_page(page.body.decode("utf-8", errors="replace"), row["url"], source.get("date_order", ""))
 
+    def read_canadian(row):
+        page = get(row["url"], expect="html")
+        html = page.body.decode("utf-8", errors="replace")
+        job = parse_job_page(html, row["url"], source.get("date_order", ""))
+        facts = html_to_text(str(BeautifulSoup(html, "html.parser").select_one(".job") or ""))
+        place = _fact(facts, "Location", "Ubicación")
+        job["location"] = canadian_places(place)
+        if not job["location"]:
+            raise listed_jobs.Elsewhere([place])
+        job["employment_status"] = _fact(facts, "Job Type", "Employment Type")
+        return job
+
     if source.get("list") == "sitemap":          # sites whose search page is filled in by the browser
         try:
             got = get(base.rstrip("/") + "/sitemap.xml")
@@ -206,6 +239,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         except (FetchError, ParseError) as e:
             kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
             return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+        if source.get("canada_only"):
+            return listed_jobs.save_in_countries(source, out_root, [r for r in rows if not US_ZIP.search(r["url"])],
+                                                 read=read_canadian, wanted=["Canada"], listing_sha=got.sha256,
+                                                 complete=True, limit=limit)
         return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=True, limit=limit,
                                 note="" if rows else f"{source['company']} has no open jobs right now.")
     rows, seen, total, complete, sha, step = [], set(), None, True, None, 25

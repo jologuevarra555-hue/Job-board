@@ -5,6 +5,7 @@ Assembly of Alberta, Alberta Health Services, CAMH, GC Jobs). Each of those modu
            {"url", "job_id", "title", and whatever the list itself says: "location", "department", "category",
             "employment_status", "salary_text", "closing_date", "closing_text", "posted_date", "application_url",
             and "text" when the list already carries the whole posting (then no job page is opened);
+            "title_from_address": True when the title is only a guess from the web address, until the page is read;
             "posting_url" when visitors must open the job somewhere else than "url", which stays the job's key
             (McMaster's job pages only open from its list)}
   read   a function (row) -> {"title", "location", ..., "text", "application_url"} that opens and reads one job page;
@@ -35,6 +36,13 @@ FIELDS = ("title", "category", "employment_status", "department", "classificatio
 
 class ParseError(Exception):
     pass
+
+
+class Elsewhere(Exception):
+    """Raised by a "read" function: the job's page was read and places it outside the wanted countries."""
+    def __init__(self, countries):
+        super().__init__("outside the wanted countries: " + (", ".join(countries) or "none named"))
+        self.countries = countries
 
 
 def _age_hours(iso, now_iso):
@@ -109,6 +117,8 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     for r in todo:
         url = r["url"]
         prior = old.get(url, {})
+        if r.get("title_from_address") and prior.get("document_text") and prior.get("title"):
+            r = dict(r, title=prior["title"])        # the job page gave the real title: an address must not replace it
         previous = prior.get("structured") or {}
         st = _merge(previous, _structured(r))
         # A Workday list can say "10 Locations" after the detail page named all ten.
@@ -179,6 +189,44 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         msg += (f" WARNING: the list shows {len(rows)} jobs, less than half of the {before} listed last time, so nothing "
                 "was marked as no longer listed.")
     return RunResult("ok", msg + (f" {note}" if note else ""), postings)
+
+
+def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, parse_errors=(), **kw):
+    """save() for a list that does not say where a job is, of an employer that also hires abroad (RBC, Teck). Only jobs
+    whose page was read and found in a wanted country are kept on the board. The others (read raises Elsewhere) are
+    remembered in elsewhere.json and not read again while they stay listed; with lastmods ({url: the sitemap's time for
+    it}) not until the site changes them."""
+    out_dir = Path(out_root) / "raw" / source["id"]
+    elsewhere_file, out_file = out_dir / "elsewhere.json", out_dir / "postings.json"
+    listed = {r["url"] for r in rows}
+    elsewhere = {u: v for u, v in (read_json(elsewhere_file, default=None) or {}).items()
+                 if u in listed and (lastmods is None or v.get("sitemap_lastmod") == lastmods[u])}
+    found = {}
+
+    def checked(row):
+        try:
+            return read(row)
+        except Elsewhere as e:
+            found[row["url"]] = {"countries": e.countries}
+            if lastmods is not None:
+                found[row["url"]]["sitemap_lastmod"] = lastmods.get(row["url"])
+            raise
+
+    result = save(source, out_root, [r for r in rows if r["url"] not in elsewhere], read=checked,
+                  parse_errors=(Elsewhere, *parse_errors), **kw)
+    elsewhere.update(found)
+    write_json_atomic(elsewhere_file, elsewhere)
+    saved = read_json(out_file, default=None) or {}
+    keep = [p for p in saved.get("postings", [])
+            if p["canonical_url"] not in elsewhere and (p.get("document_text") or p.get("document_fetched_at"))]
+    saved["postings"] = keep
+    # the next run's list is without the jobs just found abroad: that must not look like "half the list is gone"
+    saved["listing_count"] = max(0, (saved.get("listing_count") or 0) - len(found))
+    write_json_atomic(out_file, saved)
+    result.postings = keep
+    result.message += (f" {len(elsewhere)} jobs outside {', '.join(wanted)} left off ({len(found)} found this run, "
+                       f"counted as failed above). Shown: {len(keep)}.")
+    return result
 
 
 def polite(get_fn, robots_fn, sleep, delay):

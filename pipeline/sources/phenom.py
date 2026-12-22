@@ -15,11 +15,9 @@ Never requested: apply, job cart, sign-in or search pages. robots.txt is honoure
 import re
 import time
 import xml.etree.ElementTree as ET
-from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
-from ..storage import read_json, write_json_atomic
 from ..urls import canonical, same_site
 from . import edmonton_phenom, listed_jobs
 
@@ -80,7 +78,6 @@ def in_countries(countries, wanted) -> bool:
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
                  limit=None, delay=1.0):
     from ..run import RunResult      # imported here to avoid a circular import
-    out_dir = Path(out_root) / "raw" / source["id"]
     wanted = source.get("countries") or ["Canada"]
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     first = source["sitemap_url"]
@@ -119,37 +116,17 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("parse_failed", f"The sitemap lists {len(unique)} jobs, more than the safety limit. Nothing "
                                          "was changed. Saved postings were kept unchanged.")
 
-    # jobs already known to be outside the wanted countries, unchanged since: skipped without asking the site again
-    elsewhere_file = out_dir / "elsewhere.json"
-    old_elsewhere = read_json(elsewhere_file, default=None) or {}
-    lastmods = {u: lm for u, _, _, lm in unique}
-    elsewhere = {u: v for u, v in old_elsewhere.items() if u in lastmods and v.get("sitemap_lastmod") == lastmods[u]}
-    rows = [{"url": u, "job_id": jid, "title": title} for u, jid, title, lm in unique if u not in elsewhere]
-    found_out = {}
-
     def read(row):
         page = get(row["url"], expect="html")
         html = page.body.decode("utf-8", errors="replace")
         job = edmonton_phenom.parse_job_page(html)
         countries = job_countries(html)
         if not in_countries(countries, wanted):
-            found_out[row["url"]] = {"countries": countries, "sitemap_lastmod": lastmods.get(row["url"])}
-            raise ParseError("outside " + ", ".join(wanted))
+            raise listed_jobs.Elsewhere(countries)
         return job
 
-    result = listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit,
-                              parse_errors=(ParseError, edmonton_phenom.ParseError))
-    elsewhere.update(found_out)
-    write_json_atomic(elsewhere_file, elsewhere)
-
-    # Only jobs whose page was read and found in a wanted country are kept on the board.
-    out_file = out_dir / "postings.json"
-    saved = read_json(out_file, default=None) or {}
-    keep = [p for p in saved.get("postings", [])
-            if p["canonical_url"] not in elsewhere and (p.get("document_text") or p.get("document_fetched_at"))]
-    saved["postings"] = keep
-    write_json_atomic(out_file, saved)
-    result.postings = keep
-    result.message += (f" {len(elsewhere)} jobs outside {', '.join(wanted)} left off ({len(found_out)} found this run, "
-                       "counted as failed above). Shown: " + str(len(keep)) + ".")
-    return result
+    return listed_jobs.save_in_countries(
+        source, out_root, [{"url": u, "job_id": jid, "title": title, "title_from_address": True} for u, jid, title, _ in unique],
+        read=read, wanted=wanted,
+        lastmods={u: lm for u, _, _, lm in unique}, listing_sha=sha, complete=complete, limit=limit,
+        parse_errors=(ParseError, edmonton_phenom.ParseError))

@@ -65,11 +65,16 @@ and to "turn on the ones that passed".
 **Done by chat 2:** the 27 employers of 2026-12-21 (all have jobs); Toronto Hydro; `pipeline/robots.py`, which reads
 robots.txt by the standard; `scripts/save_data.py` keeps a collection when sources.json changes while it runs; the
 workflow **New employers** (id 463255929), which reads a newly switched-on employer right after the merge and publishes it;
-the reader `university_affairs` with 11 universities; Suncor and Sun Life; ATB (49 jobs) and Barrie (33 jobs), all with full text.
+the reader `university_affairs` with 11 universities; Suncor and Sun Life; ATB (49 jobs) and Barrie (33 jobs), all with full text;
+Teck and Nutrien, Canadian jobs only; real titles kept for Kitchener, RBC, Air Canada and Bell (they were replaced by words from the
+web address on every run in which the page was not read again; saved titles correct themselves within a week, when each page is re-read).
 
 **Checked 2026-12-22, 04:00 UTC:** all 11 universities have jobs (118; Alberta, Calgary and UVic still fill in their texts, 10 a
 run); Suncor 20 of 29 jobs and Sun Life 92 of 92, their texts fill in through the Workday catch-up runs; Job Bank never
 answered GitHub's computers (18 time-outs of 18), so it can only be read through Firecrawl.
+
+**Laval's open data is no use (checked 2026-12-22, do not retry):** the file on donneesquebec.ca is re-dated every day, but it is an
+archive: 1,818 postings, almost all from 2017 to 2023, none open.
 
 **Next steps, easiest first:**
 1. **Maple Ridge: not added on purpose.** Its HiringPlatform pages open like Barrie's, but the list and both sampled job pages carry
@@ -79,12 +84,7 @@ answered GitHub's computers (18 time-outs of 18), so it can only be read through
 2. **Kelowna, Coquitlam, Chilliwack, Kamloops, Maple Ridge through Job Bank:** waits for the owner. They said yes to Firecrawl for
    chat 1's four employers; five more would add about 150 list pages a month plus the job pages, and the ceiling is 400 for
    everything. Reading these five every third day (`"min_hours": 70`) would be about 50 list pages.
-3. **Laval:** the city's "Offres d'emploi" open data (www.donneesquebec.ca/recherche/dataset/offres-d-emploi, CC-BY 4.0). robots.txt allows the
-   dataset page and its files (not `/recherche/api/`; 10 s between pages). A web search says the files are updated monthly and
-   date from 2026-09-07: check the dates first, old postings are of no use here. Sample pages: Find job sites run 50970545397.
-4. **Teck (97) and Nutrien (609):** `sf_rmk` with `"list": "sitemap"` reads them, but both include jobs abroad and the sitemap has
-   no place, so a "Canada only" step is needed first (`phenom.py` has one, with `elsewhere.json`). Sample pages: same run.
-5. Nothing found yet: CN, Toronto Police, Longueuil, Kingston, St. Albert, Okotoks. The hiring system of York Region, Newmarket,
+3. Nothing found yet: CN, Toronto Police, Longueuil, Kingston, St. Albert, Okotoks. The hiring system of York Region, Newmarket,
    Whitehorse and Kamloops (HRSmart) allows single job pages (`/hr/ats/Posting/view/<n>`) but forbids the list.
 
 Sample pages (each is gzip + base64 between DUMP-BEGIN and DUMP-END in the log of a Find job sites run): Barrie, Maple Ridge and
@@ -179,6 +179,7 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 | City of North Vancouver, City of Victoria, City of Thunder Bay, Durham Region | `job_bank` (Canada's Job Bank, read through Firecrawl once a day; `employer` is the name pattern, `partners` the origins accepted) | switched on 2026-12-22: 6, 6, 5 and 1 jobs |
 | ATB Financial | `schema_jobs` (careers.atb.com, Eightfold: sitemap and job pages). Its job data fills in two things by itself, so neither is shown: a closing date exactly 180 days after posting (`automatic_deadline_days`) and the type "full time", also for part-time jobs (`employment_type_unreliable`) | added 2026-12-22: 49 jobs, all with full text |
 | City of Barrie | `hiring_platform` (barrie.hiringplatform.ca, VidCruiter: one plain list, one page per job; a page with a "noindex" tag is treated as forbidden, as the platform's robots.txt asks) | added 2026-12-22: 33 jobs, all with full text |
+| Teck Resources, Nutrien | `sf_rmk` with `"list": "sitemap"` and `"canada_only": true`: the sitemap does not say where a job is, so the job page's "Location:" line decides; jobs abroad are remembered in `elsewhere.json` and not read again (`listed_jobs.save_in_countries`, shared with `phenom`). Addresses ending in a US ZIP code are never opened (389 of Nutrien's 604) | added 2026-12-22: of about 96 and 215 pages to read, only the Canadian ones are shown |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -206,8 +207,7 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
   All ~1,500 real jobs passed when it was built; keep patterns worded about the applicant to avoid false hits.
 
 Toronto Hydro (`sf_rmk`, jobs.torontohydro.com, 18 jobs) was added 2026-12-22 as the first real test of New employers.
-Looked at the same day, not added: Teck and Nutrien (jobs.teck.com, jobs.nutrien.com) can be read through their sitemap
-(97 and 609 jobs), but it does not say where a job is, and both list jobs in the US and elsewhere: they need a "Canada only" step first.
+Teck and Nutrien followed the same day (Canadian jobs only), see the table above.
 
 ## Next sites (from the finder, sorted 2026-12-21)
 The finder's full report (Find job sites run of 2026-12-15) covered 199 employers; 147 were missing. The easy ones (an

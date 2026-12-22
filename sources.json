@@ -2123,6 +2123,30 @@
       "enabled": true,
       "default_location": "Barrie, ON",
       "refresh_hours": 168
+    },
+    {
+      "id": "teck",
+      "company": "Teck Resources",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.teck.com",
+      "list": "sitemap",
+      "canada_only": true,
+      "official_domain": "teck.com",
+      "found_on": "https://jobs.teck.com/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "nutrien",
+      "company": "Nutrien",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.nutrien.com",
+      "list": "sitemap",
+      "canada_only": true,
+      "official_domain": "nutrien.com",
+      "found_on": "https://jobs.nutrien.com/",
+      "enabled": true,
+      "refresh_hours": 168
     }
   ]
 }
