@@ -1,0 +1,164 @@
+"""How saves of several chats are put together: scripts/check_overlap.py, safe-push.sh and auto-merge.sh."""
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("check_overlap", ROOT / "scripts" / "check_overlap.py")
+co = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(co)
+
+
+def text(*rows, **more):
+    return json.dumps({**more, "sources": [{"id": i, "company": c, "enabled": on} for i, c, on in rows]},
+                      indent=2, ensure_ascii=False) + "\n"
+
+
+A, B, X, Y = ("a", "Aa", True), ("b", "Bé", False), ("x", "Xx", True), ("y", "Yy", True)
+B_ON = ("b", "Bé", True)
+
+
+class EmployerList(unittest.TestCase):
+    def test_different_employers_are_put_together(self):
+        self.assertEqual(co.combine(text(A, B), text(A, B, X), text(A, B, Y)), text(A, B, Y, X))
+        self.assertEqual(co.combine(text(A, B), text(A, B_ON), text(A, Y, B)), text(A, Y, B_ON))
+        self.assertEqual(co.combine(text(A, B), text(B), text(A, B, X)), text(B, X))              # one took A off
+        self.assertEqual(co.combine(text(A), text(A, X), text(A, X, Y)), text(A, X, Y))           # the same X on both sides
+        self.assertEqual(co.combine(text(A), text(A), text(X, A)), text(A, X))
+
+    def test_the_same_employer_is_left_for_a_chat(self):
+        for ours, theirs in ((text(A, B_ON), text(A, ("b", "Bee", False))),                       # both changed B
+                             (text(A), text(A, B_ON)),                                            # taken off / switched on
+                             (text(A, B, X), text(A, B, ("x", "Other", True))),                   # both added id x
+                             (text(A, B, X), text(A, B, ("x2", " XX", True))),                    # the same company twice
+                             (text(A, B, X), text(A, B, Y, Y)), (text(A, B, X), "{"), (text(A, B, X), "[]"),
+                             (text(A, B, note="1"), text(A, B, note="2"))):
+            with self.assertRaises(co.Clash):
+                co.combine(text(A, B), ours, theirs)
+
+    def test_the_real_list_is_written_back_unchanged(self):
+        now = (ROOT / "sources.json").read_text(encoding="utf-8")
+        self.assertEqual(co.combine(now, now, now), now)
+
+
+@unittest.skipUnless(shutil.which("git") and shutil.which("bash"), "needs git and bash")
+class SavingAndMerging(unittest.TestCase):
+    """The real scripts on a small practice project, with a folder standing in for GitHub."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.bin = self.dir / "bin"
+        self.bin.mkdir()
+        self.tool("docker", "exit 1")                                   # the practice project's one test runs right here
+        self.tool("gh", f'echo "$@" >>"{self.dir}/gh.log"')
+        self.env = {**{k: v for k, v in os.environ.items() if k not in ("GITHUB_ACTIONS", "REVIEW_KEY", "APPROVED")
+                       and not k.startswith("GIT_")}, "PATH": f"{self.bin}:{os.environ['PATH']}", "HOME": str(self.dir),
+                    "GIT_CONFIG_NOSYSTEM": "1", "AUTO_MERGE_COPY": ""}
+        self.run_in(self.dir, "git", "init", "-q", "--bare", "-b", "main", "hub")
+        self.owner = self.clone("owner")
+        for name in ("auto-merge.sh", "safe-push.sh", "check_overlap.py", "review_check.py"):
+            (self.owner / "scripts").mkdir(exist_ok=True)
+            shutil.copy(ROOT / "scripts" / name, self.owner / "scripts")
+        for path, body in (("pipeline/__init__.py", ""), ("notes.md", "one\n"), ("sources.json", text(A, B)),
+                           ("tests/test_ok.py", "import unittest\n\n\nclass T(unittest.TestCase):\n    def test_ok(self):\n"
+                                                "        self.assertIn('sources', open('sources.json').read())\n")):
+            (self.owner / path).parent.mkdir(exist_ok=True)
+            (self.owner / path).write_text(body, encoding="utf-8")
+        self.run_in(self.owner, "git", "add", "-A")
+        self.run_in(self.owner, "git", "commit", "-qm", "Build 1: start")
+        self.run_in(self.owner, "git", "push", "-q", "origin", "HEAD:main")
+
+    def tool(self, name, body):
+        (self.bin / name).write_text(f"#!/bin/bash\n{body}\n")
+        (self.bin / name).chmod(0o755)
+
+    def run_in(self, where, *cmd, ok=True, **env):
+        r = subprocess.run(cmd, cwd=where, env={**self.env, **env}, capture_output=True, text=True, timeout=120)
+        if ok:
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r.stdout + r.stderr
+
+    def clone(self, name):
+        self.run_in(self.dir, "git", "clone", "-q", "hub", name)
+        for k, v in (("user.name", "t"), ("user.email", "t@example.org")):
+            self.run_in(self.dir / name, "git", "config", k, v)
+        return self.dir / name
+
+    def branch(self, name, rows, **files):
+        chat = self.clone(name)
+        (chat / "sources.json").write_text(text(*rows), encoding="utf-8")
+        for path, body in files.items():
+            (chat / path.replace("_", ".")).write_text(body)
+        self.run_in(chat, "git", "commit", "-qam", f"wip: {name}")
+        return chat
+
+    def push(self, *names):
+        for n in names:
+            self.run_in(self.dir / n, "git", "push", "-q", "origin", f"HEAD:refs/heads/chat/{n}")
+
+    def robot(self, **env):
+        shutil.rmtree(self.dir / "robot", ignore_errors=True)
+        return self.run_in(self.clone("robot"), "bash", "scripts/auto-merge.sh", ok=False, **env)
+
+    def hub(self, *cmd):
+        return self.run_in(self.dir / "hub", "git", *cmd).strip()
+
+    def waiting(self):
+        return self.hub("for-each-ref", "--format=%(refname:lstrip=3)", "refs/heads/chat/").split()
+
+    def test_waiting_saves_with_different_employers_all_go_in(self):
+        self.branch("one", (A, B_ON, X))
+        self.branch("two", (A, B, Y))
+        self.branch("three", (A, ("b", "Bee", False)))                                             # the same employer as "one"
+        self.branch("two-files", (A, B, ("z", "Zz", True)), notes_md="mine\n")
+        self.push("one", "three", "two", "two-files")
+        # main moves while the first save is tested: that save alone is tested again, nothing else is lost
+        hook = self.dir / "hub/hooks/update"
+        hook.write_text(f'#!/bin/bash\n[ "$1" = refs/heads/main ] && [ ! -e "{self.dir}/moved" ] || exit 0\n'
+                        f'touch "{self.dir}/moved"; exit 1\n')
+        hook.chmod(0o755)
+        said = self.robot()
+        self.assertEqual(said.count("main moved while testing"), 1, said)
+        self.assertEqual(self.waiting(), ["three"], said)
+        self.assertIn("(both changed b)", said)
+        rows = json.loads(self.hub("show", "main:sources.json"))["sources"]
+        self.assertEqual({r["id"]: r["enabled"] for r in rows}, {"a": True, "b": True, "x": True, "y": True, "z": True})
+        self.assertEqual(self.hub("show", "main:notes.md"), "mine")
+        self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(),
+                         ["Build 4: two-files", "Build 3: two", "Build 2: one", "Build 1: start"])
+
+    def test_another_file_changed_by_two_chats_still_waits(self):
+        self.branch("one", (A, B, X), notes_md="one\ntwo\n")
+        self.branch("two", (A, B, Y), notes_md="zero\none\n")
+        self.push("one", "two")
+        self.assertIn("'notes.md'", self.robot())
+        self.assertEqual(self.waiting(), ["two"])
+
+    def test_out_of_time_leaves_the_rest_waiting(self):
+        self.branch("one", (A, B, X))
+        self.push("one")
+        self.assertIn("No time left for: one".replace("one", "chat/one"), self.robot(TIME_LIMIT="-1"))
+        self.assertEqual(self.waiting(), ["one"])
+        self.assertFalse((self.dir / "gh.log").exists())                                           # no endless new runs
+
+    def test_safe_push_takes_in_what_another_chat_saved(self):
+        mine = self.branch("mine", (A, B, X))
+        self.branch("other", (A, B, Y))
+        self.push("other")
+        self.robot()
+        self.tool("sleep", f'cd "{self.dir}" && rm -rf robot && git clone -q hub robot && cd robot && bash scripts/auto-merge.sh')
+        said = self.run_in(mine, "bash", "scripts/safe-push.sh", "Add X")
+        self.assertIn("MERGED into main (latest is Build 3)", said)
+        self.assertEqual(self.hub("show", "main:sources.json") + "\n", text(A, B, Y, X))
+        self.assertEqual(self.waiting(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

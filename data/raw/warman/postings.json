@@ -1,0 +1,64 @@
+{
+  "source_id": "warman",
+  "company": "City of Warman",
+  "listing_url": "https://www.warman.ca/Jobs.aspx",
+  "retrieved_at": "2026-12-22T13:48:03+00:00",
+  "listing_sha256": "9d8da81846fdf2df9dca96910532918a7081cb0b00e1dfeb23d39fadd8634113",
+  "listing_count": 2,
+  "postings": [
+    {
+      "canonical_url": "https://www.warman.ca/Jobs.aspx?JobID=Facilities-Maintenance-Supervisor-229",
+      "source_job_id": null,
+      "title": "Facilities Maintenance Supervisor",
+      "section": null,
+      "company": "City of Warman",
+      "posting_url": "https://www.warman.ca/Jobs.aspx?JobID=Facilities-Maintenance-Supervisor-229",
+      "listing_url": "https://www.warman.ca/Jobs.aspx",
+      "application_url": null,
+      "first_seen": "2026-12-22T13:48:03+00:00",
+      "last_seen": "2026-12-22T13:48:03+00:00",
+      "listed_now": true,
+      "document_text": "The City of Warman invites applications for the position of Facilities Maintenance Supervisor The City of Warman is seeking to fill the position of Facilities...",
+      "document_sha256": "c5475f17a1af82977560c988dc0f50030d650284ae45c0f482944593cc605097",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-22T13:48:03+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "Facilities Maintenance Supervisor",
+        "posted_date": "2026-12-08",
+        "closing_date": "2026-12-27",
+        "closing_date_text": "December 27, 2026"
+      },
+      "listing_row": {
+        "closing_text": "December 27, 2026"
+      }
+    },
+    {
+      "canonical_url": "https://www.warman.ca/Jobs.aspx?JobID=Parttime-Library-Clerk-230",
+      "source_job_id": null,
+      "title": "Part-time Library Clerk",
+      "section": null,
+      "company": "City of Warman",
+      "posting_url": "https://www.warman.ca/Jobs.aspx?JobID=Parttime-Library-Clerk-230",
+      "listing_url": "https://www.warman.ca/Jobs.aspx",
+      "application_url": null,
+      "first_seen": "2026-12-22T13:48:03+00:00",
+      "last_seen": "2026-12-22T13:48:03+00:00",
+      "listed_now": true,
+      "document_text": "The City of Warman invites applications for the position of Part-time Library Clerk The City of Warman is seeking to fill the...",
+      "document_sha256": "8452ccf2d9b19bbbd371c092fd2ed4a4639c23da2b99d3e157db914cee1f4786",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-22T13:48:03+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "Part-time Library Clerk",
+        "posted_date": "2026-12-14",
+        "closing_date": "2027-01-03",
+        "closing_date_text": "January 3, 2027"
+      },
+      "listing_row": {
+        "closing_text": "January 3, 2027"
+      }
+    }
+  ]
+}

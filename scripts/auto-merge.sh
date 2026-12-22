@@ -6,7 +6,7 @@
 #   - a branch that conflicts, or that makes a test fail which passes on main, is left alone (nothing is lost)
 #     and the run turns red. Tests that main already fails (for example after new job data) don't block a branch;
 #     the run lists them so they get fixed.
-#   - merged branches are deleted
+#   - each merged branch is published and deleted at once, so a restart or a stopped run never loses finished work
 # Because it handles ALL waiting branches in one go, it doesn't matter if GitHub skips
 # a queued run: the next run picks everything up.
 #
@@ -29,6 +29,10 @@ if [ -z "${AUTO_MERGE_COPY:-}" ]; then
 fi
 git config user.name  "jologuevarra555-hue"
 git config user.email "316733398+jologuevarra555-hue@users.noreply.github.com"
+
+# sources.json (the employer list) is combined employer by employer, so chats adding different ones don't clash
+git config merge.employers.driver "python3 '$AUTO_MERGE_COPY/check_overlap.py' merge %O %A %B"
+echo "/sources.json merge=employers" >"$(git rev-parse --git-path info/attributes)" || exit 1
 
 REVIEW="$AUTO_MERGE_COPY/review_check.py"
 QLINES=$(mktemp)
@@ -120,17 +124,26 @@ checks() {
   return 0
 }
 
-MAIN_RED=""
-FAILED=""; DONE=""; MERGED=""
-for attempt in 1 2 3; do
+# Remove branch $1, which is now inside main. Only the exact revision we tested: a newer save must stay queued.
+remove_branch() {
+  local tested; tested=$(git rev-parse "refs/remotes/origin/$1") || return 1
+  git push -q --force-with-lease="refs/heads/$1:$tested" origin ":refs/heads/$1" || {
+    echo "$1 changed or cleanup failed. Check the queue."
+    KEPT="$KEPT $1"
+  }
+}
+
+MAIN_RED=""; MERGED=""; KEPT=""; FIRST=""; GAVE_UP=""; tries=0
+TIME_LIMIT=${TIME_LIMIT:-720}      # seconds; GitHub stops this job after 20 minutes, so no new test run starts after 12
+while :; do
   git fetch -q --prune origin || exit 1
   git checkout -q -B main origin/main || exit 1
-  START=$(git rev-parse HEAD)
+  START=$(git rev-parse HEAD); FIRST=${FIRST:-$START}
   BRANCHES=$(git for-each-ref --format='%(refname:short)' refs/remotes/origin/chat/ | sed 's#^origin/##' | sort)
-  [ -z "$BRANCHES" ] && { echo "Nothing waiting."; : >"$QLINES"; publish_queue; exit 0; }
-  DONE=""; FAILED=""; MERGED=""; : >"$QLINES"
+  [ -z "$BRANCHES" ] && echo "Nothing waiting."
+  FAILED=""; LATER=""; MOVED=""; : >"$QLINES"
   for b in $BRANCHES; do
-    if [ "$(git rev-list --count HEAD..origin/$b)" = "0" ]; then DONE="$DONE $b"; continue; fi  # already in main
+    if [ "$(git rev-list --count HEAD..origin/$b)" = "0" ]; then remove_branch "$b"; continue; fi  # already in main
     # the chat's own description: its newest commit that is not a merge (safe-push.sh merges main in after the wip commit)
     SUBJ=$(git log -1 --no-merges --format=%s origin/main..origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
     [ -n "$SUBJ" ] || SUBJ=$(git log -1 --format=%s origin/$b | sed 's/^wip: *//; s/^Build [0-9]*: *//')
@@ -145,7 +158,7 @@ for attempt in 1 2 3; do
       { echo "Files changed by both:"; git diff --name-only --diff-filter=U; } >/tmp/hold.details 2>/dev/null
       git merge --abort 2>/dev/null; git reset -q --hard "$PREV"; hold "$b" conflict /tmp/hold.details; continue
     fi
-    if git diff --cached --quiet; then DONE="$DONE $b"; continue; fi   # nothing new
+    if git diff --cached --quiet; then remove_branch "$b"; continue; fi   # nothing new
     # The Actions token is not allowed to change workflow files, so those need the owner.
     if git diff --cached --name-only | grep -q '^\.github/workflows/'; then
       echo "$b changes .github/workflows/ - GitHub only lets the owner merge that (open a pull request). Branch kept."
@@ -172,41 +185,44 @@ for attempt in 1 2 3; do
         git reset -q --hard "$PREV"; hold "$b" flagged - /tmp/hold.flags; continue
       fi
     fi
+    if [ "$SECONDS" -gt "$TIME_LIMIT" ]; then git reset -q --hard "$PREV"; LATER="$LATER $b"; continue; fi
     LAST=$(git log --format=%s | grep -io '^build [0-9]*' | grep -o '[0-9]*' | sort -n | tail -1)
     N=$(( ${LAST:-0} + 1 ))
     git commit -q -m "Build $N: $SUBJ" -m "From $b" || exit 1        # safe-push.sh looks for this line to know its work is in main
-    if checks; then DONE="$DONE $b"; MERGED="$MERGED $b=$N"; echo "Merged $b as Build $N"
-    else echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details; fi
+    if ! checks; then
+      echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details; continue
+    fi
+    git push -q origin HEAD:main || { MOVED=1; break; }
+    MERGED="$MERGED $b=$N"; tries=0; echo "Merged $b as Build $N"
+    remove_branch "$b"
   done
-  if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then break; fi
-  if git push -q origin HEAD:main; then break; fi
-  echo "main moved while merging (try $attempt) - redoing on top of it"
-  [ "$attempt" = 3 ] && { echo "Could not push to main after 3 tries."; exit 1; }
+  [ -n "$MOVED" ] || break
+  tries=$((tries + 1)); echo "main moved while testing $b (try $tries) - testing it again on top of it"
+  git reset -q --hard "$PREV"
+  [ "$tries" = 3 ] && { echo "Could not push to main after 3 tries."; GAVE_UP=1; break; }
 done
-
-# remove branches that are now inside main
-for b in $DONE; do
-  tested=$(git rev-parse "refs/remotes/origin/$b") || exit 1
-  # Delete only the exact revision we tested. A newer save must stay queued.
-  git push -q --force-with-lease="refs/heads/$b:$tested" origin ":refs/heads/$b" || {
-    echo "$b changed or cleanup failed. Check the queue."
-    FAILED="$FAILED $b"
-  }
-done
-publish_queue
+FAILED="$FAILED$KEPT"
+[ -n "$GAVE_UP" ] || publish_queue          # after giving up, the list of held branches is not complete
+# Out of time with saves still waiting: a new run takes them. Only after a merge, so it can't go round for nothing.
+if [ -n "$LATER" ]; then
+  echo "No time left for:$LATER"
+  if [ -n "$MERGED" ] && command -v gh >/dev/null; then
+    gh workflow run auto-merge.yml --ref main >/dev/null 2>&1 && echo "Asked for another run." || echo "Could not ask for another run (run Auto merge from the Actions tab)."
+  fi
+fi
 
 # Pushes made with the Actions token don't start other workflows, so ask "Publish site" to run
 # when the merged work touches the published page.
 if [ -n "$MERGED" ] && command -v gh >/dev/null \
-   && git diff --name-only "$START" HEAD | grep -qE '^(pipeline/|ui/|scripts/build_site\.py|filters\.toml)'; then
+   && git diff --name-only "$FIRST" HEAD | grep -qE '^(pipeline/|ui/|scripts/build_site\.py|filters\.toml)'; then
   gh workflow run publish-site.yml --ref main >/dev/null 2>&1 && echo "Asked Publish site to run." || echo "Could not start Publish site (run it from the Actions tab)."
 fi
 # The browser checks (Chromium, Firefox, WebKit; checks.yml) take too long to hold up every chat, so they run after the
 # merge instead: a red "Checks" run on main is a warning to fix in a chat, not a block.
 if [ -n "$MERGED" ] && command -v gh >/dev/null \
-   && git diff --name-only "$START" HEAD | grep -qE '^(pipeline/|ui/|tests/|e2e/|requirements\.txt)'; then
+   && git diff --name-only "$FIRST" HEAD | grep -qE '^(pipeline/|ui/|tests/|e2e/|requirements\.txt)'; then
   gh workflow run checks.yml --ref main >/dev/null 2>&1 && echo "Asked Checks (browser checks) to run on main." || echo "Could not start Checks (run it from the Actions tab)."
 fi
 [ -n "$MAIN_RED" ] && echo "::warning::main has failing tests that were there before these merges (listed above). Fix them in a chat."
-if [ -n "$FAILED" ]; then echo "NOT MERGED:$FAILED"; exit 1; fi
-exit 0
+[ -n "$FAILED" ] && echo "NOT MERGED:$FAILED"
+[ -z "$FAILED$GAVE_UP" ]
