@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 466 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5, listed below by trial). An empty list is normal for a
+- **Total: 467 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5 + 1, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -124,6 +124,10 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   of the employee who wrote the page, gone after the next read.
 - **Sites that show no jobs, checked 2026-12-22** (`dump_urls_chat3ac.txt`): all non-profit sites have been read once; 30 show none. Toronto
   Wildlife Centre and YMCA Cape Breton say so on their pages, and Skate Canada's deadlines have passed.
+  - Dayforce: a board can send visitors from /en-US/ to its own language (/en-CA/, or none). The reader took only links in the language it was
+    given, so such a board looked empty: ACCES Employment (21 jobs), College of Pharmacists of BC, and five public employers. Fixed in Build 191.
+  - ADP: an empty en_CA list is now looked up in en_US and fr_CA (Build 193). The 100 lists were compared in both languages
+    (`dump_urls_chat3ad.txt`): no empty site has jobs in the other one. A job's title can differ between the two.
 - **Eighth list, 2026-12-22** (`candidates_nonprofits8.json`): 29 names. Of 245 well-known names tried for it (arts, sport, nature, shelters, settlement,
   health foundations, international aid), 208 were already on a list: new names are nearly used up. What is left to gain is in careers pages the
   lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). On: Tungasuvvingat Inuit; the
@@ -131,7 +135,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Seventh lists, 2026-12-22** (`candidates_nonprofits7a.json`, `7b`): 113 regulators, safety and industry associations, innovation centres, research
   and prevention bodies. 20 on after their trial: Payments Canada, SOCAN, Ornge, CMPA, Medical Council, CREA, OBSI, OCI, RECO, Energy Safety
   Canada, Circular Materials, Avalanche Canada, CCRM (empty), five regulators, CPA British Columbia (Teamtailor, read by `schema_jobs` as eHealth
-  Saskatchewan), St. Andrew's College; and YWCA Cambridge. Off: College of Pharmacists of BC (its page links to a job its list does not show).
+  Saskatchewan), St. Andrew's College; and YWCA Cambridge. College of Pharmacists of BC: on since the Dayforce fix below.
   Taken out: Ontario Association of Children's Aid Societies (its page links to its members' lists; the ADP one is York Region CAS, already on),
   Doctors Without Borders (mostly volunteer posts in Nairobi), E-Comm 9-1-1 (robots.txt), NPower Canada (no list found). 12 more on, from
   their own careers pages: Barreau du Québec, IBC, Product Care, Scale AI, Génome Québec, Vineland, Ocean Supercluster, CME, CCMM, ACTRA, SNOLAB,
