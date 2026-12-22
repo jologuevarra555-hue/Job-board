@@ -192,6 +192,11 @@ class Bombardier(unittest.TestCase):
         self.assertEqual([sf_rmk._written_place(x) for x in ("About us\nLocation: Victoria, BC\nEmployment Type: Full-Time", "Location: "
                           "Global 7500/8000", "Location: Remote, or in one of our offices", None)], ["Victoria, BC", None, None, None])
 
+    def test_the_country_in_words(self):                             # Graham
+        for line, place in (("Calgary, AB Canada", "Calgary, AB"), ("Omaha, NE United States", "")):
+            found = sf_rmk._bare_place(f"Job Description\nPlanner\n{line}\nRequisition ID:\n32701")
+            self.assertEqual((found, sf_rmk.canadian_places(found)), (line, place))
+
     def test_a_sentence_is_never_taken_for_a_place(self):
         self.assertIsNone(sf_rmk._bare_place("Requisition ID:\n5\nWe work in Dorval, Montreal and the USA, so join us\nHello, dear YOU all"))
 

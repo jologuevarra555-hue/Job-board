@@ -128,11 +128,12 @@ def _fact(text: str, *labels):
     return " ".join(m.group(1).split()) if m else None
 
 
-PLACE_LINE = re.compile(r"(?m)^([^\n:]{2,60}, (?:[A-Z]{2,3}, )?[A-Z]{3}(?:, [A-Z\d][A-Z\d -]{2,9})?)$")
+PLACE_LINE = re.compile(r"(?m)^([^\n:]{2,60}, (?:(?:[A-Z]{2,3}, )?[A-Z]{3}(?:, [A-Z\d][A-Z\d -]{2,9})?|[A-Z]{2} (?:Canada|United States)))$")
 
 
 def _bare_place(facts: str):
-    """Bombardier writes the place without a label, right above the posting: 'Dorval, QC, CAN, H4S 1Y9', one line each."""
+    """Bombardier writes the place without a label, right above the posting: 'Dorval, QC, CAN, H4S 1Y9', one line each.
+    Graham the same: 'Calgary, AB Canada'."""
     return " | ".join(PLACE_LINE.findall(facts[:600])) or None
 
 
