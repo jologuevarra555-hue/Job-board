@@ -1,0 +1,341 @@
+{
+ "note": "Chat 3, list 7b: regulators, safety and industry associations, innovation centres, research and prevention bodies not looked at before (docs/NONPROFITS.md), 2026-12-22. Run: only = list:nonprofits7b",
+ "candidates": [
+  {
+   "name": "Association of Municipalities of Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "amo.on.ca"
+  },
+  {
+   "name": "Union of BC Municipalities",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ubcm.ca"
+  },
+  {
+   "name": "Workplace Safety and Prevention Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wsps.ca"
+  },
+  {
+   "name": "Infrastructure Health and Safety Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ihsa.ca"
+  },
+  {
+   "name": "Public Services Health and Safety Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pshsa.ca"
+  },
+  {
+   "name": "Workplace Safety North",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "workplacesafetynorth.ca"
+  },
+  {
+   "name": "Energy Safety Canada",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "energysafetycanada.com"
+  },
+  {
+   "name": "BC Construction Safety Alliance",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bccsa.ca"
+  },
+  {
+   "name": "Alberta Construction Safety Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "youracsa.ca"
+  },
+  {
+   "name": "SOCAN",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "socan.com"
+  },
+  {
+   "name": "ACTRA",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "actra.ca"
+  },
+  {
+   "name": "Canada Media Fund",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cmf-fmc.ca"
+  },
+  {
+   "name": "Directors Guild of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dgc.ca"
+  },
+  {
+   "name": "Access Copyright",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "accesscopyright.ca"
+  },
+  {
+   "name": "Circular Materials",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "circularmaterials.ca"
+  },
+  {
+   "name": "Product Care Recycling",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "productcare.org"
+  },
+  {
+   "name": "Return-It (Encorp Pacific)",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "return-it.ca"
+  },
+  {
+   "name": "Electronic Products Recycling Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "epra.ca"
+  },
+  {
+   "name": "Call2Recycle Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "call2recycle.ca"
+  },
+  {
+   "name": "Éco Entreprises Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "eeq.ca"
+  },
+  {
+   "name": "Next Generation Manufacturing Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ngen.ca"
+  },
+  {
+   "name": "Protein Industries Canada",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "proteinindustriescanada.ca"
+  },
+  {
+   "name": "Scale AI",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "scaleai.ca"
+  },
+  {
+   "name": "Canada's Ocean Supercluster",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "oceansupercluster.ca"
+  },
+  {
+   "name": "DIGITAL Supercluster",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "digitalsupercluster.ca"
+  },
+  {
+   "name": "Bioindustrial Innovation Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bincanada.ca"
+  },
+  {
+   "name": "Ontario Centre of Innovation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oc-innovation.ca"
+  },
+  {
+   "name": "Platform Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "platformcalgary.com"
+  },
+  {
+   "name": "Volta",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "voltaeffect.com"
+  },
+  {
+   "name": "Accelerator Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "acceleratorcentre.com"
+  },
+  {
+   "name": "NPower Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "npowercanada.ca"
+  },
+  {
+   "name": "Futurpreneur",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "futurpreneur.ca"
+  },
+  {
+   "name": "Palette Skills",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "paletteskills.org"
+  },
+  {
+   "name": "Future Skills Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fsc-ccf.ca"
+  },
+  {
+   "name": "CMC Microsystems",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cmc.ca"
+  },
+  {
+   "name": "Canadian Light Source",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "lightsource.ca"
+  },
+  {
+   "name": "SNOLAB",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "snolab.ca"
+  },
+  {
+   "name": "Vineland Research and Innovation Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "vinelandresearch.com"
+  },
+  {
+   "name": "Ontario Genomics",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ontariogenomics.ca"
+  },
+  {
+   "name": "Genome Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "genomealberta.ca"
+  },
+  {
+   "name": "Genome Prairie",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "genomeprairie.ca"
+  },
+  {
+   "name": "Génome Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "genomequebec.com"
+  },
+  {
+   "name": "CCRM",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ccrm.ca"
+  },
+  {
+   "name": "Clinical Trials Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ctontario.ca"
+  },
+  {
+   "name": "Canadian Frailty Network",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfn-nce.ca"
+  },
+  {
+   "name": "Canada's Drug Agency",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cda-amc.ca"
+  },
+  {
+   "name": "Michael Smith Health Research BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "healthresearchbc.ca"
+  },
+  {
+   "name": "E-Comm 911",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ecomm911.ca"
+  },
+  {
+   "name": "Ornge",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ornge.ca"
+  },
+  {
+   "name": "Canadian Avalanche Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "avalanche.ca"
+  },
+  {
+   "name": "Canada Safety Council",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "canadasafetycouncil.org"
+  },
+  {
+   "name": "Missing Children Society of Canada",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "mcsc.ca"
+  },
+  {
+   "name": "Ontario Association of Children's Aid Societies",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oacas.org"
+  },
+  {
+   "name": "Children's Aid Foundation of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cafdn.org"
+  },
+  {
+   "name": "Canadian Parents for French",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cpf.ca"
+  },
+  {
+   "name": "Ontario Real Estate Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "orea.com"
+  }
+ ]
+}

@@ -10,7 +10,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pdf_list, pinpoint, ukg_jobs
+from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, listed_jobs, one_page, own_pages, pdf_list, pinpoint, ukg_jobs
 
 FIX = Path(__file__).parent / "fixtures"
 LONG = "<p>" + "Provides care and support to residents. " * 8 + "</p>"
@@ -348,6 +348,15 @@ class PdfList(unittest.TestCase):
         job = own_pages.parse_job_page(page, "https://org.example/jobs/worker", {})
         self.assertEqual((job["title"], job["employment_status"]), ("PART-TIME Worker", None))
 
+    def test_job_pages_that_differ_only_after_the_question_mark(self):
+        """St. Andrew's College (and other schools with the same website builder)."""
+        page = LONG + "".join(f'<a href="{u}">{n}</a>' for u, n in (("/page/detail?pk=12&nc=3", "Counsellor"), ("/page/detail?pk=13&nc=3", "Custodian"),
+                                                              ("/page/detail?sort=name", "By name"), ("/page/news?pk=14", "News")))
+        rule = {"job_path": "^/page/detail$", "job_query": r"^pk=\d+"}
+        rows = own_pages.parse_listing(page, "https://org.example/careers", rule)
+        self.assertEqual([(r["title"], r["url"].split("/")[-1]) for r in rows], [("Counsellor", "detail?pk=12&nc=3"), ("Custodian", "detail?pk=13&nc=3")])
+        self.assertEqual(own_pages.parse_listing(page, "https://org.example/careers", {"job_path": "^/page/detail$"}), [])
+
     def test_invisible_characters_are_not_part_of_a_title(self):
         page = '<h1>F\u200dull Time Recep\u00adtionist</h1>'
         self.assertEqual(own_pages._text(BeautifulSoup(page, "html.parser").h1), "Full Time Receptionist")
@@ -385,6 +394,20 @@ class PdfList(unittest.TestCase):
         page = {self.URL: '<main><a href="/a.pdf">Cook</a></main>'}
         _, jobs = self.go(self.SRC, page, robots=lambda u: not u.endswith(".pdf"))
         self.assertIn("robots.txt", jobs["Cook"]["retrieval_error"])
+
+
+class ListedTitles(unittest.TestCase):
+    def test_invisible_characters_are_not_part_of_a_title(self):
+        """Energy Safety Canada's ADP list: a search for the title would not find it. The same for a title from the job's own page."""
+        source = {"id": "x", "company": "X", "url": "https://org.example/careers"}
+        rows = [{"url": f"https://org.example/{i}", "job_id": str(i), "title": "\u200b\u200bH2S Alive Instructor\u200b", "text": "t" * 300} for i in (1, 2)]
+        with tempfile.TemporaryDirectory() as d:
+            listed_jobs.save(source, d, rows)
+            saved = json.loads((Path(d) / "raw/x/postings.json").read_text())["postings"]
+            self.assertEqual({p["title"] for p in saved}, {"H2S Alive Instructor"})
+            listed_jobs.save(source, d, rows, read=lambda r: {"title": "H2S\u200b Instructor", "text": "t" * 300})
+            saved = json.loads((Path(d) / "raw/x/postings.json").read_text())["postings"]
+            self.assertNotIn("\u200b", "".join(p["title"] for p in saved))
 
 
 class UkgCards(unittest.TestCase):

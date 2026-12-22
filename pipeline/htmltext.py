@@ -1,5 +1,9 @@
 """HTML -> plain text with one line per block or line break. Standard library only."""
+import re
 from html.parser import HTMLParser
+
+# EGADZ: "F\u200dull Time Receptionist" cannot be found by "full time"
+INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")
 
 
 class _Text(HTMLParser):
