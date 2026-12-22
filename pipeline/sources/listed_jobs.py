@@ -19,7 +19,9 @@ The rules are the ones html_pages.py uses for the other careers sites:
    closing date, or when the last attempt failed. At most max_pages job pages are opened in one run (sources.json
    "max_pages_per_run"), oldest-needed first, so a large site fills in over a few runs instead of making one run too long.
    A job waiting for its page shows what the list says until then.
- * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed"."""
+ * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed".
+ * Optional sources.json "skip_titles": a pattern (upper or lower case alike) for jobs that are never opened or saved, such as
+   postings that describe the one person with a disability who would be supported."""
 import hashlib
 import re
 from datetime import datetime, timedelta

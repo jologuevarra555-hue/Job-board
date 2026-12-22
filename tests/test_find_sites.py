@@ -119,5 +119,15 @@ class FindSites(unittest.TestCase):
         self.assertEqual(names("<p>hello</p>"), [])
 
 
+class OnePerson(unittest.TestCase):
+    def test_postings_about_one_person_are_pointed_out(self):
+        for text in ("Our client is a 24-year-old man who loves swimming.", "help a young lady maneuver herself with a walker",
+                     "He enjoys music and uses a wheelchair.", "The individual lives in the south of the city."):
+            self.assertTrue(fs.about_one_person(text), text)
+        for text in ("Applicants must be at least 16 years old.", "He/she is responsible for the site.",
+                     "Support individuals with disabilities in their homes.", ""):
+            self.assertEqual(fs.about_one_person(text), [], text)
+
+
 if __name__ == "__main__":
     unittest.main()

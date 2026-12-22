@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, own_pages, pinpoint
+from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pinpoint
 
 FIX = Path(__file__).parent / "fixtures"
 LONG = "<p>" + "Provides care and support to residents. " * 8 + "</p>"
@@ -210,6 +210,57 @@ class Registered(unittest.TestCase):
         self.assertIs(ADAPTERS["easyapply"], easyapply)
         for name, module in (("own_pages", own_pages), ("avanti_plus", avanti_plus), ("pinpoint", pinpoint)):
             self.assertIs(ADAPTERS[name], module)
+
+
+class OnePage(unittest.TestCase):
+    """All jobs on one page, each in a block that opens (YMCA of Hamilton Burlington Brantford)."""
+    URL = "https://ymca.example/jobs"
+    SRC = {"id": "y", "company": "Y", "url": URL, "job_selector": ".accordion-item", "title_selector": "h4"}
+
+    @staticmethod
+    def block(title, text=LONG, link=""):
+        return f'<div class="accordion-item"><h4><button>{title}</button></h4><div>{text}{link}</div></div>'
+
+    def test_each_block_is_a_job_with_an_address_that_stays_the_same(self):
+        apply = '<a href="https://hiring.example/42">View Posting</a>'
+        page = (self.block("Éducateur - Hamilton", "<p><strong>Location</strong>: 79 James St South, Hamilton, ON</p>"
+                           "<p><strong>Rate of Pay:</strong> $19.25 per hour</p>" + LONG, apply)
+                + self.block("Cook") + self.block("Cook") + self.block("Volunteer", "<p>Call us.</p>"))
+        r, saved, _ = run(one_page, self.SRC, {self.URL: page})
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual([p["canonical_url"] for p in saved],
+                         [f"{self.URL}#educateur-hamilton", f"{self.URL}#cook", f"{self.URL}#cook-2"])
+        first = saved[0]
+        self.assertEqual((first["title"], first["posting_url"], first["application_url"]),
+                         ("Éducateur - Hamilton", self.URL, "https://hiring.example/42"))
+        self.assertIn("Hamilton, ON", first["structured"]["location"])
+        self.assertIn("$19.25", first["structured"]["salary_text"])
+        self.assertIn("Provides care", first["document_text"])
+
+    def test_no_blocks_is_an_empty_list_only_when_the_page_says_so(self):
+        page = {self.URL: "<main><p>There are no openings right now.</p></main>"}
+        self.assertEqual(run(one_page, self.SRC, page)[0].status, "parse_failed")
+        self.assertEqual(run(one_page, dict(self.SRC, empty_text="no openings"), page)[0].status, "no_postings_found")
+
+    def test_a_second_page_that_changed_marks_nothing_gone(self):
+        more = "https://ymca.example/pool-jobs"
+        src = dict(self.SRC, pages=[more])
+        both = {self.URL: self.block("Cook"), more: self.block("Lifeguard")}
+
+        def get(pages):
+            return lambda url, **_: Fetched(url, url, 200, "text/html", pages[url].encode(), "sha", "2026-12-22T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            for pages in (both, dict(both, **{more: "<p>New layout</p>"})):
+                r = one_page.fetch_source(src, Path(tmp), fetch_fn=get(pages), robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual({p["title"]: p["listed_now"] for p in r.postings}, {"Cook": True, "Lifeguard": True})
+        self.assertIn("layout may have changed", r.message)
+
+    def test_robots_rules_are_kept(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = one_page.fetch_source(self.SRC, Path(tmp), fetch_fn=lambda *a, **k: self.fail("opened anyway"),
+                                      robots_fn=lambda u: False, sleep=lambda s: None)
+        self.assertEqual(r.status, "blocked_by_robots")
 
 
 if __name__ == "__main__":

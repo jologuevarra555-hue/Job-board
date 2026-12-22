@@ -66,6 +66,11 @@ LOCAL.update({
     "feednovascotia": "Dartmouth NS", "phoenixyouth": "Halifax NS", "ymcaswnb": "Saint John NB", "winnipeghumane": "Winnipeg MB",
     "stamant": "Winnipeg MB", "beaconcs": "Victoria BC", "askwellness": "Kamloops BC", "archway": "Abbotsford BC",
     "ottawamission": "Ottawa ON", "reena": "Thornhill ON", "perimeter": "Waterloo ON",
+    "guelphchc": "Guelph ON", "foodbankwaterloo": "Kitchener ON", "receptionhouse": "Kitchener ON", "mila": "Montréal QC",
+    "mbam": "Montréal QC", "cmhawindsor": "Windsor ON", "foodbanksmississauga": "Mississauga ON", "ymcaoakville": "Oakville ON",
+    "swchc": "Ottawa ON", "pqchc": "Ottawa ON", "seochc": "Ottawa ON", "wabano": "Ottawa ON", "islamicfamily": "Edmonton AB",
+    "kidscancercare": "Calgary AB", "calgaryhealthfoundation": "Calgary AB", "baci": "Burnaby BC", "inclusionlangley": "Langley BC",
+    "westnh": "Toronto ON", "hotdocs": "Toronto ON", "nbs": "Toronto ON", "tvcc": "London ON",
 })
 REGIONAL.update({
     **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany", "parklandclass", "hopemission",
@@ -75,7 +80,13 @@ REGIONAL.update({
     **dict.fromkeys(("costi", "cmhaontario", "ymcathreerivers", "ymcaswo", "ontariospca", "rbg", "peelcas",
                      "indwell", "cmhayork"), "ON"),
     "ymcaquebec": "QC", "renaissance": "QC", "ancnl": "NL", "novascotiaspca": "NS",
+    **dict.fromkeys(("chats", "nucleus", "cmhahalton", "cmhapeel", "cmhahkpr", "soahac", "360kids", "acces", "ncpeel",
+                     "erinoakkids", "langs", "uja", "vha", "yeehong", "ymcahbb", "jfcs", "yorkcas", "familyconnexions", "dilico",
+                     "caminowellbeing", "ymcaneo", "durhamcas", "rock", "woodview", "habitatgta", "lansdowne", "pathstone"), "ON"),
+    **dict.fromkeys(("bccfa", "pacificahousing", "bgcokanagan", "canucksautism"), "BC"), "veloquebec": "QC",
 })
+# chat 4's private employers that work in one province and write a branch's name ("Burquitlam Branch")
+REGIONAL["coastcapital"] = "BC"
 # chat 5's governments, agencies, police and towns: those that work in one town, and those that work in one province
 LOCAL.update({
     "haltonhills": "Halton Hills ON", "stthomas": "St. Thomas ON", "tecumseh": "Tecumseh ON", "lakeshore": "Lakeshore ON",
@@ -130,7 +141,8 @@ CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York C
           ("seneca", "Downsview Campus"): "Toronto, ON", ("seneca", "King Campus"): "King City, ON",
           ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON",
           ("greenpeace", "Anywhere in Canada, hybrid – remote. We have offices in Toronto, Montreal and Vancouver."):
-          "Toronto, ON; Montréal, QC; Vancouver, BC"}
+          "Toronto, ON; Montréal, QC; Vancouver, BC",
+          ("yeehong", "Scarborough Finch"): "Scarborough, ON", ("yeehong", "Scarborough McNicoll"): "Scarborough, ON"}
 MORE = re.compile(r"\s*\+\s*\d+ more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
 
 
@@ -159,6 +171,10 @@ PREFERRED = {key(n): c for c, names in {
 ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal"}
 CODES = {key(v): c for c, v in PROVINCES.items()}
 CODES.update(nouveaubrunswick="NB", terreneuve="NL")
+# regions that lie wholly in one province: the province is known, the town is not. They say nothing about the places next to
+# them ("Edmonton; Greater Toronto Area"), except for a town whose province is not known otherwise.
+AREAS = {key(n): c for n, c in (("Greater Toronto Area", "ON"), ("GTA", "ON"), ("Metro Vancouver", "BC"),
+                                ("Greater Vancouver", "BC"), ("Lower Mainland", "BC"), ("Okanagan", "BC"))}
 MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|plusieurs)\s+(?:work )?(?:locations?|sites?|lieux|endroits?)\b", re.I)
 LABEL = re.compile(r"^(?:(?:primary|other|job|work|office|additional|possible|alternate|available|eligible|preferred) )?"
                    r"(?:locations?(?:\(s\))?|city|town|municipality|work sites?|workplaces?|place of work|lieux? de travail|ville|province|address)\s*[:\-–]?\s*$", re.I)
@@ -199,7 +215,11 @@ def sites(text, hint):
     codes = [province(p) for p in parts]
     common = set(filter(None, codes))
     default = next(iter(common)) if len(common) == 1 else hint
+    area = next((AREAS[key(p)] for p in parts if key(p) in AREAS), None)
     for i, part in enumerate(parts):
+        if key(part) in AREAS:
+            yield AREAS[key(part)], ""
+            continue
         following = codes[i+1] if i+1 < len(parts) else None
         if codes[i] and not (key(part) == "quebec" and (following or i == 0)):
             yield codes[i], ""
@@ -222,7 +242,7 @@ def sites(text, hint):
         options = CITIES.get(k, {})
         code = following or default
         if code not in options and not following and not common:
-            code = PREFERRED.get(k) or (next(iter(options)) if len(options) == 1 else None)
+            code = PREFERRED.get(k) or (next(iter(options)) if len(options) == 1 else area)
         if code in options:
             yield code, options[code]
         elif following:

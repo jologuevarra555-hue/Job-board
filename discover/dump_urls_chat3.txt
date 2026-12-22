@@ -1,5 +1,23 @@
 # Chat 3's sample pages, non-profits (scripts/find_sites.py, only = dump:dump_urls_chat3). "<address> => <pattern>" also reads two matching links.
-# SCOPE Society: read these for private details before switching it on
-https://calgaryscope.bamboohr.com/careers/78/detail
-https://calgaryscope.bamboohr.com/careers/79/detail
-https://calgaryscope.bamboohr.com/careers/80/detail
+# Good Shepherd Centres (ApplicantPro)
+https://goodshepherdcentres.applicantpro.com/core/jobs/16000?getParams=%7B%7D
+# Cota (ScouteRecruit; its page embeds this job list)
+https://cota-external-iframe.scouterecruit.net/robots.txt
+https://cota-external-iframe.scouterecruit.net/
+# MPA Society (ScouteRecruit)
+https://new-opportunites.scouterecruit.net/robots.txt
+https://new-opportunites.scouterecruit.net/
+# CMHA Calgary, Citadel Theatre: jobs on their own sites
+https://cmha.calgary.ab.ca/job/2-8/ => career|/job
+https://citadeltheatre.com/employment/request-for-proposal-photography-services/ => employment|career
+# Right To Play (HiringPlatform), Kinsight (Ballistic), Silvera (Curos)
+https://righttoplay.hiringplatform.ca/robots.txt
+https://kinsight.yourballistic.com/robots.txt
+https://kinsight.yourballistic.com/careers/
+https://curos.ca/robots.txt
+https://curos.ca/curos/SIL2403/V/TRBJO_PUBLIC
+# YMCA of Hamilton | Burlington | Brantford: the other pages of its job list
+https://www.ymcahbb.ca/work-y/current-opportunities/community-outreach-openings
+https://www.ymcahbb.ca/administration-employment-opportunities
+# Elizabeth Fry Society of Greater Vancouver
+https://efry.com/careers/

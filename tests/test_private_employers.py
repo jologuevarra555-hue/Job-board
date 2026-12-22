@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import amazon_jobs, apple_jobs
+from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api
 from pipeline.sources.listed_jobs import ParseError
 
 FIX = Path(__file__).parent / "fixtures"
@@ -125,6 +125,55 @@ class Apple(unittest.TestCase):
             return many if "/search?" in url else JOB
         r, _, _ = run(apple_jobs, self.source, answer)
         self.assertIn("nothing was marked as no longer listed", r.message)
+
+
+class OracleWorldwide(unittest.TestCase):
+    """Employers on Oracle's hiring system that hire in many countries (Hilton, Marriott): "country": "CA"."""
+    source = {"id": "hilton", "company": "Hilton", "url": "https://x.example/jobs", "host": "x.example", "site_number": "CX_1009",
+              "site_name": "CX_1009", "country": "CA"}
+
+    def job(self, n, country, place, *others):
+        return {"Id": str(n), "Title": f"Job {n}", "PostedDate": "2026-12-22", "PrimaryLocationCountry": country, "PrimaryLocation": place,
+                "secondaryLocations": [{"CountryCode": c, "Name": p} for c, p in others]}
+
+    def answer(self, *jobs):
+        def answer(url):
+            if "Details" in url:
+                return json.dumps({"items": [{"Title": "Job", "PrimaryLocation": "Dubai, United Arab Emirates",
+                                              "ExternalDescriptionStr": "<p>Welcome guests.</p>"}]}).encode()
+            return json.dumps({"items": [{"TotalJobsCount": len(jobs), "requisitionList": list(jobs)}]}).encode()
+        return answer
+
+    def test_only_jobs_in_canada_and_their_canadian_places(self):
+        r, saved, opened = run(camh_oracle, self.source, self.answer(
+            self.job(1, "AE", "Dubai, United Arab Emirates"), self.job(2, "CA", "Toronto, ON, Canada"),
+            self.job(3, "US", "Buffalo, NY, United States", ("CA", "Niagara Falls, ON, Canada"), ("US", "Erie, PA, United States"))))
+        self.assertEqual([p["structured"]["location"] for p in saved["postings"]], ["Toronto, ON", "Niagara Falls, ON"])
+        self.assertEqual(len(opened), 3)                               # the list and two jobs: Dubai is not opened
+
+    def test_none_in_canada_closes_nothing(self):
+        r, saved, _ = run(camh_oracle, self.source, self.answer(self.job(1, "AE", "Dubai, United Arab Emirates")))
+        self.assertEqual((r.status, saved), ("no_postings_found", None))
+
+
+class GreenhouseWorldwide(unittest.TestCase):
+    source = {"id": "geotab", "company": "Geotab", "url": "https://job-boards.greenhouse.io/geotab", "platform": "greenhouse",
+              "board": "geotab", "canada_only": True}
+
+    def titles(self, places, **more):
+        jobs = [{"id": n, "title": p or "-", "absolute_url": f"https://job-boards.greenhouse.io/geotab/jobs/{n}", "content": "text",
+                 "location": {"name": p}} for n, p in enumerate(places, 1)]
+        r, saved, _ = run(job_board_api, {**self.source, **more}, lambda u: json.dumps({"jobs": jobs}).encode())
+        self.assertNotIn("names_canada", json.dumps(saved))
+        return [p["title"] for p in saved["postings"]]
+
+    def test_an_employer_that_writes_the_country(self):
+        places = ["Oakville, Ontario - Canada; Atlanta, Georgia - USA", "Remote - Canada", "Dubai - Dubai", "Remote - US"]
+        self.assertEqual(self.titles(places), places[:2])
+        self.assertEqual(self.titles(places, canada_only=False), places)
+
+    def test_an_employer_that_never_writes_it(self):
+        self.assertEqual(self.titles(["Toronto", "Calgary, AB"]), ["Toronto", "Calgary, AB"])
 
 
 if __name__ == "__main__":

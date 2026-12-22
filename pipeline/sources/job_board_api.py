@@ -151,6 +151,7 @@ def _greenhouse(data):
         out.append(_job(j.get("id"), j.get("title"), j.get("absolute_url"),
                         department=", ".join(d for d in depts if d) or None,
                         location=_s((j.get("location") or {}).get("name")),
+                        names_canada=bool(re.search(r"\b(?:Canada|North America)\b", str((j.get("location") or {}).get("name")))),
                         posted_date=_date(j.get("first_published") or j.get("updated_at")),
                         application_url=_s(j.get("absolute_url")),
                         text=_text(html.unescape(j.get("content") or ""))))
@@ -286,8 +287,13 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         jobs = parse_board(platform, got.body)
     except ParseError as e:
         return RunResult("parse_failed", f"{e}. {kept_msg}")
+    # Greenhouse has no field for the country. An employer that writes it in the place ("Oakville, Ontario - Canada", Geotab)
+    # does so for all its places: there a place that does not name Canada is abroad.
+    writes_canada = any(j.get("names_canada") for j in jobs)
     for j in list(jobs):
         countries = j.pop("countries", None)
+        if j.pop("names_canada", None) is False and writes_canada:
+            countries = ["not Canada"]
         if source.get("canada_only") and countries and "Canada" not in countries:
             jobs.remove(j)                          # an office abroad (EDC: Seoul)
     if source.get("french_copies"):

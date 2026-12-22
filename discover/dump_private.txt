@@ -1,12 +1,30 @@
 # Sample pages for chat 4 (private organizations). Read with Find job sites, only = dump:dump_private
-# Amazon, Apple and Puma were read in run 50980842017 (2026-12-22): their readers are written.
-https://careers.nike.com/sitemap-08018534-en.xml => /job/
-https://careers.nike.com/ => job
-https://careers.mcdonalds.ca/sitemap-11bf6db7-en.xml => /job/
-https://careers.mcdonalds.ca/sitemap-024d8943-en.xml
-https://careers.mcdonalds.ca/sitemap-0407dbbc-en.xml
-https://careers.mcdonalds.ca/sitemap-04c0f4ed-en.xml
-https://careers.mcdonalds.ca/restaurant-jobs
+# Already read, 2026-12-22: Amazon, Apple, Puma (run 50980842017); Nike, McDonald's (50982289193); IKEA, Ford, L'Oreal, Sanofi,
+# Cargill, Rexall, GFL, Hilton, Geotab, MNP, Tim Hortons, the Phenom robots.txt files (51056007897); Costco, Lululemon, Sobeys,
+# Shopify, SmartRecruiters, Ashby and others (51057873896); their job pages and the Phenom "Canada" lists (51060044231).
+https://careers.michaels.com/us/en/search-results?from=10&s=1&qcountry=Canada
+https://careers.michaels.com/us/en/search-results?qcountry=Canada&from=10
+https://careers.michaels.com/us/en/search-results?qcountry=Canada&size=200
+https://careers.michaels.com/us/en/search-results?keywords=&location=Canada&from=10&s=1
+https://careers.michaels.com/us/en/search-results?qcountry=Canada&qstate=Ontario
+https://careers.michaels.com/us/en/c/canada-jobs
+https://careers.michaels.com/ca/en/search-results
+https://careers.michaels.com/ca/fr/search-results
 https://cta.cadienttalent.com/robots.txt
-https://cta.cadienttalent.com/index.jsp?SOURCEINFO=JobFamilies.Warehouse
-https://cta.cadienttalent.com/index.jsp?SOURCEINFO=JobFamilies.Office
+https://cta.cadienttalent.com/index.jsp?seq=allOpenJobs&applicationName=CostcoCanadaNonReqExtCanada&locale=en_US&allOpenJobs=true
+https://cta.cadienttalent.com/index.jsp?seq=nowHiringJobs&applicationName=CostcoCanadaNonReqExtCanada&locale=en_US&nowHiringJobs=true
+https://cta.cadienttalent.com/index.jsp?seq=allLocations&applicationName=CostcoCanadaNonReqExtCanada&locale=en_US&showAllLocations=true&EVENT=com.deploy.application.hourly.plugin.LocationSearch.doSearch
+https://cta.cadienttalent.com/index.jsp?POSTING_ID=55661474606&locale=en_US&SOURCEINFO=JobFamilies.Warehouse&SEQ=positionDetails&applicationName=CostcoCanadaNonReqExtCanada
+https://cta.cadienttalent.com/index.jsp?LOCATION_ID=74412042896&locale=en_US&applicationName=CostcoCanadaNonReqExtCanada&SEQ=locationDetails
+https://jobs.ea.com/en_US/careers/SearchJobs/?jobRecordsPerPage=20&jobOffset=20
+https://jobs.adidas-group.com/search/?q=&locationsearch=Canada&sortColumn=referencedate&sortDirection=desc&startrow=0
+https://careers.lululemon.com/en_US/careers/SearchJobs/?1173=15150&jobRecordsPerPage=10&jobOffset=10
+https://jobs.lever.co/robots.txt
+https://careers.tevacanada.com/
+https://www.atco.com/en-ca/about-us/careers.html
+https://careers.atco.com/
+https://www.cpkcr.com/en/careers
+https://www.sobeyscareers.com/
+https://jobs.sobeyscareers.com/
+https://kpmg.com/ca/en/home/careers.html
+https://www.homehardware.ca/en/careers

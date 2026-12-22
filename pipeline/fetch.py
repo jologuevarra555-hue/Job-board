@@ -3,11 +3,12 @@ Nothing here knows what a job posting is."""
 import functools
 import hashlib
 import time
+import zlib
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 from .robots import Robots
@@ -56,6 +57,27 @@ def wait_after(e, backoff, attempt) -> float:
     return backoff * (attempt + 1)
 
 
+def unpacked(body: bytes, encoding, max_bytes: int, url: str) -> bytes:
+    """The answer as text or a file. We never ask for compressed answers, but some servers (Rise People, 2026-12-22) send
+    them anyway; read as they are, their robots.txt looked like a file without rules."""
+    encoding = (encoding or "").strip().lower()
+    if encoding in ("", "identity"):
+        return body
+    if encoding not in ("gzip", "x-gzip", "deflate"):
+        raise FetchError(f"{url}: the site sent compressed content ({encoding}) that cannot be read")
+    for window in (zlib.MAX_WBITS | 32, -zlib.MAX_WBITS):        # gzip or zlib; some servers send "deflate" without a header
+        try:
+            reader = zlib.decompressobj(window)
+            out = reader.decompress(body, max_bytes + 1)
+        except zlib.error:
+            continue
+        if len(out) > max_bytes:
+            raise FetchError(f"{url}: response larger than {max_bytes} bytes")
+        if reader.eof:                                 # a stream that stops halfway is not the site's whole answer
+            return out
+    raise FetchError(f"{url}: the site's compressed answer could not be unpacked")
+
+
 def utcnow() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -81,6 +103,11 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
         return got
 
 
+def on_the_wire(url: str) -> str:
+    """The address as sent: accented letters in it are written as %C3%A9, the way browsers do (Circle K, Bird)."""
+    return url if url.isascii() else quote(url, safe="%/:=&?#+~!$,;'@()*[]")
+
+
 def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, ua) -> Fetched:
     for attempt in range(retries + 1):
         try:
@@ -88,11 +115,12 @@ def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, 
             if ua != UA:
                 headers.update({"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                                 "Accept-Language": "en-CA,en;q=0.9"})
-            req = Request(url, headers=headers)
+            req = Request(on_the_wire(url), headers=headers)
             with (opener.open(req, timeout=timeout) if opener else urlopen(req, timeout=timeout)) as r:
                 body = r.read(max_bytes + 1)
                 if len(body) > max_bytes:
                     raise FetchError(f"{url}: response larger than {max_bytes} bytes")
+                body = unpacked(body, r.headers.get("Content-Encoding"), max_bytes, url)
                 got = Fetched(url, r.geturl(), r.status, r.headers.get_content_type(), body,
                               hashlib.sha256(body).hexdigest(), utcnow())
         except HTTPError as e:
@@ -143,6 +171,8 @@ def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     if key not in _robots_cache:
         try:
             got = fetch_fn(root + "/robots.txt", retries=3)
+            if b"\0" in got.body or got.body.startswith(b"\x1f\x8b"):       # not text: its rules are unknown, so stop
+                raise FetchError(f"{root}/robots.txt could not be read as text")
             parser = Robots(got.body.decode("utf-8", errors="replace"))
         except FetchError as e:
             if e.status in (404, 410):
