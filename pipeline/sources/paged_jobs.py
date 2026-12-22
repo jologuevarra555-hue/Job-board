@@ -9,6 +9,7 @@ job data (schema.org "JobPosting"), of employers that hire in several countries:
  * A job whose place in the list is clearly abroad (abroad.py) is not opened. The others are ("Arlington, Texas plus 2
    locations", "Remote"): the country on the job's own page decides, and only its Canadian places are shown. Jobs found abroad
    are remembered (elsewhere.json) and not opened again. GM's list ignores its own country filter in this form.
+ * "first_list_page": 0 for a site that counts its list pages from 0 (Ferrero). Default 1.
  * "max_list_pages" (default 60): more pages than this and the list counts as not read to its end: nothing is closed then.
 robots.txt is honoured. No HTTP happens in the parse functions."""
 import json
@@ -73,17 +74,18 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     from ..run import RunResult      # imported here to avoid a circular import
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     rows, complete, sha = {}, False, None
-    for page in range(1, int(source.get("max_list_pages", 60)) + 1):
+    first = int(source.get("first_list_page", 1))
+    for page in range(first, first + int(source.get("max_list_pages", 60))):
         try:
             got = get(source["list_url"].replace("{page}", str(page)), expect="html")
         except FetchError as e:
-            if page > 1:
+            if page > first:
                 break                        # a later page failed: keep what was read, mark nothing closed
             kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
             return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
         sha = sha or got.sha256
         new = [r for r in parse_list(got.body.decode("utf-8", errors="replace"), source) if r["url"] not in rows]
-        if page == 1 and not new:
+        if page == first and not new:
             return RunResult("parse_failed", "No jobs were found on the list page: the site may have changed. Saved postings were "
                                              "kept unchanged.")
         rows.update({r["url"]: r for r in new})

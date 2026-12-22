@@ -166,6 +166,13 @@ def canadian_places(place: str) -> str:
     return "; ".join(dict.fromkeys(f or "Canada" for f in found))
 
 
+def in_canada(feed_place: str) -> bool:
+    """Whether a place from a sitemap that is a job feed is in Canada. The country's code always stands last, before a
+    postal code if there is one: "Toronto, ON, CA, M5H 0A9", "Republic, WA, US", "CL" (Kinross, Colgate, Cascades)."""
+    parts = [p.strip() for p in (feed_place or "").split(",") if p.strip() and not re.search(r"\d", p)]
+    return bool(parts) and parts[-1].upper() in ("CA", "CAN", "CANADA")
+
+
 def _written_place(text: str):
     """"Location: Victoria, BC" at the start of a line of the posting (BC Transit, whose site gives no place). Only a town
     with its province counts: Bombardier writes "Location: Global 7500/8000"."""
@@ -318,7 +325,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
             return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
         if source.get("canada_only"):
-            return listed_jobs.save_in_countries(source, out_root, [r for r in rows if not US_ZIP.search(r["url"])],
+            # a feed names each job's place, and its jobs are never opened: that place decides
+            rows = [r for r in rows if (in_canada(r["location"]) if r["location"] else not US_ZIP.search(r["url"]))]
+            return listed_jobs.save_in_countries(source, out_root, rows,
                                                  read=read_canadian, wanted=["Canada"], listing_sha=got.sha256,
                                                  complete=True, limit=limit)
         return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=True, limit=limit,

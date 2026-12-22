@@ -14,8 +14,9 @@ not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 - **From chat 2's old list, given to chat 4 on 2026-12-22:** Costco, Sobeys, Lululemon, Shopify, KPMG, ATCO, CPKC, Home Hardware.
   Costco, Lululemon, ATCO, Sobeys and Shopify have entries in `sources.json` now; the rest stand in `candidates.json` still (see "Not read").
   **Loblaw and its banners (Shoppers Drug Mart, No Frills, Real Canadian Superstore) stay with chat 2**, which is doing them.
-- **Chat 4's list** is `discover/candidates_private.json` (188 employers, its own file; `scripts/find_sites.py` reads it
-  together with `candidates.json`). Non-profits go to chat 3.
+- **Chat 4's lists** are `discover/candidates_private.json` (188 employers) and `discover/candidates_private2.json` (140 more; both are
+  read together with `candidates.json` by `scripts/find_sites.py`). Staffing agencies and brands of a parent company that is already read
+  are left out. Non-profits go to chat 3.
 
 ## How chat 4 works
 The same rules as everywhere: only the employer's own official job site, Canadian jobs only, robots.txt is followed, and a robot
