@@ -69,8 +69,11 @@ class ParseError(Exception):
     pass
 
 
+INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")         # EGADZ: "F\u200dull Time Receptionist" cannot be found by "full time"
+
+
 def _text(el) -> str:
-    return " ".join(el.get_text(" ").split()) if el else ""
+    return " ".join(INVISIBLE.sub("", el.get_text(" ")).split()) if el else ""
 
 
 def _said(text, *names):

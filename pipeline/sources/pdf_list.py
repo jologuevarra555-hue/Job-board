@@ -10,6 +10,8 @@ reader for all of them; what differs is said in sources.json:
  * "title_selector" (CSS, default: any heading): where the title stands when the link says only "Click here": the nearest
    such element above the link. When the link names the job, the link's own words are the title.
  * "job_selector" (CSS): for a page of cards, where the title may stand below the link: each card is read by itself.
+ * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
+   (a pattern) that the start of the document names (YMCA of Central East Ontario).
  * "pages", "skip_titles", "empty_text": as in one_page.py and listed_jobs.py.
 The text is the document's own. A scan (a picture of text) is reported as unreadable, never guessed at, and so is the old
 Word format (.doc). A document kept on another host (a website builder's file store) is read from there, but visitors are
@@ -180,15 +182,16 @@ def parse_listing(html: str, url: str, source) -> list:
     return out
 
 
-def parse_document(body: bytes, row: dict) -> dict:
+def parse_document(body: bytes, row: dict, places=None) -> dict:
     text = document_text(body)
+    branch = next((place for name, place in (places or {}).items() if re.search(name, text[:400], re.I)), None)
     found, _ = extract_fields(text)
     title = row.get("title") or tidy_title(_value(_said(text, "Position Title", "Job Title", "Position", "Title")))
     if not found.get("closing_date") and row.get("closing_text"):
         found.update({k: v for k, v in extract_fields(f"Closing date: {row['closing_text']}")[0].items() if k.startswith("closing_date")})
     if not title or VAGUE.fullmatch(title):
         raise ParseError("neither the careers page nor the document names the job")
-    return {"title": title, "text": text, "location": _value(_place(text)) or place_in_title(title), "department": _said(text, "Department"),
+    return {"title": title, "text": text, "location": branch or _value(_place(text)) or place_in_title(title), "department": _said(text, "Department"),
             "employment_status": _value(found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status")),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text")}
@@ -216,5 +219,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if not rows:
         return RunResult("no_postings_found", "The page says there are no openings. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
-    return listed_jobs.save(source, out_root, list(rows.values()), read=lambda r: parse_document(get(r["url"]).body, r),
+    return listed_jobs.save(source, out_root, list(rows.values()), read=lambda r: parse_document(get(r["url"]).body, r, source.get("places")),
                             listing_sha=sha, complete=not unread, limit=limit, note="".join(f" {e}." for e in unread))

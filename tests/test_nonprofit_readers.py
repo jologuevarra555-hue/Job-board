@@ -7,6 +7,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 from pipeline.fetch import FetchError, Fetched
 from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pdf_list, pinpoint
 
@@ -329,6 +331,10 @@ class PdfList(unittest.TestCase):
         rows = own_pages.parse_listing('<base href="/"><a href="jobs/cook">Cook</a>', "https://org.example/about/careers", {"job_path": "^/jobs/"})
         self.assertEqual([r["url"] for r in rows], ["https://org.example/jobs/cook"])
 
+    def test_invisible_characters_are_not_part_of_a_title(self):
+        page = '<h1>F\u200dull Time Recep\u00adtionist</h1>'
+        self.assertEqual(own_pages._text(BeautifulSoup(page, "html.parser").h1), "Full Time Receptionist")
+
     def test_cards_with_the_title_below_the_link(self):
         page = """<div class="card"><a href="/a.pdf">Job Posting</a><h4>Director</h4></div>
                   <div class="card"><a href="/b.pdf">Job Posting</a><h4>Usher</h4></div>"""
@@ -340,6 +346,12 @@ class PdfList(unittest.TestCase):
         page = card.format("Accountant", "/a.pdf") + card.format("Peer Worker", "/a.pdf") + card.format("Cook", "/b.pdf")
         rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, job_selector=".card", title_selector=".name"))
         self.assertEqual([(r["title"], r["url"].rsplit("/", 1)[1]) for r in rows], [("Accountant", "a.pdf"), ("Cook", "b.pdf")])
+
+    def test_a_branch_named_at_the_start_gives_the_town(self):
+        """YMCA of Central East Ontario: "Hourly – Belleville Branch" is work in Belleville, not at the head office in Peterborough."""
+        places, row = {"Balsillie Branch": "Peterborough, ON", "Belleville Branch": "Belleville, ON"}, {"title": "Personal Trainer"}
+        for first, place in (("Hourly – Belleville Branch", "Belleville, ON"), ("Hourly – Balsillie Branch", "Peterborough, ON"), ("Hourly", None)):
+            self.assertEqual(pdf_list.parse_document(pdf("Personal Trainer", first, *self.DUTIES), row, places)["location"], place)
 
     def test_a_document_that_cannot_be_read_is_reported(self):
         for body in (b"<html>", docx("Short"), docx(*self.DUTIES)[:60], docx(*self.DUTIES, head="<!DOCTYPE x>"), b"\xd0\xcf\x11\xe0old"):

@@ -9651,9 +9651,10 @@
       "url": "https://www.ywcalgary.ca/careers/",
       "official_domain": "ywcalgary.ca",
       "found_on": "https://www.ywcalgary.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "practicum"
     },
     {
       "id": "youthdale",
@@ -9673,7 +9674,7 @@
       "url": "https://afn.bamboohr.com/careers",
       "official_domain": "afn.ca",
       "found_on": "https://afn.ca/about-us/work-with-afn/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -9685,7 +9686,7 @@
       "job_path": "^/jobs/[^/]+/?$",
       "official_domain": "egadz.ca",
       "found_on": "https://www.egadz.ca/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saskatoon, SK",
       "refresh_hours": 168
     },
@@ -9697,7 +9698,7 @@
       "job_path": "^/jobs/[^/]+/?$",
       "official_domain": "turningpoints.ngo",
       "found_on": "https://turningpoints.ngo/get-involved/work-for-us",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vernon, BC",
       "refresh_hours": 168
     },
@@ -9737,10 +9738,15 @@
       "skip_links": "application-for-employment",
       "official_domain": "ymcaofceo.ca",
       "found_on": "https://ymcaofceo.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Peterborough, ON",
       "refresh_hours": 168,
-      "home": "ON"
+      "home": "ON",
+      "places": {
+        "Belleville Branch": "Belleville, ON",
+        "John Williams|Quinte": "Quinte West, ON",
+        "Balsillie|Peterborough": "Peterborough, ON"
+      }
     },
     {
       "id": "cics",
@@ -9751,7 +9757,7 @@
       "title_selector": ".list-row-title",
       "official_domain": "cicscanada.com",
       "found_on": "https://cicscanada.com/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -9763,9 +9769,10 @@
       "list_selector": "#career",
       "official_domain": "mhchs.ca",
       "found_on": "https://mhchs.ca/opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Medicine Hat, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_selector": "#career p:not(:has(a))"
     },
     {
       "id": "cll",
@@ -9776,7 +9783,7 @@
       "title_selector": "h3",
       "official_domain": "cll.on.ca",
       "found_on": "https://www.cll.on.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "London, ON",
       "refresh_hours": 168
     },
