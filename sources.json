@@ -14980,7 +14980,7 @@
         "plus.avanti.ca"
       ],
       "also_official_note": "olds.ca's careers page links to this board on plus.avanti.ca (Avanti), checked 2026-12-22.",
-      "enabled": false,
+      "enabled": true,
       "home": "Olds AB",
       "default_location": "Olds, AB",
       "refresh_hours": 168
@@ -14998,7 +14998,8 @@
       "enabled": false,
       "home": "Taber AB",
       "default_location": "Taber, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "pdf_on_page": "/showpublisheddocument/"
     },
     {
       "id": "edson",
@@ -15023,22 +15024,19 @@
     {
       "id": "gatineau",
       "company": "Ville de Gatineau",
-      "adapter": "municipal_network",
-      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "employer": "ville-de-gatineau",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/CL2/xweb/xweb.asp?page=joblisting&CLID=27082&lang=1",
       "official_domain": "gatineau.ca",
+      "found_on": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/carrieres",
+      "max_pages_per_run": 300,
       "also_official": [
-        "rimq.qc.ca"
+        "clients.njoyn.com"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "also_official_note": "gatineau.ca's careers page links to this job list on clients.njoyn.com (Njoyn), checked 2026-12-22.",
       "enabled": false,
       "home": "Gatineau QC",
       "default_location": "Gatineau, QC",
-      "lane": "rimq",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168
     },
     {
       "id": "troisrivieres",
@@ -15052,7 +15050,7 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
       "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "enabled": false,
+      "enabled": true,
       "home": "Trois-Rivières QC",
       "default_location": "Trois-Rivières, QC",
       "lane": "rimq",
@@ -15089,7 +15087,7 @@
         "clients.njoyn.com"
       ],
       "also_official_note": "terrebonne.ca's careers page links to this job list on clients.njoyn.com (Njoyn), checked 2026-12-22.",
-      "enabled": false,
+      "enabled": true,
       "home": "Terrebonne QC",
       "default_location": "Terrebonne, QC",
       "refresh_hours": 168
