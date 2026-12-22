@@ -1,9 +1,11 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://www.donneesquebec.ca/recherche/dataset/offres-d-emploi/resource/e1f800f3-0357-4665-80cf-a0bf00dab740 => \.json$
-https://www.donneesquebec.ca/recherche/dataset/570ae2a1-3665-4196-9ee0-bb5417d5a08f/resource/e1f800f3-0357-4665-80cf-a0bf00dab740/download/offre-emploi.json
-https://jobs.nutrien.com/North-America/job/Saskatoon-Analyst%2C-Data-Services-SK-S7K-5R6/608934617/
-https://jobs.nutrien.com/North-America/job/Delta-Seasonal-Operations-Support-BC-V4G-1B6/608896917/
-https://jobs.nutrien.com/Australia/job/Manjimup-Branch-Manager-WA-6258/608975817/
-https://jobs.teck.com/job/Pica-Operadora-I-Dewatering-TA/1459999400/
-https://jobs.teck.com/robots.txt
-https://jobs.nutrien.com/robots.txt
+https://www.rimq.qc.ca/robots.txt
+https://www.rimq.qc.ca/emplois/municipal/employeur/7686/0/ville-de-longueuil.html => /offre/emplois/
+https://municipalinfonet.com/robots.txt
+https://municipalinfonet.com/job/opportunity/municipal/457169/city-of-kingston/public-works-operations/ontario/skilled-labourer-certified-arborist.html => /employer/
+https://www.abmunis.ca/robots.txt
+https://www.abmunis.ca/jobs => /jobs/[a-z]
+https://www.abmunis.ca/jobs/asset-management-analyst
+https://www.themuse.com/robots.txt
+https://www.themuse.com/api/public/jobs?company=CN&page=1
+https://www.careerbeacon.com/robots.txt
