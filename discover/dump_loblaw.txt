@@ -1,0 +1,4 @@
+# Chat 2: sample pages of Loblaw's job site (scripts/find_sites.py, only = dump:dump_loblaw).
+https://careers.loblaw.ca/robots.txt
+https://careers.loblaw.ca/sitemap.xml
+https://careers.loblaw.ca/jobs => /jobs/[^/?]*\d
