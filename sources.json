@@ -7610,7 +7610,7 @@
       "site": "sgi",
       "official_domain": "sgi.sk.ca",
       "found_on": "https://sgi.sk.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Regina, SK",
       "refresh_hours": 168
     },
@@ -7622,9 +7622,97 @@
       "board": "UniversityHealthNetwork",
       "official_domain": "uhn.ca",
       "found_on": "https://www.uhn.ca/corporate/Careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "kpu",
+      "company": "Kwantlen Polytechnic University",
+      "adapter": "taleo_business",
+      "url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=JT63GS&cws=37",
+      "org": "JT63GS",
+      "cws": "37",
+      "official_domain": "kpu.ca",
+      "found_on": "https://www.kpu.ca/hr/employmentopportunity/faculty-positions",
+      "enabled": true,
+      "default_location": "Surrey, BC",
+      "lane": "taleo_business",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "definity",
+      "company": "Definity (Economical, Sonnet)",
+      "adapter": "camh_oracle",
+      "url": "https://hdks.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Careers-Definity/jobs",
+      "host": "hdks.fa.ca2.oraclecloud.com",
+      "site_number": "Careers-Definity",
+      "site_name": "Careers-Definity",
+      "official_domain": "definity.com",
+      "also_official": [
+        "definityfinancial.com"
+      ],
+      "also_official_note": "careers.definityfinancial.com is Definity's own careers site (checked 2026-12-22).",
+      "found_on": "https://careers.definityfinancial.com/",
+      "enabled": true,
+      "country": "CA",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "rockyviewschools",
+      "company": "Rocky View Schools",
+      "adapter": "simplication",
+      "url": "https://www.rockyview.ab.ca/careers/current-opportunities",
+      "host": "rockyview.simplication.com",
+      "official_domain": "rockyview.ab.ca",
+      "found_on": "https://www.rockyview.ab.ca/careers/current-opportunities",
+      "enabled": false,
+      "default_location": "Airdrie, AB",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168,
+      "also_official": [
+        "rockyview.simplication.com"
+      ],
+      "also_official_note": "The board's own careers page links each job there (SimplicatioN, the hiring system of ApplyToEducation; checked 2026-12-22)."
+    },
+    {
+      "id": "conestoga",
+      "company": "Conestoga College",
+      "adapter": "conestoga",
+      "url": "https://employment.conestogac.on.ca/",
+      "official_domain": "conestogac.on.ca",
+      "found_on": "https://employment.conestogac.on.ca/",
+      "enabled": true,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tourmaline",
+      "company": "Tourmaline Oil",
+      "adapter": "own_pages",
+      "url": "https://www.tourmalineoil.com/careers",
+      "job_path": "^/careers/[a-z0-9-]+/?$",
+      "text_selector": "h1 + div .rich-text, h1 + div p.whitespace-pre-line, h1 + div > div:nth-of-type(2), section:has(h2.ts-heading-4)",
+      "official_domain": "tourmalineoil.com",
+      "found_on": "https://www.tourmalineoil.com/careers",
+      "enabled": true,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "flyyeg",
+      "company": "Edmonton International Airport",
+      "adapter": "own_pages",
+      "url": "https://eteam.flyyeg.com/job-category/edmonton-airports/",
+      "job_path": "^/job-opportunity/\\d+/?$",
+      "text_selector": "main .hentry",
+      "official_domain": "flyyeg.com",
+      "found_on": "https://flyyeg.com/corporate/careers/jobs/",
+      "enabled": true,
+      "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
     {

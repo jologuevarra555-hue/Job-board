@@ -44,7 +44,7 @@ MAX_JOBS = 300            # more job pages than this means job_path matches too 
 MAX_SITEMAPS = 5          # a sitemap index is followed this many child sitemaps deep, no more
 MAX_CHARS = 60_000
 SKIP_WORDS = ("/apply", "login", "signin", "jobcart", "chatbot")
-LD_RE = re.compile(r"<script[^>]+type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
+LD_RE = re.compile(r"<script[^>]+type\s*=\s*[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
 HREF_RE = re.compile(r"<a\b[^>]*\bhref\s*=\s*[\"']([^\"'#]+)[\"']", re.I)
 
 

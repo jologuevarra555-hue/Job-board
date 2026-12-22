@@ -53,13 +53,22 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 54 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Switched on so far: 61 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - `lcbo`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answer 429 to every trial): switched on 2026-12-22 without one, because the
     hourly Workday catch-up reads them a little at a time ("slow", as for TD and CIBC) and they hire only in Canada. Look at their
     first jobs once they are there.
   - `finning` and `cae` (same servers, 429 to every trial, last tried 2026-12-22 18:50 UTC): switched on the same way. They hire abroad
     too, but the Workday reader now finds the Canada filter's right name itself and saves nothing when the filter did not work
     (Build 155). Look at their first jobs: only Canadian ones may be there.
+  - Second look at the employers without a readable job list, 2026-12-22 (real pages in run 51142499771). Trials passed and on:
+    `sgi` (Workday, 3 jobs), `uhn` (SmartRecruiters, 146 jobs: 125 of them are behind the "Show more jobs" button, which the reader now
+    presses, for Sodexo, Reitmans, Indigo and Videotron too), `kpu` (Taleo, 44), `definity` (Oracle, 49), `conestoga` (new reader, 11),
+    `tourmaline` (7) and `flyyeg` (3), both on their own pages. Runs 51146970205 to 51147019451.
+    Off: `rockyviewschools` (new reader `simplication`): 53 jobs listed, but GitHub's computers got job pages without the job data that
+    a browser gets.
+    Left out: Saskatchewan Polytechnic (robots.txt forbids the list), Fraser Health (its job site did not answer GitHub's computers),
+    NSCC (its jobs are only on CareerBeacon, a job board), The Ottawa Hospital and Good Samaritan (their websites' certificates are
+    incomplete, so a safe connection is refused), Nova Scotia Power / Emera (no open list found on nspower.ca).
   - Still switched off in sources.json: `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
     `translink` (92 jobs listed; 6 of 10 job pages have another layout).
   - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8. Runs 50981131117 and 50981125420: `hhs` 27, `epl` 1, `interiorhealth`
