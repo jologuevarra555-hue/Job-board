@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T03:40:21+00:00",
+  "generated_at": "2026-12-22T04:13:01+00:00",
   "evaluated_on": "2026-12-21",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,11 +40,34 @@
     }
   },
   "counts": {
-    "normalized": 12508,
-    "matches": 8519,
-    "excluded": 3989
+    "normalized": 12590,
+    "matches": 8578,
+    "excluded": 4012
   },
   "matches": [
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/b1e332ff-c960-4fa4-9faa-edc8052e4b5d?locale=en",
+      "source_id": "barrie",
+      "title": "Tourism and Downtown Development Coordinator",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Temporary Full-time, Up to 15 Months, Union",
+      "listing_section": null,
+      "salary_text": "$71,635.20 to $85,876.60 per year",
+      "closing_date": "2026-12-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/b1e332ff-c960-4fa4-9faa-edc8052e4b5d?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
     {
       "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Commercial-Building-Inspector-SK/608973017/",
       "source_id": "saskatoon",
@@ -6305,6 +6328,29 @@
       "flags": []
     },
     {
+      "job_key": "https://barrie.hiringplatform.ca/processes/308216a8-0620-4a15-99cf-96d0201333de?locale=en",
+      "source_id": "barrie",
+      "title": "Wastewater Operations Co-op Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Co-op, Temporary Full-time, Up to 8 Months, Union",
+      "listing_section": null,
+      "salary_text": "$21.09 to $28.73 per hour",
+      "closing_date": "2026-12-22",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/308216a8-0620-4a15-99cf-96d0201333de?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Animal-Care-Specialist-I-SK/609012417/",
       "source_id": "saskatoon",
       "title": "Animal Care Specialist I",
@@ -8571,6 +8617,28 @@
       "matched_terms": [
         "analyst",
         "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/ba41a991-ed5d-4a9a-a2e8-3b3bbc19a0aa?locale=en",
+      "source_id": "barrie",
+      "title": "Technical Clerk",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Temporary Full-time, Up to 12 Months, Union",
+      "listing_section": null,
+      "salary_text": "$55,874.00 to $66,903.20 per year",
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/ba41a991-ed5d-4a9a-a2e8-3b3bbc19a0aa?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
         "policy",
         "community"
       ],
@@ -23386,6 +23454,226 @@
       "flags": []
     },
     {
+      "job_key": "https://barrie.hiringplatform.ca/processes/9c9adc97-9106-45bf-bcee-5618e6189eb1?locale=en",
+      "source_id": "barrie",
+      "title": "Facility Services Custodian (PT)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to December 31, 2027, Non-Union",
+      "listing_section": null,
+      "salary_text": "$24.95 to $29.84 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/9c9adc97-9106-45bf-bcee-5618e6189eb1?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/366cda65-5673-4f87-9785-c0c9cd72ee9b?locale=en",
+      "source_id": "barrie",
+      "title": "Recreation Facility Attendant",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 12 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$21.38 to $27.65 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/366cda65-5673-4f87-9785-c0c9cd72ee9b?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/d6358816-0f85-4c6c-8678-f0206886c380?locale=en",
+      "source_id": "barrie",
+      "title": "Horticulture Labourer (PT)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, Up to 12 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$21.38 to $27.65 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/d6358816-0f85-4c6c-8678-f0206886c380?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/c839f904-5bd7-4e34-a8b1-b51be8f29d35?locale=en",
+      "source_id": "barrie",
+      "title": "Recreation Client Services Representative",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 12 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$21.38 to $27.65 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/c839f904-5bd7-4e34-a8b1-b51be8f29d35?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/af5f6475-9fe9-4bb3-be85-7ccbf9f36227?locale=en",
+      "source_id": "barrie",
+      "title": "Assistant Instructor (Sports)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 10 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$18.35 to $21.17 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/af5f6475-9fe9-4bb3-be85-7ccbf9f36227?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/fe36e511-700b-49fb-bb29-af2ea9dd6671?locale=en",
+      "source_id": "barrie",
+      "title": "Fitness Attendant (Part-time)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 10 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$19.72 to $24.05 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/fe36e511-700b-49fb-bb29-af2ea9dd6671?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/c1797c73-a481-4241-97c4-9413c6d83e79?locale=en",
+      "source_id": "barrie",
+      "title": "Group Fitness Instructor",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 10 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$23.40 to $31.83 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/c1797c73-a481-4241-97c4-9413c6d83e79?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/7d64e031-69fe-43b8-bdb0-bac5c0d097dc?locale=en",
+      "source_id": "barrie",
+      "title": "Instructor (Sports) - Part-time",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 10 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$23.40 to $31.83 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/7d64e031-69fe-43b8-bdb0-bac5c0d097dc?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/d95f32a3-416b-403b-b067-dfde036045c1?locale=en",
+      "source_id": "barrie",
+      "title": "Program Monitor (Sports/Gym)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 10 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.60 to $18.69 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/d95f32a3-416b-403b-b067-dfde036045c1?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/502291a0-1868-4968-b133-1a38a120b072?locale=en",
+      "source_id": "barrie",
+      "title": "Personal Trainer (Part-time)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 10 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$23.40 to $31.83 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/502291a0-1868-4968-b133-1a38a120b072?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Transit-Bus-Operator-SK/598650917/",
       "source_id": "saskatoon",
       "title": "Transit Bus Operator",
@@ -27989,6 +28277,28 @@
       "first_seen": "2026-12-15T21:35:48+00:00",
       "matched_terms": [
         "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/adb0d5a6-5596-4e77-b7e7-4ad6e3e35b23?locale=en",
+      "source_id": "barrie",
+      "title": "Senior Program Leader (55+)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, up to 12 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$19.72 to $24.05 per hour",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/adb0d5a6-5596-4e77-b7e7-4ad6e3e35b23?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
         "community"
       ],
       "match_scope": "sections",
@@ -38876,6 +39186,116 @@
       "flags": []
     },
     {
+      "job_key": "https://barrie.hiringplatform.ca/processes/b05278a1-d09e-4f06-b081-3566d1e86a77?locale=en",
+      "source_id": "barrie",
+      "title": "Parks Maintenance Attendant",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Full-time, Up to 8 Months (April - November), Union",
+      "listing_section": null,
+      "salary_text": "$29.34 to $35.10 per hour",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/b05278a1-d09e-4f06-b081-3566d1e86a77?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/42076acd-0283-49b0-9989-980d6a39cf5c?locale=en",
+      "source_id": "barrie",
+      "title": "Stormwater Operations Co-op Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Co-op, Temporary-Full-time, up to 4 Months, Union",
+      "listing_section": null,
+      "salary_text": "$22.79 per hour",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/42076acd-0283-49b0-9989-980d6a39cf5c?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/88de7458-3796-4413-a745-75026e99592f?locale=en",
+      "source_id": "barrie",
+      "title": "Water Supply & Distribution Co-op Student (4 months)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Co-op, Temporary-Full-time, up to 4 Months, Union",
+      "listing_section": null,
+      "salary_text": "$22.79 per hour",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/88de7458-3796-4413-a745-75026e99592f?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/6e17cb46-2db2-4436-aca0-63606f240cc5?locale=en",
+      "source_id": "barrie",
+      "title": "Horticulture Assistant",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Full-time, Up to 8 Months (April - November), Union",
+      "listing_section": null,
+      "salary_text": "$29.34 to $35.10 per hour",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/6e17cb46-2db2-4436-aca0-63606f240cc5?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/907fb7cf-e531-4542-9238-fe7cec156f52?locale=en",
+      "source_id": "barrie",
+      "title": "Forestry Journeyperson 2",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Full-time, Up to 8 Months (April - November), Union",
+      "listing_section": null,
+      "salary_text": "$33.60 to $40.24 per hour",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/907fb7cf-e531-4542-9238-fe7cec156f52?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Montreal-Quebec/Client-Service-Administrator_JR00131124",
       "source_id": "sunlife",
       "title": "Bilingual Client Service Administrator",
@@ -41333,6 +41753,28 @@
       "flags": []
     },
     {
+      "job_key": "https://barrie.hiringplatform.ca/processes/48cdd641-d426-4b84-a0c5-9dc211846e27?locale=en",
+      "source_id": "barrie",
+      "title": "Supervisor, Recreation Programs (Active Living)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Permanent Full-time, Non-Union",
+      "listing_section": null,
+      "salary_text": "$90,634.70 to $121,449.59 per year",
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/48cdd641-d426-4b84-a0c5-9dc211846e27?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Toronto-Ontario/Data-Analyst--People-Services-Analytics_JR00131204",
       "source_id": "sunlife",
       "title": "Data Analyst, People Services Analytics",
@@ -42882,6 +43324,116 @@
       "posting_url": "https://cityofgp.startdate.ca/#/career/info/public/1459?language=en",
       "application_email": null,
       "first_seen": "2026-12-14T02:15:31+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/c39dfd32-0e8e-4a51-a3eb-781164135c45?locale=en",
+      "source_id": "barrie",
+      "title": "Forestry Labourer Summer Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Full-time, Up to 4 Months (May-September), Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.85 to $21.77 per hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/c39dfd32-0e8e-4a51-a3eb-781164135c45?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/eb3b1ea5-b446-4f84-970c-a65ae43103dc?locale=en",
+      "source_id": "barrie",
+      "title": "Parks Labourer Summer Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Full-time, Up to 4 Months (May-September), Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.85 to $21.77 per hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/eb3b1ea5-b446-4f84-970c-a65ae43103dc?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/f32b57cd-3723-46b6-b3e8-9d08c3010814?locale=en",
+      "source_id": "barrie",
+      "title": "Horticulture Labourer Summer Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Full-time, Up to 4 Months (May-September), Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.85 to $21.77 per hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/f32b57cd-3723-46b6-b3e8-9d08c3010814?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/923ab45f-ac1f-4448-a7e9-12cf7ecbd957?locale=en",
+      "source_id": "barrie",
+      "title": "Urban Forestry Co-op Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Co-op, Full-time, Up to 8 Months (April-December), Union",
+      "listing_section": null,
+      "salary_text": "$21.09 to $28.73 per hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/923ab45f-ac1f-4448-a7e9-12cf7ecbd957?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/e5b0c762-d6eb-490b-9a2a-f2069d0dae9c?locale=en",
+      "source_id": "barrie",
+      "title": "Civil Operations Co-op Student (8 months)",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Co-op, Temporary-Full-time, up to 8 Months, Union",
+      "listing_section": null,
+      "salary_text": "$22.79 per hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/e5b0c762-d6eb-490b-9a2a-f2069d0dae9c?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
       "matched_terms": [
         "policy",
         "community"
@@ -48899,6 +49451,28 @@
       "flags": []
     },
     {
+      "job_key": "https://barrie.hiringplatform.ca/processes/7776ed01-9b51-47d5-a07f-9e4d4cc95e71?locale=en",
+      "source_id": "barrie",
+      "title": "Parks Programming Summer Student",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-time, Up to 4 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.85 to $21.77 per hour",
+      "closing_date": "2027-01-18",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/7776ed01-9b51-47d5-a07f-9e4d4cc95e71?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/morinville/CANDIDATEPORTAL/jobs/970",
       "source_id": "morinville",
       "title": "Municipal Accountant",
@@ -52427,6 +53001,160 @@
       "matched_terms": [
         "research",
         "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/91fa5330-a670-40da-98ec-af16d3c78542?locale=en",
+      "source_id": "barrie",
+      "title": "Senior Camp Leader - Inclusion",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-Time, up to 3 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.85 to $21.77 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/91fa5330-a670-40da-98ec-af16d3c78542?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/f1a0b021-7591-4b8f-94f4-a555b5240423?locale=en",
+      "source_id": "barrie",
+      "title": "Camp Leader - Inclusion",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-Time, up to 3 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$17.22 to $19.71 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/f1a0b021-7591-4b8f-94f4-a555b5240423?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/d80fff07-e1b9-4c71-8f2c-0d58a949aafb?locale=en",
+      "source_id": "barrie",
+      "title": "Camp Convenor - Inclusion",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-Time, up to 3 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$18.79 to $24.32 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/d80fff07-e1b9-4c71-8f2c-0d58a949aafb?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/37c7b98f-398b-453b-96d4-c008e00508cc?locale=en",
+      "source_id": "barrie",
+      "title": "Senior Camp Leader",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-Time, up to 3 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$18.35 to $19.03 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/37c7b98f-398b-453b-96d4-c008e00508cc?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/42980de9-c398-4c25-989c-b8b213840200?locale=en",
+      "source_id": "barrie",
+      "title": "Camp Leader",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-Time, up to 3 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$16.90 to $18.26 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/42980de9-c398-4c25-989c-b8b213840200?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/077708c5-8569-4034-bfc5-8be3f0e1018b?locale=en",
+      "source_id": "barrie",
+      "title": "Camp Convenor",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Student, Temporary Full-Time, up to 3 Months, Non-Union",
+      "listing_section": null,
+      "salary_text": "$19.72 to $20.71 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/077708c5-8569-4034-bfc5-8be3f0e1018b?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://barrie.hiringplatform.ca/processes/16e2d8f8-0874-4c7e-9d67-cc5bbc508b5c?locale=en",
+      "source_id": "barrie",
+      "title": "Lifeguard-Instructor (PT) - Spring 2027",
+      "company": "City of Barrie",
+      "location": "Barrie, Ontario",
+      "employment_status": "Casual Part-time, Non-Union",
+      "listing_section": null,
+      "salary_text": "$21.38 to $27.65 per hour",
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://barrie.hiringplatform.ca/processes/16e2d8f8-0874-4c7e-9d67-cc5bbc508b5c?locale=en",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:41+00:00",
+      "matched_terms": [
         "policy",
         "community"
       ],
@@ -59260,6 +59988,610 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907746144-associate-investment-banking-financials--toronto-ontario-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Associate, Investment Banking (Financials)",
+      "company": "ATB Financial",
+      "location": "Toronto, ON",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907746144-associate-investment-banking-financials--toronto-ontario-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907736909-personal-banking-advisor-st-albert-trail-north-st-albert-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Personal Banking Advisor - St Albert Trail North",
+      "company": "ATB Financial",
+      "location": "St. Albert, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907736909-personal-banking-advisor-st-albert-trail-north-st-albert-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907744664-everyday-banking-advisor-jasper-jasper-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Everyday Banking Advisor - Jasper",
+      "company": "ATB Financial",
+      "location": "Jasper, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907744664-everyday-banking-advisor-jasper-jasper-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745880-everyday-banking-advisor-banff-banff-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Everyday Banking Advisor - Banff",
+      "company": "ATB Financial",
+      "location": "Banff, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745880-everyday-banking-advisor-banff-banff-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907728757-program-manager-quality-and-client-experience-atb-client-care-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Program Manager, Quality and Client Experience, ATB Client Care",
+      "company": "ATB Financial",
+      "location": "Calgary, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907728757-program-manager-quality-and-client-experience-atb-client-care-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907733645-senior-wealth-advisor-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Senior Wealth Advisor",
+      "company": "ATB Financial",
+      "location": "Calgary, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907733645-senior-wealth-advisor-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907734518-senior-wealth-advisor-fort-mcmurray-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Senior Wealth Advisor",
+      "company": "ATB Financial",
+      "location": "Fort McMurray, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907734518-senior-wealth-advisor-fort-mcmurray-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907737278-senior-wealth-advisor-red-deer-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Senior Wealth Advisor",
+      "company": "ATB Financial",
+      "location": "Red Deer, AB; Innisfail, AB; Rocky Mountain House, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907737278-senior-wealth-advisor-red-deer-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907744581-personal-banking-advisor-la-crete-la-crete-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Personal Banking Advisor - La Crete",
+      "company": "ATB Financial",
+      "location": "La Crête, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907744581-personal-banking-advisor-la-crete-la-crete-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907744925-everyday-banking-advisor-taber-18-months-term--taber-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Everyday Banking Advisor - Taber (18 Months Term)",
+      "company": "ATB Financial",
+      "location": "Taber, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907744925-everyday-banking-advisor-taber-18-months-term--taber-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745078-personal-banking-advisor-lacombe-lacombe-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Personal Banking Advisor - Lacombe",
+      "company": "ATB Financial",
+      "location": "Lacombe, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745078-personal-banking-advisor-lacombe-lacombe-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745384-wealth-advisor-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Wealth Advisor",
+      "company": "ATB Financial",
+      "location": "AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745384-wealth-advisor-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745454-managed-solutions-director-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Managed Solutions Director",
+      "company": "ATB Financial",
+      "location": "AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745454-managed-solutions-director-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745516-associate-portfolio-underwriting-edmonton-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Associate Portfolio Underwriting",
+      "company": "ATB Financial",
+      "location": "Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745516-associate-portfolio-underwriting-edmonton-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745675-avp-ai-development-and-platforms-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "AVP, AI Development and Platforms",
+      "company": "ATB Financial",
+      "location": "Calgary, AB; Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745675-avp-ai-development-and-platforms-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745706-senior-manager-end-point-management-and-system-admin-edmonton-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Senior Manager End point Management and System Admin",
+      "company": "ATB Financial",
+      "location": "Edmonton, AB; Calgary, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745706-senior-manager-end-point-management-and-system-admin-edmonton-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745774-underwriting-manager-12-month-term-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Underwriting Manager - 12 Month Term",
+      "company": "ATB Financial",
+      "location": "Calgary, AB; Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745774-underwriting-manager-12-month-term-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745780-managing-director-digital-engineering-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Managing Director, Digital Engineering",
+      "company": "ATB Financial",
+      "location": "Calgary, AB; Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745780-managing-director-digital-engineering-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745917-efs-enablement-advisor-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "EFS Enablement Advisor",
+      "company": "ATB Financial",
+      "location": "Calgary, AB; Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745917-efs-enablement-advisor-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745947-everyday-banking-advisor-sherwood-park-wye-garden-sherwood-park-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Everyday Banking Advisor - Sherwood Park Wye Garden",
+      "company": "ATB Financial",
+      "location": "Sherwood Park, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745947-everyday-banking-advisor-sherwood-park-wye-garden-sherwood-park-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907733606-personal-banking-advisor-calgary-edmonton-and-surrounding-areas-edmonton-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Personal Banking Advisor - Calgary, Edmonton, and Surrounding Areas",
+      "company": "ATB Financial",
+      "location": "Edmonton, AB; Calgary, AB; Spruce Grove, AB; Okotoks, AB; St. Albert, AB; Airdrie, AB; Chestermere, AB; Leduc, AB; Stony Plain, AB; Strathmore, AB; Fort Saskatchewan, AB; Sherwood Park, AB; Beaumont, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907733606-personal-banking-advisor-calgary-edmonton-and-surrounding-areas-edmonton-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907736992-senior-wealth-advisor-edmonton-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Senior Wealth Advisor",
+      "company": "ATB Financial",
+      "location": "Edmonton, AB; Spruce Grove, AB; St. Albert, AB; Fort Saskatchewan, AB; Leduc, AB; Sherwood Park, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907736992-senior-wealth-advisor-edmonton-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745347-branch-manager-la-cr%C3%AAte-la-crete-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Branch Manager, La Crête",
+      "company": "ATB Financial",
+      "location": "La Crête, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745347-branch-manager-la-cr%C3%AAte-la-crete-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745537-everyday-banking-advisor-ponoka-ponoka-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Everyday Banking Advisor - Ponoka",
+      "company": "ATB Financial",
+      "location": "Ponoka, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745537-everyday-banking-advisor-ponoka-ponoka-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745575-team-manager-aml-investigations-operations-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Team Manager, AML Investigations & Operations",
+      "company": "ATB Financial",
+      "location": "Calgary, AB; Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745575-team-manager-aml-investigations-operations-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745693-data-analytics-manager-corporate-investigations-calgary-alberta-canada?domain=atb.com",
+      "source_id": "atb",
+      "title": "Data Analytics Manager, Corporate Investigations",
+      "company": "ATB Financial",
+      "location": "Calgary, AB; Edmonton, AB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.atb.com/careers/job/1125899907745693-data-analytics-manager-corporate-investigations-calgary-alberta-canada?domain=atb.com",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:11:40+00:00",
+      "matched_terms": [
+        "crime",
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Lead-Negotiator-SK/606919517/",
@@ -232551,6 +233883,190 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907734000-client-service-representative-crossfield-6-12-months-term--crossfield-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative, Crossfield (6-12 Months Term)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745271-portfolio-support-specialist-edmonton-alberta-canada?domain=atb.com",
+      "title": "Portfolio Support Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745986-manager-processing-operations-calgary-alberta-canada?domain=atb.com",
+      "title": "Manager, Processing Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907746065-client-service-representative-red-deer-north-gaetz-12-months-term--red-deer-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Red Deer North Gaetz (12 Months Term)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907734901-service-advisor-contact-centre-calgary-alberta-canada?domain=atb.com",
+      "title": "Service Advisor, Contact Centre",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907744671-client-service-representative-brooks-12-months-term--brooks-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Brooks (12 Months Term)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745742-intermediate-full-stack-developer-14-month-term-calgary-alberta-canada?domain=atb.com",
+      "title": "Intermediate Full Stack Developer - 14 Month Term",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745785-client-service-representative-edmonton-millwoods-12-months--edmonton-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Edmonton Millwoods (12 Months)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745855-client-service-representative-brooks-part-time-12-months-term--brooks-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Brooks (Part Time, 12 Months Term)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745893-customer-fulfillment-specialist-12-months-term-calgary-alberta-canada?domain=atb.com",
+      "title": "Customer Fulfillment Specialist - 12 Months Term",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745974-enterprise-architect-digital-calgary-alberta-canada?domain=atb.com",
+      "title": "Enterprise Architect - Digital",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907746036-client-service-representative-calgary-westwinds-part-time--calgary-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Calgary Westwinds (Part-Time)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907734465-managing-director-investment-fund-finance-toronto-ontario-canada?domain=atb.com",
+      "title": "Managing Director, Investment Fund Finance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907736747-client-service-representative-la-crete-18-months-term--la-crete-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative, La Crete (18 months Term)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907737421-client-service-representative-manning-manning-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Manning",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907744814-client-service-representative-la-crete-la-crete-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - La Crete",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745459-wealth-experience-associate-edmonton-alberta-canada?domain=atb.com",
+      "title": "Wealth Experience Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745559-client-service-representative-hinton-hinton-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Hinton",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745731-director-structuring-execution-calgary-alberta-canada?domain=atb.com",
+      "title": "Director, Structuring & Execution",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745823-client-service-representative-st-albert-trail-north-st-albert-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - St. Albert Trail North",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745843-client-service-representative-fairview-fairview-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Fairview",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745846-client-service-representative-vermilion-vermilion-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Vermilion",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.atb.com/careers/job/1125899907745929-client-service-representative-airdrie-kingsview-airdrie-main-kingsview-airdrie-alberta-canada?domain=atb.com",
+      "title": "Client Service Representative - Airdrie Kingsview - Airdrie Main & Kingsview",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
     }
   ]
 }
