@@ -168,12 +168,8 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
    build a reader that reads the list daily and drops a civicjobs job when the same employer + title already comes from
    that employer's own site (the owner wants the original employer's copy kept).
 2. **AHS:** decided 2026-12-15: read as a browser (done).
-3. **"Collect now" button:** the owner asked for a button in the app to run a collection, ideally on their own computer.
-   Suggested plan: a button that starts the Collect jobs workflow (a GitHub token limited to running this repo's
-   workflows, stored in the browser), plus GitHub's self-hosted runner on the owner's computer so button runs
-   happen there and use no GitHub minutes. Waiting for: Windows or Mac, and whether they want this plan. Since
-   2026-12-21 the collection runs every 3 hours and the public repository's minutes are free, so the button matters
-   less; told the owner 2026-12-22, waiting for their answer.
+3. **"Collect now" button:** decided 2026-12-22: not wanted. The owner (on Windows) is happy with the collection every
+   3 hours. Do not build it unless they ask again.
 4. The owner said they want to think about a better overall plan before more is built.
 
 ## Housekeeping
