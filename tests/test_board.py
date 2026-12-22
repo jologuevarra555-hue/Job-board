@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from pipeline.board import build_board
+from pipeline.board import _page, build_board
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -50,6 +50,29 @@ class Board(unittest.TestCase):
         self.assertEqual({s["id"]: s["count"] for s in d["sources"]}["edmonton"], 1)
         self.assertEqual({s["id"]: s["count"] for s in d["sources"]}["calgary"], 0)
         self.assertEqual({s["id"]: s["name"] for s in d["sources"]}["grandeprairie"], "City of Grande Prairie")
+
+    def test_a_job_gc_jobs_only_links_to_is_shown_once_from_the_employers_own_site(self):
+        bank = "https://careers.bankofcanada.ca/job/"
+        rows = [("own", "bankofcanada", bank + "Ottawa-%28Downtown%29-Supervisor-ON/608254017/", None),
+                ("copy", "gcjobs", "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=1",
+                 bank + "Ottawa-or-Toronto-Supervisor%2C-Registration-ON/608254017/"),
+                ("only on GC Jobs", "gcjobs", "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2",
+                 bank + "Ottawa-Analyst-ON/608999999/"),
+                ("GC Jobs itself", "gcjobs", "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=3", None)]
+        self.jobs.write_text(json.dumps({"jobs": [
+            dict(job(f"k{i}", source, title), posting_url=url, application_url=apply)
+            for i, (title, source, url, apply) in enumerate(rows)]}))
+        shown = [j["title"] for j in build_board(ROOT, date(2026, 12, 14), self.jobs)["jobs"]]
+        self.assertEqual(sorted(shown), ["GC Jobs itself", "only on GC Jobs", "own"])
+
+    def test_job_page_addresses_are_compared_without_their_words(self):
+        same = [("https://x.wd10.myworkdayjobs.com/Site/job/Ottawa/Analyst_JR-841", "https://x.wd10.myworkdayjobs.com/en-US/Site/job/Analyst_JR-841"),
+                ("https://jobs.a.ca/job/One/600654517/", "https://jobs.a.ca/job/Un/600654517?utm_source=gc")]
+        for a, b in same:
+            self.assertEqual(_page(a), _page(b))
+        self.assertNotEqual(_page("https://a.taleo.net/v2/viewRequisition?org=A&rid=7"), _page("https://a.taleo.net/v2/viewRequisition?org=A&rid=8"))
+        self.assertIsNone(_page(None))
+        self.assertIsNone(_page("mailto:hr@town.ca"))
 
 
 if __name__ == "__main__":
