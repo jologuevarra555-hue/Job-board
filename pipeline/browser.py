@@ -9,6 +9,8 @@ Rules, the same as for every other reader:
    (scroll_rows: lists that load more rows as you scroll, such as Western University's PeopleSoft list)
    and, where the owner allowed it for a site, one button that shows the full job list (press_first: Halifax's
    BrassRing site shows 10 featured jobs until its "Job Opportunities" button is pressed; owner's decision 2026-12-21);
+   and, also only where the owner allowed it, a job in the list, to open it, then the page's "Next Job" button
+   (open_each: most of TransLink's jobs open in no other way; owner's decision 2026-12-22);
  * the browser is closed after each page.
 JF_CHROME (an environment variable) can point at another Chrome or Chromium program; otherwise Playwright's "chrome"
 channel is used. No HTTP happens here except through the browser."""
@@ -142,6 +144,40 @@ class Visit:
         except self._error as e:
             raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
         return out
+
+    def open_each(self, url, *, row, rows, shown, next_button, max_pages, step_ms=1000):
+        """Opens the list at `url`, presses the item `row` (a CSS selector), then the page's own `next_button`, and gives
+        the HTML of each item, one at a time, so the caller can stop early. `rows`: all items of the list, loaded first by
+        scrolling. `shown`: the element that names the item on screen; when it stops changing, the items are finished.
+        Only for sites where the owner allowed opening jobs this way."""
+        try:
+            page, _ = self._open(url, None)
+            try:
+                page.wait_for_selector(rows, timeout=TIMEOUT_MS)
+                _scroll_until_stable(page, rows)
+                page.click(row, timeout=TIMEOUT_MS)
+                last = None
+                for _ in range(max_pages):
+                    for _ in range(40):                # the next item replaces this one inside the same page
+                        page.wait_for_timeout(500)
+                        e = page.query_selector(shown)
+                        now = (e.text_content() or "").strip() if e else ""
+                        if now and now != last:
+                            break
+                    else:
+                        return
+                    page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                    last = now
+                    yield page.content()
+                    btn = page.query_selector(next_button)
+                    if btn is None or not btn.is_enabled() or btn.get_attribute("aria-disabled") == "true":
+                        return
+                    page.wait_for_timeout(step_ms)
+                    btn.click(timeout=TIMEOUT_MS)
+            finally:
+                page.close()
+        except self._error as e:
+            raise FetchError(f"{url}: the browser could not open the jobs ({str(e).splitlines()[0][:200]})") from e
 
     def html(self, url, *, wait_for=None, frame=None) -> str:
         """One page's HTML (inside `frame` if given), once `wait_for` has appeared when given."""

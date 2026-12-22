@@ -7148,7 +7148,7 @@
       "crawl_delay": 5,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
@@ -7544,13 +7544,16 @@
       "found_on": "https://www.translink.ca/careers",
       "enabled": false,
       "browser_list": true,
-      "max_posting_seq": 8,
       "refresh_hours": 168,
       "default_location": "New Westminster, BC",
       "also_official": [
         "translink.bc.ca"
       ],
-      "also_official_note": "translink.ca's careers page links to careersconnect.translink.bc.ca, checked 2026-12-22."
+      "also_official_note": "translink.ca's careers page links to careersconnect.translink.bc.ca, checked 2026-12-22.",
+      "browser_jobs": true,
+      "browser_jobs_note": "Most jobs open only when pressed in the list; the owner allowed that on 2026-12-22.",
+      "max_posting_seq": 1,
+      "max_pages_per_run": 45
     },
     {
       "id": "icbc",
