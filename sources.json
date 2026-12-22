@@ -3291,9 +3291,10 @@
       "found_on": "https://careers.siennaliving.ca/",
       "enabled": false,
       "countries": [
-        "Canada"
+        "Canada",
+        "CAN"
       ],
-      "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
+      "countries_note": "Its job pages write the country as CAN.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "sitemap_url": "https://careers.siennaliving.ca/sitemap_index.xml"
