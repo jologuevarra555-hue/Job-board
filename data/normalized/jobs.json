@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T04:32:44+00:00",
+  "generated_at": "2026-12-22T04:44:41+00:00",
   "extractor_version": 2,
   "jobs": [
     {
@@ -506957,6 +506957,45 @@
       "gaps": [
         "salary_text",
         "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://www.abmunis.ca/jobs/engineering-technologist-iii-0",
+      "source_id": "okotoks",
+      "source_job_id": null,
+      "title": "Engineering Technologist III",
+      "company": "Town of Okotoks",
+      "location": "Okotoks, AB",
+      "location_basis": "source_config",
+      "listing_section": "Technologists / Technicians",
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_date_text": "Jan 10",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://www.abmunis.ca/jobs/engineering-technologist-iii-0",
+      "source_url": "https://www.abmunis.ca/jobs",
+      "description": "We have an exciting opportunity for a highly motivated Engineering Technologist III, to join the Engineering Business Centre within the Community Growth & Identity Division. Reporting to the Engineering Manager, this field-oriented position supports the construction, inspection and acceptance of infrastructure associated with development and subdivision projects. Key responsibilities include:\nCoordinating pre-construction and construction support activities;\nConducting field inspections and preparing inspection documentation;\nMonitoring construction for compliance with accepted drawings, specifications, approvals and Town requirements;\nIdentifying and coordinating responses to potential safety, operational and municipal risks;\nMonitoring adherence to servicing agreements, development agreements, permits and associated conditions;\nReviewing and making recommendations on completion and acceptance certificates and Letters of Credit reductions or releases;\nCoordinating with developers, consultants, contractors, residents and internal Town staff; and\nSupporting engineering drawing and report reviews.\nWhat You Bring:\nAny combination of education and experience that would likely provide the required knowledge, skills, and abilities is qualifying. A typical way to qualify is equivalency to completion of a diploma training program at a College or Technical school. This specialized training is often formalized and recognized by a Civil Engineering Technology Diploma from an accredited school, plus:\n1 or more years relevant engineering technologist experience representing continuous learning required;\nStrong critical thinking, problem-solving abilities, and proficiency in engineering standards, statutory requirements, and design software;\nExcellent interpersonal, public relations, and customer service skills; effective team player with strong communication abilities;\nWell-developed time management and organizational skills;\nMunicipality experience considered an asset;\nProficient computer skills.\nWhat We Offer:\nCompetitive Salary\nComprehensive health, dental, paramedical benefit plans\nAn excellent pension plan\nCareer development\nFlexible work schedule\nSo much more!\nPre-employment Requirements:\nCandidates who progress to final stages of the recruitment process will be required to provide proof of education and designation along with a favorable criminal record check and driver’s abstract.\nBusiness Centre: Engineering\nPosition Type : Permanent\nCompensation: $86,265 - $100,041 annually\nStandby Rotation Required: No\nHours of Work: 37.5 per week\nNumber of Openings: 1\nPolice Record Check Required: Yes\nDriver’s Abstract Required: Yes\n\nHow to apply\nApplications are invited to submit a resume online through our career section at www.okotoks.ca. Postings close at midnight on the closing date listed. We will not be able to accept late applications.\nThe Town of Okotoks is an inclusive workplace and welcomes applications from all qualified applicants. Only those chosen for an interview will be contacted.",
+      "text_hash": "4f419c48911da5965dcd6c52f1dfcff8a0068993d5dd97083b08ec8647f789f3",
+      "first_seen": "2026-12-22T04:44:38+00:00",
+      "last_seen": "2026-12-22T04:44:38+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-22T04:44:38+00:00",
+      "extracted_by": {
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "source_job_id",
+        "employment_status",
+        "salary_text",
         "application_email"
       ],
       "warnings": []
