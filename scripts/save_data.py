@@ -22,8 +22,8 @@ import sys
 import time
 from pathlib import Path
 
-PATTERNS = ["data/raw/*/postings.json", "data/normalized/jobs.json", "data/normalized/rejected.json",
-            "data/matches.json", "data/firecrawl_usage.json", "data/labour.json"]
+PATTERNS = ["data/raw/*/postings.json", "data/raw/*/elsewhere.json", "data/normalized/jobs.json",
+            "data/normalized/rejected.json", "data/matches.json", "data/firecrawl_usage.json", "data/labour.json"]
 DERIVED = {"data/normalized/jobs.json", "data/normalized/rejected.json", "data/matches.json"}
 # Fields that change on every run without meaning anything changed. (listing_sha256 is a hash of the whole
 # web page, which can differ from visit to visit even when the job list is identical.)

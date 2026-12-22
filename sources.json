@@ -593,7 +593,7 @@
     },
     {
       "id": "hydroquebec",
-      "company": "Hydro-Qu\u00e9bec",
+      "company": "Hydro-Québec",
       "adapter": "sf_rmk",
       "url": "https://emploi.hydroquebec.com",
       "official_domain": "hydroquebec.com",
@@ -2096,59 +2096,6 @@
       "refresh_hours": 720
     },
     {
-      "id": "atb",
-      "company": "ATB Financial",
-      "adapter": "schema_jobs",
-      "url": "https://careers.atb.com/careers",
-      "sitemap_url": "https://careers.atb.com/careers/sitemap.xml?domain=atb.com",
-      "job_path": "/careers/job/",
-      "automatic_deadline_days": 180,
-      "employment_type_unreliable": true,
-      "data_note": "ATB's job data gives all 49 jobs a validThrough exactly 180 days after posting and the type FULL_TIME, also the jobs whose text says part-time (checked 2026-12-22): neither is shown.",
-      "official_domain": "atb.com",
-      "found_on": "https://www.atb.com/company/careers/",
-      "enabled": true
-    },
-    {
-      "id": "barrie",
-      "company": "City of Barrie",
-      "adapter": "hiring_platform",
-      "url": "https://barrie.hiringplatform.ca/list/external",
-      "official_domain": "barrie.ca",
-      "also_official": [
-        "barrie.hiringplatform.ca"
-      ],
-      "also_official_note": "barrie.ca's employment page links to barrie.hiringplatform.ca (HiringPlatform by VidCruiter), checked 2026-12-21.",
-      "found_on": "https://www.barrie.ca/government-news/employment-opportunities",
-      "enabled": true,
-      "default_location": "Barrie, ON",
-      "refresh_hours": 168
-    },
-    {
-      "id": "teck",
-      "company": "Teck Resources",
-      "adapter": "sf_rmk",
-      "url": "https://jobs.teck.com",
-      "list": "sitemap",
-      "canada_only": true,
-      "official_domain": "teck.com",
-      "found_on": "https://jobs.teck.com/",
-      "enabled": true,
-      "refresh_hours": 168
-    },
-    {
-      "id": "nutrien",
-      "company": "Nutrien",
-      "adapter": "sf_rmk",
-      "url": "https://jobs.nutrien.com",
-      "list": "sitemap",
-      "canada_only": true,
-      "official_domain": "nutrien.com",
-      "found_on": "https://jobs.nutrien.com/",
-      "enabled": true,
-      "refresh_hours": 168
-    },
-    {
       "id": "pcl",
       "company": "PCL Construction",
       "adapter": "sf_rmk",
@@ -2717,6 +2664,93 @@
       "slow": true,
       "crawl_delay": 5,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
+    },
+    {
+      "id": "atb",
+      "company": "ATB Financial",
+      "adapter": "schema_jobs",
+      "url": "https://careers.atb.com/careers",
+      "sitemap_url": "https://careers.atb.com/careers/sitemap.xml?domain=atb.com",
+      "job_path": "/careers/job/",
+      "automatic_deadline_days": 180,
+      "employment_type_unreliable": true,
+      "data_note": "ATB's job data gives all 49 jobs a validThrough exactly 180 days after posting and the type FULL_TIME, also the jobs whose text says part-time (checked 2026-12-22): neither is shown.",
+      "official_domain": "atb.com",
+      "found_on": "https://www.atb.com/company/careers/",
+      "enabled": true
+    },
+    {
+      "id": "barrie",
+      "company": "City of Barrie",
+      "adapter": "hiring_platform",
+      "url": "https://barrie.hiringplatform.ca/list/external",
+      "official_domain": "barrie.ca",
+      "also_official": [
+        "barrie.hiringplatform.ca"
+      ],
+      "also_official_note": "barrie.ca's employment page links to barrie.hiringplatform.ca (HiringPlatform by VidCruiter), checked 2026-12-21.",
+      "found_on": "https://www.barrie.ca/government-news/employment-opportunities",
+      "enabled": true,
+      "default_location": "Barrie, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "teck",
+      "company": "Teck Resources",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.teck.com",
+      "list": "sitemap",
+      "canada_only": true,
+      "official_domain": "teck.com",
+      "found_on": "https://jobs.teck.com/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "nutrien",
+      "company": "Nutrien",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.nutrien.com",
+      "list": "sitemap",
+      "canada_only": true,
+      "official_domain": "nutrien.com",
+      "found_on": "https://jobs.nutrien.com/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "okotoks",
+      "company": "Town of Okotoks",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:Town of )?Okotoks",
+      "official_domain": "okotoks.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": true,
+      "default_location": "Okotoks, AB",
+      "lane": "abmunis",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stalbert",
+      "company": "City of St. Albert",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:City of )?St\\.? Albert",
+      "official_domain": "stalbert.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": true,
+      "default_location": "St. Albert, AB",
+      "lane": "abmunis",
+      "refresh_hours": 168
     }
   ]
 }

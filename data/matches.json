@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T04:33:08+00:00",
+  "generated_at": "2026-12-22T04:44:56+00:00",
   "evaluated_on": "2026-12-21",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,8 +40,8 @@
     }
   },
   "counts": {
-    "normalized": 12804,
-    "matches": 8766,
+    "normalized": 12805,
+    "matches": 8767,
     "excluded": 4038
   },
   "matches": [
@@ -41747,6 +41747,27 @@
       "first_seen": "2026-12-15T13:00:42+00:00",
       "matched_terms": [
         "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://www.abmunis.ca/jobs/engineering-technologist-iii-0",
+      "source_id": "okotoks",
+      "title": "Engineering Technologist III",
+      "company": "Town of Okotoks",
+      "location": "Okotoks, AB",
+      "employment_status": null,
+      "listing_section": "Technologists / Technicians",
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.abmunis.ca/jobs/engineering-technologist-iii-0",
+      "application_email": null,
+      "first_seen": "2026-12-22T04:44:38+00:00",
+      "matched_terms": [
         "community"
       ],
       "match_scope": "sections",

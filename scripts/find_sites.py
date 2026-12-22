@@ -261,6 +261,10 @@ def trial(ids, pages=None) -> int:
                     print("TRIAL     " + " | ".join(map(str, shown)), file=sys.stderr)
                 places = collections.Counter(p.get("location") or "(none)" for p in posts)
                 print(f"TRIAL   places: {places.most_common(25)}", file=sys.stderr)
+                continue
+            for p in withtext[:8]:
+                st = p.get("structured") or {}
+                print(f"TRIAL     {p.get('title')} | {st.get('location')} | closes {st.get('closing_date')}", file=sys.stderr)
     return 0
 
 
