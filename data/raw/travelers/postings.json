@@ -1,0 +1,36 @@
+{
+  "source_id": "travelers",
+  "company": "Travelers Canada",
+  "listing_url": "https://travelers.wd5.myworkdayjobs.com/External",
+  "retrieved_at": "2026-12-22T13:37:06+00:00",
+  "listing_sha256": "0e305e43801d6de8d2289898ab377bfe2df1b830b9116c72fef64d9bd577b3d6",
+  "listing_count": 1,
+  "postings": [
+    {
+      "canonical_url": "https://travelers.wd5.myworkdayjobs.com/External/job/ON---Toronto/Sr-Manager-Financial-Analysis_R-53599",
+      "source_job_id": "R-53599",
+      "title": "Sr Manager Financial Analysis",
+      "section": null,
+      "company": "Travelers Canada",
+      "posting_url": "https://travelers.wd5.myworkdayjobs.com/External/job/ON---Toronto/Sr-Manager-Financial-Analysis_R-53599",
+      "listing_url": "https://travelers.wd5.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-22T13:37:06+00:00",
+      "last_seen": "2026-12-22T13:37:06+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://travelers.wd5.myworkdayjobs.com/wday/cxs/travelers/External/job/ON---Toronto/Sr-Manager-Financial-Analysis_R-53599: HTTP 429; Scrapling backup has used its time for this run",
+      "structured": {
+        "title": "Sr Manager Financial Analysis",
+        "location": "ON - Toronto",
+        "source_job_id": "R-53599"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    }
+  ]
+}

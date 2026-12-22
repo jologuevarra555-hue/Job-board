@@ -39,7 +39,7 @@ from ..extract import extract_fields
 from ..fetch import fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..locations import resolve
-from ..urls import absolute, canonical, same_site
+from ..urls import absolute, canonical, page_base, same_site
 from . import html_pages
 from .vpd_civilian import ExtractError, pdf_to_text
 
@@ -151,9 +151,9 @@ def parse_listing(html: str, base_url: str, source) -> list:
     where_listed = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
     if not where_listed:
         raise ParseError("the part of the careers page with the jobs was not found: the site layout may have changed")
-    rows, headings = {}, {}
+    rows, headings, base = {}, {}, page_base(soup, base_url)
     for a in (a for part in where_listed for a in part.find_all("a", href=True)):
-        url = canonical(absolute(base_url, a["href"].strip()).partition("#")[0])
+        url = canonical(absolute(base, a["href"].strip()).partition("#")[0])
         pdf = _is_pdf(url)
         url = url.partition("?")[0] if pdf else url                  # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)

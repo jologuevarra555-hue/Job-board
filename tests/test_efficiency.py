@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from pipeline import cli
 from pipeline.budget import deadline
 from pipeline.sources import listed_jobs as jobs
 from scripts import site_changed as site
@@ -70,6 +71,16 @@ class Efficiency(unittest.TestCase):
         calls = []
         jobs.save(self.source, self.root, self.rows, read=lambda r: calls.append(r) or {"text": "ok"})
         self.assertEqual(calls, self.rows[25:])
+
+    def test_an_empty_file_counts_as_never_read(self):
+        def put(**saved):
+            (self.root / "data/raw/demo").mkdir(parents=True, exist_ok=True)
+            (self.root / "data/raw/demo/postings.json").write_text(json.dumps(saved))
+            return cli.never_read(self.root, self.source), cli.last_read(self.root, self.source)
+        self.assertTrue(cli.never_read(self.root, self.source))
+        self.assertEqual(put(retrieved_at="2026-12-22", listing_sha256=None, postings=[]), (True, ""))
+        self.assertEqual(put(retrieved_at="2026-12-22", listing_sha256="s", postings=[]), (False, "2026-12-22"))
+        self.assertEqual(put(retrieved_at="2026-12-22", listing_sha256=None, postings=[{}]), (False, "2026-12-22"))
 
     def test_deadline_preserves_small_batch(self):
         calls = []

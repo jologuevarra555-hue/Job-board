@@ -120,6 +120,24 @@ class Fetch(unittest.TestCase):
         with mock.patch.object(P, "utcnow", side_effect=["2026-12-22T05:00:00+00:00", "2026-12-23T05:00:00+00:00"]):
             self.assertIn(URL, run(source, answer, times=2)[1][2])
 
+    def test_a_long_list_goes_on_where_the_time_ended(self):
+        def pages(url):
+            if "/job/" in url:
+                return JOB
+            n = int(url.rsplit("/", 1)[1]) if "/page/" in url else 1
+            return LIST.replace('"totalJob": 5', '"totalJob": 20').replace("P8-", f"P{n}-").replace("R-9", f"R{n}-9").encode()
+        source = dict(SOURCE, join_towns=False, list_hours=20)
+        # the time ends after two list pages, then after one more, then not at all
+        with mock.patch.object(P, "exhausted", side_effect=[False, True, True, *[False] * 9]):
+            first, second, third, fourth = run(source, pages, times=4)
+        lists = [[u.rsplit("/", 1)[1] for u in opened if "/job/" not in u] for _, _, opened in (first, second, third, fourth)]
+        self.assertEqual(lists[0], ["restaurant-jobs", "2"])
+        self.assertEqual(lists[1], [])                          # no time for even one page: nothing lost
+        self.assertEqual(lists[2:], [["3", "4"], []])           # the whole list is known now
+        self.assertEqual([len(s["postings"]) for _, s, _ in (first, third)], [8, 16])
+        self.assertIn("nothing was marked as no longer listed", first[0].message)
+        self.assertNotIn("nothing was marked", third[0].message)
+
     def test_refusals_and_changes(self):
         def no(url):
             raise FetchError(f"{url}: HTTP 403")

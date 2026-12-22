@@ -62,6 +62,17 @@ def lane(source) -> str:
     return f"workday-{m.group(1)}" if m else source["id"]
 
 
+def never_read(root, source) -> bool:
+    """No saved jobs file yet, or an empty one: a run whose time ended before the first job page left such files until
+    2026-12-22 (McDonald's, GreenShield). An unreadable file is not "never read"."""
+    file = Path(root) / "data" / "raw" / source["id"] / "postings.json"
+    try:
+        saved = read_json(file, default=None)
+    except (ValueError, OSError):
+        return False
+    return saved is None or isinstance(saved, dict) and saved.get("postings") == [] and saved.get("listing_sha256", "") is None
+
+
 def new_sources(root, sources) -> list:
     """The employers that are switched on and have no saved jobs file yet. Those read only through Firecrawl (Job Bank) are
     left to Collect jobs when this run has no Firecrawl key."""
@@ -69,11 +80,13 @@ def new_sources(root, sources) -> list:
     from .sources import ADAPTERS
     return [s for s in sources if s.get("enabled", True) is not False
             and (firecrawl.api_key() or not getattr(ADAPTERS.get(s.get("adapter")), "NEEDS_FIRECRAWL", False))
-            and not (Path(root) / "data" / "raw" / s["id"] / "postings.json").exists()]
+            and never_read(root, s)]
 
 
 def last_read(root, source) -> str:
     """When this employer's saved jobs were last read ("" = never), to let the one that waited longest go first."""
+    if never_read(root, source):
+        return ""
     try:
         return read_json(Path(root) / "data" / "raw" / source["id"] / "postings.json", default={}).get("retrieved_at") or ""
     except (ValueError, OSError, AttributeError):

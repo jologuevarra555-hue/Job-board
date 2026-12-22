@@ -67,6 +67,12 @@ class Phenom(unittest.TestCase):
                          BASE + "/ca/en/job/7/Pr%C3%A9pos%C3%A9%28e%29?a=b")
         self.assertEqual(on_the_wire(BASE + "/x?a=b%20c|d"), BASE + "/x?a=b%20c|d")      # others go out as they always did
 
+    def test_spaces_in_an_address(self):                                       # Circle K: "...-clientèle -ACT", also hidden ones
+        for space, sent in ((" ", "%20"), ("\u00a0", "%C2%A0")):
+            page = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}/ca/en/job/R6/Commis{space}-ACT</loc></url></urlset>'
+            (url, job_id, title, _), = phenom.parse_sitemap(page)[1]
+            self.assertEqual((url, job_id, title), (f"{BASE}/ca/en/job/R6/Commis{sent}-ACT", "R6", "Commis ACT"))
+
     def test_only_jobs_in_canada_are_kept_and_others_are_not_read_again(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = self.run_once(tmp)

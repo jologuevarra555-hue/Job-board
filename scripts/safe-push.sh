@@ -20,6 +20,10 @@ git fetch -q origin main || { echo "Could not reach GitHub"; exit 1; }
 if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then echo "Nothing new to push."; exit 0; fi
 
 python3 scripts/check_overlap.py origin/main HEAD || exit 2
+# sources.json (the employer list) is combined employer by employer, so chats adding different ones don't clash
+git config merge.employers.driver "python3 scripts/check_overlap.py merge %O %A %B"
+ATTR=$(git rev-parse --git-path info/attributes)
+grep -qs 'merge=employers' "$ATTR" || { mkdir -p "$(dirname "$ATTR")"; echo "/sources.json merge=employers" >>"$ATTR"; }
 
 # bring everyone else's latest work under mine, so my branch starts from the newest main
 if ! git merge -q --no-edit origin/main >/tmp/merge.err 2>&1; then

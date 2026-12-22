@@ -8,27 +8,33 @@ with no page of its own per job. One reader for all of them; what differs is sai
  * "title_selector" (CSS, default: the block's first heading): the title inside that block.
  * "title_before" (CSS): the element just before the block that holds the title, when the title stands outside the block (the
    towns' "Govstack" sites: p.tab, then div.info, for each job).
+ * "heading_selector" (CSS), instead of "job_selector": for a page that is one long text. Each such heading starts a job, and the
+   job's text runs to the next one. "until" (CSS): what ends the last job ("How to apply" for all of them, a contact form).
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
  * "title_prefix": a pattern for what stands before the title in every posting ("FMTDAD – ").
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
+A block that holds only a link to its posting ("View Posting") is a job too: that PDF or Word file is read (pdf_list.py).
 A job's address is the page's address and its title ("https://example.org/careers/#cook"), so a job keeps its record from
 one run to the next; visitors open the page itself. A block that is too short to be a posting is not a job. When no block at
 all is found, that counts as an empty list only if the page still says the "empty_text" given in sources.json (a pattern for
 "no openings right now"); otherwise the layout may have changed, and no saved job is marked as gone.
 robots.txt is honoured for every page. No HTTP happens in the parse functions."""
+import copy
 import re
 import time
 import unicodedata
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
+from ..urls import same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
 from .own_pages import _place, _said, _text
+from .pdf_list import parse_document
 
 MIN_TEXT = 200          # shorter than this is a notice, not a posting
 APPLY = re.compile(r"apply|view (?:the |full )?(?:job|posting)|full (?:job )?(?:posting|description)", re.I)
@@ -39,26 +45,77 @@ def _slug(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "job"
 
 
+def split_at_headings(soup, source) -> list:
+    """(title, block) for each heading: what stands between it and the next one, however deep each of them is nested."""
+    ends = soup.select(source["until"]) if source.get("until") else []
+    heads = [h for h in soup.select(source["heading_selector"]) if _text(h)]
+    marks = {id(x) for x in heads + ends}
+
+    def holds_mark(el):
+        return id(el) in marks or (isinstance(el, Tag) and any(id(x) in marks for x in el.find_all(True)))
+    out = []
+    for h in heads:
+        top = h
+        while top.parent is not None and top.parent.name not in ("body", "html", "[document]") and not any(
+                id(x) in marks and x is not h for x in top.parent.find_all(True)):
+            top = top.parent
+        block = soup.new_tag("div")
+        parts = [top] if top is not h else []
+        for el in top.next_siblings:
+            if holds_mark(el):
+                break
+            parts.append(el)
+        title = _text(h)
+        for el in parts:
+            block.append(copy.copy(el))
+        for x in block.find_all(h.name):                      # the title itself, inside its own wrapper
+            if _text(x) == title:
+                x.decompose()
+                break
+        if out and len(_text(out[-1][1])) < 40:               # two headings in a row: "Service Coordinator", "New Outlook Program"
+            title = f"{out.pop()[0]} – {title}"
+        out.append((title, block))
+    return out
+
+
+def _title(el) -> str:
+    """"Support Worker (Click to Expand)" is about the button, not the job."""
+    return re.sub(r"\s*\((?:click|tap|press)\b[^)]*\)\s*$", "", _text(el), flags=re.I)
+
+
+def blocks_of(soup, source) -> list:
+    if source.get("heading_selector"):
+        return split_at_headings(soup, source)
+    out = []
+    for block in soup.select(source["job_selector"]):
+        if source.get("title_before"):               # the block's own first heading belongs to the job's text
+            out.append((_title(next((x for x in block.find_previous_siblings() if x.css.match(source["title_before"])), None)), block))
+            continue
+        head = block.select_one(source.get("title_selector") or "h1, h2, h3, h4, h5, h6, summary")
+        title = _title(head)
+        if title:
+            head.decompose()
+        out.append((title, block))
+    return out
+
+
 def parse_page(html: str, url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     rows, used = [], {}
-    blocks = soup.select(source["job_selector"])
-    for block in blocks:
-        if source.get("title_before"):
-            head = next((x for x in block.find_previous_siblings() if x.css.match(source["title_before"])), None)
-        else:
-            head = block.select_one(source.get("title_selector") or "h1, h2, h3, h4, h5, h6, summary")
-        title = _text(head)
+    blocks = blocks_of(soup, source)
+    for title, block in blocks:
         if source.get("title_prefix"):
-            title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+            title = re.sub(rf"^(?:{source['title_prefix']})", "", title or "").strip()
         if not title:
             continue
         links = [(urljoin(url, a["href"]), _text(a)) for a in block.find_all("a", href=True)]
-        head.decompose()
         for x in block.find_all(["script", "style", "form", "noscript", "button"]):
             x.decompose()
         text = html_to_text(str(block)).strip()
         if len(text) < int(source.get("min_text", MIN_TEXT)):
+            document = next((u for u, words in links if same_site(u, url) and APPLY.search(words)), None)
+            if document:
+                rows.append({"url": document, "posting_url": document, "title": title, "job_id": None})
             continue
         slug = _slug(title)
         used[slug] = used.get(slug, 0) + 1
@@ -97,5 +154,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if not rows:
         return RunResult("no_postings_found", "The page says there are no openings. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
-    return listed_jobs.save(source, out_root, rows, listing_sha=sha, complete=not unread, limit=limit,
+    return listed_jobs.save(source, out_root, rows, read=lambda r: parse_document(get(r["url"]).body, r), listing_sha=sha, complete=not unread, limit=limit,
                             note="".join(f" {e}." for e in unread))

@@ -1,0 +1,545 @@
+{
+ "note": "Chat 3's fourth list of non-profit and charitable organizations (docs/NONPROFITS.md), started 2026-12-22. Run: only = list:nonprofits4c",
+ "candidates": [
+  {
+   "name": "Phoenix Residential Society",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "phoenixregina.com"
+  },
+  {
+   "name": "Ranch Ehrlo Society",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "ehrlo.com"
+  },
+  {
+   "name": "The Lighthouse Supported Living",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "lighthousesaskatoon.org"
+  },
+  {
+   "name": "Saskatchewan Abilities Council",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "abilitiescouncil.sk.ca"
+  },
+  {
+   "name": "Elmwood Residences",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "elmwoodresidences.org"
+  },
+  {
+   "name": "Prairie Harm Reduction",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "prairiehr.ca"
+  },
+  {
+   "name": "Global Gathering Place",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "globalgatheringplace.com"
+  },
+  {
+   "name": "Newcomer Information Centre Moose Jaw",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "mjnewcomercentre.ca"
+  },
+  {
+   "name": "Family Service Regina",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "familyserviceregina.com"
+  },
+  {
+   "name": "Family Service Saskatoon",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "familyservice.sk.ca"
+  },
+  {
+   "name": "Union Gospel Mission Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ugmwinnipeg.ca"
+  },
+  {
+   "name": "Manitoba Metis Federation",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "mmf.mb.ca"
+  },
+  {
+   "name": "Community Living Manitoba",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "aclmb.ca"
+  },
+  {
+   "name": "SEED Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "seedwinnipeg.ca"
+  },
+  {
+   "name": "Aboriginal Health and Wellness Centre of Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ahwc.ca"
+  },
+  {
+   "name": "Manitoba Interfaith Immigration Council",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "miic.ca"
+  },
+  {
+   "name": "Accueil francophone",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "accueilfrancophonemb.com"
+  },
+  {
+   "name": "Fort Whyte Alive",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "fortwhyte.org"
+  },
+  {
+   "name": "Manitoba Theatre for Young People",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "mtyp.ca"
+  },
+  {
+   "name": "Dîners St-Louis",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "dinersstlouis.org"
+  },
+  {
+   "name": "Moisson Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "moissonquebec.com"
+  },
+  {
+   "name": "Le Phare Enfants et Familles",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "phare-lighthouse.com"
+  },
+  {
+   "name": "Fondation Véro et Louis",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationverolouis.com"
+  },
+  {
+   "name": "Batshaw Foundation",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationbatshaw.ca"
+  },
+  {
+   "name": "YM-YWHA Montreal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ymywha.com"
+  },
+  {
+   "name": "SPCA Montérégie",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "spcamonteregie.com"
+  },
+  {
+   "name": "SPCA de Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "spcadequebec.ca"
+  },
+  {
+   "name": "Nature Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "naturequebec.org"
+  },
+  {
+   "name": "CECI",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ceci.ca"
+  },
+  {
+   "name": "Carrefour international de solidarité",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "carrefourinternational.org"
+  },
+  {
+   "name": "Médecins du Monde Canada",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "medecinsdumonde.ca"
+  },
+  {
+   "name": "Fondation Rivières",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationrivieres.org"
+  },
+  {
+   "name": "Regroupement Partage",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "regroupementpartage.ca"
+  },
+  {
+   "name": "Auberge du coeur Le Tournant",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "auberge-letournant.org"
+  },
+  {
+   "name": "Exeko",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "exeko.org"
+  },
+  {
+   "name": "Musée McCord Stewart",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "musee-mccord-stewart.ca"
+  },
+  {
+   "name": "Orchestre Métropolitain",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "orchestremetropolitain.com"
+  },
+  {
+   "name": "Opéra de Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "operademontreal.com"
+  },
+  {
+   "name": "Souls Harbour Rescue Mission",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "shrmission.com"
+  },
+  {
+   "name": "Community Living Alternatives Society",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "clasociety.ca"
+  },
+  {
+   "name": "Halifax Refugee Clinic",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "halifaxrefugeeclinic.org"
+  },
+  {
+   "name": "Symphony Nova Scotia",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "symphonynovascotia.ca"
+  },
+  {
+   "name": "Cape Breton Regional Hospital Foundation",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "becauseyoucare.ca"
+  },
+  {
+   "name": "Horizon Achievement Centre",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "horizonachievement.ca"
+  },
+  {
+   "name": "John Howard Society of New Brunswick",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "jhsnb.ca"
+  },
+  {
+   "name": "YMCA of Greater Saint John",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "ymcagsj.ca"
+  },
+  {
+   "name": "Food DEPOT Alimentaire",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "fooddepotalimentaire.ca"
+  },
+  {
+   "name": "Fredericton Homeless Shelters",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "frederictonhomelessshelters.com"
+  },
+  {
+   "name": "New Brunswick SPCA",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "spca-nb.ca"
+  },
+  {
+   "name": "PEI Association for Newcomers to Canada",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "peianc.com"
+  },
+  {
+   "name": "Community Inclusions",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "communityinclusions.com"
+  },
+  {
+   "name": "Stars for Life Foundation",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "starsforlife.ca"
+  },
+  {
+   "name": "End Homelessness St. John's",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "nlehc.ca"
+  },
+  {
+   "name": "SPCA St. John's",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "spcastjohns.org"
+  },
+  {
+   "name": "Yukon Women's Transition Home",
+   "kind": "nonprofit",
+   "province": "YT",
+   "domain": "yukontransitionhome.ca"
+  },
+  {
+   "name": "Yukon Conservation Society",
+   "kind": "nonprofit",
+   "province": "YT",
+   "domain": "yukonconservation.org"
+  },
+  {
+   "name": "Yellowknife Women's Society",
+   "kind": "nonprofit",
+   "province": "NT",
+   "domain": "yellowknifewomenssociety.com"
+  },
+  {
+   "name": "Foster Family Coalition of the NWT",
+   "kind": "nonprofit",
+   "province": "NT",
+   "domain": "ffcnwt.com"
+  },
+  {
+   "name": "Epilepsy Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "epilepsytoronto.org"
+  },
+  {
+   "name": "Ovarian Cancer Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ovariancanada.org"
+  },
+  {
+   "name": "Prostate Cancer Foundation Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "prostatecancer.ca"
+  },
+  {
+   "name": "Childhood Cancer Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "childhoodcancer.ca"
+  },
+  {
+   "name": "Camp Ooch and Camp Trillium",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "campoochigeas.com"
+  },
+  {
+   "name": "Ronald McDonald House Charities Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "rmhctoronto.ca"
+  },
+  {
+   "name": "Ronald McDonald House BC and Yukon",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "rmhbc.ca"
+  },
+  {
+   "name": "Starlight Children's Foundation Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "starlightcanada.org"
+  },
+  {
+   "name": "Children First Canada",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "childrenfirstcanada.org"
+  },
+  {
+   "name": "WaterAid Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wateraid.ca"
+  },
+  {
+   "name": "Crossroads International",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cintl.org"
+  },
+  {
+   "name": "Farm Radio International",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "farmradio.org"
+  },
+  {
+   "name": "Canadian Civil Liberties Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ccla.org"
+  },
+  {
+   "name": "Tree Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "treecanada.ca"
+  },
+  {
+   "name": "Bruce Trail Conservancy",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "brucetrail.org"
+  },
+  {
+   "name": "Clean Foundation",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "clean.ns.ca"
+  },
+  {
+   "name": "Green Communities Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "greencommunitiescanada.org"
+  },
+  {
+   "name": "Hamilton/Burlington SPCA",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hbspca.com"
+  },
+  {
+   "name": "Humane Society of London and Middlesex",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hslm.ca"
+  },
+  {
+   "name": "Windsor/Essex County Humane Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "windsorhumane.org"
+  },
+  {
+   "name": "Humane Society of Kitchener Waterloo and Stratford Perth",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kwsphumane.ca"
+  },
+  {
+   "name": "Gardiner Museum",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "gardinermuseum.com"
+  },
+  {
+   "name": "Bata Shoe Museum",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "batashoemuseum.ca"
+  },
+  {
+   "name": "Textile Museum of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "textilemuseum.ca"
+  },
+  {
+   "name": "Art Gallery of Hamilton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "artgalleryofhamilton.com"
+  },
+  {
+   "name": "Calgary Opera",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgaryopera.com"
+  },
+  {
+   "name": "Edmonton Opera",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmontonopera.com"
+  },
+  {
+   "name": "Museum of Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "museumofvancouver.ca"
+  },
+  {
+   "name": "Vancouver Opera",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vancouveropera.ca"
+  },
+  {
+   "name": "Ballet BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "balletbc.com"
+  },
+  {
+   "name": "Pacific Opera Victoria",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pacificopera.ca"
+  },
+  {
+   "name": "Art Gallery of Greater Victoria",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "aggv.ca"
+  }
+ ]
+}

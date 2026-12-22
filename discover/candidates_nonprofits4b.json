@@ -1,0 +1,551 @@
+{
+ "note": "Chat 3's fourth list of non-profit and charitable organizations (docs/NONPROFITS.md), started 2026-12-22. Run: only = list:nonprofits4b",
+ "candidates": [
+  {
+   "name": "Project SHARE",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "projectshare.ca"
+  },
+  {
+   "name": "Gateway Residential and Community Support Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "gatewayofniagara.ca"
+  },
+  {
+   "name": "Bethlehem Housing and Support Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bethlehemhousing.ca"
+  },
+  {
+   "name": "RAFT Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "theraft.ca"
+  },
+  {
+   "name": "YWCA Durham",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcadurham.org"
+  },
+  {
+   "name": "YWCA Peterborough Haliburton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcapeterborough.org"
+  },
+  {
+   "name": "YWCA Sudbury",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcasudbury.ca"
+  },
+  {
+   "name": "YWCA Muskoka",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcamuskoka.com"
+  },
+  {
+   "name": "YWCA Lethbridge and District",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ywcalethbridge.org"
+  },
+  {
+   "name": "YWCA Banff",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ywcabanff.ca"
+  },
+  {
+   "name": "YWCA Thompson",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ywcathompson.com"
+  },
+  {
+   "name": "YMCA of Cape Breton",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "ymcaofcapebreton.com"
+  },
+  {
+   "name": "YMCA of Exploits Valley",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "ymcaexploits.ca"
+  },
+  {
+   "name": "YMCA of Newfoundland and Labrador",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "ymcanl.com"
+  },
+  {
+   "name": "YMCA of Kingston",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kingston.ymca.ca"
+  },
+  {
+   "name": "YMCA of Central East Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcaofceo.ca"
+  },
+  {
+   "name": "YMCA of Brandon",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ymcabrandon.com"
+  },
+  {
+   "name": "YMCA of Regina",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "regina.ymca.ca"
+  },
+  {
+   "name": "YMCA of Medicine Hat",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "medicinehatymca.ca"
+  },
+  {
+   "name": "YMCA of Lethbridge",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "lethbridgeymca.ca"
+  },
+  {
+   "name": "Boys and Girls Clubs of Kawarthas",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bgckawarthas.com"
+  },
+  {
+   "name": "BGC South East",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bgcsoutheast.ca"
+  },
+  {
+   "name": "BGC Hamilton-Halton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bgchh.com"
+  },
+  {
+   "name": "BGC Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bgcniagara.ca"
+  },
+  {
+   "name": "BGC Dovercourt",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dovercourt.org"
+  },
+  {
+   "name": "BGC East Scarborough",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "esbgc.ca"
+  },
+  {
+   "name": "BGC St. Alban's",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bgcsac.com"
+  },
+  {
+   "name": "BGC South Coast BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bgcbc.ca"
+  },
+  {
+   "name": "BGC Central Vancouver Island",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bgccvi.com"
+  },
+  {
+   "name": "BGC Greater Victoria",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bgcvic.org"
+  },
+  {
+   "name": "BGC Wolf Creek",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bgcwolfcreek.com"
+  },
+  {
+   "name": "BGC Red Deer and District",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bgcreddeer.ca"
+  },
+  {
+   "name": "BGC Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "bgcwinnipeg.ca"
+  },
+  {
+   "name": "BGC Greater Halifax",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "bgcgh.ca"
+  },
+  {
+   "name": "BGC Moncton",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "bgcmoncton.com"
+  },
+  {
+   "name": "BGC Saint John",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "sjclub.ca"
+  },
+  {
+   "name": "Big Brothers Big Sisters of Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "toronto.bigbrothersbigsisters.ca"
+  },
+  {
+   "name": "Big Brothers of Greater Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bigbrothersvancouver.com"
+  },
+  {
+   "name": "Habitat for Humanity Halton-Mississauga-Dufferin",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitathm.ca"
+  },
+  {
+   "name": "Habitat for Humanity Greater Ottawa",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitatgo.com"
+  },
+  {
+   "name": "Habitat for Humanity Hamilton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitathamilton.ca"
+  },
+  {
+   "name": "Habitat for Humanity Heartland Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitat4home.ca"
+  },
+  {
+   "name": "Habitat for Humanity Waterloo Region",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitatwr.ca"
+  },
+  {
+   "name": "Habitat for Humanity Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitatniagara.ca"
+  },
+  {
+   "name": "Habitat for Humanity Southern Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "habitatsouthernab.ca"
+  },
+  {
+   "name": "Habitat for Humanity Greater Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "habitatgv.ca"
+  },
+  {
+   "name": "Habitat for Humanity Victoria",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "habitatvictoria.com"
+  },
+  {
+   "name": "Habitat for Humanity Saskatoon",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "habitatsaskatoon.ca"
+  },
+  {
+   "name": "Habitat for Humanity Regina",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "habitatregina.ca"
+  },
+  {
+   "name": "Habitat for Humanity Nova Scotia",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "habitatns.ca"
+  },
+  {
+   "name": "Habitat for Humanity New Brunswick",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "habitatnb.ca"
+  },
+  {
+   "name": "Deltassist Family and Community Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "deltassist.com"
+  },
+  {
+   "name": "Mission Possible",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "mission-possible.ca"
+  },
+  {
+   "name": "Vancouver Aboriginal Friendship Centre",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vafcs.org"
+  },
+  {
+   "name": "Vancouver Aboriginal Child and Family Services Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vacfss.com"
+  },
+  {
+   "name": "Pacific Association of First Nations Women",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pafnw.ca"
+  },
+  {
+   "name": "Elizabeth Fry Society Thompson Okanagan",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kamloopsefry.com"
+  },
+  {
+   "name": "Canadian Mental Health Association Vancouver-Fraser",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vancouver-fraser.cmha.bc.ca"
+  },
+  {
+   "name": "Canadian Mental Health Association Cowichan Valley",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "cowichanvalley.cmha.bc.ca"
+  },
+  {
+   "name": "Canadian Mental Health Association British Columbia",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "cmha.bc.ca"
+  },
+  {
+   "name": "Milieu Family Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "milieu.ca"
+  },
+  {
+   "name": "Kardel",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kardel.ca"
+  },
+  {
+   "name": "Threshold Housing Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "thresholdhousing.ca"
+  },
+  {
+   "name": "Broadmead Care",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "broadmeadcare.com"
+  },
+  {
+   "name": "John Howard Society of Victoria",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "johnhoward.victoria.bc.ca"
+  },
+  {
+   "name": "Island Crisis Care Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "iccare.ca"
+  },
+  {
+   "name": "Clements Centre Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "clementscentre.org"
+  },
+  {
+   "name": "Comox Valley Transition Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "cvts.ca"
+  },
+  {
+   "name": "Okanagan Boys and Girls Clubs",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "boysandgirlsclubs.ca"
+  },
+  {
+   "name": "ARC Programs",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "arcprograms.com"
+  },
+  {
+   "name": "Kamloops Immigrant Services",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kcris.ca"
+  },
+  {
+   "name": "Kamloops Aboriginal Friendship Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kafs.ca"
+  },
+  {
+   "name": "Penticton and District Community Resources Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "oneskycommunity.com"
+  },
+  {
+   "name": "Association Advocating for Women and Community",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "aawc.ca"
+  },
+  {
+   "name": "Prince George Native Friendship Centre",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pgnfc.com"
+  },
+  {
+   "name": "Northern Society for Domestic Peace",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "domesticpeace.ca"
+  },
+  {
+   "name": "Food Banks Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "foodbanksalberta.ca"
+  },
+  {
+   "name": "Trinity Place Foundation of Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "tpfa.ca"
+  },
+  {
+   "name": "HomeSpace Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "homespace.org"
+  },
+  {
+   "name": "George Spady Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "gspady.org"
+  },
+  {
+   "name": "Trellis Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "growwithtrellis.ca"
+  },
+  {
+   "name": "McMan Youth Family and Community Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "mcman.ca"
+  },
+  {
+   "name": "Accredited Supports to the Community",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "asccalgary.com"
+  },
+  {
+   "name": "Catholic Family Service Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "cfs-ab.org"
+  },
+  {
+   "name": "Rehoboth Christian Ministries",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "rehoboth.ab.ca"
+  },
+  {
+   "name": "Medicine Hat Women's Shelter Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "mhwss.ca"
+  },
+  {
+   "name": "Safe Haven Women's Shelter Taber",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "safehavenwomensshelter.com"
+  },
+  {
+   "name": "Wood Buffalo Wellness Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "wbws.ca"
+  },
+  {
+   "name": "Regina Humane Society",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "reginahumanesociety.ca"
+  },
+  {
+   "name": "Saskatoon SPCA",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "saskatoonspca.com"
+  },
+  {
+   "name": "Carmichael Outreach",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "carmichaeloutreach.ca"
+  }
+ ]
+}
