@@ -238,6 +238,25 @@ class FetchBudget(unittest.TestCase):
         self.assertEqual([r[2] for r in rows], ["success", "failure"])
         self.assertIn("out_of_time", rows[1][3])
 
+    def test_between_sites_too_the_one_that_waited_longest_goes_first(self):
+        order, now = [], [0.0]
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": i, "company": i, "url": f"https://{i}.ca/"} for i in ("recent", "older", "never")]}))
+            for i, day in (("recent", 22), ("older", 20)):
+                (Path(tmp) / "data/raw" / i).mkdir(parents=True)
+                (Path(tmp) / "data/raw" / i / "postings.json").write_text(json.dumps({"retrieved_at": f"2026-12-{day}T04:00:00Z"}))
+
+            def fake(s, out, delay):
+                order.append(s["id"])
+                now[0] += 2000                      # each takes 33 minutes: the hour is over before the third
+                return RunResult("ok", "fine")
+            with mock.patch.dict("os.environ", {"JF_PARALLEL": "1"}):
+                rows, _, _ = cli.fetch_enabled(Path(tmp), run=fake, say=lambda *a, **k: None, clock=lambda: now[0])
+        self.assertEqual(order, ["never", "older"])
+        self.assertEqual([r[0] for r in rows], ["recent", "older", "never"])       # the summary keeps its order
+        self.assertIn("out_of_time", rows[0][3])
+
     def test_within_a_lane_the_one_that_waited_longest_goes_first(self):
         order = []
         with tempfile.TemporaryDirectory() as tmp:

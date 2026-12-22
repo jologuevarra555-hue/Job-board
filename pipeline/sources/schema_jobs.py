@@ -177,6 +177,8 @@ def _salary(bs):
         txt = money(one)
     else:
         return None
+    if not re.search(r"\d", txt):        # Lightspeed: "TBD"
+        return None
     return " ".join(x for x in (txt, cur if cur and cur != "CAD" else "", per) if x)
 
 

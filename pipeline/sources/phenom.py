@@ -12,7 +12,12 @@ How it works, read-only, the same public pages a search engine reads:
    read once; a job with no location in a country listed in sources.json "countries" (default ["Canada"]) is left off
    the board and remembered in elsewhere.json with its sitemap time, so it is not read again until the site changes it.
    A job not yet read (max_pages_per_run) is not shown until its country is known.
-Never requested: apply, job cart, sign-in or search pages. robots.txt is honoured. No HTTP happens in the parse functions."""
+ * "search_url" (Michaels, Winners' owner TJX, Cisco, DHL, Skechers, ...: a few jobs in Canada among thousands abroad): the
+   site's own list with its Country filter, <search_url>?qcountry=Canada&size=100&from=0, 100, ..., is read in place of the
+   sitemap. The list carries its jobs in the same "phApp.ddo" block. Nearly every job of a filtered list names Canada: a page
+   where most do not means the site ignored the filter, and is not used. "job_number": "jobSeqNo" for a site whose
+   job addresses use its longer number (Cisco, Roche, DHL) in place of "jobId".
+Never requested: apply, job cart or sign-in pages. robots.txt is honoured. No HTTP happens in the parse functions."""
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -25,6 +30,7 @@ from . import edmonton_phenom, listed_jobs
 JOB_PATH = re.compile(r"^(?:/(?:[a-z]{2}|global|amer|apac|emea|corporate/global)/[a-z]{2})?/job/([A-Za-z0-9_-]+)(?:/([^/]*))?/?$")
 MAX_JOBS = 3000            # a sanity limit: more than this in the sitemap means something changed
 MAX_SITEMAPS = 20
+SEARCH_PAGE = 100
 
 
 class ParseError(Exception):
@@ -61,6 +67,49 @@ def parse_sitemap(xml_text: str):
     return ("index" if kind == "sitemapindex" else "jobs"), out
 
 
+def parse_search(html: str, base: str, number: str = "jobId", country: str = "Canada"):
+    """One page of the site's own filtered list: ([rows], how many jobs the whole list has). ParseError when the page is not
+    such a list, or when most jobs on it name another country (the site did not apply the filter). A few that do not name it
+    (Winners' list has some) are kept: their own pages decide."""
+    found = (edmonton_phenom._json_after(html, "phApp.ddo") or {}).get("eagerLoadRefineSearch")
+    jobs = (found.get("data") or {}).get("jobs") if isinstance(found, dict) else None
+    if not isinstance(jobs, list):
+        raise ParseError("the page carries no job list: the site may have changed")
+    names = [" | ".join(map(str, [j.get("country"), *(j.get("multi_location") or [])])) for j in jobs]
+    if sum(not re.search(rf"\b{re.escape(country)}\b", n, re.I) for n in names) * 2 > len(jobs):
+        raise ParseError(f"the list shows jobs outside {country}: the site did not apply its Country filter")
+    rows = []
+    for j in jobs:
+        jid, title = str(j.get(number) or "").strip(), " ".join(str(j.get("title") or "").split())
+        if jid and title:
+            slug = re.sub(r"\W+", "-", title).strip("-")
+            rows.append({"url": canonical(f"{base}/job/{jid}/{slug}"), "job_id": jid, "title": title,
+                         "location": " ".join(str(j.get("cityStateCountry") or "").split()) or None})
+    total = found.get("totalHits")
+    return rows, int(total) if str(total).isdigit() else None
+
+
+def read_search(source, get):
+    """(rows, whether the whole list was read, checksum of the first page). Raises when the first page cannot be used."""
+    base = source["search_url"].rsplit("/", 1)[0]
+    rows, total, sha, start = {}, None, None, 0
+    while start < int(source.get("max_jobs", MAX_JOBS)):
+        try:
+            got = get(f"{source['search_url']}?qcountry=Canada&size={SEARCH_PAGE}&from={start}", expect="html")
+            page, stated = parse_search(got.body.decode("utf-8", errors="replace"), base, source.get("job_number", "jobId"))
+        except (FetchError, ParseError):
+            if not rows:
+                raise
+            return list(rows.values()), False, sha
+        sha, total = sha or got.sha256, total if total is not None else stated
+        new = [r for r in page if r["url"] not in rows]
+        rows.update((r["url"], r) for r in new)
+        start += len(page)
+        if not new or total is None or start >= total:
+            break
+    return list(rows.values()), total is not None and len(rows) >= total * 0.95, sha       # Michaels: 2 of 128 stand there twice
+
+
 def job_countries(html: str) -> list:
     """Every country the job page names for the job (main location and all others), as written by the site."""
     ddo = edmonton_phenom._json_after(html, "phApp.ddo")
@@ -81,8 +130,28 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     from ..run import RunResult      # imported here to avoid a circular import
     wanted = source.get("countries") or ["Canada"]
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
-    first = source["sitemap_url"]
 
+    def read(row):
+        page = get(row["url"], expect="html")
+        html = page.body.decode("utf-8", errors="replace")
+        job = edmonton_phenom.parse_job_page(html)
+        countries = job_countries(html)
+        if not in_countries(countries, wanted):
+            raise listed_jobs.Elsewhere(countries)
+        return job
+
+    if source.get("search_url"):
+        try:
+            rows, complete, sha = read_search(source, get)
+        except (FetchError, ParseError) as e:
+            kind = "parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
+            return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+        if not rows:
+            return RunResult("no_postings_found", "The site's own list shows no jobs in Canada. Not treating that as 'all "
+                                                  "closed'. Saved postings were kept unchanged.")
+        return listed_jobs.save_in_countries(source, out_root, rows, read=read, wanted=wanted, listing_sha=sha, complete=complete,
+                                             limit=limit, parse_errors=(ParseError, edmonton_phenom.ParseError))
+    first = source["sitemap_url"]
     entries, todo, done, sha, complete = [], [first], set(), None, True
     while todo and len(done) < MAX_SITEMAPS:
         sm_url = todo.pop(0)
@@ -116,15 +185,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if len(unique) > int(source.get("max_jobs", MAX_JOBS)):
         return RunResult("parse_failed", f"The sitemap lists {len(unique)} jobs, more than the safety limit. Nothing "
                                          "was changed. Saved postings were kept unchanged.")
-
-    def read(row):
-        page = get(row["url"], expect="html")
-        html = page.body.decode("utf-8", errors="replace")
-        job = edmonton_phenom.parse_job_page(html)
-        countries = job_countries(html)
-        if not in_countries(countries, wanted):
-            raise listed_jobs.Elsewhere(countries)
-        return job
 
     return listed_jobs.save_in_countries(
         source, out_root, [{"url": u, "job_id": jid, "title": title, "title_from_address": True} for u, jid, title, _ in unique],

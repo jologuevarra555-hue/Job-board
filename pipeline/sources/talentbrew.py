@@ -53,6 +53,8 @@ def job_rows(pages, site: str) -> list:
                          "title_from_address": True})
     return rows
 
+KIND = re.compile(r"full|part|perman|regular|temp|contract|casual|term|season|intern|student|co-?op|relief|apprentice", re.I)
+
 
 def countries(html: str) -> list:
     found = []
@@ -105,6 +107,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             raise listed_jobs.Elsewhere(where)
         job.update(location=in_canada(html) or job["location"])
         job.pop("source_job_id", None)
+        if not KIND.search(job.get("employment_status") or ""):      # Cargill writes "Professional" or "Hourly" there
+            job["employment_status"] = None
         return job
 
     return listed_jobs.save_in_countries(source, out_root, rows, read=read, wanted=["Canada"], listing_sha=got.sha256, limit=limit,
