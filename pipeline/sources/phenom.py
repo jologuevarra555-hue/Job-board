@@ -3,7 +3,8 @@ Checked against the real pages on 2026-12-21. The City of Edmonton's Phenom site
 this one reuses its job-page parser.
 
 How it works, read-only, the same public pages a search engine reads:
- * the site's sitemap ("sitemap_url" in sources.json) lists every job page, /<country>/<lang>/job/<job number>/<title>,
+ * the site's sitemap ("sitemap_url" in sources.json) lists every job page, /<country>/<lang>/job/<job number>/<title>
+   (/global/en/job/... at Cisco, Winners' owner TJX and Roche),
    with a last-changed time. A sitemap index (sitemap1.xml, sitemap2.xml, ...) is followed, on the same site only.
  * each job page carries the job's data in a "phApp.ddo = {...}" block: title, description, location, country and every
    location of a multi-location job. edmonton_phenom.parse_job_page reads it.
@@ -21,7 +22,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..urls import canonical, same_site
 from . import edmonton_phenom, listed_jobs
 
-JOB_PATH = re.compile(r"^(?:/[a-z]{2}/[a-z]{2})?/job/([A-Za-z0-9_-]+)(?:/([^/]*))?/?$")
+JOB_PATH = re.compile(r"^(?:/(?:[a-z]{2}|global|amer|apac|emea|corporate/global)/[a-z]{2})?/job/([A-Za-z0-9_-]+)(?:/([^/]*))?/?$")
 MAX_JOBS = 3000            # a sanity limit: more than this in the sitemap means something changed
 MAX_SITEMAPS = 20
 

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 from .robots import Robots
@@ -81,6 +81,11 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
         return got
 
 
+def on_the_wire(url: str) -> str:
+    """The address as sent: accented letters in it are written as %C3%A9, the way browsers do (Circle K, Bird)."""
+    return url if url.isascii() else quote(url, safe="%/:=&?#+~!$,;'@()*[]")
+
+
 def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, ua) -> Fetched:
     for attempt in range(retries + 1):
         try:
@@ -88,7 +93,7 @@ def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, 
             if ua != UA:
                 headers.update({"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                                 "Accept-Language": "en-CA,en;q=0.9"})
-            req = Request(url, headers=headers)
+            req = Request(on_the_wire(url), headers=headers)
             with (opener.open(req, timeout=timeout) if opener else urlopen(req, timeout=timeout)) as r:
                 body = r.read(max_bytes + 1)
                 if len(body) > max_bytes:

@@ -8,7 +8,9 @@ which this reads directly, read-only, the same two requests the page makes:
  * one job: /hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?finder=ById;Id="<id>",siteNumber=<site>
    (description, responsibilities, qualifications, department, posting end date, job status).
 The site number (CX_1) is in sources.json ("site_number"); the job's own page is /hcmUI/CandidateExperience/en/sites/<site
-name>/job/<id>. Nothing is applied to and nothing is signed in to. No HTTP happens in the parse functions."""
+name>/job/<id>. "country": "CA" (optional, for an employer hiring worldwide: Hilton, Linamar) keeps only the jobs the list
+places in Canada, by their main place or another of their places; "max_jobs" is the longest list read (default 2000).
+Nothing is applied to and nothing is signed in to. No HTTP happens in the parse functions."""
 import json
 import re
 import time
@@ -64,10 +66,22 @@ def parse_list(body: bytes, job_url):
         jid = _s(r.get("Id"))
         if not jid or not _s(r.get("Title")):
             continue
-        rows.append({"url": job_url(jid), "job_id": jid, "title": _s(r.get("Title")),
+        places = [(_s(r.get("PrimaryLocationCountry")), _place(r.get("PrimaryLocation")))]
+        places += [(_s(x.get("CountryCode")), _place(x.get("Name"))) for x in r.get("secondaryLocations") or [] if isinstance(x, dict)]
+        rows.append({"url": job_url(jid), "job_id": jid, "title": _s(r.get("Title")), "places": places,
                      "location": _place(r.get("PrimaryLocation")), "posted_date": _s(r.get("PostedDate")),
                      "closing_date": (_s(r.get("PostingEndDate")) or "")[:10] or None})
     return rows, block.get("TotalJobsCount")
+
+
+def in_country(rows, country: str) -> list:
+    """The rows with a place in this country ("CA"); their location names those places only."""
+    out = []
+    for r in rows:
+        here = [name for code, name in r["places"] if code == country and name]
+        if here:
+            out.append(dict(r, location="; ".join(dict.fromkeys(here)), location_is_from_list=True))
+    return out
 
 
 def _flex(d, prompt):
@@ -136,7 +150,18 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("no_postings_found", "The CAMH job list answered with no jobs. Not treating that as 'all "
                                               "closed'. Saved postings were kept unchanged.")
 
+    if total and len(rows) < total * 0.95:
+        complete = False
+    if source.get("country"):
+        rows, everywhere = in_country(rows, source["country"]), len(rows)
+        if not rows:
+            return RunResult("no_postings_found", f"None of the {everywhere} jobs listed is in {source['country']}. Not treating "
+                                                  "that as 'all closed'. Saved postings were kept unchanged.")
+
     def read(row):
-        return parse_detail(get(detail_url(host, site, row["job_id"])).body)
+        job = parse_detail(get(detail_url(host, site, row["job_id"])).body)
+        if row.get("location_is_from_list"):
+            job["location"] = row["location"]      # the job's own page names its main place first, which may be abroad
+        return job
 
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

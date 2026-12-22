@@ -30,6 +30,10 @@ from . import avanti_plus, pinpoint   # noqa: E402
 
 ADAPTERS.update(avanti_plus=avanti_plus, pinpoint=pinpoint)
 
+from . import paradox_jobs, smartrecruiters, talentbrew   # noqa: E402
+
+ADAPTERS.update(paradox_jobs=paradox_jobs, smartrecruiters=smartrecruiters, talentbrew=talentbrew)
+
 from . import talcura   # noqa: E402
 
 ADAPTERS.update(talcura=talcura)
