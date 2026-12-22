@@ -1,5 +1,5 @@
 {
- "note": "Employers to look for (owner's request 2026-12-15: cities and towns across Canada, well-known organizations, universities). Only each employer's official website is used as the starting point. \"start\": pages on that official website to open first (its careers page).",
+ "note": "Employers to look for (owner's request 2026-12-15: cities and towns across Canada, well-known organizations, universities). Only each employer's official website is used as the starting point. \"start\": pages on that official website to open first (its careers page). From \"Pembina Pipeline\" on: chat 1's batch of 2026-12-22 (hospitals, colleges, Crown corporations, energy and engineering companies).",
  "candidates": [
   {
    "name": "City of Toronto",
@@ -1519,6 +1519,606 @@
     "https://www.unb.ca/hr/careers/index.html",
     "https://www.unb.ca/hr/careers/"
    ]
+  },
+  {
+   "name": "Pembina Pipeline",
+   "kind": "company",
+   "province": "AB",
+   "domain": "pembina.com"
+  },
+  {
+   "name": "Keyera",
+   "kind": "company",
+   "province": "AB",
+   "domain": "keyera.com"
+  },
+  {
+   "name": "Capital Power",
+   "kind": "company",
+   "province": "AB",
+   "domain": "capitalpower.com"
+  },
+  {
+   "name": "TransAlta",
+   "kind": "company",
+   "province": "AB",
+   "domain": "transalta.com"
+  },
+  {
+   "name": "AltaLink",
+   "kind": "company",
+   "province": "AB",
+   "domain": "altalink.ca"
+  },
+  {
+   "name": "Shell Canada",
+   "kind": "company",
+   "province": "AB",
+   "domain": "shell.ca"
+  },
+  {
+   "name": "Finning Canada",
+   "kind": "company",
+   "province": "AB",
+   "domain": "finning.com"
+  },
+  {
+   "name": "PCL Construction",
+   "kind": "company",
+   "province": "AB",
+   "domain": "pcl.com"
+  },
+  {
+   "name": "Stantec",
+   "kind": "company",
+   "province": "AB",
+   "domain": "stantec.com"
+  },
+  {
+   "name": "Ledcor",
+   "kind": "company",
+   "province": "BC",
+   "domain": "ledcor.com"
+  },
+  {
+   "name": "Tourmaline Oil",
+   "kind": "company",
+   "province": "AB",
+   "domain": "tourmalineoil.com"
+  },
+  {
+   "name": "Arc Resources",
+   "kind": "company",
+   "province": "AB",
+   "domain": "arcresources.com"
+  },
+  {
+   "name": "Gibson Energy",
+   "kind": "company",
+   "province": "AB",
+   "domain": "gibsonenergy.com"
+  },
+  {
+   "name": "Alberta Energy Regulator",
+   "kind": "public",
+   "province": "AB",
+   "domain": "aer.ca"
+  },
+  {
+   "name": "Alberta Innovates",
+   "kind": "public",
+   "province": "AB",
+   "domain": "albertainnovates.ca"
+  },
+  {
+   "name": "Agriculture Financial Services Corporation (AFSC)",
+   "kind": "public",
+   "province": "AB",
+   "domain": "afsc.ca"
+  },
+  {
+   "name": "Alberta Pensions Services",
+   "kind": "public",
+   "province": "AB",
+   "domain": "apsc.ca"
+  },
+  {
+   "name": "Alberta Securities Commission",
+   "kind": "public",
+   "province": "AB",
+   "domain": "asc.ca"
+  },
+  {
+   "name": "Edmonton International Airport",
+   "kind": "public",
+   "province": "AB",
+   "domain": "flyeia.com"
+  },
+  {
+   "name": "Calgary Airport Authority",
+   "kind": "public",
+   "province": "AB",
+   "domain": "yyc.com"
+  },
+  {
+   "name": "Explore Edmonton",
+   "kind": "public",
+   "province": "AB",
+   "domain": "exploreedmonton.com"
+  },
+  {
+   "name": "Edmonton Public Library",
+   "kind": "public",
+   "province": "AB",
+   "domain": "epl.ca"
+  },
+  {
+   "name": "Calgary Public Library",
+   "kind": "public",
+   "province": "AB",
+   "domain": "calgarylibrary.ca"
+  },
+  {
+   "name": "Calgary Catholic School District",
+   "kind": "education",
+   "province": "AB",
+   "domain": "cssd.ab.ca"
+  },
+  {
+   "name": "Elk Island Public Schools",
+   "kind": "education",
+   "province": "AB",
+   "domain": "eips.ca"
+  },
+  {
+   "name": "Rocky View Schools",
+   "kind": "education",
+   "province": "AB",
+   "domain": "rockyview.ab.ca"
+  },
+  {
+   "name": "Lakeland College",
+   "kind": "education",
+   "province": "AB",
+   "domain": "lakelandcollege.ca"
+  },
+  {
+   "name": "Lethbridge Polytechnic",
+   "kind": "education",
+   "province": "AB",
+   "domain": "lethpolytech.ca"
+  },
+  {
+   "name": "Northwestern Polytechnic",
+   "kind": "education",
+   "province": "AB",
+   "domain": "nwpolytech.ca"
+  },
+  {
+   "name": "Olds College",
+   "kind": "education",
+   "province": "AB",
+   "domain": "oldscollege.ca"
+  },
+  {
+   "name": "Good Samaritan Society",
+   "kind": "health",
+   "province": "AB",
+   "domain": "gss.org"
+  },
+  {
+   "name": "BC Ferries",
+   "kind": "public",
+   "province": "BC",
+   "domain": "bcferries.com"
+  },
+  {
+   "name": "ICBC",
+   "kind": "public",
+   "province": "BC",
+   "domain": "icbc.com"
+  },
+  {
+   "name": "WorkSafeBC",
+   "kind": "public",
+   "province": "BC",
+   "domain": "worksafebc.com"
+  },
+  {
+   "name": "TransLink",
+   "kind": "public",
+   "province": "BC",
+   "domain": "translink.ca"
+  },
+  {
+   "name": "BC Transit",
+   "kind": "public",
+   "province": "BC",
+   "domain": "bctransit.com"
+  },
+  {
+   "name": "BCLC",
+   "kind": "public",
+   "province": "BC",
+   "domain": "bclc.com"
+  },
+  {
+   "name": "Fraser Health",
+   "kind": "health",
+   "province": "BC",
+   "domain": "fraserhealth.ca"
+  },
+  {
+   "name": "Vancouver Coastal Health",
+   "kind": "health",
+   "province": "BC",
+   "domain": "vch.ca"
+  },
+  {
+   "name": "Providence Health Care",
+   "kind": "health",
+   "province": "BC",
+   "domain": "providencehealthcare.org"
+  },
+  {
+   "name": "Interior Health",
+   "kind": "health",
+   "province": "BC",
+   "domain": "interiorhealth.ca"
+  },
+  {
+   "name": "Island Health",
+   "kind": "health",
+   "province": "BC",
+   "domain": "islandhealth.ca"
+  },
+  {
+   "name": "Provincial Health Services Authority",
+   "kind": "health",
+   "province": "BC",
+   "domain": "phsa.ca"
+  },
+  {
+   "name": "BCIT",
+   "kind": "education",
+   "province": "BC",
+   "domain": "bcit.ca"
+  },
+  {
+   "name": "Langara College",
+   "kind": "education",
+   "province": "BC",
+   "domain": "langara.ca"
+  },
+  {
+   "name": "Kwantlen Polytechnic University",
+   "kind": "education",
+   "province": "BC",
+   "domain": "kpu.ca"
+  },
+  {
+   "name": "Vancouver Airport Authority",
+   "kind": "public",
+   "province": "BC",
+   "domain": "yvr.ca"
+  },
+  {
+   "name": "SaskTel",
+   "kind": "public",
+   "province": "SK",
+   "domain": "sasktel.com"
+  },
+  {
+   "name": "Saskatchewan Government Insurance (SGI)",
+   "kind": "public",
+   "province": "SK",
+   "domain": "sgi.sk.ca"
+  },
+  {
+   "name": "Saskatchewan Polytechnic",
+   "kind": "education",
+   "province": "SK",
+   "domain": "saskpolytech.ca"
+  },
+  {
+   "name": "Farm Credit Canada",
+   "kind": "public",
+   "province": "SK",
+   "domain": "fcc-fac.ca"
+  },
+  {
+   "name": "Federated Co-operatives",
+   "kind": "company",
+   "province": "SK",
+   "domain": "fcl.crs"
+  },
+  {
+   "name": "Cameco",
+   "kind": "company",
+   "province": "SK",
+   "domain": "cameco.com"
+  },
+  {
+   "name": "Manitoba Public Insurance",
+   "kind": "public",
+   "province": "MB",
+   "domain": "mpi.mb.ca"
+  },
+  {
+   "name": "Red River College Polytechnic",
+   "kind": "education",
+   "province": "MB",
+   "domain": "rrc.ca"
+  },
+  {
+   "name": "Shared Health Manitoba",
+   "kind": "health",
+   "province": "MB",
+   "domain": "sharedhealthmb.ca"
+  },
+  {
+   "name": "Metrolinx",
+   "kind": "public",
+   "province": "ON",
+   "domain": "metrolinx.com"
+  },
+  {
+   "name": "Toronto Transit Commission",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ttc.ca"
+  },
+  {
+   "name": "LCBO",
+   "kind": "public",
+   "province": "ON",
+   "domain": "lcbo.com"
+  },
+  {
+   "name": "OLG",
+   "kind": "public",
+   "province": "ON",
+   "domain": "olg.ca"
+  },
+  {
+   "name": "WSIB",
+   "kind": "public",
+   "province": "ON",
+   "domain": "wsib.ca"
+  },
+  {
+   "name": "IESO",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ieso.ca"
+  },
+  {
+   "name": "University Health Network",
+   "kind": "health",
+   "province": "ON",
+   "domain": "uhn.ca"
+  },
+  {
+   "name": "SickKids",
+   "kind": "health",
+   "province": "ON",
+   "domain": "sickkids.ca"
+  },
+  {
+   "name": "Sunnybrook Health Sciences Centre",
+   "kind": "health",
+   "province": "ON",
+   "domain": "sunnybrook.ca"
+  },
+  {
+   "name": "Unity Health Toronto",
+   "kind": "health",
+   "province": "ON",
+   "domain": "unityhealth.to"
+  },
+  {
+   "name": "Hamilton Health Sciences",
+   "kind": "health",
+   "province": "ON",
+   "domain": "hamiltonhealthsciences.ca"
+  },
+  {
+   "name": "The Ottawa Hospital",
+   "kind": "health",
+   "province": "ON",
+   "domain": "ottawahospital.on.ca"
+  },
+  {
+   "name": "London Health Sciences Centre",
+   "kind": "health",
+   "province": "ON",
+   "domain": "lhsc.on.ca"
+  },
+  {
+   "name": "Trillium Health Partners",
+   "kind": "health",
+   "province": "ON",
+   "domain": "thp.ca"
+  },
+  {
+   "name": "Seneca Polytechnic",
+   "kind": "education",
+   "province": "ON",
+   "domain": "senecapolytechnic.ca"
+  },
+  {
+   "name": "Humber Polytechnic",
+   "kind": "education",
+   "province": "ON",
+   "domain": "humber.ca"
+  },
+  {
+   "name": "George Brown Polytechnic",
+   "kind": "education",
+   "province": "ON",
+   "domain": "georgebrown.ca"
+  },
+  {
+   "name": "Sheridan College",
+   "kind": "education",
+   "province": "ON",
+   "domain": "sheridancollege.ca"
+  },
+  {
+   "name": "Algonquin College",
+   "kind": "education",
+   "province": "ON",
+   "domain": "algonquincollege.com"
+  },
+  {
+   "name": "Conestoga College",
+   "kind": "education",
+   "province": "ON",
+   "domain": "conestogac.on.ca"
+  },
+  {
+   "name": "Bank of Canada",
+   "kind": "public",
+   "province": "ON",
+   "domain": "bankofcanada.ca"
+  },
+  {
+   "name": "CMHC",
+   "kind": "public",
+   "province": "ON",
+   "domain": "cmhc-schl.gc.ca"
+  },
+  {
+   "name": "Export Development Canada",
+   "kind": "public",
+   "province": "ON",
+   "domain": "edc.ca"
+  },
+  {
+   "name": "BDC",
+   "kind": "public",
+   "province": "QC",
+   "domain": "bdc.ca"
+  },
+  {
+   "name": "VIA Rail Canada",
+   "kind": "public",
+   "province": "QC",
+   "domain": "viarail.ca"
+  },
+  {
+   "name": "NAV CANADA",
+   "kind": "public",
+   "province": "ON",
+   "domain": "navcanada.ca"
+  },
+  {
+   "name": "Canadian Blood Services",
+   "kind": "health",
+   "province": "ON",
+   "domain": "blood.ca"
+  },
+  {
+   "name": "Canada Mortgage Insurance (Sagen)",
+   "kind": "company",
+   "province": "ON",
+   "domain": "sagen.ca"
+  },
+  {
+   "name": "The Co-operators",
+   "kind": "company",
+   "province": "ON",
+   "domain": "cooperators.ca"
+  },
+  {
+   "name": "Definity",
+   "kind": "company",
+   "province": "ON",
+   "domain": "definity.com"
+  },
+  {
+   "name": "Wawanesa Insurance",
+   "kind": "company",
+   "province": "MB",
+   "domain": "wawanesa.com"
+  },
+  {
+   "name": "CGI",
+   "kind": "company",
+   "province": "QC",
+   "domain": "cgi.com"
+  },
+  {
+   "name": "WSP",
+   "kind": "company",
+   "province": "QC",
+   "domain": "wsp.com"
+  },
+  {
+   "name": "AtkinsRéalis",
+   "kind": "company",
+   "province": "QC",
+   "domain": "atkinsrealis.com"
+  },
+  {
+   "name": "Bombardier",
+   "kind": "company",
+   "province": "QC",
+   "domain": "bombardier.com"
+  },
+  {
+   "name": "CAE",
+   "kind": "company",
+   "province": "QC",
+   "domain": "cae.com"
+  },
+  {
+   "name": "Maple Leaf Foods",
+   "kind": "company",
+   "province": "ON",
+   "domain": "mapleleaffoods.com"
+  },
+  {
+   "name": "Porter Airlines",
+   "kind": "company",
+   "province": "ON",
+   "domain": "flyporter.com"
+  },
+  {
+   "name": "Nova Scotia Health",
+   "kind": "health",
+   "province": "NS",
+   "domain": "nshealth.ca"
+  },
+  {
+   "name": "Government of Nova Scotia",
+   "kind": "public",
+   "province": "NS",
+   "domain": "novascotia.ca"
+  },
+  {
+   "name": "Nova Scotia Community College",
+   "kind": "education",
+   "province": "NS",
+   "domain": "nscc.ca"
+  },
+  {
+   "name": "NB Power",
+   "kind": "public",
+   "province": "NB",
+   "domain": "nbpower.com"
+  },
+  {
+   "name": "Emera",
+   "kind": "company",
+   "province": "NS",
+   "domain": "emera.com"
+  },
+  {
+   "name": "Horizon Health Network",
+   "kind": "health",
+   "province": "NB",
+   "domain": "horizonnb.ca"
   }
  ]
 }

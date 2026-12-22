@@ -14,7 +14,11 @@ what is still open, so a new chat can pick up without the old conversation.
   McMaster), SuccessFactors (Regina, Canada Life, Laurier, Cambridge, Peterborough), Dayforce (Cochrane, Rocky View,
   Canmore, Morinville, Brandon, WestJet), BambooHR (Hamilton), Jobvite (EPCOR), Avature (National Bank), ADP (Markham,
   Moncton), Cornerstone (U of Saskatchewan), BrassRing (Halifax), plus RBC, Air Canada, Walmart Canada, Covenant Health.
+- **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
+  list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
+  `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
 - **Chat 1's area, still open:**
+  - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
   - iCIMS (Guelph, Thunder Bay, Region of Peel, Victoria): retried 2026-12-22, still no DNS answer from here or from
     Firecrawl (also careersen-thunderbay.icims.com), while guelph.ca still links there. Try again later; a reader is needed then.
     Victoria and Thunder Bay can come from Job Bank meanwhile (next point).
