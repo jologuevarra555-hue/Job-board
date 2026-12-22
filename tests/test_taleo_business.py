@@ -35,6 +35,8 @@ class TaleoBusiness(unittest.TestCase):
         self.assertEqual(rows[0]["url"], "https://phe.tbe.taleo.net/phe02/ats/careers/v2/viewRequisition?org=BANFFCENTRE&cws=39&rid=7544")
         self.assertTrue(nxt.startswith("https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?next&rowFrom=10"))
         self.assertTrue(tb.list_url({**banff, "url": "https://example.com/x"}).startswith(tb.BASE))
+        away = page.replace('href="/phe02/', 'href="https://tre.tbe.taleo.net/phe02/')
+        self.assertIsNone(tb.parse_list(away, tb.list_url(banff), banff)[1])      # a link to another server is not followed
 
     def test_job(self):
         j = tb.parse_job(JOB)

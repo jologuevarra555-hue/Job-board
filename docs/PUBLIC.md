@@ -24,5 +24,22 @@ the same job would then be on the board twice.
 - When GC Jobs only links to an agency's own site and that site is read too (Bank of Canada, CMHC), the board shows the job
   once, from the agency's own site (`without_copies` in `pipeline/board.py`, compared by the address of the job page).
 
-## State
+## State (2026-12-22)
+- **Looked up:** all 479 employers of both lists. 109 fit a reader the project already has and are in `sources.json`, right
+  after GC Jobs. 89 of them read correctly in a trial (`quick:<ids>`) and are on: Canadian Nuclear Laboratories, NRC, Marine
+  Atlantic, Canadian Forces Morale and Welfare Services, Saskatchewan Health Authority, WorkSafe-type boards, securities and
+  energy regulators, transit agencies, police services and about 50 towns and counties. Eleven of those had no job that day.
+- **Still off:** Winnipeg Regional Health Authority (its site lists all of Manitoba's health regions: the name shown must be
+  right first), York Regional Police, WCB Nova Scotia, Electrical Safety Authority, Toronto Public Library, Perth County,
+  Orillia (another page layout), BC Securities Commission, and Workday's slow server (PSP, Ontario Health, OSC, Hydro Ottawa).
+- **Not readable, their choice (do not work around it):** robots.txt or the site refuses automated reading: Québec, Yukon and
+  Nunavut governments, Surrey Police, Durham Police, Hamilton Police, Port of Vancouver, Trans Mountain, Sépaq, NSLC, ROM. A
+  robot check: Prince Edward Island, Port Hope, Côte Saint-Luc, Drummondville. A "noindex" tag: Amherstburg, Essex and Renfrew
+  (curos.ca), Bathurst (Collage). Ontario's robots.txt forbids its page of all jobs. UKG (15 towns such as Caledon, Muskoka,
+  Lambton, Lloydminster) and HRSmart (BC Public Service, Innisfil, Simcoe County) have no reader.
+- **Next:** readers for the governments of Manitoba, Newfoundland and Labrador, Northwest Territories and New Brunswick;
+  Saskatchewan's is on Oracle (`saskgov`); hiring systems several towns share (PrevueAPS, Workland, Scout Talent); then the 228
+  towns that list jobs on a page of their own (the `own_pages` reader).
+- **Left alone until the owner decides (chat 2 asked):** Penticton, Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc
+  County, Lévis, Gatineau, Terrebonne, Trois-Rivières, Olds, Drumheller, Taber, Edson.
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.
