@@ -6,36 +6,58 @@ hiring system or standard job data behind it. One reader for all of them; what d
 
  * "job_path": a pattern for the path of a job page's address. Only links on the careers page, to the same site, whose path
    matches are read; an application form ("/apply") never is.
- * "link_selector" (CSS): when job pages have no address of their own kind ("/finance-manager"): only these links are jobs.
  * "text_selector" (CSS): the part of the job page that holds the posting. Without it: the page's <main> or <article>.
  * "title_selector" (CSS, default "h1"): the job's title on its page. The links often say only "Learn more". A page
    without it: the page's <title>, up to the " | " before the organization's name.
  * "location_selector" (CSS): where the page shows the job's town, for an organization with work in several (PHS: Vancouver
    and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
+ * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
+ * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
+ * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
+Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
+text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
+"pdf_titles": "file" skips the headings, for a page whose headings are departments (Pembroke).
 A link to a page that is gone (HTTP 404) is left out: people could not open that job either.
 The day a job was posted is the page's own publication date, where it states one. The job's text gives the pay, closing date
 and hours where it states them (pipeline/extract.py). A page whose text is not found is reported, never guessed at.
 The fetching rules (robots.txt, waiting, what counts as closed) are html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
 import re
+import time
+from dataclasses import replace
 from datetime import date
+from html import escape
 from types import SimpleNamespace
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
+from ..fetch import fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..locations import resolve
 from ..urls import absolute, canonical, same_site
 from . import html_pages
+from .vpd_civilian import ExtractError, pdf_to_text
 
 NEVER = re.compile(r"/(?:apply|login|sign-?in)\b", re.I)
 # a line with only the pay (Collage)
 PAY_LINE = re.compile(r"^\$[\d,.]+ ?[-–] ?\$[\d,.]+(?: CAD)? per (?:year|hour)$", re.I | re.M)
 VAGUE = re.compile(r"(?:learn|read|find out) more|apply(?: now\b.*)?|(?:view|see)(?: (?:the|full|job))* ?(?:details|posting|job|description)?|"
                    r"more (?:info|information|details)|details", re.I)
+# the same for a PDF, which is often linked as "Posting" or "Detailed Job Description" under a heading with the job's title
+VAGUE_PDF = re.compile(r"(?:(?:view|see|read|download|full|detailed|complete|external|printable|the|this|for|please|click|to|job) )*"
+                       r"(?:posting|description|advertisement|ad|details|(?:more )?information|here|pdf|download)[.:]?|"
+                       r"(?:for more information, )?click here.*|(?:view|see) (?:job|the|full).*|en savoir plus|cliquant ici|\[?pdf\]?|(?:view|open|see|read|download)(?: more)?", re.I)
+JOB_DESCRIPTION = re.compile(r"\b(?:job|position) descriptions?\b|\bJDs?\b|\bdescriptions? de (?:poste|tâches)\b", re.I)
+GENERIC = re.compile(r".*\b(?:opportunit(?:y|ies)|postings?|positions|vacancies|careers|employment|location|status|deadline|closing|apply|"
+                     r"emplois|offres?)\b.*", re.I)
+NOT_A_POSTING = re.compile(r"\b(?:application(?: for employment)? form|application for|employment application|student application|request for applications|"
+                           r"polic(?:y|ies)$|policy and|(?:hiring|employment|accommodation|conduct) policy|collective agreement|cupe|"
+                           r"convention collective|organi[sz]ation(?:al)? chart|organigramme|(?:strategic|accessibility) plan|report|"
+                           r"consent form|disclosure form|privacy|rapport|politique|code of conduct|committee|working group)\b|"
+                           r"\bby-?law\b(?! (?:enf|off|serv|&|and))|^benefits(?: guide| summary| package)?$", re.I)
 MIN_TEXT = 200          # shorter than this is a menu or a notice, not a posting
 
 
@@ -65,29 +87,97 @@ def _place(text, shown=None):
     return None
 
 
+def _is_pdf(url) -> bool:
+    return urlsplit(url).path.lower().endswith(".pdf")
+
+
+def _heading_above(a):
+    """The job's title for a link that says only "Posting": the start of its own table row, or the nearest heading before it."""
+    row = a.find_parent("tr")
+    first = _text(row.find(["td", "th"])) if row else ""
+    if first and not VAGUE_PDF.fullmatch(first):
+        return first[:150]
+    above = a.find_previous(["h2", "h3", "h4", "h5", "h6", "strong", "b"])
+    return _text(above).strip(" :-–")[:150] if above else ""
+
+
+def _file_words(url) -> str:
+    """'/media/x/2026-42-posting_poc-firefighter-07Dec26.pdf' -> '2026 42 posting poc firefighter 07Dec26'."""
+    return " ".join(re.split(r"[-_\s]+", re.sub(r"(?i)\.pdf$", "", unquote(urlsplit(url).path.rstrip("/").split("/")[-1])))).strip()
+
+
+def _tidy(title) -> str:
+    """The job's title without what says that it is a file: "Job Posting - Planner II (PDF)" -> "Planner II"."""
+    title = re.sub(r"(?i)\s*[-–]\s*posting$|\s+closes \d.*$", "", title)
+    t = re.sub(r"(?i)\s*\((?:job posting, )?pdf\b[^)]*\)|\.pdf$|\s*[-–,(]*\s*opens in a new (?:tab|window)\)?", "", title)
+    t = re.sub(r"(?i)^(?:external )?(?:job|employment|career)? ?(?:posting|ad|advertisement|opportunity)\b(?: ad\b)?\s*[-–:]?\s*|"
+               r"\s*[-–:]?\s*\b(?:external )?job (?:posting|ad)(?: external)?$|\s+\d{1,2}[A-Z][a-z]{2}\d{2,4}(?: \d)?$", "", t).strip(" -–:")
+    return t or title
+
+
+def _file_title(url) -> str:
+    """The job's title out of a file's name: "2026-54-tft-planner-external-job-posting-july-2026.pdf" -> "Tft planner"."""
+    month = r"(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*"
+    name = re.sub(rf"(?i)^(?:(?:job )?posting |hr |jd )*(?:20\d\d \d{{1,3}}|\d{{1,3}} 20\d\d|20\d\d) |^jd |"
+                  rf"(?: external)?(?: job)? (?:posting|ad|advertisement|summary)(?: external)?(?: updated)?(?: {month} ?\d*)?(?: \d+)?$|"
+                  rf" {month} ?20\d\d(?: \d)?$| \d{{1,2}}{month}\d\d(?: \d)?$|(?: \d){{2,}}$", "", _file_words(url)).strip()
+    name = name or _file_words(url)
+    return name[:1].upper() + name[1:]
+
+
+def _pdf_titles(rows, headings) -> list:
+    """The PDFs that are postings, each with the best title: the link's text, else the heading above it, unless that heading
+    stands above several PDFs ("Current opportunities"), else the file's name. A job description beside its posting is left out."""
+    alone = [headings[r["url"]] for r in rows if not r["title"] and not JOB_DESCRIPTION.search(_file_words(r["url"]))]
+    out = []
+    for r in rows:
+        name, above = _file_words(r["url"]), headings[r["url"]]
+        described = bool(JOB_DESCRIPTION.search(name) or JOB_DESCRIPTION.search(r["said"]))
+        if not r["title"]:
+            r["title"] = above if above and alone.count(above) <= 1 and not GENERIC.fullmatch(above) else _file_title(r["url"])
+        r["title"] = _tidy(r["title"])
+        if not NOT_A_POSTING.search(r["title"]) and not NOT_A_POSTING.search(name):
+            out.append((r, described, above))
+    postings = {k for r, described, above in out if not described for k in (r["title"].lower(), above.lower())}
+    kept = [r for r, described, above in out if not described or not {r["title"].lower(), above.lower()} & postings]
+    return [{k: v for k, v in r.items() if k != "said"} for r in kept]
+
+
 def parse_listing(html: str, base_url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     path, skip = re.compile(source["job_path"]), re.compile(source.get("skip_titles") or r"(?!)", re.I)
-    rows = {}
-    for a in soup.select(source["link_selector"]) if source.get("link_selector") else soup.find_all("a", href=True):
-        if not a.get("href"):
-            continue
+    where_listed = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
+    if not where_listed:
+        raise ParseError("the part of the careers page with the jobs was not found: the site layout may have changed")
+    rows, headings = {}, {}
+    for a in (a for part in where_listed for a in part.find_all("a", href=True)):
         url = canonical(absolute(base_url, a["href"].strip()).partition("#")[0])
+        pdf = _is_pdf(url)
+        url = url.partition("?")[0] if pdf else url                  # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)
         if not url.startswith("https://") or not same_site(url, base_url) or where.query:
             continue
         if not path.search(where.path) or NEVER.search(where.path) or url == canonical(base_url):
             continue
+        said = _text(a)
+        if source.get("skip_rows") and (tr := a.find_parent("tr")) and re.search(source["skip_rows"], _text(tr), re.I):
+            continue
+        if pdf and not said and not a.find("img"):                   # a leftover of an older posting that nobody can see
+            continue
         row = rows.setdefault(url, {"url": url, "job_id": None, "title": "", "category": None, "employment_status": None,
                                     "department": None, "closing_text": None, "closing_date": None})
-        said = _text(a)
-        if said and not VAGUE.fullmatch(said) and len(said) > len(row["title"]):
+        if pdf:
+            row["said"] = f"{row.get('said', '')} {said}".strip()
+            headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a))
+        if said and not (VAGUE_PDF if pdf else VAGUE).fullmatch(said) and len(said) > len(row["title"]):
             row["title"] = said
     if not rows and len(_text(soup)) < 200:
         raise ParseError("the careers page has no text: the site may have changed")
     for r in rows.values():                      # a link that says only "Learn more": the address names the job
-        r["title"] = r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize()
-    return [r for r in rows.values() if not skip.search(r["title"])]
+        if r["url"] not in headings:
+            r["title"] = r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize()
+    pages = [r for r in rows.values() if r["url"] not in headings]
+    return [r for r in pages + _pdf_titles([r for r in rows.values() if r["url"] in headings], headings) if not skip.search(r["title"])]
 
 
 def _posted(html):
@@ -106,7 +196,8 @@ def _posted(html):
 
 def parse_job_page(html: str, url: str, source) -> dict:
     soup = BeautifulSoup(html, "html.parser")
-    title = _text(soup.select_one(source.get("title_selector") or "h1")) or re.split(r" [|–] ", _text(soup.title))[0]
+    title = _text(soup.select_one(source.get("title_selector") or "h1")) or \
+        re.split(rf" [|–] | - (?={re.escape(source.get('company') or '?')}$)", _text(soup.title))[0]
     place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
@@ -133,7 +224,49 @@ def parse_job_page(html: str, url: str, source) -> dict:
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
 
-def fetch_source(source, out_root, **kw):
-    site = SimpleNamespace(ParseError=ParseError, DROP_MISSING=True, parse_listing=lambda html, base: parse_listing(html, base, source),
-                           parse_job_page=lambda html, url: parse_job_page(html, url, source))
-    return html_pages.fetch_source(site, source, out_root, **kw)
+def _pdf_lines(got) -> str:
+    try:
+        text, _ = pdf_to_text(got.body)
+    except ExtractError as e:
+        raise ParseError(str(e)) from e
+    if not text:
+        raise ParseError("the PDF has no text (it may be a scan)")
+    return "".join(f"<p>{escape(line)}</p>" for line in text.splitlines())
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, delay=1.0, **kw):
+    titles = {}
+
+    def listing(html, base):
+        rows = parse_listing(html, base, source)
+        titles.update({r["url"]: r["title"] for r in rows})
+        return rows
+
+    def get(url, **options):
+        """A PDF becomes a plain page with the link's title and the PDF's text, so it is read like the others."""
+        if url not in titles:
+            return fetch_fn(url, **options)
+        if _is_pdf(url):
+            got = fetch_fn(url, expect="pdf")
+            return replace(got, body=f"<h1>{escape(titles[url])}</h1><main>{_pdf_lines(got)}</main>".encode("utf-8"))
+        got = fetch_fn(url, **options)
+        if not source.get("pdf_on_page"):
+            return got
+        soup = BeautifulSoup(got.body.decode("utf-8", errors="replace"), "html.parser")
+        part = (soup.select_one(source["text_selector"]) if source.get("text_selector") else None) or soup.find("main") or soup
+        links = [canonical(absolute(url, a["href"].strip())) for a in part.find_all("a", href=True)]
+        links = [u for u in links if _is_pdf(u) and same_site(u, url) and not NOT_A_POSTING.search(_file_words(u))]
+        links.sort(key=lambda u: bool(JOB_DESCRIPTION.search(_file_words(u))))         # the posting before the job description
+        if links and robots_fn(links[0]):
+            sleep(max(delay, float(source.get("crawl_delay", 0))))
+            try:
+                part.append(BeautifulSoup(_pdf_lines(fetch_fn(links[0], expect="pdf")), "html.parser"))
+            except ParseError:                       # a scan: what the page itself says is still read
+                pass
+        return replace(got, body=str(soup).encode("utf-8"))
+
+    def job(html, url):
+        plain = {k: v for k, v in source.items() if not k.endswith("_selector")} if _is_pdf(url) else source
+        return parse_job_page(html, url, plain)
+    site = SimpleNamespace(ParseError=ParseError, DROP_MISSING=True, parse_listing=listing, parse_job_page=job)
+    return html_pages.fetch_source(site, source, out_root, fetch_fn=get, robots_fn=robots_fn, sleep=sleep, delay=delay, **kw)

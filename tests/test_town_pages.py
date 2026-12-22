@@ -1,0 +1,135 @@
+"""Towns and counties that list jobs on their own website: postings as PDF files, and CivicPlus' Jobs.aspx (chat 5, 2026-12-22)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from pipeline.fetch import Fetched
+from pipeline.sources import civicplus, own_pages
+
+NOW = "2026-12-22T12:00:00+00:00"
+HOME = "https://www.town.ca/careers/"
+
+
+def pdf(*lines):
+    """A PDF with these lines of text."""
+    said = " ".join(f"({x}) Tj T*" for x in lines)
+    stream = f"BT /F1 12 Tf 14 TL 40 700 Td {said} ET"
+    parts = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+             "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+             f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, starts = "%PDF-1.4\n", []
+    for n, p in enumerate(parts, 1):
+        starts.append(len(out))
+        out += f"{n} 0 obj\n{p}\nendobj\n"
+    at = len(out)
+    out += "xref\n0 6\n0000000000 65535 f \n" + "".join(f"{s:010d} 00000 n \n" for s in starts)
+    return (out + f"trailer << /Size 6 /Root 1 0 R >>\nstartxref\n{at}\n%%EOF\n").encode("latin-1")
+
+
+class PdfPostings(unittest.TestCase):
+    SRC = {"id": "town", "company": "Town", "url": HOME, "job_path": r"^/media/.*\.pdf$"}
+
+    def titles(self, page, **more):
+        return [r["title"] for r in own_pages.parse_listing(f"<main>{page}</main>" + "<p>Town careers</p>" * 20, HOME, {**self.SRC, **more})]
+
+    def test_titles(self):
+        for page, expected in [
+                ('<a href="/media/a1/planner.pdf?sfvrsn=3a1e">Planner II (PDF)</a>', ["Planner II"]),
+                ('<a href="/media/a1/x.pdf">Job Posting – Custodian Worker</a>', ["Custodian Worker"]),
+                ('<h3>Deputy Clerk</h3><a href="/media/a1/dc.pdf">Full Job Description</a>', ["Deputy Clerk"]),
+                ('<table><tr><td>Lifeguard</td><td>Dec 30</td><td><a href="/media/b/l.pdf">View</a></td></tr></table>', ["Lifeguard"]),
+                # a heading over several files is the page's, not a job's: the files' names then
+                ('<h3>Public Works</h3><a href="/media/a1/2026-54-truck-driver-external-job-posting-july-2026.pdf">Posting</a>'
+                 '<a href="/media/a2/2026-55-mechanic-job-posting.pdf">Posting</a>', ["Truck driver", "Mechanic"]),
+                # the posting and its job description: one job
+                ('<h3>Mechanic</h3><a href="/media/a/mechanic-posting.pdf">Posting</a> <a href="/media/a/mechanic-job-description.pdf">'
+                 'Job Description</a>', ["Mechanic"]),
+                ('<a href="/media/a/e.pdf">Employment Application Form</a><a href="/media/a/cupe-agreement.pdf">CUPE Agreement</a>'
+                 '<a href="/media/a/p.pdf">Hiring Policy</a><a href="/media/a/b.pdf">By-law Officer</a>', ["By-law Officer"])]:
+            self.assertEqual(self.titles(page), expected)
+        page = '<h3>Fire Department</h3><a href="/media/a1/clerk-summer-student-summary.pdf">Posting</a>'
+        self.assertEqual(self.titles(page), ["Fire Department"])
+        self.assertEqual(self.titles(page, pdf_titles="file"), ["Clerk summer student"])
+
+    def test_links_that_are_left_out(self):
+        page = ('<a href="/media/a/clerk-2026.pdf"> </a><a href="/media/a/clerk-2027.pdf">Clerk</a><table>'
+                '<tr><td><a href="/media/a/a.pdf">Leadhand</a></td><td>Internal Posting - employees only</td><td>Open</td></tr>'
+                '<tr><td><a href="/media/a/b.pdf">Custodian</a></td><td>Internal/External Posting</td><td>Filled</td></tr>'
+                '<tr><td><a href="/media/a/c.pdf">Lifeguard</a></td><td>Internal/External Posting</td><td>Open Until Filled</td></tr></table>')
+        self.assertEqual(self.titles(page, skip_rows=r"\bInternal Posting\b|(?<!Until )Filled$"), ["Clerk", "Lifeguard"])
+
+    def test_a_job_page_that_only_links_to_a_pdf(self):
+        """Hay River's job page has the title, the day, and two PDFs: the posting and the job description."""
+        source = {"id": "town", "company": "Town", "url": HOME, "job_path": "^/opportunity/[a-z-]+$", "pdf_on_page": True}
+        pages = {HOME: '<main><a href="/opportunity/manager">Manager</a> We are hiring.</main>' + "<p>Town</p>" * 60,
+                 "https://www.town.ca/opportunity/manager": '<main><h1>Project Manager</h1><p><a href="/up/manager-jd.pdf">JD</a>'
+                                                            '<a href="/up/manager-ad.pdf">Ad</a></p></main>'}
+        asked = []
+
+        def fetch(url, **kw):
+            asked.append(url)
+            body = pages[url].encode() if url in pages else pdf(*["You will lead the building of the new water plant."] * 6)
+            return Fetched(url, url, 200, "text/html", body, "sha", NOW)
+        with tempfile.TemporaryDirectory() as tmp:
+            own_pages.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            job = json.loads((Path(tmp) / "raw" / "town" / "postings.json").read_text(encoding="utf-8"))["postings"][0]
+        self.assertEqual((job["title"], asked[-1]), ("Project Manager", "https://www.town.ca/up/manager-ad.pdf"))
+        self.assertIn("the new water plant", job["document_text"])
+
+    def test_title_without_the_towns_name(self):
+        page = "<title>Accounting Generalist - Region of Queens Municipality</title><main>" + "The Generalist supports us. " * 20 + "</main>"
+        job = own_pages.parse_job_page(page, HOME, {"company": "Region of Queens Municipality"})
+        self.assertEqual(job["title"], "Accounting Generalist")
+
+    def test_the_text_of_a_pdf(self):
+        text = ["The Town is hiring a Planner to review applications & plans.", "Salary: $40.10 - $45.20 per hour",
+                "Closing Date: January 15, 2027"] + ["You will meet residents and write reports for council."] * 4
+        listing = '<main><a href="/media/a1/planner.pdf?v=2">Planner II</a> <a href="/media/a1/scan.pdf">Clerk</a></main>' + "<p>Town</p>" * 60
+        asked = []
+
+        def fetch(url, **kw):
+            asked.append((url, kw.get("expect")))
+            body = pdf(*text) if "planner" in url else pdf("") if "scan" in url else listing.encode()
+            return Fetched(url, url, 200, "text/html", body, "sha", NOW)
+        with tempfile.TemporaryDirectory() as tmp:
+            own_pages.fetch_source(self.SRC, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            saved = json.loads((Path(tmp) / "raw" / "town" / "postings.json").read_text(encoding="utf-8"))["postings"]
+        self.assertIn(("https://www.town.ca/media/a1/planner.pdf", "pdf"), asked)
+        self.assertEqual([p["title"] for p in saved], ["Planner II", "Clerk"])
+        self.assertIn("review applications & plans", json.dumps(saved[0], ensure_ascii=False))
+        self.assertIn("the PDF has no text", json.dumps(saved[1]))              # a scan: listed by its title, its text not guessed at
+        self.assertEqual(saved[0]["structured"]["closing_date"], "2027-01-15")
+
+
+class CivicPlus(unittest.TestCase):
+    BASE = "https://www.rdcounty.ca/Jobs.aspx"
+
+    @staticmethod
+    def job(name, title, days, where="jobTitle"):
+        link = f"/Jobs.aspx?UniqueId=98&amp;From=All&amp;CommunityJobs=False&amp;JobID={name}"
+        return (f'<div class="job"><h3><a href="{link}" id="{where}_{name[-3:]}">{title}</a></h3><span style="display:none;">12/7/2026 12:00:00 AM</span>'
+                f'<span>Posted {days}</span><p>The start of the text... <a href="{link}">Full Description<span class="visuallyhidden"> for {title}</span></a></p></div>')
+
+    def page(self, *parts):
+        return f'<body><div id="divJobContentListingDetails"><div class="detailPanel">{"".join(parts)}</div></div></body>'
+
+    def test_list(self):
+        clerk = ("Tax-Clerk-264", "Tax Clerk", "December 7, 2026 |  Closes December 23, 2026 12:01 AM")
+        page = self.page('<div class="featured"><h2>Featured Job Opportunities</h2>', self.job(*clerk, "jobTitleFeatured"), "</div>",
+                         '<div class="listing"><h2>Board Opportunities</h2>', self.job("PAC-259", "Advisory", "November 27, 2026 2:00 PM"), "</div>",
+                         '<div class="listing"><h2>Career Opportunities</h2>', self.job(*clerk),
+                         self.job("Volunteer-Firefighter-099", "Volunteer Firefighter", "May 1, 2026 |  Open Until Filled"),
+                         self.job("Mechanic-250", "Mechanic", "September 3, 2026 11:00 AM |  Open Until Filled"), "</div>")
+        rows = civicplus.parse_listing(page, self.BASE)
+        self.assertEqual([(r["title"], r["url"], r["posted_date"], r["closing_date"]) for r in rows], [
+            ("Tax Clerk", "https://www.rdcounty.ca/Jobs.aspx?JobID=Tax-Clerk-264", "2026-12-07", "2026-12-23"),
+            ("Mechanic", "https://www.rdcounty.ca/Jobs.aspx?JobID=Mechanic-250", "2026-09-03", None)])
+        self.assertEqual(rows[0]["text"], "The start of the text...")
+        self.assertEqual(civicplus.parse_listing(self.page(), self.BASE), [])          # Bighorn had no open job
+        with self.assertRaises(civicplus.ParseError):
+            civicplus.parse_listing("<body><p>Page not found</p></body>", self.BASE)
+
+
+if __name__ == "__main__":
+    unittest.main()

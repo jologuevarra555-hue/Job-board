@@ -1,11 +1,16 @@
 """URL helpers. The canonical URL is the identity of a posting when the source has no job ID."""
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit, urlunsplit
 
 TRACKING_KEYS = {"fbclid", "gclid", "ref", "source"}
 
 
 def absolute(base: str, href: str) -> str:
     return urljoin(base, href.strip())
+
+
+def ascii_url(url: str) -> str:
+    """'…/caissière/job/1' -> '…/caissi%C3%A8re/job/1': the form in which an address can be asked for. No other change."""
+    return url if url.isascii() else "".join(c if c.isascii() else quote(c) for c in url)
 
 
 def canonical(url: str) -> str:
