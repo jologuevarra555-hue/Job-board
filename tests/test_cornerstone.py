@@ -76,6 +76,24 @@ class Cornerstone(unittest.TestCase):
         self.assertEqual(r.status, "blocked_by_robots")
         self.assertEqual(v.asked, [])
 
+    def test_only_the_jobs_in_canada(self):                       # CN also hires in the US
+        class Rail(FakeVisit):
+            def html(self, url, **kw):
+                page = super().html(url, **kw)
+                return page.replace("Saskatoon, SK, Canada", "Homewood, IL, United States") if "/2?" in url else page
+        v = Rail()
+
+        @contextmanager
+        def opener():
+            yield v
+        with tempfile.TemporaryDirectory() as tmp:
+            for _ in range(2):
+                v.asked.clear()
+                r = cs.fetch_source(dict(SRC, canada_only=True), tmp, robots_fn=lambda u: True, sleep=lambda s: None, visit=opener)
+        self.assertEqual([(p["source_job_id"], p["structured"]["location"]) for p in r.postings], [("1", "Saskatoon, SK")])
+        self.assertIn("1 could not be read and are not shown yet", r.message)
+        self.assertEqual([u.split("/")[-1] for kind, u, _ in v.asked if kind == "job"], ["3?c=usask"])   # not 1, not 2
+
 
 if __name__ == "__main__":
     unittest.main()

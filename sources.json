@@ -593,7 +593,7 @@
     },
     {
       "id": "hydroquebec",
-      "company": "Hydro-Qu\u00e9bec",
+      "company": "Hydro-Québec",
       "adapter": "sf_rmk",
       "url": "https://emploi.hydroquebec.com",
       "official_domain": "hydroquebec.com",
@@ -2146,6 +2146,71 @@
       "official_domain": "nutrien.com",
       "found_on": "https://jobs.nutrien.com/",
       "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "okotoks",
+      "company": "Town of Okotoks",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:Town of )?Okotoks",
+      "official_domain": "okotoks.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": true,
+      "default_location": "Okotoks, AB",
+      "lane": "abmunis",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stalbert",
+      "company": "City of St. Albert",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:City of )?St\\.? Albert",
+      "official_domain": "stalbert.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": true,
+      "default_location": "St. Albert, AB",
+      "lane": "abmunis",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cn",
+      "company": "CN (Canadian National Railway)",
+      "adapter": "cornerstone",
+      "url": "https://cn360.csod.com/ux/ats/careersite/1/home?c=cn360&lang=en-US",
+      "canada_only": true,
+      "official_domain": "cn.ca",
+      "also_official": [
+        "cn360.csod.com"
+      ],
+      "also_official_note": "CN's own job site on Cornerstone (its postings are numbered there; checked 2026-12-22).",
+      "found_on": "https://cn360.csod.com/ux/ats/careersite/1/home?c=cn360&lang=en-US",
+      "enabled": false,
+      "max_pages_per_run": 40,
+      "refresh_hours": 168
+    },
+    {
+      "id": "torontopolice",
+      "company": "Toronto Police Service",
+      "adapter": "peoplesoft_cg",
+      "url": "https://careers.tps.ca/psc/ERCRT92/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1000",
+      "host": "careers.tps.ca",
+      "site": "ERCRT92",
+      "node": "HRMS",
+      "site_id": "1000",
+      "official_domain": "tps.ca",
+      "found_on": "https://careers.tps.ca/psc/ERCRT92/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1000",
+      "enabled": false,
+      "default_location": "Toronto, ON",
       "refresh_hours": 168
     }
   ]

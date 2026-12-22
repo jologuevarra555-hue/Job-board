@@ -9,7 +9,8 @@ browser (pipeline/browser.py) for one visit:
    Canada"), "ReqId", "postingDates" ("Posted on: 12/21/2026") and the posting text in .p-view-jobdetailsad
    .p-htmlviewer.
 Nothing is typed, submitted or signed in to (some union postings are visible only after signing in: those are not on
-the public list and are not read). robots.txt is honoured, including its Crawl-delay (10 seconds at usask.csod.com).
+the public list and are not read). "canada_only": true keeps only the jobs whose page names a place in Canada (CN also
+hires in the US; see listed_jobs.save_in_countries). robots.txt is honoured, including its Crawl-delay (10 seconds at usask.csod.com).
 No HTTP happens in the parse functions."""
 import re
 import time
@@ -23,7 +24,7 @@ from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
 from .peoplesoft_cg import us_date
-from .sf_rmk import CLOSING, parse_date
+from .sf_rmk import CLOSING, canadian_places, parse_date
 
 ROW_LINK = 'a[href*="/requisition/"]'
 NEXT_BUTTON = "button.page-nav-caret.next"
@@ -104,10 +105,19 @@ def fetch_source(source, out_root, *, fetch_fn=None, robots_fn=default_robots, s
                 if not robots_fn(row["url"]):
                     raise FetchError(f"{row['url']}: blocked by robots.txt")
                 sleep(wait)
-                return parse_job(v.html(row["url"], wait_for='[data-tag="ReqTitle"]'), row["job_id"])
+                job = parse_job(v.html(row["url"], wait_for='[data-tag="ReqTitle"]'), row["job_id"])
+                if source.get("canada_only"):
+                    place = job.get("location")
+                    job["location"] = canadian_places(place)
+                    if not job["location"]:
+                        raise listed_jobs.Elsewhere([place])
+                return job
 
             # The list has no stated total; a list that stopped early would look shorter, and listed_jobs.save
             # does not trust a list that suddenly halves.
+            if source.get("canada_only"):
+                return listed_jobs.save_in_countries(source, out_root, rows, read=read, wanted=["Canada"],
+                                                     complete=True, limit=limit)
             return listed_jobs.save(source, out_root, rows, read=read, complete=True, limit=limit,
                                     parse_errors=(ParseError,))
     except FetchError as e:

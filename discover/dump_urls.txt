@@ -1,10 +1,8 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://www.abmunis.ca/jobs?page=1
-https://www.themuse.com/jobs/cn/train-conductor-d96bcd
-https://www.jobs.ca/robots.txt
-https://rimq.qc.ca/emplois/municipal/employeur/7686/0/ville-de-longueuil.html => /offre/emplois/
-https://www.abmunis.ca/jobs?page=2
-https://www.jobs.ca/job/9492ce19-6f7d-4845-ab04-e0f10b8eff1e
-https://municipalinfonet.com/jobs/municipal => /job/opportunity/municipal/\d
-https://www.abmunis.ca/jobs?page=3
-https://www.abmunis.ca/jobs?page=4
+https://cn360.csod.com/robots.txt
+https://careers.cn.ca/robots.txt
+https://careers.tps.ca/robots.txt
+https://careers.cn.ca/sitemap.xml
+https://careers.tps.ca/psc/ERCRT92/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1000
+https://rimq.qc.ca/emplois/
+https://municipalinfonet.com/jobs/opportunity/municipal/employers/list/1/p/1

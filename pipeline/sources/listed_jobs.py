@@ -217,8 +217,10 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
     elsewhere.update(found)
     write_json_atomic(elsewhere_file, elsewhere)
     saved = read_json(out_file, default=None) or {}
-    keep = [p for p in saved.get("postings", [])
-            if p["canonical_url"] not in elsewhere and (p.get("document_text") or p.get("document_fetched_at"))]
+    here = [p for p in saved.get("postings", []) if p["canonical_url"] not in elsewhere]
+    keep = [p for p in here if p.get("document_text") or p.get("document_fetched_at")]
+    # their country is not known yet: not shown, tried again next run, and named so that a layout change is noticed
+    unread = [p for p in here if p not in keep]
     saved["postings"] = keep
     # the next run's list is without the jobs just found abroad: that must not look like "half the list is gone"
     saved["listing_count"] = max(0, (saved.get("listing_count") or 0) - len(found))
@@ -226,6 +228,9 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
     result.postings = keep
     result.message += (f" {len(elsewhere)} jobs outside {', '.join(wanted)} left off ({len(found)} found this run, "
                        f"counted as failed above). Shown: {len(keep)}.")
+    if unread:
+        result.message += (f" {len(unread)} could not be read and are not shown yet, such as {unread[0]['canonical_url']}: "
+                           f"{unread[0].get('retrieval_error')}.")
     return result
 
 

@@ -227,6 +227,9 @@ def trial(ids) -> int:
             print(f"TRIAL   {len(withtext)}/{len(posts)} with full text"
                   + (f"; sample: {withtext[0].get('title')!r}, {len(withtext[0]['document_text'])} characters" if withtext else ""),
                   file=sys.stderr)
+            for p in withtext[:8]:
+                st = p.get("structured") or {}
+                print(f"TRIAL     {p.get('title')} | {st.get('location')} | closes {st.get('closing_date')}", file=sys.stderr)
     return 0
 
 

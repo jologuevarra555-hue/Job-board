@@ -63,7 +63,9 @@ class CanadaOnly(unittest.TestCase):
 
     def test_a_page_without_a_place_is_a_problem_not_a_job_abroad(self):
         self.pages[SASKATOON] = PAGES[SASKATOON].replace("Location:", "")
-        self.assertEqual(self.run_once().postings, [])
+        r = self.run_once()
+        self.assertEqual(r.postings, [])
+        self.assertIn(f"1 could not be read and are not shown yet, such as {SASKATOON}: the job page does not say", r.message)
         self.pages = dict(PAGES)
         self.assertEqual(len(self.run_once().postings), 1)            # tried again on the next run
 
