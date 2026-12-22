@@ -132,6 +132,10 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
     for name, members in lanes.items():
         if len(members) > 1:
             lanes[name] = sorted(members, key=lambda s: last_read(root, s))
+    # The same between lanes: with more employers than one run can read (500 on 2026-12-22), the ones at the end of
+    # sources.json would otherwise be left out of every run.
+    waited = {name: min(last_read(root, s) for s in members) for name, members in lanes.items()}
+    turns = sorted(lanes, key=waited.get)
     # A time budget for the whole fetch, so Collect jobs always has time left to save what was read (a run cancelled by
     # its time limit saves nothing). A source not started in time keeps its saved jobs and is read on the next run.
     budget, started = float(os.environ.get("JF_FETCH_BUDGET", str(60 * 60))), clock()
@@ -148,9 +152,9 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
         finally:
             deadline.reset(token)
 
-    with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "6")))) as pool:
+    with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "10")))) as pool:
         done = {}
-        for part in pool.map(lambda ss: [(x["id"], one_in_time(x)) for x in ss], lanes.values()):
+        for part in pool.map(lambda ss: [(x["id"], one_in_time(x)) for x in ss], [lanes[n] for n in turns]):
             done.update(part)
     rows = [done[s["id"]] for s in sources]
     for _, _, outcome, _ in rows:

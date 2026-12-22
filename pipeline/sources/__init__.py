@@ -30,6 +30,10 @@ from . import avanti_plus, one_page, pdf_list, pinpoint   # noqa: E402
 
 ADAPTERS.update(avanti_plus=avanti_plus, one_page=one_page, pdf_list=pdf_list, pinpoint=pinpoint)
 
+from . import ashby_pages, cadient_jobs   # noqa: E402
+
+ADAPTERS.update(ashby_pages=ashby_pages, cadient_jobs=cadient_jobs)
+
 from . import paradox_jobs, smartrecruiters, talentbrew   # noqa: E402
 
 ADAPTERS.update(paradox_jobs=paradox_jobs, smartrecruiters=smartrecruiters, talentbrew=talentbrew)

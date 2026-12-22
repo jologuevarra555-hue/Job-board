@@ -1,30 +1,18 @@
 # Sample pages for chat 4 (private organizations). Read with Find job sites, only = dump:dump_private
 # Already read, 2026-12-22: Amazon, Apple, Puma (run 50980842017); Nike, McDonald's (50982289193); IKEA, Ford, L'Oreal, Sanofi,
 # Cargill, Rexall, GFL, Hilton, Geotab, MNP, Tim Hortons, the Phenom robots.txt files (51056007897); Costco, Lululemon, Sobeys,
-# Shopify, SmartRecruiters, Ashby and others (51057873896); their job pages and the Phenom "Canada" lists (51060044231).
-https://careers.michaels.com/us/en/search-results?from=10&s=1&qcountry=Canada
-https://careers.michaels.com/us/en/search-results?qcountry=Canada&from=10
-https://careers.michaels.com/us/en/search-results?qcountry=Canada&size=200
-https://careers.michaels.com/us/en/search-results?keywords=&location=Canada&from=10&s=1
-https://careers.michaels.com/us/en/search-results?qcountry=Canada&qstate=Ontario
-https://careers.michaels.com/us/en/c/canada-jobs
-https://careers.michaels.com/ca/en/search-results
-https://careers.michaels.com/ca/fr/search-results
-https://cta.cadienttalent.com/robots.txt
-https://cta.cadienttalent.com/index.jsp?seq=allOpenJobs&applicationName=CostcoCanadaNonReqExtCanada&locale=en_US&allOpenJobs=true
-https://cta.cadienttalent.com/index.jsp?seq=nowHiringJobs&applicationName=CostcoCanadaNonReqExtCanada&locale=en_US&nowHiringJobs=true
-https://cta.cadienttalent.com/index.jsp?seq=allLocations&applicationName=CostcoCanadaNonReqExtCanada&locale=en_US&showAllLocations=true&EVENT=com.deploy.application.hourly.plugin.LocationSearch.doSearch
-https://cta.cadienttalent.com/index.jsp?POSTING_ID=55661474606&locale=en_US&SOURCEINFO=JobFamilies.Warehouse&SEQ=positionDetails&applicationName=CostcoCanadaNonReqExtCanada
-https://cta.cadienttalent.com/index.jsp?LOCATION_ID=74412042896&locale=en_US&applicationName=CostcoCanadaNonReqExtCanada&SEQ=locationDetails
-https://jobs.ea.com/en_US/careers/SearchJobs/?jobRecordsPerPage=20&jobOffset=20
-https://jobs.adidas-group.com/search/?q=&locationsearch=Canada&sortColumn=referencedate&sortDirection=desc&startrow=0
-https://careers.lululemon.com/en_US/careers/SearchJobs/?1173=15150&jobRecordsPerPage=10&jobOffset=10
-https://jobs.lever.co/robots.txt
-https://careers.tevacanada.com/
-https://www.atco.com/en-ca/about-us/careers.html
-https://careers.atco.com/
-https://www.cpkcr.com/en/careers
-https://www.sobeyscareers.com/
+# Shopify, SmartRecruiters, Ashby and others (51057873896); their job pages and the Phenom "Canada" lists (51060044231);
+# Costco's positions, the Michaels list's pages, ATCO (51060652837); Sobeys' scripts, H&M, Accor, Lightspeed, D2L (51062762950).
 https://jobs.sobeyscareers.com/
-https://kpmg.com/ca/en/home/careers.html
-https://www.homehardware.ca/en/careers
+POST https://jobs.sobeyscareers.com/wp-admin/admin-ajax.php action=Sobeys_Search_Filter&nonce={nonce}&current=1&keyword=&category=&location=&language=en&page_slug=homepage&postperpage=100
+POST https://jobs.sobeyscareers.com/wp-admin/admin-ajax.php action=Sobeys_Search_Filter&nonce={nonce}&current=2&keyword=&category=&location=&language=en&page_slug=homepage&postperpage=10
+https://careers.atco.com/robots.txt
+https://careers.atco.com/global/en/search-results
+https://careers.atco.com/global/en/sitemap.xml
+https://careers.atco.com/global/en/sitemap_index.xml
+https://careers.accor.com/vacanciessitemap.xml
+https://careers.hootsuite.com/
+https://careers.hootsuite.com/sitemap.xml
+https://career.hm.com/app/mu-plugins/hmcareer/build/job-search.js
+https://www.homehardware.ca/robots.txt
+https://www.homehardware.ca/en/corporate-careers-listing

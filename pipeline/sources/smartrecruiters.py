@@ -1,113 +1,90 @@
-"""SmartRecruiters careers sites (careers.smartrecruiters.com/<company>): Aecon, Indigo, Reitmans, Sodexo Canada, Videotron.
+"""SmartRecruiters careers sites, read from their public pages: Aecon, Indigo, Reitmans, Sodexo Canada, Videotron. Checked
+against the real pages of Aecon and Sodexo on 2026-12-22 (tests/fixtures/smartrecruiters_*.html).
 
-SmartRecruiters gives every employer's public job ads as data, made for showing them on other sites, which this reads:
- * the job list, 100 at a time: https://api.smartrecruiters.com/v1/companies/<company>/postings?limit=100&offset=<n>&country=ca
-   -> {"totalFound": 57, "content": [{"id", "name", "refNumber", "releasedDate", "location": {"city", "region", "country"},
-       "department": {"label"}, "typeOfEmployment": {"label"}, ...}]}
- * one job: https://api.smartrecruiters.com/v1/companies/<company>/postings/<id>
-   -> the same, plus "jobAd": {"sections": {"jobDescription": {"title", "text" (HTML)}, "qualifications": ...}},
-      "postingUrl" (the job's own page) and "applyUrl".
-sources.json gives "board" (the company's name in the address) and, for an employer that also hires abroad, nothing more:
-only jobs in Canada are asked for ("country": "ca" is the default). A job posted in English and in French is shown once when
-both carry the same reference number ("french_copies": true). SmartRecruiters states no closing date; one written in the
-posting is read. robots.txt is honoured. No HTTP happens in the parse functions."""
-import json
+SmartRecruiters' data address (api.smartrecruiters.com) does not allow robots in its robots.txt, so it is not used. The public
+pages have no such rule (careers. sends /robots.txt to jobs.smartrecruiters.com, which has none):
+ * the job list: https://careers.smartrecruiters.com/<company>, jobs in groups by place ("Aurora, Canada", "5 jobs"), and its
+   further pages /<company>/api/groups?page=1, 2, ... ("data-groups-pages" says how many there are);
+ * one job: https://jobs.smartrecruiters.com/<company>/<number>-<title>, with schema.org fields written in the page.
+Groups of another country are left out; a job whose group names no country is opened, and its own country decides.
+"board" in sources.json is the company's name in the address. A job in English and in French with the same reference number
+is shown once ("french_copies": true). robots.txt is honoured. No HTTP happens in the parse functions."""
 import re
 import time
 from urllib.parse import quote
 
+from bs4 import BeautifulSoup
+
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from . import listed_jobs
+from .listed_jobs import ParseError
 from .sf_rmk import CLOSING, parse_date
 
-API = "https://api.smartrecruiters.com/v1/companies"
-PAGE = 100
-MAX_JOBS = 3000
-SECTIONS = ("companyDescription", "jobDescription", "qualifications", "additionalInformation")
+CAREERS = "https://careers.smartrecruiters.com"
+MAX_PAGES = 150
+JOB = re.compile(r"^https://jobs\.smartrecruiters\.com/([^/?#]+)/(\d+)(?:-[^/?#]*)?$")
 FRENCH = re.compile(r"\b(?:nous|vous|votre|notre|emploi|poste|équipe|avec|dans|pour|des|les)\b", re.I)
 
 
-class ParseError(Exception):
-    pass
-
-
 def _s(v):
-    v = " ".join(str(v).split()) if v not in (None, "") else ""
-    return v or None
+    return " ".join(str(v).split()) or None if v not in (None, "") else None
 
 
-def _label(v):
-    return _s(v.get("label")) if isinstance(v, dict) else None
+def parse_groups(html: str, company: str) -> tuple:
+    """(rows, how many jobs the groups say they hold, how many pages of groups there are or None)"""
+    soup = BeautifulSoup(html, "html.parser")
+    more = soup.select_one("[data-groups-pages]")
+    rows, stated = [], 0
+    for group in soup.select("section[data-qty]"):
+        head = _s(group.select_one("h3").get_text(" ")) if group.select_one("h3") else None
+        stated += int(group["data-qty"]) if str(group["data-qty"]).isdigit() else 0
+        for a in group.select("a[href]"):
+            m = JOB.match(a["href"].strip())
+            if not m or m.group(1).lower() != company.lower():
+                continue
+            title, kind = a.select_one("h4"), a.select_one(".job-desc")
+            ref = re.search(r" - (REF\w+)\s*$", a.get("aria-label") or "")
+            rows.append({"url": f"https://jobs.smartrecruiters.com/{m.group(1)}/{m.group(2)}", "posting_url": a["href"].strip(),
+                         "job_id": m.group(2), "title": _s(title.get_text(" ")) if title else None, "group": head,
+                         "employment_status": _s(kind.get_text(" ")) if kind else None, "reference": ref.group(1) if ref else None})
+    pages = str(more["data-groups-pages"]) if more else ""
+    return [r for r in rows if r["title"]], stated, int(pages) if pages.isdigit() else None
 
 
-def _data(body: bytes) -> dict:
-    try:
-        data = json.loads(body.decode("utf-8", errors="replace"))
-    except ValueError as e:
-        raise ParseError(f"the SmartRecruiters answer is not readable data: {e}") from e
-    if not isinstance(data, dict):
-        raise ParseError("the SmartRecruiters answer is not what it used to be")
-    return data
+def country(group) -> "str | None":
+    """The country a group's heading names: "Aurora, Canada" -> "Canada"; None for a heading that is not a place."""
+    parts = [p.strip() for p in (group or "").split(",")]
+    return parts[-1] if len(parts) > 1 and parts[-1] else None
 
 
-def place(loc) -> "str | None":
-    if not isinstance(loc, dict):
-        return None
-    where = ", ".join(x for x in (_s(loc.get("city")), _s(loc.get("region"))) if x)
-    return where or ("Remote" if loc.get("remote") else None)
+def parse_job(html: str) -> dict:
+    main = BeautifulSoup(html, "html.parser").select_one('[itemtype$="schema.org/JobPosting"]')
+    if main is None:
+        raise ParseError("the page carries no job: it may have been taken down, or the site changed")
 
-
-def job_page(company: str, job_id: str) -> str:
-    return f"https://jobs.smartrecruiters.com/{quote(company, safe='')}/{job_id}"
-
-
-def parse_list(body: bytes, company: str) -> tuple:
-    """(rows, how many jobs there are in all)"""
-    data = _data(body)
-    content = data.get("content")
-    if not isinstance(content, list):
-        raise ParseError("the SmartRecruiters answer has no job list")
-    rows = []
-    for j in content:
-        jid, title = _s(j.get("id")), _s(j.get("name"))
-        if not jid or not title:
-            continue
-        rows.append({"url": job_page(company, jid), "job_id": jid, "title": title, "location": place(j.get("location")),
-                     "department": _label(j.get("department")), "employment_status": _label(j.get("typeOfEmployment")),
-                     "posted_date": (_s(j.get("releasedDate")) or "")[:10] or None, "reference": _s(j.get("refNumber"))})
-    return rows, int(data.get("totalFound") or 0)
-
-
-def parse_job(body: bytes) -> dict:
-    data = _data(body)
-    sections = ((data.get("jobAd") or {}).get("sections") or {})
-    parts = []
-    for name in SECTIONS:
-        s = sections.get(name) or {}
-        text = html_to_text(s.get("text") or "")
-        if text:
-            parts.append(f"{_s(s.get('title')) or ''}\n{text}".strip())
-    text = "\n".join(parts)
-    if not text:
-        raise ParseError("the job has no posting text")
+    def field(name):
+        el = main.select_one(f'[itemprop="{name}"]')
+        return _s(el.get("content") or el.get_text(" ")) if el is not None else None
+    where = field("addressCountry")
+    if where and where.lower() not in ("canada", "ca"):
+        raise listed_jobs.Elsewhere([where])
+    text = html_to_text("".join(str(s) for s in main.select("section.job-section:not(#st-embed-map)"))) or ""
     closes = CLOSING.search(text)
-    return {"title": _s(data.get("name")), "location": place(data.get("location")), "department": _label(data.get("department")),
-            "employment_status": _label(data.get("typeOfEmployment")),
-            "posted_date": (_s(data.get("releasedDate")) or "")[:10] or None,
+    return {"title": field("title"), "location": ", ".join(filter(None, (field("addressLocality"), field("addressRegion")))) or None,
+            "employment_status": field("employmentType"), "posted_date": (field("datePosted") or "")[:10] or None,
             "closing_date": parse_date(closes.group(1)) if closes else None,
-            "closing_date_text": closes.group(0) if closes else None,
-            "application_url": _s(data.get("applyUrl")), "text": text}
+            "closing_date_text": closes.group(0) if closes else None, "text": text}
 
 
 def without_french_copies(rows: list) -> list:
     """The same reference number in the same place, once in English and once in French: the English one is kept."""
     groups = {}
     for r in rows:
-        groups.setdefault((r.get("reference") or r["job_id"], r.get("location")), []).append(r)
+        groups.setdefault((r.get("reference") or r["job_id"], r.get("group")), []).append(r)
     out = []
     for r in rows:
-        twins = groups[(r.get("reference") or r["job_id"], r.get("location"))]
+        twins = groups[(r.get("reference") or r["job_id"], r.get("group"))]
         if len(twins) == 2 and FRENCH.search(r["title"]) and not all(FRENCH.search(t["title"]) for t in twins):
             continue
         out.append(r)
@@ -119,33 +96,34 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     from ..run import RunResult      # imported here to avoid a circular import
     company = source["board"]
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
-    base = f"{API}/{quote(company, safe='')}/postings"
-    rows, seen, total, complete, sha = [], set(), None, True, None
-    for offset in range(0, MAX_JOBS, PAGE):
+    base = f"{CAREERS}/{quote(company, safe='')}"
+    rows, stated, pages, complete, sha, n = [], 0, 1, True, None, 0
+    while n < min(pages, MAX_PAGES):
         try:
-            got = get(f"{base}?limit={PAGE}&offset={offset}&country={source.get('country', 'ca')}")
-            page, stated = parse_list(got.body, company)
+            got = get(f"{base}/api/groups?page={n}" if n else base)
+            page, count, total = parse_groups(got.body.decode("utf-8", errors="replace"), company)
+            if n == 0 and total is None and not page:
+                raise ParseError("the page shows no list of jobs: the company may have its own careers site now")
         except (FetchError, ParseError) as e:
             if not rows:
                 kind = "parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
                 return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
             complete = False
             break
-        sha, total = sha or got.sha256, stated if total is None else total
-        rows += [r for r in page if r["url"] not in seen]
-        seen.update(r["url"] for r in page)
-        if len(page) < PAGE or len(rows) >= total:
-            break
+        sha, pages, stated, n = sha or got.sha256, pages if n else (total or 1), stated + count, n + 1
+        rows += page
+    rows = list({r["url"]: r for r in rows}.values())
+    if pages > MAX_PAGES or len(rows) < stated * 0.95:
+        complete = False                 # a group can show only its first jobs: nothing is marked closed then
+    rows = [r for r in rows if country(r["group"]) in (None, "Canada")]
     if not rows:
-        return RunResult("no_postings_found", "The SmartRecruiters list answered with no jobs in Canada. Not treating that as "
-                                              "'all closed'. Saved postings were kept unchanged.")
-    if total and len(rows) < total * 0.95:
-        complete = False
+        return RunResult("no_postings_found", "The list shows no jobs in Canada. Not treating that as 'all closed'. "
+                                              "Saved postings were kept unchanged.")
     if source.get("french_copies"):
         rows = without_french_copies(rows)
-
-    def read(row):
-        return parse_job(get(f"{base}/{row['job_id']}").body)
-
-    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit,
-                            parse_errors=(ParseError,))
+    for r in rows:
+        if country(r["group"]):
+            r["location"] = r["group"].rsplit(",", 1)[0].strip()
+    return listed_jobs.save_in_countries(
+        source, out_root, rows, wanted=["Canada"], listing_sha=sha, complete=complete, limit=limit, parse_errors=(ParseError,),
+        read=lambda row: parse_job(get(row["posting_url"], expect="html").body.decode("utf-8", errors="replace")))
