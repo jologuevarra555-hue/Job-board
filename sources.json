@@ -9644,6 +9644,19 @@
       "refresh_hours": 168
     },
     {
+      "id": "cca",
+      "company": "Canadian Centre for Architecture",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/CCA1",
+      "board": "CCA1",
+      "official_domain": "cca.qc.ca",
+      "found_on": "https://www.cca.qc.ca/en/opportunities",
+      "enabled": false,
+      "default_location": "Montreal, QC",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
       "id": "clessex",
       "company": "Community Living Essex County",
       "adapter": "adp_wfn",
@@ -10051,7 +10064,7 @@
       "text_selector": "[class*=\"et_pb_section_1_tb_body\"], [class*=\"et_pb_section_2_tb_body\"]",
       "official_domain": "cvts.ca",
       "found_on": "https://cvts.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Courtenay, BC",
       "refresh_hours": 168
     },
@@ -10353,7 +10366,8 @@
       "found_on": "https://www.ourplacesociety.com/careers/",
       "enabled": false,
       "default_location": "Victoria, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": "#main .entry-content-wrapper"
     },
     {
       "id": "ecocanada",
@@ -10403,7 +10417,8 @@
       "found_on": "https://www.studiobell.ca/careers",
       "enabled": false,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".content .columnblock"
     },
     {
       "id": "wusc",
@@ -10482,7 +10497,7 @@
       "skip_titles": "volunteer|committee|bénévole",
       "official_domain": "muscle.ca",
       "found_on": "https://muscle.ca/take-action/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168,
       "text_selector": ".elementor-location-single"
     },
@@ -10615,7 +10630,7 @@
       "url": "https://www.employabilities.ab.ca/careers",
       "official_domain": "employabilities.ab.ca",
       "found_on": "https://www.employabilities.ab.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -10625,7 +10640,7 @@
       "url": "https://efryottawa.com/careers-volunteering/careers/",
       "official_domain": "efryottawa.com",
       "found_on": "https://efryottawa.com/careers-volunteering/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
