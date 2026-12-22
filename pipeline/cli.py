@@ -16,6 +16,7 @@ import sys
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -103,12 +104,13 @@ def has_listed_jobs(root, source) -> bool:
 
 
 def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False,
-                  only_new=False):
+                  only_new=False, on_read=None):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
     outcome is success, failure, paused, or empty: the employer's list was read, shows no jobs, and never had any here. That is
-    normal for a small organization, so it does not turn a run red. A list that had jobs and suddenly shows none is a failure."""
+    normal for a small organization, so it does not turn a run red. A list that had jobs and suddenly shows none is a failure.
+    on_read(source id), if given, is called as soon as an employer was read (save_data.SaveAsYouGo)."""
     rows, any_ok, any_failed = [], False, False
     sources = list(load_sources(root).values())
     if only_slow:                                 # the hourly Workday catch-up: just the employers marked "slow"
@@ -131,6 +133,8 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
         say(f"[{status}] {s['id']}: {msg}", flush=True)
         outcome = "success" if status == "ok" else \
             "empty" if status == "no_postings_found" and not has_listed_jobs(root, s) else "failure"
+        if on_read and outcome == "success":
+            on_read(s["id"])
         return (s["id"], name, outcome, f"[{status}] {msg}")
 
     # Several employers at a time (each still waits between its own requests, so no site is read faster than
@@ -177,9 +181,16 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
 
 
 def cmd_fetch_enabled(args):
-    rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow,
-                                          only_new=args.only_new)
     from . import labour
+    # On GitHub, what is read is saved every ten minutes while the rest is still being read (not a test's copy of the project)
+    if os.environ.get("GITHUB_ACTIONS") == "true" and ROOT.resolve() == labour.ROOT:
+        from scripts.save_data import SaveAsYouGo
+        saving = SaveAsYouGo(ROOT)
+    else:
+        saving = nullcontext()
+    with saving as on_read:
+        rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow, only_new=args.only_new,
+                                                 on_read=on_read)
     # Statistics Canada's figures ride along with a real run (not a test's copy of the project); never fails the run
     if not (args.only_slow or args.only_new) and ROOT.resolve() == labour.ROOT:
         rows.append(("labour", "Statistics Canada labour market figures",

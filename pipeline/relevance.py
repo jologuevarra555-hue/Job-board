@@ -37,10 +37,27 @@ DROP = {
     "applicant resources", "job application resources",
     "position and pay information", "workstyle",        # City of Calgary: pay, union, address, apply-by; work-from-home terms
 }
-BOILERPLATE_LINE = re.compile(
-    r"https?://|www\.|\bbit\.ly\b|equity, diversity|diverse range of skills|equal opportunity|employment equity"
-    r"|we thank all applicants|thank you for your interest|cultural commitments|minimum recruitment standards outline"
-    r"|competition may be used to fill future vacancies|require an accommodation", re.I)
+# What the pattern looks for: a piece of plain text that must be in the line (in small letters), and the pattern itself.
+_BOILERPLATE = {
+    "http": r"https?://", "www.": r"www\.", "bit.ly": r"\bbit\.ly\b",
+    **{words: words for words in (
+        "equity, diversity", "diverse range of skills", "equal opportunity", "employment equity", "we thank all applicants",
+        "thank you for your interest", "cultural commitments", "minimum recruitment standards outline",
+        "competition may be used to fill future vacancies", "require an accommodation")},
+}
+BOILERPLATE_LINE = re.compile("|".join(_BOILERPLATE.values()), re.I)
+
+
+# The four other characters that re.I treats as one of the letters a-z (dotted capital I, dotless i, long s, Kelvin sign).
+_LETTERS = (("\u0130", "i"), ("\u0131", "i"), ("\u017f", "s"), ("\u212a", "k"))
+
+
+def plain(text: str) -> str:
+    """The text in small letters, for a quick "is it in there at all" before a pattern that ignores capitals (re.I)."""
+    if not text.isascii():
+        for odd, letter in _LETTERS:
+            text = text.replace(odd, letter)
+    return text.lower()
 
 
 def _key(line: str) -> str:
@@ -60,8 +77,8 @@ def _heading(line: str):
     return None
 
 
-def _clean(lines) -> list:
-    return [l for l in lines if not BOILERPLATE_LINE.search(l)]
+def _clean(lines, look_for) -> list:
+    return [l for l in lines if not (any(words in plain(l) for words in look_for) and BOILERPLATE_LINE.search(l))]
 
 
 def focus_text(text):
@@ -72,20 +89,24 @@ def focus_text(text):
       'full_text_fallback' headings recognised but no job-specific section found: the whole text, to be checked by hand"""
     if not text or not text.strip():
         return None, "none"
+    # The pattern alone took 20 seconds for 31,000 postings (2026-12-22), so only the pieces that are in this text at all
+    # are looked for in its lines, and only a line that holds one gets the pattern.
+    low = plain(text)
+    look_for = [words for words in _BOILERPLATE if words in low]
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     state, kept, found = "keep", [], False      # text before the first heading is the opening summary: kept
+    headings = set()
     for line in lines:
         h = _heading(line)
         if h:
             state, found = h, True
-            if h == "keep":
-                kept.append(line)
-            continue
+            headings.add(line)
         if state == "keep":
             kept.append(line)
+    if look_for:
+        kept = _clean(kept, look_for)
     if not found:
-        return "\n".join(_clean(lines)) or None, "full_text"
-    body = [l for l in _clean(kept) if _heading(l) is None]
-    if body:
-        return "\n".join(_clean(kept)), "sections"
-    return "\n".join(_clean(lines)) or None, "full_text_fallback"
+        return "\n".join(kept) or None, "full_text"
+    if any(l not in headings for l in kept):
+        return "\n".join(kept), "sections"
+    return "\n".join(_clean(lines, look_for)) or None, "full_text_fallback"

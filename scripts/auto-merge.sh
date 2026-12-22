@@ -155,6 +155,26 @@ older_copies() {
     | sed 's#^refs/remotes/origin/##' | grep -vxF "$1"
 }
 
+# Publish the merge that was just tested (HEAD, on top of $PREV). When the collection robots saved job data meanwhile, it goes
+# on top of that without a new test: they save every ten minutes, and testing again each time held every waiting save up.
+# Those saves touch only data/ and are never tested themselves. Anything else on main, or a file this merge changes too: no.
+publish_merge() {
+  local tested new t
+  tested=$(git rev-parse HEAD)
+  for t in 1 2 3 4 5 6; do
+    git push -q origin HEAD:main && return 0
+    git fetch -q origin main || return 1
+    new=$(git diff --name-only "$PREV" origin/main | sort)
+    [ -n "$new" ] || return 1                                  # main did not move: it is something else
+    grep -qv '^data/' <<<"$new" && return 1
+    [ -z "$(comm -12 <(echo "$new") <(git diff --name-only "$PREV" "$tested" | sort))" ] || return 1
+    echo "Only job data was saved on main meanwhile. Putting the tested merge on top of it."
+    git checkout -q -B main origin/main && git cherry-pick "$tested" >/dev/null 2>&1 \
+      || { git cherry-pick --abort 2>/dev/null; return 1; }
+  done
+  return 1
+}
+
 MAIN_RED=""; MERGED=""; KEPT=""; FIRST=""; GAVE_UP=""; tries=0
 TIME_LIMIT=${TIME_LIMIT:-720}      # seconds; GitHub stops this job after 20 minutes, so no new test run starts after 12
 while :; do
@@ -220,7 +240,7 @@ while :; do
     if ! checks; then
       echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details; continue
     fi
-    git push -q origin HEAD:main || { MOVED=1; break; }
+    publish_merge || { MOVED=1; break; }
     MERGED="$MERGED $b=$N"; tries=0; echo "Merged $b as Build $N"
     for o in $b $OLDER; do remove_branch "$o"; done
   done
