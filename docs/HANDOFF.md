@@ -133,8 +133,9 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
 1. **Maple Ridge's own pages: not read on purpose.** They open like Barrie's, but the list and both sampled job pages carry
    `<meta name="robots" content="noindex,nofollow,nosnippet,noarchive">`, and the platform's robots.txt says such a tag overrides
    its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off.
-2. **More towns from the same two boards**, one sources.json entry each: Penticton (4 jobs), Prince George, Yellowknife, West Kelowna,
-   Medicine Hat, Leduc County; Lévis, Gatineau, Terrebonne, Trois-Rivières; and on abmunis.ca Olds, Drumheller, Taber, Edson.
+2. More towns from the same two boards: left to chat 5 (public), as the owner said on 2026-12-22 that each category has its own chat.
+   One sources.json entry each: Penticton (4 jobs), Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc County; Lévis,
+   Gatineau, Terrebonne, Trois-Rivières; and on abmunis.ca Olds, Drumheller, Taber, Edson.
 3. (Done by another chat in Build 118: the job list file went from 89 to 20 MB, so its size no longer holds back Loblaw.)
 4. Still blocked: York Region, Newmarket, Whitehorse (HRSmart allows single job pages, `/hr/ats/Posting/view/<n>`, but forbids the
    list) and Toronto Police.
@@ -146,7 +147,10 @@ ATB in run 50962400294. To get new ones: put addresses in `discover/dump_urls.tx
 around robot checks, "forbidden" (403) answers or robots.txt, and looked for an open way in instead: the employer's
 real job site (Suncor, Sun Life), a public board where the employer posts (University Affairs, Job Bank), or open data.
 
-**Question the owner has not answered:** put Loblaw on the board? (About 2,770 jobs, many part-time store jobs; it could slow the board.)
+**Loblaw (owner's yes, 2026-12-22; chat 2):** careers.loblaw.ca, reader `schema_jobs`, 2,729 jobs, all its stores on one site (No Frills,
+Real Canadian Superstore, Maxi, Provigo, Zehrs, Joe Fresh ...; not Shoppers Drug Mart). robots.txt allows everything. The sitemap's change
+dates are real, so a page is read once and again only when it changed; `max_pages_per_run` spreads the first reading over several
+collections. The job data has no pay and no store name: `salary_pattern` and `department_selector` take them from the page.
 
 **Held branch:** `chat/1221-214946-8997-12641` is chat 2's own old copy, already in Build 78: the owner can reject it on the dashboard.
 
@@ -330,8 +334,6 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   - St. Albert, Okotoks, Kingston (its Njoyn list on careers.cityofkingston.ca): a robot check. KPMG's robots.txt timed
     out and BC Hydro's list answered HTTP 500: worth one more try later.
   Open:
-  - Loblaw (careers.loblaw.ca): readable (sitemap + schema.org job pages) but about 2,770 jobs, many part-time store
-    jobs. Owner decision: it could slow the board down.
   - Lululemon (Avature, about 940 jobs worldwide; the country is in each list row), Athabasca University (AcquireTM,
     schema.org job pages; the list's second page is an ASP.NET form post), Waterloo and Camrose (talentpoolbuilder.com, list filled in by script), Prince George, Medicine Hat and
     Yellowknife (prevueaps.ca, list filled in by script), York University (technomedia.com), Windsor and Leduc County

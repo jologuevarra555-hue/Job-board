@@ -4903,11 +4903,15 @@
       "sitemap_url": "https://careers.loblaw.ca/sitemap.xml",
       "job_path": "/job/R",
       "max_jobs": 4500,
-      "max_pages_per_run": 300,
+      "max_pages_per_run": 400,
       "official_domain": "loblaw.ca",
       "found_on": "https://www.loblaw.ca/",
-      "enabled": false,
-      "refresh_hours": 336
+      "salary_pattern": "\\n(\\$[\\d,.]+(?: - \\$[\\d,.]+)?) / [^(\\n]*\\((per (?:hour|day|week|month|year))\\b",
+      "department_selector": "header.job-header img[alt]",
+      "department_names": {
+        "Nofrills": "No Frills"
+      },
+      "enabled": true
     }
   ]
 }

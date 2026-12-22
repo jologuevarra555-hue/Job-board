@@ -19,6 +19,9 @@ That is the hiring system's own default, not a deadline, so it is not shown as o
 "max_pages_per_run": at most this many job pages per run, new jobs first (Interior Health lists over 1,300);
 "job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
+Loblaw, whose data has neither the pay nor the store: "salary_pattern" (regular expression: its groups are the pay, looked
+for in the posting's own text) and "department_selector" (CSS: the logo or the words that name the store; "department_names"
+corrects a name the site writes oddly).
 
 No HTTP happens in the parsing functions, only in fetch_source."""
 import hashlib
@@ -35,7 +38,7 @@ from bs4 import BeautifulSoup
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..htmltext import html_to_text
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
-from ..urls import absolute, canonical, same_site
+from ..urls import absolute, ascii_url, canonical, same_site
 
 MAX_JOBS = 300            # more job pages than this means job_path matches too much: stop and say so
 MAX_SITEMAPS = 5          # a sitemap index is followed this many child sitemaps deep, no more
@@ -94,7 +97,7 @@ def job_links(page_html: str, base_url: str, job_path: str) -> list:
     out, seen = [], set()
     for href in HREF_RE.findall(page_html or ""):
         try:
-            u = canonical(absolute(base_url, href))
+            u = canonical(ascii_url(absolute(base_url, href)))
         except ValueError:
             continue
         if u not in seen and is_job_url(u, job_path, base_url):
@@ -247,7 +250,7 @@ def list_jobs(source, fetch_fn, robots_fn):
             todo += [c for c in children if same_site(c, sm_url)]
         rows, seen = [], set()
         for u, lastmod in pages:
-            cu = canonical(u)
+            cu = canonical(ascii_url(u))
             if cu not in seen and is_job_url(cu, job_path, base):
                 seen.add(cu)
                 if not source.get("job_pattern") or re.search(source["job_pattern"], cu, re.I):
@@ -260,6 +263,17 @@ def list_jobs(source, fetch_fn, robots_fn):
     if source.get("job_pattern"):
         links = [u for u in links if re.search(source["job_pattern"], u, re.I)]
     return [(u, None) for u in links], page.body
+
+
+def _add_shown(job: dict, page_html: str, source: dict) -> None:
+    """Pay and store as the page shows them, for a site that leaves them out of its job data."""
+    if source.get("salary_pattern") and not job["salary_text"]:
+        m = re.search(source["salary_pattern"], job["text"] or "")
+        job["salary_text"] = " ".join(g for g in m.groups() if g) if m else None
+    if source.get("department_selector") and not job["department"]:
+        el = BeautifulSoup(page_html, "html.parser").select_one(source["department_selector"])
+        name = _s(el.get("alt") or el.get_text(" ")) if el else None
+        job["department"] = (source.get("department_names") or {}).get(name, name)
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
@@ -326,8 +340,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                     sleep(delay)
                 fetched_n += 1
                 page = fetch_fn(url, expect="html")
-                job = parse_job_page(page.body.decode("utf-8", errors="replace"), source.get("text_selector"),
-                                     source.get("automatic_deadline_days"))
+                html = page.body.decode("utf-8", errors="replace")
+                job = parse_job_page(html, source.get("text_selector"), source.get("automatic_deadline_days"))
+                _add_shown(job, html, source)
                 text = job.pop("text")
                 rec.update(source_job_id=job["source_job_id"], title=job["title"], section=job["category"],
                            application_url=job["application_url"] or url, document_text=text,
