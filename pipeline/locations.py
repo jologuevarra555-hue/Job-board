@@ -183,7 +183,9 @@ for row in Path(__file__).with_name("canada.tsv").read_text(encoding="utf-8").sp
         CITIES[key(name)][code] = name
 for value in [*LOCAL.values(), "Lac La Biche AB", "Sherwood Park AB", "Fort McMurray AB",
               "La Crête AB", "Québec QC", "Lloydminster SK", "Lloydminster AB", "Val-d'Or QC",
-              "Wabasca AB", "Evansburg AB", "Red Earth Creek AB", "Worsley AB", "Fort Vermilion AB"]:
+              "Wabasca AB", "Evansburg AB", "Red Earth Creek AB", "Worsley AB", "Fort Vermilion AB",
+              "Tsuut'ina AB", "Acheson AB", "Spruce View AB", "100 Mile House BC", "Skookumchuck BC", "Lundar MB",
+              "Starbuck MB", "Rankin Inlet NU", "Sauble Beach ON", "Longlac ON", "Northbrook ON"]:
     name, code = value.rsplit(" ", 1)
     CITIES[key(name)][code] = name
 
@@ -196,10 +198,12 @@ PREFERRED = {key(n): c for c, names in {
 ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal"}
 # how employers shorten a town's name; only tried when the province is given and the name as written is unknown there
 SHORT = {"st": "Saint", "ste": "Sainte", "n": "North", "s": "South", "e": "East", "w": "West"}
-FORMER = {("QC", key(old)): new for old, new in (             # towns that joined a larger one, still used in addresses
+FORMER = {("QC", key(old)): new for old, new in (             # towns that joined a larger one or changed name, still used in addresses
     ("Chicoutimi", "Saguenay"), ("Chicoutimi-Nord", "Saguenay"), ("Jonquière", "Saguenay"), ("Giffard", "Québec"),
     ("Sainte-Foy", "Québec"), ("Cap-de-la-Madeleine", "Trois-Rivières"), ("Saint-Jean-Richelieu", "Saint-Jean-sur-Richelieu"),
+    ("Asbestos", "Val-des-Sources"), ("Ancienne-Lorette", "L'Ancienne-Lorette"), ("Sainte-Sauveur", "Saint-Sauveur"),
     ("Saint-Augustin", ""))}                                  # "St-Augustin" can be two towns: only the province is shown
+FORMER.update({("NB", "grandmananisland"): "Grand Manan", ("SK", "pinehouselake"): "Pinehouse"})
 CODES = {key(v): c for c, v in PROVINCES.items()}
 CODES.update(nouveaubrunswick="NB", terreneuve="NL")
 # regions that lie wholly in one province: the province is known, the town is not. They say nothing about the places next to
@@ -276,7 +280,8 @@ def sites(text, hint):
         options = CITIES.get(k, {})
         if following and following not in options:
             m = re.match(r"(St|Ste|[NSEW])\b[-. ]*(?=\w)", part, re.I)
-            full = key(SHORT[m[1].lower()] + part[m.end():]) if m else k
+            full = SHORT[m[1].lower()] + part[m.end():] if m else part
+            full = key(re.sub(r"\b(Ste?)\b[-. ]*(?=\w)", lambda s: SHORT[s[1].lower()], full, flags=re.I))    # "Baie St-Paul"
             known = FORMER.get((following, full), CITIES.get(full, {}).get(following))
             options = {following: known} if known else options
         code = following or default

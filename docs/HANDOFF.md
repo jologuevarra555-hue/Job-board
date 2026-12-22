@@ -44,7 +44,7 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
   "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
   them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
 - **Chat 2's state, running tests and next steps** are in their own section just below ("Chat 2: state on 2026-12-22").
-- **The board:** 181 employers switched on (31 more prepared, still off), about 13,900 jobs (2026-12-22). Every employer in sources.json has saved jobs except
+- **The board:** 1078 employers switched on (61 more prepared, still off), about 37,600 jobs (2026-12-22, 21:00 UTC). Every employer in sources.json has saved jobs except
   the Legislative Assembly of Alberta and AGLC (0 jobs: maybe no openings; not checked yet).
 - **Chat 1's area, done 2026-12-21:** PeopleSoft (Winnipeg, Surrey, Metro Vancouver, CBE, EPSB business staff, Western,
   McMaster), SuccessFactors (Regina, Canada Life, Laurier, Cambridge, Peterborough), Dayforce (Cochrane, Rocky View,
@@ -168,9 +168,8 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
 1. **Maple Ridge's own pages: not read on purpose.** They open like Barrie's, but the list and both sampled job pages carry
    `<meta name="robots" content="noindex,nofollow,nosnippet,noarchive">`, and the platform's robots.txt says such a tag overrides
    its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off.
-2. More towns from the same two boards: left to chat 5 (public), as the owner said on 2026-12-22 that each category has its own chat.
-   One sources.json entry each: Penticton (4 jobs), Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc County; Lévis,
-   Gatineau, Terrebonne, Trois-Rivières; and on abmunis.ca Olds, Drumheller, Taber, Edson.
+2. (Done by chat 5 on 2026-12-22, see `docs/PUBLIC.md`: Penticton, Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc County,
+   Lévis, Gatineau, Terrebonne, Trois-Rivières, Olds, Drumheller, Taber and Edson, most of them through their own job sites.)
 3. (Done by another chat in Build 118: the job list file went from 89 to 20 MB, so its size no longer holds back Loblaw.)
 4. Still blocked: York Region, Newmarket, Whitehorse (HRSmart allows single job pages, `/hr/ats/Posting/view/<n>`, but forbids the
    list) and Toronto Police.
@@ -187,7 +186,8 @@ may come from"), or open data.
 Real Canadian Superstore, Maxi, Provigo, Zehrs, Joe Fresh ...; not Shoppers Drug Mart). robots.txt allows everything. The sitemap's change
 dates are real, so a page is read once and again only when it changed; `max_pages_per_run` spreads the first reading over several
 collections. The job data has no pay and no store name: `salary_pattern` and `department_selector` take them from the page.
-First reading: 400 jobs, all but 3 with text, 362 with pay. One was in the United States: `pipeline/abroad.py` leaves such jobs out.
+Filling in at 400 a collection: 800 saved on 2026-12-22 at 20:59 UTC, all but 4 with text, 735 with pay. The few in the United States are left
+out by `pipeline/abroad.py`. Still only a province, on purpose: "St-Jean, QC" and "St-Augustin, QC" (more than one town), and typing mistakes.
 
 **Held branch:** `chat/1221-214946-8997-12641` is chat 2's own old copy, already in Build 78: the owner can reject it on the dashboard.
 

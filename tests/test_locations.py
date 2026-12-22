@@ -65,9 +65,13 @@ class Locations(unittest.TestCase):
                                     ("Ste. Julie, QC", "QC", "Sainte-Julie"), ("N Vancouver, BC", "BC", "North Vancouver"),
                                     ("Chicoutimi Nord, QC", "QC", "Saguenay"), ("Ste-Foy, QC", "QC", "Québec"),
                                     ("St. Albert, AB", "AB", "St. Albert"), ("St Catharines, ON", "ON", "St. Catharines"),
-                                    ("Sault Ste. Marie, ON", "ON", "Sault Ste. Marie")):
+                                    ("Sault Ste. Marie, ON", "ON", "Sault Ste. Marie"), ("Baie St-Paul, QC", "QC", "Baie-Saint-Paul"),
+                                    ("Ste Sauveur, QC", "QC", "Saint-Sauveur"), ("Ancienne-Lorette, QC", "QC", "L'Ancienne-Lorette"),
+                                    ("Asbestos, QC", "QC", "Val-des-Sources"), ("Grand Manan Island, NB", "NB", "Grand Manan"),
+                                    ("Rankin Inlet, Nunavut", "NU", "Rankin Inlet"), ("Tsuut'ina, AB", "AB", "Tsuut'ina"),
+                                    ("100 Mile House, British Columbia", "BC", "100 Mile House"), ("Sauble Beach, ON", "ON", "Sauble Beach")):
             self.assertEqual(resolve("x", written, ""), ({code: [town]}, False))
-        for unclear in ("St-Augustin, QC", "St-Nowhere, QC"):
+        for unclear in ("St-Augustin, QC", "St-Nowhere, QC", "St-Jean, QC"):
             self.assertEqual(resolve("x", unclear, ""), ({"QC": []}, False))
         self.assertEqual(resolve("x", "Calgary or Edmonton, AB", "")[0], {"AB": ["Calgary", "Edmonton"]})
 
