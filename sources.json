@@ -3289,7 +3289,7 @@
       "url": "https://careers.siennaliving.ca",
       "official_domain": "siennaliving.ca",
       "found_on": "https://careers.siennaliving.ca/",
-      "enabled": false,
+      "enabled": true,
       "countries": [
         "Canada",
         "CAN"
@@ -3953,7 +3953,8 @@
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "enabled": false,
-      "sitemap_url": "https://jobs.construction-benefits.com/sitemap.xml"
+      "sitemap_url": "https://jobs.construction-benefits.com/sitemap.xml",
+      "place_without_label": true
     },
     {
       "id": "canfor",
