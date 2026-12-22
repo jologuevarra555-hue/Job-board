@@ -53,24 +53,23 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 50 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Switched on so far: 54 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - `lcbo`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answer 429 to every trial): switched on 2026-12-22 without one, because the
     hourly Workday catch-up reads them a little at a time ("slow", as for TD and CIBC) and they hire only in Canada. Look at their
     first jobs once they are there.
-  - Still switched off in sources.json: `finning` and `cae` (same servers, but they hire abroad too, so their Canada filter must be
-    seen working first; CAE's was refused with 400: a failed trial prints the names Workday uses),
-    `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
-    `translink` (92 jobs listed; 6 of 10 job pages have another layout). New, switched off until a trial passes:
-    `stantec` (sitemap, only addresses in Canadian towns: about 2,050, but its job
-    pages are empty without a browser, and one job can be listed in up to 17 towns: decide how to show those first).
+  - `finning` and `cae` (same servers, 429 to every trial, last tried 2026-12-22 18:50 UTC): switched on the same way. They hire abroad
+    too, but the Workday reader now finds the Canada filter's right name itself and saves nothing when the filter did not work
+    (Build 155). Look at their first jobs: only Canadian ones may be there.
+  - Still switched off in sources.json: `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
+    `translink` (92 jobs listed; 6 of 10 job pages have another layout).
   - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8. Runs 50981131117 and 50981125420: `hhs` 27, `epl` 1, `interiorhealth`
     1,336 (300 job pages a run), `atkinsrealis` 803 (200 a run).
-    Run 51055658887: `bombardier`. Run 51059346908: `sunnybrook` 455.
+    Run 51055658887: `bombardier`. Run 51059346908: `sunnybrook` 455. Run 51073916607: `stantec`. Run 51073931070: `mapleleaf` 108.
   - Refused, so left out: SickKids, NB Power, PHSA (jobs.phsa.ca) and Horizon Health (their robots.txt cannot be read); Explore Edmonton,
     Calgary Catholic, Shell Canada, Vancouver Coastal Health, Humber, YVR, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT,
     Lethbridge Polytechnic, Island Health, Co-operators, Cameco, TTC and WorkSafeBC (robots.txt forbids the job list); Elk Island
     Public Schools (ApplyToEducation: only after signing in); LHSC (PeopleSoft sign-in page).
-  - Would need a new reader: Maple Leaf Foods, Unity Health (Infor). Calgary Public Library
+  - Would need a new reader: Unity Health (Infor). Calgary Public Library
     (gjobs.neogov.ca) had only two "future opportunities" on 2026-12-22.
 - **Chat 1's area, still open:**
   - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
@@ -272,6 +271,8 @@ First reading: 400 jobs, all but 3 with text, 362 with pay. One was in the Unite
 | AtkinsRéalis | `schema_jobs` on its Canada sitemap, English pages only. Its closing date is always 90 days after posting, so it is not shown (`automatic_deadline_days`) | added 2026-12-22: 803 jobs, filling in over a few runs |
 | Bombardier | `sf_rmk` with `"list": "sitemap"`, `"canada_only"` and `"place_without_label"` (the town is on a line of its own; the posting's "Location: Global 7500" is an aircraft). Each job is listed in English and in French under one requisition number: shown once | added 2026-12-22: about 780 addresses in Canada, 300 a run |
 | Sunnybrook | `talcura` (sunnybrook.talcura.com). Opened by itself in a browser its list goes to the hospital's own page and shows there in a frame: the browser opens `page_url` and presses "Next Page" inside the frame (`browser.pages`, `frame` = pattern of the frame's address) | added 2026-12-22: 455 jobs, 200 job pages a run |
+| Stantec | `dejobs` (stantec.jobs, made by DirectEmployers): the sitemap gives the addresses, one open data file per address gives the job (microsites.dejobs.org/stantec-jobs/data/ID.json). One job has an address per town: joined by its job number and shown once with all towns (`listed_jobs.save_in_countries`, `one_per_requisition`) | added 2026-12-22: 2,048 addresses in Canada, 300 read a run, one of each title first |
+| Maple Leaf Foods | `maple_leaf`: the jobs are data inside the pages of mapleleaffoods.com (`data-jobs`, `data-job`). SmartRecruiters is behind it, but its data address does not allow robots, so it is not used | added 2026-12-22: 108 jobs in Canada |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read

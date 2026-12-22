@@ -196,13 +196,15 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     return RunResult("ok", msg + (f" {note}" if note else ""), postings)
 
 
-def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, parse_errors=(), **kw):
+def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, parse_errors=(), one_per_requisition=False, **kw):
     """save() for a list that does not say where a job is, of an employer that also hires abroad (RBC, Teck). Only jobs
     whose page was read and found in a wanted country are kept on the board. The others (read raises Elsewhere) are
     remembered in elsewhere.json and not read again while they stay listed; with lastmods ({url: the sitemap's time for
     it}) not until the site changes them. A job listed once in English and once in French (CN: same "requisition", another
     "language" on the job page) is shown once, in English; the copy is remembered there too, as long as the English one
-    stays listed. A job in French only is shown."""
+    stays listed. A job in French only is shown. "one_per_requisition": a job listed once for each of its towns (Stantec) is
+    shown once too: the English address first, then the one saved longest. Its places are those of all its addresses ("read"
+    gives each address its "own_location")."""
     out_dir = Path(out_root) / "raw" / source["id"]
     elsewhere_file, out_file = out_dir / "elsewhere.json", out_dir / "postings.json"
     listed = {r["url"] for r in rows}
@@ -227,10 +229,28 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
     english = {st["requisition"]: u for u, st in facts.items() if st.get("requisition") and st.get("language") == "en"}
     copies = {u: {"copy_of": english[st["requisition"]]} for u, st in facts.items()
               if st.get("language") not in (None, "en") and st.get("requisition") in english}
+    if one_per_requisition:
+        since = {p["canonical_url"]: p.get("first_seen") or "" for p in saved.get("postings", [])}
+        shown = {}
+        for u in sorted(facts, key=lambda u: (facts[u].get("language") == "fr", since[u])):
+            if facts[u].get("requisition"):
+                shown.setdefault(facts[u]["requisition"], u)
+        copies = {u: {"copy_of": shown[st["requisition"]], "location": st.get("own_location")} for u, st in facts.items()
+                  if st.get("requisition") and shown[st["requisition"]] != u}
     elsewhere.update(found)
     elsewhere.update(copies)
     write_json_atomic(elsewhere_file, elsewhere)
     here = [p for p in saved.get("postings", []) if p["canonical_url"] not in elsewhere]
+    if one_per_requisition:
+        towns = {}
+        for v in elsewhere.values():
+            if v.get("location"):
+                towns.setdefault(v.get("copy_of"), []).append(v["location"])
+        for p in here:
+            own = (p.get("structured") or {}).get("own_location")
+            if own:
+                every = [t for w in [own, *sorted(towns.get(p["canonical_url"], []))] for t in w.split("; ")]
+                p["structured"]["location"] = "; ".join(dict.fromkeys(every))
     keep = [p for p in here if p.get("document_text") or p.get("document_fetched_at")]
     # their country is not known yet: not shown, tried again next run, and named so that a layout change is noticed
     unread = [p for p in here if p not in keep]
@@ -241,7 +261,7 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
     result.postings = keep
     twins = sum("copy_of" in v for v in elsewhere.values())
     result.message += (f" {len(elsewhere) - twins} jobs outside {', '.join(wanted)} left off ({len(found)} found this run, "
-                       f"counted as failed above)" + (f", and {twins} French copies" if twins else "") + f". Shown: {len(keep)}.")
+                       f"counted as failed above)" + (f", and {twins} {'copies for other towns' if one_per_requisition else 'French copies'}" if twins else "") + f". Shown: {len(keep)}.")
     if unread:
         result.message += (f" {len(unread)} could not be read and are not shown yet, such as {unread[0]['canonical_url']}: "
                            f"{unread[0].get('retrieval_error')}.")
