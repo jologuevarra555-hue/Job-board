@@ -29,7 +29,8 @@ DATA = re.compile(r"new US\.Opportunity\.CandidateOpportunityDetail\(")
 def parse_listing(html: str, base_url: str) -> list:
     soup, rows = BeautifulSoup(html, "html.parser"), {}
     if len(soup.get_text(" ", strip=True)) < 200:
-        raise ParseError("the careers page has no text: the site may have changed")
+        named = " ".join(soup.title.get_text(" ").split())[:80] if soup.title else ""
+        raise ParseError(f'the careers page has no text (its title: "{named}"): a robot check, or the site changed')
     for a in soup.find_all("a", href=True):
         url = canonical(urljoin(base_url, a["href"].strip()))
         m = JOB.match(url)
