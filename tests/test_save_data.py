@@ -110,6 +110,11 @@ class SaveData(unittest.TestCase):
         sd.save(self.a)
         self.assertIn("data/raw/teck/elsewhere.json", self.remote_files())
 
+    def test_a_long_list_read_once_a_day_is_kept(self):        # McDonald's: nearly 500 pages (paradox_jobs)
+        write(self.a, "data/raw/mcdonalds/list.json", {"read_at": "2026-12-22T05:00:00+00:00", "next_page": 212, "rows": []})
+        sd.save(self.a)
+        self.assertIn("data/raw/mcdonalds/list.json", self.remote_files())
+
     def test_staged_code_stays_out_of_commit(self):
         write(self.a, "notes.txt", "private")
         run(self.a, "add", "notes.txt")

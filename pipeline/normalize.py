@@ -7,12 +7,15 @@ Safety rules:
  * A record that fails validation is written to rejected.json, never silently dropped;
    if an older valid version exists it is kept.
  * jobs.json is rewritten only when its contents actually change. It holds no posting texts (storage.read_jobs adds them).
+ * This board is for jobs in Canada: a job whose every place is clearly abroad (abroad.py) is left out of jobs.json. Its raw
+   record stays, and the run says how many were left out and whose they are.
  * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
 import hashlib
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from .abroad import abroad
 from .extract import check_fields, extract_fields
 from .fetch import utcnow
 from .storage import PostingTexts, read_json, with_texts, without_texts, write_json_atomic
@@ -28,6 +31,7 @@ class NormalizeResult:
     wrote: bool = False
     problems: list = field(default_factory=list)
     rejected: list = field(default_factory=list)
+    abroad: dict = field(default_factory=dict)      # {source id: how many of its jobs are outside Canada}
 
 
 def _year_typo(posted, closing) -> bool:
@@ -135,6 +139,9 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
                 if key in by_key:
                     built.append(by_key[key])      # keep the older valid version
                 continue
+            if abroad(job["location"]):
+                result.abroad[src["id"]] = result.abroad.get(src["id"], 0) + 1
+                continue
             built.append(job)
         ids = {}
         for j in built:
@@ -149,6 +156,9 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
         fresh += built
         ok_sources.add(src["id"])
 
+    if result.abroad:
+        print(f"note: {sum(result.abroad.values())} jobs outside Canada are not shown: "
+              + ", ".join(f"{i} {n}" for i, n in sorted(result.abroad.items(), key=lambda x: -x[1])))
     retained = [j for j in existing if j["source_id"] not in ok_sources]
     final = fresh + retained
     result.total = len(final)

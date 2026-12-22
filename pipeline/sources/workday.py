@@ -17,6 +17,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from ..abroad import abroad
 from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
 from ..htmltext import html_to_text
 from . import listed_jobs
@@ -130,6 +131,37 @@ def parse_detail(body: bytes) -> dict:
     }
 
 
+def filter_names(body: bytes) -> dict:
+    """{a filter value's id: the names this site gives its filter}, from the filter boxes ("facets") in a job list answer.
+    The id of Canada is the same at every employer, the name of the Country box is not (locationCountry, Location_Country,
+    Country), and some sites answer an unknown name with every job they have (Nike, 2026-12-22)."""
+    names = {}
+
+    def walk(node, name=None):
+        if isinstance(node, list):
+            for x in node:
+                walk(x, name)
+        elif isinstance(node, dict):
+            name = node.get("facetParameter") or name
+            if name and isinstance(node.get("id"), str):
+                names.setdefault(node["id"], []).append(name)
+            for v in node.values():
+                if isinstance(v, (dict, list)):
+                    walk(v, name)
+    walk(_json(body, "job list").get("facets"))
+    return names
+
+
+def named(facets: dict, names: dict) -> dict:
+    """The same filter values under the names the site itself gives them; a value the site does not show keeps its name."""
+    out = {}
+    for name, ids in facets.items():
+        for i in ids:
+            known = names.get(i, [name])
+            out.setdefault(name if name in known else known[0], []).append(i)
+    return out
+
+
 SLOW_LIST_PAGES = 5      # list pages a "slow" employer reads per run besides the first (newest jobs)
 
 
@@ -168,12 +200,37 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     # Optional list filter, the same one the careers page's own "Country" box applies, e.g. Canada only for an employer
     # hiring worldwide: sources.json "applied_facets": {"Location_Country": ["<Workday's id for Canada>"]}.
     facets = dict(source.get("applied_facets") or {})
+    renamed = ""
+
+    def ask(offset, chosen, size=PAGE):
+        return post_fn(base + "/jobs", {"appliedFacets": chosen, "limit": size, "offset": offset, "searchText": ""},
+                       **({"retries": 0} if slow else {}))
+
+    def first():
+        """The first page, with the filter under the name this site knows it by."""
+        nonlocal facets, renamed
+        got = None
+        try:
+            got = ask(0, facets)
+        except FetchError as e:
+            if not facets or getattr(e, "status", None) != 400:      # 400: this site refuses a filter name it does not know
+                raise
+        if facets:
+            if got is None:
+                sleep(delay)
+            right = named(facets, filter_names((got or ask(0, {}, 1)).body))
+            if got is None and right == facets:
+                raise FetchError(f"{base}/jobs: HTTP 400 for the filter {facets}, and the site shows no such filter", status=400)
+            if right != facets:
+                facets, renamed = right, f" The site calls the filter {', '.join(right)}: correct applied_facets in sources.json."
+                sleep(delay)
+                got = ask(0, facets)
+        return got
     for offset in list_offsets(source, now, lambda: total):
         try:
             if offset or rows:
                 sleep(delay)
-            got = post_fn(base + "/jobs", {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": ""},
-                          **({"retries": 0} if slow else {}))
+            got = ask(offset, facets) if rows or offset else first()
             page, stated = parse_list(got.body, page_url)
         except (FetchError, ParseError) as e:
             if not rows:
@@ -181,6 +238,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
             complete = False
             break
+        far = sum(abroad(r["location"]) for r in page) if facets and not rows else 0
+        if far and far > len(page) / 2:
+            return RunResult("parse_failed", f"The site did not apply the filter {facets}: {far} of the first {len(page)} jobs "
+                                             "are outside Canada. Saved postings were kept unchanged.")
         sha = sha or got.sha256
         if stated:                       # Workday states the total on the first page only
             total = stated if total is None else total
@@ -221,4 +282,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         refused[0] = 0
         return parse_detail(got.body)
 
-    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)
+    result = listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)
+    result.message += renamed
+    return result

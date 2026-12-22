@@ -21,7 +21,7 @@ Never requested: apply, job cart or sign-in pages. robots.txt is honoured. No HT
 import re
 import time
 import xml.etree.ElementTree as ET
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..urls import canonical, same_site
@@ -58,6 +58,8 @@ def parse_sitemap(xml_text: str):
         if kind == "sitemapindex":
             out.append(loc)
             continue
+        # Circle K's titles, and so its addresses, contain (hidden) spaces: "/Préposé-e-au-service -ACT"
+        loc = re.sub(r"\s", lambda s: quote(s.group(0)), loc)
         m = JOB_PATH.match(urlsplit(loc).path)
         url = canonical(loc)
         if m and url not in seen:
