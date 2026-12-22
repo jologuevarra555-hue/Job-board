@@ -3294,10 +3294,9 @@
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
-      "search_url": "https://careers.siennaliving.ca/search-results",
-      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "sitemap_url": "https://careers.siennaliving.ca/sitemap_index.xml"
     },
     {
       "id": "ghd",
@@ -3459,7 +3458,7 @@
       "url": "https://hcpd.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5003/jobs",
       "official_domain": "jdirving.com",
       "found_on": "https://careers.jdirving.com/",
-      "enabled": false,
+      "enabled": true,
       "host": "hcpd.fa.ca2.oraclecloud.com",
       "site_number": "CX_5003",
       "site_name": "CX_5003",
@@ -3952,7 +3951,8 @@
       "canada_only": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "enabled": false
+      "enabled": false,
+      "sitemap_url": "https://jobs.construction-benefits.com/sitemap.xml"
     },
     {
       "id": "canfor",
@@ -3998,6 +3998,23 @@
       "found_on": "https://www.ferrerocareers.com/int/en",
       "countries_note": "The site's own list with its Country filter set to Canada; only jobs with a place in Canada are shown.",
       "max_pages_per_run": 150,
+      "refresh_hours": 168,
+      "enabled": true
+    },
+    {
+      "id": "westfraser",
+      "company": "West Fraser",
+      "adapter": "sitemap_pages",
+      "url": "https://www.westfraser.com/careers",
+      "sitemap_url": "https://www.westfraser.com/sitemap.xml",
+      "job_path": "^/jobs/([a-z0-9-]+)$",
+      "text_selector": "article.node--type-job-posting .copy-max",
+      "place_selector": "article.node--type-job-posting .address",
+      "facts_selector": "article.node--type-job-posting",
+      "official_domain": "westfraser.com",
+      "found_on": "https://www.westfraser.com/careers",
+      "countries_note": "It lists jobs in Canada and the United States; only jobs in Canada are shown.",
+      "max_pages_per_run": 200,
       "refresh_hours": 168,
       "enabled": false
     },

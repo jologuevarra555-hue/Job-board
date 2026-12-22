@@ -40,6 +40,9 @@ without a note waits for its trial.
   `hm_jobs` (H&M: its own search with the Location box on Canada, full text in the answer); `paged_jobs` (GM: ordinary list pages of a
   worldwide employer; made for others too); `classet_jobs` (Paladin Security); `avature` with `places_on_page` (Siemens: the job page says where).
   `taleo_business` also reads pages without standard job data (Doane Grant Thornton).
+- **Newer SuccessFactors sites** (search page drawn by a script) are read through their sitemap, which is often a feed with every job's full
+  text: `"list": "sitemap", "canada_only": true` (Cascades, Kinross, Colgate). The feed's own country decides, no job page is opened.
+  `sitemap_url` when several companies share one job site (Graham). `sitemap_pages` reads West Fraser (sitemap, plain job pages).
 - **Employers with jobs around the world, Canadian ones only:** `job_pattern` on the job's address does it for `schema_jobs` (Lightspeed's
   "?office=Toronto", Accor's "...-banff-canada-jid-123", Hootsuite), `list_selector` for `own_pages` (D2L's `data-location`).
   Shopify names no towns, only "Remote - Americas".
@@ -70,6 +73,12 @@ without a note waits for its trial.
 - **No jobs in the page itself** (drawn by a script): Tim Hortons, Metro (talent.metro.ca names sitemaps that answer 404).
 - **No fit (tried 2026-12-22):** Compass Group (its job site answers 403), UPS (no secure connection), Gap (jobs.gapinc.com has no list page),
   Aramark (its list opens on Denver; not looked at further), Graham (a newer SuccessFactors page drawn by a script), Google (robots.txt
-  allows only the first page: 20 of 42 jobs), Earls and Cactus Club (drawn by a script), Foot Locker and AMD (no answer).
-- **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script), adidas, Dell; then the names in `candidates_private.json` without an entry
+  allows only the first page: 20 of 42 jobs), Earls and Cactus Club (drawn by a script), Foot Locker and AMD (no answer),
+  ServiceNow, Cognizant and Johnson & Johnson (their Canada filter does nothing), adidas (too slow), Autodesk, Spotify, Sysco, Chipotle and
+  Raymond James (no jobs in Canada in the list; try again later).
+- **Second list, refused (2026-12-22):** Pfizer, Savers, 3M, Tesla, Novartis, Kimberly-Clark, Challenger, Cadillac Fairview, Pratt & Whitney,
+  General Dynamics, ArcelorMittal, SAS, Bath & Body Works, Kraft Heinz, IG Wealth, Algoma, Meridian.
+- **Second list, no reader yet:** eightfold (Arcadis, Estée Lauder, Lockheed Martin, Qualcomm, Ericsson), iCIMS (Avison Young, Danone), Infosys
+  (brassring), Pandora and Wayfair (paradox), McKinsey, Capgemini, Bain, Wendy's, Decathlon, Stellantis, Enterprise.
+- **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry
   (sample pages: `discover/dump_private.txt`).
