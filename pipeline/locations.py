@@ -48,7 +48,7 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             **dict.fromkeys(("keyera", "aer", "afsc", "albertainnovates", "altalink", "lakeland"), "AB"),
             **dict.fromkeys(("bcferries", "bclc", "bctransit", "translink"), "BC"),
             **dict.fromkeys(("lcbo", "olg", "wsib", "metrolinx", "seneca", "sheridan", "thp"), "ON"),
-            "sasktel": "SK", "nshealth": "NS", "novascotia": "NS"}
+            "sasktel": "SK", "interiorhealth": "BC", "icbc": "BC", "nshealth": "NS", "novascotia": "NS"}
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
 CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York Campus"): "Toronto, ON",

@@ -2202,8 +2202,8 @@
       "enabled": false,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "location_search": "Canada",
-      "location_search_note": "Canada only (the site's own location search, 2026-12-22): it also lists jobs abroad."
+      "list": "sitemap",
+      "canada_only": true
     },
     {
       "id": "keyera",
@@ -2688,7 +2688,7 @@
       "url": "https://apply.workable.com/export-development-canada/",
       "official_domain": "edc.ca",
       "found_on": "https://www.edc.ca/en/about-us/careers.html",
-      "enabled": false,
+      "enabled": true,
       "french_copies": true,
       "canada_only": true,
       "refresh_hours": 168
@@ -2721,7 +2721,7 @@
       "url": "https://careers.icbc.com",
       "official_domain": "icbc.com",
       "found_on": "https://careers.icbc.com/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2731,7 +2731,7 @@
       "url": "https://careers.blood.ca",
       "official_domain": "blood.ca",
       "found_on": "https://careers.blood.ca/robots.txt",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2741,9 +2741,57 @@
       "url": "https://jobs.dayforcehcm.com/en-US/yyc/CANDIDATEPORTAL/jobs",
       "official_domain": "yyc.careers",
       "found_on": "https://yyc.careers/Opportunities.aspx",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
       "refresh_hours": 168
+    },
+    {
+      "id": "interiorhealth",
+      "company": "Interior Health",
+      "adapter": "schema_jobs",
+      "url": "https://jobs.interiorhealth.ca/",
+      "sitemap_url": "https://jobs.interiorhealth.ca/sitemap.xml",
+      "job_path": "/ViewJobPosting/",
+      "max_jobs": 3000,
+      "max_pages_per_run": 300,
+      "official_domain": "interiorhealth.ca",
+      "found_on": "https://jobs.interiorhealth.ca/",
+      "enabled": false,
+      "refresh_hours": 336
+    },
+    {
+      "id": "atkinsrealis",
+      "company": "AtkinsRéalis",
+      "adapter": "schema_jobs",
+      "url": "https://careers.atkinsrealis.com/",
+      "sitemap_url": "https://careers.atkinsrealis.com/sitemap-jobs-ca.xml",
+      "job_path": "/en/jobs/",
+      "max_jobs": 2000,
+      "max_pages_per_run": 200,
+      "official_domain": "atkinsrealis.com",
+      "found_on": "https://careers.atkinsrealis.com/sitemapindex.xml",
+      "enabled": false,
+      "refresh_hours": 336
+    },
+    {
+      "id": "stantec",
+      "company": "Stantec",
+      "adapter": "schema_jobs",
+      "url": "https://stantec.jobs/",
+      "sitemap_url": "https://stantec.jobs/sitemaps/index.xml",
+      "job_path": "/job/",
+      "job_pattern": "^https://stantec\\.jobs/[^/]*-(ab|bc|mb|nb|nl|ns|nt|nu|on|pe|qc|sk|yt|can)/",
+      "sitemap_lastmod_unreliable": true,
+      "max_jobs": 4000,
+      "max_pages_per_run": 200,
+      "official_domain": "stantec.com",
+      "also_official": [
+        "stantec.jobs"
+      ],
+      "also_official_note": "stantec.com's careers page leads to stantec.jobs (checked 2026-12-22).",
+      "found_on": "https://stantec.jobs/",
+      "enabled": false,
+      "refresh_hours": 336
     },
     {
       "id": "lakeland",

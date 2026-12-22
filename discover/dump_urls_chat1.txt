@@ -1,17 +1,7 @@
 # Chat 1's sample pages (scripts/find_sites.py, only = dump:dump_urls_chat1). "<address> => <pattern>" also reads two matching links.
-https://jobs.interiorhealth.ca/sitemap.xml => /ViewJobPosting/
-https://jobs.interiorhealth.ca/JobSearch/s-/0-0-0-0-0-false-0-0
-https://stantec.jobs/sitemaps/index.xml => sitemap
-https://stantec.jobs/locations/can/jobs/ => /[0-9A-F]{32}/job
-https://careers.atkinsrealis.com/sitemapindex.xml => sitemap
-https://careers.atkinsrealis.com/en/global-locations/canada/jobs-in-canada => /en/job[^s]
-https://careers.atkinsrealis.com/en/jobs?location=Canada => /job/
-https://jobs.bombardier.com/
-https://jobs.bombardier.com/search/?q=&locationsearch=Canada
-https://sunnybrook.talcura.com/robots.txt
-https://sunnybrook.talcura.com/scripts/careers.js
-https://www.mapleleaffoods.com/wp-content/plugins/maple-leaf-corporate-blocks/build/blocks/job-listing/view.js
-https://careers.blood.ca/search/
-https://jobs.dayforcehcm.com/en-US/yyc/CANDIDATEPORTAL
-https://hhsc.taleo.net/careersection/2/jobdetail.ftl?job=769636&lang=en
-https://www.wsib.ca/en/careers
+https://stantec.jobs/calgary-ab/junior-project-controller/B19F947F04664E8199F3A42F3559A968/job/
+https://stantec.jobs/thunder-bay-on/junior-project-controller/0A61670CE13D42079D5A9BB7049954B6/job/
+https://careers.atkinsrealis.com/en/jobs/instrumentation-and-controls-engineer-r-167063
+https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en => (?i)job
+https://jobs.bombardier.com/sitemap.xml => /job/
+https://www.mapleleaffoods.com/careers/job-search/ => /job
