@@ -33,3 +33,43 @@ def write_json_atomic(path, obj) -> None:
     # Serialise first: if obj cannot be encoded, the existing file is never touched.
     text = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
     write_bytes_atomic(path, text.encode("utf-8"))
+
+
+# The job list (data/normalized/jobs.json) does not repeat the posting texts: each one is already saved in its employer's
+# own file, data/raw/<employer>/postings.json. With the texts the list was 89 MB on 2026-12-22, and GitHub refuses a file
+# over 100 MB, which would have stopped every save. Always open the list with read_jobs(), which puts the texts back.
+
+class PostingTexts:
+    """The saved posting texts, looked up by employer and job address. Each employer's file is read once, when needed."""
+
+    def __init__(self, data_root):
+        self.raw, self.read = Path(data_root) / "raw", {}
+
+    def get(self, source_id, job_key):
+        if source_id not in self.read:
+            try:
+                postings = (read_json(self.raw / str(source_id) / "postings.json", default=None) or {}).get("postings", [])
+                self.read[source_id] = {p.get("canonical_url"): p.get("document_text") or None for p in postings}
+            except (ValueError, OSError, AttributeError):
+                self.read[source_id] = {}            # unreadable: the text is missing until the file is repaired
+        return self.read[source_id].get(job_key)
+
+
+def with_texts(jobs: list, texts: PostingTexts) -> list:
+    """The jobs, each with its "description". A job that carries its own text (kept from before) is left as it is."""
+    return [j if "description" in j else
+            {**j, "description": texts.get(j.get("source_id"), j.get("job_key")) if j.get("text_hash") else None} for j in jobs]
+
+
+def without_texts(jobs: list, texts: PostingTexts) -> list:
+    """The jobs as they are written to jobs.json. A text that is not in the employer's file stays, so none is ever lost."""
+    return [j if j.get("description") and j["description"] != texts.get(j.get("source_id"), j.get("job_key")) else
+            {k: v for k, v in j.items() if k != "description"} for j in jobs]
+
+
+def read_jobs(path, default=None):
+    """data/normalized/jobs.json with the posting texts put back."""
+    doc = read_json(path, default=None)
+    if not doc:
+        return default if doc is None else doc
+    return {**doc, "jobs": with_texts(doc.get("jobs", []), PostingTexts(Path(path).parent.parent))}

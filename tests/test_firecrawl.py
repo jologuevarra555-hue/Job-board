@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 from urllib.error import HTTPError
 
+from pipeline import storage
 from pipeline import firecrawl, scrapling_fetch
 from pipeline.fetch import FetchError, Fetched
 from pipeline.normalize import normalize_all
@@ -184,7 +185,7 @@ class Collect(unittest.TestCase):
     def test_normalized_job_has_the_posting_text(self):
         self.run_once(at())
         normalize_all(self.out, [SOURCES["grandeprairie"]])
-        jobs = {j["job_key"]: j for j in read_json(self.out / "normalized" / "jobs.json")["jobs"]}
+        jobs = {j["job_key"]: j for j in storage.read_jobs(self.out / "normalized" / "jobs.json")["jobs"]}
         g = jobs[JOB_1428]
         self.assertIn("Qualifications", g["description"])
         self.assertEqual((g["title"], g["closing_date"], g["salary_text"]),

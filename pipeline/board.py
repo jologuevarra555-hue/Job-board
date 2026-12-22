@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
 from .locations import PROVINCES as PROVINCE_NAMES, resolve
-from .storage import read_json
+from .storage import read_jobs, read_json
 
 ROOT = Path(__file__).resolve().parent.parent
 DISPLAY_ZONE = "America/Edmonton"      # the owner's time zone: every time shown on screen is Edmonton time
@@ -74,7 +74,7 @@ def load_jobs(root: Path, today: date, jobs_file=None) -> list:
     """Every saved job that is still listed and whose closing date has not passed."""
     path = Path(jobs_file) if jobs_file else Path(root) / "data" / "normalized" / "jobs.json"
     try:
-        norm = read_json(path, default=None)
+        norm = read_jobs(path)
     except (ValueError, OSError) as e:
         raise Refusal(f"{path} could not be read ({e}). Nothing was changed.")
     if not norm:
