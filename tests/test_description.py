@@ -99,6 +99,14 @@ Privacy"""
             with self.subTest(raw=raw):
                 self.assertEqual(posting_text(raw), "")
 
+    def test_letters_a_pdf_joined_are_taken_apart(self):
+        for joined, plain in (("Beneﬁts for oﬃce staﬀ, ﬂexible", "Benefits for office staff, flexible"),
+                              ("La personne Ɵtulaire", "La personne titulaire"), ("PosiƟon: MicrosoŌ Oﬃce", "Position: Microsoft Office"),
+                              ("AƩendance in a commiƩee seƫng", "Attendance in a committee setting"),
+                              ("Straƞord. AŌer hours", "Stratford. After hours"),
+                              ("Jobs in Ōtaki and TŌKYŌ, Ʃ = 5", "Jobs in Ōtaki and TŌKYŌ, Ʃ = 5")):     # letters that are meant
+            self.assertEqual(posting_text(joined), plain)
+
     def test_keep_meaningful_text_even_if_it_looks_like_ui(self):
         raw = """Home Care
 # of Openings:

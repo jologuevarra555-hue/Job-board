@@ -28,8 +28,8 @@ the same job would then be on the board twice.
 - **Looked up:** all 479 employers of both lists. At 21:05 UTC on 2026-12-22, 201 employers of chat 5's lists were on and 188 of them
   had jobs on the board: 5,497 jobs.
 - **On, but with an empty job list** each time they were read: BC Assessment, WorkplaceNL, National Gallery of Canada, Municipality of
-  the County of Kings, Midland, Wetaskiwin. Fraser Valley Regional District's page loads without a job link in it: look at it once
-  more. They are read again after every merge, so a new job appears by itself.
+  the County of Kings, Midland, Wetaskiwin. Fraser Valley Regional District lists only jobs marked "Filled" or "Reviewing", which are
+  left out. They are read again after every merge, so a new job appears by itself.
 - **Descriptions still being read:** Saskatchewan Health Authority (1,692 to go, 200 a run) and Manitoba's health regions (`wrha`, 1,110
   to go, 300 a run). Their jobs are on the board already, with a link to the employer.
 - **First group (Build 135):** 94 employers that fit a reader the project already had: Canadian Nuclear Laboratories, NRC, Marine
@@ -83,6 +83,10 @@ the same job would then be on the board twice.
   `ui/translate.js` translates on the visitor's own device with Mozilla's Firefox translator (`ui/translate.txt`: sources, licence,
   checksums), downloaded once (28 MB) when the button is first pressed, so nothing is sent anywhere and there is no key or bill. Job
   words it gets wrong ("Plongeur" became "Diver") are listed under JOBS in that file.
-- **Not added, needs the owner's yes:** towns whose own site answers with a robot check and that also post on those boards:
-  Saguenay, Shawinigan, Drummondville, Saint-Jérôme, Saint-Lambert, Campbell River, Sunshine Coast Regional District.
+- **Seven more towns on those boards** (the owner said yes on 2026-12-22): Saguenay, Shawinigan, Drummondville, Saint-Jérôme and
+  Saint-Lambert (rimq.qc.ca), Campbell River and Sunshine Coast Regional District (municipalinfonet.com). Their own sites answer with
+  a robot check and are not read. At the trial: 37 jobs, all with full text (runs 51173800419 and 51173805713). At most 8 job pages
+  a run each, 20 seconds apart: a new town fills in over a run or two.
+- **Joined letters from PDF postings** ("beneﬁt", "posiƟon", "MicrosoŌ") are taken apart while the board is built
+  (`_letters_apart` in `pipeline/description.py`): 296 postings of 24 employers on 2026-12-22.
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.

@@ -118,11 +118,23 @@ def _without_index(lines):
     return lines
 
 
+# Some PDF files join letters into one character ("bene\ufb01t"), and some fonts name the joined ones after other letters
+# ("posi\u019fon", "a\u01a9endance", "Micros\u014c"), so words looked broken and a search for them found nothing.
+_JOINED = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st"})
+_MISNAMED = {"\u019f": "ti", "\u01a9": "tt", "\u01ab": "tti", "\u019e": "tf", "\u014c": "ft"}
+_MISNAMED_IN_A_WORD = re.compile("(?<=[a-z\u00df-\u00ff])[\u019f\u01a9\u01ab\u019e\u014c]|\u019f(?=[a-z\u00df-\u00ff])|"
+                                 "(?<=[A-Z])[\u01a9\u01ab\u019e\u014c](?=[a-z\u00df-\u00ff])")
+
+
+def _letters_apart(text: str) -> str:
+    return _MISNAMED_IN_A_WORD.sub(lambda m: _MISNAMED[m[0]], text.translate(_JOINED))
+
+
 def posting_text(text: str) -> str:
     """Keep job content, dropping page controls only when they occupy a whole line."""
     if not text:
         return ""
-    text = _page_body(text.replace("\r\n", "\n"))
+    text = _page_body(_letters_apart(text).replace("\r\n", "\n"))
     markdown = any(mark in text for mark in ("](", "## ", "**", "<br", r"\*", "\n| ---")) or text.startswith("# ")
     if markdown:
         text = _plain(text)
