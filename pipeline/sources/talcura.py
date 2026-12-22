@@ -110,11 +110,18 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if total is not None and len(rows) < total and not (limit and len(rows) >= limit):
         try:
             found = {r["url"]: r for r in rows}
-            for html in (render or browser.pages)(source["url"], wait_for=ROW_LINK, next_button=NEXT_BUTTON, max_pages=MAX_PAGES):
-                for r in parse_listing(html, source["url"])[0]:
+            pages = (render or browser.pages)(source["url"], wait_for=ROW_LINK, next_button=NEXT_BUTTON, max_pages=MAX_PAGES)
+            for n, html in enumerate(pages, 1):
+                try:
+                    more = parse_listing(html, source["url"])[0]
+                except ParseError:
+                    shown = " ".join(BeautifulSoup(html, "html.parser").get_text(" ").split())[:160]
+                    note = f" Page {n} in the browser was not a job list, but: {shown!r}."
+                    break
+                for r in more:
                     found.setdefault(r["url"], r)
             rows = list(found.values())
-        except (FetchError, ParseError) as e:
+        except FetchError as e:
             note = f" The browser could not read the rest of the list ({e})."
     if not rows:
         return RunResult("no_postings_found", "The job list showed no jobs. Not treating that as 'all closed'. "
