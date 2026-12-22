@@ -51,6 +51,10 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             "sasktel": "SK", "nshealth": "NS", "novascotia": "NS", "nbpower": "NB"}
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
+CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York Campus"): "Toronto, ON",
+          ("seneca", "Downsview Campus"): "Toronto, ON", ("seneca", "King Campus"): "King City, ON",
+          ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON"}
+MORE = re.compile(r"\s*\+\s*\d+ more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
 
 
 def key(s):
@@ -187,6 +191,7 @@ def resolve(source, location, description, url="", title=""):
         add("Edmonton, AB")
     if source in TOWN_FIRST:
         add(town_first(location, hint))
+    location = CAMPUS.get((source, location)) or MORE.sub("", location)
     add(location)
     multi = MULTI.search(location)
     if not any(regions.values()) or multi or not local or len(regions) > 1:
