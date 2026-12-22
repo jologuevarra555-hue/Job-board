@@ -49,6 +49,12 @@ class Talcura(unittest.TestCase):
         got = self.run_it(lambda url, **kw: [LIST, second])
         self.assertEqual((got.status, len(got.postings)), ("ok", 4))
 
+    def test_a_strange_page_keeps_what_was_read_and_is_named(self):
+        second = LIST.replace("JobId=15651", "JobId=20001").replace("JobId=16410", "JobId=20002")
+        got = self.run_it(lambda url, **kw: [LIST, second, "<html><p>Please wait</p></html>"])
+        self.assertEqual((got.status, len(got.postings)), ("ok", 4))
+        self.assertIn("Page 3 in the browser was not a job list, but: 'Please wait'", got.message)
+
     def test_without_the_browser_the_first_page_is_kept(self):
         def broken(url, **kw):
             raise FetchError("no browser here")
