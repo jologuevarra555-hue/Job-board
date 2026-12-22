@@ -26,6 +26,8 @@ what is still open, so a new chat can pick up without the old conversation.
   Saving (`scripts/save_data.py`): when a chat changes sources.json, or another run saves data, while a collection is
   reading, the job list is worked out again on top of the newest version and the collection is kept (before 2026-12-22 all
   of it was thrown away). It still stops when two runs hold different versions of an employer that was already saved.
+- **New employers** (`.github/workflows/new-employers.yml`): after every merge it reads only
+  the employers just switched on that have no saved jobs yet (`fetch-enabled --only-new`), then publishes the board.
 - **Find job sites** (`scripts/find_sites.py`, manual): checks `discover/candidates.json` (199 employers) and prints a
   `FOUND {json}` line per employer with the hiring system it uses. With input `only=dump` it prints the pages listed in
   `discover/dump_urls.txt` (gzip+base64 between DUMP-BEGIN/DUMP-END) so a chat can build a reader from real pages,
