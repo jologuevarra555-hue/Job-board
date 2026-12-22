@@ -150,6 +150,7 @@ class BoardData(unittest.TestCase):
                           "https://apply.workable.com/j/4B655CEDB2"))
         self.assertIn("Job Level: ENG D", first["text"])
         self.assertIsNone(second["employment_status"])       # "Other" says nothing
+<<<<<<< HEAD
 
     def test_french_copies_and_deadlines_in_the_text(self):                    # Export Development Canada, 2026-12-22
         def job(n, title, text):
@@ -162,6 +163,8 @@ class BoardData(unittest.TestCase):
         self.assertEqual([j["source_job_id"] for j in jb.without_french_copies(jobs)], ["1", "3"])
 
     def test_workable_addresses(self):
+=======
+>>>>>>> origin/main
         self.assertEqual(jb.board_from_url("https://apply.workable.com/altalink/?lng=en"), ("workable", "altalink"))
         self.assertIsNone(jb.board_from_url("https://apply.workable.com/j/4B655CEDB2"))     # one job, not a board
 

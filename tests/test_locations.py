@@ -37,11 +37,14 @@ class Locations(unittest.TestCase):
         self.assertEqual(resolve("aer", "Edmonton Regional Office; Fort McMurray", "")[0], {"AB": ["Edmonton", "Fort McMurray"]})
         self.assertEqual(resolve("unknown", "Calgary Suncor Building", "")[0], {})
 
+<<<<<<< HEAD
     def test_first_town_of_several_and_campuses(self):
         self.assertEqual(resolve("cmhc", "Ottawa +5 more…", "")[0], {"ON": ["Ottawa"]})
         self.assertEqual(resolve("pcl", "Halifax, Nova Scotia, CA +2 more…", "")[0], {"NS": ["Halifax"]})
         self.assertEqual(resolve("seneca", "Newnham Campus", "")[0], {"ON": ["Toronto"]})
 
+=======
+>>>>>>> origin/main
     def test_cached_detail_survives_summary(self):
         source = dict(id="sample", company="Example", url="https://example.org")
         rows = [dict(url=source["url"] + "/1", title="Program Officer", location="2 Locations")]

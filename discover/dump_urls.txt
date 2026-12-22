@@ -1,14 +1,3 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://careers.cn.ca/job/Burlington-Train-Conductor-ON-L7R-3X5/606277017/
-https://careers.cn.ca/job/Burlington-Chef-fe-de-train-CA-ON-L7R-3X5/606277117/
-https://municipalinfonet.com/jobs/municipal/employer/12586/0/city-of-kamloops.html => /job/opportunity/municipal/\d+/city-of-kamloops
-https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T2P-2V7/608488717/
-https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T2P-2V7/608488517/
-https://municipalinfonet.com/jobs/municipal/employer/12602/0/city-of-kelowna.html
-https://careers.cn.ca/job/Smithers-Track-Maintenance-Foreperson-BC-V0J-2N0/607531617/
-https://careers.cn.ca/job/Smithers-Contrema%C3%AEtre-entretien-des-voies-BC-V0J-2N0/607531717/
-https://municipalinfonet.com/jobs/municipal/employer/12855/0/city-of-maple-ridge.html
-https://municipalinfonet.com/jobs/opportunity/municipal/employers/list/1/p/2
-https://municipalinfonet.com/jobs/opportunity/municipal/employers/list/1/p/3
-https://rimq.qc.ca/emplois/offres/municipal/employeurs/list/1/p/1
-https://careers.cn.ca/robots.txt
+https://municipalinfonet.com/sitemap_index_MS.xml => (?i)job|emploi
+https://rimq.qc.ca/sitemap_index_FM.xml => (?i)job|emploi|offre
