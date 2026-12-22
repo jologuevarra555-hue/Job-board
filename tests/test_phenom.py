@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.fetch import Fetched
+from pipeline.fetch import Fetched, on_the_wire
 from pipeline.sources import ADAPTERS, phenom
 
 BASE = "https://jobs.example-bank.com"
@@ -58,6 +58,14 @@ class Phenom(unittest.TestCase):
                                                          ("BANKR2EXTERNALENCA", "Analyst New York"),
                                                          ("BANKR3EXTERNALENCA", "Developer")])
         self.assertEqual(phenom.parse_sitemap(INDEX)[0], "index")
+
+    def test_worldwide_addresses(self):                                        # Cisco, Winners' owner TJX, Roche
+        self.assertEqual(phenom.parse_sitemap(SITEMAP.replace("/ca/en/job/", "/global/en/job/"))[1][0][1], "BANKR1EXTERNALENCA")
+
+    def test_accented_addresses_can_be_asked_for(self):                        # Circle K, Bird Construction
+        self.assertEqual(on_the_wire(BASE + "/ca/en/job/7/Pr\u00e9pos\u00e9%28e%29?a=b"),
+                         BASE + "/ca/en/job/7/Pr%C3%A9pos%C3%A9%28e%29?a=b")
+        self.assertEqual(on_the_wire(BASE + "/x?a=b%20c|d"), BASE + "/x?a=b%20c|d")      # others go out as they always did
 
     def test_only_jobs_in_canada_are_kept_and_others_are_not_read_again(self):
         with tempfile.TemporaryDirectory() as tmp:

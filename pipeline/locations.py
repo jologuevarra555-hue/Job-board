@@ -76,6 +76,8 @@ REGIONAL.update({
                      "indwell", "cmhayork"), "ON"),
     "ymcaquebec": "QC", "renaissance": "QC", "ancnl": "NL", "novascotiaspca": "NS",
 })
+# chat 4's private employers that work in one province and write a branch's name ("Burquitlam Branch")
+REGIONAL["coastcapital"] = "BC"
 # chat 5's governments, agencies, police and towns: those that work in one town, and those that work in one province
 LOCAL.update({
     "haltonhills": "Halton Hills ON", "stthomas": "St. Thomas ON", "tecumseh": "Tecumseh ON", "lakeshore": "Lakeshore ON",
