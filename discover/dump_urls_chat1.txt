@@ -1,41 +1,17 @@
 # Chat 1's sample pages (scripts/find_sites.py, only = dump:dump_urls_chat1). "<address> => <pattern>" also reads two matching links.
-https://yyc.careers/Opportunity.aspx?JobId=1210
-https://careers.worksafebc.com/robots.txt
-https://careers.worksafebc.com/
-https://sunnybrook.ca/join-our-team/current-opportunities/
-https://careers.lhsc.on.ca/robots.txt
-https://careers.lhsc.on.ca/
-https://www.mapleleaffoods.com/careers/job-search/
-https://careers.icbc.com/robots.txt
-https://careers.icbc.com/
-https://jobs.interiorhealth.ca/robots.txt
-https://jobs.interiorhealth.ca/
-https://jobs.phsa.ca/robots.txt
-https://jobs.phsa.ca/
-https://careers.sgi.sk.ca/
-https://horizonnb.itacit.com/robots.txt
-https://horizonnb.itacit.com/itacit-career-ui/postings?CLIENT=73224542677&SID=3&LANGUAGE=en
-https://careers.atkinsrealis.com/robots.txt
-https://careers.atkinsrealis.com/en/jobs?location=Canada => /en/jobs?/[^?]*[0-9]
-https://gjobs.neogov.ca/careers/home/index?agency=calgarypubliclibrary&sort=PositionTitle&isDescendingSort=false
-https://eips.simplication.com/Applicant/jobposting/jobpostings.aspx
-https://jobs.fraserhealth.ca/robots.txt
-https://jobs.fraserhealth.ca/
-https://careers.vch.ca/robots.txt
-https://careers.vch.ca/
-https://careers.providencehealthcare.org/robots.txt
-https://careers.providencehealthcare.org/
-https://jobs.humber.ca/robots.txt
-https://careers.humber.ca/robots.txt
-https://careers.stantec.com/robots.txt
-https://stantec.jobs/robots.txt
-https://stantec.jobs/
-https://careers.definity.com/robots.txt
-https://careers.definity.com/
-https://jobs.definityfinancial.com/
-https://careers.emera.com/robots.txt
-https://careers.blood.ca/robots.txt
-https://jobs.blood.ca/robots.txt
-https://careers.rrc.ca/robots.txt
-https://careers.ottawahospital.on.ca/robots.txt
-https://careers.yvr.ca/robots.txt
+https://jobs.interiorhealth.ca/sitemap.xml => /ViewJobPosting/
+https://jobs.interiorhealth.ca/JobSearch/s-/0-0-0-0-0-false-0-0
+https://stantec.jobs/sitemaps/index.xml => sitemap
+https://stantec.jobs/locations/can/jobs/ => /[0-9A-F]{32}/job
+https://careers.atkinsrealis.com/sitemapindex.xml => sitemap
+https://careers.atkinsrealis.com/en/global-locations/canada/jobs-in-canada => /en/job[^s]
+https://careers.atkinsrealis.com/en/jobs?location=Canada => /job/
+https://jobs.bombardier.com/
+https://jobs.bombardier.com/search/?q=&locationsearch=Canada
+https://sunnybrook.talcura.com/robots.txt
+https://sunnybrook.talcura.com/scripts/careers.js
+https://www.mapleleaffoods.com/wp-content/plugins/maple-leaf-corporate-blocks/build/blocks/job-listing/view.js
+https://careers.blood.ca/search/
+https://jobs.dayforcehcm.com/en-US/yyc/CANDIDATEPORTAL
+https://edmonton.taleo.net/careersection/2/jobsearch.ftl?lang=en
+https://www.wsib.ca/en/careers

@@ -33,7 +33,7 @@ US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Stud
 MAX_LIST_PAGES = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
-                     r"date de fermeture|date limite(?: pour postuler)?)\s*[:\-]?\s*(?:[A-Za-z]+day,?\s*|le\s+)?([A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|"
+                     r"date de fermeture|date limite(?: pour postuler)?)\s*[:\-]?\s*(?:[A-Za-z]+day,?\s*|le\s+)?([A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}|"
                      r"\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}\.?,?\s+\d{4})", re.I)
 CLOSING_MDY = re.compile(r"closing date\s*:?\s*(\d{1,2})/(\d{1,2})/(20\d\d)\b", re.I)
 
@@ -54,7 +54,7 @@ def parse_date(s):
     """'January 9, 2027', 'Jan 9, 2027', '9 January 2027', '2027-01-09' -> '2027-01-09'; anything else -> None."""
     if not s:
         return None
-    s = s.strip().replace(".", "")
+    s = re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", s.strip().replace(".", ""))
     m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
     if m:
         return s

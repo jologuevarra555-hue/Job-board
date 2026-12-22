@@ -241,7 +241,8 @@ def trial(ids, pages=None) -> int:
                 continue
             errs = collections.Counter((p.get("retrieval_error") or "")[:160] for p in posts if p.get("retrieval_error"))
             for msg, n in errs.most_common(3):
-                print(f"TRIAL   {n} x {msg}", file=sys.stderr)
+                where = next((p.get("url") or p.get("detail_url") for p in posts if (p.get("retrieval_error") or "")[:160] == msg), None)
+                print(f"TRIAL   {n} x {msg}" + (f" (for example {where})" if where else ""), file=sys.stderr)
             withtext = [p for p in posts if p.get("document_text")]
             print(f"TRIAL   {len(withtext)}/{len(posts)} with full text"
                   + (f"; sample: {withtext[0].get('title')!r}, {len(withtext[0]['document_text'])} characters" if withtext else ""),

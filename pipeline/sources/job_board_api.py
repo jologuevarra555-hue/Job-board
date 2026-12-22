@@ -224,13 +224,16 @@ def _workable(data):
         names = [", ".join(filter(None, (_s(p.get("city")), _s(p.get("region")) or _s(p.get("country"))))) for p in places]
         text = _text(j.get("description"))
         closes = CLOSING.search(text or "")         # Workable has no field for it; some employers write it in the text
+        posted, ends = _date(j.get("published_on")), parse_date(closes.group(1)) if closes else None
+        if posted and ends and ends < posted:       # EDC: "January 6, 2026" on a job posted in December 2026
+            closes = ends = None
         out.append(_job(j.get("shortcode"), j.get("title"), j.get("url"),
-                        closing_date=parse_date(closes.group(1)) if closes else None,
+                        closing_date=ends,
                         closing_date_text=closes.group(0) if closes else None,
                         department=_s(j.get("department")),
                         employment_status=None if j.get("employment_type") == "Other" else _s(j.get("employment_type")),
                         location="; ".join(dict.fromkeys(n for n in names if n)) or None,
-                        posted_date=_date(j.get("published_on")),
+                        posted_date=posted, countries=[_s(p.get("country")) for p in places if _s(p.get("country"))],
                         application_url=_s(j.get("application_url")),
                         text=text))
     return out
@@ -283,6 +286,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         jobs = parse_board(platform, got.body)
     except ParseError as e:
         return RunResult("parse_failed", f"{e}. {kept_msg}")
+    for j in list(jobs):
+        countries = j.pop("countries", None)
+        if source.get("canada_only") and countries and "Canada" not in countries:
+            jobs.remove(j)                          # an office abroad (EDC: Seoul)
     if source.get("french_copies"):
         jobs = without_french_copies(jobs)
     if not jobs:

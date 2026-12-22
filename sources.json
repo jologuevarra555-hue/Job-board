@@ -2690,6 +2690,7 @@
       "found_on": "https://www.edc.ca/en/about-us/careers.html",
       "enabled": false,
       "french_copies": true,
+      "canada_only": true,
       "refresh_hours": 168
     },
     {
@@ -2712,6 +2713,37 @@
         "translink.bc.ca"
       ],
       "also_official_note": "translink.ca's careers page links to careersconnect.translink.bc.ca, checked 2026-12-22."
+    },
+    {
+      "id": "icbc",
+      "company": "ICBC",
+      "adapter": "sf_rmk",
+      "url": "https://careers.icbc.com",
+      "official_domain": "icbc.com",
+      "found_on": "https://careers.icbc.com/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "bloodservices",
+      "company": "Canadian Blood Services",
+      "adapter": "sf_rmk",
+      "url": "https://careers.blood.ca",
+      "official_domain": "blood.ca",
+      "found_on": "https://careers.blood.ca/robots.txt",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "yyc",
+      "company": "Calgary Airport Authority",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/yyc/CANDIDATEPORTAL/jobs",
+      "official_domain": "yyc.careers",
+      "found_on": "https://yyc.careers/Opportunities.aspx",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168
     },
     {
       "id": "lakeland",

@@ -17,10 +17,23 @@ what is still open, so a new chat can pick up without the old conversation.
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
+  - Switched on so far: 36 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Still switched off in sources.json: `lcbo`, `finning`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answered 429 to every
+    trial; try them one at a time), `cae` (its Canada filter has another name: a failed trial now prints the names Workday uses),
+    `bombardier` (jobs.bombardier.com did not answer), `wsib` (Oracle list answered with no jobs: probably another `site_number`),
+    `edc` and `translink` (second trial with new settings).
+  - Refused, so left out: SickKids and NB Power (their robots.txt cannot be read); Explore Edmonton, Calgary Catholic, Shell
+    Canada, Vancouver Coastal Health, Humber, YVR, Canadian Blood Services, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT, Lethbridge
+    Polytechnic, Island Health, Co-operators, Cameco and TTC (robots.txt forbids the job list).
+  - Would need a new reader: classic Taleo (Edmonton Public Library `edmonton.taleo.net`, Hamilton Health Sciences
+    `hhsc.taleo.net`), Calgary Airport (yyc.careers: plain list and `/Opportunity.aspx?JobId=N`), Calgary Public Library
+    (gjobs.neogov.ca), Elk Island Public Schools (eips.simplication.com), Horizon Health (itacit), Unity Health (Infor).
 - **Chat 1's area, still open:**
   - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
   - iCIMS (Guelph, Thunder Bay, Region of Peel, Victoria): retried 2026-12-22, still no DNS answer from here or from
     Firecrawl (also careersen-thunderbay.icims.com), while guelph.ca still links there. Try again later; a reader is needed then.
+    It is not only these four: Manitoba Public Insurance and the Alberta Securities Commission (careers-mpi / careers-asc.icims.com)
+    have no DNS answer either, so the fault is on iCIMS's side.
     Victoria and Thunder Bay can come from Job Bank meanwhile (next point).
   - **Job Bank (reader `job_bank`): switched on 2026-12-22, the owner said yes to reading it through Firecrawl.** Its robots.txt allows
     everything (5 s between pages), but its firewall drops GitHub's computers without an answer (run 50958986217: 18 time-outs
@@ -122,7 +135,8 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
   that had trouble; the data was still saved. 90-minute limit. Runs the unit tests first.
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
-  and are read one after another, because Workday answers HTTP 429 when read at once.
+  and are read one after another, because Workday answers HTTP 429 when read at once. Within a lane the employer that waited
+  longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).
   Saving (`scripts/save_data.py`): when a chat changes sources.json, or another run saves data, while a collection is
   reading, the job list is worked out again on top of the newest version and the collection is kept (before 2026-12-22 all
   of it was thrown away). It still stops when two runs hold different versions of an employer that was already saved.
@@ -184,6 +198,12 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 | ATB Financial | `schema_jobs` (careers.atb.com, Eightfold: sitemap and job pages). Its job data fills in two things by itself, so neither is shown: a closing date exactly 180 days after posting (`automatic_deadline_days`) and the type "full time", also for part-time jobs (`employment_type_unreliable`) | added 2026-12-22: 49 jobs, all with full text |
 | City of Barrie | `hiring_platform` (barrie.hiringplatform.ca, VidCruiter: one plain list, one page per job; a page with a "noindex" tag is treated as forbidden, as the platform's robots.txt asks) | added 2026-12-22: 33 jobs, all with full text |
 | Teck Resources, Nutrien | `sf_rmk` with `"list": "sitemap"` and `"canada_only": true`: the sitemap does not say where a job is, so the job page's "Location:" line decides; jobs abroad are remembered in `elsewhere.json` and not read again (`listed_jobs.save_in_countries`, shared with `phenom`). Addresses ending in a US ZIP code are never opened (389 of Nutrien's 604) | added 2026-12-22: of about 96 and 215 pages to read, only the Canadian ones are shown |
+| Bank of Canada, CMHC, IESO, Wawanesa, VIA Rail, PCL, TransAlta, Pembina, Gibson Energy, ARC Resources, BCLC, BC Transit, SaskTel, Nova Scotia Health, Government of Nova Scotia | `sf_rmk` (PCL, TransAlta, Pembina and Gibson also hire abroad: `"location_search": "Canada"`; "Ottawa +5 more…" is placed in the first town) | added 2026-12-22: 13, 43, 9, 46, 15, 104, 19, 14, 17, 13, 9, 3, 17, 241 and 80 jobs |
+| NAV CANADA, BDC, Capital Power, Keyera, AER, Northwestern Polytechnic, Langara | `workday` (Capital Power with `applied_facets`, Canada only) | added 2026-12-22: 24, 27, 19, 6, 4, 1 and 11 jobs |
+| BC Ferries, Federated Co-op, Trillium Health Partners, Metrolinx | `camh_oracle` | added 2026-12-22: 29, 569 (150 pages a run), 71 and 40 jobs. Trillium and Metrolinx give no town, only the province |
+| Sheridan, Seneca, George Brown, Olds College, Lakeland College | `njoyn`, `taleo_business`, `cornerstone`, `adp_wfn`, `peoplesoft_cg` | added 2026-12-22: 6, 17, 9, 8 and 30 jobs. Seneca writes its campus: `locations.CAMPUS` |
+| AFSC, Alberta Innovates, Sagen, Alberta Pensions Services | `dayforce` | added 2026-12-22: 5, 4, 8 and 6 jobs |
+| AltaLink | `job_board_api`, platform `workable` (public widget data; closing dates only when the text states one) | added 2026-12-22: 17 jobs |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -193,7 +213,9 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
 1. Read the saved evidence first (free): `retrieval_error` in `data/raw/<id>/postings.json` and the Collect jobs log.
 2. Put every page you need in `discover/dump_urls.txt` and run **Find job sites** once with `only = dump`.
 3. Build and test against those saved pages here.
-4. Run **Find job sites** with `only = trial:<id>,<id>` to run just those readers (nothing is saved).
+4. Run **Find job sites** with `only = trial:<id>,<id>` to run just those readers (nothing is saved). For a first look at several
+   employers use `quick:<id>,<id>` (the whole list, at most 10 job pages each); `dump:<name>` reads the pages listed in
+   `discover/<name>.txt`, so two chats do not share one list.
 5. Prefer plain public routes: a site's `sitemap.xml` (newer SuccessFactors sites list every job there, often with
    full text), public JSON, RSS. Never work around a site's session or token checks.
 - Workday "wd3" employers are marked `"slow"`: a moving slice of the list and up to 15 postings a run, stopping at the
