@@ -1962,8 +1962,11 @@
       "site": "Suncor_External",
       "official_domain": "suncor.com",
       "found_on": "https://www.suncor.com/en-ca/careers/how-to-apply",
-      "enabled": false,
-      "max_pages_per_run": 150,
+      "enabled": true,
+      "max_pages_per_run": 15,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "refresh_hours": 168,
       "applied_facets": {
         "locationCountry": [
@@ -1982,7 +1985,7 @@
       "site": "Experienced-Jobs",
       "official_domain": "sunlife.ca",
       "found_on": "https://www.sunlife.ca/en/careers/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 15,
       "refresh_hours": 168,
       "applied_facets": {
@@ -1992,6 +1995,7 @@
       },
       "applied_facets_note": "Canada only: Sun Life lists jobs in several countries (Workday's own Country filter).",
       "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5
     }
   ]
