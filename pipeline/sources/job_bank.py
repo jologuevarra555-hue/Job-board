@@ -1,4 +1,7 @@
-"""Job Bank (www.jobbank.gc.ca), the Government of Canada's public job board, for employers whose own careers site may not
+"""NOT USED since 2026-12-22: the owner does not want jobs from Job Bank. Do not switch it on (docs/HANDOFF.md, "Where jobs may
+come from"; tests/test_job_bank.py checks it).
+
+Job Bank (www.jobbank.gc.ca), the Government of Canada's public job board, for employers whose own careers site may not
 be read or cannot be reached. The employers' jobs are there because they post them on Job Bank themselves, or because
 Job Bank republishes CivicJobs.ca (municipal jobs in B.C. and elsewhere). Not every job of an employer is there.
 Its robots.txt allows every page and asks for 5 seconds between requests (checked 2026-12-22).
