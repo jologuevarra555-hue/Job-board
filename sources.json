@@ -12475,7 +12475,10 @@
       "found_on": "https://kwsphumane.ca/careers",
       "enabled": true,
       "refresh_hours": 168,
-      "home": "ON"
+      "home": "Kitchener ON",
+      "places": {
+        "Stratford Centre": "Stratford, ON"
+      }
     },
     {
       "id": "aggv",
@@ -12942,7 +12945,12 @@
       "found_on": "https://tngcommunityto.org/about-tng/tng-careers",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Toronto ON",
+      "places": {
+        "Winchester": "Toronto, ON",
+        "Ontario/Central Neighbourhood House": "Toronto, ON"
+      }
     },
     {
       "id": "norwood",
@@ -13038,8 +13046,8 @@
       "company": "World University Service of Canada (WUSC)",
       "adapter": "bamboohr",
       "url": "https://wusc.bamboohr.com/careers",
-      "skip_titles": "expression of interest|^\\[consultancy\\]",
-      "skip_titles_note": "Calls for proposals and consultancies abroad are not jobs in Canada.",
+      "skip_titles": "expression of interest|^\\[consultancy\\]|expert pool|consultant\\(s\\)|^Senior Program Officer, RLO Opportunity Fund",
+      "skip_titles_note": "Consultancies, a pool of experts and a job in Kampala (its list names no country) are left out; jobs in Canada stay.",
       "official_domain": "wusc.ca",
       "found_on": "https://wusc.ca/careers/",
       "enabled": true,
@@ -13061,7 +13069,8 @@
       "enabled": true,
       "default_location": "Kamloops, BC",
       "refresh_hours": 168,
-      "text_selector": ".ATS-position-header, .ATS-position-description"
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "skip_titles": "^general applications?$|^practicum students?$"
     },
     {
       "id": "vibranthealth",
@@ -13100,7 +13109,10 @@
       "found_on": "https://kerrysplace.org/working-at-kerrys-place/employment-autism-ontario/",
       "enabled": true,
       "refresh_hours": 168,
-      "home": "ON"
+      "home": "ON",
+      "places": {
+        "Peel/Dufferin": "Brampton, ON; Orangeville, ON"
+      }
     },
     {
       "id": "musculardystrophy",

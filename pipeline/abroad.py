@@ -17,7 +17,8 @@ Scotland Wales Northern_Ireland Ireland France Germany Deutschland Spain Portuga
 Luxembourg Switzerland Austria Poland Czech_Republic Czechia Slovakia Hungary Romania Bulgaria Greece Turkey Türkiye Denmark
 Sweden Norway Finland Iceland Estonia Latvia Lithuania Ukraine Serbia Croatia Slovenia Malta Cyprus Russia Israel Egypt Morocco
 Tunisia Algeria Nigeria Ghana Kenya South_Africa Saudi_Arabia United_Arab_Emirates UAE Qatar Kuwait Bahrain Oman Jordan Lebanon
-India Pakistan Bangladesh Sri_Lanka Nepal China China_Mainland Mainland_China Hong_Kong Hong_Kong_SAR Taiwan Japan South_Korea
+South_Sudan Sudan Uganda Tanzania Rwanda Burundi Ethiopia Somalia Malawi Zambia Zimbabwe Mozambique Senegal Mali Niger
+Burkina_Faso Benin Cameroon Haiti Iraq Afghanistan Myanmar Cambodia Laos Mongolia Fiji India Pakistan Bangladesh Sri_Lanka Nepal China China_Mainland Mainland_China Hong_Kong Hong_Kong_SAR Taiwan Japan South_Korea
 Korea Republic_of_Korea Singapore Malaysia Thailand Vietnam Viet_Nam Indonesia Philippines Australia New_Zealand Brazil Argentina
 Chile Colombia Peru Ecuador Uruguay Paraguay Bolivia Venezuela Costa_Rica Panama Guatemala Honduras El_Salvador Nicaragua
 Dominican_Republic Jamaica Bahamas Barbados Trinidad_and_Tobago Bermuda Cayman_Islands Kazakhstan Uzbekistan""".split()

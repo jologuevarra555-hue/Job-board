@@ -30,6 +30,7 @@ from pathlib import Path
 from ..budget import exhausted
 from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, utcnow
 from ..htmltext import INVISIBLE
+from ..left_out import left_out
 from ..storage import read_json, write_json_atomic
 
 MAX_CHARS = 60_000
@@ -75,8 +76,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     it failed): then nothing is marked no longer listed. "skip_titles" in sources.json is a pattern (upper or lower case
     alike) for jobs that are never read or saved, such as "(INTERNAL APPLICANTS ONLY)"."""
     from ..run import RunResult      # imported here to avoid a circular import
-    if source.get("skip_titles"):
-        rows = [r for r in rows if not re.search(source["skip_titles"], r.get("title") or "", re.I)]
+    rows = [r for r in rows if not left_out(source, r.get("title"))]
     out_dir = Path(out_root) / "raw" / source["id"]
     out_file = out_dir / "postings.json"
     existing = read_json(out_file, default=None) or {}
@@ -110,7 +110,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         # Interrupted batches retain every previously known posting and the last trusted count.
         kept = []
         for url, prior in old.items():
-            if url not in records:
+            if url not in records and not left_out(source, prior.get("title")):
                 kept.append(dict(prior, listed_now=False) if final and trusted and not limit else prior)
         postings = list(records.values()) + kept
         write_json_atomic(out_file, {
