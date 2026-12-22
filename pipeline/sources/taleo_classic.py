@@ -1,5 +1,5 @@
-"""Oracle Taleo Enterprise careers sites (<company>.taleo.net/careersection/<section>/): Hamilton Health Sciences, checked
-2026-12-22. (Taleo Business Edition, tre.tbe.taleo.net, is another product: reader taleo_business.)
+"""Oracle Taleo Enterprise careers sites (<company>.taleo.net/careersection/<section>/): Hamilton Health Sciences (job page
+checked 2026-12-22). (Taleo Business Edition, tre.tbe.taleo.net, is another product: reader taleo_business.)
 
 How it works, read-only, with the pages Taleo makes for visitors and search engines:
  * the list: https://<host>/careersection/sitemap.jss?portalCode=<section>&lang=en, the site's own sitemap: one address per open

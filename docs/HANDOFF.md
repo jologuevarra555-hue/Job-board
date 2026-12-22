@@ -34,19 +34,20 @@ The owner sorts every employer into one of three categories. Use these names whe
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 36 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Switched on so far: 40 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - Still switched off in sources.json: `lcbo`, `finning`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answered 429 to every
     trial; try them one at a time), `cae` (its Canada filter has another name: a failed trial now prints the names Workday uses),
     `bombardier` (jobs.bombardier.com did not answer), `wsib` (Oracle list answered with no jobs: probably another `site_number`),
-    `edc` (ready, waits for a last trial), `translink` (92 jobs listed; some job pages have another layout), `icbc`,
-    `bloodservices`, `yyc` (Calgary Airport): new, not tried yet.
+    `translink` (92 jobs listed; 6 of 10 job pages have another layout). New, switched off until a trial passes:
+    `interiorhealth` (sitemap, 1,336 jobs, 300 pages a run), `atkinsrealis` (Canada sitemap, English pages), `stantec` (sitemap,
+    only addresses in Canadian towns: about 2,050, but one job can be listed in up to 17 towns; decide how to show those first),
+    `hhs` (Hamilton Health Sciences) and `epl` (Edmonton Public Library) with the new reader `taleo_classic`.
+  - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8.
   - Refused, so left out: SickKids, NB Power, PHSA (jobs.phsa.ca) and Horizon Health (their robots.txt cannot be read); Explore Edmonton,
     Calgary Catholic, Shell Canada, Vancouver Coastal Health, Humber, YVR, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT,
     Lethbridge Polytechnic, Island Health, Co-operators, Cameco, TTC and WorkSafeBC (robots.txt forbids the job list); Elk Island
     Public Schools (ApplyToEducation: only after signing in); LHSC (PeopleSoft sign-in page).
-  - Would need a new reader: classic Taleo (Edmonton Public Library `edmonton.taleo.net`, Hamilton Health Sciences
-    `hhsc.taleo.net`), Interior Health (jobs.interiorhealth.ca, sitemap allowed), Stantec (stantec.jobs, sitemap allowed),
-    AtkinsRéalis, Sunnybrook (sunnybrook.talcura.com), Maple Leaf Foods, Unity Health (Infor). Calgary Public Library
+  - Would need a new reader: Sunnybrook (sunnybrook.talcura.com), Maple Leaf Foods, Unity Health (Infor). Calgary Public Library
     (gjobs.neogov.ca) had only two "future opportunities" on 2026-12-22.
 - **Chat 1's area, still open:**
   - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
@@ -234,8 +235,9 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 | NAV CANADA, BDC, Capital Power, Keyera, AER, Northwestern Polytechnic, Langara | `workday` (Capital Power with `applied_facets`, Canada only) | added 2026-12-22: 24, 27, 19, 6, 4, 1 and 11 jobs |
 | BC Ferries, Federated Co-op, Trillium Health Partners, Metrolinx | `camh_oracle` | added 2026-12-22: 29, 569 (150 pages a run), 71 and 40 jobs. Trillium and Metrolinx give no town, only the province |
 | Sheridan, Seneca, George Brown, Olds College, Lakeland College | `njoyn`, `taleo_business`, `cornerstone`, `adp_wfn`, `peoplesoft_cg` | added 2026-12-22: 6, 17, 9, 8 and 30 jobs. Seneca writes its campus: `locations.CAMPUS` |
-| AFSC, Alberta Innovates, Sagen, Alberta Pensions Services | `dayforce` | added 2026-12-22: 5, 4, 8 and 6 jobs |
-| AltaLink | `job_board_api`, platform `workable` (public widget data; closing dates only when the text states one) | added 2026-12-22: 17 jobs |
+| AFSC, Alberta Innovates, Sagen, Alberta Pensions Services, Calgary Airport (YYC) | `dayforce` | added 2026-12-22: 5, 4, 8, 6 and 8 jobs |
+| ICBC, Canadian Blood Services | `sf_rmk` | added 2026-12-22: 4 and 46 jobs |
+| AltaLink, Export Development Canada | `job_board_api`, platform `workable` (public widget data; closing dates only when the text states one). EDC lists each job in English and French and some abroad: `french_copies`, `canada_only` | added 2026-12-22: 17 and 15 jobs |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read

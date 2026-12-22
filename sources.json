@@ -2746,6 +2746,31 @@
       "refresh_hours": 168
     },
     {
+      "id": "hhs",
+      "company": "Hamilton Health Sciences",
+      "adapter": "taleo_classic",
+      "url": "https://hhsc.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+      "host": "hhsc.taleo.net",
+      "section": "2",
+      "official_domain": "hamiltonhealthsciences.ca",
+      "found_on": "https://www.hamiltonhealthsciences.ca/",
+      "enabled": false,
+      "max_pages_per_run": 200,
+      "refresh_hours": 336
+    },
+    {
+      "id": "epl",
+      "company": "Edmonton Public Library",
+      "adapter": "taleo_classic",
+      "url": "https://edmonton.taleo.net/careersection/epl-ext/jobsearch.ftl?lang=en",
+      "host": "edmonton.taleo.net",
+      "section": "epl-ext",
+      "official_domain": "epl.ca",
+      "found_on": "https://www.epl.ca/careers/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
       "id": "interiorhealth",
       "company": "Interior Health",
       "adapter": "schema_jobs",
