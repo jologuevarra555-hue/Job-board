@@ -11383,6 +11383,42 @@
       "refresh_hours": 168
     },
     {
+      "id": "ccaconstruction",
+      "company": "Canadian Construction Association",
+      "adapter": "own_pages",
+      "url": "https://www.cca-acc.com/careers/careers-listing/",
+      "job_path": "^/cca_careers/[a-z0-9-]+/$",
+      "official_domain": "cca-acc.com",
+      "found_on": "https://www.cca-acc.com/careers/careers-listing/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tungasuvvingat",
+      "company": "Tungasuvvingat Inuit",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs",
+      "official_domain": "tiontario.ca",
+      "found_on": "https://tiontario.ca/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "sciencenorth",
+      "company": "Science North",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs",
+      "official_domain": "sciencenorth.ca",
+      "found_on": "https://www.sciencenorth.ca/careers",
+      "enabled": false,
+      "default_location": "Sudbury, ON",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
       "id": "crna",
       "company": "College of Registered Nurses of Alberta",
       "adapter": "own_pages",
@@ -11395,18 +11431,6 @@
       "refresh_hours": 168
     },
     {
-      "id": "cphapharm",
-      "company": "Canadian Pharmacists Association",
-      "adapter": "own_pages",
-      "url": "https://www.pharmacists.ca/about-cpha/careers-at-cpha/",
-      "job_path": "^/about-cpha/careers-at-cpha/[a-z0-9-]+/$",
-      "official_domain": "pharmacists.ca",
-      "found_on": "https://www.pharmacists.ca/about-cpha/careers-at-cpha/",
-      "enabled": false,
-      "default_location": "Ottawa, ON",
-      "refresh_hours": 168
-    },
-    {
       "id": "barreauqc",
       "company": "Barreau du Québec",
       "adapter": "own_pages",
@@ -11414,7 +11438,7 @@
       "job_path": "^/fr/carrieres/[a-z0-9-]+/$",
       "official_domain": "barreau.qc.ca",
       "found_on": "https://www.barreau.qc.ca/fr/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
     },
@@ -11426,7 +11450,7 @@
       "job_path": "^/about/working-at-ibc/[a-z0-9-]+$",
       "official_domain": "ibc.ca",
       "found_on": "https://www.ibc.ca/about/working-at-ibc",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -11441,7 +11465,8 @@
       "found_on": "https://cba.ca/about-us/careers-at-cba",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "Career opportunity: "
     },
     {
       "id": "productcare",
@@ -11451,7 +11476,7 @@
       "job_path": "^/careers/[a-z0-9-]+/$",
       "official_domain": "productcare.org",
       "found_on": "https://www.productcare.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
     },
@@ -11463,7 +11488,7 @@
       "job_path": "^/about-us/careers/[a-z0-9-]+/$",
       "official_domain": "scaleai.ca",
       "found_on": "https://www.scaleai.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
     },
@@ -11475,7 +11500,7 @@
       "job_path": "^/en/careers/[a-z0-9-]+/$",
       "official_domain": "genomequebec.com",
       "found_on": "https://genomequebec.com/en/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
     },
@@ -11487,7 +11512,7 @@
       "job_path": "^/career/[a-z0-9-]+/$",
       "official_domain": "vinelandresearch.com",
       "found_on": "https://vinelandresearch.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Lincoln, ON",
       "refresh_hours": 168
     },
@@ -11500,7 +11525,7 @@
       "list_selector": ".wpb_text_column h3",
       "official_domain": "oceansupercluster.ca",
       "found_on": "https://oceansupercluster.ca/resources/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. John's, NL",
       "refresh_hours": 168
     },
@@ -11513,7 +11538,7 @@
       "title_selector": ".accordion__itemTitle",
       "official_domain": "cme-mec.ca",
       "found_on": "https://cme-mec.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -11525,7 +11550,7 @@
       "title_selector": ".collapse-panel__header",
       "official_domain": "ccmm.ca",
       "found_on": "https://www.ccmm.ca/fr/a-propos/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
     },
@@ -11537,7 +11562,7 @@
       "doc_path": "/wp-content/uploads/.*\\.pdf$",
       "official_domain": "actra.ca",
       "found_on": "https://www.actra.ca/careers-at-actra/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -11549,7 +11574,7 @@
       "doc_path": "/wp-content/uploads/.*\\.pdf$",
       "official_domain": "snolab.ca",
       "found_on": "https://www.snolab.ca/employment/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sudbury, ON",
       "refresh_hours": 168
     },
@@ -11560,7 +11585,7 @@
       "url": "https://acceleratorcentre.bamboohr.com/careers",
       "official_domain": "acceleratorcentre.com",
       "found_on": "https://www.acceleratorcentre.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Waterloo, ON",
       "refresh_hours": 168
     },
