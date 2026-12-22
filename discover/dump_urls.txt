@@ -1,11 +1,10 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://www.rimq.qc.ca/robots.txt
-https://www.rimq.qc.ca/emplois/municipal/employeur/7686/0/ville-de-longueuil.html => /offre/emplois/
-https://municipalinfonet.com/robots.txt
-https://municipalinfonet.com/job/opportunity/municipal/457169/city-of-kingston/public-works-operations/ontario/skilled-labourer-certified-arborist.html => /employer/
-https://www.abmunis.ca/robots.txt
-https://www.abmunis.ca/jobs => /jobs/[a-z]
-https://www.abmunis.ca/jobs/asset-management-analyst
-https://www.themuse.com/robots.txt
-https://www.themuse.com/api/public/jobs?company=CN&page=1
-https://www.careerbeacon.com/robots.txt
+https://www.abmunis.ca/jobs?page=1
+https://www.themuse.com/jobs/cn/train-conductor-d96bcd
+https://www.jobs.ca/robots.txt
+https://rimq.qc.ca/emplois/municipal/employeur/7686/0/ville-de-longueuil.html => /offre/emplois/
+https://www.abmunis.ca/jobs?page=2
+https://www.jobs.ca/job/9492ce19-6f7d-4845-ab04-e0f10b8eff1e
+https://municipalinfonet.com/jobs/municipal => /job/opportunity/municipal/\d
+https://www.abmunis.ca/jobs?page=3
+https://www.abmunis.ca/jobs?page=4
