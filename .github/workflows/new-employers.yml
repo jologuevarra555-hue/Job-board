@@ -1,0 +1,88 @@
+name: New employers
+
+# As soon as a chat's work is merged, this looks for employers that were just switched on in sources.json and have no
+# saved jobs yet, reads only those, and puts them on the board. No waiting for the next Collect jobs run.
+# With nothing new it stops after a few seconds. An employer that could not be read is tried again after the next merge
+# and by every Collect jobs run.
+on:
+  workflow_run:
+    workflows: ["Auto merge chat branches"]
+    types: [completed]        # also when that run is red: a held branch makes it red although others were merged
+  workflow_dispatch:
+
+permissions:
+  contents: write   # save the data files it produces
+  actions: write    # start "Publish site" when there are new jobs
+
+# Its own group, so it does not wait for a long collection. scripts/save_data.py keeps both runs' work.
+concurrency:
+  group: new-employers
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Always main, never the chat branch that started the merge.
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Look for employers without saved jobs
+        id: look
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          new = [s["id"] for s in json.loads(Path("sources.json").read_text(encoding="utf-8"))["sources"]
+                 if s.get("enabled", True) is not False and not Path("data/raw", s["id"], "postings.json").exists()]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print(f"found={'true' if new else 'false'}", file=f)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              print("New employers: " + (", ".join(new) or "none"), file=f)
+          PY
+
+      - name: Set up Python
+        if: steps.look.outputs.found == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        if: steps.look.outputs.found == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Read the new employers
+        id: fetch
+        if: steps.look.outputs.found == 'true'
+        continue-on-error: true
+        env:
+          JF_FETCH_BUDGET: "900"
+        run: timeout --kill-after=30s 18m python -m pipeline.cli fetch-enabled --only-new --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the job list
+        if: steps.fetch.outputs.any_ok == 'true'
+        run: |
+          python -m pipeline.cli normalize --allow-rejected
+          python -m pipeline.filter_cli run
+
+      - name: Save changed data files
+        if: steps.fetch.outputs.any_ok == 'true'
+        run: python scripts/save_data.py
+
+      - name: Publish the board
+        if: steps.fetch.outputs.any_ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-site.yml --ref main
+
+      - name: Report employers that could not be read
+        if: steps.fetch.outcome == 'failure'
+        env:
+          FAILED: ${{ steps.fetch.outputs.failed }}   # passed as data, never pasted into the script
+        run: |
+          echo "::error::These new employers could not be read: ${FAILED:-see the step above}. They are tried again automatically."
+          exit 1
