@@ -593,7 +593,7 @@
     },
     {
       "id": "hydroquebec",
-      "company": "Hydro-Qu\u00e9bec",
+      "company": "Hydro-Québec",
       "adapter": "sf_rmk",
       "url": "https://emploi.hydroquebec.com",
       "official_domain": "hydroquebec.com",
@@ -2146,6 +2146,40 @@
       "official_domain": "nutrien.com",
       "found_on": "https://jobs.nutrien.com/",
       "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "okotoks",
+      "company": "Town of Okotoks",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:Town of )?Okotoks",
+      "official_domain": "okotoks.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": true,
+      "default_location": "Okotoks, AB",
+      "lane": "abmunis",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stalbert",
+      "company": "City of St. Albert",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:City of )?St\\.? Albert",
+      "official_domain": "stalbert.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": true,
+      "default_location": "St. Albert, AB",
+      "lane": "abmunis",
       "refresh_hours": 168
     }
   ]

@@ -105,6 +105,11 @@ class SaveData(unittest.TestCase):
         sd.save(self.a)
         self.assertIn("data/normalized/rejected.json", self.remote_files())
 
+    def test_the_list_of_jobs_abroad_is_kept(self):             # else every run reads those pages again (Teck, RBC)
+        write(self.a, "data/raw/teck/elsewhere.json", {"https://jobs.teck.com/job/1/": {"countries": ["Chile"]}})
+        sd.save(self.a)
+        self.assertIn("data/raw/teck/elsewhere.json", self.remote_files())
+
     def test_staged_code_stays_out_of_commit(self):
         write(self.a, "notes.txt", "private")
         run(self.a, "add", "notes.txt")
