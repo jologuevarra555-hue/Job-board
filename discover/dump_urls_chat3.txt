@@ -1,26 +1,10 @@
 # Chat 3's sample pages, non-profits (scripts/find_sites.py, only = dump:dump_urls_chat3). "<address> => <pattern>" also reads two matching links.
-https://plus.avanti.ca/robots.txt
-https://plus.avanti.ca/api/public/companies/bfc701da-25f6-454b-b10e-4d472a2cc284/job-posts
-https://scopesociety.bamboohr.com/careers/list
-https://careers.reena.org/jobs/526857
-https://coolaid.startdate.ca/robots.txt
-https://coolaid.startdate.ca/
-https://st-amant.breezy.hr/robots.txt
-https://st-amant.breezy.hr/ => /p/[0-9a-f]+
-https://careers.thebsf.ca/robots.txt
-https://careers.thebsf.ca/
-https://bigbrothersbigsisters.ca/career-opportunities/ => /careers-
-https://login.hrwize.com/hr/recruitment/roles/a85c886074038f4a0f8644cc1de54414 => /recruitment/role/
-https://upcs.org/careers/current-opportunities/
-https://www.sourcesbc.ca/careers/current-opportunities/
-https://communitylivingcareers.ca/
-https://www.missionoldbrewery.ca/fr/carrieres
-https://www.ywcahalifax.com/about/careers/ => job
-https://sarcan.ca/about-sarcan/careers/
-https://danslarue.org/a-propos-de-nous/carrieres/
-https://portage.ca/fr/emploi-toxicomanie/
-https://houseoffriendship.org/about-us/careers/
-https://interiorcommunityservices.bc.ca/careers/
-https://cysticfibrosis.ca/careers
-https://jacanada.org/careers/
-https://kinvia.ca/who/work-with-us/
+https://www.the519.org/jobs/cleaner-casual-relief/
+https://secure.collage.co/jobs/canadianwomen => /jobs/canadianwomen/[0-9]+
+https://www.greenpeace.org/canada/en/job/77242/digital-fundraising-marketing-specialist-3/
+https://www.greenpeace.org/canada/en/job/77209/greenspeakers-manager-one-year-contract/
+https://st-amant.breezy.hr/p/7515de051f2f-community-homeshare-provider
+https://calgaryscope.bamboohr.com/careers/list
+https://login.hrwize.com/hr/recruitment/roles/148a7b4eeeec7d0e49a94c6c1b609583 => /recruitment/role/
+https://www.breakfastclubcanada.org/careers
+https://www.shawfest.com/about/careers/

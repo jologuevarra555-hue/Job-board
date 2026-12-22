@@ -39,11 +39,23 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
     Street Project; ABC Head Start and Phoenix Society (empty).
   - Their own web pages (new reader `own_pages`, settings in `sources.json`): Hope Mission, Shepherd's Care, PHS, YWCA BC, Community
     Living Toronto, Bent Arrow, St. John Ambulance.
-- **In `sources.json`, still switched off:** Old Brewery Mission (its English page lists nothing; try the French one); Big Brothers Big
-  Sisters of Canada (job text not found on its pages); United Way Centraide Canada (only a call for nominations, so its layout is
-  untested); CMHA York (moved to UKG); SCOPE Society (read its respite posting for private details first); CSA Group and
-  Renaissance (settings corrected, new trial needed); and the fourth group, added 2026-12-22, waiting for its trial.
-- **Left out, not Canadian jobs:** Doctors Without Borders Canada (its list is mostly volunteer roles in Nairobi).
+- **Switched on after the fourth trial, 20 more:**
+  - ADP: Renaissance Québec (`"lang": "fr_CA"`: its jobs are only on the French list), Native Child and Family Services of Toronto,
+    e4c (`"lang": "en_US"`); Family Service Toronto (empty that day).
+  - BambooHR: Ecojustice, Feed Nova Scotia; Inn from the Cold and CIFAR (empty). Dayforce: YMCA of Southwestern New Brunswick.
+  - EasyApply: TELUS Spark, Beacon Community Services, ASK Wellness. Workday (slow): CSA Group, Canadian jobs only.
+  - Their own web pages: Unison, Glenbow, Perimeter Institute, Winnipeg Humane Society, Nova Scotia SPCA, Harbourfront Centre,
+    Phoenix Youth Programs.
+- **In `sources.json`, still switched off, waiting for a trial or a setting:** Archway and The Ottawa Mission (new reader
+  `avanti_plus`), Reena (new reader `pinpoint`), St.Amant (Breezy, read with `schema_jobs`), Old Brewery Mission (now its French
+  list), Big Brothers Big Sisters of Canada (setting corrected), Greenpeace Canada (its deadlines say January 2026: check the
+  year), The 519 (job text not found), Canadian Women's Foundation (far too much text: needs a `text_selector`), United Way
+  Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society (read its respite posting for private
+  details first). CMHA York moved to UKG and stays off.
+- **An empty list is not an error:** an employer that never had a job here and shows an empty list is reported as "empty" and does
+  not turn a run red. A list that had jobs and suddenly shows none still does.
+- **Left out, not Canadian jobs:** Doctors Without Borders Canada (its list is mostly volunteer roles in Nairobi), World University
+  Service of Canada (mostly consultancies in Ghana), Oxfam-Québec (mostly posts abroad).
 - **Robin Hood's "Support Home Contractor" jobs are left out on purpose** (`skip_titles`): their text describes the young adult
   with a disability the worker would live with (age, condition, habits). Its other jobs are read. The same for Parkland
   CLASS's "Proprietor" postings. Check for this at every organization that supports people in private homes.
@@ -64,7 +76,6 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   Education, Tims Camps, MaRS, Vector Institute, Skylark, Ottawa Food Bank, Ottawa Salus, Acclaim Health, Stratford Festival,
   FoodShare (Rippling, 403). SmartRecruiters' data (David Suzuki Foundation): robots.txt says no.
 - **Jobs only on Indeed or Jobboom:** Elves Society, Welcome Hall Mission, Maison du Père.
-- **Still to do:** Avanti's newer board, plus.avanti.ca (Archway, Ottawa Mission; robots.txt allows the job board; the list carries the
-  whole text); Pinpoint (Reena, `/en/jobs.rss` carries the whole text); StartDate (Cool Aid, Canuck Place); Breezy (St.Amant); HRWize
-  (Breakfast Club, Oxfam-Québec); Rise People (Crohn's and Colitis, ALS); and postings that are PDF files (Eva's, YWCA Regina, ISANS,
-  Kidney Foundation, Klinic, Foodgrains Bank).
+- **Still to do:** StartDate (Cool Aid, Canuck Place: filled in by script); HRWize (Breakfast Club: its job pages have standard job
+  data); Rise People (Crohn's and Colitis, ALS); postings that are PDF files (Eva's, YWCA Regina, ISANS, Kidney Foundation, Klinic,
+  Foodgrains Bank, UP Community Services); and pages that show every job on one page (SARCAN, Dans la rue, Shaw Festival).

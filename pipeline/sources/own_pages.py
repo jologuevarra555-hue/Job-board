@@ -14,10 +14,11 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
 A link to a page that is gone (HTTP 404) is left out: people could not open that job either.
-The job's text gives the pay, closing date and hours where it states them (pipeline/extract.py). A page whose text is not
-found is reported, never guessed at. The fetching rules (robots.txt, waiting, what counts as closed) are
+The day a job was posted is the page's own publication date, where it states one. The job's text gives the pay, closing date
+and hours where it states them (pipeline/extract.py). A page whose text is not found is reported, never guessed at. The fetching rules (robots.txt, waiting, what counts as closed) are
 html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
 import re
+from datetime import date
 from types import SimpleNamespace
 from urllib.parse import urlsplit
 
@@ -84,6 +85,20 @@ def parse_listing(html: str, base_url: str, source) -> list:
     return [r for r in rows.values() if not skip.search(r["title"])]
 
 
+def _posted(html):
+    """The day the page was published, which most website systems state for search engines. Not used when the page was still
+    being changed four months later: then it is an old page used again for a new posting (PHS: published 2024, changed 2026)."""
+    def day(name, key):
+        m = re.search(rf'property="article:{name}"[^>]*content="(\d{{4}}-\d\d-\d\d)', html) or \
+            re.search(rf'"{key}"\s*:\s*"(\d{{4}}-\d\d-\d\d)', html)
+        try:
+            return date.fromisoformat(m[1]) if m else None
+        except ValueError:
+            return None
+    published, changed = day("published_time", "datePublished"), day("modified_time", "dateModified")
+    return published.isoformat() if published and (changed is None or (changed - published).days <= 120) else None
+
+
 def parse_job_page(html: str, url: str, source) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     title = _text(soup.select_one(source.get("title_selector") or "h1")) or re.split(r" [|–] ", _text(soup.title))[0]
@@ -104,7 +119,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status"),
             "department": _said(text, "Department"), "classification": None, "location": _place(text, place),
-            "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
+            "salary_text": found.get("salary_text"), "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
 

@@ -80,12 +80,22 @@ def last_read(root, source) -> str:
         return ""
 
 
+def has_listed_jobs(root, source) -> bool:
+    """Whether the saved copy of this employer's list holds a job that was still listed. An unreadable copy counts as yes."""
+    try:
+        saved = read_json(Path(root) / "data" / "raw" / source["id"] / "postings.json", default=None) or {}
+        return any(p.get("listed_now", True) for p in saved.get("postings", []))
+    except (ValueError, OSError):
+        return True
+
+
 def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False,
                   only_new=False):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
-    outcome is success, failure or paused."""
+    outcome is success, failure, paused, or empty: the employer's list was read, shows no jobs, and never had any here. That is
+    normal for a small organization, so it does not turn a run red. A list that had jobs and suddenly shows none is a failure."""
     rows, any_ok, any_failed = [], False, False
     sources = list(load_sources(root).values())
     if only_slow:                                 # the hourly Workday catch-up: just the employers marked "slow"
@@ -106,7 +116,9 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
             traceback.print_exc()
             status, msg = "crashed", f"{e.__class__.__name__}: {e}. Kept its saved postings unchanged."
         say(f"[{status}] {s['id']}: {msg}", flush=True)
-        return (s["id"], name, "success" if status == "ok" else "failure", f"[{status}] {msg}")
+        outcome = "success" if status == "ok" else \
+            "empty" if status == "no_postings_found" and not has_listed_jobs(root, s) else "failure"
+        return (s["id"], name, outcome, f"[{status}] {msg}")
 
     # Several employers at a time (each still waits between its own requests, so no site is read faster than
     # before). Every source writes only its own data/raw/<id>/ folder. The summary keeps sources.json's order.

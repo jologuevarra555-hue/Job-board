@@ -25,3 +25,7 @@ ADAPTERS = {"vpd_civilian": vpd_civilian, "edmonton_phenom": edmonton_phenom,
 from . import amazon_jobs, apple_jobs   # noqa: E402
 
 ADAPTERS.update(amazon_jobs=amazon_jobs, apple_jobs=apple_jobs)
+
+from . import avanti_plus, pinpoint   # noqa: E402
+
+ADAPTERS.update(avanti_plus=avanti_plus, pinpoint=pinpoint)

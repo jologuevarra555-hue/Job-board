@@ -3493,7 +3493,7 @@
       "id": "oldbrewery",
       "company": "Old Brewery Mission",
       "adapter": "dayforce",
-      "url": "https://jobs.dayforcehcm.com/en-US/obm/CANDIDATEPORTAL/jobs",
+      "url": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs",
       "official_domain": "missionoldbrewery.ca",
       "found_on": "https://www.missionoldbrewery.ca/fr/carrieres",
       "enabled": false,
@@ -4005,7 +4005,7 @@
       "ccId": "19000101_000001",
       "official_domain": "renaissancequebec.ca",
       "found_on": "https://renaissancequebec.ca/fr/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "lane": "adp",
       "refresh_hours": 168,
@@ -4304,7 +4304,7 @@
       "applied_facets_note": "Canada only: CSA Group also hires in other countries (Workday's own Country filter).",
       "official_domain": "csagroup.org",
       "found_on": "https://www.csagroup.org/careers",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 15,
       "slow": true,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
@@ -4518,7 +4518,8 @@
       "official_domain": "bigbrothersbigsisters.ca",
       "found_on": "https://bigbrothersbigsisters.ca/career-opportunities/",
       "enabled": false,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".wpb-content-wrapper"
     },
     {
       "id": "unitedwaycanada",
@@ -4553,7 +4554,7 @@
       "ccId": "9203462203533_3",
       "official_domain": "familyservicetoronto.org",
       "found_on": "https://familyservicetoronto.org/get-involved/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -4567,7 +4568,7 @@
       "ccId": "19000101_000003",
       "official_domain": "nativechild.org",
       "found_on": "https://nativechild.org/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -4581,7 +4582,7 @@
       "ccId": "9203184502222_3",
       "official_domain": "e4calberta.org",
       "found_on": "https://e4calberta.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "lane": "adp",
       "refresh_hours": 168,
@@ -4594,7 +4595,7 @@
       "url": "https://innfromthecold.bamboohr.com/careers",
       "official_domain": "innfromthecold.org",
       "found_on": "https://innfromthecold.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -4605,18 +4606,7 @@
       "url": "https://ecojustice.bamboohr.com/careers",
       "official_domain": "ecojustice.ca",
       "found_on": "https://ecojustice.ca/join-our-team/",
-      "enabled": false,
-      "refresh_hours": 168
-    },
-    {
-      "id": "wusc",
-      "company": "World University Service of Canada",
-      "adapter": "bamboohr",
-      "url": "https://wusc.bamboohr.com/careers",
-      "official_domain": "wusc.ca",
-      "found_on": "https://wusc.ca/careers/",
-      "enabled": false,
-      "default_location": "Ottawa, ON",
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -4626,7 +4616,7 @@
       "url": "https://cifar.bamboohr.com/careers",
       "official_domain": "cifar.ca",
       "found_on": "https://cifar.ca/career/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -4637,7 +4627,7 @@
       "url": "https://feednovascotia.bamboohr.com/careers",
       "official_domain": "feednovascotia.ca",
       "found_on": "https://feednovascotia.ca/career-postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Dartmouth, NS",
       "refresh_hours": 168
     },
@@ -4648,7 +4638,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs",
       "official_domain": "swnb.ymca.ca",
       "found_on": "https://swnb.ymca.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saint John, NB",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -4664,7 +4654,7 @@
       "also_official_note": "sparkscience.ca's careers page links to telussparksciencecentre.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "sparkscience.ca",
       "found_on": "https://www.sparkscience.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -4679,7 +4669,7 @@
       "also_official_note": "beaconcs.ca's careers page links to beaconcommunityservices.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "beaconcs.ca",
       "found_on": "https://beaconcs.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168
     },
@@ -4694,7 +4684,7 @@
       "also_official_note": "askwellness.ca's careers page links to askwellnesssociety.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "askwellness.ca",
       "found_on": "https://askwellness.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kamloops, BC",
       "refresh_hours": 168
     },
@@ -4706,7 +4696,7 @@
       "job_path": "^/careers/[a-z0-9-]+/?$",
       "official_domain": "unisonalberta.com",
       "found_on": "https://unisonalberta.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -4718,7 +4708,7 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "glenbow.org",
       "found_on": "https://glenbow.org/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -4730,7 +4720,7 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "perimeterinstitute.ca",
       "found_on": "https://perimeterinstitute.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Waterloo, ON",
       "refresh_hours": 168
     },
@@ -4753,7 +4743,7 @@
       "job_path": "^/career/[a-z0-9-]+/?$",
       "official_domain": "winnipeghumanesociety.ca",
       "found_on": "https://winnipeghumanesociety.ca/about/who-we-are/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168
     },
@@ -4765,7 +4755,7 @@
       "job_path": "^/careers/[a-z0-9-]+/?$",
       "official_domain": "novascotiaspca.ca",
       "found_on": "https://www.novascotiaspca.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -4788,7 +4778,7 @@
       "job_path": "^/job-post/[a-z0-9-]+/?$",
       "official_domain": "harbourfrontcentre.com",
       "found_on": "https://harbourfrontcentre.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -4800,7 +4790,7 @@
       "job_path": "^/career-opportunities/[a-z0-9-]+/?$",
       "official_domain": "phoenixyouth.ca",
       "found_on": "https://www.phoenixyouth.ca/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Halifax, NS",
       "refresh_hours": 168
     },
@@ -4817,6 +4807,64 @@
       "official_domain": "canadianwomen.org",
       "found_on": "https://secure.collage.co/jobs/canadianwomen",
       "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "archway",
+      "company": "Archway Community Services",
+      "adapter": "avanti_plus",
+      "url": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29",
+      "also_official": [
+        "plus.avanti.ca"
+      ],
+      "also_official_note": "archway.ca's careers page links to this board on plus.avanti.ca (Avanti, a Canadian payroll and hiring system), checked 2026-12-22.",
+      "official_domain": "archway.ca",
+      "found_on": "https://archway.ca/careers/",
+      "enabled": false,
+      "default_location": "Abbotsford, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ottawamission",
+      "company": "The Ottawa Mission",
+      "adapter": "avanti_plus",
+      "url": "https://plus.avanti.ca/job-board/bfc701da-25f6-454b-b10e-4d472a2cc284",
+      "also_official": [
+        "plus.avanti.ca"
+      ],
+      "also_official_note": "ottawamission.com's careers page links to this board on plus.avanti.ca (Avanti, a Canadian payroll and hiring system), checked 2026-12-22.",
+      "official_domain": "ottawamission.com",
+      "found_on": "https://ottawamission.com/careers/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "reena",
+      "company": "Reena",
+      "adapter": "pinpoint",
+      "url": "https://careers.reena.org/",
+      "feed": "https://careers.reena.org/en/jobs.rss",
+      "official_domain": "reena.org",
+      "found_on": "https://careers.reena.org/",
+      "enabled": false,
+      "default_location": "Thornhill, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stamant",
+      "company": "St.Amant",
+      "adapter": "schema_jobs",
+      "url": "https://st-amant.breezy.hr/",
+      "job_path": "/p/",
+      "also_official": [
+        "breezy.hr"
+      ],
+      "also_official_note": "stamant.ca's careers page links to st-amant.breezy.hr (Breezy), checked 2026-12-22.",
+      "official_domain": "stamant.ca",
+      "found_on": "https://stamant.ca/careers-volunteers/careers/current-opportunities/",
+      "enabled": false,
+      "default_location": "Winnipeg, MB",
       "refresh_hours": 168
     }
   ]

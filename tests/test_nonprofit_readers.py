@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import ADAPTERS, beaumont_jazzhr, easyapply, own_pages
+from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, own_pages, pinpoint
 
 FIX = Path(__file__).parent / "fixtures"
 LONG = "<p>" + "Provides care and support to residents. " * 8 + "</p>"
@@ -99,6 +99,14 @@ class OwnPages(unittest.TestCase):
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
 
+    def test_the_day_the_page_was_published(self):
+        def posted(head):
+            return own_pages.parse_job_page(head + self.AIDE, self.HOME, self.SRC)["posted_date"]
+        self.assertIsNone(posted(""))
+        self.assertEqual(posted('<meta property="article:published_time" content="2026-12-16T17:26:35+00:00" />'), "2026-12-16")
+        self.assertEqual(posted('<script>{"datePublished":"2026-12-07T08:00:00","dateModified":"2026-12-21T14:00:00"}</script>'), "2026-12-07")
+        self.assertIsNone(posted('<script>{"datePublished":"2024-06-12T08:00:00","dateModified":"2026-06-24T14:00:00"}</script>'))
+
     def test_a_dead_link_is_not_a_job(self):
         urls = [r["url"] for r in own_pages.parse_listing(self.LIST, self.HOME, self.SRC)]
         r, saved, asked = run(own_pages, self.SRC, {self.HOME: self.LIST, urls[0]: self.AIDE, urls[1]: 404})
@@ -120,10 +128,81 @@ class JazzHrWithoutJobData(unittest.TestCase):
             beaumont_jazzhr.parse_job_page("<html>Gone</html>", "https://x.applytojob.com/apply/W5b6ZYFHVi/x")
 
 
+class AvantiPlus(unittest.TestCase):
+    ID = "9e71907e-f17b-4a59-a9d4-cc05d8010a29"
+    SRC = {"id": "archway", "company": "Archway", "url": "https://plus.avanti.ca/job-board/" + ID}
+
+    @staticmethod
+    def post(n, status, **more):
+        def p(text):
+            return {"type": "paragraph", "content": [{"type": "text", "marks": [{"type": "bold"}], "text": text}]}
+        blocks = [p("JOB POSTING #2026-160-03"), p("Wage: $26.78 per hour"),
+                  {"type": "bulletList", "content": [{"type": "listItem", "content": [p("Pays people on time")]}]},
+                  p("Closing Date: January 10, 2027")]
+        return {"jobPostId": f"id-{n}", "jobId": n, "jobTitles": {"en-CA": f"Clerk {n}"}, "postStatus": status, "city": "Abbotsford ",
+                "subdivisionCode": "CA-BC", "postedDate": "2026-12-19T22:47:28Z", "descriptions": {"en-CA": json.dumps(blocks)},
+                "employmentClassification": {"employmentTypes": ["PART_TIME"], "positionTerms": ["PERMANENT"]}, "payType": "HOURLY",
+                "minCompensation": 25, "maxCompensation": 32, "includeCompensationOnJobPost": False, **more}
+
+    def test_only_open_jobs_and_only_pay_the_employer_shows(self):
+        body = json.dumps({"items": [self.post(1, "POSTED"), self.post(2, "CLOSED"), self.post(3, "ARCHIVED"),
+                                     self.post(4, "POSTED", includeCompensationOnJobPost=True)]})
+        r, saved, _ = run(avanti_plus, self.SRC, {f"https://plus.avanti.ca/api/public/companies/{self.ID}/job-posts": body})
+        self.assertEqual((r.status, [p["title"] for p in saved]), ("ok", ["Clerk 1", "Clerk 4"]))
+        one, four = saved[0]["structured"], saved[1]["structured"]
+        self.assertEqual(saved[0]["posting_url"], f"https://plus.avanti.ca/job-board/{self.ID}/id-1/view")
+        self.assertEqual((one["location"], one["employment_status"]), ("Abbotsford, BC", "Part time, Permanent"))
+        self.assertEqual((one["posted_date"], one["closing_date"]), ("2026-12-19", "2027-01-10"))
+        self.assertIn("$26.78", one["salary_text"])                  # from the text: the range is not shown to visitors
+        self.assertEqual(four["salary_text"], "$25.00 to $32.00 an hour")
+        self.assertEqual(saved[0]["document_text"].splitlines()[2], "Pays people on time")
+
+    def test_a_changed_site_is_reported(self):
+        for body in ("<html>", '{"items": null}'):
+            with self.assertRaises(avanti_plus.ParseError):
+                avanti_plus.parse_list(body.encode(), self.SRC)
+        with self.assertRaises(avanti_plus.ParseError):
+            avanti_plus.company({"url": "https://ymcacalgary.myavanti.ca/"})
+
+
+class Pinpoint(unittest.TestCase):
+    FEED = "https://careers.reena.org/en/jobs.rss"
+    SRC = {"id": "reena", "company": "Reena", "url": "https://careers.reena.org/", "feed": FEED}
+
+    @staticmethod
+    def feed(*items):
+        def item(url, title, department, location):
+            text = (f"<h1>{title}</h1><p><strong>Department: </strong>{department}</p><p>Employment Type: Part Time</p>"
+                    f"<p>Location: {location}</p><p>Compensation: CA$19.70 / hour</p>").replace("<", "&lt;").replace(">", "&gt;")
+            return (f"<item><title>{title} </title><link>{url}</link><pubDate>Tue, 01 Sep 2026 21:51:27 +0100</pubDate>"
+                    f"<content:encoded>{text}</content:encoded></item>")
+        return ('<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Careers</title>'
+                + "".join(item(*i) for i in items) + "</channel></rss>")
+
+    def test_the_feed_holds_everything(self):
+        jobs = "https://careers.reena.org/jobs/"
+        xml = self.feed((jobs + "573660", "Driver", "927 Clarke Ave. West, Thornhill, ON L4J 8G6", "Day Services"),
+                        (jobs + "2", "Clerk", "Outreach", "Day Services"),
+                        ("https://elsewhere.example.com/jobs/3", "Not theirs", "Outreach", "Thornhill"))
+        r, saved, _ = run(pinpoint, self.SRC, {self.FEED: xml})
+        self.assertEqual((r.status, [p["title"] for p in saved]), ("ok", ["Driver", "Clerk"]))
+        one = saved[0]["structured"]
+        self.assertIn("Thornhill, ON", one["location"])              # the address stands under Department
+        self.assertIsNone(saved[1]["structured"].get("location"))      # no town named: sources.json says where
+        self.assertEqual((saved[0]["source_job_id"], one["posted_date"], one["employment_status"]), ("573660", "2026-09-01", "Part Time"))
+        self.assertIn("19.70", one["salary_text"])
+
+    def test_not_a_plain_feed(self):
+        for body in (b"<html><p>", b'<!DOCTYPE x [<!ENTITY a "b">]><rss><channel/></rss>', b"<rss/>"):
+            with self.assertRaises(pinpoint.ParseError):
+                pinpoint.parse_feed(body, self.SRC)
+
+
 class Registered(unittest.TestCase):
     def test_in_the_list_of_readers(self):
         self.assertIs(ADAPTERS["easyapply"], easyapply)
-        self.assertIs(ADAPTERS["own_pages"], own_pages)
+        for name, module in (("own_pages", own_pages), ("avanti_plus", avanti_plus), ("pinpoint", pinpoint)):
+            self.assertIs(ADAPTERS[name], module)
 
 
 if __name__ == "__main__":
