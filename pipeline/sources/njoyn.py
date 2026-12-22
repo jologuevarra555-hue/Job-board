@@ -36,6 +36,11 @@ def _t(el):
     return " ".join(el.get_text(" ").split()) if el else None
 
 
+def _kind(s):
+    """The job type, unless it is one of the employer's own codes (Gatineau: "A", "L", "BDC")."""
+    return None if re.fullmatch(r"[A-Z]{1,3}", s or "") and s not in ("FT", "PT") else s
+
+
 def njoyn_date(s):
     """'December 3, 2026' -> '2026-12-03'; '15/12/26' (day/month/year, as Njoyn writes it) -> '2026-12-15'."""
     s = (s or "").strip()
@@ -83,7 +88,7 @@ def parse_listing(html: str, list_url: str) -> list:
         cell = lambda i: _t(tds[i]) if i is not None and i < len(tds) else None   # noqa: E731
         closing_text = cell(c_close)
         rows.append({"url": url, "job_id": q.get("jobid"), "title": cell(c_title) or _t(a),
-                     "category": cell(c_cat), "employment_status": cell(c_type), "department": cell(c_dept),
+                     "category": cell(c_cat), "employment_status": _kind(cell(c_type)), "department": cell(c_dept),
                      "posted_date": njoyn_date(cell(c_post)), "closing_date": njoyn_date(closing_text),
                      "closing_text": closing_text})
     return rows
@@ -113,7 +118,7 @@ def parse_job_page(html: str, url: str) -> dict:
     closing = labels.get("closing date")
     return {
         "title": labels.get("job title"),
-        "employment_status": labels.get("job type"),
+        "employment_status": _kind(labels.get("job type")),
         "category": labels.get("job category"),
         "department": labels.get("department"),
         "salary_text": labels.get("salary"),

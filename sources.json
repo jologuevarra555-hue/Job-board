@@ -14863,22 +14863,15 @@
     {
       "id": "penticton",
       "company": "City of Penticton",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "city-of-penticton",
+      "adapter": "own_pages",
+      "url": "https://www.penticton.ca/city-hall/career-opportunities",
+      "job_path": "^/city-hall/career-opportunities/[a-z0-9-]+$",
       "official_domain": "penticton.ca",
-      "also_official": [
-        "municipalinfonet.com"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "found_on": "https://www.penticton.ca/city-hall/career-opportunities",
       "enabled": false,
       "home": "Penticton BC",
       "default_location": "Penticton, BC",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168
     },
     {
       "id": "princegeorge",
@@ -14995,7 +14988,7 @@
       "found_on": "https://www.taber.ca/town-services/employment",
       "title_selector": ".jobs_widget h2.detail-title",
       "text_selector": ".jobs_widget",
-      "enabled": false,
+      "enabled": true,
       "home": "Taber AB",
       "default_location": "Taber, AB",
       "refresh_hours": 168,
@@ -15033,7 +15026,7 @@
         "clients.njoyn.com"
       ],
       "also_official_note": "gatineau.ca's careers page links to this job list on clients.njoyn.com (Njoyn), checked 2026-12-22.",
-      "enabled": false,
+      "enabled": true,
       "home": "Gatineau QC",
       "default_location": "Gatineau, QC",
       "refresh_hours": 168
@@ -15073,7 +15066,8 @@
       "enabled": false,
       "home": "Lévis QC",
       "default_location": "Lévis, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": "[data-elementor-type=\"single-post\"]"
     },
     {
       "id": "terrebonne",
