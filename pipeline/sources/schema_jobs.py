@@ -13,9 +13,10 @@ How it works:
 
 Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable" (with "refresh_hours", see below),
 "crawl_delay" (seconds between requests, when the site's robots.txt asks for more than one), "text_selector" (CSS: the
-parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's)
-and "automatic_deadline_days" (ATB: 180): the site gives every job a validThrough exactly that long after its posting time.
+parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's),
+"automatic_deadline_days" (ATB: 180): the site gives every job a validThrough exactly that long after its posting time.
 That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is.
+"employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
 
 No HTTP happens in the parsing functions, only in fetch_source."""
 import hashlib
@@ -327,6 +328,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             if not rec.get("structured"):
                 if not prior:
                     continue                      # never read: no title, nothing to show
+        if source.get("employment_type_unreliable") and rec.get("structured"):
+            rec["structured"] = dict(rec["structured"], employment_status=None)      # also for jobs saved before
         records[url] = rec
     kept = []
     for u, prior in old.items():

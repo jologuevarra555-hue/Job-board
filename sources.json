@@ -2103,6 +2103,8 @@
       "sitemap_url": "https://careers.atb.com/careers/sitemap.xml?domain=atb.com",
       "job_path": "/careers/job/",
       "automatic_deadline_days": 180,
+      "employment_type_unreliable": true,
+      "data_note": "ATB's job data gives all 49 jobs a validThrough exactly 180 days after posting and the type FULL_TIME, also the jobs whose text says part-time (checked 2026-12-22): neither is shown.",
       "official_domain": "atb.com",
       "found_on": "https://www.atb.com/company/careers/",
       "enabled": true

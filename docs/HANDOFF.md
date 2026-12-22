@@ -1,4 +1,4 @@
-# Handoff: where Job Finder stands (updated 2026-12-22, Version 97+)
+# Handoff: where Job Finder stands (updated 2026-12-22, Version 102+)
 
 Read `CLAUDE.md` first (how to save, versions, no AI attribution, private data). This page is the state of the work and
 what is still open, so a new chat can pick up without the old conversation.
@@ -55,7 +55,7 @@ what is still open, so a new chat can pick up without the old conversation.
   - Test runs: the server runs `python3 -m unittest discover -s tests`; `trial/` holds another chat's experiment and
     is not part of it.
 
-### Chat 2: state on 2026-12-22, about 03:30 UTC (Version 97)
+### Chat 2: state on 2026-12-22, about 04:30 UTC (Version 102+)
 Chat 2's list is "Careers page found, hiring system not recognised" and "Not found from the home page". The owner asked
 last to work through the sites we had trouble with (Kelowna, Coquitlam, U of Regina, U of Lethbridge, ATB, Chilliwack,
 Suncor, Sun Life, Laval, Toronto Police, U of Alberta, U of Calgary, CN, Alberta Blue Cross, Longueuil, Kingston,
@@ -64,44 +64,31 @@ and to "turn on the ones that passed".
 
 **Done by chat 2:** the 27 employers of 2026-12-21 (all have jobs); Toronto Hydro; `pipeline/robots.py`, which reads
 robots.txt by the standard; `scripts/save_data.py` keeps a collection when sources.json changes while it runs; the
-workflow **New employers** (id 463255929), which reads a newly switched-on employer right after the merge and publishes it
-(worked live with Toronto Hydro, about 5 minutes); the reader `university_affairs` with 11 universities switched on; Suncor and Sun Life.
+workflow **New employers** (id 463255929), which reads a newly switched-on employer right after the merge and publishes it;
+the reader `university_affairs` with 11 universities; Suncor and Sun Life; ATB (49 jobs) and Barrie (33 jobs), all with full text.
 
-**Runs that were still going. Look at them first:**
-1. New employers, run 50962398601: the first reading of the 11 universities (about 118 jobs; 10 s between pages, at most
-   10 job pages per university per run, so all texts take about 3 runs). Two were tried before (Regina, Lethbridge: every
-   job with full text). Check: do `ualberta ucalgary mtroyal ulethbridge uvic umanitoba uregina macewan yorku dalhousie
-   concordia` have jobs in `data/normalized/jobs.json`?
-2. Suncor (29 Canadian jobs on Workday's own count) and Sun Life (92): switched on in the save that added this section. Their
-   trial (run 50962465223) read both lists, but Workday slowed it down (HTTP 429) after about 20 jobs, so they are marked
-   `slow` like TD and CIBC: the list and the texts fill in over many hourly Workday catch-up runs. Check that they have jobs
-   and that the number grows.
-3. Find job sites, run 50958986217: sample pages of Canada's Job Bank for 30 employer names. Over 25 minutes without an end,
-   so Job Bank may not answer GitHub's computers (not confirmed). Look for `DUMP-SKIP` and `DUMP-BEGIN` in its log.
+**Checked 2026-12-22, 04:00 UTC:** all 11 universities have jobs (118; Alberta, Calgary and UVic still fill in their texts, 10 a
+run); Suncor 20 of 29 jobs and Sun Life 92 of 92, their texts fill in through the Workday catch-up runs; Job Bank never
+answered GitHub's computers (18 time-outs of 18), so it can only be read through Firecrawl.
 
 **Next steps, easiest first:**
-1. **ATB (49 jobs): only a sources.json entry, no new reader.** The sitemap and the job pages open for our reader, and the pages
-   carry JobPosting data: adapter `schema_jobs`, `"url": "https://careers.atb.com/careers"`, `"sitemap_url":
-   "https://careers.atb.com/careers/sitemap.xml?domain=atb.com"`, `"job_path": "/careers/job/"`, `"official_domain":
-   "atb.com"`. Trap: `validThrough` on the page seen is exactly 180 days after posting, so it looks automatic, not a real
-   deadline; do not show it as the closing date (check more pages first).
-2. **Barrie (33 jobs) and Maple Ridge (19): one small new reader for HiringPlatform (VidCruiter).** Plain HTML:
-   `https://barrie.hiringplatform.ca/list/external` (it redirects to `/list/Careers`) and
-   `https://mapleridge.hiringplatform.ca/list/external`. A job is a `.vidcruiter-job-item` (link in `.vidcruiter-job-item-title`
-   to `/processes/<id>`); the job page's text is in `.vidcruiter-job-board-individual-container`, with the closing date as
-   "Application Deadline:" (Barrie) or "Closing:" (Maple Ridge). `city_pages.py` is the closest example.
-3. **Kelowna, Coquitlam, Chilliwack, Kamloops, Maple Ridge through Job Bank**, if run 3 shows it answers. Its robots.txt allows
-   it (5 s between pages). One employer's list: `https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Kelowna&fprov=BC`.
-   A web search showed recent postings there from Kelowna, Coquitlam and Chilliwack (Job Bank republishes CivicJobs.ca).
-4. **Laval:** the city's "Offres d'emploi" open data on donneesquebec.ca (CC-BY 4.0, JSON and CSV, per a web search). That site's
-   robots.txt forbids `/recherche/api/`; find the file's own address on the dataset page and check that it is allowed.
-5. **Teck (97) and Nutrien (609):** `sf_rmk` with `"list": "sitemap"` reads them, but both include jobs abroad and the sitemap has
-   no place, so a "Canada only" step is needed first.
-6. Nothing found yet: CN, Toronto Police, Longueuil, Kingston, St. Albert, Okotoks. The hiring system of York Region, Newmarket,
+1. **Maple Ridge: not added on purpose.** Its HiringPlatform pages open like Barrie's, but the list and both sampled job pages carry
+   `<meta name="robots" content="noindex,nofollow,nosnippet,noarchive">`, and the platform's robots.txt says such a tag overrides
+   its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off;
+   the city could be asked, or its jobs could come from Job Bank (next point).
+2. **Kelowna, Coquitlam, Chilliwack, Kamloops, Maple Ridge through Job Bank:** waits for the owner. They said yes to Firecrawl for
+   chat 1's four employers; five more would add about 150 list pages a month plus the job pages, and the ceiling is 400 for
+   everything. Reading these five every third day (`"min_hours": 70`) would be about 50 list pages.
+3. **Laval:** the city's "Offres d'emploi" open data (www.donneesquebec.ca/recherche/dataset/offres-d-emploi, CC-BY 4.0). robots.txt allows the
+   dataset page and its files (not `/recherche/api/`; 10 s between pages). A web search says the files are updated monthly and
+   date from 2026-09-07: check the dates first, old postings are of no use here. Sample pages: Find job sites run 50970545397.
+4. **Teck (97) and Nutrien (609):** `sf_rmk` with `"list": "sitemap"` reads them, but both include jobs abroad and the sitemap has
+   no place, so a "Canada only" step is needed first (`phenom.py` has one, with `elsewhere.json`). Sample pages: same run.
+5. Nothing found yet: CN, Toronto Police, Longueuil, Kingston, St. Albert, Okotoks. The hiring system of York Region, Newmarket,
    Whitehorse and Kamloops (HRSmart) allows single job pages (`/hr/ats/Posting/view/<n>`) but forbids the list.
 
-Sample pages for steps 1 and 2: log of Find job sites run 50962400294 (each page is gzip + base64 between DUMP-BEGIN and
-DUMP-END). To get new ones: put addresses in `discover/dump_urls.txt`, save, run Find job sites with `only` = `dump`.
+Sample pages (each is gzip + base64 between DUMP-BEGIN and DUMP-END in the log of a Find job sites run): Barrie, Maple Ridge and
+ATB in run 50962400294. To get new ones: put addresses in `discover/dump_urls.txt`, save, run Find job sites with `only` = `dump`.
 
 **What was agreed about "bypassing":** the owner asked for a way around these blocks. Chat 2 told the owner it would not get
 around robot checks, "forbidden" (403) answers or robots.txt, and looked for an open way in instead: the employer's
@@ -190,6 +177,8 @@ real job site (Suncor, Sun Life), a public board where the employer posts (Unive
 | Lethbridge | `schema_jobs` on careers.lethbridge.ca (Cegid HR; its old Taleo address is gone): sitemap, `text_selector` because the job data holds only the posting's first part, `crawl_delay` 10 as its robots.txt asks | added 2026-12-21: 12 jobs |
 | City of Saskatoon | `sf_rmk` on careers.saskatoon.ca (`"date_order": "mdy"`: closing dates written 12/31/2026; its job pages have no heading, so the title is the page's og:title) | added 2026-12-22: 21 jobs |
 | City of North Vancouver, City of Victoria, City of Thunder Bay, Durham Region | `job_bank` (Canada's Job Bank, read through Firecrawl once a day; `employer` is the name pattern, `partners` the origins accepted) | switched on 2026-12-22: 6, 6, 5 and 1 jobs |
+| ATB Financial | `schema_jobs` (careers.atb.com, Eightfold: sitemap and job pages). Its job data fills in two things by itself, so neither is shown: a closing date exactly 180 days after posting (`automatic_deadline_days`) and the type "full time", also for part-time jobs (`employment_type_unreliable`) | added 2026-12-22: 49 jobs, all with full text |
+| City of Barrie | `hiring_platform` (barrie.hiringplatform.ca, VidCruiter: one plain list, one page per job; a page with a "noindex" tag is treated as forbidden, as the platform's robots.txt asks) | added 2026-12-22: 33 jobs, all with full text |
 | civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
@@ -259,7 +248,8 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   - Corrected 2026-12-22: Barrie, Maple Ridge (HiringPlatform) and ATB (careers.atb.com, Eightfold) were wrongly in this
     list. Their robots.txt says "Disallow: /" and then allows the careers pages; the robots.txt reader in Python 3.12 stops
     at the first match. `pipeline/robots.py` now reads robots.txt the way the standard (RFC 9309) says; it changed nothing
-    for the employers already collected (7,874 saved addresses compared). Readers still to be written.
+    for the employers already collected (7,874 saved addresses compared). ATB and Barrie added the same day; Maple Ridge's
+    pages carry a "noindex" tag, see chat 2's section.
   - Another way in, used 2026-12-22: the universities below post jobs themselves on University Affairs, the Universities
     Canada job board (`university_affairs`, robots.txt allows it, 10 s between pages; mostly professors and senior staff):
     U of Alberta, Calgary, Lethbridge, Regina, Manitoba, UVic, Mount Royal, MacEwan, York, Dalhousie, Concordia.
