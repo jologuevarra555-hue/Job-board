@@ -69,8 +69,11 @@ def _merge(old: dict, new: dict) -> dict:
 def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, limit=None, parse_errors=(),
          note=""):
     """Saves this run's jobs and returns a RunResult. complete=False means the list may be missing some jobs (a page of
-    it failed): then nothing is marked no longer listed."""
+    it failed): then nothing is marked no longer listed. "skip_titles" in sources.json is a pattern (upper or lower case
+    alike) for jobs that are never read or saved, such as "(INTERNAL APPLICANTS ONLY)"."""
     from ..run import RunResult      # imported here to avoid a circular import
+    if source.get("skip_titles"):
+        rows = [r for r in rows if not re.search(source["skip_titles"], r.get("title") or "", re.I)]
     out_dir = Path(out_root) / "raw" / source["id"]
     out_file = out_dir / "postings.json"
     existing = read_json(out_file, default=None) or {}

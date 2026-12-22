@@ -201,6 +201,8 @@ def parse_job_page(page_html: str, text_selector: "str | None" = None, automatic
         raise ParseError("no job data (JobPosting) on the page")
     j = posts[0]
     text = html_to_text(j.get("description") or "")
+    if re.search(r"<(?:div|p|br|strong|li)\b[^>]*>", text):       # applytojobs.ca writes the text's own HTML twice encoded
+        text = html_to_text(text)
     for k in ("qualifications", "responsibilities", "educationRequirements", "experienceRequirements"):
         extra = j.get(k)
         if isinstance(extra, str) and extra.strip() and html_to_text(extra)[:80] not in text:

@@ -1,0 +1,35 @@
+# chat 5: sample pages of hiring systems that several towns and public bodies share (only = dump:dump_urls_chat5b)
+https://atlas.workland.com/robots.txt
+https://atlas.workland.com/careers/cornwall/jobs?page=1 => /work/\d+
+https://atlas.workland.com/careers/ville-de-repentigny/jobs?page=1
+https://northcowichan.prevueaps.ca/robots.txt
+https://northcowichan.prevueaps.ca/jobs/ => /jobs/\d+
+https://martensville.prevueaps.com/jobs/
+https://qeccareers.prevueaps.ca/jobs/
+https://api.smartrecruiters.com/robots.txt
+https://api.smartrecruiters.com/v1/companies/CityOfMerritt1/postings?limit=100
+https://careers.smartrecruiters.com/robots.txt
+https://careers.smartrecruiters.com/CountyOfGrandePrairieNo1
+https://curos.ca/robots.txt
+https://curos.ca/curos/TOA2206/V/TRBJO_PUBLIC
+https://curos.ca/curos/COR2302/V/TRBJO_PUBLIC
+https://cityofthompson.applytojobs.ca/robots.txt
+https://cityofthompson.applytojobs.ca/ => /\d{4,}
+https://colchester.applytojobs.ca/
+https://gjobs.neogov.ca/robots.txt
+https://gjobs.neogov.ca/careers/mbll => /careers/mbll/jobs/
+https://rdos.scouterecruit.net/robots.txt
+https://rdos.scouterecruit.net/ => /jobs/
+https://district-of-lake-country.scouterecruit.net/
+https://secure.collage.co/robots.txt
+https://secure.collage.co/jobs/bathurst => /jobs/bathurst/\d+
+https://www.peelpolice.ca/careers/civilian-careers/
+https://www.niagarapolice.ca/careers-opportunities/communications-unit-opportunities/
+https://recruitdrps.durham.ca/index.html
+https://www.forterie.ca/town-hall/job-opportunities/
+https://www.porthope.ca/your-municipal-government/careers
+https://cotesaintluc.org/en/the-city/jobs/
+https://www.drummondville.ca/offres-demploi/
+https://www.drummondville.ca/emploi/preposee-aux-plateaux-sportifs-emploi-etudiant-2/
+https://www.welland.ca/city-hall/careers/
+https://www.coldlake.com/city-hall/careers/

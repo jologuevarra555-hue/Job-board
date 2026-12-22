@@ -21,7 +21,7 @@ from .listed_jobs import ParseError
 
 API = "https://{host}/hcmRestApi/resources/latest"
 PAGE = 100
-MAX_JOBS = 2000
+MAX_JOBS = 2000             # "max_jobs" in sources.json raises it (Saskatchewan Health Authority lists more)
 
 
 def list_url(host, site, offset):
@@ -113,8 +113,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     site, name = source.get("site_number", "CX_1"), source.get("site_name", "CAMH")
     job_url = lambda jid: f"https://{host}/hcmUI/CandidateExperience/en/sites/{name}/job/{jid}"   # noqa: E731
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay)
-    rows, total, complete, sha = [], None, True, None
-    for offset in range(0, MAX_JOBS, PAGE):
+    rows, seen, total, complete, sha = [], set(), None, True, None
+    for offset in range(0, int(source.get("max_jobs", MAX_JOBS)), PAGE):
         try:
             got = get(list_url(host, site, offset))
             page, stated = parse_list(got.body, job_url)
@@ -126,9 +126,12 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             break
         sha = sha or got.sha256
         total = stated if total is None else total
-        rows.extend(r for r in page if r["url"] not in {x["url"] for x in rows})
+        rows.extend(r for r in page if r["url"] not in seen)
+        seen.update(r["url"] for r in page)
         if len(page) < PAGE or (total is not None and len(rows) >= total):
             break
+    else:
+        complete = False             # more jobs than the limit: the rest of the list was not read
     if not rows:
         return RunResult("no_postings_found", "The CAMH job list answered with no jobs. Not treating that as 'all "
                                               "closed'. Saved postings were kept unchanged.")
