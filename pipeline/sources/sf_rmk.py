@@ -141,11 +141,11 @@ def posting_dates(facts: str):
 
 def canadian_places(place: str) -> str:
     """'Calgary, AB, CAN, T2J 7E8 | Reno, NV, USA, 89501' -> 'Calgary, AB': the places in Canada, without country and
-    postal code; '' when the line names other countries only. CN writes 'Aldershot - ON, Homewood - IL'. A line that is no
-    place raises ParseError."""
+    postal code; '' when the line names other countries only. CN writes 'Aldershot - ON, Homewood - IL' and
+    'Montreal HQ - QC' (its head office). A line that is no place raises ParseError."""
     dashed = [re.fullmatch(r"\s*(\S.*?)\s+-\s+([A-Z]{2})\s*", p) for p in (place or "").split(",")]
     if all(dashed):
-        return "; ".join(dict.fromkeys(f"{m.group(1)}, {m.group(2)}" for m in dashed if m.group(2) in CA_CODE))
+        return "; ".join(dict.fromkeys(f"{re.sub(r' HQ$', '', m.group(1))}, {m.group(2)}" for m in dashed if m.group(2) in CA_CODE))
     if "," not in (place or ""):
         raise ParseError("the job page does not say in which country the job is")
     found = [m.group(1) for p in place.split("|") if (m := re.match(r"\s*(.*?),?\s*\b(?:Canada|CAN)\b", p, re.I))]

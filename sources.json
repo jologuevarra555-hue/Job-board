@@ -2863,11 +2863,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kamloops, BC",
       "lane": "municipalinfonet",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2882,11 +2882,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kelowna, BC",
       "lane": "municipalinfonet",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2901,11 +2901,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Maple Ridge, BC",
       "lane": "municipalinfonet",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2920,11 +2920,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Coquitlam, BC",
       "lane": "municipalinfonet",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2939,11 +2939,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Chilliwack, BC",
       "lane": "municipalinfonet",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2958,11 +2958,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kingston, ON",
       "lane": "municipalinfonet",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2977,11 +2977,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Longueuil, QC",
       "lane": "rimq",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
@@ -2996,11 +2996,11 @@
       ],
       "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
       "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Laval, QC",
       "lane": "rimq",
       "crawl_delay": 20,
-      "max_pages_per_run": 10,
+      "max_pages_per_run": 8,
       "refresh_hours": 336
     },
     {
