@@ -1,19 +1,14 @@
 # Chat 1's sample pages (scripts/find_sites.py, only = dump:dump_urls_chat1). "<address> => <pattern>" also reads two matching links.
-https://www.mapleleaffoods.com/robots.txt
-https://www.mapleleaffoods.com/careers/job-search/job-details/7000000000022389-junior-mechanical-designer/
-https://www.mapleleaffoods.com/careers/job-search/job-details/7000000000006982-preventionniste-sante-securite/
-https://www.mapleleaffoods.com/careers/job-search/job-details/7000000000022384-maintenance-facilities-manager/
-https://stantec.jobs/robots.txt
-https://stantec.jobs/_nuxt/BD508W5Y.js
-https://stantec.jobs/_nuxt/CfB_mCFR.js
-https://stantec.jobs/_nuxt/C6T5Rd_s.js
-https://stantec.jobs/_nuxt/BwbwUkTI.js
-https://stantec.jobs/_nuxt/BfULQbXb.js
-https://stantec.jobs/_nuxt/B1CcC3qU.js
-https://stantec.jobs/_nuxt/4OTCOYUI.js
-https://stantec.jobs/_nuxt/B3uPRpQj.js
-https://stantec.jobs/_nuxt/C_Zq9Vg-.js
-https://stantec.jobs/_nuxt/BJX4KsWX.js
-https://stantec.jobs/_nuxt/HclGiUj8.js
-https://stantec.jobs/_nuxt/yQoSD-Rd.js
-https://stantec.jobs/_nuxt/CCKEFSIO2.js
+https://sgi.sk.ca/careers
+https://www.uhn.ca/corporate/Careers
+https://careers.saskpolytech.ca/postings/search => /postings/\d+$
+https://employment.conestogac.on.ca/ => ViewCompetition\.aspx\?id=\d+
+https://www.tourmalineoil.com/careers => tourmalineoil\.com/careers/[a-z0-9-]+$
+https://www.kpu.ca/hr/employmentopportunity/faculty-positions
+https://careers.definityfinancial.com/ => /jobs?/
+https://jobs.fraserhealth.ca/ => /jobs/\d+
+https://jobs.fraserhealth.ca/robots.txt
+https://www.ottawahospital.on.ca/en/career-opportunities/
+https://nspower.ca/careers
+https://flyyeg.com/corporate/careers/jobs/
+https://rockyview.ab.ca/careers/current-opportunities
