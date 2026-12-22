@@ -139,7 +139,8 @@ class TheSafetyRulesStayInPlace(unittest.TestCase):
         self.assertIn("docker run --rm", merge)
         self.assertIn("git archive", merge)                  # the container gets the files, no history and no token
         self.assertIn('exec bash "$AUTO_MERGE_COPY/auto-merge.sh"', merge)
-        self.assertIn("scripts/(auto-merge\\.sh|check_overlap\\.py|review_check\\.py)", merge)
+        self.assertIn("scripts/(auto-merge\\.sh|check_overlap\\.py|review_check\\.py|run_tests\\.py)", merge)
+        self.assertIn('"$AUTO_MERGE_COPY/run_tests.py:/run_tests.py:ro"', merge)   # main's copy runs the tests, not the branch's
         self.assertIn('python3 "$REVIEW" flags', merge)                 # the safety checks run before any merge
         self.assertNotIn("pip install -q -r requirements.txt", merge)   # never install a branch's packages here
 
