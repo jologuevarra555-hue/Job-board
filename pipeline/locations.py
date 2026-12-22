@@ -259,6 +259,9 @@ def sites(text, hint):
         suffix = re.search(r" (AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)$", part)
         if suffix:
             part, following = part[:suffix.start()], suffix[1]
+        # "Ottawa area" (Muscular Dystrophy Canada): the town, when nothing but a province stands beside it
+        if all(codes[:i] + codes[i+1:]) and (near := re.fullmatch(r"(?:the )?(\S.*?) area", part, re.I)) and key(part) not in CITIES and key(near[1]) in CITIES:
+            part = near[1]
         if re.search(r"\b(?:street|avenue|road|drive|boulevard|floor|tower|building|campus|centre|center|highway|rue|office)\b", part, re.I):
             if not re.search(r"\d", part):
                 continue

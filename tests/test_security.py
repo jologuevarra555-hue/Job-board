@@ -5,10 +5,12 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from pipeline import security_scan as scan
 from pipeline.board import _job, safe_url
 from pipeline.trust import check_job
+from tests.real_board import real_board
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = {"id": "x", "url": "https://jobs.example.ca/", "official_domain": "example.ca"}
@@ -27,7 +29,8 @@ class TheRepositoryIsClean(unittest.TestCase):
         self.assertEqual(scan.check_site(ROOT), [])
 
     def test_job_links(self):
-        self.assertEqual(scan.check_links(ROOT), [])
+        with patch("pipeline.board.build_board", real_board):
+            self.assertEqual(scan.check_links(ROOT), [])
 
 
 class HostileLinks(unittest.TestCase):

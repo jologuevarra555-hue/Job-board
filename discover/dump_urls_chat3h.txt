@@ -1,0 +1,40 @@
+# Chat 3's sample pages: careers pages of the fourth list (part a), and job pages whose text was not found
+https://burnabynh.ca/employment/ => /job/[a-z0-9-]+/?$
+https://www.froghollow.bc.ca/careers => /careers/[a-z0-9-]+/?$
+https://highlandshorescas.com/working-with-us/employment-opportunities/ => /jobs/[a-z0-9-]+/?$
+https://johnhoward.on.ca/employment-opportunities/ => /employment-opportunities/[a-z0-9-]+/?$
+https://www.ab-conservation.com/about/careers/ => /about/careers/[a-z0-9-]+/?$
+https://kanikanichihk.ca/careers/ => /career/[a-z0-9-]+/?$
+https://www.genevacentre.ca/careers/current-opportunities => /careers/current-opportunities_/
+https://careers.tikinagan.org/careers/ => groupvalue=(?:AROLAND|DRYDEN)
+https://hiring.sunbeamcommunity.ca/robots.txt
+https://hiring.sunbeamcommunity.ca/
+https://oakcl.org/careers
+https://www.clstcatharines.ca/careers
+https://www.communitylivingelgin.com/employment-opportunities
+https://clnh.on.ca/opportunities/
+https://www.cldn.ca/employment/
+https://www.clc-k.ca/careers/
+https://communitylivingalgoma.org/en/careers/
+https://www.tamir.ca/employment/
+https://metacentre.ca/careers/
+https://www.alzheimercalgary.ca/who-we-are/the-organization/career-opportunities
+https://alzheimer.mb.ca/careers/
+https://symewoolner.org/careers/
+https://www.chkc.org/about/careers/
+https://www.abionacentre.ca/careers/
+https://sickkidscmh.ca/about-us/careers/
+https://crossroadschildren.ca/careers
+https://www.multifaithhousing.ca/careers.html
+https://pineriverinstitute.com/work-for-us/
+https://familyservicesottawa.org/careers/
+https://www.jfsottawa.com/careers/
+https://efryottawa.com/careers-volunteering/
+https://www.missionservices.ca/careers
+https://banyancommunityservices.org/work-with-us/current-opportunities/
+https://intervalhousehamilton.org/careers/
+https://unityproject.ca/careers/
+https://www.startmeupniagara.ca/site/job-opportunities
+https://pillarnonprofit.ca/jobs
+https://welcomecentreshelter.com/careers/
+https://www.n2ncentre.com/about-us/employment-opportunities/

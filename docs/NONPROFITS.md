@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 276 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11, listed below by trial). An empty list is normal for a
+- **Total: 395 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -70,6 +70,64 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Switched on after the ninth trial, 11 more:** Elizabeth Fry Society of Greater Vancouver, Eva's, Habitat for Humanity Edmonton,
   Discovery House, Dr. Peter Centre, Huron-Perth CAS, Algoma CAS (PDF); Lynwood Charlton, Universities Canada, Montreal Museum of Fine
   Arts, Pathstone (own pages).
+- **Switched on with an empty or short list, 4 more:** Alberta Cancer Foundation, South Riverdale CHC, Intercultural Association of
+  Greater Victoria (empty that day), Nanaimo Association for Community Living.
+- **Fourth list, looked up 2026-12-22** (`discover/candidates_nonprofits4a.json`, `4b`, `4c`: 272 names). About 100 did not answer, have
+  no careers page, or were written with an old address. 15 lead to a hiring system there is a reader for (entries from `clessex` to
+  `trellis`). Not readable: UKG (Hands TheFamilyHelpNetwork, YWCA Banff, Ranch Ehrlo). humewoodhouse.com now belongs to a stranger:
+  never use it. The other careers pages were sampled with `discover/dump_urls_chat3h.txt`, `3i`, `3j`, `3k`; 40 of
+  them have entries (from `ahwc` to `fsottawa`). Not used: YMCA of Lethbridge (Rippling answers HTTP 403 = no), bgcsac.com (now a
+  stranger's site), Tamir (its page asks not to be indexed), Pillar Nonprofit (a job board for others), and those that post only on
+  Indeed or SaskJobs (BGC Greater Halifax, McMan, Elizabeth Fry Kamloops, Kamloops Friendship Society, Phoenix Residential Society).
+- **Fifth list, looked up 2026-12-22** (`discover/candidates_nonprofits5a.json`, `5b`: 91 well-known names nobody had looked at; found by
+  comparing a list of well-known organizations with `sources.json`). Prepared from it, and on after their trial of 2026-12-22 unless named below: Surrey Hospitals
+  Foundation, Ontario Medical Association, Daily Bread (JazzHR); Ontario Brain Institute, OICR, Inuit Tapiriit Kanatami, Praxis, Athletics
+  Canada, Swimming Canada, McConnell Foundation, St. Michael's Homes, Otipemisiwak Métis Government (BambooHR); Métis Nation-Saskatchewan (ADP);
+  The Neighbourhood Group (53 jobs), JGH Foundation, Victoria Hospitals Foundation, Toronto International Festival of Authors, Shalom Village,
+  CancerCare Manitoba Foundation, EmployAbilities, Elizabeth Fry Ottawa (PDF); CHEO Foundation, Good Shepherd Ministries, Goodwill Ontario
+  Great Lakes, Kerry's Place, Muscular Dystrophy Canada (own pages); Toronto Wildlife Centre, Vancouver Aboriginal Friendship Centre (one page).
+  - **A first lookup can land on the wrong page:** Dixon Hall's and TNG's "employment services" help other people find work. Look for
+    "careers" or "join our team" on the site itself before writing an organization off.
+  - Not readable: UKG (Doctors of BC, Métis Nation British Columbia, Coast Mental Health, Prospect); applytojobs.ca, robots.txt says no
+    (Amnesty International Canada); Rippling (Closer to Home); HTTP 403 (Law Society of Ontario, CPA Ontario, Professional Engineers
+    Ontario, CanLearn). Paycor has no reader yet (United Way Greater Toronto). Only on Indeed or Jobillico: Canadian Nurses Association, Homes First,
+    Phare Enfants et Familles. The SHN Foundation's jobs are in the hospital's own Workday list (public, chat 5).
+  - No jobs open that day: WWF-Canada, Luminato, VIFF, C.D. Howe Institute, Rainbow Railroad, Zebra Centre, HSC Foundation, St. Boniface
+    Hospital Foundation, Children's Hospital Foundation of Manitoba, Alzheimer Calgary, Moisson Montréal, Right To Play Canada. Look again.
+  - The list is filled in by script: Dixon Hall, YWCA Toronto, TIFF, Renascent, United Church, Anglican Church, Own the Podium.
+- **53 careers pages from the earlier lists that nobody had read, sampled 2026-12-22.** Prepared, and on after their trial unless named below: Norwood, Renfrew
+  Educational Services, BGC London (PDF); Our Place Society, National Music Centre, Vibrant Community Health, Interior Community Services
+  (own pages, the last one on Collage); Distress Centre Calgary (ADP), ECO Canada (EasyApply), WUSC (BambooHR).
+  - Only on Indeed: Accessible Housing, URSA, Safehaven, Unionville Home Society, Reconnect, Anova, Rideauwood, Community Living Cambridge.
+  - Not readable: applytojobs.ca (Pacific Salmon Foundation, FH Canada, Toronto Symphony), Rise (More Than a Roof), Avanti (CAS London).
+  - No reader yet: HireHive (House of Friendship), Employment Hero (Between Friends, Outward Bound Canada), Curos (Silvera), StartDate
+    (Victoria Cool Aid), Teamtailor links on the own page (Food Banks Canada).
+  - No jobs open that day: Calgary Foundation, SOS Children's Villages, JA Canada, Katimavik, Saskatoon Food Bank, Opportunities for
+    Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
+- **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
+  WUSC is read without its consultancies abroad.
+- **Home provinces of new employers stand in sources.json ("home": "ON" or "home": "Windsor ON")**, not in pipeline/locations.py (Build 158).
+- **Sixth lists, 2026-12-22** (`candidates_nonprofits6a.json`, `6b`): 134 unions, professional bodies, automobile clubs, independent schools, sport and
+  policy bodies. All are non-profit organizations; credit unions and co-ops stay private (docs/HANDOFF.md). 24 prepared, off until their trial.
+  Left off: UKG boards (Ontario Nurses' Association, College of Physicians and Surgeons of Ontario, BC College of Nurses and Midwives, Law Society
+  of Alberta, Saskatchewan Blue Cross), iCIMS (Pacific National Exhibition), Zoho (CAA Saskatchewan), Rise People (St. Michaels University School),
+  applytojobs.ca (Golf Canada), Rippling (Teach For Canada), other boards (CAA Atlantic, CAA North and East Ontario, Crescent School, Volunteer
+  Canada), other employers' jobs (Invest Ottawa, Alberta Teachers' Association).
+- **Second lookup of 215 names, 2026-12-22:** Canadian Centre for Architecture on (SmartRecruiters' public pages, as in PRIVATE.md); Kiwassa (ADP),
+  KCR Community Resources and Threshold Housing (BambooHR) on after their trial. On after their trial too:
+  Assembly of First Nations, EGADZ, Turning Points, YMCA of Central East Ontario (`places`: a branch gives its town), CICS, Medicine Hat Community
+  Housing, Community Living London, and YW Calgary, whose own page links to each UKG job (chat 5's `ukg_jobs`; other UKG employers stay unreadable).
+  Also on: Breakthrough T1D (SilkRoad job pages carry standard job data: `schema_jobs`), Community Living Oshawa/Clarington. KW Habilitation passed
+  its trial; on once all its texts are read.
+  Youthdale stays off: the UKG links on its own page lead to pages without a job. Read by hand and left off: jobs only on Indeed (Downtown
+  Mission of Windsor, Hiatus House, Kamloops Aboriginal Friendship Society, Thresholds Homes and Supports), UKG (YMCA-YWCA of Winnipeg), robots.txt
+  says no (Winspear Centre), other employers' jobs (Manitoba Metis Federation), nothing open or no list in the page (Kinvia, Yukon Conservation
+  Society, Gardiner Museum, David Suzuki Foundation, Clements Centre, Meals on Wheels Edmonton, McMan Calgary, Citadel Theatre: a request for
+  proposals only). World Renew's Breezy page is for jobs abroad.
+- **`scripts/find_sites.py` now puts an organization's own "Careers" before its "Employment services"**, and looks on "About us", "Get
+  involved" and "Contact" when the home page has no careers link. Earlier misses are worth a second lookup.
+- **Community Living Essex County:** its "PTI SW - Kingsville" postings tell the care needs of the people at one house. They are
+  left out by title (`skip_titles`); the other jobs are read. The trial's "READ FIRST" check now knows this wording.
 - **Left out on purpose:** SACLA (Lethbridge) and Spectrum Society (Vancouver): their postings describe the people who live in one home.
 - **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
   not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the

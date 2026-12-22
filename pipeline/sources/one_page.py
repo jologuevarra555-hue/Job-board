@@ -10,6 +10,7 @@ with no page of its own per job. One reader for all of them; what differs is sai
    towns' "Govstack" sites: p.tab, then div.info, for each job).
  * "heading_selector" (CSS), instead of "job_selector": for a page that is one long text. Each such heading starts a job, and the
    job's text runs to the next one. "until" (CSS): what ends the last job ("How to apply" for all of them, a contact form).
+ * "skip_text": a pattern for blocks whose text says the job is gone ("(POSITION FILLED)").
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
  * "title_prefix": a pattern for what stands before the title in every posting ("FMTDAD – ").
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
@@ -112,6 +113,8 @@ def parse_page(html: str, url: str, source) -> list:
         for x in block.find_all(["script", "style", "form", "noscript", "button"]):
             x.decompose()
         text = html_to_text(str(block)).strip()
+        if source.get("skip_text") and re.search(source["skip_text"], text, re.I):
+            continue
         if len(text) < int(source.get("min_text", MIN_TEXT)):
             document = next((u for u, words in links if same_site(u, url) and APPLY.search(words)), None)
             if document:

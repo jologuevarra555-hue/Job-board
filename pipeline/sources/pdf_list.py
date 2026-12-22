@@ -10,6 +10,8 @@ reader for all of them; what differs is said in sources.json:
  * "title_selector" (CSS, default: any heading): where the title stands when the link says only "Click here": the nearest
    such element above the link. When the link names the job, the link's own words are the title.
  * "job_selector" (CSS): for a page of cards, where the title may stand below the link: each card is read by itself.
+ * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
+   (a pattern) that the start of the document names (YMCA of Central East Ontario).
  * "pages", "skip_titles", "empty_text": as in one_page.py and listed_jobs.py.
 The text is the document's own. A scan (a picture of text) is reported as unreadable, never guessed at, and so is the old
 Word format (.doc). A document kept on another host (a website builder's file store) is read from there, but visitors are
@@ -26,7 +28,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
-from ..urls import absolute, same_site
+from ..urls import absolute, page_base, same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
 from .own_pages import _place, _said, _text
@@ -34,10 +36,11 @@ from .vpd_civilian import ExtractError, pdf_to_text
 
 DOCUMENT = r"\.(?:pdf|docx?)$"
 MIN_TEXT = 200                       # shorter than this is a cover page or a scan with a stamp, not a posting
+MAX_TITLE = 150                      # a longer text above a link describes the job, it does not name it
 MAX_UNPACKED = 20_000_000            # a Word file is a zip: never unpack more than this
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _ACTION = (r"(?:please )?(?:click|tap)?(?: ?here)?(?: ?(?:to|for))? ?(?:view|see|read|learn|find out|download|open|get)?"
-           r"(?: ?(?:the|this|our|a|an|full|complete|more|about|(?:and|&|to) apply|job|position|opportunity|posting|description|details?|information|"
+           r"(?: ?(?:the|this|our|a|an|full|complete|more|about|(?:and|&|\+|to) apply|job|position|opportunity|posting|description|(?:for )?details?|information|"
            r"info|\(?pdf\)?|\(?docx?\)?|word|version|here|file|in|english))*")
 _FRENCH = r"(?:cliquez ici|voir|lire|télécharger|consulter|en savoir plus)(?: (?:plus|le|la|l['’]offre|poste|offre|pdf|description|complète|du|d['’]emploi))*"
 _SECTION = (r"(?:(?:our|current(?:ly)?|open|available|job|employment|career|staff|work|join|at|the|team|hiring) ?)*"
@@ -52,8 +55,9 @@ APPLY_BY = re.compile(r"[\s\-–—|:(]*\bapply (?:by|before) ([^)]*\d{4})\)?\s*
 TAIL = re.compile(r"[\s\-–—|:]*(?:\(?\b(?:view|download|open|read)\b(?: the| full| job)*(?: posting| description| details)?(?: ?\(?pdf\)?)?|"
                   r"\((?:pdf|docx?)[^)]*\)|\bpdf|:? word document|\.pdf|\.docx?)\s*$", re.I)
 # what a title carries besides the title: "Position: ...", "... | Deadline: December 15, 2026", "... (Office: 8210 Yellowhead Trail NW)"
-LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
-EXTRA = re.compile(r"[\s|–—-]*(?:\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
+LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|offre d['’]emploi|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
+EXTRA = re.compile(r"[\s|–—-]*(?:[–—-] ?\d+ (?:(?:full|part)[- ]time )?(?:positions?|openings?)(?: available)?|"
+                   r"\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
                    r"\((?:job description attached|internal ?(?:/|&|and) ?external|external|internal/external posting)\)|"
                    r"(?:\||[–—-]) ?(?:application )?(?:deadline|closing date|closes)\b.*|"
                    r"[–—-] ?(?:january|february|march|april|may|june|july|august|september|october|november|december|"
@@ -124,6 +128,7 @@ def document_text(body: bytes) -> str:
 
 def parse_listing(html: str, url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
+    base = page_base(soup, url)
     for x in soup.find_all(["script", "style", "nav", "header", "footer", "noscript"]):
         if not (x.name == "header" and x.find_parent("article")):
             x.decompose()
@@ -136,10 +141,11 @@ def parse_listing(html: str, url: str, source) -> list:
         for card in soup.select(source["job_selector"]):
             title = next((t for t in map(_text, card.select(heads)) if t and not VAGUE.fullmatch(t)), "")
             for el in card.find_all("a", href=True):
-                link = absolute(url, el["href"].strip()).partition("#")[0]
+                link = absolute(base, el["href"].strip()).partition("#")[0]
                 if link.startswith("https://") and path.search(urlsplit(link).path) and not skip.search(unquote(link)):
                     link = quote(link, safe="%/:?&=~+,;@!$'()*")
-                    rows[link], order[link] = title, ""
+                    if link not in rows:                  # a second job that links to the first one's document by mistake
+                        rows[link], order[link] = title, ""
                     break
         parts = []
     for part in parts:
@@ -148,11 +154,11 @@ def parse_listing(html: str, url: str, source) -> list:
         for el in part.find_all(True):
             if id(el) in marks:
                 words = _text(el)
-                if words and not VAGUE.fullmatch(words):
+                if words and len(words) <= MAX_TITLE and not VAGUE.fullmatch(words):
                     above = words
             if el.name != "a" or not el.get("href"):
                 continue
-            link = absolute(url, el["href"].strip()).partition("#")[0]
+            link = absolute(base, el["href"].strip()).partition("#")[0]
             if link.startswith("http://") and same_site(link, url):      # an old link to its own, now secure, website
                 link = "https" + link[4:]
             link, words = quote(link, safe="%/:?&=~+,;@!$'()*"), _text(el)       # some file names hold spaces
@@ -177,15 +183,16 @@ def parse_listing(html: str, url: str, source) -> list:
     return out
 
 
-def parse_document(body: bytes, row: dict) -> dict:
+def parse_document(body: bytes, row: dict, places=None) -> dict:
     text = document_text(body)
+    branch = next((place for name, place in (places or {}).items() if re.search(name, text[:400], re.I)), None)
     found, _ = extract_fields(text)
     title = row.get("title") or tidy_title(_value(_said(text, "Position Title", "Job Title", "Position", "Title")))
     if not found.get("closing_date") and row.get("closing_text"):
         found.update({k: v for k, v in extract_fields(f"Closing date: {row['closing_text']}")[0].items() if k.startswith("closing_date")})
     if not title or VAGUE.fullmatch(title):
         raise ParseError("neither the careers page nor the document names the job")
-    return {"title": title, "text": text, "location": _value(_place(text)) or place_in_title(title), "department": _said(text, "Department"),
+    return {"title": title, "text": text, "location": branch or _value(_place(text)) or place_in_title(title), "department": _said(text, "Department"),
             "employment_status": _value(found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status")),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text")}
@@ -213,5 +220,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if not rows:
         return RunResult("no_postings_found", "The page says there are no openings. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
-    return listed_jobs.save(source, out_root, list(rows.values()), read=lambda r: parse_document(get(r["url"]).body, r),
+    return listed_jobs.save(source, out_root, list(rows.values()), read=lambda r: parse_document(get(r["url"]).body, r, source.get("places")),
                             listing_sha=sha, complete=not unread, limit=limit, note="".join(f" {e}." for e in unread))
