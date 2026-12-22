@@ -122,6 +122,8 @@ LOCAL.update({
     "revelstoke": "Revelstoke BC", "nelson": "Nelson BC", "hinton": "Hinton AB", "slavelake": "Slave Lake AB",
     "highlevel": "High Level AB", "warman": "Warman SK", "whiterock": "White Rock BC",
     "williamslake": "Williams Lake BC", "dawsoncity": "Dawson YT", "blackfalds": "Blackfalds AB",
+    "grimsby": "Grimsby ON", "squamish": "Squamish BC", "westlock": "Westlock AB", "northbattleford": "North Battleford SK",
+    "saintgeorges": "Saint-Georges QC",
 })
 REGIONAL.update({
     **dict.fromkeys(("agco", "trca", "mpac", "legalaidon", "ontariohealth", "ontarionorthland", "countyofbrant", "perthcounty",
@@ -130,10 +132,12 @@ REGIONAL.update({
     **dict.fromkeys(("sha", "saskgov", "saskenergy", "slga", "ehealthsask"), "SK"),
     "legalaidab": "AB", "wrha": "MB", "exo": "QC", "investquebec": "QC", "countyofkings": "NS", "wcbns": "NS",
     "nlgov": "NL",
-    **dict.fromkeys(("huroncounty", "northumberland", "oxfordcounty", "princeedwardcounty", "temiskamingshores", "centrewellington", "lanarkcounty"), "ON"),
+    **dict.fromkeys(("huroncounty", "northumberland", "oxfordcounty", "princeedwardcounty", "temiskamingshores", "centrewellington",
+                     "lanarkcounty", "scugog", "haldimand", "essatownship"), "ON"),
     **dict.fromkeys(("easthants", "regionofqueens"), "NS"),
-    **dict.fromkeys(("foothills", "reddeercounty", "wetaskiwincounty", "mdbonnyville", "kneehill", "mdbighorn"), "AB"),
-    **dict.fromkeys(("rdck", "prrd", "rdek"), "BC"),
+    **dict.fromkeys(("foothills", "reddeercounty", "wetaskiwincounty", "mdbonnyville", "kneehill", "mdbighorn",
+                     "camrosecounty", "grandeprairiecounty"), "AB"),
+    **dict.fromkeys(("rdck", "prrd", "rdek", "fvrd", "cariboord", "comoxvalleyrd"), "BC"),
 })
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
