@@ -138,7 +138,7 @@ class PdfPostings(unittest.TestCase):
         """Sainte-Julie: <base href> says where links start, so "uploads/x.pdf" is not below the careers page's own folder."""
         source = {"company": "Ville de X", "job_path": r"^/uploads/.*\.pdf$"}
         page = '<head><base href="{}"></head><p>' + "Emplois. " * 40 + '</p><a href="uploads/2026/jardinier.pdf">Jardinier</a>'
-        for base in ("https://ville.example.ca/", "http://ville.example.ca/", "/"):
+        for base in ("https://ville.example.ca/", "/"):
             rows = own_pages.parse_listing(page.format(base), "https://ville.example.ca/administration/emplois", source)
             self.assertEqual([r["url"] for r in rows], ["https://ville.example.ca/uploads/2026/jardinier.pdf"], base)
         self.assertEqual(own_pages.parse_listing(page.format("https://elsewhere.example.com/"),

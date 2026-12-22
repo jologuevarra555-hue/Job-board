@@ -151,12 +151,9 @@ def parse_listing(html: str, base_url: str, source) -> list:
     where_listed = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
     if not where_listed:
         raise ParseError("the part of the careers page with the jobs was not found: the site layout may have changed")
-    # a page may say where its links start from (<base href="/">, Sainte-Julie); "http" there is an old habit, the site is https
-    start = soup.find("base", href=True)
-    start = re.sub("^http:", "https:", absolute(base_url, start["href"].strip())) if start else base_url
     rows, headings = {}, {}
     for a in (a for part in where_listed for a in part.find_all("a", href=True)):
-        url = canonical(absolute(start, a["href"].strip()).partition("#")[0])
+        url = canonical(absolute(base_url, a["href"].strip()).partition("#")[0])
         pdf = _is_pdf(url)
         url = url.partition("?")[0] if pdf else url                  # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)
