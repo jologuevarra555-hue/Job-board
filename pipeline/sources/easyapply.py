@@ -1,0 +1,90 @@
+"""EasyApply careers sites (<name>.easyapply.co, by GetHired): YWCA Hamilton, Winnifred Stewart, Calgary Humane Society and
+other non-profits. Written from their real pages of 2026-12-22 (tests/fixtures/easyapply_*).
+
+ * the job list: https://<name>.easyapply.co/, plain HTML: one a.job_apply_link per job (the title; a second link says "View
+   Job"), with the town and the hours as tags. A longer list goes on at /2, /3, ... (the "Next" link of ul.pagination);
+ * one job: https://easyapply.co/job/<name-of-the-job>, which forwards to /a/<id>: plain HTML with a schema.org JobPosting
+   (title, description, posted date, town, pay). Its validThrough is always 30 days after the day the page is opened: the
+   system's own default, not the employer's deadline, so it is not used. A deadline is taken from the text only.
+robots.txt (2026-12-22) allows both and forbids /secure/ and /auth/, where applications and sign-in are; they are never
+opened. sources.json gives "url" (the list) and "also_official": ["easyapply.co"]. No HTTP happens in the parse functions."""
+import re
+import time
+from urllib.parse import urljoin, urlsplit
+
+from bs4 import BeautifulSoup
+
+from ..extract import extract_fields
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from . import listed_jobs, schema_jobs
+from .listed_jobs import ParseError
+
+JOB = re.compile(r"^https://easyapply\.co/job/[A-Za-z0-9-]+$")
+MAX_PAGES = 30
+
+
+def _t(el) -> str:
+    return " ".join(el.get_text(" ").split()) if el else ""
+
+
+def parse_list(html: str, page_url: str) -> tuple:
+    """([row, ...], the address of the next page or None)."""
+    soup = BeautifulSoup(html, "html.parser")
+    if "easyapply" not in html:
+        raise ParseError("this doesn't look like an EasyApply job list: the site layout may have changed")
+    rows = {}
+    for a in soup.select("h5 a.job_apply_link[href]"):
+        url = a["href"].strip()
+        if not JOB.match(url) or not _t(a):
+            continue
+        tags = {(i.get("class") or [""])[-1]: _t(i.parent) for i in a.find_parent("h5").parent.select(".tag i")}
+        rows.setdefault(url, {"url": url, "job_id": None, "title": _t(a), "location": tags.get("fa-map-marker") or None,
+                              "employment_status": tags.get("fa-clock-o") or None})
+    nxt = soup.select_one('ul.pagination li:not(.disabled) a[aria-label="Next"][href]')
+    nxt = urljoin(page_url, nxt["href"]) if nxt else None
+    if nxt and urlsplit(nxt).hostname != urlsplit(page_url).hostname:
+        nxt = None
+    return list(rows.values()), nxt
+
+
+def parse_job(html: str) -> dict:
+    job = schema_jobs.parse_job_page(html)
+    found, _ = extract_fields(job["text"])
+    job.pop("application_url", None)
+    job.update(closing_date=found["closing_date"], closing_date_text=found["closing_date_text"],
+               salary_text=job["salary_text"] or found["salary_text"])
+    return job
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None,
+                 delay=1.0):
+    from ..run import RunResult      # imported here to avoid a circular import
+    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
+    rows, sha, url, asked, complete = {}, None, source["url"], set(), True
+    while url and url not in asked:
+        if len(asked) == MAX_PAGES:
+            complete = False
+            break
+        asked.add(url)
+        try:
+            got = get(url, expect="html")
+            page, url = parse_list(got.body.decode("utf-8", errors="replace"), got.final_url or url)
+        except (FetchError, ParseError) as e:
+            if not rows:
+                kind = "parse_failed" if isinstance(e, ParseError) else \
+                    "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
+                return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
+            complete = False                 # a later page failed: keep what was read, mark nothing closed
+            break
+        sha = sha or got.sha256
+        for r in page:
+            rows.setdefault(r["url"], r)
+    if not rows:
+        return RunResult("no_postings_found", "The job list shows no jobs. Not treating that as 'all closed'. "
+                                              "Saved postings were kept unchanged.")
+
+    def read(row):
+        return parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace"))
+
+    return listed_jobs.save(source, out_root, list(rows.values()), read=read, listing_sha=sha, complete=complete, limit=limit,
+                            parse_errors=(ParseError, schema_jobs.ParseError))

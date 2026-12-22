@@ -49,11 +49,40 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             **dict.fromkeys(("bcferries", "bclc", "bctransit", "translink"), "BC"),
             **dict.fromkeys(("lcbo", "olg", "wsib", "metrolinx", "seneca", "sheridan", "thp"), "ON"),
             "sasktel": "SK", "interiorhealth": "BC", "icbc": "BC", "nshealth": "NS", "novascotia": "NS"}
+# chat 3's non-profits: those that work in one city, and those that work in one province
+LOCAL.update({
+    **dict.fromkeys(("boylestreet", "edmontonhumane", "bgcbigs", "homewardtrust", "cmhaedmonton", "twose", "yess",
+                     "winnifredstewart", "abcheadstart", "bentarrow", "e4c"), "Edmonton AB"),
+    **dict.fromkeys(("calgarydropin", "calgaryhomeless", "carya", "thealex", "calgaryzoo", "scopesociety", "heritagepark",
+                     "innfromthecold", "telusspark", "unisonalberta", "glenbow"), "Calgary AB"),
+    **dict.fromkeys(("torontohumane", "stridestoronto", "woodgreen", "ysm", "jvstoronto", "surreyplace", "thestop",
+                     "operacanada", "circleofcare", "lumenus", "cltoronto", "familyservicetoronto",
+                     "nativechild", "cifar", "the519", "harbourfront", "canadianwomen"), "Toronto ON"),
+    "robinhood": "Sherwood Park AB", "banffcentre": "Banff AB", "covenanthousebc": "Vancouver BC",
+    "oldbrewery": "Montréal QC", "ottawahumane": "Ottawa ON", "ysbottawa": "Ottawa ON",
+    "manitobapossible": "Winnipeg MB", "assiniboinepark": "Winnipeg MB", "unitedwaywinnipeg": "Winnipeg MB",
+    "mainstreetproject": "Winnipeg MB", "missionhamilton": "Hamilton ON", "wesleyurban": "Hamilton ON", "ywcahamilton": "Hamilton ON",
+    "ywcasaskatoon": "Saskatoon SK", "creativeoptions": "Regina SK", "magma": "Moncton NB", "stellascircle": "St. John's NL",
+    "feednovascotia": "Dartmouth NS", "phoenixyouth": "Halifax NS", "ymcaswnb": "Saint John NB", "winnipeghumane": "Winnipeg MB",
+    "stamant": "Winnipeg MB", "beaconcs": "Victoria BC", "askwellness": "Kamloops BC", "archway": "Abbotsford BC",
+    "ottawamission": "Ottawa ON", "reena": "Thornhill ON", "perimeter": "Waterloo ON",
+})
+REGIONAL.update({
+    **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany", "parklandclass", "hopemission",
+                     "shepherdscare"), "AB"),
+    **dict.fromkeys(("raincity", "optionsbc", "ymcabc", "bcspca", "successbc", "cmhabc", "issbc", "vancouverfoodbank",
+                     "connective", "baptisthousing", "phoenixsociety", "phs", "ywcabc"), "BC"),
+    **dict.fromkeys(("costi", "cmhaontario", "ymcathreerivers", "ymcaswo", "ontariospca", "rbg", "peelcas",
+                     "indwell", "cmhayork"), "ON"),
+    "ymcaquebec": "QC", "renaissance": "QC", "ancnl": "NL", "novascotiaspca": "NS",
+})
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
 CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York Campus"): "Toronto, ON",
           ("seneca", "Downsview Campus"): "Toronto, ON", ("seneca", "King Campus"): "King City, ON",
-          ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON"}
+          ("seneca", "Markham Campus"): "Markham, ON", ("seneca", "Peterborough Campus"): "Peterborough, ON",
+          ("greenpeace", "Anywhere in Canada, hybrid – remote. We have offices in Toronto, Montreal and Vancouver."):
+          "Toronto, ON; Montréal, QC; Vancouver, BC"}
 MORE = re.compile(r"\s*\+\s*\d+ more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
 
 

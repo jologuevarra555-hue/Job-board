@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline.extract import check_fields, extract_fields, scan_labels
-from pipeline.normalize import normalize_all
+from pipeline.normalize import build_job, normalize_all
 
 HEADER = ("TITLE: Forensic Video Analyst I\nDIVISION: Investigation\n"
           "SECTION: Forensic Services, Forensic Video Unit\nSTATUS: Regular Full-Time\n"
@@ -71,6 +71,13 @@ class SimilarProblems(unittest.TestCase):
         self.assertEqual(f["employment_status"], "Regular FT")
 
     def test_pay_range_wrapped_over_a_line_break_without_a_label(self):
+        for benefit in ("Benefits, including $750 per practitioner and $2,000 annually in mental health services.",
+                        "In addition, the incumbent will receive the Bilingualism Bonus of $800 per year."):
+            self.assertIsNone(extract_fields(benefit)[0]["salary_text"])
+            f, _ = extract_fields("Wage range: $33.92 to $41.70 per hour\n\n" + benefit)
+            self.assertEqual(f["salary_text"], "Wage range: $33.92 to $41.70 per hour")
+        line = "Salary: $86,348 to $106,671 - entitled to an education allowance of $3,850 per year."
+        self.assertIn("$86,348", extract_fields(line)[0]["salary_text"])
         f, by = extract_fields("Pay Grade 23: $40.34 to\n$47.62 per hour\n\nat time of posting\n\nBody")
         self.assertEqual(f["salary_text"], "Pay Grade 23: $40.34 to $47.62 per hour")
         self.assertEqual(by["salary_text"], "pattern")
@@ -112,6 +119,17 @@ class ThroughNormalize(unittest.TestCase):
         self.assertEqual([j["employment_status"] for j in jobs],
                          ["Regular Full-Time"] * 3 + ["Temporary Full-Time", "Temporary Part-Time"])
         self.assertFalse([w for j in jobs for w in j["warnings"] if w.startswith("check_")])
+
+    def test_a_deadline_with_last_years_number_does_not_hide_the_job(self):
+        def closing(posted, closes):
+            p = raw("Clerk", "https://e.ca/1", "Clerk. Closing Date: " + closes)
+            p["structured"] = {"posted_date": posted, "closing_date": closes, "closing_date_text": closes + " (as posted)"}
+            j = build_job(p, {"id": "t", "company": "T"}, {})
+            return j["closing_date"], j["closing_date_text"]
+        self.assertEqual(closing("2026-12-17", "2026-01-04"), (None, "2026-01-04 (as posted)"))      # Government of Alberta
+        self.assertEqual(closing("2026-12-17", "2027-01-04")[0], "2027-01-04")
+        self.assertEqual(closing("2026-12-17", "2026-12-10")[0], "2026-12-10")                       # posted again: really over
+        self.assertEqual(closing(None, "2026-01-04")[0], "2026-01-04")
 
 
 if __name__ == "__main__":

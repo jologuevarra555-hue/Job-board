@@ -65,7 +65,8 @@ def parse_list(html: str, source) -> list:
         seen.add(m.group(1))
         tr = a.find_parent("tr")
         cells = [_clean(td.get_text(" ")) for td in tr.find_all("td")] if tr else []
-        place = cells[1] if len(cells) > 1 else None
+        # the place is the cell after the title; a job without one can show its number there instead (VON: "ReqID: 45618")
+        place = next((c for c in cells[1:] if not re.match(r"req(?:uisition)? ?id\b", c, re.I)), None)
         rows.append({"url": f"{board(source)}/job/{m.group(1)}", "job_id": m.group(1),
                      "title": _clean(a.get_text(" ")), "location": place})
     if not rows and soup.select_one(".jv-job-list, .jv-page-body") is None:

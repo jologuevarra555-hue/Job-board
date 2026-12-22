@@ -26,6 +26,16 @@ class TaleoBusiness(unittest.TestCase):
         self.assertIn("&currentTime=", nxt)
         self.assertTrue(nxt.isascii())
 
+    def test_an_employer_on_another_taleo_server(self):
+        banff = {"id": "banffcentre", "org": "BANFFCENTRE", "cws": "39",
+                 "url": "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=BANFFCENTRE&cws=39"}
+        page = LIST.replace("tre.tbe", "phe.tbe").replace("tre01", "phe02")
+        rows, nxt = tb.parse_list(page, tb.list_url(banff), banff)
+        self.assertEqual(tb.list_url(banff), banff["url"])
+        self.assertEqual(rows[0]["url"], "https://phe.tbe.taleo.net/phe02/ats/careers/v2/viewRequisition?org=BANFFCENTRE&cws=39&rid=7544")
+        self.assertTrue(nxt.startswith("https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?next&rowFrom=10"))
+        self.assertTrue(tb.list_url({**banff, "url": "https://example.com/x"}).startswith(tb.BASE))
+
     def test_job(self):
         j = tb.parse_job(JOB)
         self.assertEqual(j["title"], "Assessment Administrator")

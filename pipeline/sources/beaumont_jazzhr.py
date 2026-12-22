@@ -91,10 +91,24 @@ def _job_posting(soup):
     return None
 
 
+def _shown_on_page(soup):
+    """The same facts from the page as people see it. JazzHR leaves the JobPosting out of some public pages (ten of
+    WoodGreen's fourteen on 2026-12-22), which show the title, place, type and full text all the same."""
+    title, body = soup.select_one(".job-header h2"), soup.select_one("#job-description")
+    if title is None or body is None or len(_clean(body.get_text(" "))) < 200:
+        return None
+    said = {d.get("title"): _clean(d.get_text(" ")) for d in soup.select(".job-attributes-container > div[title]")}
+    place = re.sub(r",? Canada$", "", said.get("Location") or "")
+    return {"title": _clean(title.get_text(" ")), "description": str(body), "employmentType": said.get("Type"),
+            "jobLocation": {"address": {"addressLocality": place}}}
+
+
 def parse_job_page(html: str, url: str) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     jp = _job_posting(soup)
     if not jp or not jp.get("title") or not jp.get("description"):
+        jp = _shown_on_page(soup)
+    if not jp:
         raise ParseError("no job data (JobPosting) in the page: the site layout may have changed")
     text = html_to_text(jp["description"])
     found, _ = extract_fields(text)              # salary and any closing date stated in the posting itself
