@@ -2,6 +2,7 @@
 title of a job staying in place of the one guessed from its address. Page parts as on the real pages of 2026-12-22."""
 import tempfile
 import unittest
+from pathlib import Path
 
 from pipeline.fetch import Fetched
 from pipeline.sources import sf_rmk
@@ -139,6 +140,37 @@ class English(unittest.TestCase):
         self.assertEqual(sf_rmk.posting_dates("Posting End Date:\n12/22/2026 12:59 AM EST"),
                          (None, "2026-12-22", "12/22/2026 12:59 AM EST"))
         self.assertEqual(sf_rmk.posting_dates("Posting End Date: 13/45/2026"), (None, None, None))
+
+
+class Bombardier(unittest.TestCase):
+    """Its job pages give the place without a label and always say they are in English (real page, 2026-12-22, trimmed)."""
+    def test_place_dates_and_french_copies(self):
+        page = (Path(__file__).parent / "fixtures" / "sf_rmk_bombardier_job.html").read_text(encoding="utf-8")
+        site = "https://jobs.bombardier.com"
+        english, french, french_only, abroad = (f"{site}/job/{x}/" for x in ("Mississauga-Intern-ON-L5S-1W1/1458168933", "Mississauga-Stagiaire-ON-L5S-1W1/1458169033",
+                                                                             "Dorval-Conseiller-H4S-1Y9/1452667233", "Westerham-Mechanic-TN16-3BN/1386447733"))
+        in_french = "<p>Vous serez responsable de la qualité et du suivi des travaux avec une équipe dans les ateliers.</p>" * 40
+        start = page.index('<span', page.index('itemprop="description"') - 60)
+        translated = page[:start] + f'<span itemprop="description">{in_french}</span></div></body></html>'
+        pages = {english: page, french: translated, french_only: translated.replace("16657", "99").replace("Mississauga, ON", "Dorval, QC"),
+                 abroad: page.replace("16657", "5").replace("Mississauga, ON, CAN, L5S 1W1", "Westerham, KEN, GBR, TN16 3BN")}
+
+        def fetch(url, **kw):
+            body = pages.get(url) or "<urlset>" + "".join(f"<url><loc>{u}</loc></url>" for u in pages) + "</urlset>"
+            return Fetched(url, url, 200, "text/html", body.encode(), "x", "2026-12-22T00:00:00+00:00")
+        src = {"id": "bombardier", "company": "Bombardier", "url": site, "list": "sitemap", "canada_only": True,
+               "language_from_text": True, "place_without_label": True}
+        with tempfile.TemporaryDirectory() as tmp:
+            got = sf_rmk.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual([(q["canonical_url"], q["structured"]["location"], q["structured"]["posted_date"]) for q in got.postings],
+                         [(english, "Mississauga, ON", "2026-11-17"), (french_only, "Dorval, QC", "2026-11-17")])
+
+    def test_place_written_in_the_posting(self):                     # BC Transit, 2026-12-22
+        self.assertEqual([sf_rmk._written_place(x) for x in ("About us\nLocation: Victoria, BC\nEmployment Type: Full-Time", "Location: "
+                          "Global 7500/8000", "Location: Remote, or in one of our offices", None)], ["Victoria, BC", None, None, None])
+
+    def test_a_sentence_is_never_taken_for_a_place(self):
+        self.assertIsNone(sf_rmk._bare_place("Requisition ID:\n5\nWe work in Dorval, Montreal and the USA, so join us\nHello, dear YOU all"))
 
 
 if __name__ == "__main__":

@@ -1,14 +1,9 @@
 # Chat 1's sample pages (scripts/find_sites.py, only = dump:dump_urls_chat1). "<address> => <pattern>" also reads two matching links.
-https://stantec.jobs/calgary-ab/junior-project-controller/B19F947F04664E8199F3A42F3559A968/job/
-https://stantec.jobs/thunder-bay-on/junior-project-controller/0A61670CE13D42079D5A9BB7049954B6/job/
-https://careers.atkinsrealis.com/en/jobs/instrumentation-and-controls-engineer-r-167063
-https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en => (?i)job
-https://jobs.bombardier.com/sitemap.xml => /job/
-https://www.mapleleaffoods.com/careers/job-search/ => /job
-https://hhsc.taleo.net/careersection/sitemap.jss?portalCode=2&lang=en => jobdetail
-https://edmonton.taleo.net/careersection/sitemap.jss?portalCode=epl-ext&lang=en => jobdetail
-https://hhsc.taleo.net/careersection/2/jobsearch.ftl?lang=en&dropListSize=100
-https://hhsc.taleo.net/robots.txt
+https://jobs.bombardier.com/job/Dorval-Conseiller%C2%B7%C3%A8re-juridique%2C-Droit-du-travail-et-de-l%27emploi-Qu%C3%A9b-H4S-1Y9/1452667233/
+https://jobs.bombardier.com/job/Dorval-Architecte-de-solutions-Infrastructure-Qu%C3%A9b-H4S-1Y9/1456990633/
+https://jobs.bombardier.com/job/Dorval-PS-Sous-contracteur-Qu%C3%A9b-H4S-1Y9/1463592333/
+https://jobs.bombardier.com/job/Dorval-%28CONTRACT%29-Liaison%2C-Engineering-Montreal-Qu%C3%A9b-H4S-1Y9/1463592233/
+https://stantec.jobs/_nuxt/DSw97R9o.js
+https://www.mapleleaffoods.com/wp-content/plugins/maple-leaf-corporate-blocks/build/blocks/job-listing/view.js
+https://careersconnect.translink.bc.ca/robots.txt
 https://careersconnect.translink.bc.ca/psc/EXT/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2
-https://wsib-iaepup.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations,flexFieldsFacet.values&finder=findReqs;siteNumber=CX_1001,facetsList=LOCATIONS%3BTITLES%3BCATEGORIES,limit=25,sortBy=POSTING_DATES_DESC
-https://wsib-iaepup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?mode=location

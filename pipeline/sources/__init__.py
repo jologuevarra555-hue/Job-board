@@ -29,3 +29,7 @@ ADAPTERS.update(amazon_jobs=amazon_jobs, apple_jobs=apple_jobs)
 from . import avanti_plus, pinpoint   # noqa: E402
 
 ADAPTERS.update(avanti_plus=avanti_plus, pinpoint=pinpoint)
+
+from . import talcura   # noqa: E402
+
+ADAPTERS.update(talcura=talcura)
