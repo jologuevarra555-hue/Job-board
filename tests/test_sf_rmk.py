@@ -20,6 +20,18 @@ class SfRmk(unittest.TestCase):
         self.assertEqual(d["closing_date"], "2026-10-14")
         self.assertIn("Job Requisition", d["text"])
 
+    def test_page_without_a_heading_and_with_month_first_dates(self):
+        html = (FX / "sf_saskatoon_job.html").read_text()            # City of Saskatoon, 2026-12-22
+        d = sf_rmk.parse_job_page(html, "u", "mdy")
+        self.assertEqual((d["title"], d["closing_date"]), ("Transit Bus Operator", "2026-12-31"))
+        self.assertIn("drives a bus", d["text"])
+        self.assertIsNone(sf_rmk.parse_job_page(html, "u")["closing_date"])        # never guessed for other employers
+        self.assertIsNone(sf_rmk.parse_job_page(html.replace("12/31/2026", "31/12/2026"), "u", "mdy")["closing_date"])
+
+    def test_page_without_any_title_is_an_error(self):
+        with self.assertRaises(ParseError):
+            sf_rmk.parse_job_page('<div class="jobdescription">Text</div>', "u")
+
     def test_no_open_positions_is_an_empty_list(self):
         html = ("<html><body><div>Search results for \"\". There are currently no open positions matching \" \". "
                 "The 0 most recent jobs posted by AGLC are listed below.</div></body></html>")

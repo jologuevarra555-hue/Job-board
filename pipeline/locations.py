@@ -27,7 +27,7 @@ LOCAL = {
     "western": "London ON", "mcmaster": "Hamilton ON", "mcmasterfaculty": "Hamilton ON",
     "regina": "Regina SK", "laurier": "Waterloo ON", "cambridge": "Cambridge ON", "peterborough": "Peterborough ON",
     "hamilton": "Hamilton ON", "markham": "Markham ON", "moncton": "Moncton NB",
-    "usask": "Saskatoon SK",
+    "usask": "Saskatoon SK", "saskatoon": "Saskatoon SK",
     "halifax": "Halifax NS",
     "vancouver": "Vancouver BC", "burnaby": "Burnaby BC", "delta": "Delta BC", "newwestminster": "New Westminster BC",
     "sfu": "Burnaby BC", "oakville": "Oakville ON", "stcatharines": "St. Catharines ON", "burlington": "Burlington ON",
