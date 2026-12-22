@@ -53,7 +53,7 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
   `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
-  - Switched on so far: 61 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
+  - Switched on so far: 62 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - `lcbo`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answer 429 to every trial): switched on 2026-12-22 without one, because the
     hourly Workday catch-up reads them a little at a time ("slow", as for TD and CIBC) and they hire only in Canada. Look at their
     first jobs once they are there.
@@ -63,14 +63,16 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
   - Second look at the employers without a readable job list, 2026-12-22 (real pages in run 51142499771). Trials passed and on:
     `sgi` (Workday, 3 jobs), `uhn` (SmartRecruiters, 146 jobs: 125 of them are behind the "Show more jobs" button, which the reader now
     presses, for Sodexo, Reitmans, Indigo and Videotron too), `kpu` (Taleo, 44), `definity` (Oracle, 49), `conestoga` (new reader, 11),
-    `tourmaline` (7) and `flyyeg` (3), both on their own pages. Runs 51146970205 to 51147019451.
-    Off: `rockyviewschools` (new reader `simplication`): 53 jobs listed, but GitHub's computers got job pages without the job data that
-    a browser gets.
+    `tourmaline` (7) and `flyyeg` (3), both on their own pages. Runs 51146970205 to 51147019451. `rockyviewschools` (new reader
+    `simplication`, 53 jobs), run 51148051620.
     Left out: Saskatchewan Polytechnic (robots.txt forbids the list), Fraser Health (its job site did not answer GitHub's computers),
     NSCC (its jobs are only on CareerBeacon, a job board), The Ottawa Hospital and Good Samaritan (their websites' certificates are
     incomplete, so a safe connection is refused), Nova Scotia Power / Emera (no open list found on nspower.ca).
   - Still switched off in sources.json: `wsib` (its own list says 0 jobs on 2026-12-22; look again in January),
-    `translink` (92 jobs listed; 6 of 10 job pages have another layout).
+    `translink` (91 jobs listed; about 4 in 10 open by their own address. The others answer with the job list again, whatever posting
+    number is asked for (tried up to 8), but open, in the layout the reader knows, when a visitor clicks them in the list; each job page
+    has a "Next Job" button, so one browser visit could read them all. pipeline/browser.py allows no such press without the owner's
+    yes: asked 2026-12-22).
   - Trials passed 2026-12-22 (run 50979590198), switched on: `edc` 15 jobs, `icbc` 4, `bloodservices` 46, `yyc` 8. Runs 50981131117 and 50981125420: `hhs` 27, `epl` 1, `interiorhealth`
     1,336 (300 job pages a run), `atkinsrealis` 803 (200 a run).
     Run 51055658887: `bombardier`. Run 51059346908: `sunnybrook` 455. Run 51073916607: `stantec`. Run 51073931070: `mapleleaf` 108.
@@ -78,7 +80,9 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
     Calgary Catholic, Shell Canada, Vancouver Coastal Health, Humber, YVR, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT,
     Lethbridge Polytechnic, Island Health, Co-operators, Cameco, TTC and WorkSafeBC (robots.txt forbids the job list); Elk Island
     Public Schools (ApplyToEducation: only after signing in); LHSC (PeopleSoft sign-in page).
-  - Would need a new reader: Unity Health (Infor). Calgary Public Library
+  - Would need a new reader: Unity Health (Infor "Candidate Space": the list is asked for by a script inside a visitor session;
+    its scripts could not be read through Firecrawl on 2026-12-22). Manitoba's doctors' list (healthcareersmanitoba.mua.hrdepartment.com)
+    is left out: robots.txt allows single postings but not the list. Shared Health's jobs are in `wrha`. Calgary Public Library
     (gjobs.neogov.ca) had only two "future opportunities" on 2026-12-22.
 - **Chat 1's area, still open:**
   - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.

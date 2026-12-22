@@ -44,6 +44,8 @@ class RockyView(unittest.TestCase):
         self.assertIn("The Positive Behaviour Coach provides", job["text"])
         self.assertNotIn("&lt;", job["text"])
         self.assertIsNone(simplication.parse_job(page("simplication_job.html"), {"closing_text": "Ongoing"})["closing_date"])
+        town_only = page("simplication_job.html").replace('"Alberta"', '"N/A"').replace("Airdrie", "Cochrane")
+        self.assertEqual(simplication.parse_job(town_only, {}, "AB")["location"], "Cochrane, AB")
 
     def test_the_whole_run(self):
         r, saved, opened = run(simplication, self.source,
