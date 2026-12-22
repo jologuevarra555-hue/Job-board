@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 459 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12, listed below by trial). An empty list is normal for a
+- **Total: 466 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -107,13 +107,18 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
   WUSC is read without its consultancies abroad.
 - **Home provinces of new employers stand in sources.json ("home": "ON" or "home": "Windsor ON")**, not in pipeline/locations.py (Build 158).
-- **Careers pages the lookup missed, 2026-12-22** (`dump_urls_chat3aa.txt`, `3ab`): a web search limited to an organization's own site finds its
-  official careers page when the lookup says "not_found" (CAA Niagara, BCGEU, OPSEU, AUPE, OIIQ, Royal College, several schools). Only the address
-  comes from the search; the page itself is then read. AMA's jobs are on iCIMS (no reader).
+- **Why the lookup says "not_found", 2026-12-22** (`dump_urls_chat3aa.txt`, `3ab`): 29 official careers pages were found by a web search limited to
+  each organization's own site. Most of these sites refuse automated readers, and that is respected, so they stay off: HTTP 403 (Pacific Blue
+  Cross, CIRO, Engineers and Geoscientists BC, RNAO, Canada's Drug Agency, Canadian Chamber, CAA Niagara, OPSEU, BCGEU, Crofton House, Lakefield,
+  Meadowridge, Pickering, Upper Canada College, Chambre des notaires, Allied Music Centre), robots.txt (Trinity College School, Mulgrave, Lower
+  Canada College, Canadian Sport Institute Ontario), robots.txt that answers a redirect or an error (AUPE, OIIQ, OREA); Alpine Canada's page answers with an error. On after its trial: Éco
+  Entreprises Québec. `bcaa` and `caaquebec` (Workday's wd3 servers answer 429 to every trial) are on without one, read a little every hour
+  ("slow", as LCBO and OLG, see docs/HANDOFF.md): look at their first jobs. Taken out: Destination Vancouver (robots.txt forbids its files). BC Hockey's jobs are on Indeed; AMA's are on iCIMS (no reader). The Royal
+  College's, Easter Seals', Ottawa Hospital Foundation's and Tourism Calgary's pages show no list to a reader.
 - **Eighth list, 2026-12-22** (`candidates_nonprofits8.json`): 29 names. Of 245 well-known names tried for it (arts, sport, nature, shelters, settlement,
   health foundations, international aid), 208 were already on a list: new names are nearly used up. What is left to gain is in careers pages the
-  lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). Two found: Tungasuvvingat Inuit, and Science North, an
-  Ontario government agency and so a public employer. WinSport is on UKG; the Aboriginal Housing Management Association's page lists other employers.
+  lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). On: Tungasuvvingat Inuit; the
+  Canadian Construction Association; and Science North, an Ontario government agency, so public and not in the total. WinSport is on UKG; the Aboriginal Housing Management Association's page lists other employers.
 - **Seventh lists, 2026-12-22** (`candidates_nonprofits7a.json`, `7b`): 113 regulators, safety and industry associations, innovation centres, research
   and prevention bodies. 20 on after their trial: Payments Canada, SOCAN, Ornge, CMPA, Medical Council, CREA, OBSI, OCI, RECO, Energy Safety
   Canada, Circular Materials, Avalanche Canada, CCRM (empty), five regulators, CPA British Columbia (Teamtailor, read by `schema_jobs` as eHealth
@@ -121,7 +126,8 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   Taken out: Ontario Association of Children's Aid Societies (its page links to its members' lists; the ADP one is York Region CAS, already on),
   Doctors Without Borders (mostly volunteer posts in Nairobi), E-Comm 9-1-1 (robots.txt), NPower Canada (no list found). 12 more on, from
   their own careers pages: Barreau du Québec, IBC, Product Care, Scale AI, Génome Québec, Vineland, Ocean Supercluster, CME, CCMM, ACTRA, SNOLAB,
-  Accelerator Centre. Off until a job page has been sampled: College of Registered Nurses of Alberta, Canadian Bankers Association. Taken out:
+  Accelerator Centre. On after a second trial: College of Registered Nurses of Alberta,
+  Canadian Bankers Association. Taken out:
   Canadian Pharmacists Association (its site answers 403). Not readable: UKG (CPA Alberta), applytojobs.ca (Platform Calgary), hrmdirect.com (Workplace Safety and Prevention
   Services: no reader yet), Workable without a board name (Futurpreneur). Other employers' jobs: Ontario College of Teachers, CMC Microsystems.
 - **Sixth lists, 2026-12-22** (`candidates_nonprofits6a.json`, `6b`): 134 unions, professional bodies, automobile clubs, independent schools, sport and

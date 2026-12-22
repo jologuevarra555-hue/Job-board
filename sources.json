@@ -10942,7 +10942,9 @@
       "official_domain": "johnhoward.on.ca",
       "found_on": "https://johnhoward.on.ca/employment-opportunities/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON",
+      "place_pattern": "(?<=^Location: John Howard Society of ).+"
     },
     {
       "id": "highlandshores",
@@ -10955,7 +10957,8 @@
       "official_domain": "highlandshorescas.com",
       "found_on": "https://highlandshorescas.com/working-with-us/employment-opportunities/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "centretownchc",
@@ -11393,7 +11396,7 @@
       "job_path": "^/cca_careers/[a-z0-9-]+/$",
       "official_domain": "cca-acc.com",
       "found_on": "https://www.cca-acc.com/careers/careers-listing/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -11404,7 +11407,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs",
       "official_domain": "tiontario.ca",
       "found_on": "https://tiontario.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11416,7 +11419,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs",
       "official_domain": "sciencenorth.ca",
       "found_on": "https://www.sciencenorth.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sudbury, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -11429,9 +11432,10 @@
       "job_path": "^/about-crna/careers/[a-z0-9-]+/$",
       "official_domain": "nurses.ab.ca",
       "found_on": "https://www.nurses.ab.ca/about-crna/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": "section.py-5 .rte-wrap:not(.mb-3)"
     },
     {
       "id": "barreauqc",
@@ -11466,10 +11470,11 @@
       "skip_titles": "exploring a career",
       "official_domain": "cba.ca",
       "found_on": "https://cba.ca/about-us/careers-at-cba",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
-      "title_prefix": "Career opportunity: "
+      "title_prefix": "Career opportunity: ",
+      "text_selector": "#section-to-print .col-md-9"
     },
     {
       "id": "productcare",
@@ -11792,9 +11797,12 @@
       "home": "QC",
       "official_domain": "caaquebec.com",
       "found_on": "https://www.caaquebec.com/fr/carrieres",
-      "enabled": false,
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "enabled": true,
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
     },
     {
       "id": "caaclubgroup",
@@ -15552,6 +15560,36 @@
       "found_on": "https://www.sac.on.ca/community/careers",
       "enabled": true,
       "default_location": "Aurora, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "bcaa",
+      "company": "BCAA",
+      "adapter": "workday",
+      "url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers",
+      "host": "bcaa.wd3.myworkdayjobs.com",
+      "tenant": "bcaa",
+      "site": "bcaacareers",
+      "home": "BC",
+      "official_domain": "bcaa.com",
+      "found_on": "https://www.bcaa.com/about-us/careers",
+      "enabled": true,
+      "max_pages_per_run": 15,
+      "refresh_hours": 168,
+      "slow": true,
+      "crawl_delay": 5,
+      "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs."
+    },
+    {
+      "id": "eeq",
+      "company": "Éco Entreprises Québec",
+      "adapter": "own_pages",
+      "url": "https://www.eeq.ca/carrieres",
+      "job_path": "^/carrieres/[a-z0-9-]+$",
+      "official_domain": "eeq.ca",
+      "found_on": "https://www.eeq.ca/carrieres",
+      "enabled": true,
+      "default_location": "Montréal, QC",
       "refresh_hours": 168
     }
   ]
