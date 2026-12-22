@@ -71,6 +71,7 @@
     arrow: "M5 12h14m-6-6 6 6-6 6",
     plus: "M12 5v14M5 12h14",
     pencil: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4",
+    lily: "M12 2q3 3.5 3 6.5 0 3-2 6h-2q-2-3-2-6Q9 5.5 12 2ZM9 14.5Q8.5 8.5 5.5 8.5A3 3 0 0 0 5 14.4M15 14.5q.5-6 3.5-6a3 3 0 0 1 .5 5.9M7 17h10m-5 0v5m-2-5q0 2.5-2 4m6-4q0 2.5 2 4",
   };
   function icon(name) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -134,7 +135,7 @@
       source: e.source || "", company: "", regions: {}, location: p.where || "", employment: p.employment || "", salary: p.salary || "",
       department: p.department || "", email: p.email || "", closing_date: validDay(p.closing || e.closing), closing_text: "",
       first_seen: validDay(p.first_seen), url: e.url || "", apply_url: p.apply_url || "", description: p.text || "",
-      check: p.check ? [p.check] : null};
+      check: p.check ? [p.check] : null, lang: p.lang === "fr" ? "fr" : undefined};
     indexJob(j);
     copies.jobs.set(key, j);
     return j;
@@ -162,7 +163,7 @@
       const posting = {text: j.description || "", where: j._where || j.location || "", salary: j.salary || "",
         employment: j.employment || "", department: j.department || "", email: j.email || "", closing: j.closing_date || "",
         first_seen: j.first_seen || "", apply_url: webLink(j.apply_url) || "", check: (j.check || []).join("; "),
-        saved: old?.saved || todayIso()};
+        saved: old?.saved || todayIso(), ...(j.lang ? {lang: j.lang} : {})};
       if (old?.text && (!posting.text || j.filled)) posting.text = old.text;          // never swap the text for less
       copied.add(key);
       const entry = {title: j.title.slice(0, 200), employer: nameOf(j.source).slice(0, 120), source: j.source.slice(0, 80),
@@ -481,6 +482,9 @@
     return el("span", {class: "mark tone" + hue, "aria-hidden": "true"}, initials.toUpperCase());
   }
 
+  // A posting written in French (pipeline/french.py): marked on the right of its card and on the left of the open posting.
+  const frenchMark = j => j.lang === "fr" ? el("span", {class: "lang", title: "This posting is in French"}, icon("lily"), "French") : null;
+
   function row(j, active) {
     const c = closes(j);
     const uncertain = !starred() && !localMatch(j, state.filters);
@@ -489,8 +493,8 @@
     const a = el("a", {href, class: (active ? "row sel" : "row") + (opening?.href === href ? " row-waiting" : ""),
       "aria-current": active ? "true" : null},
       el("span", {class: "org"}, monogram(j), employerOf(j),
-        j.saved ? el("span", {class: "saved-copy"}, "Saved copy") : isNew(j) ? el("span", {class: "new"}, "New") : null),
-      el("span", {class: "t"}, j.title),
+        j.saved ? el("span", {class: "saved-copy"}, "Saved copy") : isNew(j) ? el("span", {class: "new"}, "New") : null, frenchMark(j)),
+      el("span", {class: "t", lang: j.lang}, j.title),
       el("span", {class: "meta"},
         where ? el("span", null, icon("pin"), where) : null,
         j.employment && j.employment.length < 45 ? el("span", null, icon("job"), j.employment) : null),
@@ -1120,7 +1124,8 @@
           el("div", null, el("strong", null, employerOf(j)),
             j.first_seen ? el("small", null, "First seen " + fmt(j.first_seen)) : null)),
         j.saved ? null : copyLink(j), !j.saved || shownOn(j.key) ? star(j) : null),
-      el("h2", null, j.title),
+      j.lang === "fr" ? el("div", {class: "langbar"}, frenchMark(j)) : null,
+      el("h2", {lang: j.lang}, j.title),
       el("div", {class: "meta"},
         locationText ? el("span", null, icon("pin"), locationText) : null,
         el("span", {class: "cl " + c.cls}, icon("calendar"), c.text)),
@@ -1140,7 +1145,7 @@
         reports && !j.saved ? el("button", {class:"flag", onclick:() => report(j)}, "⚑ Report job") : null),
       el("h3", {class: "sectionTitle"}, "Job description"),
       j.description
-        ? el("div", {class: "text"}, body(j.description))
+        ? el("div", {class: "text", lang: j.lang}, body(j.description))
         : j.part != null && !texts.failed.has(j.part)
         ? el("div", {class: "text-loading", role: "status"}, el("span", {class: "sr-only"}, "Loading the posting text…"),
             el("i"), el("i"), el("i"), el("i"))

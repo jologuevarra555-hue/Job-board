@@ -122,6 +122,21 @@ h1 em { color: var(--accent); }
 .tone4 { color: #973541; background: #ffdfdf; }
 .tone5 { color: #165e75; background: #d4eef7; }
 .new { flex: none; color: var(--accent); background: var(--sel); border-radius: 6px; padding: 1px 7px; font-size: 12px; font-weight: 600; }
+/* a posting in French: on the right of its card, on the left of the open posting */
+.lang { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 20px; font-size: 12px; font-weight: 650;
+  line-height: 1.5; color: light-dark(#1c4c9c, #c2d8ff); background: light-dark(#e3edff, rgb(122 167 255 / .16));
+  border: 1px solid light-dark(#bcd2fa, rgb(122 167 255 / .34)); }
+.lang .icon { width: 13px; height: 13px; stroke-width: 2; }
+.row .lang { margin-left: auto; }
+.saved-copy + .lang { margin-left: 0; }
+@media (max-width: 859px) {      /* a phone card has no room beside a long employer name: bottom right, next to the closing date */
+  .row .lang { position: absolute; right: 14px; bottom: 15px; }
+  .row:has(.lang) .cl { max-width: calc(100% - 84px); }
+}
+.langbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.langbar .lang { font-size: 13px; padding: 4px 12px 4px 10px; }
+.langbar .lang .icon { width: 15px; height: 15px; }
+.langbar + h2 { margin-top: 14px; }
 .row .t { font-size: 18px; line-height: 1.32; font-weight: 650; letter-spacing: -.024em; margin: 2px 0; }
 .rows .star { position: absolute; right: 9px; top: 14px; }
 .star .icon { width: 22px; height: 22px; }

@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
+from .french import language, pay as french_pay
 from .locations import PROVINCES as PROVINCE_NAMES, resolve
 from .storage import read_jobs, read_json
 from .urls import canonical
@@ -148,20 +149,34 @@ def _text(v):
     return v.strip() if isinstance(v, str) and v.strip() else ""
 
 
+def _salary(saved: str, text: str, lang: str) -> str:
+    """The pay shown for a job: what its employer's site gave, or else the pay its French text names."""
+    if not lang:
+        return saved
+    if re.fullmatch(r"\d[\d,.]*(?: to \d[\d,.]*)? per (?:hour|year)", saved):          # "39.03 to 48.78 per hour"
+        return re.sub(r"(^|to )(?=\d)", r"\1$", saved)
+    return saved or french_pay(text)
+
+
 def _job(j: dict) -> dict:
     regions, unresolved = resolve(*(_text(j.get(field)) for field in
                                   ("source_id", "location", "description", "posting_url", "title")))
-    return {
+    text = posting_text(_text(j.get("description")))
+    lang = language(_text(j.get("title")), text)
+    job = {
         "key": j["job_key"], "title": _text(j.get("title")) or "(no title)", "company": _text(j.get("company")),
         "source": j.get("source_id") or "", "location": _text(j.get("location")),
         "regions": regions, "unresolved": unresolved,
         "places": list(dict.fromkeys(city for towns in regions.values() for city in towns)),
-        "employment": _text(j.get("employment_status")), "salary": _text(j.get("salary_text")),
+        "employment": _text(j.get("employment_status")), "salary": _salary(_text(j.get("salary_text")), text, lang),
         "department": _text(j.get("division")), "closing_date": j.get("closing_date"),
         "closing_text": _text(j.get("closing_date_text")), "first_seen": (j.get("first_seen") or "")[:10],
         "url": safe_url(j.get("posting_url")), "apply_url": safe_url(j.get("application_url")),
-        "email": _text(j.get("application_email")), "description": posting_text(_text(j.get("description"))),
+        "email": _text(j.get("application_email")), "description": text,
     }
+    if lang == "fr":                 # the board marks it "French"
+        job["lang"] = "fr"
+    return job
 
 
 def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
