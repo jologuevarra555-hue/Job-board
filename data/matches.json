@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T05:12:41+00:00",
+  "generated_at": "2026-12-22T05:31:57+00:00",
   "evaluated_on": "2026-12-21",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 13794,
-    "matches": 9208,
-    "excluded": 4586
+    "normalized": 13829,
+    "matches": 9238,
+    "excluded": 4591
   },
   "matches": [
     {
@@ -8554,6 +8554,28 @@
       "flags": []
     },
     {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/495646/city-of-kelowna/bylaw-enforcement/british-columbia/license-and-bylaw-enforcement-officer.html",
+      "source_id": "kelowna",
+      "title": "License and Bylaw Enforcement Officer",
+      "company": "City of Kelowna",
+      "location": "Kelowna, BC",
+      "employment_status": "Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/495646/city-of-kelowna/bylaw-enforcement/british-columbia/license-and-bylaw-enforcement-officer.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:28:16+00:00",
+      "matched_terms": [
+        "investigation",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://langara.wd10.myworkdayjobs.com/External_Employment_Opportunities/job/Main-Campus/Supervisor--Counselling-Operations_JR-4537",
       "source_id": "langara",
       "title": "Supervisor, Counselling Operations",
@@ -16991,6 +17013,27 @@
         "community"
       ],
       "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/495651/city-of-kelowna/police-services/british-columbia/police-services-records-clerk.html",
+      "source_id": "kelowna",
+      "title": "Police Services Records Clerk",
+      "company": "City of Kelowna",
+      "location": "Kelowna, BC",
+      "employment_status": "Term",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/495651/city-of-kelowna/police-services/british-columbia/police-services-records-clerk.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:28:16+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
       "flags": []
     },
     {
@@ -31394,6 +31437,27 @@
       "flags": []
     },
     {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495274/ville-de-longueuil/postes-techniques/monteregie/cadet-policier.html",
+      "source_id": "longueuil",
+      "title": "Cadet policier",
+      "company": "Ville de Longueuil",
+      "location": "Longueuil, QC",
+      "employment_status": "Policier, temps plein",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://rimq.qc.ca/offre/emplois/municipal/495274/ville-de-longueuil/postes-techniques/monteregie/cadet-policier.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "crime"
+      ],
+      "match_scope": "full_text",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.cn.ca/job/Montreal-Expert-Telecom-System-Architecture-CA-Queb-H3B-2M9/607027217/",
       "source_id": "cn",
       "title": "Expert Telecom System Architecture-CA",
@@ -44190,6 +44254,28 @@
       "flags": []
     },
     {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495857/ville-de-longueuil/postes-techniques/monteregie/agente-ou-agent-de-police-recrue-poste-regulier-.html",
+      "source_id": "longueuil",
+      "title": "Agente ou agent de police - Recrue (Poste régulier)",
+      "company": "Ville de Longueuil",
+      "location": "Longueuil, QC",
+      "employment_status": "Régulier - temps plein",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://rimq.qc.ca/offre/emplois/municipal/495857/ville-de-longueuil/postes-techniques/monteregie/agente-ou-agent-de-police-recrue-poste-regulier-.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": []
+    },
+    {
       "job_key": "https://bdc.wd10.myworkdayjobs.com/BDC_Careers/job/Montreal/MANAGER--CYBERSECURITY-OPERATIONS---SECURITY-OPERATIONS-CENTRE--SOC-_R-8538",
       "source_id": "bdc",
       "title": "MANAGER, CYBERSECURITY OPERATIONS - SECURITY OPERATIONS CENTRE (SOC)",
@@ -49648,6 +49734,69 @@
       "flags": []
     },
     {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496135/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Project Coordinator - Capital Projects - Training Opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496135/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496134/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects.html",
+      "source_id": "kamloops",
+      "title": "Project Coordinator - Capital Projects",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496134/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496129/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects.html",
+      "source_id": "kamloops",
+      "title": "Project Coordinator - Capital Projects",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496129/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.cn.ca/job/Montreal-Senior-Counsel-Labour-&-Employment-Queb-H3B-2M9/608242917/",
       "source_id": "cn",
       "title": "Senior Counsel Labour & Employment",
@@ -53934,6 +54083,27 @@
       "posting_url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2492962",
       "application_email": null,
       "first_seen": "2026-12-19T16:04:33+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496716/city-of-kamloops/water/british-columbia/water-and-wastewater-operator-i.html",
+      "source_id": "kamloops",
+      "title": "Water and Wastewater Operator I",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496716/city-of-kamloops/water/british-columbia/water-and-wastewater-operator-i.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
       "matched_terms": [
         "community"
       ],
@@ -62508,6 +62678,90 @@
       "flags": []
     },
     {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496764/city-of-kamloops/office-administration/british-columbia/records-management-systems-rms-clerk-ii-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Records Management Systems (RMS) Clerk II - Training Opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496764/city-of-kamloops/office-administration/british-columbia/records-management-systems-rms-clerk-ii-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496760/city-of-kamloops/office-administration/british-columbia/records-management-systems-rms-clerk-ii.html",
+      "source_id": "kamloops",
+      "title": "Records Management Systems (RMS) Clerk II",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496760/city-of-kamloops/office-administration/british-columbia/records-management-systems-rms-clerk-ii.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496758/city-of-kamloops/other/british-columbia/senior-software-developer.html",
+      "source_id": "kamloops",
+      "title": "Senior Software Developer",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496758/city-of-kamloops/other/british-columbia/senior-software-developer.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496642/city-of-kamloops/information-technology/british-columbia/infrastructure-administrator.html",
+      "source_id": "kamloops",
+      "title": "Infrastructure Administrator",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": "Permanent, Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496642/city-of-kamloops/information-technology/british-columbia/infrastructure-administrator.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72518",
       "source_id": "umanitoba",
       "title": "Research Associates",
@@ -62763,6 +63017,27 @@
       "first_seen": "2026-12-15T13:02:58+00:00",
       "matched_terms": [
         "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/494833/city-of-kelowna/environment-climate-sustainability/british-columbia/co-op-and-career-path-student-urban-forestry.html",
+      "source_id": "kelowna",
+      "title": "Co-Op and Career Path Student – Urban Forestry",
+      "company": "City of Kelowna",
+      "location": "Kelowna, BC",
+      "employment_status": "Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-05-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/494833/city-of-kelowna/environment-climate-sustainability/british-columbia/co-op-and-career-path-student-urban-forestry.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:28:16+00:00",
+      "matched_terms": [
+        "community"
       ],
       "match_scope": "sections",
       "flags": []
@@ -63798,6 +64073,420 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496124/city-of-kamloops/other/british-columbia/fleet-service-advisor-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Fleet service advisor training opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496124/city-of-kamloops/other/british-columbia/fleet-service-advisor-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496123/city-of-kamloops/other/british-columbia/fleet-services-advisor.html",
+      "source_id": "kamloops",
+      "title": "Fleet services advisor",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496123/city-of-kamloops/other/british-columbia/fleet-services-advisor.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496122/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Project coordinator capital projects training opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496122/city-of-kamloops/project-management/british-columbia/project-coordinator-capital-projects-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/496023/city-of-kamloops/other/british-columbia/clerical.html",
+      "source_id": "kamloops",
+      "title": "Clerical",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/496023/city-of-kamloops/other/british-columbia/clerical.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/495913/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Community services officer ii training opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/495913/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/495912/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii.html",
+      "source_id": "kamloops",
+      "title": "Community services officer ii",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/495912/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/494899/city-of-kamloops/water/british-columbia/water-treatment-plant-operator-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Water treatment plant operator training opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/494899/city-of-kamloops/water/british-columbia/water-treatment-plant-operator-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/494898/city-of-kamloops/water/british-columbia/water-treatment-plant-operator.html",
+      "source_id": "kamloops",
+      "title": "Water treatment plant operator",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/494898/city-of-kamloops/water/british-columbia/water-treatment-plant-operator.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/491758/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-i.html",
+      "source_id": "kamloops",
+      "title": "Community services officer i",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/491758/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-i.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/487938/city-of-kamloops/other/british-columbia/deputy-corporate-officer.html",
+      "source_id": "kamloops",
+      "title": "Deputy corporate officer",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/487938/city-of-kamloops/other/british-columbia/deputy-corporate-officer.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/487192/city-of-kamloops/information-technology/british-columbia/infrastructure-administrator.html",
+      "source_id": "kamloops",
+      "title": "Infrastructure administrator",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/487192/city-of-kamloops/information-technology/british-columbia/infrastructure-administrator.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/486026/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-i.html",
+      "source_id": "kamloops",
+      "title": "Community services officer i",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/486026/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-i.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/485640/city-of-kamloops/other/british-columbia/labourer-changeover-temporary-on-call-.html",
+      "source_id": "kamloops",
+      "title": "Labourer changeover temporary on call",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/485640/city-of-kamloops/other/british-columbia/labourer-changeover-temporary-on-call-.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/485388/city-of-kamloops/other/british-columbia/recreation-facilities-attendant-i-arenas-training-opportunity-.html",
+      "source_id": "kamloops",
+      "title": "Recreation facilities attendant i arenas training opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/485388/city-of-kamloops/other/british-columbia/recreation-facilities-attendant-i-arenas-training-opportunity-.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/485387/city-of-kamloops/other/british-columbia/recreation-facilities-attendant-i-arenas.html",
+      "source_id": "kamloops",
+      "title": "Recreation facilities attendant i arenas",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/485387/city-of-kamloops/other/british-columbia/recreation-facilities-attendant-i-arenas.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/485026/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii-training-opportunity.html",
+      "source_id": "kamloops",
+      "title": "Community services officer ii training opportunity",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/485026/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii-training-opportunity.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/485024/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii.html",
+      "source_id": "kamloops",
+      "title": "Community services officer ii",
+      "company": "City of Kamloops",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://municipalinfonet.com/job/opportunity/municipal/485024/city-of-kamloops/bylaw-enforcement/british-columbia/community-services-officer-ii.html",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:22:50+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T0M-0T0/609073517/",
@@ -253603,6 +254292,46 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/492792/city-of-maple-ridge/property-management/british-columbia/senior-manager-corporate-real-estate-land-strategy.html",
+      "title": "Senior Manager, Corporate Real Estate & Land Strategy",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://municipalinfonet.com/job/opportunity/municipal/492791/city-of-maple-ridge/financial-administration/british-columbia/deputy-director-of-finance.html",
+      "title": "Deputy Director of Finance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495841/ville-de-longueuil/postes-techniques/monteregie/technicienne-ou-technicien-en-amenagement-interieur.html",
+      "title": "Technicienne ou technicien en aménagement intérieur",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/493554/ville-de-laval/postes-de-soutien/laval/technicien-ne-en-bibliotheque-banque-de-candidature.html",
+      "title": "Technicien(ne) en bibliothèque - Banque de candidature",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/493547/ville-de-laval/postes-de-soutien/laval/prepose-e-aux-prets-banque-de-candidature.html",
+      "title": "Préposé(e) aux prêts - Banque de candidature",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
     }
   ]
 }
