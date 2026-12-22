@@ -339,3 +339,10 @@ test("Delete my data also deletes the file in Drive, and stops if it can't", asy
   assert.match(await t.client.erase(), /are deleted\./);
   assert.deepEqual([Object.keys(t.google.files), t.db.keys, t.deleted], [[], null, "jo"]);
 });
+
+test("a change in Drive leaves the entry the Tracker is still showing as it was", () => {
+  const before = {a: {stage: "applied", posting: {text: "T"}}}, shown = before.a;
+  merge(before, {a: {stage: "interview"}});
+  assert.equal(shown.stage, "applied");
+  assert.deepEqual(before.a, {stage: "interview", posting: {text: "T"}});
+});

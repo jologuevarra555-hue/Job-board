@@ -17,10 +17,11 @@ const empty = () => ({version: 1, keys: [], stages: {}});
 const isMap = v => !!v && typeof v === "object" && !Array.isArray(v);
 
 // The same change Firestore's merge would make: objects are combined, everything else is replaced.
+// What was inside before is copied, not altered, as the board may still be showing it.
 export function merge(into, from) {
   for (const [k, v] of Object.entries(from)) {
     if (k === "__proto__") continue;
-    into[k] = isMap(v) ? merge(isMap(into[k]) ? into[k] : {}, v) : v;
+    into[k] = isMap(v) ? merge(isMap(into[k]) ? {...into[k]} : {}, v) : v;
   }
   return into;
 }
