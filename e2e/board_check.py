@@ -148,6 +148,13 @@ def main():
             pg.goto(base + "#/job/" + quote(without["key"], safe=""))
             pg.wait_for_selector(".post h2")
             check("a posting without text says so and links out", "can’t be shown here" in pg.inner_text(".post"))
+        french = next((j for j in shown if j.get("lang") == "fr" and j["description"]), None)
+        if french:
+            pg.goto(base + "#/job/" + quote(french["key"], safe=""))
+            pg.wait_for_selector(".post .langbar .lang")
+            check("a French posting is marked French", pg.inner_text(".post .langbar .lang") == "French")
+            check("an English one is not", all(not j.get("lang") for j in shown if j["key"] == with_text["key"])
+                  or with_text.get("lang") == "fr")
         check("no script errors", not errors, "; ".join(errors[:3]))
 
         # phone, and an old list.html link

@@ -69,6 +69,11 @@ the same job would then be on the board twice.
   pages). On the shared boards: West Kelowna (its page lists titles and "Open" or "Closed", no postings), Leduc County
   (startdate.ca, filled in by script), Edson (all text on one page), Drumheller (its own page shows committee seats only) and
   Trois-Rivières (SuccessFactors, forbidden by robots.txt). Each town is read in one place only, so no job shows twice.
+- **French postings** (owner's request, 2026-12-22): `pipeline/french.py` decides while the board is built, so saved postings need no
+  new visit. A posting a reader needs French for is marked "French" (on the right of its card, on the left of the open posting); one
+  written out in both languages is not. When the employer's site gave no pay, the pay its French text names is shown the way the rest
+  of the board writes it ("37,50 à 76,43 $/h" becomes "$37.50 to $76.43 an hour"), so the pay filter finds it too. Bonuses,
+  allowances and amounts per day are left alone.
 - **Not added, needs the owner's yes:** towns whose own site answers with a robot check and that also post on those boards:
   Saguenay, Shawinigan, Drummondville, Saint-Jérôme, Saint-Lambert, Campbell River, Sunshine Coast Regional District.
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.
