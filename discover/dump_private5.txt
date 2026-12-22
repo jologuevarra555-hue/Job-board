@@ -1,0 +1,17 @@
+# Sample pages for chat 4 (private organizations), fifth list: Eightfold's job lists and one job of each kind.
+# Read with Find job sites, only = dump:dump_private5
+https://eaton.eightfold.ai/api/pcsx/search?domain=eaton.com&query=&location=Canada&start=0
+https://eaton.eightfold.ai/api/apply/v2/jobs?domain=eaton.com&location=Canada&start=0&num=10
+https://eaton.eightfold.ai/careers/job/687240529019-inside-sales-representative-waukesha-wisconsin-usa-53186?domain=eaton.com
+https://eaton.eightfold.ai/api/pcsx/position_details?position_id=687240529019&domain=eaton.com&hl=en
+https://jobs.worley.com/api/pcsx/search?domain=worley.com&query=&location=Canada&start=0
+https://morganstanley.eightfold.ai/api/pcsx/search?domain=morganstanley.com&query=&location=Canada&start=0
+https://jobs.dayforcehcm.com/en-US/smartcentres/CANDIDATEPORTAL/jobs/835
+https://jobs.dayforcehcm.com/en-US/kcb/CANDIDATEPORTAL/jobs => /en-US/kcb/CANDIDATEPORTAL/jobs/\d+$
+https://careers.marsh.com/global/en/search-results?qcountry=Canada&size=10&from=0
+https://jobs.scjohnson.com/en/job/brantford/associate-manager-category-advisor/5362/104693747344
+https://careers.eldoradogold.com/sitemap.xml
+https://join.cnh.com/sitemap.xml
+https://careers.wipro.com/sitemap.xml
+https://careers.bauschhealth.com/sitemap.xml
+https://careers.gerdau.com/view-all-jobs

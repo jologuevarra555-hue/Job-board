@@ -112,12 +112,27 @@ def read_search(source, get):
     return list(rows.values()), total is not None and len(rows) >= total * 0.95, sha       # Michaels: 2 of 128 stand there twice
 
 
-def job_countries(html: str) -> list:
-    """Every country the job page names for the job (main location and all others), as written by the site."""
+def _job(html: str) -> dict:
     ddo = edmonton_phenom._json_after(html, "phApp.ddo")
     job = (((ddo or {}).get("jobDetail") or {}).get("data") or {}).get("job") if isinstance(ddo, dict) else None
-    if not isinstance(job, dict):
-        return []
+    return job if isinstance(job, dict) else {}
+
+
+def places_here(html: str, wanted) -> "str | None":
+    """For a job whose first place is abroad and which is open in Canada too (Marsh: Chicago, Toronto): its places here."""
+    job, found = _job(html), []
+    if not in_countries([str(job.get("country") or "")], wanted):
+        for x in job.get("multi_location") or []:
+            if isinstance(x, dict) and in_countries([str(x.get("country") or "").strip()], wanted):
+                name = " ".join(str(x.get("cityStateCountry") or x.get("location") or x.get("country")).split())
+                if name not in found:
+                    found.append(name)
+    return "; ".join(found) or None
+
+
+def job_countries(html: str) -> list:
+    """Every country the job page names for the job (main location and all others), as written by the site."""
+    job = _job(html)
     found = [job.get("country")] + [x.get("country") for x in job.get("multi_location") or [] if isinstance(x, dict)]
     return [str(c).strip() for c in found if c and str(c).strip()]
 
@@ -140,6 +155,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         countries = job_countries(html)
         if not in_countries(countries, wanted):
             raise listed_jobs.Elsewhere(countries)
+        job["location"] = places_here(html, wanted) or job["location"]
         return job
 
     if source.get("search_url"):

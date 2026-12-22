@@ -51,6 +51,15 @@ class Phenom(unittest.TestCase):
     def test_registered(self):
         self.assertIs(ADAPTERS["phenom"], phenom)
 
+    def test_a_job_open_here_and_abroad_names_its_places_here(self):
+        towns = [{"country": "United States of America", "cityStateCountry": "Chicago, Illinois, United States of America"},
+                 {"country": "Canada", "cityStateCountry": "Toronto, Ontario, Canada"}, {"country": "Canada", "location": "Montreal"}]
+        def html(country):
+            return f"<script>phApp.ddo = {json.dumps({'jobDetail': {'data': {'job': {'country': country, 'multi_location': towns}}}})};</script>"
+        self.assertEqual(phenom.places_here(html("United States of America"), ["Canada"]), "Toronto, Ontario, Canada; Montreal")
+        self.assertIsNone(phenom.places_here(html("Canada"), ["Canada"]))          # its own first place stays
+        self.assertIsNone(phenom.places_here("<html></html>", ["Canada"]))
+
     def test_sitemap(self):
         kind, items = phenom.parse_sitemap(SITEMAP)
         self.assertEqual(kind, "jobs")
