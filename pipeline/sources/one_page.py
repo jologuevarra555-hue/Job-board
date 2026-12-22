@@ -6,6 +6,8 @@ with no page of its own per job. One reader for all of them; what differs is sai
 
  * "job_selector" (CSS): the block that holds one job, its title and its text.
  * "title_selector" (CSS, default: the block's first heading): the title inside that block.
+ * "heading_selector" (CSS), instead of "job_selector": for a page that is one long text. Each such heading starts a job, and the
+   job's text runs to the next one. "until" (CSS): what ends the last job ("How to apply" for all of them, a contact form).
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
 A block that holds only a link to its posting ("View Posting") is a job too: that PDF or Word file is read (pdf_list.py).
@@ -14,12 +16,13 @@ one run to the next; visitors open the page itself. A block that is too short to
 all is found, that counts as an empty list only if the page still says the "empty_text" given in sources.json (a pattern for
 "no openings right now"); otherwise the layout may have changed, and no saved job is marked as gone.
 robots.txt is honoured for every page. No HTTP happens in the parse functions."""
+import copy
 import re
 import time
 import unicodedata
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
@@ -39,17 +42,65 @@ def _slug(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "job"
 
 
+def split_at_headings(soup, source) -> list:
+    """(title, block) for each heading: what stands between it and the next one, however deep each of them is nested."""
+    ends = soup.select(source["until"]) if source.get("until") else []
+    heads = [h for h in soup.select(source["heading_selector"]) if _text(h)]
+    marks = {id(x) for x in heads + ends}
+
+    def holds_mark(el):
+        return id(el) in marks or (isinstance(el, Tag) and any(id(x) in marks for x in el.find_all(True)))
+    out = []
+    for h in heads:
+        top = h
+        while top.parent is not None and top.parent.name not in ("body", "html", "[document]") and not any(
+                id(x) in marks and x is not h for x in top.parent.find_all(True)):
+            top = top.parent
+        block = soup.new_tag("div")
+        parts = [top] if top is not h else []
+        for el in top.next_siblings:
+            if holds_mark(el):
+                break
+            parts.append(el)
+        title = _text(h)
+        for el in parts:
+            block.append(copy.copy(el))
+        for x in block.find_all(h.name):                      # the title itself, inside its own wrapper
+            if _text(x) == title:
+                x.decompose()
+                break
+        if out and len(_text(out[-1][1])) < 40:               # two headings in a row: "Service Coordinator", "New Outlook Program"
+            title = f"{out.pop()[0]} – {title}"
+        out.append((title, block))
+    return out
+
+
+def _title(el) -> str:
+    """"Support Worker (Click to Expand)" is about the button, not the job."""
+    return re.sub(r"\s*\((?:click|tap|press)\b[^)]*\)\s*$", "", _text(el), flags=re.I)
+
+
+def blocks_of(soup, source) -> list:
+    if source.get("heading_selector"):
+        return split_at_headings(soup, source)
+    out = []
+    for block in soup.select(source["job_selector"]):
+        head = block.select_one(source.get("title_selector") or "h1, h2, h3, h4, h5, h6, summary")
+        title = _title(head)
+        if title:
+            head.decompose()
+        out.append((title, block))
+    return out
+
+
 def parse_page(html: str, url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     rows, used = [], {}
-    blocks = soup.select(source["job_selector"])
-    for block in blocks:
-        head = block.select_one(source.get("title_selector") or "h1, h2, h3, h4, h5, h6, summary")
-        title = _text(head)
+    blocks = blocks_of(soup, source)
+    for title, block in blocks:
         if not title:
             continue
         links = [(urljoin(url, a["href"]), _text(a)) for a in block.find_all("a", href=True)]
-        head.decompose()
         for x in block.find_all(["script", "style", "form", "noscript", "button"]):
             x.decompose()
         text = html_to_text(str(block)).strip()

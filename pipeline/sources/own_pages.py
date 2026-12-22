@@ -6,6 +6,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
 
  * "job_path": a pattern for the path of a job page's address. Only links on the careers page, to the same site, whose path
    matches are read; an application form ("/apply") never is.
+ * "link_selector" (CSS): when job pages have no address of their own kind ("/finance-manager"): only these links are jobs.
  * "text_selector" (CSS): the part of the job page that holds the posting. Without it: the page's <main> or <article>.
  * "title_selector" (CSS, default "h1"): the job's title on its page. The links often say only "Learn more". A page
    without it: the page's <title>, up to the " | " before the organization's name.
@@ -68,7 +69,9 @@ def parse_listing(html: str, base_url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     path, skip = re.compile(source["job_path"]), re.compile(source.get("skip_titles") or r"(?!)", re.I)
     rows = {}
-    for a in soup.find_all("a", href=True):
+    for a in soup.select(source["link_selector"]) if source.get("link_selector") else soup.find_all("a", href=True):
+        if not a.get("href"):
+            continue
         url = canonical(absolute(base_url, a["href"].strip()).partition("#")[0])
         where = urlsplit(url)
         if not url.startswith("https://") or not same_site(url, base_url) or where.query:

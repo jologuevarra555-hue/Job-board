@@ -341,6 +341,19 @@ class OnePage(unittest.TestCase):
         self.assertIn("$19.25", first["structured"]["salary_text"])
         self.assertIn("Provides care", first["document_text"])
 
+    def test_a_long_text_is_split_at_its_headings(self):
+        page = (f"<main><h2>About us</h2><p>Hello.</p><div class='jobs'><div><h3>Cook</h3></div><p>{LONG}</p><ul><li>Cooks well</li></ul>"
+                f"<div><h3>Coordinator</h3><h3>Outreach Program</h3><section>{LONG}</section></div></div>"
+                "<h3>Volunteer</h3><p>Call us.</p><form>Name</form><p>Our address</p></main>")
+        src = {k: v for k, v in self.SRC.items() if "selector" not in k}
+        rows = one_page.parse_page(page, self.URL, dict(src, heading_selector="h3", until="form"))
+        self.assertEqual([r["title"] for r in rows], ["Cook", "Coordinator – Outreach Program"])
+        self.assertIn("Cooks well", rows[0]["text"])
+        self.assertNotIn("Hello", rows[0]["text"])
+        self.assertNotIn("Our address", rows[1]["text"])
+        rows = one_page.parse_page(self.block("Support Worker (Click to Expand)"), self.URL, self.SRC)
+        self.assertEqual(rows[0]["title"], "Support Worker")
+
     def test_a_block_with_only_a_link_is_read_from_its_document(self):
         doc = "https://ymca.example/media/4977"
         page = '<div class="accordion-item"><h4>Cook Lead</h4><a href="/media/4977">View Posting</a></div>'
