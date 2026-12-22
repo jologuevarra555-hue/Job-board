@@ -209,10 +209,11 @@ def find_one(c: dict) -> dict:
     return r
 
 
-def trial(ids) -> int:
+def trial(ids, pages=None) -> int:
     """Runs the readers of just these sources (as Collect jobs would) into a throwaway copy of their data and prints
     each result and the most common problems, so a fix can be checked without a full collection. Saves nothing.
-    Run with only = trial:<id>,<id>,..."""
+    Run with only = trial:<id>,<id>,... or, for a first look at several employers, quick:<id>,<id>,...: the whole job
+    list but at most 10 job pages each, and what the board would show for some of them."""
     import collections
     import shutil
     import tempfile
@@ -229,7 +230,10 @@ def trial(ids) -> int:
             if old.exists():
                 shutil.copytree(old, Path(tmp) / "raw" / sid)
             try:
-                r = run_source(dict(sources[sid], enabled=True), Path(tmp))
+                source = dict(sources[sid], enabled=True)
+                if pages:
+                    source["max_pages_per_run"] = min(pages, source.get("max_pages_per_run") or pages)
+                r = run_source(source, Path(tmp))
                 print(f"TRIAL [{r.status}] {sid}: {r.message}", file=sys.stderr)
                 posts = r.postings or []
             except Exception as e:                # a trial reports, it never stops the others
@@ -242,6 +246,22 @@ def trial(ids) -> int:
             print(f"TRIAL   {len(withtext)}/{len(posts)} with full text"
                   + (f"; sample: {withtext[0].get('title')!r}, {len(withtext[0]['document_text'])} characters" if withtext else ""),
                   file=sys.stderr)
+            if pages:
+                from pipeline import normalize, trust, validate
+                file = Path(tmp) / "raw" / sid / "postings.json"
+                raw = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+                for p in sorted(raw.get("postings", []), key=lambda p: not p.get("document_text"))[:8]:
+                    try:
+                        j = normalize.build_job(p, source, raw)
+                        shown = [j.get(k) for k in ("title", "location", "salary_text", "closing_date", "employment_status")]
+                        text = p.get("document_text") or ""
+                        shown += [len(text), text[:90].replace("\n", " / "), validate.validate_job(j), trust.check_job(j, source)]
+                    except Exception as e:
+                        shown = [p.get("title"), f"{e.__class__.__name__}: {e}"]
+                    print("TRIAL     " + " | ".join(map(str, shown)), file=sys.stderr)
+                places = collections.Counter(p.get("location") or "(none)" for p in posts)
+                print(f"TRIAL   places: {places.most_common(25)}", file=sys.stderr)
+                continue
             for p in withtext[:8]:
                 st = p.get("structured") or {}
                 print(f"TRIAL     {p.get('title')} | {st.get('location')} | closes {st.get('closing_date')}", file=sys.stderr)
@@ -262,7 +282,7 @@ def dump_pages(listfile: Path):
     """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
     written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. "<address> => <pattern>" also reads the
     first two links on that page (same site) whose address matches the pattern: a job list and two of its jobs in one run.
-    Run with only = dump."""
+    Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     import base64
     import gzip
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
@@ -303,8 +323,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.only and a.only[0].startswith("trial:"):
         return trial([a.only[0][6:]] + a.only[1:])
-    if a.only == ["dump"]:
-        return dump_pages(Path(a.candidates).parent / "dump_urls.txt")
+    if a.only and a.only[0].startswith("quick:"):
+        return trial([a.only[0][6:]] + a.only[1:], pages=10)
+    if a.only and re.fullmatch(r"dump(:[a-z0-9_]+)?", a.only[0]):
+        return dump_pages(Path(a.candidates).parent / f"{a.only[0].partition(':')[2] or 'dump_urls'}.txt")
     cands = json.loads(Path(a.candidates).read_text(encoding="utf-8"))["candidates"]
     if a.only:
         cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]

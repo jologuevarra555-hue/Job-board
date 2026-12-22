@@ -142,6 +142,17 @@ class BoardData(unittest.TestCase):
         self.assertEqual(j["posted_date"], "2025-12-01")
         self.assertEqual(jobs[1]["text"], "Coordinate community programs.")
 
+    def test_workable(self):
+        body = (Path(__file__).parent / "fixtures" / "workable_altalink.json").read_bytes()
+        first, second = jb.parse_board("workable", body)
+        self.assertEqual((first["title"], first["location"], first["employment_status"], first["posted_date"], first["url"]),
+                         ("Advanced Specialist - IP Networks", "Calgary, Alberta", "Full-time", "2026-12-10",
+                          "https://apply.workable.com/j/4B655CEDB2"))
+        self.assertIn("Job Level: ENG D", first["text"])
+        self.assertIsNone(second["employment_status"])       # "Other" says nothing
+        self.assertEqual(jb.board_from_url("https://apply.workable.com/altalink/?lng=en"), ("workable", "altalink"))
+        self.assertIsNone(jb.board_from_url("https://apply.workable.com/j/4B655CEDB2"))     # one job, not a board
+
     def test_ashby_skips_unlisted_jobs(self):
         jobs = jb.parse_board("ashby", json.dumps(ASHBY).encode())
         self.assertEqual([j["title"] for j in jobs], ["Research Associate"])

@@ -150,10 +150,13 @@ def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
         closing = parse_date(f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}") if _real_day(m) else None
     meta = {x.get("itemprop"): x.get("content") for x in soup.select("meta[itemprop]") if x.get("content")}
     posted = _t(soup.select_one("#job-date")) or meta.get("datePosted")
+    posted = parse_date(re.sub(r"^Date:?\s*", "", posted or "", flags=re.I)) if posted else None
+    if closing and posted and closing < posted:      # a typing mistake (IESO: posted December 2026, closing January 2026)
+        closing = None
     return {
         "title": title,
         "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")),
-        "posted_date": parse_date(re.sub(r"^Date:?\s*", "", posted or "", flags=re.I)) if posted else None,
+        "posted_date": posted,
         "closing_date": closing,
         "closing_date_text": closing_text,
         "text": text[:listed_jobs.MAX_CHARS] or None,

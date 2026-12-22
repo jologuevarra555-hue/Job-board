@@ -11,7 +11,8 @@ browser keeps (fetch.cookie_session(): in memory for one run, nothing signed in 
    date, when the site shows one), and "28 jobs found." above them;
  * one job: the same address with Page=HRS_APP_JBPST_FL&JobOpeningId=<id>&PostingSeq=1 (2 or 3 for a job posted again), read by
    calgary_peoplesoft.parse_job_page (title, job ID, location, full/part time, posting text).
-sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id". Optional, for sites that name
+sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id" ("portal" when the address has
+another word than EMPLOYEE there: CAREER at SickKids). Optional, for sites that name
 their fields differently (Western University, checked 2026-12-21): "list_fields" (list field name -> element id prefix, over
 FIELDS) and "job_fields" (job field -> element id on the job page; "salary": [low id, high id], labelled by the page).
 "browser_list": true reads the list with a real browser (pipeline/browser.py) when the plain page shows only part of it
@@ -28,7 +29,7 @@ from ..fetch import FetchError, cookie_session, fetch as default_fetch, robots_a
 from .. import browser
 from . import calgary_peoplesoft, listed_jobs
 
-PATH = "/psc/{site}/EMPLOYEE/{node}/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL"
+PATH = "/psc/{site}/{portal}/{node}/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL"
 MAX_JOBS = 1000
 MAX_POSTING_SEQ = 3
 FIELDS = {"title": "SCH_JOB_TITLE", "job_id": "HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID", "location": "LOCATION",
@@ -45,7 +46,8 @@ def _clean(s) -> str:
 
 
 def base_url(source) -> str:
-    return "https://" + source["host"] + PATH.format(site=source["site"], node=source["node"])
+    return "https://" + source["host"] + PATH.format(site=source["site"], node=source["node"],
+                                                      portal=source.get("portal", "EMPLOYEE"))
 
 
 def list_url(source) -> str:

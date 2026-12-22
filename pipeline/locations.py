@@ -35,6 +35,8 @@ LOCAL = {
     "lethbridge": "Lethbridge AB", "aeso": "Calgary AB", "torontomu": "Toronto ON", "rdpolytech": "Red Deer AB",
     "nanaimo": "Nanaimo BC", "northbay": "North Bay ON", "saanich": "Saanich BC", "brantford": "Brantford ON", "barrie": "Barrie ON",
     "okotoks": "Okotoks AB", "stalbert": "St. Albert AB",
+    "nwpolytech": "Grande Prairie AB", "langara": "Vancouver BC", "oldscollege": "Olds AB", "algonquin": "Ottawa ON",
+    "georgebrown": "Toronto ON", "sickkids": "Toronto ON", "apsc": "Edmonton AB",
     "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
 }
 # school boards and cities whose job location is a school, building or community centre in their own city
@@ -42,7 +44,13 @@ BUILDINGS_ONLY = {"epsb", "cbe", "ecsd", "burnaby", "oakville", "delta", "newwes
                   "richmond", "lethbridge"}
 REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"), "AB"),
             **dict.fromkeys(("halton", "hydroone", "utoronto", "uoguelph"), "ON"),
-            "mcgill": "QC", "ubc": "BC", "metrovancouver": "BC"}
+            "mcgill": "QC", "ubc": "BC", "metrovancouver": "BC",
+            **dict.fromkeys(("keyera", "aer", "afsc", "albertainnovates", "altalink", "lakeland"), "AB"),
+            **dict.fromkeys(("bcferries", "bclc", "bctransit", "translink"), "BC"),
+            **dict.fromkeys(("lcbo", "olg", "wsib", "metrolinx", "seneca", "sheridan", "thp"), "ON"),
+            "sasktel": "SK", "nshealth": "NS", "novascotia": "NS", "nbpower": "NB"}
+# employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
+TOWN_FIRST = {"keyera", "aer"}
 
 
 def key(s):
@@ -140,6 +148,17 @@ def sites(text, hint):
             yield following, ""
 
 
+def town_first(location, code):
+    """'Edmonton Regional Office; Calgary' -> 'Edmonton, AB; Calgary, AB': the town each part starts with."""
+    towns = []
+    for words in (part.split() for part in location.split(";")):
+        for n in range(min(5, len(words)), 0, -1):
+            if town := CITIES.get(key(" ".join(words[:n])), {}).get(code):
+                towns.append(f"{town}, {code}")
+                break
+    return "; ".join(towns)
+
+
 def resolve(source, location, description, url="", title=""):
     local = LOCAL.get(source)
     hint = local[-2:] if local else REGIONAL.get(source)
@@ -166,6 +185,8 @@ def resolve(source, location, description, url="", title=""):
         return {hint: [local[:-3]]}, False
     if source == "nait" and re.search(r"\b(?:Main|Patricia|Souch) Campus\b", location):
         add("Edmonton, AB")
+    if source in TOWN_FIRST:
+        add(town_first(location, hint))
     add(location)
     multi = MULTI.search(location)
     if not any(regions.values()) or multi or not local or len(regions) > 1:
