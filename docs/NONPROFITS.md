@@ -106,8 +106,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
     Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
 - **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
   WUSC is read without its consultancies abroad.
-- **Home provinces of new employers stand in sources.json ("home": "ON")**, not in pipeline/locations.py: chat 2's reader for it is on its way
-  to main. Until then a small town written without its province may show without one.
+- **Home provinces of new employers stand in sources.json ("home": "ON" or "home": "Windsor ON")**, not in pipeline/locations.py (Build 158).
 - **Second lookup of 215 names, 2026-12-22:** Canadian Centre for Architecture on (SmartRecruiters' public pages, as in PRIVATE.md); Kiwassa (ADP),
   KCR Community Resources and Threshold Housing (BambooHR) on after their trial. On after their trial too:
   Assembly of First Nations, EGADZ, Turning Points, YMCA of Central East Ontario (`places`: a branch gives its town), CICS, Medicine Hat Community
