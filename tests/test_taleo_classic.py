@@ -26,6 +26,10 @@ class TaleoClassic(unittest.TestCase):
         self.assertNotIn("%3C", text)
         self.assertNotIn("Submission for the position", text)
 
+    def test_short_values_are_decoded_too(self):
+        page = JOB.replace("'Clinical Coding Specialist'", "'McMaster Children%27s Hospital, 50% nights'")
+        self.assertEqual(t.parse_job_page(page, "127822")["title"], "McMaster Children's Hospital, 50% nights")
+
     def test_another_job_or_no_job_is_never_accepted(self):
         for page, number in ((JOB, "999"), ("<html>This job is no longer available</html>", "127822")):
             with self.assertRaises(t.ParseError):
