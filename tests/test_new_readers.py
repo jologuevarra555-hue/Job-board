@@ -150,6 +150,18 @@ class BoardData(unittest.TestCase):
                           "https://apply.workable.com/j/4B655CEDB2"))
         self.assertIn("Job Level: ENG D", first["text"])
         self.assertIsNone(second["employment_status"])       # "Other" says nothing
+
+    def test_french_copies_and_deadlines_in_the_text(self):                    # Export Development Canada, 2026-12-22
+        def job(n, title, text):
+            return {"title": title, "shortcode": str(n), "url": f"https://apply.workable.com/j/{n}", "description": text}
+        jobs = jb.parse_board("workable", json.dumps({"jobs": [
+            job(1, "Administrator, Corporate Communications (18 month contract) - EN 386", "Application deadline: January 4, 2027 at 12:00PM ET"),
+            job(2, "Administrateur(-trice), Communications d’entreprise - FR386", "Date limite pour postuler : le 4 janvier 2027 à 12 h"),
+            job(3, "696 FR - Analyste (principal(e)) des risques", "Date limite pour postuler : 14 septembre 2026")]}).encode())
+        self.assertEqual([j["closing_date"] for j in jobs], ["2027-01-04", "2027-01-04", "2026-09-14"])
+        self.assertEqual([j["source_job_id"] for j in jb.without_french_copies(jobs)], ["1", "3"])
+
+    def test_workable_addresses(self):
         self.assertEqual(jb.board_from_url("https://apply.workable.com/altalink/?lng=en"), ("workable", "altalink"))
         self.assertIsNone(jb.board_from_url("https://apply.workable.com/j/4B655CEDB2"))     # one job, not a board
 

@@ -33,7 +33,7 @@ US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Stud
 MAX_LIST_PAGES = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
-                     r"date de fermeture|date limite)\s*[:\-]?\s*(?:[A-Za-z]+day,?\s*)?([A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|"
+                     r"date de fermeture|date limite(?: pour postuler)?)\s*[:\-]?\s*(?:[A-Za-z]+day,?\s*|le\s+)?([A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|"
                      r"\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}\.?,?\s+\d{4})", re.I)
 CLOSING_MDY = re.compile(r"closing date\s*:?\s*(\d{1,2})/(\d{1,2})/(20\d\d)\b", re.I)
 

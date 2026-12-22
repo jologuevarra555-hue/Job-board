@@ -2401,7 +2401,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/apsc/EXTERNALCANDIDATEPORTAL/jobs",
       "official_domain": "apsc.ca",
       "found_on": "https://www.apsc.ca/page/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -2676,7 +2676,7 @@
       "url": "https://apply.workable.com/altalink/",
       "official_domain": "altalink.ca",
       "found_on": "https://www.altalink.ca/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2689,6 +2689,7 @@
       "official_domain": "edc.ca",
       "found_on": "https://www.edc.ca/en/about-us/careers.html",
       "enabled": false,
+      "french_copies": true,
       "refresh_hours": 168
     },
     {
@@ -2703,26 +2704,14 @@
       "official_domain": "translink.ca",
       "found_on": "https://www.translink.ca/careers",
       "enabled": false,
+      "browser_list": true,
+      "max_posting_seq": 8,
       "refresh_hours": 168,
       "default_location": "New Westminster, BC",
       "also_official": [
         "translink.bc.ca"
       ],
       "also_official_note": "translink.ca's careers page links to careersconnect.translink.bc.ca, checked 2026-12-22."
-    },
-    {
-      "id": "nbpower",
-      "company": "NB Power",
-      "adapter": "peoplesoft_cg",
-      "url": "https://www.careers.nbpower.com/psc/prod/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2",
-      "host": "www.careers.nbpower.com",
-      "site": "prod",
-      "node": "HRMS",
-      "site_id": "2",
-      "official_domain": "nbpower.com",
-      "found_on": "https://www.nbpower.com/careers",
-      "enabled": false,
-      "refresh_hours": 168
     },
     {
       "id": "lakeland",
@@ -2735,24 +2724,8 @@
       "site_id": "2",
       "official_domain": "lakelandcollege.ca",
       "found_on": "https://www.lakelandcollege.ca/about/working-at-lakeland/careers.html",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
-    },
-    {
-      "id": "sickkids",
-      "company": "SickKids (The Hospital for Sick Children)",
-      "adapter": "peoplesoft_cg",
-      "url": "https://career.sickkids.ca:8001/psc/CRHCMPRD/CAREER/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1",
-      "host": "career.sickkids.ca:8001",
-      "site": "CRHCMPRD",
-      "node": "HRMS",
-      "site_id": "1",
-      "official_domain": "sickkids.ca",
-      "found_on": "https://www.sickkids.ca/en/careers-volunteer/careers/",
-      "enabled": false,
-      "refresh_hours": 168,
-      "default_location": "Toronto, ON",
-      "portal": "CAREER"
     },
     {
       "id": "atb",

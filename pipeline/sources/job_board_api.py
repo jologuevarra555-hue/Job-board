@@ -26,6 +26,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..htmltext import html_to_text
 from ..storage import read_json, write_json_atomic
 from ..urls import canonical
+from .sf_rmk import CLOSING, parse_date
 
 MAX_JOBS = 500            # more than this means the board is not one employer's list (or the data changed): stop
 MAX_CHARS = 60_000
@@ -202,6 +203,16 @@ def _ashby(data):
     return out
 
 
+COPY = re.compile(r"\b(?:(?P<n1>\d{2,5})\s*-?\s*(?P<l1>EN|FR)|(?P<l2>EN|FR)\s*-?\s*(?P<n2>\d{2,5}))\b")
+
+
+def without_french_copies(jobs: list) -> list:
+    """Export Development Canada posts every job twice, "Administrator ... - EN 386" and "Administrateur ... - FR386":
+    the French copy is left out when the English one with the same number is on the board."""
+    marks = [(m["l1"] or m["l2"], m["n1"] or m["n2"]) if (m := COPY.search(j["title"])) else None for j in jobs]
+    return [j for j, mark in zip(jobs, marks) if not (mark and mark[0] == "FR" and ("EN", mark[1]) in marks)]
+
+
 def _workable(data):
     jobs = data.get("jobs") if isinstance(data, dict) else None
     if not isinstance(jobs, list):
@@ -211,13 +222,17 @@ def _workable(data):
         places = [p for p in j.get("locations") or [] if isinstance(p, dict) and not p.get("hidden")] or [
             {"city": j.get("city"), "region": j.get("state"), "country": j.get("country")}]
         names = [", ".join(filter(None, (_s(p.get("city")), _s(p.get("region")) or _s(p.get("country"))))) for p in places]
+        text = _text(j.get("description"))
+        closes = CLOSING.search(text or "")         # Workable has no field for it; some employers write it in the text
         out.append(_job(j.get("shortcode"), j.get("title"), j.get("url"),
+                        closing_date=parse_date(closes.group(1)) if closes else None,
+                        closing_date_text=closes.group(0) if closes else None,
                         department=_s(j.get("department")),
                         employment_status=None if j.get("employment_type") == "Other" else _s(j.get("employment_type")),
                         location="; ".join(dict.fromkeys(n for n in names if n)) or None,
                         posted_date=_date(j.get("published_on")),
                         application_url=_s(j.get("application_url")),
-                        text=_text(j.get("description"))))
+                        text=text))
     return out
 
 
@@ -268,6 +283,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         jobs = parse_board(platform, got.body)
     except ParseError as e:
         return RunResult("parse_failed", f"{e}. {kept_msg}")
+    if source.get("french_copies"):
+        jobs = without_french_copies(jobs)
     if not jobs:
         return RunResult("no_postings_found", f"The {PLATFORMS[platform]} board answered with no jobs. Not treating "
                                               f"that as 'all closed'. {kept_msg}")
