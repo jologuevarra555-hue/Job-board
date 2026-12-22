@@ -203,6 +203,17 @@ class Bombardier(unittest.TestCase):
         self.assertEqual(at("Fort-McMurray-Planner-%26-Scheduler-AB/1/", "Planner & Scheduler"), "Fort McMurray, AB, CAN")
         self.assertEqual(at("Regina-Labourer-SK/1/", "Another title"), "SK, CAN")
         self.assertEqual(sf_rmk.canadian_places(at("Lima-HSE-Coordinator-US-Industrial-OH/1/", "HSE Coordinator- US Industrial")), "")
+        ours, theirs = (SITE + p for p in ("/job/Saskatoon-Planner-SK/600000001/", "/job/Lima-Planner-OH/600000002/"))
+        page = '<div class="job"><h1><span itemprop="title">Planner</span></h1><span itemprop="description"><p>What you will do</p></span></div>'
+
+        def fetch(url, **kw):
+            body = page if "/job/" in url else "<urlset>" + "".join(f"<url><loc>{u}</loc></url>" for u in (ours, theirs)) + "</urlset>"
+            return Fetched(url, url, 200, "text/html", body.encode(), "x", "2026-12-22T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            got = sf_rmk.fetch_source({"id": "x", "company": "X", "url": SITE, "list": "sitemap", "canada_only": True, "place_without_label": True},
+                                      tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual([(q["canonical_url"], q["structured"]["location"]) for q in got.postings], [(ours, "Saskatoon, SK")])
+        self.assertIn("1 jobs outside Canada left off", got.message)
         for unknown in ("Lima-Peru-Engineer/1/", "Perth-Engineer-ZZ/1/", "Saskatoon-Analyst-SK-S7K-5R6/1/"):
             self.assertIsNone(at(unknown, "Engineer"))
 

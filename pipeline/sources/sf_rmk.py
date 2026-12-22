@@ -321,7 +321,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         # Bombardier's own text can say "Location: Global 7500/8000" (an aircraft), so there the bare line is the only one used
         place = _bare_place(facts) if source.get("place_without_label") else \
             _fact(facts, "Location", "Job Location", "Ubicación", "Emplacement de l.emploi")
-        job["location"] = canadian_places(place or _region_in_address(row["url"], job.get("title")))
+        place = place or _region_in_address(row["url"], job.get("title"))
+        job["location"] = canadian_places(place)
         if not job["location"]:
             raise listed_jobs.Elsewhere([place])
         job["employment_status"] = _fact(facts, "Job Type", "Employment Type")
