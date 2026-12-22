@@ -37,11 +37,13 @@ def _clean(s) -> str:
 
 
 def job_path(list_url: str) -> re.Pattern:
-    """Job pages of this board only: /<language>/<client>/<board>/jobs/<id>."""
+    """Job pages of this board only: /<language>/<client>/<board>/jobs/<id>. The language can be another one than the list's, or
+    missing: some boards send every visitor on to their own language ("/en-US/acces/..." opens "/en-CA/acces/...")."""
     path = urlsplit(list_url).path.rstrip("/")
     if not path.endswith("/jobs"):
         raise ValueError(f'"url" must be the board\'s /jobs page, not {list_url}')
-    return re.compile(r"^" + re.escape(path) + r"/(\d+)/?$", re.I)
+    board = re.sub(r"^/[a-z]{2}-[a-z]{2}(?=/)", "", path, flags=re.I)
+    return re.compile(r"^(?:/[a-z]{2}-[a-z]{2})?" + re.escape(board) + r"/(\d+)/?$", re.I)
 
 
 def parse_list(html_pages, list_url: str) -> list:

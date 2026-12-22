@@ -9,7 +9,7 @@ from pipeline import locations
 from pipeline.abroad import abroad
 from pipeline.left_out import left_out
 from pipeline.normalize import normalize_all
-from pipeline.sources import bamboohr, listed_jobs, pdf_list
+from pipeline.sources import bamboohr, dayforce, listed_jobs, pdf_list
 
 
 def posting(n, title):
@@ -95,6 +95,18 @@ class DocumentPlace(unittest.TestCase):
             self.assertEqual(pdf_list._town(f"Support Worker\n{line}\nThe job.", "efry"), "Abbotsford", line)
             self.assertIsNone(pdf_list._town(f"Support Worker\n{line}\nThe job."), line)            # in Québec too
         self.assertIsNone(pdf_list._town("Support Worker\nLocation: In person\nThe job.", "efry"))
+
+
+class DayforceLanguage(unittest.TestCase):
+    def test_links_in_the_boards_own_language_count(self):
+        page = "".join(f'<a href="{h}">Cook</a>' for h in (
+            "/en-US/acces/CANDIDATEPORTAL/jobs/1", "/en-CA/acces/CANDIDATEPORTAL/jobs/2", "/acces/CANDIDATEPORTAL/jobs/3",
+            "/en-CA/acces/CANDIDATEPORTAL/jobs/1", "/en-CA/other/CANDIDATEPORTAL/jobs/4", "/en-CA/acces/INTERNAL/jobs/5",
+            "https://example.com/en-CA/acces/CANDIDATEPORTAL/jobs/6", "/en-CA/acces/CANDIDATEPORTAL/jobs/7/apply"))
+        rows = dayforce.parse_list([page], "https://jobs.dayforcehcm.com/en-US/acces/CANDIDATEPORTAL/jobs")
+        self.assertEqual([r["url"] for r in rows], ["https://jobs.dayforcehcm.com/en-US/acces/CANDIDATEPORTAL/jobs/1",
+                                                    "https://jobs.dayforcehcm.com/en-CA/acces/CANDIDATEPORTAL/jobs/2",
+                                                    "https://jobs.dayforcehcm.com/acces/CANDIDATEPORTAL/jobs/3"])
 
 
 class Abroad(unittest.TestCase):

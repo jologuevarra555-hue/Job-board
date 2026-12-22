@@ -122,6 +122,8 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   "talent pool" entries left out at Medavie, Cuso, Native Child, Ottawa Humane, YESS and Family Connexions. Elizabeth Fry (Greater Vancouver):
   the town of its "Location: Abbotsford Hourly Rate: ..." lines is read. The one-person check flags only Greenpeace: old copies with the bio
   of the employee who wrote the page, gone after the next read.
+- **Sites that show no jobs, checked 2026-12-22** (`dump_urls_chat3ac.txt`): all non-profit sites have been read once; 30 show none. Toronto
+  Wildlife Centre and YMCA Cape Breton say so on their pages, and Skate Canada's deadlines have passed.
 - **Eighth list, 2026-12-22** (`candidates_nonprofits8.json`): 29 names. Of 245 well-known names tried for it (arts, sport, nature, shelters, settlement,
   health foundations, international aid), 208 were already on a list: new names are nearly used up. What is left to gain is in careers pages the
   lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). On: Tungasuvvingat Inuit; the
