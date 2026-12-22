@@ -6,12 +6,14 @@ It reads data/normalized/jobs.json, which the Collect jobs workflow keeps up to 
 import re
 from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
 from .locations import PROVINCES as PROVINCE_NAMES, resolve
 from .storage import read_jobs, read_json
+from .urls import canonical
 
 ROOT = Path(__file__).resolve().parent.parent
 DISPLAY_ZONE = "America/Edmonton"      # the owner's time zone: every time shown on screen is Edmonton time
@@ -96,6 +98,26 @@ def load_jobs(root: Path, today: date, jobs_file=None) -> list:
     return out
 
 
+def _page(url):
+    """Which job page an address opens, whatever its title or language part says: SuccessFactors ends in the job's number
+    (/job/<any words>/608254017/), Workday in _<requisition>. Other addresses count as they are."""
+    parts = urlsplit(canonical(url)) if safe_url(url) else None
+    if not parts:
+        return None
+    last = parts.path.rstrip("/").rpartition("/")[2]
+    number = re.fullmatch(r"\d{6,}", last) or (re.search(r"(?<=_)[A-Za-z]*-?\d[\w-]*$", last)
+                                               if parts.netloc.endswith("myworkdayjobs.com") else None)
+    return parts.netloc, number[0] if number else parts.path.rstrip("/") + "?" + parts.query
+
+
+def without_copies(jobs: list, sources: dict) -> list:
+    """GC Jobs also lists jobs of agencies that hire on a site of their own and only links there (Bank of Canada, CMHC).
+    When that site is read as well, the job is shown once: the employer's own copy, which has the full posting."""
+    lists_others = {sid for sid, s in sources.items() if s.get("links_vetted_by_source")}
+    direct = {_page(j.get("posting_url")) for j in jobs if j.get("source_id") not in lists_others} - {None}
+    return [j for j in jobs if j.get("source_id") not in lists_others or _page(j.get("application_url")) not in direct]
+
+
 def safe_url(v) -> str:
     """A link the board may show: an absolute http(s) address with a host, and nothing else. A scraped page could
     carry javascript:, data: or vbscript: links (they run code when clicked) or addresses hidden with spaces and
@@ -139,7 +161,7 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
     srcs = {s["id"]: s for s in (read_json(Path(root) / "sources.json", default=None) or {}).get("sources", [])}
     bad_sources = {sid: p for sid, s in srcs.items() if (p := check_source(s))}
     out, hidden = [], []
-    for j in load_jobs(Path(root), today, jobs_file):
+    for j in without_copies(load_jobs(Path(root), today, jobs_file), srcs):
         sid = j.get("source_id") or ""
         verdict, reasons = check_job(j, srcs.get(sid, {}))
         if sid in bad_sources:
