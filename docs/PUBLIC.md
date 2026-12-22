@@ -8,7 +8,7 @@ collide with the other chats.
 - **Chat 5 takes** only employers that are on nobody's list: `discover/candidates_public.json` (170: federal bodies with a
   job site of their own, provinces and territories, agencies, police) and `discover/candidates_towns.json` (309 cities,
   towns, counties and regional districts). It may also improve the `gc_jobs` reader (chat 1 is not working on it).
-- **Chat 1 keeps** its third list (from "Pembina Pipeline" on in `candidates.json`), iCIMS, Job Bank, Niagara and Peel.
+- **Chat 1 keeps** its third list (from "Pembina Pipeline" on in `candidates.json`), iCIMS, Niagara and Peel.
 - **Chat 2 keeps** its two lists and the readers `abmunis` and `municipal_network`, with the towns named in its next steps.
 - **Chat 3** has non-profits (`docs/NONPROFITS.md`), **chat 4** businesses (`docs/PRIVATE.md`).
 - `tests/test_find_sites.py` fails when the same employer is on two lists.
@@ -36,10 +36,13 @@ the same job would then be on the board twice.
     explained at the top of `pipeline/sources/own_pages.py`. A posting that is a scanned PDF is shown with its title only.
   - **Towns on CivicPlus** (`civicplus`): 14. Their job pages are filled in by the visitor's browser and their robots.txt
     says that links and short excerpts may be used: the board shows the start of the text and links to the town's own page.
+  - **All jobs on one page** (`one_page`, chat 3's reader): Wilmot, Kincardine, Frontenac County.
+  - **UKG, only where the employer's own site links to each job** (`ukg_jobs`): Muskoka. UKG's robots.txt allows the job pages and
+    forbids the service that fills the job list, so the list must come from the employer's own site.
+  - Merritt and County of Grande Prairie (`smartrecruiters`, one plain list for small employers).
   - York Regional Police, WCB Nova Scotia, Hydro Ottawa; OSC and Ontario Health when Workday's slow server answers.
 - **Prepared, but off:** Collingwood, Niagara-on-the-Lake, Oromocto, Camrose County and Prince Edward County (Ontario) read
-  correctly on one try and answered with a robot check on another: that is a no. County of Grande Prairie waits for chat 4's
-  new `smartrecruiters` reader. PSP Investments (Workday's slow server; also hires abroad).
+  correctly on one try and answered with a robot check on another: that is a no. PSP Investments (Workday's slow server; also hires abroad).
 - **Not readable, their choice (do not work around it):**
   - robots.txt or the site refuses: Québec, Yukon and Nunavut governments, Surrey, Durham and Hamilton Police, Port of Vancouver,
     Trans Mountain, Sépaq, NSLC, ROM. Ontario's robots.txt forbids its page of all jobs.
@@ -50,10 +53,10 @@ the same job would then be on the board twice.
     Corner Brook, and the towns on Workland.
   - a "noindex" tag: Amherstburg, Essex, Renfrew and Central Okanagan (curos.ca), Bathurst, Electrical Safety Authority,
     Crowsnest Pass.
-  - UKG (21 employers such as Caledon, Muskoka, Lambton, Lloydminster, Yukon Hospitals, TSSA): robots.txt forbids the service that fills the
+  - UKG (20 employers such as Caledon, Lambton, Lloydminster, Yukon Hospitals, TSSA): robots.txt forbids the service that fills the
     job list. HRSmart (BC Public Service, Innisfil, Simcoe County): robots.txt forbids the list.
 - **Readable in theory, no reader yet:** jobs written on one page without an address of their own, or filled in by the browser
-  (Owen Sound, Kincardine, Wilmot, Brockville, Frontenac County, Essex County, MD of Greenview, Boucherville, Magog,
+  (Owen Sound and Brockville, which had no open jobs; Essex County, MD of Greenview, Boucherville, Magog,
   Victoriaville, Blainville, Town of Bonnyville, Lac La Biche); New Brunswick's government (form pages); Saskatchewan's
   (Oracle, `saskgov`, answered "not found"); BC Securities Commission; Peel police; Toronto Public Library (needs a login).
 - **Waiting for the owner's answer:** the two shared boards where municipalities post jobs themselves (municipalinfonet.com and its
