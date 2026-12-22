@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import Fetched
-from pipeline.sources import civicplus, one_page, own_pages
+from pipeline.sources import civicplus, listed_jobs, one_page, own_pages, smartrecruiters, ukg_jobs
 
 NOW = "2026-12-22T12:00:00+00:00"
 HOME = "https://www.town.ca/careers/"
@@ -93,6 +93,46 @@ class PdfPostings(unittest.TestCase):
         rows = one_page.parse_page(page, HOME, source)
         self.assertEqual([(r["title"], r["url"]) for r in rows],
                          [("Crossing Guard", HOME + "#crossing-guard"), ("Labourer", HOME + "#labourer")])
+
+    def test_jobs_on_ukg_that_the_employers_own_page_links_to(self):
+        """Muskoka: its own page has the links; UKG's job page holds the posting as data."""
+        job = ("https://recruiting.ultipro.ca/ABC1000TOWN/JobBoard/94fe342c-80bc-4a0d-a1a7-2c820290d10d/OpportunityDetail?opportunityId="
+               "504381d7-b27c-45a0-9970-402d0991da0")
+        page = (f'<p>{"Work with us. " * 30}</p><a href="{job}4">Nurse</a><a href="{job}4">Apply</a><a href="{job}5">Planner</a>'
+                '<a href="https://recruiting.ultipro.ca/ABC1000TOWN/JobBoard/94fe342c-80bc-4a0d-a1a7-2c820290d10d/?q=">All jobs</a>')
+        rows = ukg_jobs.parse_listing(page, HOME)
+        self.assertEqual([(r["title"], r["url"][-1]) for r in rows], [("Nurse", "4"), ("Planner", "5")])
+        data = {"Title": "Nurse", "Description": "<p>Care for our residents.</p><p>Closing Date: January 20, 2027</p>", "FullTime": False,
+                "PostedDate": "2026-12-16T17:02:03.224Z", "JobCategoryName": "Nursing", "PayRangeVisible": True,
+                "PayRange": {"PayRangeMinimum": "36.37", "PayRangeMaximum": "38.91"}, "SupervisorName": {"DisplayNameFull": "A Person"},
+                "Locations": [{"Address": {"City": "Bracebridge", "State": {"Code": "ON"}, "Country": {"Code": "CAN"}}}]}
+
+        def html(d):
+            return f"<script>var x = new US.Opportunity.CandidateOpportunityDetail({json.dumps(d)});</script>"
+        got = ukg_jobs.parse_job(html(data))
+        self.assertEqual((got["title"], got["location"], got["salary_text"], got["closing_date"], got["posted_date"], got["employment_status"]),
+                         ("Nurse", "Bracebridge, ON", "$36.37 - $38.91 per hour", "2027-01-20", "2026-12-16", "Part time"))
+        self.assertNotIn("A Person", str(got))
+        data["Locations"][0]["Address"]["Country"]["Code"] = "USA"
+        with self.assertRaises(listed_jobs.Elsewhere):
+            ukg_jobs.parse_job(html(data))
+        with self.assertRaises(listed_jobs.ParseError):
+            ukg_jobs.parse_job("<p>This job is no longer available.</p>")
+
+    def test_a_small_employers_list_on_smartrecruiters(self):
+        """County of Grande Prairie and Merritt: one plain list instead of groups by place."""
+        item = ('<li class="opening-job job"><a href="https://jobs.smartrecruiters.com/TownOfX/{0}-clerk"><h4>Clerk {0}</h4>'
+                '<ul><li class="job-desc">Finance</li><li class="job-desc">Full-time</li></ul></a></li>')
+
+        def page(n):
+            items = "".join(item.format(100 + i) for i in range(n))
+            return f'<ul class="opening-jobs js-openings-load" data-more="/TownOfX/api/more" data-page="0">{items}</ul>'
+        rows, stated, pages = smartrecruiters.parse_groups(page(2), "TownOfX")
+        self.assertEqual([(r["title"], r["employment_status"], r["group"]) for r in rows],
+                         [("Clerk 100", "Full-time", None), ("Clerk 101", "Full-time", None)])
+        self.assertEqual((stated, pages), (2, 1))
+        self.assertGreater(smartrecruiters.parse_groups(page(10), "TownOfX")[1], 10)          # there may be more: nothing is closed
+        self.assertEqual(smartrecruiters.parse_groups("<p>Welcome</p>", "TownOfX"), ([], 0, None))
 
     def test_title_without_the_towns_name(self):
         page = "<title>Accounting Generalist - Region of Queens Municipality</title><main>" + "The Generalist supports us. " * 20 + "</main>"

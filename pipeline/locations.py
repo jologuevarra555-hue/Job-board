@@ -123,7 +123,7 @@ LOCAL.update({
     "highlevel": "High Level AB", "warman": "Warman SK", "whiterock": "White Rock BC",
     "williamslake": "Williams Lake BC", "dawsoncity": "Dawson YT", "blackfalds": "Blackfalds AB",
     "grimsby": "Grimsby ON", "squamish": "Squamish BC", "westlock": "Westlock AB", "northbattleford": "North Battleford SK",
-    "saintgeorges": "Saint-Georges QC", "kincardine": "Kincardine ON", "muskoka": "Bracebridge ON",
+    "saintgeorges": "Saint-Georges QC", "kincardine": "Kincardine ON", "merritt": "Merritt BC",
 })
 REGIONAL.update({
     **dict.fromkeys(("agco", "trca", "mpac", "legalaidon", "ontariohealth", "ontarionorthland", "countyofbrant", "perthcounty",
@@ -133,7 +133,7 @@ REGIONAL.update({
     "legalaidab": "AB", "wrha": "MB", "exo": "QC", "investquebec": "QC", "countyofkings": "NS", "wcbns": "NS",
     "nlgov": "NL",
     **dict.fromkeys(("huroncounty", "northumberland", "oxfordcounty", "princeedwardcounty", "temiskamingshores", "centrewellington",
-                     "lanarkcounty", "scugog", "haldimand", "essatownship", "wilmot", "frontenaccounty"), "ON"),
+                     "lanarkcounty", "scugog", "haldimand", "essatownship", "wilmot", "frontenaccounty", "muskoka"), "ON"),
     **dict.fromkeys(("easthants", "regionofqueens"), "NS"),
     **dict.fromkeys(("foothills", "reddeercounty", "wetaskiwincounty", "mdbonnyville", "kneehill", "mdbighorn",
                      "camrosecounty", "grandeprairiecounty"), "AB"),
