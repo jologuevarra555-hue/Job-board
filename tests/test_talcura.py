@@ -8,7 +8,8 @@ from pipeline.sources import talcura as t
 
 FIX = Path(__file__).parent / "fixtures"
 LIST, JOB = ((FIX / f"talcura_{n}.html").read_text(encoding="utf-8") for n in ("list", "job"))
-SRC = {"id": "sunnybrook", "company": "Sunnybrook", "url": "https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en"}
+SRC = {"id": "sunnybrook", "company": "Sunnybrook", "url": "https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en",
+       "page_url": "https://sunnybrook.ca/join-our-team/current-opportunities/"}
 PAGE = "https://sunnybrook.talcura.com/Cands/Job.aspx?JobId="
 
 
@@ -46,8 +47,11 @@ class Talcura(unittest.TestCase):
 
     def test_the_browser_adds_the_other_pages(self):
         second = LIST.replace("JobId=15651", "JobId=20001").replace("JobId=16410", "JobId=20002")
-        got = self.run_it(lambda url, **kw: [LIST, second])
-        self.assertEqual((got.status, len(got.postings)), ("ok", 4))
+        asked = {}
+        got = self.run_it(lambda url, **kw: asked.update(kw, url=url) or [LIST, second])
+        self.assertEqual((got.status, len(got.postings), asked["url"]), ("ok", 4, SRC["page_url"]))
+        self.assertTrue(asked["frame"].search("https://sunnybrook.talcura.com/cands/jobs.aspx?view=1"))
+        self.assertIn("4 of 455 listed jobs were found", got.message)
 
     def test_a_strange_page_keeps_what_was_read_and_is_named(self):
         second = LIST.replace("JobId=15651", "JobId=20001").replace("JobId=16410", "JobId=20002")

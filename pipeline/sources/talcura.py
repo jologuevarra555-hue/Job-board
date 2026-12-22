@@ -3,10 +3,11 @@ careers page shows this site in a frame; the site has no robots.txt (HTTP 404), 
 
 How it works, read-only, the same public pages a visitor sees:
  * the job list, /cands/jobs.aspx?view=1&reset=1&lang=en: ten jobs a page, "Jobs 1 to 10 of 455". The next pages have no address of
-   their own, so a real browser (pipeline/browser.py) presses the list's "Next Page" button. Without the browser only the first
-   page is read, and then nothing is marked closed;
+   their own, so a real browser (pipeline/browser.py) presses the list's "Next Page" button. Opened by itself in a browser the
+   list goes to the hospital's own page and shows there in a frame, so that page ("page_url") is opened. Without the browser
+   only the first page is read, and then nothing is marked closed;
  * one job: /Cands/Job.aspx?JobId=<number>, a plain page whose fields have fixed ids (titleLabel, locationLabel, lSalaryRange ...).
-sources.json gives "url" (the job list). Never requested: sign-in, the search form, applying. No HTTP happens in the parse functions."""
+sources.json gives "url" (the job list) and "page_url". Never requested: sign-in, the search form, applying. No HTTP happens in the parse functions."""
 import re
 import time
 from datetime import datetime
@@ -110,7 +111,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if total is not None and len(rows) < total and not (limit and len(rows) >= limit):
         try:
             found = {r["url"]: r for r in rows}
-            pages = (render or browser.pages)(source["url"], wait_for=ROW_LINK, next_button=NEXT_BUTTON, max_pages=MAX_PAGES)
+            if not robots_fn(source["page_url"]):
+                raise FetchError(f"robots.txt does not allow {source['page_url']}")
+            pages = (render or browser.pages)(source["page_url"], wait_for=ROW_LINK, next_button=NEXT_BUTTON, max_pages=MAX_PAGES,
+                                              frame=re.compile("//" + re.escape(urlsplit(source["url"]).hostname) + "[:/]"))
             for n, html in enumerate(pages, 1):
                 try:
                     more = parse_listing(html, source["url"])[0]
@@ -133,5 +137,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return parse_job_page(get(row["url"], expect="html").body.decode("utf-8", errors="replace"))
     result = listed_jobs.save(source, out_root, rows, read=read, listing_sha=first.sha256, limit=limit, parse_errors=(ParseError,),
                               complete=total is not None and len(rows) >= total)
-    result.message += note
+    result.message += note + (f" {len(rows)} of {total} listed jobs were found." if total and len(rows) < total else "")
     return result
