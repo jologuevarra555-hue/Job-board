@@ -1,10 +1,5 @@
 # Chat 3's sample pages, non-profits (scripts/find_sites.py, only = dump:dump_urls_chat3). "<address> => <pattern>" also reads two matching links.
-https://www.the519.org/jobs/cleaner-casual-relief/
-https://secure.collage.co/jobs/canadianwomen => /jobs/canadianwomen/[0-9]+
-https://www.greenpeace.org/canada/en/job/77242/digital-fundraising-marketing-specialist-3/
-https://www.greenpeace.org/canada/en/job/77209/greenspeakers-manager-one-year-contract/
-https://st-amant.breezy.hr/p/7515de051f2f-community-homeshare-provider
-https://calgaryscope.bamboohr.com/careers/list
-https://login.hrwize.com/hr/recruitment/roles/148a7b4eeeec7d0e49a94c6c1b609583 => /recruitment/role/
-https://www.breakfastclubcanada.org/careers
-https://www.shawfest.com/about/careers/
+# SCOPE Society: read these for private details before switching it on
+https://calgaryscope.bamboohr.com/careers/78/detail
+https://calgaryscope.bamboohr.com/careers/79/detail
+https://calgaryscope.bamboohr.com/careers/80/detail

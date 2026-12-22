@@ -10,10 +10,15 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   everywhere: robots.txt is followed, and a robot check or a "forbidden" answer is a no.
 - Steps: Find job sites (looks up the hiring system) → an entry in `sources.json`, switched off → a trial run
   (`only` = `quick:<id>,...`) → switched on when the trial shows real jobs.
+- Postings that describe the one person who would be supported (disability, home, hours of visits) are left out with
+  `skip_titles` or `job_pattern`: Robin Hood, Parkland CLASS, St.Amant homeshare. Read the texts of every disability organization
+  for this before switching it on.
 - Left to chat 1 because they are already on its list: Good Samaritan Society, Canadian Blood Services.
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
+- **Total: 131 organizations switched on by chat 3** (54 + 49 + 20 + 8, listed below by trial). An empty list is normal for a
+  small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
     Habitat for Humanity Canada, Save the Children, Girl Guides, Nature Conservancy, Ducks Unlimited, Canadian Wildlife Federation,
@@ -50,8 +55,8 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   `pinpoint`), St.Amant (Breezy, read with `schema_jobs`; its homeshare postings are left out, because they look for a home for
   one particular adult), Old Brewery Mission (its French Dayforce list), Greenpeace Canada (its deadlines carry last year's
   number, so no deadline is shown), The 519, Canadian Women's Foundation (Collage).
-- **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did not
-  answer in time: try again), United Way Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society
+- **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
+  not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society
   (read its respite posting for private details first). CMHA York moved to UKG and stays off.
 - **An empty list is not an error:** an employer that never had a job here and shows an empty list is reported as "empty" and does
   not turn a run red. A list that had jobs and suddenly shows none still does.
