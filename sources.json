@@ -8902,7 +8902,8 @@
       "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^talent pool"
     },
     {
       "id": "ysbottawa",
@@ -8998,7 +8999,8 @@
       "found_on": "https://yess.org/",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "associate board of director"
     },
     {
       "id": "scopesociety",
@@ -9044,7 +9046,8 @@
       "found_on": "https://cusointernational.org/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "board of directors"
     },
     {
       "id": "mitacs",
@@ -9524,7 +9527,8 @@
       "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^volunteer driver"
     },
     {
       "id": "e4c",
@@ -9686,7 +9690,7 @@
       "official_domain": "greenpeace.org",
       "found_on": "https://www.greenpeace.org/canada/en/jobs/",
       "enabled": true,
-      "refresh_hours": 168,
+      "refresh_hours": 24,
       "default_location": "Toronto, ON"
     },
     {
@@ -9710,7 +9714,10 @@
       "official_domain": "novascotiaspca.ca",
       "found_on": "https://www.novascotiaspca.ca/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Stellarton": "Stellarton, NS"
+      }
     },
     {
       "id": "the519",
@@ -10224,7 +10231,11 @@
       "official_domain": "efry.com",
       "found_on": "https://efry.com/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 48,
+      "places": {
+        "Rosewood": "Surrey, BC",
+        "Mazarine Lodge": "New Westminster, BC"
+      }
     },
     {
       "id": "forestscanada",
@@ -11785,7 +11796,8 @@
       "found_on": "https://www.medaviebc.ca/",
       "enabled": true,
       "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^general application|volunteer$"
     },
     {
       "id": "caaquebec",
@@ -13622,7 +13634,7 @@
       "enabled": true,
       "lane": "adp",
       "refresh_hours": 168,
-      "skip_titles": "transfer list"
+      "skip_titles": "transfer list|^volunteer board"
     },
     {
       "id": "dilico",

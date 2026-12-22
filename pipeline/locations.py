@@ -299,14 +299,15 @@ def town_first(location, code):
     return "; ".join(towns)
 
 
-PLACES = {}         # {employer: {its own words for a place: the town they mean}}
+PLACES = {}         # {employer: {its own words for a place (a pattern): the town they mean}}
 
 
 def add_homes(employers):
     """An employer that works in one town or one province says so in its own sources.json entry: "home": "Windsor ON" or
     "home": "ON". New employers go there, not in LOCAL and REGIONAL above: chats can add those at the same time.
     "places" says what an employer's own words mean, when they are the job's whole place or, for a job without one, stand in
-    its title: {"Peel/Dufferin": "Brampton, ON; Orangeville, ON"}, {"Stratford Centre": "Stratford, ON"}."""
+    its title: {"Peel/Dufferin": "Brampton, ON; Orangeville, ON"}, {"Stratford Centre": "Stratford, ON"}. pdf_list.py also looks
+    for them at the top of a document."""
     for s in employers:
         if s.get("places"):
             PLACES[s["id"]] = s["places"]
@@ -345,8 +346,8 @@ def resolve(source, location, description, url="", title=""):
                         "McGill College 2001", "Day, Chancellor,Hall", "Macdonald Eng. Bldg.", "JGH - Jewish General Hosp."}:
             return {"QC": ["Montréal"]}, False
     for words, meant in PLACES.get(source, {}).items():
-        if words == location or not location and words in title:
-            location, description = meant, description.replace(words, meant)     # its text says "Location: Peel/Dufferin" too
+        if re.fullmatch(words, location, re.I) or not location and re.search(words, title, re.I):
+            location, description = meant, description.replace(location, meant) if location else description     # its text says "Location: Peel/Dufferin" too
             break
     if source in BUILDINGS_ONLY:
         # the location is a school or building name ("Bannerman", "Highfield Building"), and some school names are

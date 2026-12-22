@@ -9,7 +9,7 @@ from pipeline import locations
 from pipeline.abroad import abroad
 from pipeline.left_out import left_out
 from pipeline.normalize import normalize_all
-from pipeline.sources import bamboohr, listed_jobs
+from pipeline.sources import bamboohr, listed_jobs, pdf_list
 
 
 def posting(n, title):
@@ -71,6 +71,18 @@ class Places(unittest.TestCase):
         self.assertEqual(locations.resolve("autism", "Peel/Dufferin", "Location: Peel/Dufferin\nThe job.")[0],
                          {"ON": ["Brampton", "Orangeville"]})
         self.assertEqual(locations.resolve("autism", "Georgina", "")[0], {"ON": ["Georgina"]})
+
+
+class DocumentPlace(unittest.TestCase):
+    def test_the_labels_after_a_location_are_not_part_of_it(self):         # Elizabeth Fry Society of Greater Vancouver
+        patch = mock.patch.dict(locations.REGIONAL, {"efry": "BC"})
+        patch.start()
+        self.addCleanup(patch.stop)
+        for line in ("Location: Abbotsford Hourly Rate: $25.15 - $27.15", "Location: Abbotsford Rate Range: $34.84",
+                     "  Location: Abbotsford Pay Rate: $29.43", "Location: Abbotsford"):
+            self.assertEqual(pdf_list._town(f"Support Worker\n{line}\nThe job.", "efry"), "Abbotsford", line)
+            self.assertIsNone(pdf_list._town(f"Support Worker\n{line}\nThe job."), line)            # in Québec too
+        self.assertIsNone(pdf_list._town("Support Worker\nLocation: In person\nThe job.", "efry"))
 
 
 class Abroad(unittest.TestCase):
