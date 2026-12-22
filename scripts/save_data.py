@@ -11,9 +11,10 @@ Rules:
    whatever was merged there meanwhile. If someone else gets in at that very moment, it is put on top of theirs again.
  * An employer that someone else saved a different version of during the run keeps THEIR version; everything else is saved
    (until 2026-12-22 one such employer threw the whole run away). It is simply read again by the next run.
- * The job list and matches (DERIVED) are worked out from the employers' files, sources.json and the code. They go second.
+ * The job list and matches (DERIVED) are worked out from the employers' files, sources.json and filters.toml. They go second.
    If any of those are different on GitHub by then, the lists are worked out again there, in a separate folder: once. After
    that only another run's newer lists are a reason to do it again, so a busy day of merges cannot keep them from being saved.
+   An employer added without saved jobs changes nothing in the lists, so it is no reason either.
  * While a collection is still reading, SaveAsYouGo saves the employers that are finished every ten minutes, so a run that
    is stopped has lost almost nothing.
  * The commit message contains [skip ci], and the workflow has no push trigger for data files. Auto merge knows these
@@ -32,7 +33,7 @@ from pathlib import Path
 PATTERNS = ["data/raw/*/postings.json", "data/raw/*/elsewhere.json", "data/raw/*/list.json",
             "data/normalized/jobs.json", "data/normalized/rejected.json", "data/matches.json", "data/firecrawl_usage.json", "data/labour.json"]
 DERIVED = {"data/normalized/jobs.json", "data/normalized/rejected.json", "data/matches.json"}
-INPUTS = ("data/raw/", "data/normalized/", "data/matches.json", "sources.json", "filters.toml", "pipeline/")   # of DERIVED
+INPUTS = ("data/raw/", "data/normalized/", "data/matches.json", "sources.json", "filters.toml")   # of DERIVED
 USAGE = "data/firecrawl_usage.json"
 # Fields that change on every run without meaning anything changed. (listing_sha256 is a hash of the whole
 # web page, which can differ from visit to visit even when the job list is identical.)
@@ -233,9 +234,16 @@ class Lists:
         self.repo, self.rebuild, self.folder = repo, rebuild, None
         self.files, self.made_from, self.replaces = mine, self.inputs(own_inputs), None
 
-    @staticmethod
-    def inputs(files):
-        return {p: b for p, b in files.items() if p.startswith(INPUTS)}
+    def inputs(self, files):
+        """What the lists are made of. In sources.json only the employers with saved jobs count, and their order."""
+        made_of = {p: b for p, b in files.items() if p.startswith(INPUTS)}
+        with_jobs = {employer(p) for p in files if p.startswith("data/raw/") and p.endswith("/postings.json")}
+        try:
+            rows = json.loads(content(self.repo, files["sources.json"]))["sources"]
+            made_of["sources.json"] = [r for r in rows if r["id"] in with_jobs]
+        except (KeyError, ValueError, TypeError):
+            pass                                      # no list, or one that cannot be read: any difference counts
+        return made_of
 
     @staticmethod
     def lists(files):
@@ -244,7 +252,7 @@ class Lists:
     def __call__(self, tip):
         there = files_in(self.repo, tip)
         if self.inputs(there) != self.made_from if self.folder is None else self.lists(there) != self.replaces:
-            print("The employers, their data or the code changed during this run: working out the job list again.", flush=True)
+            print("The employers or their data changed during this run: working out the job list again.", flush=True)
             if self.folder is None:
                 self.folder = tempfile.mkdtemp(prefix="job-lists-")
                 git(self.repo, "worktree", "add", "-q", "--force", "--detach", self.folder, tip)

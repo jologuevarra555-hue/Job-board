@@ -313,12 +313,12 @@ class SaveData(unittest.TestCase):
         self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=self.rebuild), 0)
         self.assertEqual((lost(), self.on_main(NORM)["jobs"]), (3, {"vpd": ["A", "B"], "leduc": ["L3"]}))
 
-    def test_merges_that_keep_changing_the_code_cannot_keep_the_list_from_being_saved(self):
+    def test_merges_that_keep_changing_the_employers_cannot_keep_the_list_from_being_saved(self):
         # a merge during every single rebuild: until 2026-12-22 each one meant starting again, and the fourth giving up
-        self.their_push(("pipeline/code.py", "0"))
+        self.their_push(("sources.json", {"sources": [{"id": "vpd", "note": "0"}]}))
         write(self.a, RAW, raw_doc(titles=("A", "B")))
         self.rebuild(self.a)
-        self.others_get_in_first(9, ("pipeline/code.py", "COUNT"))
+        self.others_get_in_first(9, ("sources.json", {"sources": [{"id": "vpd", "note": "COUNT"}]}))
         built = []
 
         def rebuild(repo):
@@ -326,7 +326,7 @@ class SaveData(unittest.TestCase):
             self.rebuild(repo)
         self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=rebuild), 0)
         self.assertEqual((len(built), self.on_main(NORM)["jobs"]), (1, {"vpd": ["A", "B"]}))
-        self.assertEqual(self.on_main("pipeline/code.py"), "9")                  # their work kept
+        self.assertEqual(self.on_main("sources.json")["sources"][0]["note"], "9")      # their work kept
 
     def test_gives_up_when_github_refuses_for_another_reason(self):
         hook = self.remote / "hooks" / "pre-receive"
@@ -387,6 +387,72 @@ class SaveData(unittest.TestCase):
             done("a")
             self.assertTrue(enough.wait(10))
         self.assertEqual(seen, [{"a"}] * 3)                                      # kept until it worked, then not sent again
+
+    # --- working out the job list takes over a minute and builds are published every two: only when it is needed
+    #     (2026-12-22: the run of 18:48 UTC was lost in this race, the next one was saved on its last try)
+
+    def counted(self, during=None):
+        """rebuild(), counted; `during(n)` is what others do on GitHub while the n-th one is running."""
+        calls = []
+
+        def rebuild(repo):
+            calls.append(1)
+            self.rebuild(repo)
+            if during:
+                during(len(calls))
+        return rebuild, calls
+
+    def employers_on_main(self, *sources):
+        write(self.a, "sources.json", {"sources": list(sources)})
+        run(self.a, "add", "-A")
+        run(self.a, "commit", "-m", "employers")
+        run(self.a, "push", "origin", "main")
+
+    def later_push(self, n, rel, obj):
+        b = Path(self.tmp.name) / f"later{n}"
+        run(self.tmp.name, "clone", str(self.remote), str(b))
+        write(b, rel, obj)
+        run(b, "add", "-A")
+        run(b, "commit", "-m", f"build {n}")
+        run(b, "push", "origin", "main")
+
+    def test_an_employer_without_jobs_does_not_cost_a_new_job_list(self):
+        self.employers_on_main({"id": "vpd"})
+        self.their_push(("sources.json", {"sources": [{"id": "new"}, {"id": "vpd"}]}), ("pipeline/code.py", "print('new')\n"))
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.rebuild(self.a)
+        rebuild, calls = self.counted()
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=rebuild), 0)
+        self.assertEqual((len(calls), self.on_main(NORM)["jobs"]), (0, {"vpd": ["A", "B"]}))
+        self.assertEqual([s["id"] for s in self.on_main("sources.json")["sources"]], ["new", "vpd"])
+        self.assertIn("new", run(self.remote, "show", "main:pipeline/code.py"))
+
+    def test_a_change_to_an_employer_with_jobs_does(self):
+        leduc = "data/raw/leduc/postings.json"
+        for n, new in enumerate(([{"id": "vpd", "enabled": False}, {"id": "leduc"}], [{"id": "leduc"}, {"id": "vpd"}], [{"id": "vpd"}])):
+            with self.subTest(new=new):
+                self.tearDown()
+                self.setUp()
+                self.employers_on_main({"id": "vpd"}, {"id": "leduc"})
+                self.later_push(n, "sources.json", {"sources": new})
+                write(self.a, leduc, raw_doc(titles=("L",)))             # read for the first time by this run
+                self.rebuild(self.a)
+                rebuild, calls = self.counted()
+                self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=rebuild), 0)
+                self.assertEqual((len(calls), self.on_main(NORM)["jobs"]), (1, {"vpd": ["A"], "leduc": ["L"]}))
+
+    def test_a_build_published_while_the_job_list_is_worked_out(self):
+        self.employers_on_main({"id": "vpd"})
+        other = "data/raw/leduc/postings.json"
+        self.their_push((other, raw_doc(titles=("L",))), (NORM, {"generated_at": "t9", "jobs": {"vpd": ["A"], "leduc": ["L"]}}))
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.rebuild(self.a)
+        rebuild, calls = self.counted(lambda n: self.later_push(n, "sources.json", {"sources": [{"id": "vpd"}, {"id": f"new{n}"}]}))
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=rebuild), 0)
+        self.assertEqual((len(calls), self.on_main(NORM)["jobs"]), (1, {"vpd": ["A", "B"], "leduc": ["L"]}))
+        self.assertEqual(self.on_main("sources.json")["sources"][-1], {"id": "new1"})
+        self.assertEqual(self.on_main(RAW)["postings"][1]["title"], "B")
+        self.assertEqual(self.on_main(MATCH)["matches"], ["leduc", "vpd"])
 
 
 if __name__ == "__main__":
