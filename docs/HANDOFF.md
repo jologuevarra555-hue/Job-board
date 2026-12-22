@@ -181,9 +181,18 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
   links to). Added: see the table above. Not readable (2026-12-21), so do not try again without a change on their side:
   - HRSmart (hua.hrsmart.com, mua.hrdepartment.com): York Region, Newmarket, Kamloops, Whitehorse, UVic, Mount Royal.
     robots.txt forbids the job list.
-  - HiringPlatform: Barrie, Maple Ridge. robots.txt forbids it.
-  - ATB (careers.atb.com), Kelowna (careeropportunities.kelowna.ca), Chilliwack: robots.txt forbids the job list.
-  - robots.txt itself refused (HTTP 403 or 429), so nothing may be read: Suncor, Sun Life, Laval, Toronto Police,
+  - Kelowna (careeropportunities.kelowna.ca), Chilliwack (portal.chilliwack.com): robots.txt forbids the job list.
+  - Corrected 2026-12-22: Barrie, Maple Ridge (HiringPlatform) and ATB (careers.atb.com, Eightfold) were wrongly in this
+    list. Their robots.txt says "Disallow: /" and then allows the careers pages; the robots.txt reader in Python 3.12 stops
+    at the first match. `pipeline/robots.py` now reads robots.txt the way the standard (RFC 9309) says; it changed nothing
+    for the employers already collected (7,874 saved addresses compared). Readers still to be written.
+  - Another way in, used 2026-12-22: the universities below post jobs themselves on University Affairs, the Universities
+    Canada job board (`university_affairs`, robots.txt allows it, 10 s between pages; mostly professors and senior staff):
+    U of Alberta, Calgary, Lethbridge, Regina, Manitoba, UVic, Mount Royal, MacEwan, York, Dalhousie, Concordia.
+    Suncor and Sun Life: only their main websites refuse; their job lists are on Workday, which allows reading.
+  - careers.ualberta.ca, careers.ucalgary.ca, emplois.laval.ca and careers.ab.bluecross.ca answer our reader with 403
+    (checked 2026-12-22). That is a no: do not go around it.
+  - robots.txt itself refused (HTTP 403 or 429), so nothing on these sites may be read (Suncor and Sun Life: see above): Laval, Toronto Police,
     U of Alberta (www), U of Calgary, CN. Longueuil and Alberta Blue Cross answer every page with 403.
   - Coquitlam (careers.coquitlam.ca), U of Regina (urcareers.uregina.ca), U of Lethbridge (uleth.peopleadmin.ca):
     robots.txt forbids the job list.

@@ -3,13 +3,14 @@ Nothing here knows what a job posting is."""
 import functools
 import hashlib
 import time
-import urllib.robotparser
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
+
+from .robots import Robots
 
 AGENT = "job-pipeline"
 UA = f"{AGENT}/0.1 (personal job search; low volume)"
@@ -140,13 +141,12 @@ def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     root = f"{s.scheme}://{s.netloc}"
     key = (root, agent)
     if key not in _robots_cache:
-        parser = urllib.robotparser.RobotFileParser()
         try:
             got = fetch_fn(root + "/robots.txt", retries=3)
-            parser.parse(got.body.decode("utf-8", errors="replace").splitlines())
+            parser = Robots(got.body.decode("utf-8", errors="replace"))
         except FetchError as e:
             if e.status in (404, 410):
-                parser.parse([])
+                parser = Robots()
             else:
                 raise
         _robots_cache[key] = parser
