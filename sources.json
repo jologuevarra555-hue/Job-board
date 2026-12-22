@@ -8902,7 +8902,8 @@
       "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^talent pool"
     },
     {
       "id": "ysbottawa",
@@ -8998,7 +8999,8 @@
       "found_on": "https://yess.org/",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "associate board of director"
     },
     {
       "id": "scopesociety",
@@ -9044,7 +9046,8 @@
       "found_on": "https://cusointernational.org/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "board of directors"
     },
     {
       "id": "mitacs",
@@ -9524,7 +9527,8 @@
       "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^volunteer driver"
     },
     {
       "id": "e4c",
@@ -9686,7 +9690,7 @@
       "official_domain": "greenpeace.org",
       "found_on": "https://www.greenpeace.org/canada/en/jobs/",
       "enabled": true,
-      "refresh_hours": 168,
+      "refresh_hours": 24,
       "default_location": "Toronto, ON"
     },
     {
@@ -9710,7 +9714,10 @@
       "official_domain": "novascotiaspca.ca",
       "found_on": "https://www.novascotiaspca.ca/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Stellarton": "Stellarton, NS"
+      }
     },
     {
       "id": "the519",
@@ -10224,7 +10231,11 @@
       "official_domain": "efry.com",
       "found_on": "https://efry.com/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 48,
+      "places": {
+        "Rosewood": "Surrey, BC",
+        "Mazarine Lodge": "New Westminster, BC"
+      }
     },
     {
       "id": "forestscanada",
@@ -11785,7 +11796,8 @@
       "found_on": "https://www.medaviebc.ca/",
       "enabled": true,
       "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^general application|volunteer$"
     },
     {
       "id": "caaquebec",
@@ -12475,7 +12487,10 @@
       "found_on": "https://kwsphumane.ca/careers",
       "enabled": true,
       "refresh_hours": 168,
-      "home": "ON"
+      "home": "Kitchener ON",
+      "places": {
+        "Stratford Centre": "Stratford, ON"
+      }
     },
     {
       "id": "aggv",
@@ -12942,7 +12957,12 @@
       "found_on": "https://tngcommunityto.org/about-tng/tng-careers",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Toronto ON",
+      "places": {
+        "Winchester": "Toronto, ON",
+        "Ontario/Central Neighbourhood House": "Toronto, ON"
+      }
     },
     {
       "id": "norwood",
@@ -13038,8 +13058,8 @@
       "company": "World University Service of Canada (WUSC)",
       "adapter": "bamboohr",
       "url": "https://wusc.bamboohr.com/careers",
-      "skip_titles": "expression of interest|^\\[consultancy\\]",
-      "skip_titles_note": "Calls for proposals and consultancies abroad are not jobs in Canada.",
+      "skip_titles": "expression of interest|^\\[consultancy\\]|expert pool|consultant\\(s\\)|^Senior Program Officer, RLO Opportunity Fund",
+      "skip_titles_note": "Consultancies, a pool of experts and a job in Kampala (its list names no country) are left out; jobs in Canada stay.",
       "official_domain": "wusc.ca",
       "found_on": "https://wusc.ca/careers/",
       "enabled": true,
@@ -13061,7 +13081,8 @@
       "enabled": true,
       "default_location": "Kamloops, BC",
       "refresh_hours": 168,
-      "text_selector": ".ATS-position-header, .ATS-position-description"
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "skip_titles": "^general applications?$|^practicum students?$"
     },
     {
       "id": "vibranthealth",
@@ -13100,7 +13121,10 @@
       "found_on": "https://kerrysplace.org/working-at-kerrys-place/employment-autism-ontario/",
       "enabled": true,
       "refresh_hours": 168,
-      "home": "ON"
+      "home": "ON",
+      "places": {
+        "Peel/Dufferin": "Brampton, ON; Orangeville, ON"
+      }
     },
     {
       "id": "musculardystrophy",
@@ -13610,7 +13634,7 @@
       "enabled": true,
       "lane": "adp",
       "refresh_hours": 168,
-      "skip_titles": "transfer list"
+      "skip_titles": "transfer list|^volunteer board"
     },
     {
       "id": "dilico",

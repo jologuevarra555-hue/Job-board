@@ -29,7 +29,9 @@ def base(source) -> str:
 
 def _place(loc) -> str:
     loc = loc or {}
-    return ", ".join(x for x in (loc.get("city"), loc.get("state") or loc.get("province")) if x) or None
+    country = loc.get("addressCountry") or loc.get("country")        # named only abroad ("Kampala, Central Region, Uganda"),
+    country = None if str(country).lower() in ("canada", "ca") else country                    # so that abroad.py can tell
+    return ", ".join(str(x) for x in (loc.get("city"), loc.get("state") or loc.get("province"), country) if x) or None
 
 
 def parse_list(body: bytes, source) -> list:

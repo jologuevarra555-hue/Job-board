@@ -28,6 +28,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from ..locations import REGIONAL, resolve
 from ..urls import absolute, page_base, same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
@@ -63,7 +64,7 @@ EXTRA = re.compile(r"[\s|–—-]*(?:[–—-] ?\d+ (?:(?:full|part)[- ]time )?(
                    r"[–—-] ?(?:january|february|march|april|may|june|july|august|september|october|november|december|"
                    r"jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.? 20\d\d)[\s.]*$", re.I)
 # a second label on the same line of a document: "Status: Casual  Program: Legacy Manor  Start Date: ASAP"
-NEXT_LABEL = re.compile(r"\s+(?:program|(?:hourly )?rate|rate of pay|wages?|salary|start(?:ing)? date|status|location|department|reports to|"
+NEXT_LABEL = re.compile(r"\s+(?:program|(?:hourly |pay )?rate|rate range|rate of pay|wages?|salary|start(?:ing)? date|status|location|department|reports to|"
                         r"supervisor|hours|closing date|posting date|union|job title|position)\s*:.*$", re.I)
 
 
@@ -79,6 +80,14 @@ def tidy_title(title: str) -> str:
 def _value(text):
     """The first value of a line that holds several: "Permanent Full -Time Program: Maintenance" says "Permanent Full-Time"."""
     return re.sub(r"\b(full|part) ?- ?time\b", r"\1-time", NEXT_LABEL.sub("", text), flags=re.I) if text else text
+
+
+def _town(text: str, employer: str = ""):
+    """The place a "Location" line names, without the labels that follow it: "Location: Abbotsford Hourly Rate: $25.15". A town's
+    name that several provinces have counts when the employer works in one of them ("home": "BC" in sources.json)."""
+    text = re.sub(r"^[ \t]*((?:Work )?Location\s*:.*)$", lambda m: NEXT_LABEL.sub("", m[1]), text, flags=re.I | re.M)
+    said, code = _said(text, "Location", "Work Location"), REGIONAL.get(employer)
+    return _place(text) or (said if said and code and any(resolve("", f"{said}, {code}", "")[0].values()) else None)
 
 
 def place_in_title(title: str):
@@ -183,7 +192,7 @@ def parse_listing(html: str, url: str, source) -> list:
     return out
 
 
-def parse_document(body: bytes, row: dict, places=None) -> dict:
+def parse_document(body: bytes, row: dict, places=None, employer="") -> dict:
     text = document_text(body)
     branch = next((place for name, place in (places or {}).items() if re.search(name, text[:400], re.I)), None)
     found, _ = extract_fields(text)
@@ -192,7 +201,7 @@ def parse_document(body: bytes, row: dict, places=None) -> dict:
         found.update({k: v for k, v in extract_fields(f"Closing date: {row['closing_text']}")[0].items() if k.startswith("closing_date")})
     if not title or VAGUE.fullmatch(title):
         raise ParseError("neither the careers page nor the document names the job")
-    return {"title": title, "text": text, "location": branch or _value(_place(text)) or place_in_title(title), "department": _said(text, "Department"),
+    return {"title": title, "text": text, "location": branch or _value(_town(text, employer)) or place_in_title(title), "department": _said(text, "Department"),
             "employment_status": _value(found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status")),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text")}
@@ -220,5 +229,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if not rows:
         return RunResult("no_postings_found", "The page says there are no openings. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
-    return listed_jobs.save(source, out_root, list(rows.values()), read=lambda r: parse_document(get(r["url"]).body, r, source.get("places")),
+
+    def read(row):
+        return parse_document(get(row["url"]).body, row, source.get("places"), source["id"])
+
+    return listed_jobs.save(source, out_root, list(rows.values()), read=read,
                             listing_sha=sha, complete=not unread, limit=limit, note="".join(f" {e}." for e in unread))

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T20:06:39+00:00",
+  "generated_at": "2026-12-22T20:19:45+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 39703,
-    "matches": 26326,
-    "excluded": 13377
+    "normalized": 39845,
+    "matches": 26406,
+    "excluded": 13439
   },
   "matches": [
     {
@@ -6917,6 +6917,54 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1246",
+      "source_id": "tungasuvvingat",
+      "title": "Manager, Housing Services",
+      "company": "Tungasuvvingat Inuit",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1246",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:27+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1234",
+      "source_id": "tungasuvvingat",
+      "title": "Resolution Support Health Worker",
+      "company": "Tungasuvvingat Inuit",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1234",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:27+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.smartrecruiters.com/UniversityHealthNetwork/744000167719731",
@@ -28343,6 +28391,27 @@
       "flags": []
     },
     {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Heavy-Duty-Mechanic---Elkford_R-2026-4818",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Elkford",
+      "company": "Finning",
+      "location": "Elkford, BC, CA",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Heavy-Duty-Mechanic---Elkford_R-2026-4818",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://municipalinfonet.com/job/opportunity/municipal/488693/town-of-edson/financial-administration/alberta/municipal-accountant.html",
       "source_id": "edson",
       "title": "Municipal Accountant",
@@ -34685,6 +34754,29 @@
       "flags": []
     },
     {
+      "job_key": "https://www.nurses.ab.ca/about-crna/careers/business-data-analyst/",
+      "source_id": "crna",
+      "title": "Business Data Analyst",
+      "company": "College of Registered Nurses of Alberta",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.nurses.ab.ca/about-crna/careers/business-data-analyst/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://kerrysplace.org/career/clinical-technician-community-3627/",
       "source_id": "kerrysplace",
       "title": "Clinical Technician (Community) #3627",
@@ -37247,6 +37339,27 @@
       "flags": []
     },
     {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Regina-SK-CA/Product-and-Service-Sales-Manager_R-2026-4545",
+      "source_id": "finning",
+      "title": "Product and Service Sales Manager",
+      "company": "Finning",
+      "location": "Regina, SK, CA; Saskatoon, SK, CA",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Regina-SK-CA/Product-and-Service-Sales-Manager_R-2026-4545",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://empowersimcoe.prevueaps.ca/jobs/32101",
       "source_id": "empowersimcoe",
       "title": "Full-Time Developmental Support Worker III Barrie - Days",
@@ -38450,6 +38563,72 @@
       "first_seen": "2026-12-15T21:35:48+00:00",
       "matched_terms": [
         "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://cityofpenticton.scouterecruit.net/jobs/26100-crime-reviewer-rcmp",
+      "source_id": "penticton",
+      "title": "Crime Reviewer - RCMP",
+      "company": "City of Penticton",
+      "location": "Penticton, B.C.",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": "$41.58 - $46.23",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cityofpenticton.scouterecruit.net/jobs/26100-crime-reviewer-rcmp",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
+      "matched_terms": [
+        "crime",
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://cityofpenticton.scouterecruit.net/jobs/26099-powerline-technician",
+      "source_id": "penticton",
+      "title": "Powerline Technician",
+      "company": "City of Penticton",
+      "location": "Penticton, B.C.",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": "$63.57",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cityofpenticton.scouterecruit.net/jobs/26099-powerline-technician",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://cityofpenticton.scouterecruit.net/jobs/26104-wastewater-treatment-plant-co-op-student-temporary",
+      "source_id": "penticton",
+      "title": "Wastewater Treatment Plant Co-op Student (Temporary)",
+      "company": "City of Penticton",
+      "location": "Penticton",
+      "employment_status": "Full-time temporary",
+      "listing_section": null,
+      "salary_text": "$21.92 - $23.74",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cityofpenticton.scouterecruit.net/jobs/26104-wastewater-treatment-plant-co-op-student-temporary",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
+      "matched_terms": [
         "community"
       ],
       "match_scope": "sections",
@@ -54699,6 +54878,30 @@
       "flags": []
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1252",
+      "source_id": "tungasuvvingat",
+      "title": "Registered Early Childhood Educator (RECE) – Inuit EarlyON Program",
+      "company": "Tungasuvvingat Inuit",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1252",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:27+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://employment.conestogac.on.ca/ViewCompetition.aspx?id=7570",
       "source_id": "conestoga",
       "title": "Part-Time Early Childhood Educator (2 Vacancies)",
@@ -62852,6 +63055,28 @@
       "posting_url": "https://iaemup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CAMH/job/2316",
       "application_email": null,
       "first_seen": "2026-12-15T13:00:42+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://cityofpenticton.scouterecruit.net/jobs/26105-accounting-clerk-iii",
+      "source_id": "penticton",
+      "title": "Accounting Clerk III",
+      "company": "City of Penticton",
+      "location": "Penticton",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": "$37.38-$41.54",
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cityofpenticton.scouterecruit.net/jobs/26105-accounting-clerk-iii",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
       "matched_terms": [
         "research",
         "community"
@@ -73453,6 +73678,32 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1240",
+      "source_id": "tungasuvvingat",
+      "title": "Director, Healing and Wellness",
+      "company": "Tungasuvvingat Inuit",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/pp4g856/CANDIDATEPORTAL/jobs/1240",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:27+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/paymentscanada/CANDIDATEPORTAL/jobs/6499",
@@ -88451,6 +88702,27 @@
       "flags": []
     },
     {
+      "job_key": "https://cityofpenticton.scouterecruit.net/jobs/26103-electrical-instrumentation-technician",
+      "source_id": "penticton",
+      "title": "Electrical Instrumentation Technician",
+      "company": "City of Penticton",
+      "location": "Penticton",
+      "employment_status": "Full-time",
+      "listing_section": null,
+      "salary_text": "$46.22-$50.99",
+      "closing_date": "2027-02-28",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cityofpenticton.scouterecruit.net/jobs/26103-electrical-instrumentation-technician",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://hcpd.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5003/job/13648",
       "source_id": "jdirving",
       "title": "Senior Financial Analyst",
@@ -95112,6 +95384,1827 @@
       "flags": []
     },
     {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Nanaimo-BC/Service-Advisor_REQ-6627",
+      "source_id": "bcaa",
+      "title": "Service Advisor",
+      "company": "BCAA",
+      "location": "Nanaimo, BC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Nanaimo-BC/Service-Advisor_REQ-6627",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Langley-BC/Senior-Insurance-Advisor_REQ-6440",
+      "source_id": "bcaa",
+      "title": "Senior Insurance Advisor",
+      "company": "BCAA",
+      "location": "Langley, BC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Langley-BC/Senior-Insurance-Advisor_REQ-6440",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Senior-Software-Developer-Analyst_REQ-6626",
+      "source_id": "bcaa",
+      "title": "Senior Software Developer Analyst",
+      "company": "BCAA",
+      "location": "*Head Office",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Senior-Software-Developer-Analyst_REQ-6626",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/First-Notice-of-Loss-Adjuster_REQ-6597",
+      "source_id": "bcaa",
+      "title": "First Notice of Loss Adjuster",
+      "company": "BCAA",
+      "location": "*Head Office",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/First-Notice-of-Loss-Adjuster_REQ-6597",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Kelowna-BC/Service-Advisor_REQ-6575",
+      "source_id": "bcaa",
+      "title": "Service Advisor",
+      "company": "BCAA",
+      "location": "Kelowna, BC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Kelowna-BC/Service-Advisor_REQ-6575",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Insurance-Advisor--Travel-Innovation-Lab_REQ-6614",
+      "source_id": "bcaa",
+      "title": "Insurance Advisor",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Insurance-Advisor--Travel-Innovation-Lab_REQ-6614",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Application-and-QA-Analyst_REQ-6610",
+      "source_id": "bcaa",
+      "title": "Application and QA Analyst",
+      "company": "BCAA",
+      "location": "*Head Office",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Application-and-QA-Analyst_REQ-6610",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Vernon-BC/Senior-Insurance-Advisor_REQ-6612",
+      "source_id": "bcaa",
+      "title": "Senior Insurance Advisor",
+      "company": "BCAA",
+      "location": "Vernon, BC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Vernon-BC/Senior-Insurance-Advisor_REQ-6612",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Senior-Business-Analyst_REQ-6592",
+      "source_id": "bcaa",
+      "title": "Senior Business Analyst",
+      "company": "BCAA",
+      "location": "*Head Office",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Senior-Business-Analyst_REQ-6592",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Kelowna-BC/Automotive-Service-Manager_REQ-6589",
+      "source_id": "bcaa",
+      "title": "Automotive Service Manager",
+      "company": "BCAA",
+      "location": "Kelowna, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Kelowna-BC/Automotive-Service-Manager_REQ-6589",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Senior-Associate-Manager--Content--Contract-_REQ-6583",
+      "source_id": "bcaa",
+      "title": "Senior Associate Manager, Content (Contract)",
+      "company": "BCAA",
+      "location": "*Head Office",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Senior-Associate-Manager--Content--Contract-_REQ-6583",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Assistant-Manager--Financial-Planning---Analysis_REQ-6584",
+      "source_id": "bcaa",
+      "title": "Assistant Manager, Financial Planning & Analysis",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Assistant-Manager--Financial-Planning---Analysis_REQ-6584",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Temporary-Full-Time-Associate-Fleet-Technician_REQ-5273",
+      "source_id": "bcaa",
+      "title": "Temporary Full-Time Associate Fleet Technician",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Temporary-Full-Time-Associate-Fleet-Technician_REQ-5273",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Senior-Quality-Assurance-Automation-Engineer--Guidewire_REQ-6455",
+      "source_id": "bcaa",
+      "title": "Senior Quality Assurance Automation Engineer, Guidewire",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Senior-Quality-Assurance-Automation-Engineer--Guidewire_REQ-6455",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Claims-Adjuster--Temporary-Contract-_REQ-6563",
+      "source_id": "bcaa",
+      "title": "Claims Adjuster (Temporary Contract)",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Claims-Adjuster--Temporary-Contract-_REQ-6563",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Victoria-BC/Lead-Senior-Technician_REQ-6580-1",
+      "source_id": "bcaa",
+      "title": "Lead Senior Technician",
+      "company": "BCAA",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Victoria-BC/Lead-Senior-Technician_REQ-6580-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Road-Assist-Fleet-Technician_REQ-5224",
+      "source_id": "bcaa",
+      "title": "Regular Full-Time Road Assist Fleet Technician",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Road-Assist-Fleet-Technician_REQ-5224",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Richmond-BC/Insurance-Advisor-Senior-Insurance-Advisor_REQ-6561",
+      "source_id": "bcaa",
+      "title": "Insurance Advisor/Senior Insurance Advisor",
+      "company": "BCAA",
+      "location": "Richmond, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Richmond-BC/Insurance-Advisor-Senior-Insurance-Advisor_REQ-6561",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Temporary-Full-Time-Senior-Claims-Adjuster_REQ-6432",
+      "source_id": "bcaa",
+      "title": "Temporary Full-Time Senior Claims Adjuster",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Temporary-Full-Time-Senior-Claims-Adjuster_REQ-6432",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Corporate-Accountant-I_REQ-6560",
+      "source_id": "bcaa",
+      "title": "Corporate Accountant I",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Corporate-Accountant-I_REQ-6560",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Senior-QA-Automation-Engineer--Salesforce_REQ-6551",
+      "source_id": "bcaa",
+      "title": "Senior QA Automation Engineer, Salesforce",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Senior-QA-Automation-Engineer--Salesforce_REQ-6551",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Part-Time-Member-Services-Specialist_REQ-6541",
+      "source_id": "bcaa",
+      "title": "Part-Time Member Services Specialist (Contract)",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Part-Time-Member-Services-Specialist_REQ-6541",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Solution-Specialist-II--Infrastructure_REQ-5991",
+      "source_id": "bcaa",
+      "title": "Solution Specialist II, Infrastructure",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Solution-Specialist-II--Infrastructure_REQ-5991",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Product-Manager--Strategic-Ventures_REQ-6523",
+      "source_id": "bcaa",
+      "title": "Product Manager, Strategic Ventures",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Product-Manager--Strategic-Ventures_REQ-6523",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/IS-Security-Architect_REQ-6309",
+      "source_id": "bcaa",
+      "title": "IS Security Architect",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/IS-Security-Architect_REQ-6309",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Service-Advisor--Insurance---Contact-Centre_REQ-6478",
+      "source_id": "bcaa",
+      "title": "Service Advisor (Insurance), Contact Centre",
+      "company": "BCAA",
+      "location": "Burnaby, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Service-Advisor--Insurance---Contact-Centre_REQ-6478",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:16:22+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Conseiller-en-architecture-de-solutions-Salesforce_CAA101238",
+      "source_id": "caaquebec",
+      "title": "Conseiller(ère) en architecture de solutions Salesforce",
+      "company": "CAA-Québec",
+      "location": "Montréal; Québec",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Conseiller-en-architecture-de-solutions-Salesforce_CAA101238",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:13:10+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Reprsentant-e--en-assurance-voyage--Certifi-e--AMF--Titre-de-l-offre-d-emploi-Reprsentant-e--en-assurance-voyage--Certifi-e--AMF-_CAA101315-1",
+      "source_id": "caaquebec",
+      "title": "Représentant(e) en assurance voyage (Certifié(e) AMF)",
+      "company": "CAA-Québec",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Reprsentant-e--en-assurance-voyage--Certifi-e--AMF--Titre-de-l-offre-d-emploi-Reprsentant-e--en-assurance-voyage--Certifi-e--AMF-_CAA101315-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:13:10+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Acheteur-euse---temporaire-douze--12--mois-_CAA101311",
+      "source_id": "caaquebec",
+      "title": "Acheteur(euse) - Temporaire (12 mois)",
+      "company": "CAA-Québec",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Acheteur-euse---temporaire-douze--12--mois-_CAA101311",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:13:10+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Laval/Conseiller-re--en-voyage_CAA101116",
+      "source_id": "caaquebec",
+      "title": "Conseiller(ère) en voyages",
+      "company": "CAA-Québec",
+      "location": "Laval",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Laval/Conseiller-re--en-voyage_CAA101116",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:13:10+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Conseiller-en-approvisionnement-corporatif_CAA101275",
+      "source_id": "caaquebec",
+      "title": "Conseiller(ère) en approvisionnement corporatif",
+      "company": "CAA-Québec",
+      "location": "Montréal",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Conseiller-en-approvisionnement-corporatif_CAA101275",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:13:10+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Terrebonne/Conseiller--re--en-voyages_CAA101179",
+      "source_id": "caaquebec",
+      "title": "Conseiller(ère) en voyages",
+      "company": "CAA-Québec",
+      "location": "Terrebonne",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Terrebonne/Conseiller--re--en-voyages_CAA101179",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:13:10+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2510",
+      "source_id": "sciencenorth",
+      "title": "STEM Engagement Specialist - Thunder Bay",
+      "company": "Science North",
+      "location": "Thunder Bay, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2510",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2489",
+      "source_id": "sciencenorth",
+      "title": "STEM Communicator - Outreach Sudbury",
+      "company": "Science North",
+      "location": "Greater Sudbury, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2489",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2477",
+      "source_id": "sciencenorth",
+      "title": "STEM Manager – Thunder Bay Community Engagement",
+      "company": "Science North",
+      "location": "Thunder Bay, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2477",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2458",
+      "source_id": "sciencenorth",
+      "title": "Business Development Associate, International Sales",
+      "company": "Science North",
+      "location": "Greater Sudbury, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2458",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2436",
+      "source_id": "sciencenorth",
+      "title": "Marketing Specialist",
+      "company": "Science North",
+      "location": "Greater Sudbury, ON; Thunder Bay, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2436",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2425",
+      "source_id": "sciencenorth",
+      "title": "Director of Development",
+      "company": "Science North",
+      "location": "Greater Sudbury, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2425",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2387",
+      "source_id": "sciencenorth",
+      "title": "Indigenous Youth Programs Intern",
+      "company": "Science North",
+      "location": "Greater Sudbury, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2387",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:11:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Heavy-Duty-Journeyperson-Mechanic_R-2026-4738-1",
+      "source_id": "finning",
+      "title": "Heavy Duty Journeyperson Mechanic",
+      "company": "Finning",
+      "location": "Edmonton, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Heavy-Duty-Journeyperson-Mechanic_R-2026-4738-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Embedded-Site-Reliability-Engineer_R-2026-3064",
+      "source_id": "finning",
+      "title": "Senior Reliability Engineer",
+      "company": "Finning",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Embedded-Site-Reliability-Engineer_R-2026-3064",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Mining-Maintenance-Manager_R-2026-4814",
+      "source_id": "finning",
+      "title": "Mining Maintenance Manager",
+      "company": "Finning",
+      "location": "Fort McMurray, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Mining-Maintenance-Manager_R-2026-4814",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Director--Site-Performance_R-2026-4795",
+      "source_id": "finning",
+      "title": "Director, Site Performance",
+      "company": "Finning",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Director--Site-Performance_R-2026-4795",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Artemis-BW-Mine/Heavy-Duty-Mechanic---Artemis_R-2026-3301",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Artemis",
+      "company": "Finning",
+      "location": "Artemis B.W Mine",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Artemis-BW-Mine/Heavy-Duty-Mechanic---Artemis_R-2026-3301",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Parts-Journeyperson---Elkford_R-2026-4809-1",
+      "source_id": "finning",
+      "title": "Parts Journeyperson - Elkford",
+      "company": "Finning",
+      "location": "Elkford, BC, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Parts-Journeyperson---Elkford_R-2026-4809-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Prince-George-BC-CA/Heavy-Duty-Mechanic---Integrated-Mining-Team-BC_R-2026-4798-1",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Integrated Mining Team BC",
+      "company": "Finning",
+      "location": "Prince George, BC, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Prince-George-BC-CA/Heavy-Duty-Mechanic---Integrated-Mining-Team-BC_R-2026-4798-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Iskut-BC-CA/Heavy-Duty-Mechanic---Golden-Triangle_R-2026-4764-1",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Golden Triangle",
+      "company": "Finning",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Iskut-BC-CA/Heavy-Duty-Mechanic---Golden-Triangle_R-2026-4764-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Heavy-Duty-Mechanic---Alberta-Mobile_R-2026-4758",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Alberta Mobile",
+      "company": "Finning",
+      "location": "Edmonton, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Heavy-Duty-Mechanic---Alberta-Mobile_R-2026-4758",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Heavy-Duty-Mechanic---Elkford_R-2026-3436",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Elkford",
+      "company": "Finning",
+      "location": "Elkford, BC, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Heavy-Duty-Mechanic---Elkford_R-2026-3436",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Heavy-Duty-Mechanic---Field_R-2026-4381",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Field",
+      "company": "Finning",
+      "location": "Edmonton, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Heavy-Duty-Mechanic---Field_R-2026-4381",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Heavy-Duty-Mechanic---Field---Mildred-Lake_R-2026-4013",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Field - Mildred Lake",
+      "company": "Finning",
+      "location": "Fort McMurray, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McMurray-AB-CA/Heavy-Duty-Mechanic---Field---Mildred-Lake_R-2026-4013",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McKay-AB-CA/Heavy-Duty-Mechanic---Fort-McKay_R-2026-3712",
+      "source_id": "finning",
+      "title": "Heavy Duty Mechanic - Fort McKay",
+      "company": "Finning",
+      "location": "Fort McKay, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McKay-AB-CA/Heavy-Duty-Mechanic---Fort-McKay_R-2026-3712",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Gas-Compression-Field-Technician_R-2026-3384",
+      "source_id": "finning",
+      "title": "Gas Compression Field Technician",
+      "company": "Finning",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Gas-Compression-Field-Technician_R-2026-3384",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Lethbridge-AB-CA/Equipment-Sales-Representative---General-Line_R-2026-760",
+      "source_id": "finning",
+      "title": "Equipment Sales Representative - General Line",
+      "company": "Finning",
+      "location": "Lethbridge, AB, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://finning.wd3.myworkdayjobs.com/External/job/Lethbridge-AB-CA/Equipment-Sales-Representative---General-Line_R-2026-760",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:10:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/gestionnaire-de-projets",
+      "source_id": "eeq",
+      "title": "Gestionnaire de projets / Analyste d’affaires",
+      "company": "Éco Entreprises Québec",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.eeq.ca/carrieres/gestionnaire-de-projets",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/architecte-solutions-entreprise",
+      "source_id": "eeq",
+      "title": "Architecte de solutions et d'entreprise",
+      "company": "Éco Entreprises Québec",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.eeq.ca/carrieres/architecte-solutions-entreprise",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:08:00+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://oceansupercluster.ca/director-of-finance/",
+      "source_id": "oceansupercluster",
+      "title": "Director of Finance",
+      "company": "Canada's Ocean Supercluster",
+      "location": "St. John's, NL",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://oceansupercluster.ca/director-of-finance/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ccmm.ca/fr/a-propos/carrieres/#chef-ou-cheffe-productivite-augmentee",
+      "source_id": "ccmm",
+      "title": "Chef ou cheffe, Productivité augmentée",
+      "company": "Chambre de commerce du Montréal métropolitain",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ccmm.ca/fr/a-propos/carrieres/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ccmm.ca/fr/a-propos/carrieres/#conseiller-ou-conseillere-grandes-entreprises-et-partenariats",
+      "source_id": "ccmm",
+      "title": "Conseiller ou conseillère, Grandes entreprises et Partenariats",
+      "company": "Chambre de commerce du Montréal métropolitain",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ccmm.ca/fr/a-propos/carrieres/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ccmm.ca/fr/a-propos/carrieres/#directeur-ou-directrice-marches-internationaux",
+      "source_id": "ccmm",
+      "title": "Directeur ou directrice, Marchés internationaux",
+      "company": "Chambre de commerce du Montréal métropolitain",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ccmm.ca/fr/a-propos/carrieres/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ccmm.ca/fr/a-propos/carrieres/#directeur-ou-directrice-programmes-de-francisation",
+      "source_id": "ccmm",
+      "title": "Directeur ou directrice, Programmes de francisation",
+      "company": "Chambre de commerce du Montréal métropolitain",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ccmm.ca/fr/a-propos/carrieres/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ccmm.ca/fr/a-propos/carrieres/#vice-president-ou-vice-presidente-croissance-et-experience-client",
+      "source_id": "ccmm",
+      "title": "Vice-président ou vice-présidente, Croissance et expérience client",
+      "company": "Chambre de commerce du Montréal métropolitain",
+      "location": "Montréal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ccmm.ca/fr/a-propos/carrieres/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.actra.ca/wp-content/uploads/2026/11/2026-20-Payables-Coordinator-Website.pdf",
+      "source_id": "actra",
+      "title": "Payables Coordinator",
+      "company": "ACTRA",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "• Current Salary is $71,253 per year.",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.actra.ca/wp-content/uploads/2026/11/2026-20-Payables-Coordinator-Website.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:55+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://vinelandresearch.com/career/grounds-crew-member-summer-2027/",
+      "source_id": "vineland",
+      "title": "Grounds Crew Member (Summer 2027)",
+      "company": "Vineland Research and Innovation Centre",
+      "location": "Lincoln, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://vinelandresearch.com/career/grounds-crew-member-summer-2027/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:52+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://vinelandresearch.com/career/farm-crew-member-summer-2027/",
+      "source_id": "vineland",
+      "title": "Farm Crew Member (Summer 2027)",
+      "company": "Vineland Research and Innovation Centre",
+      "location": "Lincoln, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://vinelandresearch.com/career/farm-crew-member-summer-2027/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:52+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://vinelandresearch.com/career/senior-research-technician-agricultural-technology/",
+      "source_id": "vineland",
+      "title": "Senior Research Technician – Agricultural Technology",
+      "company": "Vineland Research and Innovation Centre",
+      "location": "Lincoln, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://vinelandresearch.com/career/senior-research-technician-agricultural-technology/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:52+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://vinelandresearch.com/career/procurement-coordinator/",
+      "source_id": "vineland",
+      "title": "Procurement Coordinator",
+      "company": "Vineland Research and Innovation Centre",
+      "location": "Lincoln, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://vinelandresearch.com/career/procurement-coordinator/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:52+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://vinelandresearch.com/career/controller/",
+      "source_id": "vineland",
+      "title": "Controller",
+      "company": "Vineland Research and Innovation Centre",
+      "location": "Lincoln, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://vinelandresearch.com/career/controller/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:52+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://vinelandresearch.com/career/manager-building-operations/",
+      "source_id": "vineland",
+      "title": "Manager, Building Operations",
+      "company": "Vineland Research and Innovation Centre",
+      "location": "Lincoln, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://vinelandresearch.com/career/manager-building-operations/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:52+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.cca-acc.com/cca_careers/marketing-manager/",
+      "source_id": "ccaconstruction",
+      "title": "Marketing Manager",
+      "company": "Canadian Construction Association",
+      "location": "Ottawa, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.cca-acc.com/cca_careers/marketing-manager/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.cca-acc.com/cca_careers/manager-events-and-meetings/",
+      "source_id": "ccaconstruction",
+      "title": "Manager, Events and Meetings",
+      "company": "Canadian Construction Association",
+      "location": "Ottawa, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.cca-acc.com/cca_careers/manager-events-and-meetings/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.cca-acc.com/cca_careers/public-and-government-affairs-advisor/",
+      "source_id": "ccaconstruction",
+      "title": "Public and Government Affairs Advisor",
+      "company": "Canadian Construction Association",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.cca-acc.com/cca_careers/public-and-government-affairs-advisor/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ibc.ca/about/working-at-ibc/supervisor-technical-affairs-and-insurance-information-centre",
+      "source_id": "ibc",
+      "title": "Responsable, Affaires techniques et Centre d’information sur les assurances",
+      "company": "Insurance Bureau of Canada",
+      "location": "Montreal, Quebec / Hybrid",
+      "employment_status": "Full-time, permanent",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ibc.ca/about/working-at-ibc/supervisor-technical-affairs-and-insurance-information-centre",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://cba.ca/article/deputy-general-counsel-and-vice-president",
+      "source_id": "cbabankers",
+      "title": "Deputy General Counsel & Vice President",
+      "company": "Canadian Bankers Association",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://cba.ca/article/deputy-general-counsel-and-vice-president",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://cba.ca/article/advisor-federal-government-relations",
+      "source_id": "cbabankers",
+      "title": "Advisor, Federal Government Relations",
+      "company": "Canadian Bankers Association",
+      "location": "Ottawa",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://cba.ca/article/advisor-federal-government-relations",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.productcare.org/careers/program-manager/",
+      "source_id": "productcare",
+      "title": "Program Manager",
+      "company": "Product Care Recycling",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.productcare.org/careers/program-manager/",
+      "application_email": null,
+      "first_seen": "2026-12-22T20:07:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/socan/CANDIDATEPORTAL/jobs/4217",
       "source_id": "socan",
       "title": "Quality Assurance Analyst",
@@ -99243,53 +101336,6 @@
       ]
     },
     {
-      "job_key": "https://secure.collage.co/jobs/interiorcommunityservices/58763",
-      "source_id": "interiorcommunity",
-      "title": "General Applications",
-      "company": "Interior Community Services",
-      "location": "Kamloops, BC",
-      "employment_status": "Various (Full-Time, Part-Time, Casual)",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://secure.collage.co/jobs/interiorcommunityservices/58763",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:55:06+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://secure.collage.co/jobs/interiorcommunityservices/58032",
-      "source_id": "interiorcommunity",
-      "title": "Practicum Students",
-      "company": "Interior Community Services",
-      "location": "Kamloops, BC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://secure.collage.co/jobs/interiorcommunityservices/58032",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:55:06+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://secure.collage.co/jobs/interiorcommunityservices/66549",
       "source_id": "interiorcommunity",
       "title": "Child and Youth Care Worker - (2026-125)",
@@ -99431,29 +101477,6 @@
       ]
     },
     {
-      "job_key": "https://wusc.bamboohr.com/careers/420",
-      "source_id": "wusc",
-      "title": "Refugee-Led Organisation (RLO) Opportunity Fund",
-      "company": "World University Service of Canada (WUSC)",
-      "location": "Juba, South Sudan",
-      "employment_status": "Consultancy",
-      "listing_section": "South Sudan",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://wusc.bamboohr.com/careers/420",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:55:01+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://wusc.bamboohr.com/careers/437",
       "source_id": "wusc",
       "title": "Senior Innovative Finance Advisor",
@@ -99470,30 +101493,6 @@
       "first_seen": "2026-12-22T19:55:01+00:00",
       "matched_terms": [
         "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://wusc.bamboohr.com/careers/440",
-      "source_id": "wusc",
-      "title": "Senior Program Officer, RLO Opportunity Fund (DREEM)",
-      "company": "World University Service of Canada (WUSC)",
-      "location": "Kampala, Central Region",
-      "employment_status": "Full-time",
-      "listing_section": "Uganda",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://wusc.bamboohr.com/careers/440",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:55:01+00:00",
-      "matched_terms": [
-        "policy",
-        "community"
       ],
       "match_scope": "sections",
       "flags": [
@@ -101476,29 +103475,6 @@
         "community"
       ],
       "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://surreyhospitalsfoundation.applytojob.com/apply/n6gRrN8XBf/Volunteer-Opportunities",
-      "source_id": "surreyhospitalsfdn",
-      "title": "Volunteer Opportunities",
-      "company": "Surrey Hospitals Foundation",
-      "location": "Surrey, BC",
-      "employment_status": "Volunteer",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://surreyhospitalsfoundation.applytojob.com/apply/n6gRrN8XBf/Volunteer-Opportunities",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:54:40+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
       "flags": [
         "closing_date_unknown"
       ]
@@ -227945,31 +229921,6 @@
       ]
     },
     {
-      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6875ea1c-2588-4b42-9700-0a2da6e4f7b7&ccId=19000101_000001&jobId=HRB:54021:15605241&lang=en_CA",
-      "source_id": "familyconnexions",
-      "title": "Bargaining Unit Transfer List",
-      "company": "Simcoe Muskoka Family Connexions",
-      "location": null,
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6875ea1c-2588-4b42-9700-0a2da6e4f7b7&ccId=19000101_000001&jobId=HRB:54021:15605241&lang=en_CA",
-      "application_email": null,
-      "first_seen": "2026-12-22T14:39:16+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "location_unknown",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cde5c983-fb41-4db1-904a-85f406d7a6a3&ccId=19000101_000001&jobId=9201125691553_16&lang=en_CA",
       "source_id": "yorkcas",
       "title": "#1252 Human Resources Business Partner - Full Time",
@@ -229097,29 +231048,6 @@
         "community"
       ],
       "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://pembina.applytojob.com/apply/DHAAquKk4n/General-Applicant-Pool",
-      "source_id": "pembinainstitute",
-      "title": "General Applicant Pool",
-      "company": "Pembina Institute",
-      "location": "Vancouver, Edmonton, Calgary, Ottawa, Toronto, AB",
-      "employment_status": "Internship To Full Time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://pembina.applytojob.com/apply/DHAAquKk4n/General-Applicant-Pool",
-      "application_email": null,
-      "first_seen": "2026-12-22T14:38:40+00:00",
-      "matched_terms": [
-        "research"
-      ],
-      "match_scope": "full_text",
       "flags": [
         "closing_date_unknown"
       ]
@@ -465675,30 +467603,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://jobs.dayforcehcm.com/en-US/cssalberta/CANDIDATEPORTAL/jobs/7825",
-      "application_email": null,
-      "first_seen": "2026-12-22T08:17:03+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/cssalberta/CANDIDATEPORTAL/jobs/7588",
-      "source_id": "cssalberta",
-      "title": "Community Disability Outreach Worker (Casual) Req# 379",
-      "company": "Catholic Social Services",
-      "location": "Red Deer, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.dayforcehcm.com/en-US/cssalberta/CANDIDATEPORTAL/jobs/7588",
       "application_email": null,
       "first_seen": "2026-12-22T08:17:03+00:00",
       "matched_terms": [
@@ -711834,6 +713738,110 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Kamloops-BC-CA/Heavy-Duty-Mechanic---Warranty-Tech---Kamloops-Mining_R-2026-4875",
+      "title": "Heavy Duty Mechanic - Warranty Tech - Kamloops Mining",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Dawson-Creek-BC-CA/Resident-Heavy-Duty-Mechanic---Dawson-Creek_R-2026-4837",
+      "title": "Resident Heavy Duty Mechanic - Dawson Creek",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Artemis-BW-Mine/Parts-Journeyperson---Artemis-Blackwater-Mine_R-2026-4774-1",
+      "title": "Parts Journeyperson - Artemis Blackwater Mine",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Tumbler-Ridge-BC-CA/Parts-Journeyperson---Tumbler-Ridge_R-2026-4576",
+      "title": "Parts Journeyperson - Tumbler Ridge",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CA/Account-Manager---Rentals_R-2026-4788",
+      "title": "Account Manager - Rentals",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Surrey-BC-CA/J-Technician-HET-Power-Generation_R-2026-4163-1",
+      "title": "J/Field Service Heavy Duty Mechanic - Industrial & Marine Engines",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Fort-McKay-AB-CA/Technical-Service-Representative_R-2026-877",
+      "title": "Electrical Inspector - Drills and Shovels",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Red-Deer-AB-CA/Technical-Service-Representative---797-Remanufacturing_R-2026-4331",
+      "title": "Technical Service Representative - 797",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Tisdale-SK-CA/Journeyperson-Parts_R-2026-4133",
+      "title": "Journeyperson Parts",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Red-Deer-AB-CA/Operations-Supervisor---797-Remanufacturing_R-2026-4323",
+      "title": "Operations Supervisor - 797 Remanufacturing",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Elkford-BC-CA/Service-Planner_R-2026-4260",
+      "title": "Service Planner",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Red-Deer-AB-CA/Manufacturing-Support-Roles-Available_R-2026-4685",
+      "title": "Manufacturing Support Roles Available",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://finning.wd3.myworkdayjobs.com/External/job/Williams-Lake-BC-CA/Journeyperson-Field-Mechanic_R-2026-4793",
+      "title": "Heavy Duty Mechanic Field - Williams Lake",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://bcferries-iacdzv.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/10379",
       "title": "Assistant Engineer/Engine Room Assistant",
       "reasons": [
@@ -723675,22 +725683,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=e1335714-67fa-402a-b9ae-19448570ce15&ccId=19000101_000001&jobId=9205650885523_1&lang=en_CA",
-      "title": "Team Lead - ILS",
-      "reasons": [
-        "no longer listed on the source page"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=e1335714-67fa-402a-b9ae-19448570ce15&ccId=19000101_000001&jobId=9205465459374_1&lang=en_CA",
-      "title": "Independent Lifestyles - Team Lead - 15 hours/week",
-      "reasons": [
-        "no longer listed on the source page"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=b0fc7d66-3ef3-40c0-b69c-859e24fcf069&ccId=19000101_000001&jobId=9201276788882_3&lang=en_CA",
       "title": "Field Service Technician",
       "reasons": [
@@ -724425,14 +726417,6 @@
         "closed: closing date 2026-12-18 has passed"
       ],
       "closing_status": "expired"
-    },
-    {
-      "job_key": "https://easyapply.co/job/general-applications-4",
-      "title": "General Applications",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
     },
     {
       "job_key": "https://hopemission.com/jobs/multiple-openings-summer-camp-camp-hope-2/",
@@ -726083,6 +728067,246 @@
       "closing_status": "expired"
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2568",
+      "title": "Science Camp Supervisor Arnprior/Midland/North Bay/Pembroke/Sault Ste. Marie/Sudbury",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2564",
+      "title": "Science Camp Programming Lead Arnprior/Midland/North Bay/Pembroke/Sault Ste. Marie/Sudbury",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2558",
+      "title": "Science Camp Counsellor Arnprior/Midland/North Bay/Pembroke/Sault Ste. Marie/Sudbury",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2552",
+      "title": "Science Camp Supervisor Thunder Bay",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2548",
+      "title": "Science Camp Programming Lead Thunder Bay",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2544",
+      "title": "Science Camp Counsellor Thunder Bay",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2538",
+      "title": "Science Camp Supervisor Kenora",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2534",
+      "title": "Science Camp Programming Lead Kenora",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2523",
+      "title": "Science Camp Counsellor Kenora",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2519",
+      "title": "Accounting Team Lead",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2508",
+      "title": "Elements Sales Clerk",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2453",
+      "title": "Accountant - Revenue & Receivables",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2451",
+      "title": "STEM Communicator - Education",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2443",
+      "title": "Dynamic Earth Science Demonstrator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2410",
+      "title": "HR Operations and Employee Experience Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/sciencenorth/CANDIDATEPORTAL/jobs/2092",
+      "title": "Traveling Science Presenter - Thunder Bay",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.nurses.ab.ca/about-crna/careers/chief-executive-officer-registrar/",
+      "title": "Chief Executive Officer & Registrar",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.barreau.qc.ca/fr/carrieres/administrateur-systemes/",
+      "title": "Administrateur ou administratrice de systèmes",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.barreau.qc.ca/fr/carrieres/technicien-juridique-activites-reglementaires-specialisees/",
+      "title": "Technicien ou technicienne juridique aux activités réglementaires spécialisées",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.barreau.qc.ca/fr/carrieres/technicien-ressources-humaines/",
+      "title": "Technicien ou technicienne en ressources humaines",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.barreau.qc.ca/fr/carrieres/agent-activites-formation/",
+      "title": "Agent ou agente aux activités de formation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.barreau.qc.ca/fr/carrieres/inspecteur-niveau-1/",
+      "title": "Inspecteur ou inspectrice niveau 1",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.barreau.qc.ca/fr/carrieres/surveillant-examens-consultation/",
+      "title": "Surveillant ou surveillante d’examens ou consultation d’examens",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.scaleai.ca/about-us/careers/accountant-event-financial-management/",
+      "title": "Accountant – Event Financial Management",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://cme-mec.ca/careers/#operational-excellence-lean-facilitator",
+      "title": "Operational Excellence/Lean Facilitator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://cme-mec.ca/careers/#digital-marketing-and-automation-coordinator",
+      "title": "Digital Marketing and Automation Coordinator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://cme-mec.ca/careers/#events-training-partnerships-coordinator",
+      "title": "Events, Training & Partnerships, Coordinator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.ccmm.ca/fr/a-propos/carrieres/#mentor-ou-mentore-de-francais",
+      "title": "Mentor ou mentore de français",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.actra.ca/wp-content/uploads/2026/11/2026-19-Senior-Financial-Coordinator-Payroll-Administrator-Website.pdf",
+      "title": "Senior Financial Coordinator & Payroll Administrator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.snolab.ca/wp-content/uploads/2026/05/Job-Posting-Cleaner-Maintainer.pdf",
+      "title": "Cleaner Maintainer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://easyapply.co/job/gateway-house-24-hour-client-youth-support-worker-7",
       "title": "Gateway House - 24 Hour Client/Youth Support Worker",
       "reasons": [
@@ -726269,6 +728493,118 @@
     {
       "job_key": "https://medaviehs.wd10.myworkdayjobs.com/Medavie_External/job/Health-Professionals---MHS--Extra-Mural-Program-New-Brunswick_R-241670-1",
       "title": "Health Professionals - MHS- Extra Mural Program New Brunswick",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Laval/Commis--l-accueil---immatriculation_CAA101270",
+      "title": "Commis à l'accueil - immatriculation (disponibilité de jour, minimum 25h/semaine )",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Brossard/Directeur-trice--des-centres-voyages---Couronne-Sud_CAA101102",
+      "title": "Directeur(trice) des centres Voyages – Couronne Sud",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Saint-Agathe-des-Monts/Superviseur-e----immatriculation_CAA101313-1",
+      "title": "Superviseur(e) - Centre d'immatriculation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral-Lachine/Superviseur-e----Assistance-routire-de-Lachine_CAA101297",
+      "title": "Superviseur(e) - Assistance routière de Lachine",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral-Lachine/Chauffeur-euse--de-remorqueuse--classe-5-_CAA101309",
+      "title": "Chauffeur(euse) de remorqueuse (classe 5)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Gatineau/Chauffeur-euse--de-remorqueuse--Classe-5-_CAA101308-1",
+      "title": "Chauffeur(euse) de remorqueuse (Classe 5)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Qubec/Conseiller-re--en-voyages_CAA101121",
+      "title": "Conseiller(ère) en voyages",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Saguenay/Conseiller-re--en-voyages_CAA101191",
+      "title": "Conseiller(ère) en voyages",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Qubec/Conseiller-re--en-voyages--Ste-Foy_CAA101291",
+      "title": "Conseiller(ère) en voyages",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Sherbrooke/Conseiller-re--aux-ventes--35h-_CAA101312",
+      "title": "Conseiller(ère) aux ventes (35h)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Brossard/Conseiller-re--en-voyages_CAA101300",
+      "title": "Conseiller(ère) en voyages",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Lvis/Conseiller-re--en-voyages_CAA101010-1",
+      "title": "Conseiller(ère) en voyages",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Brossard/Conseiller-re--aux-ventes--28h---centre-Voyages_CAA101299",
+      "title": "Conseiller(ère) aux ventes (28h minimum)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Pointe-Claire/Conseiller-re--en-voyages_CAA101086",
+      "title": "Conseiller(ère) en voyages",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -726947,14 +729283,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://communitylivinghamilton.applytojob.com/apply/0rAPlRZepc/Board-Of-Directors-Volunteer",
-      "title": "Board of Directors – Volunteer",
-      "reasons": [
-        "closed: closing date 2026-03-29 has passed"
-      ],
-      "closing_status": "expired"
-    },
-    {
       "job_key": "https://ymywha.com/wp-content/uploads/2024/10/swim-instructor-job-post.pdf",
       "title": "Swim Instructor",
       "reasons": [
@@ -727372,22 +729700,6 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://wusc.bamboohr.com/careers/401",
-      "title": "DREEM Youth RDP Inclusion Advisors/ Youth Expert Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://wusc.bamboohr.com/careers/429",
-      "title": "Consultant(s) - To Review, Develop and Update Existing TVET curricula to strengthen  Gender Responsiveness, Environmental sustainability and Labour-Market relevance in the Hospitality and Tourism and Agriculture sector. .",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "open_until_date"
     },
     {
       "job_key": "https://secure.collage.co/jobs/interiorcommunityservices/66964",
@@ -729083,14 +731395,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://www.rdck.ca/wp-content/uploads/2025/01/HR-2025-12-19_FIRE_Regional-Fire-Services-Trainer-JP.pdf",
-      "title": "Regional Fire Service Trainers",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://www.prrd.bc.ca/media/ov1jpf5b/casual-admin-receptionist-clerk-jp.pdf",
       "title": "Casual Admin Receptionist Clerk",
       "reasons": [
@@ -730237,6 +732541,102 @@
         "closed: closing date 2026-11-17 has passed"
       ],
       "closing_status": "expired"
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Senior-Accountant--Contract-_REQ-6630",
+      "title": "Senior Accountant (Contract)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Workforce-Operations-Scheduler_REQ-6628",
+      "title": "Workforce Operations Scheduler",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Support-Specialist---Service-Desk-Intern_REQ-6629",
+      "title": "Support Specialist – Service Desk Intern",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Talent-Acquisition-Specialist_REQ-6604",
+      "title": "Talent Acquisition Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Burnaby-BC/Evo-Fleet-Technician_REQ-6616",
+      "title": "Evo Fleet Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bcaa.wd3.myworkdayjobs.com/bcaacareers/job/Head-Office/Product-Marketing-Coordinator_REQ-6599",
+      "title": "Product Marketing Coordinator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/agent-service-producteurs",
+      "title": "Agent ou agente, service aux producteurs",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/avocat-affaires-commerciales",
+      "title": "Avocat ou avocate, affaires commerciales",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/agente-demarchage-service-aux-producteurs",
+      "title": "Agent ou agente de démarchage, service aux producteurs",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/chef-operations-commercialisation",
+      "title": "Chef, opérations de commercialisation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/coordonateur-comptes",
+      "title": "Coordonnateur ou coordonnatrice, comptes à recevoir",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.eeq.ca/carrieres/conseillere-conformite-verification",
+      "title": "Conseiller ou conseillère, conformité et vérification",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
     }
   ]
 }

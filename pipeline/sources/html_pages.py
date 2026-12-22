@@ -24,6 +24,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..left_out import left_out
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
 
 MAX_JOBS = 500          # more rows than that means the page changed: stop rather than download hundreds of pages
@@ -85,6 +86,7 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
     if len(rows) > MAX_JOBS:
         return RunResult("parse_failed", f"The careers page lists {len(rows)} jobs, more than {MAX_JOBS}: the layout "
                                          f"may have changed. {kept_msg}")
+    rows = [r for r in rows if not left_out(source, r.get("title"))]          # "skip_titles" in sources.json
     before = existing.get("listing_count") or 0
     trusted = not (before >= 10 and len(rows) < before / 2)
     now = utcnow()
@@ -148,7 +150,7 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
     # 3. jobs we knew that are not on this run's listing
     kept = []
     for url, prior in old.items():
-        if url in records:
+        if url in records or left_out(source, prior.get("title")):
             continue
         prior = dict(prior)
         if trusted and not limit and url not in listed:

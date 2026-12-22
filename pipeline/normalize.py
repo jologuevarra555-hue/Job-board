@@ -9,6 +9,7 @@ Safety rules:
  * jobs.json is rewritten only when its contents actually change. It holds no posting texts (storage.read_jobs adds them).
  * This board is for jobs in Canada: a job whose every place is clearly abroad (abroad.py) is left out of jobs.json. Its raw
    record stays, and the run says how many were left out and whose they are.
+ * A posting its employer's "skip_titles" leaves out (left_out.py) is not in jobs.json either, whichever reader saved it.
  * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
 import hashlib
 from dataclasses import dataclass, field
@@ -18,6 +19,7 @@ from pathlib import Path
 from .abroad import abroad
 from .extract import check_fields, extract_fields
 from .fetch import utcnow
+from .left_out import left_out
 from .storage import PostingTexts, read_json, with_texts, without_texts, write_json_atomic
 from .validate import validate_job
 
@@ -128,6 +130,8 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
             continue
         built = []
         for p in raw.get("postings", []):
+            if isinstance(p, dict) and left_out(src, p.get("title")):
+                continue
             try:
                 job = build_job(p, src, raw)
                 errors = validate_job(job)

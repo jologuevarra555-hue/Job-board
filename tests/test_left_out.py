@@ -1,0 +1,104 @@
+"""Postings an employer's "skip_titles" leaves out, its own words for a place ("places"), and jobs abroad."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from pipeline import locations
+from pipeline.abroad import abroad
+from pipeline.left_out import left_out
+from pipeline.normalize import normalize_all
+from pipeline.sources import bamboohr, listed_jobs, pdf_list
+
+
+def posting(n, title):
+    url = f"https://jobs.example.ca/{n}"
+    return {"canonical_url": url, "posting_url": url, "listing_url": "https://jobs.example.ca", "source_job_id": str(n),
+            "title": title, "listed_now": True, "first_seen": "2026-12-22T08:00:00+00:00",
+            "last_seen": "2026-12-22T12:00:00+00:00", "document_text": "Text of the job.",
+            "structured": {"location": "Red Deer, AB"}}
+
+
+class LeftOut(unittest.TestCase):
+    SOURCE = {"id": "example", "company": "Example", "url": "https://jobs.example.ca", "adapter": "dayforce",
+              "skip_titles": "outreach worker|^general applications?$"}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.data = Path(self.tmp.name)
+        self.file = self.data / "raw" / "example" / "postings.json"
+        self.file.parent.mkdir(parents=True)
+        self.file.write_text(json.dumps({"source_id": "example", "retrieved_at": "2026-12-22T12:00:00+00:00", "listing_count": 3,
+                                         "postings": [posting(1, "Outreach Worker (Casual)"), posting(2, "Cook"),
+                                                      posting(3, "General Applications")]}), encoding="utf-8")
+
+    def test_the_pattern(self):
+        self.assertTrue(left_out(self.SOURCE, "OUTREACH WORKER"))
+        self.assertFalse(left_out(self.SOURCE, "Cook"))
+        self.assertFalse(left_out(self.SOURCE, None))
+        self.assertFalse(left_out({"id": "x"}, "Outreach Worker"))
+
+    def test_a_copy_saved_before_the_pattern_was_added_is_off_the_board_at_once(self):
+        normalize_all(self.data, [self.SOURCE])
+        jobs = json.loads((self.data / "normalized" / "jobs.json").read_text(encoding="utf-8"))["jobs"]
+        self.assertEqual([j["title"] for j in jobs], ["Cook"])
+
+    def test_the_next_read_does_not_keep_its_text(self):
+        rows = [{"url": "https://jobs.example.ca/2", "job_id": "2", "title": "Cook", "text": "Text of the job."},
+                {"url": "https://jobs.example.ca/1", "job_id": "1", "title": "Outreach Worker (Casual)", "text": "About one person."}]
+        self.assertEqual(listed_jobs.save(self.SOURCE, self.data, rows).status, "ok")
+        saved = json.loads(self.file.read_text(encoding="utf-8"))
+        self.assertEqual([p["title"] for p in saved["postings"]], ["Cook"])
+        self.assertEqual(saved["listing_count"], 1)
+
+
+class Places(unittest.TestCase):
+    def setUp(self):
+        for name in ("PLACES", "LOCAL", "REGIONAL"):
+            patch = mock.patch.dict(getattr(locations, name))
+            patch.start()
+            self.addCleanup(patch.stop)
+        locations.add_homes([{"id": "humane", "home": "Kitchener ON", "places": {"Stratford Centre": "Stratford, ON"}},
+                             {"id": "autism", "home": "ON", "places": {"Peel/Dufferin": "Brampton, ON; Orangeville, ON"}}])
+
+    def test_words_in_the_title_of_a_job_without_a_place(self):
+        self.assertEqual(locations.resolve("humane", "", "", title="Host (Stratford Centre)")[0], {"ON": ["Stratford"]})
+        self.assertEqual(locations.resolve("humane", "", "", title="Chief Executive Officer")[0], {"ON": ["Kitchener"]})
+
+    def test_words_that_are_the_whole_place(self):
+        self.assertEqual(locations.resolve("autism", "Peel/Dufferin", "Location: Peel/Dufferin\nThe job.")[0],
+                         {"ON": ["Brampton", "Orangeville"]})
+        self.assertEqual(locations.resolve("autism", "Georgina", "")[0], {"ON": ["Georgina"]})
+
+
+class DocumentPlace(unittest.TestCase):
+    def test_the_labels_after_a_location_are_not_part_of_it(self):         # Elizabeth Fry Society of Greater Vancouver
+        patch = mock.patch.dict(locations.REGIONAL, {"efry": "BC"})
+        patch.start()
+        self.addCleanup(patch.stop)
+        for line in ("Location: Abbotsford Hourly Rate: $25.15 - $27.15", "Location: Abbotsford Rate Range: $34.84",
+                     "  Location: Abbotsford Pay Rate: $29.43", "Location: Abbotsford"):
+            self.assertEqual(pdf_list._town(f"Support Worker\n{line}\nThe job.", "efry"), "Abbotsford", line)
+            self.assertIsNone(pdf_list._town(f"Support Worker\n{line}\nThe job."), line)            # in Québec too
+        self.assertIsNone(pdf_list._town("Support Worker\nLocation: In person\nThe job.", "efry"))
+
+
+class Abroad(unittest.TestCase):
+    def test_countries(self):
+        for place in ("Juba, South Sudan", "Kampala, Central Region, Uganda"):
+            self.assertTrue(abroad(place), place)
+        for place in ("Togo, SK", "Togo", "Ottawa, Ontario"):               # Togo is a village in Saskatchewan too
+            self.assertFalse(abroad(place), place)
+
+    def test_bamboohr_names_a_country_only_when_it_is_not_canada(self):
+        self.assertEqual(bamboohr._place({"city": "Kampala", "state": "Central Region", "addressCountry": "Uganda"}),
+                         "Kampala, Central Region, Uganda")
+        self.assertEqual(bamboohr._place({"city": "Ottawa", "state": "Ontario", "addressCountry": "Canada"}), "Ottawa, Ontario")
+        self.assertEqual(bamboohr._place({"city": "Ottawa", "state": "Ontario"}), "Ottawa, Ontario")
+        self.assertIsNone(bamboohr._place({"city": None, "state": None, "country": None}))
+
+
+if __name__ == "__main__":
+    unittest.main()

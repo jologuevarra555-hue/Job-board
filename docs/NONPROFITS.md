@@ -115,6 +115,13 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   Entreprises Québec. `bcaa` and `caaquebec` (Workday's wd3 servers answer 429 to every trial) are on without one, read a little every hour
   ("slow", as LCBO and OLG, see docs/HANDOFF.md): look at their first jobs. Taken out: Destination Vancouver (robots.txt forbids its files). BC Hockey's jobs are on Indeed; AMA's are on iCIMS (no reader). The Royal
   College's, Easter Seals', Ottawa Hospital Foundation's and Tourism Calgary's pages show no list to a reader.
+- **First jobs of the 119 sites, 2026-12-22:** 108 had jobs after the first reads (560 jobs, one without a text: an old Word file at Aboriginal
+  Health and Wellness Centre). Texts of the disability organizations read: none describes one person. `"places"` in sources.json now says what
+  an employer's own words for a place mean (`"Peel/Dufferin"`, "Stratford Centre" in a title): see `add_homes` in `pipeline/locations.py`.
+- **All non-profit jobs checked again, 2026-12-22** (2,043 saved postings): volunteer roles, unpaid board seats, "general application" and
+  "talent pool" entries left out at Medavie, Cuso, Native Child, Ottawa Humane, YESS and Family Connexions. Elizabeth Fry (Greater Vancouver):
+  the town of its "Location: Abbotsford Hourly Rate: ..." lines is read. The one-person check flags only Greenpeace: old copies with the bio
+  of the employee who wrote the page, gone after the next read.
 - **Eighth list, 2026-12-22** (`candidates_nonprofits8.json`): 29 names. Of 245 well-known names tried for it (arts, sport, nature, shelters, settlement,
   health foundations, international aid), 208 were already on a list: new names are nearly used up. What is left to gain is in careers pages the
   lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). On: Tungasuvvingat Inuit; the
@@ -163,7 +170,9 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the
   entries that are being tried (2026-12-22): 28 + 30 more with PDF postings, and 28 found on the third list's own careers pages. CMHA York moved to UKG and stays off.
 - **SCOPE Society is on**, without its respite postings (`skip_titles`): the one of 2026-10-29 describes the person who would stay
-  in the worker's home. `skip_titles` now works for every reader that saves through `listed_jobs.py`.
+  in the worker's home. `skip_titles` works for every reader and at once (`pipeline/left_out.py`, 2026-12-22): the
+  board's list leaves such a posting out even while an older saved copy still has it, and the next read drops the copy. Before that, a
+  Catholic Social Services posting about one young woman stayed up for hours: its site was read just before the pattern was added.
 - **Third list, 447 names** (`discover/candidates_nonprofits3a.json`, `3b`), looked up 2026-12-22. New reader `one_page`: all jobs on
   one page of the organization's own site, each in a block that opens (YMCA of Hamilton | Burlington | Brantford).
 - **Switched on from the third list, 31 more:**
