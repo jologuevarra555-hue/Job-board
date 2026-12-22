@@ -19,8 +19,9 @@ what is still open, so a new chat can pick up without the old conversation.
   (the list of sites), `scripts/build_site.py` (builds the site), `pipeline/trust.py` (scam/spam check).
 
 ## Workflows (GitHub Actions)
-- **Collect jobs:** once a day at 5:37 a.m. Edmonton time (changed from 4×/day on 2026-12-15 to stay inside the free
-  2,000 minutes a month of a private repo; minutes ran out on 2026-12-14). 90-minute limit. Runs the unit tests first.
+- **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
+  is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
+  that had trouble; the data was still saved. 90-minute limit. Runs the unit tests first.
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
   and are read one after another, because Workday answers HTTP 429 when read at once.
   Saving (`scripts/save_data.py`): when a chat changes sources.json, or another run saves data, while a collection is
@@ -170,7 +171,9 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
 3. **"Collect now" button:** the owner asked for a button in the app to run a collection, ideally on their own computer.
    Suggested plan: a button that starts the Collect jobs workflow (a GitHub token limited to running this repo's
    workflows, stored in the browser), plus GitHub's self-hosted runner on the owner's computer so button runs
-   happen there and use no GitHub minutes. Waiting for: Windows or Mac, and whether they want this plan.
+   happen there and use no GitHub minutes. Waiting for: Windows or Mac, and whether they want this plan. Since
+   2026-12-21 the collection runs every 3 hours and the public repository's minutes are free, so the button matters
+   less; told the owner 2026-12-22, waiting for their answer.
 4. The owner said they want to think about a better overall plan before more is built.
 
 ## Housekeeping
