@@ -127,7 +127,8 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   - Dayforce: a board can send visitors from /en-US/ to its own language (/en-CA/, or none). The reader took only links in the language it was
     given, so such a board looked empty: ACCES Employment (21 jobs), College of Pharmacists of BC, and five public employers. Fixed in Build 191.
   - ADP: an empty en_CA list is now looked up in en_US and fr_CA (Build 193). The 100 lists were compared in both languages
-    (`dump_urls_chat3ad.txt`): no empty site has jobs in the other one. A job's title can differ between the two.
+    (`dump_urls_chat3ad.txt`): no empty site has jobs in the other one, but Parkland CLASS had one job in U.S. English only, so its "lang" is
+    en_US now. A job's title can differ between the two lists.
 - **Eighth list, 2026-12-22** (`candidates_nonprofits8.json`): 29 names. Of 245 well-known names tried for it (arts, sport, nature, shelters, settlement,
   health foundations, international aid), 208 were already on a list: new names are nearly used up. What is left to gain is in careers pages the
   lookup did not find, and in hiring systems without a reader (HireHive, Zoho, iCIMS). On: Tungasuvvingat Inuit; the
