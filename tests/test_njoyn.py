@@ -24,6 +24,14 @@ class Njoyn(unittest.TestCase):
         self.assertEqual(len(rows), 15)
         self.assertEqual((rows[0]["posted_date"], rows[0]["closing_date"]), ("2026-12-15", "2026-12-22"))
 
+    def test_an_employers_own_codes_are_not_a_job_type(self):
+        html = (FX / "njoyn_abbotsford_list.html").read_text()
+        kind = njoyn.parse_listing(html, ABB)[0]["employment_status"]
+        self.assertTrue(kind)
+        coded = njoyn.parse_listing(html.replace(kind, "BDC"), ABB)           # Gatineau
+        self.assertIsNone(coded[0]["employment_status"])
+        self.assertEqual(njoyn._kind("FT"), "FT")
+
     def test_job_pages(self):
         d = njoyn.parse_job_page((FX / "njoyn_vaughan_job.html").read_text(), "u")
         self.assertEqual(d["title"], "Senior Manager, Business and Sector Development")
