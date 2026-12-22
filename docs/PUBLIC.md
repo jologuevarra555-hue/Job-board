@@ -73,7 +73,10 @@ the same job would then be on the board twice.
   new visit. A posting a reader needs French for is marked "French" (on the right of its card, on the left of the open posting); one
   written out in both languages is not. When the employer's site gave no pay, the pay its French text names is shown the way the rest
   of the board writes it ("37,50 à 76,43 $/h" becomes "$37.50 to $76.43 an hour"), so the pay filter finds it too. Bonuses,
-  allowances and amounts per day are left alone.
+  allowances and amounts per day are left alone. An open French posting has a "Translate to English" button; it always opens in French.
+  `ui/translate.js` translates on the visitor's own device with Mozilla's Firefox translator (`ui/translate.txt`: sources, licence,
+  checksums), downloaded once (28 MB) when the button is first pressed, so nothing is sent anywhere and there is no key or bill. Job
+  words it gets wrong ("Plongeur" became "Diver") are listed under JOBS in that file.
 - **Not added, needs the owner's yes:** towns whose own site answers with a robot check and that also post on those boards:
   Saguenay, Shawinigan, Drummondville, Saint-Jérôme, Saint-Lambert, Campbell River, Sunshine Coast Regional District.
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.

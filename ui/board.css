@@ -136,6 +136,10 @@ h1 em { color: var(--accent); }
 .langbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
 .langbar .lang { font-size: 13px; padding: 4px 12px 4px 10px; }
 .langbar .lang .icon { width: 15px; height: 15px; }
+.langbar .btn { min-height: 36px; padding: 4px 14px; border-radius: 20px; font-size: 13px; }
+.langbar .btn[aria-disabled=true] { opacity: .65; cursor: default; }
+.langnote { font-size: 13px; line-height: 1.4; color: var(--muted); font-variant-numeric: tabular-nums; }
+.langnote:empty { display: none; }
 .langbar + h2 { margin-top: 14px; }
 .row .t { font-size: 18px; line-height: 1.32; font-weight: 650; letter-spacing: -.024em; margin: 2px 0; }
 .rows .star { position: absolute; right: 9px; top: 14px; }
