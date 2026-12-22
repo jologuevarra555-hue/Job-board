@@ -19,7 +19,7 @@ import io
 import re
 import time
 import zipfile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
@@ -42,14 +42,39 @@ _ACTION = (r"(?:please )?(?:click|tap)?(?: ?here)?(?: ?(?:to|for))? ?(?:view|see
 _FRENCH = r"(?:cliquez ici|voir|lire|télécharger|consulter|en savoir plus)(?: (?:plus|le|la|l['’]offre|poste|offre|pdf|description|complète|du|d['’]emploi))*"
 _SECTION = (r"(?:(?:our|current(?:ly)?|open|available|job|employment|career|staff|work|join|at|the|team|hiring) ?)*"
             r"(?:positions?|openings?|offers?|opportunit(?:y|ies)|listings?|careers?|jobs?|postings?|vacanc(?:y|ies))(?: available)?|about (?:this|the) (?:role|job|position)")
+_WHEN = r"(?:closing|application|posting|posted|deadline)(?: (?:date|deadline|closes|on|by))*\s*:?.{0,30}"
 _NUMBER = r"(?:(?:job )?(?:posting|id|competition|file|ref)\W*)?#?(?=[\w-]*\d)[A-Z0-9-]+"
 # not a job's title: "Click here", a section's heading ("Open Positions"), a bare number ("Job Posting #2003")
-VAGUE = re.compile(rf"\W*(?:{_ACTION}|{_FRENCH}|{_SECTION}|{_NUMBER})\W*", re.I)
+VAGUE = re.compile(rf"\W*(?:{_ACTION}|{_FRENCH}|{_SECTION}|{_WHEN}|{_NUMBER})\W*", re.I)
 NUMBERED = re.compile(r"^(20\d\d-\d{2,4})\s*[-–—:]*\s*(?=\D)")          # "2026-096 – Case Manager": the competition's number
 APPLY_BY = re.compile(r"[\s\-–—|:(]*\bapply (?:by|before) ([^)]*\d{4})\)?\s*$", re.I)
 # words after the title that only say what the link does: "GIS Coordinator View PDF"
 TAIL = re.compile(r"[\s\-–—|:]*(?:\(?\b(?:view|download|open|read)\b(?: the| full| job)*(?: posting| description| details)?(?: ?\(?pdf\)?)?|"
                   r"\((?:pdf|docx?)[^)]*\)|\bpdf|:? word document|\.pdf|\.docx?)\s*$", re.I)
+# what a title carries besides the title: "Position: ...", "... | Deadline: December 15, 2026", "... (Office: 8210 Yellowhead Trail NW)"
+LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
+EXTRA = re.compile(r"[\s|–—-]*(?:\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
+                   r"\((?:job description attached|internal ?(?:/|&|and) ?external|external|internal/external posting)\)|"
+                   r"(?:\||[–—-]) ?(?:application )?(?:deadline|closing date|closes)\b.*|"
+                   r"[–—-] ?(?:january|february|march|april|may|june|july|august|september|october|november|december|"
+                   r"jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.? 20\d\d)[\s.]*$", re.I)
+# a second label on the same line of a document: "Status: Casual  Program: Legacy Manor  Start Date: ASAP"
+NEXT_LABEL = re.compile(r"\s+(?:program|(?:hourly )?rate|rate of pay|wages?|salary|start(?:ing)? date|status|location|department|reports to|"
+                        r"supervisor|hours|closing date|posting date|union|job title|position)\s*:.*$", re.I)
+
+
+def tidy_title(title: str) -> str:
+    """Only the job's name, without what the page puts around it."""
+    title, before = title or "", None
+    while title != before:                                    # one title can carry several of these
+        before = title
+        title = EXTRA.sub("", LABEL.sub("", title)).strip(" –—|:")
+    return re.sub(r"\s+Job Posting(?=\s*(?:[–—-]|$))", "", title)
+
+
+def _value(text):
+    """The first value of a line that holds several: "Permanent Full -Time Program: Maintenance" says "Permanent Full-Time"."""
+    return re.sub(r"\b(full|part) ?- ?time\b", r"\1-time", NEXT_LABEL.sub("", text), flags=re.I) if text else text
 
 
 def place_in_title(title: str):
@@ -113,6 +138,7 @@ def parse_listing(html: str, url: str, source) -> list:
             for el in card.find_all("a", href=True):
                 link = absolute(url, el["href"].strip()).partition("#")[0]
                 if link.startswith("https://") and path.search(urlsplit(link).path) and not skip.search(unquote(link)):
+                    link = quote(link, safe="%/:?&=~+,;@!$'()*")
                     rows[link], order[link] = title, ""
                     break
         parts = []
@@ -129,7 +155,7 @@ def parse_listing(html: str, url: str, source) -> list:
             link = absolute(url, el["href"].strip()).partition("#")[0]
             if link.startswith("http://") and same_site(link, url):      # an old link to its own, now secure, website
                 link = "https" + link[4:]
-            words = _text(el)
+            link, words = quote(link, safe="%/:?&=~+,;@!$'()*"), _text(el)       # some file names hold spaces
             if not link.startswith("https://") or not path.search(urlsplit(link).path) or skip.search(unquote(link)) or skip.search(words):
                 continue
             title = "" if VAGUE.fullmatch(words) else TAIL.sub("", words).strip(" -–—|:")
@@ -145,7 +171,7 @@ def parse_listing(html: str, url: str, source) -> list:
         seen.add(same)
         title = title or order[link]
         number, by = NUMBERED.match(title), APPLY_BY.search(title)
-        title = APPLY_BY.sub("", NUMBERED.sub("", title)).strip(" +–—|:")
+        title = tidy_title(APPLY_BY.sub("", NUMBERED.sub("", title)).strip(" +–—|:"))
         out.append({"url": link, "posting_url": link if same_site(link, url) else url, "title": title or None,
                     "job_id": number[1] if number else None, "closing_text": by[1] if by else None})
     return out
@@ -154,13 +180,13 @@ def parse_listing(html: str, url: str, source) -> list:
 def parse_document(body: bytes, row: dict) -> dict:
     text = document_text(body)
     found, _ = extract_fields(text)
-    title = row.get("title") or _said(text, "Position Title", "Job Title", "Position", "Title")
+    title = row.get("title") or tidy_title(_value(_said(text, "Position Title", "Job Title", "Position", "Title")))
     if not found.get("closing_date") and row.get("closing_text"):
         found.update({k: v for k, v in extract_fields(f"Closing date: {row['closing_text']}")[0].items() if k.startswith("closing_date")})
     if not title or VAGUE.fullmatch(title):
         raise ParseError("neither the careers page nor the document names the job")
-    return {"title": title, "text": text, "location": _place(text) or place_in_title(title), "department": _said(text, "Department"),
-            "employment_status": found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status"),
+    return {"title": title, "text": text, "location": _value(_place(text)) or place_in_title(title), "department": _said(text, "Department"),
+            "employment_status": _value(found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status")),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text")}
 

@@ -10241,7 +10241,7 @@
       "url": "https://www.uniti4all.com/careers",
       "official_domain": "uniti4all.com",
       "found_on": "https://www.uniti4all.com/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Surrey, BC",
       "refresh_hours": 168
     },
@@ -10694,7 +10694,7 @@
       "ccId": "19000101_000003",
       "official_domain": "hollyburn.ca",
       "found_on": "https://www.hollyburn.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "lane": "adp",
       "refresh_hours": 168
     },
@@ -10865,7 +10865,7 @@
       "until": "form",
       "official_domain": "ctys.org",
       "found_on": "https://ctys.org/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -10878,7 +10878,7 @@
       "until": "form",
       "official_domain": "bcchc.com",
       "found_on": "https://www.bcchc.com/get-involved/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -10891,7 +10891,7 @@
       "title_selector": "[itemprop=\"name\"]",
       "official_domain": "atlohsa.com",
       "found_on": "https://atlohsa.com/pages/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "London, ON",
       "refresh_hours": 168
     },
@@ -10919,7 +10919,7 @@
       "skip_titles_note": "Expired postings and the general application form are not open jobs.",
       "official_domain": "lechainon.org",
       "found_on": "https://lechainon.org/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
     },
@@ -10931,7 +10931,7 @@
       "job_selector": "details.wp-block-details",
       "official_domain": "rwb.org",
       "found_on": "https://rwb.org/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168
     },
@@ -10944,7 +10944,7 @@
       "title_selector": ".et_pb_toggle_title",
       "official_domain": "dogguides.com",
       "found_on": "https://www.dogguides.com/about-us/apply-for-a-career-with-dog-guides/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Oakville, ON",
       "refresh_hours": 168
     },

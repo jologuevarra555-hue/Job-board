@@ -293,6 +293,22 @@ class PdfList(unittest.TestCase):
         with self.assertRaises(pdf_list.ParseError):
             pdf_list.parse_document(pdf(*self.DUTIES), rows[0])
 
+    def test_a_title_is_only_the_jobs_name(self):
+        for shown, name in (("Position: Counselor – Adult", "Counselor – Adult"), ("Cook (Internal/External)", "Cook"),
+                            ("Community Service Worker, Full Time | Deadline: December 15, 2026", "Community Service Worker, Full Time"),
+                            ("Partnerships Manager (Office: 8210 Yellowhead Trail NW, Edmonton, AB T5B 1G5).", "Partnerships Manager"),
+                            ("Sales Associate at ReStore South (4004 – 99 Street NW, Edmonton, AB T6E 3N5)", "Sales Associate at ReStore South"),
+                            ("Data Analyst – Sept 2026", "Data Analyst"), ("Manager – Homeshare (Job Description Attached)", "Manager – Homeshare"),
+                            ("Senior InHouse Counsel Job Posting – Hybrid Role", "Senior InHouse Counsel – Hybrid Role"),
+                            ("Case Manager (12-Month Term)", "Case Manager (12-Month Term)"), ("Position Coordinator", "Position Coordinator"),
+                            ("Nurse – External Relations", "Nurse – External Relations")):
+            self.assertEqual(pdf_list.tidy_title(shown), name)
+        self.assertEqual(pdf_list._value("Permanent Full -Time Program: Maintenance Start Date: ASAP"), "Permanent Full-time")
+        self.assertEqual(pdf_list._value("Surrey, New Westminster Hourly Rate: $31.56"), "Surrey, New Westminster")
+        self.assertTrue(pdf_list.VAGUE.fullmatch("Closing date"))
+        page = '<main><a href="/media/Social Worker (Full Time) 2026.pdf">Social Worker</a></main>'
+        self.assertEqual(pdf_list.parse_listing(page, self.URL, {})[0]["url"].rsplit("/", 1)[1], "Social%20Worker%20(Full%20Time)%202026.pdf")
+
     def test_cards_with_the_title_below_the_link(self):
         page = """<div class="card"><a href="/a.pdf">Job Posting</a><h4>Director</h4></div>
                   <div class="card"><a href="/b.pdf">Job Posting</a><h4>Usher</h4></div>"""
