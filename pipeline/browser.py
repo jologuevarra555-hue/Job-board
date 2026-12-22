@@ -84,16 +84,21 @@ class Visit:
         if not frame:
             return page, (lambda: page)
         page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
-        if page.frame(name=frame) is None:
-            page.close()
-            raise FetchError(f"{url}: the page has no '{frame}' frame: the site layout may have changed")
-        return page, (lambda: page.frame(name=frame))
+        find = (lambda: page.frame(name=frame)) if isinstance(frame, str) else (lambda: page.frame(url=frame))
+        for _ in range(10):                            # a frame added by a script can come a moment later
+            if find() is not None:
+                return page, find
+            page.wait_for_timeout(500)
+        page.close()
+        name = frame if isinstance(frame, str) else frame.pattern
+        raise FetchError(f"{url}: the page has no '{name}' frame: the site layout may have changed")
 
     def pages(self, url, *, wait_for, next_button=None, max_pages=40, scroll_rows=None, frame=None,
               press_first=None) -> list:
         """The HTML once `wait_for` (a CSS selector) has appeared, then again after each press of `next_button`, until
         that button is gone or disabled or max_pages is reached. `scroll_rows` (a CSS selector for one row): scroll
-        first until no more rows load. `frame`: read and press inside the page's frame of that name. `press_first`:
+        first until no more rows load. `frame`: read and press inside the page's frame of that name (or, given a compiled
+        pattern, the frame whose address matches it). `press_first`:
         a button pressed once, before reading, that shows the full list (only where the owner allowed it)."""
         out = []
         try:
@@ -116,8 +121,11 @@ class Visit:
                     if scroll_rows:
                         _scroll_until_stable(page, scroll_rows)
                     html = target().content()
-                    if out and html == out[-1]:
-                        break
+                    if out and html == out[-1]:        # the next page may just be slow
+                        page.wait_for_timeout(3000)
+                        html = target().content()
+                        if html == out[-1]:
+                            break
                     out.append(html)
                     if not next_button:
                         break
@@ -171,7 +179,7 @@ def visit():
 
 
 def pages(url: str, *, wait_for: str, next_button: str = None, max_pages: int = 40, scroll_rows: str = None,
-          frame: str = None) -> list:
+          frame=None) -> list:
     """Visit.pages in a visit of its own (Dayforce, Western). Raises FetchError when the browser cannot start or the
     page does not load."""
     with visit() as v:
