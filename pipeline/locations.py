@@ -95,6 +95,22 @@ LOCAL.update({
     "lethbridgepolice": "Lethbridge AB", "carewest": "Calgary AB", "wcbmb": "Winnipeg MB", "cmhr": "Winnipeg MB",
     "historymuseum": "Gatineau QC", "nationalgallery": "Ottawa ON", "hydroottawa": "Ottawa ON",
     "stl": "Laval QC", "rtc": "Québec QC", "rtl": "Longueuil QC", "workplacenl": "St. John's NL",
+    "huntsville": "Huntsville ON", "rimouski": "Rimouski QC", "conceptionbaysouth": "Conception Bay South NL",
+    "swiftcurrent": "Swift Current SK", "collingwood": "Collingwood ON", "notl": "Niagara-on-the-Lake ON",
+    "trail": "Trail BC", "terrace": "Terrace BC", "oakbay": "Oak Bay BC", "soreltracy": "Sorel-Tracy QC",
+    "fernie": "Fernie BC", "barrhead": "Barrhead AB", "ddo": "Dollard-des-Ormeaux QC", "westmount": "Westmount QC",
+    "alma": "Alma QC", "strathmore": "Strathmore AB", "estevan": "Estevan SK",
+    "portagelaprairie": "Portage la Prairie MB", "grandfallswindsor": "Grand Falls-Windsor NL",
+    "hayriver": "Hay River NT", "weyburn": "Weyburn SK", "pembroke": "Pembroke ON",
+    "carletonplace": "Carleton Place ON", "pelham": "Pelham ON", "cobourg": "Cobourg ON", "sidney": "Sidney BC",
+    "stratfordpe": "Stratford PE", "vermilion": "Vermilion AB", "gander": "Gander NL", "redcliff": "Redcliff AB",
+    "rouynnoranda": "Rouyn-Noranda QC", "wainwright": "Wainwright AB", "elliotlake": "Elliot Lake ON",
+    "meadowlake": "Meadow Lake SK", "vegreville": "Vegreville AB", "inuvik": "Inuvik NT", "ladysmith": "Ladysmith BC",
+    "kentville": "Kentville NS", "oromocto": "Oromocto NB", "torbay": "Torbay NL", "baiecomeau": "Baie-Comeau QC",
+    "saintejulie": "Sainte-Julie QC", "flinflon": "Flin Flon MB", "salmonarm": "Salmon Arm BC",
+    "revelstoke": "Revelstoke BC", "nelson": "Nelson BC", "hinton": "Hinton AB", "slavelake": "Slave Lake AB",
+    "highlevel": "High Level AB", "warman": "Warman SK", "whiterock": "White Rock BC",
+    "williamslake": "Williams Lake BC", "dawsoncity": "Dawson YT", "blackfalds": "Blackfalds AB",
 })
 REGIONAL.update({
     **dict.fromkeys(("agco", "trca", "mpac", "legalaidon", "ontariohealth", "ontarionorthland", "countyofbrant", "perthcounty",
@@ -102,6 +118,11 @@ REGIONAL.update({
     **dict.fromkeys(("legalaidbc", "bcer", "bcassessment", "bcsc", "bcfsa"), "BC"),
     **dict.fromkeys(("sha", "saskgov", "saskenergy", "slga", "ehealthsask"), "SK"),
     "legalaidab": "AB", "wrha": "MB", "exo": "QC", "investquebec": "QC", "countyofkings": "NS", "wcbns": "NS",
+    "nlgov": "NL",
+    **dict.fromkeys(("huroncounty", "northumberland", "oxfordcounty", "princeedwardcounty", "temiskamingshores", "centrewellington", "lanarkcounty"), "ON"),
+    **dict.fromkeys(("easthants", "regionofqueens"), "NS"),
+    **dict.fromkeys(("foothills", "reddeercounty", "wetaskiwincounty", "mdbonnyville", "kneehill", "mdbighorn"), "AB"),
+    **dict.fromkeys(("rdck", "prrd", "rdek"), "BC"),
 })
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}

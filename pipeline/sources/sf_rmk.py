@@ -101,7 +101,9 @@ def parse_listing(html: str, page_url: str) -> tuple:
         if not m or urlsplit(url).hostname != host:
             continue
         rows.append({"url": url, "job_id": m.group(1), "title": _t(a),
-                     "location": _t(tr.select_one(".jobLocation")), "posted_date": None})
+                     "location": _t(tr.select_one(".jobLocation")), "posted_date": None,
+                     # Manitoba's health regions share one site: the "Facility" column says whose job it is
+                     "department": _t(tr.select_one(".jobFacility")) or None})
     total = None
     label = soup.select_one(".paginationLabel")
     if label:

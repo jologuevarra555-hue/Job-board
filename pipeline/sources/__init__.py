@@ -34,6 +34,6 @@ from . import talcura   # noqa: E402
 
 ADAPTERS.update(talcura=talcura)
 
-from . import manitoba, prevueaps, scout_talent   # noqa: E402  (chat 5: governments and towns)
+from . import civicplus, manitoba, newfoundland, prevueaps, scout_talent   # noqa: E402  (chat 5: governments and towns)
 
-ADAPTERS.update(manitoba=manitoba, prevueaps=prevueaps, scout_talent=scout_talent)
+ADAPTERS.update(civicplus=civicplus, manitoba=manitoba, newfoundland=newfoundland, prevueaps=prevueaps, scout_talent=scout_talent)
