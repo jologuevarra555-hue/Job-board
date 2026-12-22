@@ -17885,6 +17885,146 @@
       "refresh_hours": 336
     },
     {
+      "id": "saguenay",
+      "company": "Ville de Saguenay",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-saguenay",
+      "official_domain": "saguenay.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Saguenay QC",
+      "default_location": "Saguenay, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "shawinigan",
+      "company": "Ville de Shawinigan",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-shawinigan",
+      "official_domain": "shawinigan.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Shawinigan QC",
+      "default_location": "Shawinigan, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "drummondville",
+      "company": "Ville de Drummondville",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-drummondville",
+      "official_domain": "drummondville.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Drummondville QC",
+      "default_location": "Drummondville, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "saintjerome",
+      "company": "Ville de Saint-Jérôme",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-saint-jerome",
+      "official_domain": "vsj.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Saint-Jérôme QC",
+      "default_location": "Saint-Jérôme, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "saintlambert",
+      "company": "Ville de Saint-Lambert",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-saint-lambert",
+      "official_domain": "saint-lambert.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Saint-Lambert QC",
+      "default_location": "Saint-Lambert, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "campbellriver",
+      "company": "City of Campbell River",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-campbell-river",
+      "official_domain": "campbellriver.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "Campbell River BC",
+      "default_location": "Campbell River, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "scrd",
+      "company": "Sunshine Coast Regional District",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "sunshine-coast-regional-district",
+      "official_domain": "scrd.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "Sechelt BC",
+      "default_location": "Sechelt, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
       "id": "levis",
       "company": "Ville de Lévis",
       "adapter": "own_pages",
