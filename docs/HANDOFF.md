@@ -38,13 +38,16 @@ The owner sorts every employer into one of three categories. Use these names whe
   - Still switched off in sources.json: `lcbo`, `finning`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answered 429 to every
     trial; try them one at a time), `cae` (its Canada filter has another name: a failed trial now prints the names Workday uses),
     `bombardier` (jobs.bombardier.com did not answer), `wsib` (Oracle list answered with no jobs: probably another `site_number`),
-    `edc` and `translink` (second trial with new settings).
-  - Refused, so left out: SickKids and NB Power (their robots.txt cannot be read); Explore Edmonton, Calgary Catholic, Shell
-    Canada, Vancouver Coastal Health, Humber, YVR, Canadian Blood Services, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT, Lethbridge
-    Polytechnic, Island Health, Co-operators, Cameco and TTC (robots.txt forbids the job list).
+    `edc` (ready, waits for a last trial), `translink` (92 jobs listed; some job pages have another layout), `icbc`,
+    `bloodservices`, `yyc` (Calgary Airport): new, not tried yet.
+  - Refused, so left out: SickKids, NB Power, PHSA (jobs.phsa.ca) and Horizon Health (their robots.txt cannot be read); Explore Edmonton,
+    Calgary Catholic, Shell Canada, Vancouver Coastal Health, Humber, YVR, WSP, Providence, RRC, Porter and Ledcor (HTTP 403); BCIT,
+    Lethbridge Polytechnic, Island Health, Co-operators, Cameco, TTC and WorkSafeBC (robots.txt forbids the job list); Elk Island
+    Public Schools (ApplyToEducation: only after signing in); LHSC (PeopleSoft sign-in page).
   - Would need a new reader: classic Taleo (Edmonton Public Library `edmonton.taleo.net`, Hamilton Health Sciences
-    `hhsc.taleo.net`), Calgary Airport (yyc.careers: plain list and `/Opportunity.aspx?JobId=N`), Calgary Public Library
-    (gjobs.neogov.ca), Elk Island Public Schools (eips.simplication.com), Horizon Health (itacit), Unity Health (Infor).
+    `hhsc.taleo.net`), Interior Health (jobs.interiorhealth.ca, sitemap allowed), Stantec (stantec.jobs, sitemap allowed),
+    AtkinsRéalis, Sunnybrook (sunnybrook.talcura.com), Maple Leaf Foods, Unity Health (Infor). Calgary Public Library
+    (gjobs.neogov.ca) had only two "future opportunities" on 2026-12-22.
 - **Chat 1's area, still open:**
   - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
   - iCIMS (Guelph, Thunder Bay, Region of Peel, Victoria): retried 2026-12-22, still no DNS answer from here or from
