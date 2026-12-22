@@ -28,6 +28,12 @@ class SfRmk(unittest.TestCase):
         self.assertIsNone(sf_rmk.parse_job_page(html, "u")["closing_date"])        # never guessed for other employers
         self.assertIsNone(sf_rmk.parse_job_page(html.replace("12/31/2026", "31/12/2026"), "u", "mdy")["closing_date"])
 
+    def test_closing_date_before_the_posting_date_is_a_typing_mistake(self):
+        page = ('<h1>Planner</h1><span id="job-date">Date: Dec 9, 2026</span>'
+                '<div class="jobdescription">Closing Date: January 6, {}</div>')
+        self.assertIsNone(sf_rmk.parse_job_page(page.format(2026), "u")["closing_date"])       # IESO, 2026-12-22
+        self.assertEqual(sf_rmk.parse_job_page(page.format(2027), "u")["closing_date"], "2027-01-06")
+
     def test_page_without_any_title_is_an_error(self):
         with self.assertRaises(ParseError):
             sf_rmk.parse_job_page('<div class="jobdescription">Text</div>', "u")

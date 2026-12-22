@@ -1,4 +1,4 @@
-"""Job boards that publish their jobs as public data: Greenhouse, Lever and Ashby.
+"""Job boards that publish their jobs as public data: Greenhouse, Lever, Ashby and Workable.
 
 Many employers' careers pages are hosted by one of these job-board services. Each service offers an official, public,
 read-only job list (made for employers to show their jobs on their own websites), so one request returns every open
@@ -29,7 +29,7 @@ from ..urls import canonical
 
 MAX_JOBS = 500            # more than this means the board is not one employer's list (or the data changed): stop
 MAX_CHARS = 60_000
-PLATFORMS = {"greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby"}
+PLATFORMS = {"greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby", "workable": "Workable"}
 BOARD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 
 
@@ -46,14 +46,16 @@ _HOSTED = [   # (platform, host pattern, path pattern whose first group is the b
     ("greenhouse", re.compile(r"^(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io$"), re.compile(r"^/([^/?#]+)")),
     ("lever", re.compile(r"^jobs(?:\.eu)?\.lever\.co$"), re.compile(r"^/([^/?#]+)")),
     ("ashby", re.compile(r"^jobs\.ashbyhq\.com$"), re.compile(r"^/([^/?#]+)")),
+    ("workable", re.compile(r"^apply\.workable\.com$"), re.compile(r"^/([^/?#]+)")),
 ]
 _IN_PAGE = [  # links or embed scripts on an employer's own careers page
     ("greenhouse", re.compile(r"(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/embed/job_board(?:/js)?\?for=([A-Za-z0-9._-]+)")),
     ("greenhouse", re.compile(r"(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/(?!embed\b)([A-Za-z0-9._-]+)(?:/jobs)?[\"'/?]")),
     ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9._-]+)")),
     ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9._%-]+)")),
+    ("workable", re.compile(r"apply\.workable\.com/([A-Za-z0-9._-]+)")),
 ]
-_NOT_BOARDS = {"embed", "api", "v0", "v1", "static", "assets", "favicon.ico", "robots.txt", "posting-api"}
+_NOT_BOARDS = {"embed", "j", "api", "v0", "v1", "static", "assets", "favicon.ico", "robots.txt", "posting-api"}
 
 
 def _ok_board(b):
@@ -94,6 +96,8 @@ def api_url(platform: str, board: str, eu: bool = False) -> str:
         return f"https://api{'.eu' if eu else ''}.lever.co/v0/postings/{b}?mode=json"
     if platform == "ashby":
         return f"https://api.ashbyhq.com/posting-api/job-board/{b}?includeCompensation=true"
+    if platform == "workable":                  # the list Workable gives employers for their own websites
+        return f"https://apply.workable.com/api/v1/widget/accounts/{b}?details=true"
     raise ParseError(f"unknown job board service {platform!r}")
 
 
@@ -198,7 +202,26 @@ def _ashby(data):
     return out
 
 
-READERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby}
+def _workable(data):
+    jobs = data.get("jobs") if isinstance(data, dict) else None
+    if not isinstance(jobs, list):
+        raise ParseError("Workable answer has no job list")
+    out = []
+    for j in jobs:
+        places = [p for p in j.get("locations") or [] if isinstance(p, dict) and not p.get("hidden")] or [
+            {"city": j.get("city"), "region": j.get("state"), "country": j.get("country")}]
+        names = [", ".join(filter(None, (_s(p.get("city")), _s(p.get("region")) or _s(p.get("country"))))) for p in places]
+        out.append(_job(j.get("shortcode"), j.get("title"), j.get("url"),
+                        department=_s(j.get("department")),
+                        employment_status=None if j.get("employment_type") == "Other" else _s(j.get("employment_type")),
+                        location="; ".join(dict.fromkeys(n for n in names if n)) or None,
+                        posted_date=_date(j.get("published_on")),
+                        application_url=_s(j.get("application_url")),
+                        text=_text(j.get("description"))))
+    return out
+
+
+READERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable}
 
 
 def parse_board(platform: str, body: bytes) -> list:
