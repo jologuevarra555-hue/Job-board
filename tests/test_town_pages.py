@@ -134,6 +134,16 @@ class PdfPostings(unittest.TestCase):
         self.assertGreater(smartrecruiters.parse_groups(page(10), "TownOfX")[1], 10)          # there may be more: nothing is closed
         self.assertEqual(smartrecruiters.parse_groups("<p>Welcome</p>", "TownOfX"), ([], 0, None))
 
+    def test_links_that_start_from_the_pages_own_base_address(self):
+        """Sainte-Julie: <base href> says where links start, so "uploads/x.pdf" is not below the careers page's own folder."""
+        source = {"company": "Ville de X", "job_path": r"^/uploads/.*\.pdf$"}
+        page = '<head><base href="{}"></head><p>' + "Emplois. " * 40 + '</p><a href="uploads/2026/jardinier.pdf">Jardinier</a>'
+        for base in ("https://ville.example.ca/", "http://ville.example.ca/", "/"):
+            rows = own_pages.parse_listing(page.format(base), "https://ville.example.ca/administration/emplois", source)
+            self.assertEqual([r["url"] for r in rows], ["https://ville.example.ca/uploads/2026/jardinier.pdf"], base)
+        self.assertEqual(own_pages.parse_listing(page.format("https://elsewhere.example.com/"),
+                                                 "https://ville.example.ca/administration/emplois", source), [])
+
     def test_title_without_the_towns_name(self):
         page = "<title>Accounting Generalist - Region of Queens Municipality</title><main>" + "The Generalist supports us. " * 20 + "</main>"
         job = own_pages.parse_job_page(page, HOME, {"company": "Region of Queens Municipality"})
