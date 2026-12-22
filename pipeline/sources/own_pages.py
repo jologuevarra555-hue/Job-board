@@ -20,6 +20,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
  * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
+   A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
 text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
 "pdf_titles": "file" skips the headings, for a page whose headings are departments (Pembroke).
@@ -38,7 +39,7 @@ from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
-from ..fetch import fetch as default_fetch, robots_allows as default_robots
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..locations import resolve
 from ..urls import absolute, canonical, page_base, same_site
@@ -271,7 +272,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         soup = BeautifulSoup(got.body.decode("utf-8", errors="replace"), "html.parser")
         part = (soup.select_one(source["text_selector"]) if source.get("text_selector") else None) or soup.find("main") or soup
         links = [canonical(absolute(url, a["href"].strip())) for a in part.find_all("a", href=True)]
-        links = [u for u in links if _is_pdf(u) and same_site(u, url) and not NOT_A_POSTING.search(_file_words(u))]
+        named = source["pdf_on_page"] if isinstance(source["pdf_on_page"], str) else None
+        links = [u for u in links if (re.search(named, u) if named else _is_pdf(u)) and same_site(u, url)
+                 and not NOT_A_POSTING.search(_file_words(u))]
         links.sort(key=lambda u: bool(JOB_DESCRIPTION.search(_file_words(u))))         # the posting before the job description
         if links and robots_fn(links[0]):
             sleep(max(delay, float(source.get("crawl_delay", 0))))
@@ -279,6 +282,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 part.append(BeautifulSoup(_pdf_lines(fetch_fn(links[0], expect="pdf")), "html.parser"))
             except ParseError:                       # a scan: what the page itself says is still read
                 pass
+            except FetchError as e:
+                if "expected a PDF" not in str(e):   # a Word file is left out too; a failed download is tried again
+                    raise
         return replace(got, body=str(soup).encode("utf-8"))
 
     def job(html, url):

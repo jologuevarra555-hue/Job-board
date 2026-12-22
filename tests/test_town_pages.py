@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.fetch import Fetched
+from pipeline.fetch import Fetched, FetchError
 from pipeline.sources import civicplus, listed_jobs, one_page, own_pages, smartrecruiters, ukg_jobs
 
 NOW = "2026-12-22T12:00:00+00:00"
@@ -76,6 +76,24 @@ class PdfPostings(unittest.TestCase):
             job = json.loads((Path(tmp) / "raw" / "town" / "postings.json").read_text(encoding="utf-8"))["postings"][0]
         self.assertEqual((job["title"], asked[-1]), ("Project Manager", "https://www.town.ca/up/manager-ad.pdf"))
         self.assertIn("the new water plant", job["document_text"])
+
+    def test_a_posting_whose_document_address_does_not_end_in_pdf(self):
+        """Taber: "To view the full posting please click on the link below", to /home/showpublisheddocument/15851/639312."""
+        source = {"id": "town", "company": "Town", "url": HOME, "job_path": "^/job/[0-9]+$", "pdf_on_page": "/showpublisheddocument/"}
+        said = "Type: Full Time. To view the full posting please click on the link below. " * 4
+        page = f'<main><h1>Clerk</h1><p>{said}</p><a href="/home/showpublisheddocument/15851/639312">JP26-044</a></main>'
+        for word_file in (False, True):
+            def fetch(url, **kw):
+                if "document" in url and word_file:
+                    raise FetchError(f"{url}: expected a PDF but got application/msword")
+                body = (pdf(*["You will lead the building of the new water plant."] * 6) if "document" in url
+                        else page.encode() if url != HOME else b'<main><a href="/job/7">Clerk</a></main>' + b"<p>Town</p>" * 60)
+                return Fetched(url, url, 200, "text/html", body, "sha", NOW)
+            with tempfile.TemporaryDirectory() as tmp:
+                own_pages.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+                job = json.loads((Path(tmp) / "raw" / "town" / "postings.json").read_text(encoding="utf-8"))["postings"][0]
+            self.assertIn("To view the full posting", job["document_text"])
+            self.assertEqual("the new water plant" in job["document_text"], not word_file)
 
     def test_an_employer_in_several_towns(self):
         """Regional District of Central Kootenay: the third line of each posting names the town."""
