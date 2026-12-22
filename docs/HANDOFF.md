@@ -1,7 +1,44 @@
-# Handoff: where Job Finder stands (2026-12-15, Version 14+)
+# Handoff: where Job Finder stands (updated 2026-12-22, Version 93+)
 
 Read `CLAUDE.md` first (how to save, versions, no AI attribution, private data). This page is the state of the work and
 what is still open, so a new chat can pick up without the old conversation.
+
+## Start here, new chat (2026-12-22)
+- **Two chats share the work.** Chat 1 took the "New reader for one hiring system" list (see "Next sites"); chat 2 took
+  "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
+  them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
+- **The board:** 131 employers, about 12,250 jobs (2026-12-22). Every employer in sources.json has saved jobs except
+  the Legislative Assembly of Alberta and AGLC (0 jobs: maybe no openings; not checked yet).
+- **Chat 1's area, done 2026-12-21:** PeopleSoft (Winnipeg, Surrey, Metro Vancouver, CBE, EPSB business staff, Western,
+  McMaster), SuccessFactors (Regina, Canada Life, Laurier, Cambridge, Peterborough), Dayforce (Cochrane, Rocky View,
+  Canmore, Morinville, Brandon, WestJet), BambooHR (Hamilton), Jobvite (EPCOR), Avature (National Bank), ADP (Markham,
+  Moncton), Cornerstone (U of Saskatchewan), BrassRing (Halifax), plus RBC, Air Canada, Walmart Canada, Covenant Health.
+- **Chat 1's area, still open:**
+  - Retry: iCIMS (Guelph, Thunder Bay, Region of Peel, Victoria). Unreachable on 2026-12-21, probably an iCIMS outage.
+    If the owner says Peel's job search opens in their browser, build an iCIMS reader.
+  - The owner could help find the right page: Greater Sudbury (only a staff-only page found), EPSB teacher postings,
+    Penticton (the finder matched Dynacare's board).
+  - Not readable, do not retry without a change on their side: UKG (Chatham-Kent, Lacombe, Servus), Saskatoon, City of
+    North Vancouver, Dalhousie, Durham, Niagara, Home Hardware (reasons under "Next sites").
+  - Small: Cambridge and Peterborough have no descriptions (robots.txt forbids their job pages). Cochrane's browser
+    timed out once on 2026-12-21 (its jobs were kept); look only if it repeats.
+- **Owner decisions this round (2026-12-21/22):** a real browser may be used where a list is only built in the browser
+  (`pipeline/browser.py`); Covenant Health is read with a browser's name like AHS; the board may press Halifax's own
+  "Job Opportunities" button once (`press_first` in sources.json; nothing is ever typed or submitted). No "Collect now"
+  button: collection every 3 hours is enough.
+- **Lessons from this round:**
+  - A save held as "Concurrent changes ... Branch kept for review" only means another chat changed the same file
+    (sources.json, HANDOFF.md, locations.py, sources/__init__.py) first: merge the newest main and run
+    `scripts/safe-push.sh` again. Two chats saving often can race; save soon after merging.
+  - A held branch that a later save already merged stays listed on the dashboard; tell the owner it can be thrown away
+    (2026-12-21: `chat/1221-212656-26263-19102` and `chat/1221-214243-23886-694`, both Covenant Health, now in Build 77).
+  - A line like "pip install ..." in a .py file makes the review check hold the save for the owner.
+  - Chat sessions reach a job site only after its host is added to the environment's allowed hosts (the owner approves
+    each). Some robots.txt files redirect to a host blocked here (ADP's goes to online.adp.com); GitHub's runner can
+    reach it, so a trial here may need `robots_fn=lambda u: True` to mirror what GitHub sees.
+  - Firecrawl through the proxy: `https://api.firecrawl.dev/v2/scrape` (v1 is gone), about 10 requests a minute.
+  - Test runs: the server runs `python3 -m unittest discover -s tests`; `trial/` holds another chat's experiment and
+    is not part of it.
 
 ## Moved to a public repository (2026-12-15)
 - This repository, `job-board`, is a fresh public copy of the private `Job-finder` (made public for unlimited free
@@ -13,7 +50,7 @@ what is still open, so a new chat can pick up without the old conversation.
 - **One job board, nothing else.** Every open job from every employer, with full posting text, search and filters.
   The fit list (good fit / possible fit / gaps), Radar/Horizon, the Universe, the matcher and the profile were removed
   on 2026-12-14 at the owner's request (they remain in git history).
-- **Goal:** keep adding job sites so all jobs are in one place, read once a day.
+- **Goal:** keep adding job sites so all jobs are in one place, read every 3 hours.
 - Published to GitHub Pages, no passkey (removed 2026-12-15 at the owner's request; the jobs are public postings): https://jologuevarra555-hue.github.io/Job-board/ (GitHub renamed the repo `Job-board`)
 - Code: `pipeline/board.py` + `ui/board.*` (the board), `pipeline/sources/*` (one reader per site), `sources.json`
   (the list of sites), `scripts/build_site.py` (builds the site), `pipeline/trust.py` (scam/spam check).
