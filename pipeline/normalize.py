@@ -6,7 +6,7 @@ Safety rules:
  * A source whose raw file is missing or unreadable keeps its previous normalized records.
  * A record that fails validation is written to rejected.json, never silently dropped;
    if an older valid version exists it is kept.
- * jobs.json is rewritten only when its contents actually change.
+ * jobs.json is rewritten only when its contents actually change. It holds no posting texts (storage.read_jobs adds them).
  * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
 import hashlib
 from dataclasses import dataclass, field
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .extract import check_fields, extract_fields
 from .fetch import utcnow
-from .storage import read_json, write_json_atomic
+from .storage import PostingTexts, read_json, with_texts, without_texts, write_json_atomic
 from .validate import validate_job
 
 EXTRACTOR_VERSION = 2
@@ -91,8 +91,8 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
 def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
     root = Path(data_root)
     out_file = root / "normalized" / "jobs.json"
-    existing_doc = read_json(out_file, default=None) or {}
-    existing = existing_doc.get("jobs", [])
+    saved, texts = (read_json(out_file, default=None) or {}).get("jobs", []), PostingTexts(root)
+    existing = with_texts(saved, texts)
     by_key = {j["job_key"]: j for j in existing}
     result = NormalizeResult()
     fresh, ok_sources = [], set()
@@ -138,8 +138,9 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
     retained = [j for j in existing if j["source_id"] not in ok_sources]
     final = fresh + retained
     result.total = len(final)
-    if final != existing:
-        write_json_atomic(out_file, {"generated_at": now(), "extractor_version": EXTRACTOR_VERSION, "jobs": final})
+    slim = without_texts(final, texts)
+    if slim != saved:
+        write_json_atomic(out_file, {"generated_at": now(), "extractor_version": EXTRACTOR_VERSION, "jobs": slim})
         result.wrote = True
     rej_file = root / "normalized" / "rejected.json"
     old_rej = read_json(rej_file, default=None)

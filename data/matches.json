@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T04:59:51+00:00",
+  "generated_at": "2026-12-22T05:12:41+00:00",
   "evaluated_on": "2026-12-21",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 13656,
-    "matches": 9175,
-    "excluded": 4481
+    "normalized": 13794,
+    "matches": 9208,
+    "excluded": 4586
   },
   "matches": [
     {
@@ -24231,6 +24231,52 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Manager-Engineer-Senior-Bridge-Rating-AB-T5L-4X7/608124917/",
+      "source_id": "cn",
+      "title": "Manager Engineer Senior Bridge Rating",
+      "company": "CN (Canadian National Railway)",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Edmonton-Manager-Engineer-Senior-Bridge-Rating-AB-T5L-4X7/608124917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Supervisor-Transportation-AB-T5L-4X7/608971917/",
+      "source_id": "cn",
+      "title": "Supervisor Transportation",
+      "company": "CN (Canadian National Railway)",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Edmonton-Supervisor-Transportation-AB-T5L-4X7/608971917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://navcanada.wd10.myworkdayjobs.com/NAV_Careers/job/Ottawa/AIM-IFP-Designer--3-positions-available-_JR-8170",
       "source_id": "navcanada",
       "title": "Flight Procedures Designer – Pilot-Non Flying (3 positions available)",
@@ -29599,6 +29645,76 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.cn.ca/job/Fort-Frances-Supervisor-Transportation-ON-P9A-3B8/608669817/",
+      "source_id": "cn",
+      "title": "Supervisor Transportation",
+      "company": "CN (Canadian National Railway)",
+      "location": "Fort Frances, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Fort-Frances-Supervisor-Transportation-ON-P9A-3B8/608669817/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Charny-Constable-Queb-G6X-2M2/606714617/",
+      "source_id": "cn",
+      "title": "Constable",
+      "company": "CN (Canadian National Railway)",
+      "location": "Quebec City, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Charny-Constable-Queb-G6X-2M2/606714617/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Manager-Talent-Acquisition-Queb-H3B-2M9/608915217/",
+      "source_id": "cn",
+      "title": "Manager Talent Acquisition",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal HQ, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Manager-Talent-Acquisition-Queb-H3B-2M9/608915217/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.nshealth.ca/iwk/job/Halifax-Respiratory-Therapist%2C-Respiratory-Therapy-Nova-B3K-6R8/609174517/",
       "source_id": "nshealth",
       "title": "Respiratory Therapist, Respiratory Therapy",
@@ -31276,6 +31392,30 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Expert-Telecom-System-Architecture-CA-Queb-H3B-2M9/607027217/",
+      "source_id": "cn",
+      "title": "Expert Telecom System Architecture-CA",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Expert-Telecom-System-Architecture-CA-Queb-H3B-2M9/607027217/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/innovates/AlbertaInnovates/jobs/698",
@@ -41125,6 +41265,29 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.cn.ca/job/Kamloops-Manager%2C-Bridges-and-Structures-BC-Brit-V2H-1K3/606275317/",
+      "source_id": "cn",
+      "title": "Manager, Bridges and Structures- BC",
+      "company": "CN (Canadian National Railway)",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Kamloops-Manager%2C-Bridges-and-Structures-BC-Brit-V2H-1K3/606275317/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://navcanada.wd10.myworkdayjobs.com/NAV_Careers/job/Edmonton/Human-Resources-Business-Advisor_JR-8668",
       "source_id": "navcanada",
       "title": "Human Resources Business Advisor",
@@ -49483,6 +49646,53 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Senior-Counsel-Labour-&-Employment-Queb-H3B-2M9/608242917/",
+      "source_id": "cn",
+      "title": "Senior Counsel Labour & Employment",
+      "company": "CN (Canadian National Railway)",
+      "location": "Brampton, ON; Edmonton, AB; Montreal HQ, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Senior-Counsel-Labour-&-Employment-Queb-H3B-2M9/608242917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Manager-National-Claims-Queb-H3B-2M9/608229917/",
+      "source_id": "cn",
+      "title": "Manager National Claims",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Manager-National-Claims-Queb-H3B-2M9/608229917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72651",
@@ -59930,6 +60140,404 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T2P-2V7/608488517/",
+      "source_id": "cn",
+      "title": "Intern-Stage Market Analyst Bulk - Analyste de marché - Vrac",
+      "company": "CN (Canadian National Railway)",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T2P-2V7/608488517/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Business-Analyst-Commercial-and-Supply-Chain-Analyste-d'affaires-Commercial-et-cha%C3%AE-Queb-H3B-2M9/608485117/",
+      "source_id": "cn",
+      "title": "Intern-Stage Business Analyst - Commercial and Supply Chain-Analyste d'affaires - Commercial et chaîne d'approvisionnement",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Business-Analyst-Commercial-and-Supply-Chain-Analyste-d'affaires-Commercial-et-cha%C3%AE-Queb-H3B-2M9/608485117/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst",
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Business-Analyst-SAP-Foundation-Analyste-d'affaires-Fondations-SAP-Queb-H3B-2M9/608479617/",
+      "source_id": "cn",
+      "title": "Intern-Stage Business Analyst - SAP Foundation - Analyste d'affaires - Fondations SAP",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Business-Analyst-SAP-Foundation-Analyste-d'affaires-Fondations-SAP-Queb-H3B-2M9/608479617/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Ottawa-Intern-Stage-Government-Affairs-Affaires-gouvernementales-ON-K1V-9S6/608470417/",
+      "source_id": "cn",
+      "title": "Intern-Stage Government Affairs - Affaires gouvernementales",
+      "company": "CN (Canadian National Railway)",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Ottawa-Intern-Stage-Government-Affairs-Affaires-gouvernementales-ON-K1V-9S6/608470417/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Business-Development-D%C3%A9veloppement-des-affaires-Queb-H3B-2M9/608473817/",
+      "source_id": "cn",
+      "title": "Intern-Stage Business Development - Développement des affaires",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Business-Development-D%C3%A9veloppement-des-affaires-Queb-H3B-2M9/608473817/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Winnipeg-Intern-Stage-Mechanical-Car-MB-R2J-0T8/608467517/",
+      "source_id": "cn",
+      "title": "Intern-Stage Mechanical Car",
+      "company": "CN (Canadian National Railway)",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Winnipeg-Intern-Stage-Mechanical-Car-MB-R2J-0T8/608467517/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T2P-2V7/608488817/",
+      "source_id": "cn",
+      "title": "Intern-Stage Market Analyst Bulk - Analyste de marché - Vrac",
+      "company": "CN (Canadian National Railway)",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T2P-2V7/608488817/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Project-Management-Facilities-Gestion-de-projets-Installations-Queb-H3B-2M9/608901317/",
+      "source_id": "cn",
+      "title": "Intern-Stage Project Management - Facilities - Gestion de projets - Installations",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Project-Management-Facilities-Gestion-de-projets-Installations-Queb-H3B-2M9/608901317/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Labour-Relations-Compliance-and-Non-Ops-Relations-de-travail-Conformit%C3%A9-et-Exploitati-Queb-H3B-2M9/608926217/",
+      "source_id": "cn",
+      "title": "Intern-Stage Labour Relations Compliance and Non-Ops - Relations de travail Conformité et Exploitation non ops",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Labour-Relations-Compliance-and-Non-Ops-Relations-de-travail-Conformit%C3%A9-et-Exploitati-Queb-H3B-2M9/608926217/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Mechanical-Approvisionnement-M%C3%A9canique-Queb-H3B-2M9/608485917/",
+      "source_id": "cn",
+      "title": "Intern-Stage Procurement - Mechanical - Approvisionnement - Mécanique",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Mechanical-Approvisionnement-M%C3%A9canique-Queb-H3B-2M9/608485917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Mechanical-Approvisionnement-M%C3%A9canique-Queb-H3B-2M9/608485717/",
+      "source_id": "cn",
+      "title": "Intern-Stage Procurement - Mechanical - Approvisionnement - Mécanique",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Mechanical-Approvisionnement-M%C3%A9canique-Queb-H3B-2M9/608485717/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-People-Analytics-Analytique-des-personnes-Queb-H3B-2M9/608484217/",
+      "source_id": "cn",
+      "title": "Intern-Stage People Analytics - Analytique des personnes",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-People-Analytics-Analytique-des-personnes-Queb-H3B-2M9/608484217/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Strategy-Strat%C3%A9gie-Queb-H3B-2M9/608483917/",
+      "source_id": "cn",
+      "title": "Intern-Stage Strategy - Stratégie",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Strategy-Strat%C3%A9gie-Queb-H3B-2M9/608483917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Energy-Management-Network-Operations-Gestion-de-l'%C3%A9nergie-Exploitation-du-r%C3%A9seau-Queb-H3B-2M9/608466117/",
+      "source_id": "cn",
+      "title": "Intern-Stage Energy Management - Network Operations - Gestion de l'énergie - Exploitation du réseau",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Energy-Management-Network-Operations-Gestion-de-l'%C3%A9nergie-Exploitation-du-r%C3%A9seau-Queb-H3B-2M9/608466117/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-3rd-Party-Risk-Management-Approvisionnement-Gestion-des-risques-li%C3%A9s-Queb-H3B-2M9/608482817/",
+      "source_id": "cn",
+      "title": "Intern-Stage Procurement - 3rd Party Risk Management - Approvisionnement - Gestion des risques liés aux tiers",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-3rd-Party-Risk-Management-Approvisionnement-Gestion-des-risques-li%C3%A9s-Queb-H3B-2M9/608482817/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Brampton-Intern-Stage-Market-Analyst-Regional-Sales-Analyste-March%C3%A9-Ventes-r%C3%A9gionales-ON-L6T-5A4/608483717/",
+      "source_id": "cn",
+      "title": "Intern-Stage Market Analyst Regional Sales - Analyste Marché - Ventes régionales",
+      "company": "CN (Canadian National Railway)",
+      "location": "Brampton, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Brampton-Intern-Stage-Market-Analyst-Regional-Sales-Analyste-March%C3%A9-Ventes-r%C3%A9gionales-ON-L6T-5A4/608483717/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-HR-Service-Excellence-Excellence-des-services-RH-Queb-H3B-2M9/609176917/",
+      "source_id": "cn",
+      "title": "Intern-Stage HR Service Excellence - Excellence des services RH",
+      "company": "CN (Canadian National Railway)",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-HR-Service-Excellence-Excellence-des-services-RH-Queb-H3B-2M9/609176917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/Bronfman-Building/Tenure-Track-Position-in-Accounting--Desautels-Faculty-of-Management--McGill-University_JR0000080360",
       "source_id": "mcgill",
       "title": "Tenure-Track Position in Accounting, Desautels Faculty of Management, McGill University",
@@ -63190,6 +63798,178 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T0M-0T0/609073517/",
+      "source_id": "cn",
+      "title": "Intern-Stage Market Analyst Bulk - Analyste de marché - Vrac",
+      "company": "CN (Canadian National Railway)",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Calgary-Intern-Stage-Market-Analyst-Bulk-Analyste-de-march%C3%A9-Vrac-AB-T0M-0T0/609073517/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Strategy-Indigenous-QC-H3B-2M9/609076117/",
+      "source_id": "cn",
+      "title": "Intern Strategy - Indigenous",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal HQ, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Strategy-Indigenous-QC-H3B-2M9/609076117/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Intern-Energy-Management-Network-Operations-Indigenous-AB-T5L-4X7/609080317/",
+      "source_id": "cn",
+      "title": "Intern Energy Management - Network Operations - Indigenous",
+      "company": "CN (Canadian National Railway)",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Edmonton-Intern-Energy-Management-Network-Operations-Indigenous-AB-T5L-4X7/609080317/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Senior-Manager-Labour-Relations-QC-H3B-2M9/608857017/",
+      "source_id": "cn",
+      "title": "Senior Manager Labour Relations",
+      "company": "CN (Canadian National Railway)",
+      "location": "Edmonton, AB; Montreal HQ, QC; Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Senior-Manager-Labour-Relations-QC-H3B-2M9/608857017/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Business-Analyst-Commercial-and-Supply-Chain-Indigenous-QC-H3B-2M9/609034017/",
+      "source_id": "cn",
+      "title": "Intern-Business Analyst - Commercial and Supply Chain - Indigenous",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal HQ, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Business-Analyst-Commercial-and-Supply-Chain-Indigenous-QC-H3B-2M9/609034017/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "analyst",
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Manager-Labour-Relations-AB-T5L-4X7/607799217/",
+      "source_id": "cn",
+      "title": "Manager Labour Relations",
+      "company": "CN (Canadian National Railway)",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Edmonton-Manager-Labour-Relations-AB-T5L-4X7/607799217/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Inclusion-Queb-H3B-2M9/609175417/",
+      "source_id": "cn",
+      "title": "Intern-Stage Inclusion",
+      "company": "CN (Canadian National Railway)",
+      "location": "Montreal, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.cn.ca/job/Montreal-Intern-Stage-Inclusion-Queb-H3B-2M9/609175417/",
+      "application_email": null,
+      "first_seen": "2026-12-22T05:04:42+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://langara.wd10.myworkdayjobs.com/External_Employment_Opportunities/job/Main-Campus/CS-Instructor---RMT---Teaching-Assistant_JR-4515",
@@ -251978,6 +252758,847 @@
     {
       "job_key": "https://jobs.nutrien.com/North-America/job/Rocanville-Electrical-Engineering-Technologist-SK-S0A-3L0/605415217/",
       "title": "Electrical Engineering Technologist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Burlington-Train-Conductor-ON-L7R-3X5/606277017/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Kamloops-Mechanic-A-0501-Brit-V2H-1K3/606879217/",
+      "title": "Mechanic A - 0501",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Smithers-Track-Maintenance-Foreperson-BC-V0J-2N0/607531617/",
+      "title": "Track Maintenance Foreperson",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Valemount-Supervisor-Track-Maintenance-CA-Brit-V0E-2Z0/606405017/",
+      "title": "Supervisor Track Maintenance-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Corporate-Communications-Communications-corporatives-Queb-H3B-2M9/609056517/",
+      "title": "Intern-Stage Corporate Communications - Communications corporatives",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Brampton-Intern-Stage-Customer-Experience-Exp%C3%A9rience-client-ON-L6T-5A4/609055317/",
+      "title": "Intern-Stage Customer Experience - Expérience client",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Prince-George-Diesel-Engine-HDM-BC-V2N-2K8/608592517/",
+      "title": "Diesel Engine HDM",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Yarbo-Track-Welder-SK-S0A-4V0/607531317/",
+      "title": "Track Welder",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Yarbo-Track-Maintainer-Truck-Driver-SK-S0A-4V0/607550717/",
+      "title": "Track Maintainer Truck Driver",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Winnipeg-Intern-Stage-Liability-Data-Management-Gestion-des-donn%C3%A9es-sur-la-responsabilit%C3%A9-civile-MB-R2J-0T8/608467817/",
+      "title": "Intern-Stage Liability Data Management - Gestion des données sur la responsabilité civile",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Senior-Specialist-Engineer-Bridge-Design-AB-T5L-4X7/606910017/",
+      "title": "Senior Specialist Engineer Bridge Design",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Toronto-Intern-Environmental-Data-Analytics-and-Dashboards-Indigenous-ON-L7J-2E6/609035917/",
+      "title": "Intern Environmental Data Analytics and Dashboards - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Canadian-Property-Tax-Indigenous-QC-H3B-2M9/609057417/",
+      "title": "Intern-Canadian Property Tax - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Prince-George-Supervisor-Mechanical%2C-Locomotive-Brit-V2N-2K8/606975717/",
+      "title": "Supervisor Mechanical, Locomotive",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Dawson-Creek-Rail-Track-Maintainer-%28Northern-BC%29-BC-V1G-2W6/607616117/",
+      "title": "Rail Track Maintainer (Northern BC)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "closed: closing date 2026-11-30 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Moncton-Bridges-&-Structures-Assistant-Foreperson-NB-E1E-4T6/607118017/",
+      "title": "Bridges & Structures Assistant Foreperson",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Work-Equipment-Truck-DriverTractor-Trailer-AB-T5L-4X7/607757717/",
+      "title": "Work Equipment Truck Driver/Tractor Trailer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Senior-Counsel-Real-Estate-Queb-H3B-2M9/608533817/",
+      "title": "Senior Counsel Real Estate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Brampton-Intern-Domestic-Inside-Sales-Indigenous-ON-L6T-5A4/609070317/",
+      "title": "Intern-Domestic Inside Sales - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Safety-Systems-Indigenous-QC-H3B-2M9/609071117/",
+      "title": "Intern - Safety Systems - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Receivables-Management-Indigenous-QC-H3B-2M9/609077117/",
+      "title": "Intern Receivables Management - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Peace-River-Track-Maintenance-Foreperson-AB-T8S-1J3/607119117/",
+      "title": "Track Maintenance Foreperson",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Moncton-Bridgeperson-Truck-Driver-NB-E1E-4T6/607118317/",
+      "title": "Bridgeperson Truck Driver",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Superintendent-Transportation-CA-Queb-H3B-2M9/609129517/",
+      "title": "Superintendent Transportation-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vancouver-Bridgetender-BC-V3R-6T5/607774717/",
+      "title": "Bridgetender",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Raymore-Track-Maintainer-Truck-Driver-SK-S0A-3S0/607754317/",
+      "title": "Track Maintainer Truck Driver",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Diesel-Engine-HDM-QC-H1T-5B1/607075517/",
+      "title": "Diesel Engine HDM",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-HR-Center-Indigenous-QC-H3B-2M9/609075017/",
+      "title": "Intern-HR Center - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Sarnia-Train-Conductor-ON-N7T-7H6/608770517/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Peace-River-Rail-Track-Maintainer-%28Northern-AB%29-AB-T8S-1J3/607118917/",
+      "title": "Rail Track Maintainer (Northern AB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Winnipeg-Supervisor-S&C-Maintenance-CA-MB-R2J-0T8/608502617/",
+      "title": "Supervisor S&C Maintenance-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Toronto-Work-Equipment-HDM-%28Great-Lakes%29-ON-L7J-2E6/607446717/",
+      "title": "Work Equipment HDM (Great Lakes)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Director-Labour-&-Employment-CA-Queb-H3B-2M9/609099317/",
+      "title": "Director Labour & Employment-CA",
+      "reasons": [
+        "closed: closing date 2026-12-20 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Senior-Counsel-Commercial-Law-Queb-H3B-2M9/608251217/",
+      "title": "Senior Counsel Commercial Law",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Kamloops-Work-Equipment-HDM-%28Mechanic-A%29-BC-V2H-1K3/607293317/",
+      "title": "Work Equipment HDM (Mechanic A)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Sudbury-Supervisor-Track-Maintenance-CA-ON-P3A-4R7/609051217/",
+      "title": "Supervisor Track Maintenance-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Mechanic-Advisor-Queb-H3B-2M9/606721117/",
+      "title": "Mechanic Advisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Benefit-Indigenous-QC-H3B-2M9/609084617/",
+      "title": "Intern-Benefit - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Employee-Experience-Indigenous-QC-H3B-2M9/609085217/",
+      "title": "Intern-Employee Experience - Indigenous",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Thunder-Bay-Train-Conductor-ON-P7B-6T2/608763917/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Moncton-Diesel-Engine-HDM-NB-E1E-4T6/609093617/",
+      "title": "Diesel Engine HDM",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Brampton-Heavy-Duty-Mechanic-%28Intermodal%29-ON-L6T-5A4/607152417/",
+      "title": "Heavy Duty Mechanic (Intermodal)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Receivables-Management-Gestion-des-comptes-clients-Queb-H3B-2M9/608918617/",
+      "title": "Intern-Stage Receivables Management - Gestion des comptes clients",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Receivables-Management-Gestion-des-comptes-clients-Queb-H3B-2M9/608916917/",
+      "title": "Intern-Stage Receivables Management - Gestion des comptes clients",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Identity-and-Access-Management-Integration-Gestion-des-identit%C3%A9s-et-des-acc%C3%A8s-Int-Queb-H3B-2M9/608939617/",
+      "title": "Intern-Stage Identity and Access Management - Integration - Gestion des identités et des accès - Intégration",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Performance-Approvisionnement-Performance-Queb-H3B-2M9/608941017/",
+      "title": "Intern-Stage Procurement - Performance - Approvisionnement - Performance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-HR-Center-Centre-RH-Queb-H3B-2M9/608486417/",
+      "title": "Intern-Stage HR Center - Centre RH",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-HR-Center-Centre-RH-Queb-H3B-2M9/608942517/",
+      "title": "Intern-Stage HR Center - Centre RH",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Center-of-Expertise-Approvisionnement-Centre-d'expertise-Queb-H3B-2M9/608484917/",
+      "title": "Intern-Stage Procurement - Center of Expertise - Approvisionnement - Centre d'expertise",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Software-Engineering-Developer-D%C3%A9veloppeur-en-g%C3%A9nie-logiciel-Queb-H3B-2M9/608952617/",
+      "title": "Intern-Stage Software Engineering Developer - Développeur en génie logiciel",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Receivables-Management-Gestion-des-comptes-clients-Queb-H3B-2M9/608917817/",
+      "title": "Intern-Stage Receivables Management - Gestion des comptes clients",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Receivables-Management-Gestion-des-comptes-clients-Queb-H3B-2M9/609027517/",
+      "title": "Intern-Stage Receivables Management - Gestion des comptes clients",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Identity-and-Access-Management-Integration-Gestion-des-identit%C3%A9s-et-des-acc%C3%A8s-Int-Queb-H3B-2M9/608486717/",
+      "title": "Intern-Stage Identity and Access Management - Integration - Gestion des identités et des accès - Intégration",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Receivables-Management-Gestion-des-comptes-clients-Queb-H3B-2M9/609027917/",
+      "title": "Intern-Stage Receivables Management - Gestion des comptes clients",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Performance-Approvisionnement-Performance-Queb-H3B-2M9/608486617/",
+      "title": "Intern-Stage Procurement - Performance - Approvisionnement - Performance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Center-of-Expertise-Approvisionnement-Centre-d'expertise-Queb-H3B-2M9/608946217/",
+      "title": "Intern-Stage Procurement - Center of Expertise - Approvisionnement - Centre d'expertise",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Software-Engineering-Developer-D%C3%A9veloppeur-en-g%C3%A9nie-logiciel-Queb-H3B-2M9/608484617/",
+      "title": "Intern-Stage Software Engineering Developer - Développeur en génie logiciel",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Saskatoon-Rail-Track-Maintainer-Production-%28Prairie-West%29-SK-S7M-5P5/606274817/",
+      "title": "Rail Track Maintainer - Production (Prairie West)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Performance-Approvisionnement-Performance-Queb-H3B-2M9/608941617/",
+      "title": "Intern-Stage Procurement - Performance - Approvisionnement - Performance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Peace-River-Assistant-Track-Supervisor-AB-T8S-1J3/606345417/",
+      "title": "Assistant Track Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Saskatoon-Mechanic-A-0501-SK-S7M-5P5/606679717/",
+      "title": "Mechanic A - 0501",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Winnipeg-Rail-Track-Maintainer-Production-%28Prairie-East%29-MB-R2J-0T8/606275017/",
+      "title": "Rail Track Maintainer - Production (Prairie East)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Winnipeg-Train-Conductor-%28Winnipeg%29-MB-R2J-0T8/608434017/",
+      "title": "Train Conductor (Winnipeg)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Engineering-Materials-Approvisionnement-Mat%C3%A9riel-d'ing%C3%A9nierie-Queb-H3B-2M9/608483517/",
+      "title": "Intern-Stage Procurement - Engineering Materials - Approvisionnement - Matériel d'ingénierie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Work-Equipment-and-Fleet-Mat%C3%A9riel-de-voie-et-parc-de-v%C3%A9hicules-Queb-H3B-2M9/608483317/",
+      "title": "Intern-Stage Work Equipment and Fleet - Matériel de voie et parc de véhicules",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Prince-Rupert-Car-Mechanic-%28Freight-Car-Repairer%29-BC-V8J-1A2/606410917/",
+      "title": "Car Mechanic (Freight Car Repairer)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Canadian-Property-Tax-Imp%C3%B4t-foncier-canadien-Queb-H3B-2M9/608472517/",
+      "title": "Intern-Stage Canadian Property Tax - Impôt foncier canadien",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Intern-Stage-Car-Productivity-Network-Operations-AB-T5L-4X7/608465617/",
+      "title": "Intern-Stage Car Productivity - Network Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Melville-Train-Conductor-Eastern-SK-SK-S0A-2P0/606277617/",
+      "title": "Train Conductor - Eastern SK",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Receivables-Management-Queb-H3B-2M9/608478117/",
+      "title": "Intern-Stage Receivables Management",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/L%C3%A9vis-Car-Mechanic-%28Freight-Car-Repairer%29-QC-G6X-3S8/607753217/",
+      "title": "Car Mechanic (Freight Car Repairer)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Onboard-and-Network-Developer-D%C3%A9veloppeur-de-syst%C3%A8mes-de-bord-et-de-r%C3%A9seau-Queb-H3B-2M9/608482617/",
+      "title": "Intern-Stage Onboard and Network Developer - Développeur de systèmes de bord et de réseau",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Peace-River-Assistant-Supervisor-Track-Maintenance-CA-AB-T8S-1J3/606549917/",
+      "title": "Assistant Supervisor Track Maintenance-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Est-Senior-Engineer-or-Senior-Officer%2C-Signals-and-Communication-Design-Queb-H1T-5B1/608218417/",
+      "title": "Senior Engineer or Senior Officer, Signals and Communication Design",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Procurement-Construction-and-Specialized-Services-Approvisionnement-Construction-Queb-H3B-2M9/608483117/",
+      "title": "Intern-Stage Procurement - Construction and Specialized Services - Approvisionnement - Construction et services spécialisés",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Moncton-Heavy-Duty-Mechanic-%28Intermodal%29-New-E1E-4T6/609159017/",
+      "title": "Heavy Duty Mechanic (Intermodal)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-Benefit-Avantages-sociaux-Queb-H3B-2M9/608929817/",
+      "title": "Intern-Stage Benefit - Avantages sociaux",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Est-Intern-Stage-Engineering-Public-Works-Travaux-publics-de-l'Ing%C3%A9nierie-Queb-H1T-5B1/609179417/",
+      "title": "Intern-Stage Engineering Public Works - Travaux publics de l'Ingénierie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Saskatoon-S&C-Apprentice-%28SK%29-SK-S7M-5P5/606711517/",
+      "title": "S&C Apprentice (SK)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Winnipeg-S&C-Apprentice-%28MB%29-MB-R2J-0T8/606605117/",
+      "title": "S&C Apprentice (MB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Fort-Frances-S&C-Apprentice-%28ON-North%29-ON-P9A-3B8/606604917/",
+      "title": "S&C Apprentice (ON North)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Rail-Track-Maintainer-Production-%28Quebec%29-QC-H1T-5B1/608454417/",
+      "title": "Rail Track Maintainer - Production (Quebec)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Train-Conductor-AB-T5L-4X7/606276017/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Intern-Stage-HRIS-SIRH-Queb-H3B-2M9/608486217/",
+      "title": "Intern-Stage HRIS - SIRH",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Kamloops-Train-Conductor-BC-V2H-1K3/606697117/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Terrace-Train-Conductor-BC-North-%28TCRC%29-BC-V8G-5V6/606158417/",
+      "title": "Train Conductor - BC North (TCRC)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Prince-George-Train-Conductor-BC-V2N-2K8/606275617/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/McLennan-Train-Conductor-AB-T0H-2L0/606276217/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vaughan-Intern-Stage-Industrial-Hygienist-Safety-Hygi%C3%A8ne-industrielle-S%C3%A9curit%C3%A9-ON-L4K-1B9/608471617/",
+      "title": "Intern-Stage Industrial Hygienist - Safety - Hygiène industrielle - Sécurité",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Montreal-Electrician-Building-Maintenance-Queb-H4T-1K2/606594617/",
+      "title": "Electrician - Building Maintenance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vaughan-Supervisor-S&C-Hump-Maintenance-CA-ON-L4K-1B9/609165517/",
+      "title": "Supervisor S&C Hump Maintenance-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vaughan-Supervisor-S&C-Hump-Maintenance-CA-ON-L4K-1B9/608132417/",
+      "title": "Supervisor S&C Hump Maintenance-CA",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vaughan-Intern-Stage-Environmental-Data-Analytics-and-Dashboards-ON-L4K-1B9/608477017/",
+      "title": "Intern-Stage Environmental Data Analytics and Dashboards",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vaughan-Intern-Stage-Design-and-Construction-Agent-Conception-et-construction-ON-L4K-1B9/609177617/",
+      "title": "Intern-Stage Design and Construction - Agent Conception et construction",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vaughan-Intern-Stage-Engineering-Public-Works-Travaux-publics-de-l'Ing%C3%A9nierie-ON-L4K-1B9/609184817/",
+      "title": "Intern-Stage Engineering Public Works - Travaux publics de l'Ingénierie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Grande-Cache-Train-Conductor-AB-North-%28SAR%29-AB-T0E-0Y0/606276417/",
+      "title": "Train Conductor - AB North (SAR)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Jasper-Train-Conductor-AB-T0E-1E0/606276617/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Williams-Lake-Train-Conductor-BC-V2G-3P5/607511217/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Vancouver-Train-Conductor-BC-V3R-6T5/606275817/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Capreol-Train-Conductor-ON-P0M-1H0/606277817/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Chetwynd-Train-Conductor-BC-V0C-1J0/608858617/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Fort-St_-John-Train-Conductor-BC-V1J-5T8/608858217/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Sioux-Lookout-Train-Conductor-ON-P8T-1C9/607771617/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Hornepayne-Train-Conductor-ON-P0M-1Z0/607771917/",
+      "title": "Train Conductor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.cn.ca/job/Edmonton-Supervisor-Track-Production-CA-AB-T5L-4X7/608283517/",
+      "title": "Supervisor Track Production-CA",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],

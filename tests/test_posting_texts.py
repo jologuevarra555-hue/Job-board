@@ -1,0 +1,80 @@
+"""The job list (data/normalized/jobs.json) leaves out the posting texts, which data/raw/ already holds, and gets them back
+when it is read. With them the list reached 89 MB on 2026-12-22; GitHub refuses a file over 100 MB."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from pipeline.normalize import normalize_all
+from pipeline.storage import read_jobs, read_json, write_json_atomic
+
+SRC = {"id": "acme", "company": "Acme", "url": "https://acme.ca/jobs", "default_location": "Calgary, AB"}
+
+
+def posting(n, text):
+    url = f"https://acme.ca/jobs/{n}"
+    return {"canonical_url": url, "posting_url": url, "listing_url": "https://acme.ca/jobs", "title": f"Job {n}",
+            "first_seen": "2026-12-20T00:00:00Z", "last_seen": "2026-12-22T00:00:00Z", "listed_now": True, "document_text": text}
+
+
+class PostingTextsStoredOnce(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.data = Path(tmp.name) / "data"
+        self.list = self.data / "normalized" / "jobs.json"
+        self.raw = self.data / "raw" / "acme" / "postings.json"
+
+    def save(self, *posts):
+        write_json_atomic(self.raw, {"source_id": "acme", "retrieved_at": "2026-12-22T00:00:00Z", "postings": list(posts)})
+
+    def test_texts_are_left_out_of_the_file_and_put_back_when_read(self):
+        self.save(posting(1, "Drive the truck."), posting(2, None))
+        self.assertTrue(normalize_all(self.data, [SRC]).wrote)
+        self.assertNotIn("Drive the truck", self.list.read_text(encoding="utf-8"))
+        self.assertEqual([j["description"] for j in read_jobs(self.list)["jobs"]], ["Drive the truck.", None])
+        self.assertFalse(normalize_all(self.data, [SRC]).wrote)                 # nothing changed: not written again
+
+    def test_a_changed_text_is_a_change(self):
+        self.save(posting(1, "Old text."))
+        normalize_all(self.data, [SRC])
+        self.save(posting(1, "New text."))
+        self.assertTrue(normalize_all(self.data, [SRC]).wrote)
+        self.assertEqual(read_jobs(self.list)["jobs"][0]["description"], "New text.")
+
+    def test_a_list_written_with_texts_becomes_small_by_itself(self):
+        self.save(posting(1, "Drive the truck."))
+        normalize_all(self.data, [SRC])
+        before = read_jobs(self.list)
+        write_json_atomic(self.list, before)                                      # as every list was until 2026-12-22
+        self.assertIn("Drive the truck", self.list.read_text(encoding="utf-8"))
+        self.assertEqual(read_jobs(self.list), before)
+        self.assertTrue(normalize_all(self.data, [SRC]).wrote)
+        self.assertNotIn("Drive the truck", self.list.read_text(encoding="utf-8"))
+        self.assertEqual(read_jobs(self.list)["jobs"], before["jobs"])
+
+    def test_a_text_the_employers_file_does_not_have_stays_in_the_list(self):
+        self.save(posting(1, "Drive the truck."))
+        normalize_all(self.data, [SRC])
+        write_json_atomic(self.list, read_jobs(self.list))
+        self.raw.unlink()
+        normalize_all(self.data, [SRC])
+        self.assertEqual(read_jobs(self.list)["jobs"][0]["description"], "Drive the truck.")
+
+    def test_an_unreadable_employer_file_keeps_the_job(self):
+        self.save(posting(1, "Drive the truck."))
+        normalize_all(self.data, [SRC])
+        good = self.raw.read_text(encoding="utf-8")
+        self.raw.write_text("{ broken", encoding="utf-8")
+        self.assertEqual(len(normalize_all(self.data, [SRC]).problems), 1)
+        self.assertEqual([j["title"] for j in read_jobs(self.list)["jobs"]], ["Job 1"])
+        self.raw.write_text(good, encoding="utf-8")                               # repaired: the text is back
+        self.assertEqual(read_jobs(self.list)["jobs"][0]["description"], "Drive the truck.")
+
+    def test_no_list_yet(self):
+        self.assertIsNone(read_jobs(self.list))
+        self.assertIsNone(read_json(self.list))
+
+
+if __name__ == "__main__":
+    unittest.main()

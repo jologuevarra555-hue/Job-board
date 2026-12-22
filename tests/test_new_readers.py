@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pipeline import storage
 from pipeline import add_source, check_site as cs
 from pipeline.cli import load_sources
 from pipeline.fetch import FetchError, Fetched
@@ -220,7 +221,7 @@ class BoardCollection(TempData):
         self.run_with(LEVER)
         res = normalize_all(self.dir, [self.SRC])
         self.assertEqual(res.rejected, [])
-        jobs = json.loads((self.dir / "normalized" / "jobs.json").read_text())["jobs"]
+        jobs = storage.read_jobs(self.dir / "normalized" / "jobs.json")["jobs"]
         j = next(x for x in jobs if x["title"] == "Crime Analyst")
         self.assertEqual((j["company"], j["location"], j["employment_status"], j["division"]),
                          ("Acme", "Edmonton, AB", "Full-time", "Intelligence"))
@@ -280,7 +281,7 @@ class StandardJobDataCollection(TempData):
         sj.fetch_source(self.SRC, self.dir, fetch_fn=f2, robots_fn=allow, sleep=lambda s: None)
         self.assertNotIn("https://careers.example.ca/jobs/policy-analyst-77", f2.requested)   # unchanged: not re-read
         normalize_all(self.dir, [self.SRC])
-        jobs = json.loads((self.dir / "normalized" / "jobs.json").read_text())["jobs"]
+        jobs = storage.read_jobs(self.dir / "normalized" / "jobs.json")["jobs"]
         self.assertEqual((jobs[0]["closing_date"], jobs[0]["location"]), ("2026-12-31", "Red Deer, AB"))
 
     def test_sitemap_that_stamps_every_job_with_its_own_time(self):

@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline import storage
 from pipeline.extract import extract_fields, find_date
 from pipeline.normalize import normalize_all
 from pipeline.validate import validate_job
@@ -110,7 +111,7 @@ class Normalize(unittest.TestCase):
                 raw_post("Scanned Posting", "https://example.ca/c.pdf", None, retrieval_error="PDF has no extractable text")]
 
     def load(self, d):
-        return json.loads((Path(d) / "normalized" / "jobs.json").read_text())["jobs"]
+        return storage.read_jobs(Path(d) / "normalized" / "jobs.json")["jobs"]
 
     def test_records_are_valid_and_honest(self):
         with tempfile.TemporaryDirectory() as d:

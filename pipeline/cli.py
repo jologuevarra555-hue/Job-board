@@ -23,7 +23,7 @@ from bs4 import BeautifulSoup
 from .budget import deadline
 from .run import run_source
 from .sources import ADAPTERS
-from .storage import read_json, write_bytes_atomic
+from .storage import read_jobs, read_json, write_bytes_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -216,7 +216,7 @@ def cmd_normalize(args):
 
 
 def cmd_report(args):
-    doc = read_json(ROOT / "data" / "normalized" / "jobs.json", default=None)
+    doc = read_jobs(ROOT / "data" / "normalized" / "jobs.json")
     if not doc:
         print("No normalized jobs yet. Run:  python -m pipeline.cli normalize")
         return 1
