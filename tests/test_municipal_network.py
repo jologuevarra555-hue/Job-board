@@ -11,6 +11,7 @@ from pipeline.sources import municipal_network as mn
 
 FIX = Path(__file__).parent / "fixtures"
 JOB = (FIX / "municipal_network_job.html").read_text(encoding="utf-8")
+FRENCH_JOB = (FIX / "municipal_network_job_fr.html").read_text(encoding="utf-8")
 PDF_JOB = (FIX / "municipal_network_job_pdf.html").read_text(encoding="utf-8")
 HOST = "https://municipalinfonet.com"
 LIST = HOST + "/sitemap_jobs_MS.xml"
@@ -63,6 +64,11 @@ class Municipal(unittest.TestCase):
         text = saved["postings"][0]["document_text"]
         self.assertTrue(text.startswith("The town is looking for a GIS coordinator.\n\nContact\n"), text[:80])
 
+    def test_a_scanned_pdf_is_linked(self):
+        with mock.patch.object(mn, "pdf_to_text", return_value=(None, 2)):
+            _, saved = self.run_once(source("kamloops", "Kamloops, BC"))
+        self.assertTrue(saved["postings"][0]["document_text"].startswith(f"The full posting is a scanned PDF: {PDF}\n\nContact"))
+
     def test_a_broken_pdf_is_reported_not_hidden(self):
         r, saved = self.run_once(source("kamloops", "Kamloops, BC"))
         self.assertIn("1 failed", r.message)
@@ -81,8 +87,19 @@ class Municipal(unittest.TestCase):
         self.assertEqual([(r["job_id"], r["employer"], r["title"]) for r in rows],
                          [("495274", "ville-de-longueuil", "Cadet policier")])
         self.assertEqual(mn._day("1er février 2027 avant 16:30"), "2027-02-01")
-        self.assertEqual(mn._day("11 janvier 2027"), "2027-01-11")
+        self.assertEqual(mn._day("Le dimanche 10 janvier 2027 avant 23:30"), "2027-01-10")
         self.assertIsNone(mn._day("Concours ouvert"))
+        job = mn.parse_job_page(FRENCH_JOB, url)
+        self.assertEqual((job["title"], job["location"], job["closing_date"], job["closing_date_text"], job["pdf"]),
+                         ("Technicien(ne) en bibliothèque - Banque de candidature", "Laval, QC", "2026-12-31",
+                          "Le jeudi 31 décembre 2026", None))
+        self.assertIn("Exigences\n", job["text"])
+
+    def test_untidy_facts(self):                                   # as Kamloops writes them
+        page = JOB.replace('"addressLocality": "Summerside"', '"addressLocality": "Kamloops,"').replace(
+            "Full-time Permanent </div>", "(Permanent, Full-Time)</div>")
+        job = mn.parse_job_page(page, KAMLOOPS)
+        self.assertEqual((job["location"], job["employment_status"]), ("Kamloops, PE", "Permanent, Full-Time"))
 
     def test_jobs_are_valid_and_shown(self):
         src = source()

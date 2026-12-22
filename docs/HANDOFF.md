@@ -84,7 +84,7 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
 - `abmunis` = Alberta Municipalities' board (abmunis.ca/jobs, 44 jobs): **Okotoks** (1 job) and **St. Albert** (none today).
 - `municipal_network` = the Municipal Information Network, English (municipalinfonet.com, 264 jobs) and French (rimq.qc.ca, 372):
   **Kamloops** (25), **Kelowna** (3), **Maple Ridge** (2), **Longueuil** (3), **Laval** (2); **Coquitlam**, **Chilliwack** and **Kingston**
-  post there too but have none today. 20 s between pages, so 10 job pages a run. This makes Job Bank through Firecrawl unnecessary
+  post there too but have none today. 20 s between pages and most postings are a PDF (two pages each), so 8 jobs a run. This makes Job Bank through Firecrawl unnecessary
   for these cities (it may still list a few more of their jobs).
 - A city with 0 jobs in the last three lines is normal: it appears by itself when it posts there.
 - **CN:** cn.ca refuses, but its own job site careers.cn.ca allows reading (`sf_rmk`, sitemap, `canada_only`). Every job is there in
@@ -97,7 +97,7 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
    its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off.
 2. **More towns from the same two boards**, one sources.json entry each: Penticton (4 jobs), Prince George, Yellowknife, West Kelowna,
    Medicine Hat, Leduc County; Lévis, Gatineau, Terrebonne, Trois-Rivières; and on abmunis.ca Olds, Drumheller, Taber, Edson.
-3. **data/normalized/jobs.json is 82 MB and GitHub refuses files over 100 MB** (about 16,000 jobs). When that happens no
+3. **data/normalized/jobs.json is 85 MB (it was 78 the day before) and GitHub refuses files over 100 MB** (about 16,000 jobs). When that happens no
    collection can be saved. 62 MB of it is the posting texts, which are also in data/raw/. Fix this before adding Loblaw or
    chat 1's next 100 employers.
 4. Still blocked: York Region, Newmarket, Whitehorse (HRSmart allows single job pages, `/hr/ats/Posting/view/<n>`, but forbids the
