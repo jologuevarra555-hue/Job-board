@@ -69,6 +69,12 @@ class FetchEnabled(unittest.TestCase):
         self.assertEqual((self.called, any_ok, any_failed), ([], False, False))
         self.assertTrue(all(r[2] == "paused" for r in rows))
 
+    def test_each_employer_that_was_read_is_announced_for_saving(self):
+        fake = lambda s, out_root, delay=1.0, **kw: RunResult("ok" if s["id"] == "a" else "fetch_failed", "msg")
+        done = []
+        cli.fetch_enabled(self.root, run=fake, say=lambda *a, **k: None, on_read=done.append)
+        self.assertEqual(done, ["a"])                                          # a failed one keeps its saved jobs
+
     def test_the_command_writes_the_summary_and_step_outputs(self):
         summary, outputs = self.root / "summary.md", self.root / "outputs.txt"
         fake = lambda s, out_root, delay=1.0, **kw: RunResult("ok" if s["id"] == "a" else "fetch_failed", "msg")

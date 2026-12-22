@@ -20,7 +20,7 @@ except ModuleNotFoundError:  # Python older than 3.11
     tomllib = None
 
 from .fetch import utcnow
-from .relevance import focus_text
+from .relevance import focus_text, plain
 from .storage import read_jobs, read_json, write_json_atomic
 
 DEFAULTS = {
@@ -116,7 +116,12 @@ def today_in(tz_name: str, now: datetime = None) -> date:
 # ------------------------------------------------------------------ matching
 def find_terms(text: str, terms) -> list:
     """Whole words or phrases, any capitalisation: 'analyst' matches 'Crime Analyst' but not 'analytics'."""
-    return [t for t in terms if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", text or "", re.I)]
+    text = text or ""
+    # A plain "is it in there at all" is about 50 times faster than the pattern, and rules out most words. With 31,000
+    # postings that matters: the patterns alone took 40 seconds, in which another save could get in first (2026-12-22).
+    low = plain(text) if terms else ""
+    return [t for t in terms if (not t.isascii() or t.lower() in low)
+            and re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", text, re.I)]
 
 
 def closing_info(job: dict, today: date) -> dict:

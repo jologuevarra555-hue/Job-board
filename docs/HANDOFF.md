@@ -211,9 +211,12 @@ First reading: 400 jobs, all but 3 with text, 362 with pay. One was in the Unite
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
   and are read one after another, because Workday answers HTTP 429 when read at once. Within a lane the employer that waited
   longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).
-  Saving (`scripts/save_data.py`): when a chat changes sources.json, or another run saves data, while a collection is
-  reading, the job list is worked out again on top of the newest version and the collection is kept (before 2026-12-22 all
-  of it was thrown away). It still stops when two runs hold different versions of an employer that was already saved.
+  Saving (`scripts/save_data.py`), since 2026-12-22, for all three collecting workflows: the robot saves while others keep
+  changing the project. Every ten minutes it saves the employers it has finished, while it reads the next ones. What was read
+  goes to GitHub first, on top of whatever was merged meanwhile; the job list follows (15 seconds to work out, was 50+) and is
+  worked out again at most once because of merges. An employer that someone else saved a different version of keeps theirs,
+  and only that employer waits for the next run. The merge robot knows these saves (only `data/` changed): it does not
+  test a chat's work again because of one (`publish_merge` in `scripts/auto-merge.sh`).
 - **New employers** (`.github/workflows/new-employers.yml`): after every merge it reads only
   the employers just switched on that have no saved jobs yet (`fetch-enabled --only-new`), then publishes the board.
 - **Find job sites** (`scripts/find_sites.py`, manual): checks `discover/candidates.json` (199 employers) and prints a
