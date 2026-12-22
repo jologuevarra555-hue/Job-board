@@ -33,3 +33,7 @@ ADAPTERS.update(avanti_plus=avanti_plus, pinpoint=pinpoint)
 from . import talcura   # noqa: E402
 
 ADAPTERS.update(talcura=talcura)
+
+from . import manitoba, prevueaps, scout_talent   # noqa: E402  (chat 5: governments and towns)
+
+ADAPTERS.update(manitoba=manitoba, prevueaps=prevueaps, scout_talent=scout_talent)

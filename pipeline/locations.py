@@ -76,6 +76,33 @@ REGIONAL.update({
                      "indwell", "cmhayork"), "ON"),
     "ymcaquebec": "QC", "renaissance": "QC", "ancnl": "NL", "novascotiaspca": "NS",
 })
+# chat 5's governments, agencies, police and towns: those that work in one town, and those that work in one province
+LOCAL.update({
+    "haltonhills": "Halton Hills ON", "stthomas": "St. Thomas ON", "tecumseh": "Tecumseh ON", "lakeshore": "Lakeshore ON",
+    "orangeville": "Orangeville ON", "bluemountains": "Thornbury ON", "eastgwillimbury": "East Gwillimbury ON",
+    "clarington": "Bowmanville ON", "aurora": "Aurora ON", "midland": "Midland ON", "sarnia": "Sarnia ON",
+    "leamington": "Leamington ON", "woodstock": "Woodstock ON", "tillsonburg": "Tillsonburg ON", "kingsville": "Kingsville ON",
+    "belleville": "Belleville ON", "dryden": "Dryden ON", "newtecumseth": "Alliston ON", "bradfordwg": "Bradford ON",
+    "kenora": "Kenora ON", "portcolborne": "Port Colborne ON", "orillia": "Orillia ON", "stratford": "Stratford ON",
+    "saugeenshores": "Port Elgin ON", "clarencerockland": "Rockland ON", "ingersoll": "Ingersoll ON",
+    "kawarthalakes": "Lindsay ON", "mirabel": "Mirabel QC", "pointeclaire": "Pointe-Claire QC", "vaudreuildorion": "Vaudreuil-Dorion QC",
+    "sechelt": "Sechelt BC", "whistler": "Whistler BC", "dawsoncreek": "Dawson Creek BC", "banff": "Banff AB",
+    "wetaskiwin": "Wetaskiwin AB", "highriver": "High River AB", "brooks": "Brooks AB", "thompson": "Thompson MB",
+    "dieppe": "Dieppe NB", "mountpearl": "Mount Pearl NL", "colchester": "Truro NS", "pier21": "Halifax NS",
+    **dict.fromkeys(("torontozoo", "tch", "tpl", "pho", "infrastructureontario", "fsra", "osc"), "Toronto ON"),
+    "niagaraparks": "Niagara Falls ON", "kingstonpolice": "Kingston ON", "sudburypolice": "Sudbury ON", "deltapolice": "Delta BC",
+    "vicpd": "Victoria BC", "legbc": "Victoria BC", "bcpension": "Victoria BC", "reginapolice": "Regina SK", "wcbsask": "Regina SK",
+    "lethbridgepolice": "Lethbridge AB", "carewest": "Calgary AB", "wcbmb": "Winnipeg MB", "cmhr": "Winnipeg MB",
+    "historymuseum": "Gatineau QC", "nationalgallery": "Ottawa ON", "hydroottawa": "Ottawa ON",
+    "stl": "Laval QC", "rtc": "Québec QC", "rtl": "Longueuil QC", "workplacenl": "St. John's NL",
+})
+REGIONAL.update({
+    **dict.fromkeys(("agco", "trca", "mpac", "legalaidon", "ontariohealth", "ontarionorthland", "countyofbrant", "perthcounty",
+                     "peterboroughcounty", "greycounty", "elgincounty", "norfolkcounty", "peelpolice", "niagarapolice", "yrp", "esa"), "ON"),
+    **dict.fromkeys(("legalaidbc", "bcer", "bcassessment", "bcsc", "bcfsa"), "BC"),
+    **dict.fromkeys(("sha", "saskgov", "saskenergy", "slga", "ehealthsask"), "SK"),
+    "legalaidab": "AB", "wrha": "MB", "exo": "QC", "investquebec": "QC", "countyofkings": "NS", "wcbns": "NS",
+})
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
 CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York Campus"): "Toronto, ON",

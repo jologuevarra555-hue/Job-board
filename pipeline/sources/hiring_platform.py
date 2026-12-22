@@ -7,14 +7,20 @@ page that carries the tag is treated as forbidden: nothing on it is used (the Ci
 
 The fetching rules (robots.txt, waiting, what counts as closed) are html_pages.fetch_source's, unchanged. No HTTP happens
 in the parse functions."""
+import time
+from dataclasses import replace
 from types import SimpleNamespace
 
 from bs4 import BeautifulSoup
 
-from ..fetch import FetchError, fetch as default_fetch
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
+from ..urls import absolute, same_site
 from . import html_pages
 from .city_pages import ParseError, _job, _label, _row, _text, _unique, date_in
+
+NEXT = ".paginate a.next_page[href]"
+MAX_LIST_PAGES = 20
 
 
 def noindex(html) -> bool:
@@ -27,10 +33,18 @@ def parse_listing(html, base_url):
     items = soup.select(".vidcruiter-job-item")
     if not items:
         raise ParseError("the job list was not found: the page layout may have changed")
-    if soup.select_one(".paginate a[href]"):           # never seen: without the other pages, open jobs would look closed
-        raise ParseError("the job list now has more than one page, which this reader does not read yet")
-    return _unique(_row(a, base_url, employment_status=_text(item.select_one(".vidcruiter-job-item-description-title")) or None)
+    if soup.select_one(".paginate a[href]"):           # fetch_source adds the other pages; without them, open jobs would look closed
+        raise ParseError("the job list has more than one page, and the others were not read")
+    return _unique(_row(a, base_url, **_second_line(item))
                    for item in items if (a := item.select_one('.vidcruiter-job-item-title a[href*="/processes/"]')))
+
+
+def _second_line(item) -> dict:
+    """The line under a job's title: the kind of job (Barrie) or, in Saugeen Shores, "Closing Date: January 22, 2027"."""
+    text = _text(item.select_one(".vidcruiter-job-item-description-title"))
+    if text.lower().startswith("closing date"):
+        return {"closing_text": text.partition(":")[2].strip()}
+    return {"employment_status": text or None}
 
 
 def parse_job_page(html, url):
@@ -49,11 +63,34 @@ def parse_job_page(html, url):
                 closing_date=date_in(closing), closing_date_text=closing)
 
 
-def fetch_source(source, out_root, *, fetch_fn=default_fetch, **kw):
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, delay=1.0, **kw):
     def allowed(url, **options):
         page = fetch_fn(url, **options)
         if noindex(page.body):
             raise FetchError("blocked by robots: the page carries a noindex tag, which the site's robots.txt says to follow")
         return page
-    return html_pages.fetch_source(SimpleNamespace(parse_listing=parse_listing, parse_job_page=parse_job_page,
-                                                   ParseError=ParseError), source, out_root, fetch_fn=allowed, **kw)
+
+    def whole_list(url, **options):
+        """A long list (Orillia) has more pages: their jobs are added to the first page. When one of them can't be read the
+        whole list is not used, because the jobs on it would look closed."""
+        page = allowed(url, **options)
+        if url != source["url"]:
+            return page
+        soup = BeautifulSoup(page.body, "html.parser")
+        read, more = {url}, soup.select_one(NEXT)
+        while more:
+            url = absolute(url, more["href"])
+            if url in read or not same_site(url, source["url"]) or len(read) >= MAX_LIST_PAGES or not robots_fn(url):
+                raise FetchError(f"{url}: the next page of the job list can't be read")
+            read.add(url)
+            sleep(delay)
+            following = BeautifulSoup(allowed(url, expect="html").body, "html.parser")
+            soup.select(".vidcruiter-job-item")[-1].insert_after(*following.select(".vidcruiter-job-item"))
+            more = following.select_one(NEXT)
+        if len(read) == 1:
+            return page
+        for links in soup.select(".paginate"):
+            links.decompose()
+        return replace(page, body=str(soup).encode("utf-8"))
+    return html_pages.fetch_source(SimpleNamespace(parse_listing=parse_listing, parse_job_page=parse_job_page, ParseError=ParseError),
+                                   source, out_root, fetch_fn=whole_list, robots_fn=robots_fn, sleep=sleep, delay=delay, **kw)
