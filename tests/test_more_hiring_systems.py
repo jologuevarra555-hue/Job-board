@@ -217,6 +217,20 @@ class AdpWorkforceNow(unittest.TestCase):
         self.assertTrue(all("lang=fr_CA&locale=fr_CA" in u for u in asked))
         self.assertTrue(saved["1"]["posting_url"].endswith("&lang=fr_CA"))
 
+    def test_an_empty_list_is_looked_up_in_the_other_languages(self):
+        none = json.dumps({"jobRequisitions": [], "meta": {"totalNumber": 0}})
+        some = json.dumps({"jobRequisitions": [self.req("92_1", "Cook")], "meta": {"totalNumber": 1}})
+        pages = {"job-requisitions/92_1?": json.dumps({**self.req("92_1", "Cook"), "requisitionDescription": "<p>Cook.</p>"}),
+                 "lang=en_CA": none, "lang=en_US": some}
+        r, saved, asked = run(adp_wfn, self.SRC, pages)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertTrue(saved["1"]["posting_url"].endswith("&lang=en_US"))
+        r, saved, asked = run(adp_wfn, self.SRC, {"job-requisitions?": none})
+        self.assertEqual(r.status, "no_postings_found")
+        self.assertEqual([u.partition("&lang=")[2][:5] for u in asked], ["en_CA", "en_US", "fr_CA"])
+        r, saved, asked = run(adp_wfn, {**self.SRC, "lang": "fr_CA"}, {"job-requisitions?": none})
+        self.assertEqual(len(asked), 1)                                # a language that was given is the only one asked
+
 
 if __name__ == "__main__":
     unittest.main()

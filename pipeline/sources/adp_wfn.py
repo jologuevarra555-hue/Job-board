@@ -16,7 +16,8 @@ Optional: "skip_titles", a pattern (upper or lower case alike) for jobs that are
 Association (2026-12-22) uses it for home support jobs whose text describes the one person the worker would live with.
 
 Optional: "lang": "fr_CA" for an employer that posts in French only: the English list is then empty (Renaissance Québec,
-2026-12-22: 0 jobs in English, 46 in French).
+2026-12-22: 0 jobs in English, 46 in French). Without "lang", an empty Canadian English list is looked up in U.S. English and
+in French as well (e4c shows its jobs in U.S. English only): an empty list and a list in another language look the same.
 """
 import json
 import re
@@ -30,12 +31,13 @@ from .sf_rmk import CLOSING, parse_date
 
 API = "https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
 PAGE = "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
+LANGUAGES = ("en_CA", "en_US", "fr_CA")
 PER_PAGE = 20
 MAX_JOBS = 500
 
 
 def _lang(source) -> str:
-    return source.get("lang") or "en_CA"
+    return source.get("lang") or LANGUAGES[0]
 
 
 def _query(source) -> str:
@@ -119,18 +121,21 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                  delay=1.0):
     from ..run import RunResult      # imported here to avoid a circular import
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
-    rows, seen, total, sha = [], set(), None, None
     skip = re.compile(source["skip_titles"], re.I) if source.get("skip_titles") else None
     try:
-        while len(rows) < MAX_JOBS + 1:
-            got = get(list_url(source, len(rows)))
-            sha = sha or got.sha256
-            reqs, stated = parse_list(got.body)
-            total = stated if total is None else total
-            new = [row(source, r) for r in reqs if r.get("itemID") and r["itemID"] not in seen]
-            seen.update(r["item_id"] for r in new)
-            rows += new
-            if not new or (total is not None and len(rows) >= total):
+        for lang in [source["lang"]] if source.get("lang") else LANGUAGES:
+            source, rows, seen, total, sha = dict(source, lang=lang), [], set(), None, None
+            while len(rows) < MAX_JOBS + 1:
+                got = get(list_url(source, len(rows)))
+                sha = sha or got.sha256
+                reqs, stated = parse_list(got.body)
+                total = stated if total is None else total
+                new = [row(source, r) for r in reqs if r.get("itemID") and r["itemID"] not in seen]
+                seen.update(r["item_id"] for r in new)
+                rows += new
+                if not new or (total is not None and len(rows) >= total):
+                    break
+            if rows:
                 break
     except FetchError as e:
         kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
