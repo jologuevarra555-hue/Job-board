@@ -6,3 +6,7 @@ Read CLAUDE.md for project rules and checks. Use one fresh checkout or worktree 
 2. Inspect the full task diff and untracked files before saving. Save only this task through `bash scripts/safe-push.sh "summary"`. The queue publishes successful changes. Never bypass a failed check, force-push, or discard another session's work.
 3. If two sessions changed a file, inspect both diffs from the merge base. Preserve both changes, merge current origin/main locally, review the result and test it. If the goals conflict, ask the owner. For an already queued branch, retain its name and SHA and reconcile it before resubmitting. Do not delete or replace it without approval.
 4. After saving, report the queue branch, tests and confirmed build or pending status. Start the next task from a fresh checkout. Never reset a checkout that contains ongoing work.
+
+# Where jobs may come from
+
+Owner's rule, 2026-12-22, for every agent and chat. Collect jobs only from an employer's own official job site, or the hiring system that site links to. Never collect postings, descriptions or other job data from Job Bank (jobbank.gc.ca, guichetemplois.gc.ca), LinkedIn or Indeed: third parties post there and it is hard to confirm they are real. Job Bank may only be used to find the name of a possible or missing employer. Leave out small local businesses without an official careers page. Do not add another job board without asking the owner. Only the owner changes this rule. Details: CLAUDE.md and "Where jobs may come from" in docs/HANDOFF.md.

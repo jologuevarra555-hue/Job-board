@@ -7,6 +7,20 @@ This project is worked on by several chats at once. Keep them in sync.
 ## Start every session
 - Run `git pull origin main` first (or start from a fresh clone), so you edit the newest files, not an old copy.
 
+## Where jobs may come from (owner's rule, 2026-12-22)
+The board must feel legitimate: real, well-known employers only.
+- Collect jobs only from an employer's own official job site, or the hiring system that site links to.
+- **Never collect from Job Bank** (jobbank.gc.ca, guichetemplois.gc.ca): no postings, descriptions or other job data, even when the
+  employer's own site cannot be read. The same goes for boards such as LinkedIn and Indeed. Third parties post there, it is hard
+  to confirm they are real, and Job Bank cuts descriptions short and is not always accurate.
+- Job Bank may only be used to find the name of a possible or missing employer. Then collect from that employer's own job site;
+  if there is none we can read, the employer stays off the board.
+- No small local businesses (a neighbourhood store, an auto shop, a phone shop). An employer needs an official website with a
+  careers page and must fit one of the owner's three categories.
+- GC Jobs (the federal government's own site) stays, and so do the few public-sector boards listed in `docs/HANDOFF.md`, until the
+  owner says otherwise. Do not add another job board without asking the owner.
+- Only the owner changes this rule. Details: "Where jobs may come from" in `docs/HANDOFF.md`.
+
 ## How to save (automatic; several chats never cancel each other)
 - Save ONLY with `scripts/safe-push.sh "what changed"`. Chats NEVER push to `main`.
   No plain `git push`, no force-push, no `git reset` to an old copy. **No approval popup is needed; the owner wants this fully automatic.**

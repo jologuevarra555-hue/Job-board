@@ -65,6 +65,29 @@ class SfRmk(unittest.TestCase):
 
 
 
+class PlaceInTheAddress(unittest.TestCase):
+    """Coast Capital names the town only in the job's address (chat 4, 2026-12-22)."""
+    SITE = "https://careers.coastcapitalsavings.com/Coast_Capital/job/"
+
+    def test_town_before_the_title_and_canadian_postal_code_after_it(self):
+        for slug, title, place in (
+                ("Saanichton-Member-Services-Representative-Central-Saanich-Brit-V8M-2H8/1459783700/",
+                 "Member Services Representative - Central Saanich", "Saanichton, BC"),
+                ("Nanaimo-Member-Advice-Specialist-Aulds-Rd-%28Namaimo%29-Brit-V9T-6J6/1458155600/",
+                 "Member Advice Specialist - Aulds Rd (Namaimo)", "Nanaimo, BC"),
+                ("St_-John%27s-Planner-NL-A1B-3Z9/5/", "Planner", "St. John's, NL"),
+                ("St_-John-apos-s-Planner-NL-A1B-3Z9/5/", "Planner", "St. John's, NL"),
+                ("Toronto-ON-Tax-Manager-ON-M5H-0A9/1/", "Tax Manager", "Toronto, ON"),
+                ("RICHMOND-HILL-Planner-ON-L4C-4Y5/2/", "Planner", "Richmond Hill, ON")):
+            self.assertEqual(sf_rmk._place_in_address(self.SITE + slug, title), place)
+
+    def test_never_guessed(self):
+        for slug, title in (("Mercedes-Seasonal-Stock-Associate-TX-78570/1434165600/", "Seasonal Stock Associate"),
+                            ("Surrey-Database-Engineer-Brit-V3T-0K7/3/", "Something else"),
+                            ("Database-Engineer-Brit-V3T-0K7/3/", "Database Engineer"), ("Planner/4/", "Planner")):
+            self.assertIsNone(sf_rmk._place_in_address(self.SITE + slug, title))
+
+
 class Sitemap(unittest.TestCase):
     """Newer sites fill the search page in the browser; their public sitemap.xml has every job (saved 2026-12-16)."""
     def test_feed_with_full_text(self):
