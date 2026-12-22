@@ -13,6 +13,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
    and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
+ * "job_query": a pattern for the part after "?" of a job's address, for a site whose job pages all have the same path
+   (St. Andrew's College: "/page/careers-detail?pk=1646016"). Without it an address with a "?" is not a job.
  * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
@@ -40,7 +42,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
-from ..htmltext import html_to_text
+from ..htmltext import INVISIBLE, html_to_text
 from ..locations import resolve
 from ..urls import absolute, canonical, page_base, same_site
 from . import html_pages
@@ -70,7 +72,6 @@ class ParseError(Exception):
     pass
 
 
-INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")         # EGADZ: "F\u200dull Time Receptionist" cannot be found by "full time"
 
 
 def _text(el) -> str:
@@ -163,7 +164,9 @@ def parse_listing(html: str, base_url: str, source) -> list:
         pdf = _is_pdf(url)
         url = url.partition("?")[0] if pdf or source.get("drop_query") else url    # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)
-        if not url.startswith("https://") or not same_site(url, base_url) or where.query:
+        if not url.startswith("https://") or not same_site(url, base_url):
+            continue
+        if where.query and not (source.get("job_query") and re.search(source["job_query"], where.query)):
             continue
         if not path.search(where.path) or NEVER.search(where.path) or url == canonical(base_url):
             continue

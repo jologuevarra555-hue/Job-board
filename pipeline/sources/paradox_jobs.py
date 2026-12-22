@@ -117,9 +117,9 @@ def read_list(source, get, start=1, already=0) -> tuple:
                 return rows, total, False, sha, page
             got = get(base if page == 1 else f"{base}/page/{page}", expect="html")
             new, stated = parse_list(got.body.decode("utf-8", errors="replace"), base)
-        except (FetchError, ParseError):
-            if page == start:
-                raise
+        except (FetchError, ParseError) as e:
+            if page == start and (start == 1 or not (isinstance(e, ParseError) or "HTTP 404" in str(e))):
+                raise                               # going on at a page that is not there any more: the list ended before it
             return rows, total, False, sha, None   # a later page failed: keep what was read, mark nothing closed
         sha, total = sha or got.sha256, stated if total is None else total
         unseen = [r for r in new if r["url"] not in seen]

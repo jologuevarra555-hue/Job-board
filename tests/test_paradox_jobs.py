@@ -138,6 +138,17 @@ class Fetch(unittest.TestCase):
         self.assertIn("nothing was marked as no longer listed", first[0].message)
         self.assertNotIn("nothing was marked", third[0].message)
 
+    def test_the_page_to_go_on_with_is_gone(self):          # the list became shorter meanwhile: its jobs are read all the same
+        def pages(url):
+            if url.endswith("/page/2"):
+                raise FetchError("HTTP 404")
+            return JOB if "/job/" in url else LIST.replace('"totalJob": 5', '"totalJob": 20').encode()
+        with mock.patch.object(P, "exhausted", side_effect=[True, *[False] * 9]):
+            first, second = run(dict(SOURCE, join_towns=False, list_hours=20), pages, times=2)
+        self.assertEqual((second[0].status, [u.rsplit("/", 1)[1] for u in second[2] if "/job/" not in u]), ("ok", ["2"]))
+        self.assertTrue(all(p["document_text"] for p in second[1]["postings"]))
+        self.assertIn("nothing was marked as no longer listed", second[0].message)
+
     def test_refusals_and_changes(self):
         def no(url):
             raise FetchError(f"{url}: HTTP 403")

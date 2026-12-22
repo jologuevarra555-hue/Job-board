@@ -29,6 +29,7 @@ from pathlib import Path
 
 from ..budget import exhausted
 from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, utcnow
+from ..htmltext import INVISIBLE
 from ..storage import read_json, write_json_atomic
 
 MAX_CHARS = 60_000
@@ -134,7 +135,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
             st["location"] = previous["location"]
         rec = {
             "canonical_url": url, "source_job_id": r.get("job_id") or prior.get("source_job_id"),
-            "title": r.get("title") or prior.get("title"), "section": r.get("category") or r.get("department"),
+            "title": INVISIBLE.sub("", r.get("title") or "") or prior.get("title"), "section": r.get("category") or r.get("department"),
             "company": source["company"], "posting_url": r.get("posting_url") or url, "listing_url": source["url"],
             "application_url": r.get("application_url") or prior.get("application_url"),
             "first_seen": prior.get("first_seen", now), "last_seen": now, "listed_now": True,
@@ -156,7 +157,7 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
                 job = dict(read(r))
                 text = (job.pop("text", None) or "").strip()
                 rec["application_url"] = job.pop("application_url", None) or rec["application_url"]
-                rec["title"] = job.get("title") or rec["title"]
+                rec["title"] = INVISIBLE.sub("", job.get("title") or "") or rec["title"]
                 rec["structured"] = _merge(st, job)
                 rec["retrieval_error"] = None if text else "the job page has no posting text"
             except errors_type as e:
