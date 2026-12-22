@@ -8,7 +8,7 @@ collide with the other chats.
 - **Chat 5 takes** only employers that are on nobody's list: `discover/candidates_public.json` (170: federal bodies with a
   job site of their own, provinces and territories, agencies, police) and `discover/candidates_towns.json` (309 cities,
   towns, counties and regional districts). It may also improve the `gc_jobs` reader (chat 1 is not working on it).
-- **Chat 1 keeps** its third list (from "Pembina Pipeline" on in `candidates.json`), iCIMS, Job Bank, Niagara and Peel.
+- **Chat 1 keeps** its third list (from "Pembina Pipeline" on in `candidates.json`), iCIMS, Niagara and Peel.
 - **Chat 2 keeps** its two lists and the readers `abmunis` and `municipal_network`, with the towns named in its next steps.
 - **Chat 3** has non-profits (`docs/NONPROFITS.md`), **chat 4** businesses (`docs/PRIVATE.md`).
 - `tests/test_find_sites.py` fails when the same employer is on two lists.

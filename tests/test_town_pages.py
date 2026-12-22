@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import Fetched
-from pipeline.sources import civicplus, own_pages
+from pipeline.sources import civicplus, one_page, own_pages
 
 NOW = "2026-12-22T12:00:00+00:00"
 HOME = "https://www.town.ca/careers/"
@@ -83,6 +83,16 @@ class PdfPostings(unittest.TestCase):
         source = {"company": "RDCK", "place_pattern": r"^[A-Z][A-Za-z .'-]+, BC$"}
         self.assertEqual(own_pages.parse_job_page(page, HOME, source)["location"], "Creston, BC")
         self.assertIsNone(own_pages.parse_job_page(page.replace("<p>Creston, BC</p>", ""), HOME, source)["location"])
+
+    def test_a_title_just_before_its_block(self):
+        """Wilmot and Kincardine: p.tab with the title, then the job's text beside it, for each job."""
+        text = "Assists students in safely crossing roadways on their way to and from school. " * 4
+        page = (f'<div class="accordion"><p class="tab"><a>FMT – Crossing Guard</a></p><div class="info"><p>{text}</p></div>'
+                f'<p class="tab"><a>Labourer</a></p><div class="info"><p>{text}</p></div></div>')
+        source = {"job_selector": ".accordion > .info", "title_before": "p.tab", "title_prefix": "FMT – "}
+        rows = one_page.parse_page(page, HOME, source)
+        self.assertEqual([(r["title"], r["url"]) for r in rows],
+                         [("Crossing Guard", HOME + "#crossing-guard"), ("Labourer", HOME + "#labourer")])
 
     def test_title_without_the_towns_name(self):
         page = "<title>Accounting Generalist - Region of Queens Municipality</title><main>" + "The Generalist supports us. " * 20 + "</main>"
