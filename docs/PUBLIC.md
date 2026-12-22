@@ -24,22 +24,42 @@ the same job would then be on the board twice.
 - When GC Jobs only links to an agency's own site and that site is read too (Bank of Canada, CMHC), the board shows the job
   once, from the agency's own site (`without_copies` in `pipeline/board.py`, compared by the address of the job page).
 
-## State (2026-12-22)
-- **Looked up:** all 479 employers of both lists. 109 fit a reader the project already has and are in `sources.json`, right
-  after GC Jobs. 89 of them read correctly in a trial (`quick:<ids>`) and are on: Canadian Nuclear Laboratories, NRC, Marine
+## State (2026-12-22, second save of the day)
+- **Looked up:** all 479 employers of both lists. About 190 of them are in `sources.json` and on.
+- **First group (Build 135):** 94 employers that fit a reader the project already had: Canadian Nuclear Laboratories, NRC, Marine
   Atlantic, Canadian Forces Morale and Welfare Services, Saskatchewan Health Authority, WorkSafe-type boards, securities and
-  energy regulators, transit agencies, police services and about 50 towns and counties. Eleven of those had no job that day.
-- **Still off:** Winnipeg Regional Health Authority (its site lists all of Manitoba's health regions: the name shown must be
-  right first), York Regional Police, WCB Nova Scotia, Electrical Safety Authority, Toronto Public Library, Perth County,
-  Orillia (another page layout), BC Securities Commission, and Workday's slow server (PSP, Ontario Health, OSC, Hydro Ottawa).
-- **Not readable, their choice (do not work around it):** robots.txt or the site refuses automated reading: Québec, Yukon and
-  Nunavut governments, Surrey Police, Durham Police, Hamilton Police, Port of Vancouver, Trans Mountain, Sépaq, NSLC, ROM. A
-  robot check: Prince Edward Island, Port Hope, Côte Saint-Luc, Drummondville. A "noindex" tag: Amherstburg, Essex and Renfrew
-  (curos.ca), Bathurst (Collage). Ontario's robots.txt forbids its page of all jobs. UKG (15 towns such as Caledon, Muskoka,
-  Lambton, Lloydminster) and HRSmart (BC Public Service, Innisfil, Simcoe County) have no reader.
-- **Next:** readers for the governments of Manitoba, Newfoundland and Labrador, Northwest Territories and New Brunswick;
-  Saskatchewan's is on Oracle (`saskgov`); hiring systems several towns share (PrevueAPS, Workland, Scout Talent); then the 228
-  towns that list jobs on a page of their own (the `own_pages` reader).
-- **Left alone until the owner decides (chat 2 asked):** Penticton, Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc
-  County, Lévis, Gatineau, Terrebonne, Trois-Rivières, Olds, Drumheller, Taber, Edson.
+  energy regulators, transit agencies, police services and about 50 towns and counties.
+- **Second group (Build 141 and the save after it):**
+  - **Governments:** Manitoba (`manitoba`), Newfoundland and Labrador (`newfoundland`, 72 jobs at the first trial), Northwest
+    Territories (`prevueaps`), and Manitoba's health regions on one site (`wrha`: 1,704 jobs, 300 job pages a run at most).
+  - **Towns that list jobs on their own site** (`own_pages`): about 60. Its settings (selectors, prefixes, PDF postings) are
+    explained at the top of `pipeline/sources/own_pages.py`. A posting that is a scanned PDF is shown with its title only.
+  - **Towns on CivicPlus** (`civicplus`): 14. Their job pages are filled in by the visitor's browser and their robots.txt
+    says that links and short excerpts may be used: the board shows the start of the text and links to the town's own page.
+  - York Regional Police, WCB Nova Scotia, Hydro Ottawa; OSC and Ontario Health when Workday's slow server answers.
+- **Prepared, but off:** Collingwood, Niagara-on-the-Lake, Oromocto, Camrose County and Prince Edward County (Ontario) read
+  correctly on one try and answered with a robot check on another: that is a no. County of Grande Prairie waits for chat 4's
+  new `smartrecruiters` reader. PSP Investments (Workday's slow server; also hires abroad).
+- **Not readable, their choice (do not work around it):**
+  - robots.txt or the site refuses: Québec, Yukon and Nunavut governments, Surrey, Durham and Hamilton Police, Port of Vancouver,
+    Trans Mountain, Sépaq, NSLC, ROM. Ontario's robots.txt forbids its page of all jobs.
+  - a robot check: Prince Edward Island, Port Hope, Côte Saint-Luc, Drummondville, Lincoln, Bruce County, Mission, Petawawa,
+    Campbell River, Comox, Courtenay, Esquimalt, Colwood, Central Saanich, Quesnel, Osoyoos, Sunshine Coast, Squamish-Lillooet
+    and North Okanagan regional districts, Drayton Valley, Peace River, Lac Ste. Anne County, Coaldale, Wheatland County,
+    Saint-Jérôme, Saguenay, Shawinigan, Saint-Lambert, Amherst, New Glasgow, Lunenburg district, Yarmouth, Truro, West Hants,
+    Corner Brook, and the towns on Workland.
+  - a "noindex" tag: Amherstburg, Essex, Renfrew and Central Okanagan (curos.ca), Bathurst, Electrical Safety Authority,
+    Crowsnest Pass.
+  - UKG (21 employers such as Caledon, Muskoka, Lambton, Lloydminster, Yukon Hospitals, TSSA): robots.txt forbids the service that fills the
+    job list. HRSmart (BC Public Service, Innisfil, Simcoe County): robots.txt forbids the list.
+- **Readable in theory, no reader yet:** jobs written on one page without an address of their own, or filled in by the browser
+  (Owen Sound, Kincardine, Wilmot, Brockville, Frontenac County, Essex County, MD of Greenview, Boucherville, Magog,
+  Victoriaville, Blainville, Town of Bonnyville, Lac La Biche); New Brunswick's government (form pages); Saskatchewan's
+  (Oracle, `saskgov`, answered "not found"); BC Securities Commission; Peel police; Toronto Public Library (needs a login).
+- **Waiting for the owner's answer:** the two shared boards where municipalities post jobs themselves (municipalinfonet.com and its
+  French side rimq.qc.ca; abmunis.ca) are not the towns' own sites. Ten cities already use them (chat 2). They would also give
+  Penticton, Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc County, Lévis, Gatineau, Terrebonne,
+  Trois-Rivières, Olds, Taber, Edson, and towns with a robot check: Saguenay, Shawinigan, Drummondville, Saint-Jérôme,
+  Saint-Lambert, Campbell River, Sunshine Coast Regional District. On 2026-12-22 the English board had 264 jobs of
+  76 employers and the French one 372 jobs of 140 (list: `discover/dump_urls_chat5g.txt`).
 - The web addresses in both lists were written from memory: check that a site really is that government before switching it on.

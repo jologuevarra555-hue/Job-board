@@ -469,7 +469,7 @@
       "url": "https://careers.wrha.mb.ca",
       "official_domain": "wrha.mb.ca",
       "found_on": "https://careers.wrha.mb.ca",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Manitoba",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -492,7 +492,7 @@
       "url": "https://careers.wcb.ns.ca",
       "official_domain": "wcb.ns.ca",
       "found_on": "https://careers.wcb.ns.ca",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Halifax, NS",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
@@ -505,7 +505,7 @@
       "url": "https://jobs.yrp.ca",
       "official_domain": "yrp.ca",
       "found_on": "https://jobs.yrp.ca",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Aurora, ON",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
@@ -10816,7 +10816,7 @@
       "url": "https://www.hiring.gov.nl.ca/Competitions/Public",
       "official_domain": "gov.nl.ca",
       "found_on": "https://www.hiring.gov.nl.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. John's, NL",
       "refresh_hours": 168
     },
@@ -10828,7 +10828,7 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "huroncounty.ca",
       "found_on": "https://www.huroncounty.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Goderich, ON",
       "refresh_hours": 168,
       "text_selector": ".et_pb_section_0_tb_body"
@@ -10842,7 +10842,7 @@
       "title_prefix": "Job Opportunity: ?",
       "official_domain": "huntsville.ca",
       "found_on": "https://www.huntsville.ca/news/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Huntsville, ON",
       "refresh_hours": 168,
       "text_selector": ".content-col.left-col"
@@ -10855,7 +10855,7 @@
       "job_path": "^/job/[a-z0-9-]+/?$",
       "official_domain": "northumberland.ca",
       "found_on": "https://northumberland.ca/county-government/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cobourg, ON",
       "refresh_hours": 168,
       "text_selector": "#side-menu .col-span-12"
@@ -10868,7 +10868,7 @@
       "job_path": "^/ville/administration/emplois/[a-z0-9-]+$",
       "official_domain": "rimouski.ca",
       "found_on": "https://rimouski.ca/ville/administration/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Rimouski, QC",
       "refresh_hours": 168,
       "text_selector": "#carriereDesc"
@@ -10881,7 +10881,7 @@
       "job_path": "^/employment/[a-z0-9-]+/?$",
       "official_domain": "easthants.ca",
       "found_on": "https://www.easthants.ca/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Elmsdale, NS",
       "refresh_hours": 168,
       "text_selector": ".meh-job-ad"
@@ -10895,7 +10895,7 @@
       "title_prefix": "Job Posting: ?",
       "official_domain": "conceptionbaysouth.ca",
       "found_on": "https://www.conceptionbaysouth.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Conception Bay South, NL",
       "refresh_hours": 168,
       "text_selector": ".content-section .content"
@@ -10908,7 +10908,7 @@
       "job_path": "^/Home/Components/JobPosts/Job/\\d+/\\d+$",
       "official_domain": "swiftcurrent.ca",
       "found_on": "https://www.swiftcurrent.ca/divisions/corporate-services/human-resources/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Swift Current, SK",
       "refresh_hours": 168,
       "title_selector": ".jobs_widget h2.detail-title",
@@ -10934,7 +10934,7 @@
       "job_path": "^/careers/posts/[a-z0-9-]+/?$",
       "official_domain": "oxfordcounty.ca",
       "found_on": "https://www.oxfordcounty.ca/your-government/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Woodstock, ON",
       "refresh_hours": 168,
       "text_selector": "#main"
@@ -10972,7 +10972,7 @@
       "job_path": "^/job/[a-z0-9-]+/?$",
       "official_domain": "trail.ca",
       "found_on": "https://trail.ca/city-hall/careers-job-postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Trail, BC",
       "refresh_hours": 168,
       "text_selector": ".wpjb-text"
@@ -10986,7 +10986,7 @@
       "skip_titles": "training|volunteer",
       "official_domain": "terrace.ca",
       "found_on": "https://www.terrace.ca/city-hall/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Terrace, BC",
       "refresh_hours": 168
     },
@@ -10998,7 +10998,7 @@
       "job_path": "^/jobs/[a-z0-9-]+$",
       "official_domain": "foothillscountyab.ca",
       "found_on": "https://www.foothillscountyab.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "High River, AB",
       "refresh_hours": 168
     },
@@ -11010,9 +11010,10 @@
       "job_path": "^/job/[a-z0-9-]+/?$",
       "official_domain": "oakbay.ca",
       "found_on": "https://www.oakbay.ca/council-administration/job-openings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Oak Bay, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "[A-Z]{2,4}\\d{4}-\\d+[A-Z]? "
     },
     {
       "id": "temiskamingshores",
@@ -11023,7 +11024,7 @@
       "title_prefix": "Employment Opportunity: ?",
       "official_domain": "temiskamingshores.ca",
       "found_on": "https://www.temiskamingshores.ca/city-hall/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Temiskaming Shores, ON",
       "refresh_hours": 168,
       "text_selector": ".content-col.left-col"
@@ -11036,7 +11037,7 @@
       "job_path": "^/emploi/[a-z0-9-]+$",
       "official_domain": "ville.sorel-tracy.qc.ca",
       "found_on": "https://www.ville.sorel-tracy.qc.ca/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sorel-Tracy, QC",
       "refresh_hours": 168,
       "text_selector": ".wave-section__content",
@@ -11050,7 +11051,7 @@
       "job_path": "^/EN/main/city/job-opportunities/[a-z0-9-]+\\.html$",
       "official_domain": "fernie.ca",
       "found_on": "https://www.fernie.ca/EN/main/city/job-opportunities.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Fernie, BC",
       "refresh_hours": 168,
       "text_selector": "#employment-detail"
@@ -11064,7 +11065,7 @@
       "title_prefix": "JOB OPPORTUNITY: ?",
       "official_domain": "barrhead.ca",
       "found_on": "https://www.barrhead.ca/p/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Barrhead, AB",
       "refresh_hours": 168,
       "title_selector": "#main h1",
@@ -11079,7 +11080,7 @@
       "title_prefix": "Join Our Team: ?",
       "official_domain": "regionofqueens.com",
       "found_on": "https://www.regionofqueens.com/municipal-services/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Liverpool, NS",
       "refresh_hours": 168,
       "text_selector": ".entry-content.single-content"
@@ -11092,7 +11093,7 @@
       "job_path": "^/emplois/[a-z0-9-]+/?$",
       "official_domain": "ville.ddo.qc.ca",
       "found_on": "https://ville.ddo.qc.ca/travailler/offres-demploi/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Dollard-des-Ormeaux, QC",
       "refresh_hours": 168,
       "text_selector": ".elementor-location-single .elementor-widget-text-editor"
@@ -11105,7 +11106,7 @@
       "job_path": "^/fr/emplois/\\d[a-z0-9-]+$",
       "official_domain": "westmount.org",
       "found_on": "https://westmount.org/fr/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Westmount, QC",
       "refresh_hours": 168,
       "text_selector": ".s-cms-content",
@@ -11119,9 +11120,11 @@
       "job_path": "^/offre-demploi-[a-z0-9-]+/?$",
       "official_domain": "ville.alma.qc.ca",
       "found_on": "https://www.ville.alma.qc.ca/offres-demploi/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Alma, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".flexible-sections",
+      "title_prefix": "Offre d[’']emploi – "
     },
     {
       "id": "strathmore",
@@ -11131,7 +11134,7 @@
       "job_path": "^/municipal-centre/working-in-strathmore-careers/[a-z0-9-]+/?$",
       "official_domain": "strathmore.ca",
       "found_on": "https://www.strathmore.ca/municipal-centre/working-in-strathmore-careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Strathmore, AB",
       "refresh_hours": 168,
       "text_selector": ".content-col.left-col"
@@ -11144,7 +11147,7 @@
       "job_path": "^/20(?:2[5-9]|[3-9]\\d)/\\d\\d/\\d\\d/[a-z0-9-]+/?$",
       "official_domain": "estevan.ca",
       "found_on": "https://www.estevan.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Estevan, SK",
       "refresh_hours": 168
     },
@@ -11157,7 +11160,7 @@
       "title_prefix": "We['’]re Hiring ?[-–] ?",
       "official_domain": "city-plap.com",
       "found_on": "https://www.city-plap.com/council-administration/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Portage la Prairie, MB",
       "refresh_hours": 168,
       "text_selector": ".content-col.left-col"
@@ -11170,7 +11173,7 @@
       "job_path": "^/[a-z0-9-]+-\\d+/?$",
       "official_domain": "grandfallswindsor.com",
       "found_on": "https://grandfallswindsor.com/category/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Grand Falls-Windsor, NL",
       "refresh_hours": 168,
       "skip_titles": "election"
@@ -11183,7 +11186,7 @@
       "job_path": "^/opportunity/[a-z0-9-]+/?$",
       "official_domain": "hayriver.com",
       "found_on": "https://hayriver.com/opportunity-category/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hay River, NT",
       "refresh_hours": 168,
       "pdf_on_page": true
@@ -11196,7 +11199,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "centrewellington.ca",
       "found_on": "https://www.centrewellington.ca/township-services/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Fergus, ON",
       "refresh_hours": 168
     },
@@ -11208,7 +11211,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "weyburn.ca",
       "found_on": "https://www.weyburn.ca/our-government/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Weyburn, SK",
       "refresh_hours": 168
     },
@@ -11221,7 +11224,7 @@
       "pdf_titles": "file",
       "official_domain": "pembroke.ca",
       "found_on": "https://www.pembroke.ca/city-government/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Pembroke, ON",
       "refresh_hours": 168
     },
@@ -11233,7 +11236,7 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "carletonplace.ca",
       "found_on": "https://carletonplace.ca/town/municipal-services-info/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Carleton Place, ON",
       "refresh_hours": 168
     },
@@ -11246,7 +11249,7 @@
       "skip_titles": "board|valuer",
       "official_domain": "pelham.ca",
       "found_on": "https://www.pelham.ca/pelham-government/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Pelham, ON",
       "refresh_hours": 168
     },
@@ -11258,9 +11261,10 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "cobourg.ca",
       "found_on": "https://www.cobourg.ca/our-government/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cobourg, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "\\d\\d-\\d+ "
     },
     {
       "id": "lanarkcounty",
@@ -11270,7 +11274,7 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "lanarkcounty.ca",
       "found_on": "https://www.lanarkcounty.ca/working/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Perth, ON",
       "refresh_hours": 168
     },
@@ -11282,7 +11286,7 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "sidney.ca",
       "found_on": "https://www.sidney.ca/government/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sidney, BC",
       "refresh_hours": 168
     },
@@ -11294,7 +11298,7 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "townofstratford.ca",
       "found_on": "https://townofstratford.ca/about-stratford/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Stratford, PE",
       "refresh_hours": 168
     },
@@ -11306,7 +11310,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "vermilion.ca",
       "found_on": "https://www.vermilion.ca/council-administration/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vermilion, AB",
       "refresh_hours": 168
     },
@@ -11318,7 +11322,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "gander.ca",
       "found_on": "https://www.gander.ca/municipal-government/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Gander, NL",
       "refresh_hours": 168
     },
@@ -11330,9 +11334,10 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "rdck.ca",
       "found_on": "https://www.rdck.ca/human-resources/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Nelson, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "place_pattern": "^[A-Z][A-Za-z .'-]+, BC$"
     },
     {
       "id": "prrd",
@@ -11342,7 +11347,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "prrd.bc.ca",
       "found_on": "https://www.prrd.bc.ca/our-government/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Dawson Creek, BC",
       "refresh_hours": 168
     },
@@ -11355,7 +11360,7 @@
       "skip_titles": "^aquatic centre$",
       "official_domain": "redcliff.ca",
       "found_on": "https://redcliff.ca/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Redcliff, AB",
       "refresh_hours": 168
     },
@@ -11367,7 +11372,7 @@
       "job_path": "^/storage/app/media/emplois/Offres-emploi/.*\\.pdf$",
       "official_domain": "rouyn-noranda.ca",
       "found_on": "https://www.rouyn-noranda.ca/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Rouyn-Noranda, QC",
       "refresh_hours": 168
     },
@@ -11379,7 +11384,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "wainwright.ca",
       "found_on": "https://www.wainwright.ca/living-in-wainwright/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Wainwright, AB",
       "refresh_hours": 168
     },
@@ -11391,7 +11396,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "elliotlake.ca",
       "found_on": "https://www.elliotlake.ca/city-hall/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Elliot Lake, ON",
       "refresh_hours": 168
     },
@@ -11403,7 +11408,7 @@
       "job_path": "^/uploads/dm/\\d+/.*\\.pdf$",
       "official_domain": "meadowlake.ca",
       "found_on": "https://meadowlake.ca/job-postings",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Meadow Lake, SK",
       "refresh_hours": 168
     },
@@ -11415,7 +11420,7 @@
       "job_path": "^/uploads/dm/\\d+/.*\\.pdf$",
       "official_domain": "vegreville.com",
       "found_on": "https://vegreville.com/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vegreville, AB",
       "refresh_hours": 168
     },
@@ -11427,7 +11432,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "inuvik.ca",
       "found_on": "https://www.inuvik.ca/town-hall/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Inuvik, NT",
       "refresh_hours": 168
     },
@@ -11439,7 +11444,7 @@
       "job_path": "^/docs/default-source/job-postings/.*\\.pdf$",
       "official_domain": "ladysmith.ca",
       "found_on": "https://www.ladysmith.ca/city-hall/careers-volunteering/current-vacancies",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ladysmith, BC",
       "refresh_hours": 168
     },
@@ -11451,7 +11456,7 @@
       "job_path": "^/web/careers/.*posting.*\\.pdf$",
       "official_domain": "rdek.bc.ca",
       "found_on": "https://www.rdek.bc.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cranbrook, BC",
       "refresh_hours": 168
     },
@@ -11463,7 +11468,7 @@
       "job_path": "^/sites/default/files/.*\\.pdf$",
       "official_domain": "kentville.ca",
       "found_on": "https://kentville.ca/jobs",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kentville, NS",
       "refresh_hours": 168
     },
@@ -11487,7 +11492,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "torbay.ca",
       "found_on": "https://www.torbay.ca/town-hall/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Torbay, NL",
       "refresh_hours": 168
     },
@@ -11499,9 +11504,10 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "ville.baie-comeau.qc.ca",
       "found_on": "https://www.ville.baie-comeau.qc.ca/ville/administration/emplois/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Baie-Comeau, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "\\d\\d-\\d+ "
     },
     {
       "id": "saintejulie",
@@ -11511,7 +11517,7 @@
       "job_path": "^/administration/uploads/html_content/Ressources.*\\.pdf$",
       "official_domain": "saintejulie.ca",
       "found_on": "https://saintejulie.ca/administration/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sainte-Julie, QC",
       "refresh_hours": 168
     },
@@ -11523,7 +11529,7 @@
       "job_path": "^/vertical/sites/.*\\.pdf$",
       "official_domain": "cityofflinflon.ca",
       "found_on": "https://cityofflinflon.ca/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Flin Flon, MB",
       "refresh_hours": 168
     },
@@ -11534,7 +11540,7 @@
       "url": "https://www.salmonarm.ca/Jobs.aspx",
       "official_domain": "salmonarm.ca",
       "found_on": "https://www.salmonarm.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Salmon Arm, BC",
       "refresh_hours": 168
     },
@@ -11545,7 +11551,7 @@
       "url": "https://www.revelstoke.ca/Jobs.aspx",
       "official_domain": "revelstoke.ca",
       "found_on": "https://www.revelstoke.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Revelstoke, BC",
       "refresh_hours": 168
     },
@@ -11556,7 +11562,7 @@
       "url": "https://www.nelson.ca/Jobs.aspx",
       "official_domain": "nelson.ca",
       "found_on": "https://www.nelson.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Nelson, BC",
       "refresh_hours": 168
     },
@@ -11567,7 +11573,7 @@
       "url": "https://www.rdcounty.ca/Jobs.aspx",
       "official_domain": "rdcounty.ca",
       "found_on": "https://www.rdcounty.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Red Deer County, AB",
       "refresh_hours": 168
     },
@@ -11578,7 +11584,7 @@
       "url": "https://www.hinton.ca/Jobs.aspx",
       "official_domain": "hinton.ca",
       "found_on": "https://www.hinton.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hinton, AB",
       "refresh_hours": 168
     },
@@ -11589,7 +11595,7 @@
       "url": "https://www.slavelake.ca/Jobs.aspx",
       "official_domain": "slavelake.ca",
       "found_on": "https://www.slavelake.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Slave Lake, AB",
       "refresh_hours": 168
     },
@@ -11600,7 +11606,7 @@
       "url": "https://www.county.wetaskiwin.ab.ca/Jobs.aspx",
       "official_domain": "county.wetaskiwin.ab.ca",
       "found_on": "https://www.county.wetaskiwin.ab.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Wetaskiwin, AB",
       "refresh_hours": 168
     },
@@ -11611,7 +11617,7 @@
       "url": "https://md.bonnyville.ab.ca/Jobs.aspx",
       "official_domain": "md.bonnyville.ab.ca",
       "found_on": "https://md.bonnyville.ab.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Bonnyville, AB",
       "refresh_hours": 168
     },
@@ -11622,7 +11628,7 @@
       "url": "https://www.kneehillcounty.com/Jobs.aspx",
       "official_domain": "kneehillcounty.com",
       "found_on": "https://www.kneehillcounty.com/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Three Hills, AB",
       "refresh_hours": 168
     },
@@ -11633,7 +11639,7 @@
       "url": "https://www.highlevel.ca/Jobs.aspx",
       "official_domain": "highlevel.ca",
       "found_on": "https://www.highlevel.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "High Level, AB",
       "refresh_hours": 168
     },
@@ -11644,7 +11650,7 @@
       "url": "https://www.mdbighorn.ca/Jobs.aspx",
       "official_domain": "mdbighorn.ca",
       "found_on": "https://www.mdbighorn.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Exshaw, AB",
       "refresh_hours": 168
     },
@@ -11655,7 +11661,7 @@
       "url": "https://www.warman.ca/Jobs.aspx",
       "official_domain": "warman.ca",
       "found_on": "https://www.warman.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Warman, SK",
       "refresh_hours": 168
     },
@@ -11666,7 +11672,7 @@
       "url": "https://www.whiterockcity.ca/Jobs.aspx",
       "official_domain": "whiterockcity.ca",
       "found_on": "https://www.whiterockcity.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "White Rock, BC",
       "refresh_hours": 168
     },
@@ -11677,7 +11683,7 @@
       "url": "https://www.williamslake.ca/Jobs.aspx",
       "official_domain": "williamslake.ca",
       "found_on": "https://www.williamslake.ca/Jobs.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Williams Lake, BC",
       "refresh_hours": 168
     },
@@ -11688,7 +11694,7 @@
       "url": "https://cityofdawson.scouterecruit.net/",
       "official_domain": "cityofdawson.ca",
       "found_on": "https://www.cityofdawson.ca/p/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Dawson, YT",
       "refresh_hours": 168,
       "also_official": [
@@ -11703,7 +11709,7 @@
       "url": "https://townofblackfalds.scouterecruit.net/",
       "official_domain": "blackfalds.ca",
       "found_on": "https://www.blackfalds.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Blackfalds, AB",
       "refresh_hours": 168,
       "also_official": [
@@ -11719,7 +11725,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "scugog.ca",
       "found_on": "https://www.scugog.ca/council-and-administration/careers-and-volunteering/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Port Perry, ON",
       "refresh_hours": 168
     },
@@ -11731,7 +11737,7 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "grimsby.ca",
       "found_on": "https://www.grimsby.ca/town-hall/careers/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Grimsby, ON",
       "refresh_hours": 168
     },
@@ -11745,7 +11751,7 @@
       "text_selector": ".content-col.left-col",
       "official_domain": "haldimandcounty.ca",
       "found_on": "https://www.haldimandcounty.ca/government-administration/careers-and-volunteering/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cayuga, ON",
       "refresh_hours": 168
     },
@@ -11757,7 +11763,7 @@
       "job_path": "^/assets/Uploads/.*\\.pdf$",
       "official_domain": "squamish.ca",
       "found_on": "https://squamish.ca/government-and-administration/district-information/careers/job-postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Squamish, BC",
       "refresh_hours": 168
     },
@@ -11772,7 +11778,7 @@
       "pdf_on_page": true,
       "official_domain": "fvrd.ca",
       "found_on": "https://www.fvrd.ca/EN/meta/careers/jobs.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Chilliwack, BC",
       "refresh_hours": 168
     },
@@ -11786,7 +11792,7 @@
       "text_selector": ".content-col.left-col",
       "official_domain": "cariboord.ca",
       "found_on": "https://www.cariboord.ca/news/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Williams Lake, BC",
       "refresh_hours": 168
     },
@@ -11800,7 +11806,7 @@
       "text_selector": "article.node--type-job-posting",
       "official_domain": "comoxvalleyrd.ca",
       "found_on": "https://www.comoxvalleyrd.ca/about/careers/current-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Courtenay, BC",
       "refresh_hours": 168
     },
@@ -11824,9 +11830,10 @@
       "job_path": "^/media/.*\\.pdf$",
       "official_domain": "westlock.ca",
       "found_on": "https://www.westlock.ca/town-hall/employment/postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Westlock, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "heading_selector": "p.heading"
     },
     {
       "id": "northbattleford",
@@ -11838,7 +11845,7 @@
       "text_selector": ".umb-grid",
       "official_domain": "cityofnb.ca",
       "found_on": "https://www.cityofnb.ca/news/current-employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "North Battleford, SK",
       "refresh_hours": 168
     },
@@ -11851,7 +11858,7 @@
       "text_selector": ".layout__content",
       "official_domain": "saint-georges.ca",
       "found_on": "https://www.saint-georges.ca/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saint-Georges, QC",
       "refresh_hours": 168
     },
@@ -11864,7 +11871,7 @@
       "title_prefix": "Employment Opportunity ?[-–:]? ?",
       "official_domain": "essatownship.on.ca",
       "found_on": "https://www.essatownship.on.ca/business-employment/employment-and-volunteering/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Utopia, ON",
       "refresh_hours": 168
     },

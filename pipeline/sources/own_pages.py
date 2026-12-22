@@ -16,6 +16,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
+ * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
+ * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
 text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
@@ -92,13 +94,13 @@ def _is_pdf(url) -> bool:
     return urlsplit(url).path.lower().endswith(".pdf")
 
 
-def _heading_above(a):
+def _heading_above(a, selector=None):
     """The job's title for a link that says only "Posting": the start of its own table row, or the nearest heading before it."""
     row = a.find_parent("tr")
     first = _text(row.find(["td", "th"])) if row else ""
     if first and not VAGUE_PDF.fullmatch(first):
         return first[:150]
-    above = a.find_previous(["h2", "h3", "h4", "h5", "h6", "strong", "b"])
+    above = a.find_previous(lambda x: x.css.match(selector)) if selector else a.find_previous(["h2", "h3", "h4", "h5", "h6", "strong", "b"])
     return _text(above).strip(" :-–")[:150] if above else ""
 
 
@@ -169,7 +171,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
                                     "department": None, "closing_text": None, "closing_date": None})
         if pdf:
             row["said"] = f"{row.get('said', '')} {said}".strip()
-            headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a))
+            headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a, source.get("heading_selector")))
         if said and not (VAGUE_PDF if pdf else VAGUE).fullmatch(said) and len(said) > len(row["title"]):
             row["title"] = said
     if not rows and len(_text(soup)) < 200:
@@ -213,13 +215,15 @@ def parse_job_page(html: str, url: str, source) -> dict:
     text = "\n".join(filter(None, (html_to_text(str(b)).strip() for b in body if b))).strip()
     if len(text) < MIN_TEXT:
         raise ParseError("the job's text was not found in the page: the site layout may have changed")
+    named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
+    named = named[0].strip() if named else None
     found, _ = extract_fields(text)
     status = found.get("employment_status") or ""
     if re.fullmatch(r"(?:open|closed|active)\b.*", status, re.I):            # the posting's status, not the job's
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
-            "department": _said(text, "Department"), "classification": None, "location": _place(text, place),
+            "department": _said(text, "Department"), "classification": None, "location": _place(text, place or named),
             "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
             "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
