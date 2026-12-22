@@ -49,6 +49,20 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             **dict.fromkeys(("bcferries", "bclc", "bctransit", "translink"), "BC"),
             **dict.fromkeys(("lcbo", "olg", "wsib", "metrolinx", "seneca", "sheridan", "thp"), "ON"),
             "sasktel": "SK", "interiorhealth": "BC", "icbc": "BC", "nshealth": "NS", "novascotia": "NS"}
+# chat 3's non-profits: those that work in one city, and those that work in one province
+LOCAL.update({
+    **dict.fromkeys(("boylestreet", "edmontonhumane", "bgcbigs", "homewardtrust", "cmhaedmonton"), "Edmonton AB"),
+    **dict.fromkeys(("calgarydropin", "calgaryhomeless", "carya"), "Calgary AB"),
+    **dict.fromkeys(("torontohumane", "stridestoronto", "woodgreen", "ysm", "jvstoronto"), "Toronto ON"),
+    "robinhood": "Sherwood Park AB", "banffcentre": "Banff AB", "covenanthousebc": "Vancouver BC",
+    "oldbrewery": "Montréal QC",
+})
+REGIONAL.update({
+    **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany"), "AB"),
+    **dict.fromkeys(("raincity", "optionsbc", "ymcabc", "bcspca", "successbc", "cmhabc", "issbc"), "BC"),
+    **dict.fromkeys(("costi", "cmhaontario", "ymcathreerivers", "ymcaswo", "ontariospca"), "ON"),
+    "ymcaquebec": "QC",
+})
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
 CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York Campus"): "Toronto, ON",
