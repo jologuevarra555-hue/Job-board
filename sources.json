@@ -11307,6 +11307,268 @@
       "enabled": true,
       "default_location": "Merritt, BC",
       "refresh_hours": 168
+    },
+    {
+      "id": "penticton",
+      "company": "City of Penticton",
+      "adapter": "prevueaps",
+      "url": "https://penticton.prevueaps.ca/jobs/",
+      "official_domain": "penticton.ca",
+      "found_on": "https://www.penticton.ca",
+      "enabled": false,
+      "home": "Penticton BC",
+      "default_location": "Penticton, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "penticton.prevueaps.ca"
+      ],
+      "also_official_note": "penticton.ca's careers page links to penticton.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "princegeorge",
+      "company": "City of Prince George",
+      "adapter": "prevueaps",
+      "url": "https://princegeorgejobs.prevueaps.ca/jobs/",
+      "official_domain": "princegeorge.ca",
+      "found_on": "https://www.princegeorge.ca/city-hall/careers",
+      "enabled": false,
+      "home": "Prince George BC",
+      "default_location": "Prince George, BC",
+      "refresh_hours": 168,
+      "also_official": [
+        "princegeorgejobs.prevueaps.ca"
+      ],
+      "also_official_note": "princegeorge.ca's careers page links to princegeorgejobs.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "medicinehat",
+      "company": "City of Medicine Hat",
+      "adapter": "prevueaps",
+      "url": "https://medicinehat.prevueaps.ca/jobs/",
+      "official_domain": "medicinehat.ca",
+      "found_on": "https://www.medicinehat.ca/government-city-hall/careers/",
+      "enabled": false,
+      "home": "Medicine Hat AB",
+      "default_location": "Medicine Hat, AB",
+      "refresh_hours": 168,
+      "also_official": [
+        "medicinehat.prevueaps.ca"
+      ],
+      "also_official_note": "medicinehat.ca's careers page links to medicinehat.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "yellowknife",
+      "company": "City of Yellowknife",
+      "adapter": "prevueaps",
+      "url": "https://yellowknife.prevueaps.ca/jobs/",
+      "official_domain": "yellowknife.ca",
+      "found_on": "https://www.yellowknife.ca/jobs",
+      "enabled": false,
+      "home": "Yellowknife NT",
+      "default_location": "Yellowknife, NT",
+      "refresh_hours": 168,
+      "also_official": [
+        "yellowknife.prevueaps.ca"
+      ],
+      "also_official_note": "yellowknife.ca's careers page links to yellowknife.prevueaps.ca, checked 2026-12-22."
+    },
+    {
+      "id": "westkelowna",
+      "company": "City of West Kelowna",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-west-kelowna",
+      "official_domain": "westkelownacity.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "West Kelowna BC",
+      "default_location": "West Kelowna, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "leduccounty",
+      "company": "Leduc County",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "leduc-county",
+      "official_domain": "leduc-county.com",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "Nisku AB",
+      "default_location": "Nisku, AB",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "townofolds",
+      "company": "Town of Olds",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "town-of-olds",
+      "official_domain": "olds.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "Olds AB",
+      "default_location": "Olds, AB",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "taber",
+      "company": "Town of Taber",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "town-of-taber",
+      "official_domain": "taber.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "Taber AB",
+      "default_location": "Taber, AB",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "edson",
+      "company": "Town of Edson",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "town-of-edson",
+      "official_domain": "edson.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "home": "Edson AB",
+      "default_location": "Edson, AB",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "gatineau",
+      "company": "Ville de Gatineau",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-gatineau",
+      "official_domain": "gatineau.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Gatineau QC",
+      "default_location": "Gatineau, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "troisrivieres",
+      "company": "Ville de Trois-Rivières",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-trois-rivieres",
+      "official_domain": "v3r.net",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Trois-Rivières QC",
+      "default_location": "Trois-Rivières, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "levis",
+      "company": "Ville de Lévis",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-levis",
+      "official_domain": "ville.levis.qc.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Lévis QC",
+      "default_location": "Lévis, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "terrebonne",
+      "company": "Ville de Terrebonne",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-terrebonne",
+      "official_domain": "ville.terrebonne.qc.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "home": "Terrebonne QC",
+      "default_location": "Terrebonne, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
+    },
+    {
+      "id": "drumheller",
+      "company": "Town of Drumheller",
+      "adapter": "abmunis",
+      "url": "https://www.abmunis.ca/jobs",
+      "organization": "(?:Town of )?Drumheller",
+      "official_domain": "drumheller.ca",
+      "also_official": [
+        "abmunis.ca"
+      ],
+      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://www.abmunis.ca/jobs",
+      "enabled": false,
+      "default_location": "Drumheller, AB",
+      "lane": "abmunis",
+      "refresh_hours": 168,
+      "home": "Drumheller AB"
     }
   ]
 }
