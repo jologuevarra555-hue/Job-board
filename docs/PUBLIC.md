@@ -25,7 +25,13 @@ the same job would then be on the board twice.
   once, from the agency's own site (`without_copies` in `pipeline/board.py`, compared by the address of the job page).
 
 ## State (2026-12-22, second save of the day)
-- **Looked up:** all 479 employers of both lists. About 190 of them are in `sources.json` and on.
+- **Looked up:** all 479 employers of both lists. At 21:05 UTC on 2026-12-22, 201 employers of chat 5's lists were on and 188 of them
+  had jobs on the board: 5,497 jobs.
+- **On, but with an empty job list** each time they were read: BC Assessment, WorkplaceNL, National Gallery of Canada, Municipality of
+  the County of Kings, Midland, Wetaskiwin. Fraser Valley Regional District's page loads without a job link in it: look at it once
+  more. They are read again after every merge, so a new job appears by itself.
+- **Descriptions still being read:** Saskatchewan Health Authority (1,692 to go, 200 a run) and Manitoba's health regions (`wrha`, 1,110
+  to go, 300 a run). Their jobs are on the board already, with a link to the employer.
 - **First group (Build 135):** 94 employers that fit a reader the project already had: Canadian Nuclear Laboratories, NRC, Marine
   Atlantic, Canadian Forces Morale and Welfare Services, Saskatchewan Health Authority, WorkSafe-type boards, securities and
   energy regulators, transit agencies, police services and about 50 towns and counties.

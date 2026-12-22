@@ -76,10 +76,10 @@ workflow do it.)
 
 ## Open it without a Codespace (GitHub Pages)
 
-The **Publish site** workflow (`.github/workflows/publish-site.yml`) runs after every Collect jobs run (once a day, early morning)
+The **Publish site** workflow (`.github/workflows/publish-site.yml`) runs after every Collect jobs run (every 3 hours)
 and publishes the job board (`ui/board.*`, data from `pipeline/board.py`) to GitHub Pages:
 
-    https://jologuevarra555-hue.github.io/job-board/
+    https://www.easyjobfind.ca/
 
 It lists every saved job that is still listed and not closed, from every enabled source in `sources.json`. Pick a job to
 read its full posting; **Open on employer site** goes to the original. A few postings have no text the app can read (pages an
