@@ -111,6 +111,10 @@ PREFERRED = {key(n): c for c, names in {
 ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal"}
 CODES = {key(v): c for c, v in PROVINCES.items()}
 CODES.update(nouveaubrunswick="NB", terreneuve="NL")
+# regions that lie wholly in one province: the province is known, the town is not. They say nothing about the places next to
+# them ("Edmonton; Greater Toronto Area"), except for a town whose province is not known otherwise.
+AREAS = {key(n): c for n, c in (("Greater Toronto Area", "ON"), ("GTA", "ON"), ("Metro Vancouver", "BC"),
+                                ("Greater Vancouver", "BC"), ("Lower Mainland", "BC"), ("Okanagan", "BC"))}
 MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|plusieurs)\s+(?:work )?(?:locations?|sites?|lieux|endroits?)\b", re.I)
 LABEL = re.compile(r"^(?:(?:primary|other|job|work|office|additional|possible|alternate|available|eligible|preferred) )?"
                    r"(?:locations?(?:\(s\))?|city|town|municipality|work sites?|workplaces?|place of work|lieux? de travail|ville|province|address)\s*[:\-–]?\s*$", re.I)
@@ -151,7 +155,11 @@ def sites(text, hint):
     codes = [province(p) for p in parts]
     common = set(filter(None, codes))
     default = next(iter(common)) if len(common) == 1 else hint
+    area = next((AREAS[key(p)] for p in parts if key(p) in AREAS), None)
     for i, part in enumerate(parts):
+        if key(part) in AREAS:
+            yield AREAS[key(part)], ""
+            continue
         following = codes[i+1] if i+1 < len(parts) else None
         if codes[i] and not (key(part) == "quebec" and (following or i == 0)):
             yield codes[i], ""
@@ -174,7 +182,7 @@ def sites(text, hint):
         options = CITIES.get(k, {})
         code = following or default
         if code not in options and not following and not common:
-            code = PREFERRED.get(k) or (next(iter(options)) if len(options) == 1 else None)
+            code = PREFERRED.get(k) or (next(iter(options)) if len(options) == 1 else area)
         if code in options:
             yield code, options[code]
         elif following:

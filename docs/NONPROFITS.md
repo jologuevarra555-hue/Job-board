@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 131 organizations switched on by chat 3** (54 + 49 + 20 + 8, listed below by trial). An empty list is normal for a
+- **Total: 132 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -56,8 +56,12 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   one particular adult), Old Brewery Mission (its French Dayforce list), Greenpeace Canada (its deadlines carry last year's
   number, so no deadline is shown), The 519, Canadian Women's Foundation (Collage).
 - **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
-  not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), SCOPE Society
-  (read its respite posting for private details first). CMHA York moved to UKG and stays off.
+  not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the
+  third list's 33 entries of 2026-12-22 (being tried). CMHA York moved to UKG and stays off.
+- **SCOPE Society is on**, without its respite postings (`skip_titles`): the one of 2026-10-29 describes the person who would stay
+  in the worker's home. `skip_titles` now works for every reader that saves through `listed_jobs.py`.
+- **Third list, 447 names** (`discover/candidates_nonprofits3a.json`, `3b`), looked up 2026-12-22. New reader `one_page`: all jobs on
+  one page of the organization's own site, each in a block that opens (YMCA of Hamilton | Burlington | Brantford).
 - **An empty list is not an error:** an employer that never had a job here and shows an empty list is reported as "empty" and does
   not turn a run red. A list that had jobs and suddenly shows none still does.
 - **Left out, not Canadian jobs:** Doctors Without Borders Canada (its list is mostly volunteer roles in Nairobi), World University

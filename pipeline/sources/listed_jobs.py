@@ -19,7 +19,9 @@ The rules are the ones html_pages.py uses for the other careers sites:
    closing date, or when the last attempt failed. At most max_pages job pages are opened in one run (sources.json
    "max_pages_per_run"), oldest-needed first, so a large site fills in over a few runs instead of making one run too long.
    A job waiting for its page shows what the list says until then.
- * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed"."""
+ * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed".
+ * Optional sources.json "skip_titles": a pattern (upper or lower case alike) for jobs that are never opened or saved, such as
+   postings that describe the one person with a disability who would be supported."""
 import hashlib
 import re
 from datetime import datetime, timedelta
@@ -71,6 +73,8 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     """Saves this run's jobs and returns a RunResult. complete=False means the list may be missing some jobs (a page of
     it failed): then nothing is marked no longer listed."""
     from ..run import RunResult      # imported here to avoid a circular import
+    if source.get("skip_titles"):
+        rows = [r for r in rows if not re.search(source["skip_titles"], r.get("title") or "", re.I)]
     out_dir = Path(out_root) / "raw" / source["id"]
     out_file = out_dir / "postings.json"
     existing = read_json(out_file, default=None) or {}

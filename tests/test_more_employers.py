@@ -214,6 +214,14 @@ class SavingRules(unittest.TestCase):
             self.assertEqual([p["title"] for p in gone], ["Job 4"])
             self.assertTrue(gone[0]["document_text"])
 
+    def test_jobs_to_leave_out_are_never_opened_and_come_off_the_board(self):
+        opened = []
+        with tempfile.TemporaryDirectory() as d:
+            listed_jobs.save(self.SRC, d, self.rows(3))
+            r = listed_jobs.save(dict(self.SRC, skip_titles="JOB [12]"), d, self.rows(3), read=lambda r: opened.append(r["title"]) or {})
+        self.assertEqual([p["title"] for p in r.postings if p["listed_now"]], ["Job 0"])
+        self.assertEqual(opened, ["Job 0"])
+
     def test_an_incomplete_list_marks_nothing_gone(self):
         with tempfile.TemporaryDirectory() as d:
             listed_jobs.save(self.SRC, d, self.rows(3))

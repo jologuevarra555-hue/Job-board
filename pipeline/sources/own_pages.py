@@ -15,8 +15,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
 A link to a page that is gone (HTTP 404) is left out: people could not open that job either.
 The day a job was posted is the page's own publication date, where it states one. The job's text gives the pay, closing date
-and hours where it states them (pipeline/extract.py). A page whose text is not found is reported, never guessed at. The fetching rules (robots.txt, waiting, what counts as closed) are
-html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
+and hours where it states them (pipeline/extract.py). A page whose text is not found is reported, never guessed at.
+The fetching rules (robots.txt, waiting, what counts as closed) are html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
 import re
 from datetime import date
 from types import SimpleNamespace
@@ -121,9 +121,10 @@ def parse_job_page(html: str, url: str, source) -> dict:
     if re.fullmatch(r"(?:open|closed|active)\b.*", status, re.I):            # the posting's status, not the job's
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
-            "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status"),
+            "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
             "department": _said(text, "Department"), "classification": None, "location": _place(text, place),
-            "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None), "posted_date": _posted(html), "closing_date": found.get("closing_date"),
+            "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
+            "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
 
