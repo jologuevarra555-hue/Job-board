@@ -84,7 +84,7 @@ def _place(text, shown=None):
     """The place the page shows ("location_selector"), else what a "Location" or "Province" line says, when it names a
     town or province: "In person." or a shelter's name is left to pipeline/locations.py."""
     for said in (shown, _said(text, "Location", "Work Location"), _said(text, "Province")):
-        if said and resolve("", said, "")[0]:
+        if said and (resolve("", said, "")[0] or re.match(r"Remote\b", said)):        # Shopify: "Remote - Americas"
             return said
     return None
 

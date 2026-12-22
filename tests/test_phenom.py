@@ -94,5 +94,81 @@ class Phenom(unittest.TestCase):
         self.assertFalse(phenom.in_countries(["India"], ["Canada"]))
 
 
+def list_page(jobs, total):
+    """A page of a site's own list: jobs are (jobId, title, country, more places)."""
+    rows = [{"jobId": i, "jobSeqNo": f"SEQ{i}EXT", "title": t, "country": c, "cityStateCountry": f"Somewhere, {c}",
+             "multi_location": [f"Somewhere, {x}" for x in (c, *more)]} for i, t, c, *more in jobs]
+    found = {"totalHits": total, "hits": len(rows), "data": {"jobs": rows}}
+    return f"<html><script>phApp.ddo = {json.dumps({'eagerLoadRefineSearch': found})};</script></html>"
+
+
+class CanadaList(unittest.TestCase):
+    """"search_url": the site's own list with its Country filter, for employers with thousands of jobs abroad."""
+    SRC = {**SRC, "id": "crafts", "search_url": BASE + "/us/en/search-results"}
+
+    def run_with(self, answer, robots=lambda u: True, source=None):
+        asked = []
+
+        def get(url, **kw):
+            asked.append(url)
+            return Fetched(url, url, 200, "text/html", answer(url).encode(), "sha", "2026-12-22T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = phenom.fetch_source(source or self.SRC, tmp, fetch_fn=get, robots_fn=robots, sleep=lambda s: None)
+            f = Path(tmp) / "raw" / "crafts" / "postings.json"
+            return r, json.loads(f.read_text())["postings"] if f.exists() else [], asked
+
+    @staticmethod
+    def job(url):
+        return page(url.split("/job/")[1].split("/")[0], "Framer", "Canada")
+
+    def test_all_pages_are_read_and_no_sitemap(self):
+        def answer(url):
+            if "/job/" in url:
+                return self.job(url)
+            start = int(url.split("from=")[1])
+            return list_page([(f"R{n}", f"Framer {n}", "Canada") for n in range(start, min(start + 100, 130))], 130)
+        r, saved, asked = self.run_with(answer)
+        self.assertEqual((r.status, len(saved)), ("ok", 130))
+        self.assertEqual(asked[:2], [f"{BASE}/us/en/search-results?qcountry=Canada&size=100&from={n}" for n in (0, 100)])
+        self.assertEqual(asked[2], f"{BASE}/us/en/job/R0/Framer-0")
+        self.assertFalse(any("sitemap" in u for u in asked))
+
+    def test_a_lost_filter_is_noticed(self):
+        r, saved, _ = self.run_with(lambda u: list_page([("R1", "Framer", "Canada"), ("R2", "Framer", "United States of America"),
+                                                              ("R3", "Framer", "United States of America")], 2596))
+        self.assertEqual((r.status, saved), ("parse_failed", []))
+        self.assertIn("did not apply its Country filter", r.message)
+
+        def second_page_lost(url):
+            if "/job/" in url:
+                return self.job(url)
+            return list_page([(f"R{n}", "Framer", "Canada") for n in range(100)], 130) if url.endswith("from=0") \
+                else list_page([("R500", "Framer", "United States of America")], 2596)
+        r, saved, _ = self.run_with(second_page_lost)
+        self.assertEqual((r.status, len(saved)), ("ok", 100))
+        self.assertIn("nothing was marked", r.message)
+
+    def test_a_job_in_several_countries_and_the_longer_number(self):
+        def answer(url):
+            return self.job(url) if "/job/" in url else list_page([("7", "Médecin (d/f/m)", "Poland", "Canada")], 1)
+        r, saved, asked = self.run_with(answer, source={**self.SRC, "job_number": "jobSeqNo"})
+        self.assertEqual((r.status, len(saved)), ("ok", 1))
+        self.assertIn("/job/SEQ7EXT/M", asked[1])
+
+    def test_one_stray_job_is_judged_by_its_own_page(self):
+        def answer(url):
+            if "/job/R2/" in url:
+                return page("R2", "Buyer", "United States of America")
+            return self.job(url) if "/job/" in url else list_page([("R1", "Framer", "Canada"), ("R2", "Buyer", "Nowhere"), ("R3", "Framer", "Canada")], 3)
+        r, saved, _ = self.run_with(answer)
+        self.assertEqual((r.status, sorted(p["source_job_id"] for p in saved if p["document_text"])), ("ok", ["R1", "R3"]))
+        self.assertIn("1 jobs outside Canada left off", r.message)
+
+    def test_empty_changed_or_refused(self):
+        self.assertEqual(self.run_with(lambda u: list_page([], 0))[0].status, "no_postings_found")
+        self.assertEqual(self.run_with(lambda u: "<html></html>")[0].status, "parse_failed")
+        self.assertEqual(self.run_with(lambda u: "", robots=lambda u: False)[0].status, "blocked_by_robots")
+
+
 if __name__ == "__main__":
     unittest.main()

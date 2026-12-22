@@ -2576,7 +2576,7 @@
       "applied_facets_note": "Canada only: PUMA lists jobs worldwide (Workday's own Country filter).",
       "official_domain": "puma.com",
       "found_on": "https://about.puma.com/en/careers",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -2586,7 +2586,10 @@
       "url": "https://nike.wd1.myworkdayjobs.com/nke",
       "official_domain": "nike.com",
       "found_on": "https://careers.nike.com/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "nike.wd1.myworkdayjobs.com",
       "tenant": "nike",
       "site": "nke",
@@ -2596,7 +2599,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2606,11 +2609,14 @@
       "url": "https://bestbuycanada.wd3.myworkdayjobs.com/BestBuyCA_Career",
       "official_domain": "bestbuy.ca",
       "found_on": "https://www.bestbuy.ca/en-ca/careers/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "bestbuycanada.wd3.myworkdayjobs.com",
       "tenant": "bestbuycanada",
       "site": "BestBuyCA_Career",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2620,11 +2626,14 @@
       "url": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada",
       "official_domain": "homedepot.ca",
       "found_on": "https://careers.homedepot.ca/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "homedepot.wd5.myworkdayjobs.com",
       "tenant": "homedepot",
       "site": "CareerDepotCanada",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2634,7 +2643,10 @@
       "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
       "official_domain": "nvidia.com",
       "found_on": "https://jobs.nvidia.com/careers",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "nvidia.wd5.myworkdayjobs.com",
       "tenant": "nvidia",
       "site": "NVIDIAExternalCareerSite",
@@ -2644,7 +2656,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2654,7 +2666,7 @@
       "url": "https://beneva.wd10.myworkdayjobs.com/BenevaSite_carriere",
       "official_domain": "beneva.ca",
       "found_on": "https://www.beneva.ca/en/jobs",
-      "enabled": false,
+      "enabled": true,
       "host": "beneva.wd10.myworkdayjobs.com",
       "tenant": "beneva",
       "site": "BenevaSite_carriere",
@@ -2669,16 +2681,19 @@
       "official_domain": "samsung.com",
       "found_on": "https://www.samsung.com/us/careers/",
       "enabled": false,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "sec.wd3.myworkdayjobs.com",
       "tenant": "sec",
       "site": "Samsung_Careers",
       "applied_facets": {
-        "locationCountry": [
+        "Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2688,7 +2703,10 @@
       "url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers",
       "official_domain": "saputo.com",
       "found_on": "https://www.saputo.com/en/careers",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "saputo.wd5.myworkdayjobs.com",
       "tenant": "saputo",
       "site": "Saputo_External_Careers",
@@ -2698,7 +2716,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2708,7 +2726,10 @@
       "url": "https://visa.wd5.myworkdayjobs.com/Visa",
       "official_domain": "visa.com",
       "found_on": "https://corporate.visa.com/en/careers.html",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "visa.wd5.myworkdayjobs.com",
       "tenant": "visa",
       "site": "Visa",
@@ -2718,7 +2739,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2728,11 +2749,14 @@
       "url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "official_domain": "dollartreecanada.com",
       "found_on": "https://www.dollartreecanada.com/careers/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "dollartree.wd5.myworkdayjobs.com",
       "tenant": "dollartree",
       "site": "dollartreeca",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2742,7 +2766,10 @@
       "url": "https://conocophillips.wd1.myworkdayjobs.com/External",
       "official_domain": "conocophillips.com",
       "found_on": "https://careers.conocophillips.com/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "conocophillips.wd1.myworkdayjobs.com",
       "tenant": "conocophillips",
       "site": "External",
@@ -2752,7 +2779,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2773,27 +2800,20 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
       "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-22: robots.txt of its Workday address (wd3.myworkdaysite.com) cannot be read (HTTP 422), so nothing is read there. Kept off."
     },
     {
       "id": "unilever",
       "company": "Unilever Canada",
-      "adapter": "workday",
-      "url": "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals",
+      "adapter": "talentbrew",
+      "url": "https://careers.unilever.com/en",
       "official_domain": "unilever.com",
       "found_on": "https://careers.unilever.com/en",
-      "enabled": false,
-      "host": "unilever.wd3.myworkdayjobs.com",
-      "tenant": "unilever",
-      "site": "Unilever_Experienced_Professionals",
-      "applied_facets": {
-        "locationCountry": [
-          "a30a87ed25634629aa6c3958aa2b91ea"
-        ]
-      },
-      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "enabled": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168,
+      "sitemap_url": "https://careers.unilever.com/en/sitemap.xml"
     },
     {
       "id": "canadagoose",
@@ -2803,16 +2823,19 @@
       "official_domain": "canadagoose.com",
       "found_on": "https://www.canadagoose.com/en-ca/pages/careers",
       "enabled": false,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "canadagoose.wd3.myworkdayjobs.com",
       "tenant": "canadagoose",
       "site": "CanadaGooseCareers",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2822,11 +2845,14 @@
       "url": "https://goodlifefitness.wd3.myworkdayjobs.com/Careers",
       "official_domain": "goodlifefitness.com",
       "found_on": "https://jobs.goodlifefitness.com/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "goodlifefitness.wd3.myworkdayjobs.com",
       "tenant": "goodlifefitness",
       "site": "Careers",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2836,11 +2862,14 @@
       "url": "https://interac.wd3.myworkdayjobs.com/Interac",
       "official_domain": "interac.ca",
       "found_on": "https://www.interac.ca/en/company/careers/careers-at-interac/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "interac.wd3.myworkdayjobs.com",
       "tenant": "interac",
       "site": "Interac",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2850,7 +2879,10 @@
       "url": "https://allstate.wd5.myworkdayjobs.com/allstate_careers",
       "official_domain": "allstate.ca",
       "found_on": "https://www.allstate.ca/careers",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "allstate.wd5.myworkdayjobs.com",
       "tenant": "allstate",
       "site": "allstate_careers",
@@ -2860,7 +2892,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2870,7 +2902,10 @@
       "url": "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers",
       "official_domain": "medtronic.com",
       "found_on": "https://www.medtronic.com/en-us/index.html",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "medtronic.wd1.myworkdayjobs.com",
       "tenant": "medtronic",
       "site": "MedtronicCareers",
@@ -2880,7 +2915,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2890,7 +2925,10 @@
       "url": "https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site",
       "official_domain": "colliers.com",
       "found_on": "https://www.colliers.com/en/careers",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "colliers.wd3.myworkdayjobs.com",
       "tenant": "colliers",
       "site": "Colliers-External-Career-Site",
@@ -2900,7 +2938,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2910,17 +2948,20 @@
       "url": "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site",
       "official_domain": "thomsonreuters.com",
       "found_on": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "thomsonreuters.wd5.myworkdayjobs.com",
       "tenant": "thomsonreuters",
       "site": "External_Career_Site",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2930,7 +2971,7 @@
       "url": "https://travelers.wd5.myworkdayjobs.com/External",
       "official_domain": "travelers.com",
       "found_on": "https://careers.travelers.com/",
-      "enabled": false,
+      "enabled": true,
       "host": "travelers.wd5.myworkdayjobs.com",
       "tenant": "travelers",
       "site": "External",
@@ -2950,7 +2991,10 @@
       "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
       "official_domain": "accenture.com",
       "found_on": "https://www.accenture.com/ca-en/careers/jobsearch",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "accenture.wd103.myworkdayjobs.com",
       "tenant": "accenture",
       "site": "AccentureCareers",
@@ -2960,7 +3004,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2970,7 +3014,10 @@
       "url": "https://aviva.wd1.myworkdayjobs.com/External",
       "official_domain": "aviva.ca",
       "found_on": "https://www.aviva.ca/en/careers/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "aviva.wd1.myworkdayjobs.com",
       "tenant": "aviva",
       "site": "External",
@@ -2980,7 +3027,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -2990,17 +3037,20 @@
       "url": "https://bb.wd3.myworkdayjobs.com/BlackBerry",
       "official_domain": "blackberry.com",
       "found_on": "https://www.blackberry.com/en/careers",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "bb.wd3.myworkdayjobs.com",
       "tenant": "bb",
       "site": "BlackBerry",
       "applied_facets": {
-        "locationCountry": [
+        "Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3010,7 +3060,7 @@
       "url": "https://toyota.wd503.myworkdayjobs.com/Toyota_CA",
       "official_domain": "toyota.ca",
       "found_on": "https://www.toyota.ca/en/discover/careers",
-      "enabled": false,
+      "enabled": true,
       "host": "toyota.wd503.myworkdayjobs.com",
       "tenant": "toyota",
       "site": "Toyota_CA",
@@ -3024,7 +3074,10 @@
       "url": "https://ovintiv.wd3.myworkdayjobs.com/ovintivcareers",
       "official_domain": "ovintiv.com",
       "found_on": "https://www.ovintiv.com/careers/",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "ovintiv.wd3.myworkdayjobs.com",
       "tenant": "ovintiv",
       "site": "ovintivcareers",
@@ -3034,7 +3087,7 @@
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3044,11 +3097,14 @@
       "url": "https://ellisdon.wd3.myworkdayjobs.com/Ellis-Don",
       "official_domain": "ellisdon.com",
       "found_on": "https://www.ellisdon.com/work-with-us",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "ellisdon.wd3.myworkdayjobs.com",
       "tenant": "ellisdon",
       "site": "Ellis-Don",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3058,11 +3114,14 @@
       "url": "https://myview.wd3.myworkdayjobs.com/Holt_Renfrew_External_Career_Site",
       "official_domain": "holtrenfrew.com",
       "found_on": "https://www.holtrenfrew.com/en/about-us#work-with-us-careers",
-      "enabled": false,
+      "enabled": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "myview.wd3.myworkdayjobs.com",
       "tenant": "myview",
       "site": "Holt_Renfrew_External_Career_Site",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3073,10 +3132,13 @@
       "official_domain": "cineplex.com",
       "found_on": "https://corp.cineplex.com/careers",
       "enabled": false,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "cineplex.wd3.myworkdayjobs.com",
       "tenant": "cineplex",
       "site": "Cineplex",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3087,10 +3149,13 @@
       "official_domain": "fidelity.ca",
       "found_on": "https://careers.fidelity.ca/en/index/",
       "enabled": false,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "fil.wd3.myworkdayjobs.com",
       "tenant": "fil",
       "site": "fidelitycanada",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3101,10 +3166,13 @@
       "official_domain": "ia.ca",
       "found_on": "https://ia.ca/jobs",
       "enabled": false,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests (trial 2026-12-22): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
       "host": "ia.wd3.myworkdayjobs.com",
       "tenant": "ia",
       "site": "Professional",
-      "max_pages_per_run": 150,
+      "max_pages_per_run": 15,
       "refresh_hours": 168
     },
     {
@@ -3119,11 +3187,14 @@
       "tenant": "mastercard",
       "site": "CorporateCareers",
       "applied_facets": {
-        "locationCountry": [
-          "a30a87ed25634629aa6c3958aa2b91ea"
+        "locations": [
+          "abb6e89c39b847c49cb2958e421072b3",
+          "bea842055ec0010f8fa2f063710e65dd",
+          "afef5ffa7f5c100100e055d60de90000",
+          "15854e620ab6014e5c345533ce3e0c5d"
         ]
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "applied_facets_note": "Canada only: Mastercard's list has no Country filter, so its Toronto and Vancouver offices are chosen (Workday's own Locations filter).",
       "max_pages_per_run": 150,
       "refresh_hours": 168
     },
@@ -3145,7 +3216,8 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
       "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-22: robots.txt of its Workday address (wd3.myworkdaysite.com) cannot be read (HTTP 422), so nothing is read there. Kept off."
     },
     {
       "id": "ey",
@@ -3305,14 +3377,15 @@
       "url": "https://careers.michaels.com/us/en",
       "official_domain": "michaels.com",
       "found_on": "https://careers.michaels.com/us/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.michaels.com/us/en/sitemap_index.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.michaels.com/us/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad."
     },
     {
       "id": "bisontransport",
@@ -3337,14 +3410,15 @@
       "url": "https://careers.skechers.com/us/en",
       "official_domain": "skechers.com",
       "found_on": "https://careers.skechers.com/us/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.skechers.com/us/en/sitemap_index.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.skechers.com/us/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad."
     },
     {
       "id": "cisco",
@@ -3353,14 +3427,16 @@
       "url": "https://careers.cisco.com/global/en",
       "official_domain": "cisco.com",
       "found_on": "https://careers.cisco.com/global/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.cisco.com/global/en/sitemap_index.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.cisco.com/global/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
+      "job_number": "jobSeqNo"
     },
     {
       "id": "opentext",
@@ -3370,13 +3446,15 @@
       "official_domain": "opentext.com",
       "found_on": "https://careers.opentext.com/us/en",
       "enabled": false,
-      "sitemap_url": "https://careers.opentext.com/us/en/sitemap.xml",
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.opentext.com/us/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
+      "note": "2026-12-22: its list shows no jobs under Country = Canada. Kept off; try again later."
     },
     {
       "id": "circlek",
@@ -3385,7 +3463,7 @@
       "url": "https://workwithus.circlek.com/ca/en",
       "official_domain": "circlek.com",
       "found_on": "https://workwithus.circlek.com/ca/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://workwithus.circlek.com/ca/en/sitemap_index.xml",
       "countries": [
         "Canada"
@@ -3402,13 +3480,15 @@
       "official_domain": "pgcareers.com",
       "found_on": "https://www.pgcareers.com/us/en",
       "enabled": false,
-      "sitemap_url": "https://www.pgcareers.com/us/en/sitemap.xml",
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://www.pgcareers.com/us/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
+      "note": "2026-12-22: its list shows no jobs under Country = Canada. Kept off; try again later."
     },
     {
       "id": "birdconstruction",
@@ -3417,7 +3497,7 @@
       "url": "https://careers.bird.ca/ca/en",
       "official_domain": "bird.ca",
       "found_on": "https://careers.bird.ca/ca/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://careers.bird.ca/ca/en/sitemap.xml",
       "countries": [
         "Canada"
@@ -3433,14 +3513,16 @@
       "url": "https://careers.roche.com/global/en",
       "official_domain": "roche.com",
       "found_on": "https://careers.roche.com/global/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.roche.com/global/en/sitemap_index.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.roche.com/global/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
+      "job_number": "jobSeqNo"
     },
     {
       "id": "tjx",
@@ -3450,13 +3532,14 @@
       "official_domain": "tjx.com",
       "found_on": "https://jobs.tjx.com/global/en",
       "enabled": false,
-      "sitemap_url": "https://jobs.tjx.com/global/en/sitemap_index.xml",
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://jobs.tjx.com/global/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad."
     },
     {
       "id": "newbalance",
@@ -3465,14 +3548,15 @@
       "url": "https://jobs.newbalance.com/global/en",
       "official_domain": "newbalance.com",
       "found_on": "https://jobs.newbalance.com/global/en",
-      "enabled": false,
-      "sitemap_url": "https://jobs.newbalance.com/global/en/sitemap.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://jobs.newbalance.com/global/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad."
     },
     {
       "id": "adobe",
@@ -3481,14 +3565,15 @@
       "url": "https://careers.adobe.com/us/en",
       "official_domain": "adobe.com",
       "found_on": "https://careers.adobe.com/us/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.adobe.com/us/en/sitemap.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.adobe.com/us/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad."
     },
     {
       "id": "mccain",
@@ -3497,14 +3582,15 @@
       "url": "https://careers.mccain.com/us/en",
       "official_domain": "mccain.com",
       "found_on": "https://careers.mccain.com/us/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.mccain.com/us/en/sitemap.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.mccain.com/us/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad."
     },
     {
       "id": "dhl",
@@ -3513,14 +3599,16 @@
       "url": "https://careers.dhl.com/global/en",
       "official_domain": "dhl.com",
       "found_on": "https://careers.dhl.com/global/en",
-      "enabled": false,
-      "sitemap_url": "https://careers.dhl.com/global/en/sitemap_index.xml",
+      "enabled": true,
       "countries": [
         "Canada"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "search_url": "https://careers.dhl.com/global/en/search-results",
+      "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
+      "job_number": "jobSeqNo"
     },
     {
       "id": "edwardjones",
@@ -3577,7 +3665,7 @@
       "url": "https://careers.staples.ca/hcmUI/CandidateExperience/en/sites/StaplesCanada/jobs",
       "official_domain": "staples.ca",
       "found_on": "https://careers.staples.ca/hcmUI/CandidateExperience/en/sites/StaplesCanada",
-      "enabled": false,
+      "enabled": true,
       "country": "CA",
       "host": "careers.staples.ca",
       "site_number": "StaplesCanada",
@@ -3592,7 +3680,7 @@
       "url": "https://ejwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs",
       "official_domain": "marriott.com",
       "found_on": "https://careers.marriott.com/",
-      "enabled": false,
+      "enabled": true,
       "max_jobs": 15000,
       "host": "ejwl.fa.us2.oraclecloud.com",
       "site_number": "CX",
@@ -3609,7 +3697,7 @@
       "url": "https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1009/jobs",
       "official_domain": "hilton.com",
       "found_on": "https://jobs.hilton.com/",
-      "enabled": false,
+      "enabled": true,
       "max_jobs": 8000,
       "host": "efet.fa.us2.oraclecloud.com",
       "site_number": "CX_1009",
@@ -3638,72 +3726,62 @@
     {
       "id": "benevity",
       "company": "Benevity",
-      "adapter": "job_board_api",
+      "adapter": "ashby_pages",
       "url": "https://jobs.ashbyhq.com/benevity",
       "official_domain": "benevity.com",
       "found_on": "https://benevity.com/careers",
-      "enabled": false,
-      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
-      "platform": "ashby",
+      "enabled": true,
       "board": "benevity",
-      "canada_only": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "max_pages_per_run": 300
     },
     {
       "id": "cohere",
       "company": "Cohere",
-      "adapter": "job_board_api",
+      "adapter": "ashby_pages",
       "url": "https://jobs.ashbyhq.com/cohere",
       "official_domain": "cohere.com",
       "found_on": "https://cohere.com/careers",
-      "enabled": false,
-      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
-      "platform": "ashby",
+      "enabled": true,
       "board": "cohere",
-      "canada_only": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "max_pages_per_run": 300
     },
     {
       "id": "wealthsimple",
       "company": "Wealthsimple",
-      "adapter": "job_board_api",
+      "adapter": "ashby_pages",
       "url": "https://jobs.ashbyhq.com/wealthsimple",
       "official_domain": "wealthsimple.com",
       "found_on": "https://www.wealthsimple.com/en-ca/careers",
-      "enabled": false,
-      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
-      "platform": "ashby",
+      "enabled": true,
       "board": "wealthsimple",
-      "canada_only": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "max_pages_per_run": 300
     },
     {
       "id": "jobber",
       "company": "Jobber",
-      "adapter": "job_board_api",
+      "adapter": "ashby_pages",
       "url": "https://jobs.ashbyhq.com/jobber",
       "official_domain": "getjobber.com",
       "found_on": "https://www.getjobber.com/careers/account-executive-outbound-hybrid-canada-17b5f86d/?ashby_jid=17b5f86d-acee-4779-97de-dd2d825e56ce",
-      "enabled": false,
-      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
-      "platform": "ashby",
+      "enabled": true,
       "board": "jobber",
-      "canada_only": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "max_pages_per_run": 300
     },
     {
       "id": "1password",
       "company": "1Password",
-      "adapter": "job_board_api",
+      "adapter": "ashby_pages",
       "url": "https://jobs.ashbyhq.com/1password",
       "official_domain": "1password.com",
       "found_on": "https://1password.com/careers",
-      "enabled": false,
-      "note": "2026-12-22: Ashby's data address (api.ashbyhq.com) answers 401 for robots.txt: not read. Kept off.",
-      "platform": "ashby",
+      "enabled": true,
       "board": "1password",
-      "canada_only": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "max_pages_per_run": 300
     },
     {
       "id": "geotab",
@@ -3851,8 +3929,7 @@
       "board": "AeconConstructionGroupInc",
       "official_domain": "aecon.com",
       "found_on": "https://www.aecon.com/join-our-team",
-      "enabled": false,
-      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3864,8 +3941,7 @@
       "board": "IndigoBooksMusic",
       "official_domain": "indigo.ca",
       "found_on": "https://www.indigo.ca/pages/careers",
-      "enabled": false,
-      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3877,8 +3953,7 @@
       "board": "Videotron",
       "official_domain": "quebecor.com",
       "found_on": "https://www.quebecor.com/en/careers",
-      "enabled": false,
-      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3890,8 +3965,7 @@
       "board": "ReitmansCanadaLteLtd",
       "official_domain": "reitmans.com",
       "found_on": "https://careers.smartrecruiters.com/ReitmansCanadaLteLtd/en",
-      "enabled": false,
-      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3903,8 +3977,7 @@
       "board": "SodexoCanadaLtd",
       "official_domain": "sodexo.com",
       "found_on": "https://ca.sodexo.com/careers",
-      "enabled": false,
-      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3917,7 +3990,7 @@
       "official_domain": "hm.com",
       "found_on": "https://career.hm.com/",
       "enabled": false,
-      "note": "2026-12-22: robots.txt of SmartRecruiters' data address (api.smartrecruiters.com) does not allow it: not read. Kept off.",
+      "note": "2026-12-22: the SmartRecruiters page sends visitors to career.hm.com, a site of its own without a reader yet. Kept off.",
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3928,7 +4001,7 @@
       "url": "https://careers.mcdonalds.ca/restaurant-jobs",
       "official_domain": "mcdonalds.ca",
       "found_on": "https://careers.mcdonalds.ca/",
-      "enabled": false,
+      "enabled": true,
       "join_towns": true,
       "join_towns_note": "About 4,800 jobs, the same few posts at every restaurant: the same post in one town is shown once, with a link to each restaurant's own page.",
       "list_hours": 20,
@@ -3942,7 +4015,7 @@
       "url": "https://careers.rexall.ca/jobs",
       "official_domain": "rexall.ca",
       "found_on": "https://careers.rexall.ca/",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168
     },
@@ -3953,7 +4026,7 @@
       "url": "https://careers.gflenv.com/jobs",
       "official_domain": "gflenv.com",
       "found_on": "https://careers.gflenv.com/",
-      "enabled": false,
+      "enabled": true,
       "countries_note": "It also lists US jobs; only jobs with a place in Canada are shown.",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -3965,7 +4038,7 @@
       "url": "https://careers.fedex.com/jobs",
       "official_domain": "fedex.com",
       "found_on": "https://careers.fedex.com/",
-      "enabled": false,
+      "enabled": true,
       "countries_note": "It lists jobs worldwide; only jobs with a place in Canada are shown.",
       "list_hours": 20,
       "max_pages_per_run": 300,
@@ -3978,7 +4051,7 @@
       "url": "https://jobs.ikea.com/en",
       "official_domain": "ikea.com",
       "found_on": "https://jobs.ikea.com/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://jobs.ikea.com/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -3990,7 +4063,7 @@
       "url": "https://www.careers.ford.com/en",
       "official_domain": "ford.com",
       "found_on": "https://www.careers.ford.com/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://www.careers.ford.com/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -4002,7 +4075,7 @@
       "url": "https://careers.loreal.com/en",
       "official_domain": "loreal.com",
       "found_on": "https://careers.loreal.com/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://careers.loreal.com/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -4014,7 +4087,7 @@
       "url": "https://jobs.sanofi.com/en",
       "official_domain": "sanofi.com",
       "found_on": "https://jobs.sanofi.com/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://jobs.sanofi.com/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168
@@ -4026,10 +4099,120 @@
       "url": "https://careers.cargill.com/en",
       "official_domain": "cargill.com",
       "found_on": "https://careers.cargill.com/en",
-      "enabled": false,
+      "enabled": true,
       "sitemap_url": "https://careers.cargill.com/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168
+    },
+    {
+      "id": "lululemon",
+      "company": "Lululemon",
+      "adapter": "avature",
+      "url": "https://careers.lululemon.com/en_US/careers/SearchJobs",
+      "official_domain": "lululemon.com",
+      "found_on": "https://careers.lululemon.com/",
+      "enabled": true,
+      "canada_only": true,
+      "search": {
+        "1173": "15150"
+      },
+      "search_note": "The site's own Location filter, set to Canada.",
+      "per_page": 10,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "electronicarts",
+      "company": "Electronic Arts (EA)",
+      "adapter": "avature",
+      "url": "https://jobs.ea.com/en_US/careers/SearchJobs",
+      "official_domain": "ea.com",
+      "found_on": "https://jobs.ea.com/en_US/careers",
+      "enabled": true,
+      "canada_only": true,
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
+      "id": "cocacolacanada",
+      "company": "Coca-Cola Canada Bottling",
+      "adapter": "sf_rmk",
+      "url": "https://careers.cokeonena.com/canada",
+      "official_domain": "cokecanada.com",
+      "also_official": [
+        "cokeonena.com",
+        "conaservices.jobs2web.com"
+      ],
+      "found_on": "https://www.cokecanada.com/careers",
+      "enabled": true,
+      "refresh_hours": 168,
+      "also_official_note": "cokecanada.com's careers page links to careers.cokeonena.com/canada, whose jobs open on conaservices.jobs2web.com (SAP SuccessFactors), checked 2026-12-22."
+    },
+    {
+      "id": "costco",
+      "company": "Costco Canada",
+      "adapter": "cadient_jobs",
+      "url": "https://cta.cadienttalent.com/index.jsp?seq=home&applicationName=CostcoCanadaNonReqExtCanada",
+      "application": "CostcoCanadaNonReqExtCanada",
+      "official_domain": "costco.ca",
+      "found_on": "https://www.costco.ca/f/-/jobs",
+      "enabled": true,
+      "about": "Costco lists positions, not openings: applications go into a pool for the next 90 days. Shown as one posting per position.",
+      "refresh_hours": 168,
+      "also_official": [
+        "cta.cadienttalent.com"
+      ],
+      "also_official_note": "costco.ca's jobs page (www.costco.ca/f/-/jobs) links to cta.cadienttalent.com (Cadient Talent), checked 2026-12-22."
+    },
+    {
+      "id": "atco",
+      "company": "ATCO",
+      "adapter": "phenom",
+      "url": "https://careers.atco.com/global/en",
+      "official_domain": "atco.com",
+      "found_on": "https://www.atco.com/en-ca/about-us/careers.html",
+      "enabled": false,
+      "refresh_hours": 168,
+      "sitemap_url": "https://careers.atco.com/global/en/sitemap.xml"
+    },
+    {
+      "id": "lightspeed",
+      "company": "Lightspeed",
+      "adapter": "schema_jobs",
+      "url": "https://www.lightspeedhq.com/careers/openings/",
+      "official_domain": "lightspeedhq.com",
+      "job_path": "/careers/job/",
+      "job_pattern": "office=(?:Montr|Qu|Toronto|Ottawa|Calgary|Edmonton|Vancouver|Victoria|Winnipeg|Halifax|Remote\\+in\\+Canada)",
+      "job_pattern_note": "Its list has jobs around the world; each link names the office. Only the Canadian offices are read.",
+      "automatic_deadline_days": 7,
+      "automatic_deadline_days_note": "Its data gives every job a closing date seven days after posting, and jobs stay listed long after it.",
+      "enabled": false
+    },
+    {
+      "id": "d2l",
+      "company": "D2L",
+      "adapter": "own_pages",
+      "url": "https://www.d2l.com/careers/jobs/",
+      "official_domain": "d2l.com",
+      "job_path": "^/careers/jobs/[a-z0-9-]+/\\d+/?$",
+      "list_selector": "ul.career-listing > li[data-location*=ontario], ul.career-listing > li[data-location*=canada], ul.career-listing > li[data-location*=manitoba], ul.career-listing > li[data-location*=british-columbia], ul.career-listing > li[data-location*=alberta], ul.career-listing > li[data-location*=quebec], ul.career-listing > li[data-location*=nova-scotia]",
+      "list_selector_note": "Canadian places only; its list has jobs around the world.",
+      "text_selector": "section.position-details article",
+      "location_selector": ".apply-item:nth-of-type(2) span",
+      "skip_titles": "Dream Job Not Listed",
+      "enabled": false
+    },
+    {
+      "id": "shopify",
+      "company": "Shopify",
+      "adapter": "own_pages",
+      "url": "https://www.shopify.com/careers",
+      "official_domain": "shopify.com",
+      "job_path": "^/careers/[a-z0-9-]+_[0-9a-f-]{36}/?$",
+      "text_selector": "article section[data-section-name=job-description] .careers-role-copy",
+      "location_selector": "article header h1 + p",
+      "place_note": "Shopify names no towns: its jobs are remote, \"Remote - Americas\" (Canada included; Shopify's home is Ottawa).",
+      "enabled": false
     },
     {
       "id": "winnipeg",
@@ -5061,7 +5244,8 @@
       ],
       "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (PeopleAdmin) may not be read.",
       "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+North+Vancouver&fprov=BC",
-      "enabled": true,
+      "enabled": false,
+      "note": "Off, not waiting for a trial: the owner does not want jobs from Job Bank (2026-12-22; see \"Where jobs may come from\" in docs/HANDOFF.md). Switch it on only with a reader for the employer's own job site.",
       "default_location": "North Vancouver, BC",
       "lane": "jobbank",
       "crawl_delay": 5,
@@ -5082,7 +5266,8 @@
       ],
       "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (iCIMS) could not be reached; use that when it is back.",
       "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Victoria&fprov=BC",
-      "enabled": true,
+      "enabled": false,
+      "note": "Off, not waiting for a trial: the owner does not want jobs from Job Bank (2026-12-22; see \"Where jobs may come from\" in docs/HANDOFF.md). Switch it on only with a reader for the employer's own job site.",
       "default_location": "Victoria, BC",
       "lane": "jobbank",
       "crawl_delay": 5,
@@ -5103,7 +5288,8 @@
       ],
       "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (iCIMS) could not be reached; use that when it is back.",
       "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Thunder+Bay&fprov=ON",
-      "enabled": true,
+      "enabled": false,
+      "note": "Off, not waiting for a trial: the owner does not want jobs from Job Bank (2026-12-22; see \"Where jobs may come from\" in docs/HANDOFF.md). Switch it on only with a reader for the employer's own job site.",
       "default_location": "Thunder Bay, ON",
       "lane": "jobbank",
       "crawl_delay": 5,
@@ -5124,7 +5310,8 @@
       ],
       "also_official_note": "Canada's Job Bank, where the employer's jobs are posted or republished from CivicJobs.ca (checked 2026-12-22). Its own careers site (PeopleSoft) refuses to show its robots.txt.",
       "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Region+of+Durham&fprov=ON",
-      "enabled": true,
+      "enabled": false,
+      "note": "Off, not waiting for a trial: the owner does not want jobs from Job Bank (2026-12-22; see \"Where jobs may come from\" in docs/HANDOFF.md). Switch it on only with a reader for the employer's own job site.",
       "default_location": "Whitby, ON",
       "lane": "jobbank",
       "crawl_delay": 5,

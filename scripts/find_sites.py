@@ -295,13 +295,18 @@ def trial(ids, pages=None) -> int:
 
 
 def canada_filters(source) -> list:
-    """The names this employer's Workday site gives its "Canada" filter ("applied_facets" in sources.json)."""
+    """The names this employer's Workday site gives its "Canada" filter ("applied_facets" in sources.json); when it has none,
+    every filter that names Canada somewhere, and the names of all its filters."""
     from pipeline.sources import workday
-    found = []
+    found, near, names = [], [], []
 
     def walk(node, name=None):
         if isinstance(node, dict):
             name = node.get("facetParameter") or name
+            if node.get("facetParameter"):
+                names.append(name)
+            elif "canad" in str(node.get("descriptor")).lower():
+                near.append((name, node.get("descriptor"), node.get("id"), node.get("count")))
             if node.get("descriptor") == "Canada" and node.get("id"):
                 found.append((name, node["id"], node.get("count")))
             node = list(node.values())
@@ -314,7 +319,7 @@ def canada_filters(source) -> list:
         walk(json.loads(got.body).get("facets"))
     except (FetchError, ValueError) as e:
         return [str(e)[:200]]
-    return found
+    return found or [f"no filter called Canada; filters: {', '.join(names) or 'none'}", *near[:40]]
 
 
 def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:
@@ -331,13 +336,18 @@ def dump_pages(listfile: Path):
     """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
     written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. "<address> => <pattern>" also reads the
     first two links on that page (same site) whose address matches the pattern: a job list and two of its jobs in one run.
+    "POST <address> <a=1&b=2>" sends the form a page's own search sends; {nonce} in it is the one on the last page read.
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     import base64
     import gzip
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
-    done, seen_hosts = set(), set()
+    done, seen_hosts, nonce = set(), set(), ""
     while queue:
-        url, _, pattern = (x.strip() for x in queue.pop(0).partition(" => "))
+        line, form = queue.pop(0), None
+        url, _, pattern = (x.strip() for x in line.partition(" => "))
+        if line.startswith("POST "):
+            _, address, form = line.split(None, 2)
+            url, pattern = f"{address}#{form}", ""
         if url in done:
             continue
         done.add(url)
@@ -346,13 +356,19 @@ def dump_pages(listfile: Path):
             time.sleep(max(5, crawl_delay(url)))      # several pages of one site: at the pace its robots.txt asks for
         seen_hosts.add(host)
         try:
-            if urlsplit(url).path != "/robots.txt" and not robots_allows(url):
+            if urlsplit(url).path != "/robots.txt" and not robots_allows(url.split("#")[0] if form else url):
                 print(f"DUMP-SKIP {url} robots.txt does not allow it", file=sys.stderr)
                 continue
-            page = fetch(url, timeout=30, retries=1)
+            if form:
+                from pipeline.sources.sobeys_jobs import post_form
+                page = post_form(url.split("#")[0], form.replace("{nonce}", nonce))
+            else:
+                page = fetch(url, timeout=30, retries=1)
         except FetchError as e:
             print(f"DUMP-SKIP {url} {e}", file=sys.stderr)
             continue
+        found = re.search(rb'"nonce":"(\w+)"', page.body)
+        nonce = found.group(1).decode() if found else nonce
         blob = base64.b64encode(gzip.compress(page.body)).decode()
         print(f"DUMP-BEGIN {url} {page.final_url}", file=sys.stderr)
         for i in range(0, len(blob), 4000):

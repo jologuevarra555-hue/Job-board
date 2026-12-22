@@ -21,7 +21,25 @@ The owner sorts every employer into one of three categories. Use these names whe
   unions and co-ops as private.
 - The categories are a plan for the chats. They are not in `sources.json` and the board has no filter for them (not asked for yet).
 
+## Where jobs may come from (owner's rule, 2026-12-22; every chat)
+The owner wants the board to feel legitimate: real, well-known employers, and nothing that looks like a scam.
+- **Collect jobs only from an employer's own official job site**, or the hiring system that site links to.
+- **Never collect from Job Bank** (jobbank.gc.ca, guichetemplois.gc.ca): no postings, descriptions, pay or any other job data, not
+  even for an employer whose own site cannot be read. The same goes for boards such as LinkedIn and Indeed.
+  The owner's reasons: third parties post there and it is hard to confirm they are real; many have no careers page of their own;
+  Job Bank cuts descriptions short, is not always accurate and is not well maintained.
+- **Job Bank may be used to find names:** a possible employer, or one we are missing. Then look for that employer's own job site and
+  collect from there. No official job site we can read = the employer stays off the board.
+- **No small local businesses** (a neighbourhood store, an auto shop, a phone shop). An employer must be well known, have an official
+  website with a careers page, and fit one of the three categories above.
+- Only the owner changes this rule ("for now", they said). Do not switch the `job_bank` reader back on or go around it.
+- What enforces it: `NOT_SHOWN_FROM` in `pipeline/board.py` keeps jobs from these sites off the board, saved ones included, and
+  `tests/test_job_bank.py` fails when `sources.json` switches such a site on.
+- Not decided by this rule, unchanged until the owner says otherwise: GC Jobs (the federal government's own site), and University
+  Affairs, Alberta Municipalities and the Municipal Information Network, which are read only for named universities and towns.
+
 ## Start here, new chat (2026-12-22)
+- **Read "Where jobs may come from" just above first.** It says which sites may be used at all.
 - **Three chats share the work** (chat 3: non-profits, see `docs/NONPROFITS.md`). Chat 1 took the "New reader for one hiring system" list (see "Next sites"); chat 2 took
   "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
   them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
@@ -60,18 +78,11 @@ The owner sorts every employer into one of three categories. Use these names whe
     Firecrawl (also careersen-thunderbay.icims.com), while guelph.ca still links there. Try again later; a reader is needed then.
     It is not only these four: Manitoba Public Insurance and the Alberta Securities Commission (careers-mpi / careers-asc.icims.com)
     have no DNS answer either, so the fault is on iCIMS's side.
-    Victoria and Thunder Bay can come from Job Bank meanwhile (next point).
-  - **Job Bank (reader `job_bank`): switched on 2026-12-22, the owner said yes to reading it through Firecrawl.** Its robots.txt allows
-    everything (5 s between pages), but its firewall drops GitHub's computers without an answer (run 50958986217: 18 time-outs
-    of 18), so the reader uses Firecrawl, once a day per employer (about 6 to 8 pages a day for four employers, ceiling 400 a
-    month in `pipeline/firecrawl.py`). Only Collect jobs has the Firecrawl key: the New employers workflow skips these employers
-    (`NEEDS_FIRECRAWL`), so a new one appears after the next Collect jobs run, not right after the merge.
-    Open jobs on 2026-12-22: City of North Vancouver 6, Victoria 6, Thunder Bay 5, Durham Region 1 (`cnv`, `victoria`,
-    `thunderbay`, `durham`). None for Niagara Region, Dalhousie, Servus, Lacombe, Guelph, Peel; Chatham-Kent only other local
-    employers; Home Hardware only its dealers' stores. Limits: Job Bank cuts texts republished from CivicJobs.ca at about 4,000
-    characters (the posting then says so and gives the full address), and Thunder Bay writes only a few lines there (its job
-    links to the city's own posting). Chat 2's cities (Kelowna, Coquitlam, ...) need only a sources.json entry each with this
-    reader, but count the Firecrawl pages first.
+    Victoria and Thunder Bay wait for their own site to come back (not Job Bank: next point).
+  - **Job Bank (reader `job_bank`): switched off 2026-12-22, the owner does not want it as a source** (see "Where jobs may come from").
+    It was on for a few hours for `cnv`, `victoria`, `thunderbay` and `durham` (18 jobs); those jobs are no longer shown. The four come
+    back only with a reader for their own job site: Victoria and Thunder Bay when iCIMS answers again; North Vancouver and Durham
+    do not allow reading (see "Not readable" below). The reader's code stays in the project, unused.
   - The owner could help find the right page: Greater Sudbury (only a staff-only page found), EPSB teacher postings,
     Penticton (the finder matched Dynacare's board).
   - Not readable, do not retry without a change on their side: UKG (Chatham-Kent, Lacombe, Servus), City of
@@ -148,7 +159,8 @@ ATB in run 50962400294. To get new ones: put addresses in `discover/dump_urls.tx
 
 **What was agreed about "bypassing":** the owner asked for a way around these blocks. Chat 2 told the owner it would not get
 around robot checks, "forbidden" (403) answers or robots.txt, and looked for an open way in instead: the employer's
-real job site (Suncor, Sun Life), a public board where the employer posts (University Affairs, Job Bank), or open data.
+real job site (Suncor, Sun Life), a public board where the employer posts (University Affairs; no longer Job Bank, see "Where jobs
+may come from"), or open data.
 
 **Loblaw (owner's yes, 2026-12-22; chat 2):** careers.loblaw.ca, reader `schema_jobs`, 2,729 jobs, all its stores on one site (No Frills,
 Real Canadian Superstore, Maxi, Provigo, Zehrs, Joe Fresh ...; not Shoppers Drug Mart). robots.txt allows everything. The sitemap's change
@@ -236,7 +248,7 @@ collections. The job data has no pay and no store name: `salary_pattern` and `de
 | Brantford | `brantford_json`: the two public data files behind the city's careers pages (the lists, and every posting in full) | added 2026-12-21: 30 jobs |
 | Lethbridge | `schema_jobs` on careers.lethbridge.ca (Cegid HR; its old Taleo address is gone): sitemap, `text_selector` because the job data holds only the posting's first part, `crawl_delay` 10 as its robots.txt asks | added 2026-12-21: 12 jobs |
 | City of Saskatoon | `sf_rmk` on careers.saskatoon.ca (`"date_order": "mdy"`: closing dates written 12/31/2026; its job pages have no heading, so the title is the page's og:title) | added 2026-12-22: 21 jobs |
-| City of North Vancouver, City of Victoria, City of Thunder Bay, Durham Region | `job_bank` (Canada's Job Bank, read through Firecrawl once a day; `employer` is the name pattern, `partners` the origins accepted) | switched on 2026-12-22: 6, 6, 5 and 1 jobs |
+| City of North Vancouver, City of Victoria, City of Thunder Bay, Durham Region | `job_bank` | switched off on 2026-12-22 (owner's rule, see "Where jobs may come from"); wait for their own job sites |
 | ATB Financial | `schema_jobs` (careers.atb.com, Eightfold: sitemap and job pages). Its job data fills in two things by itself, so neither is shown: a closing date exactly 180 days after posting (`automatic_deadline_days`) and the type "full time", also for part-time jobs (`employment_type_unreliable`) | added 2026-12-22: 49 jobs, all with full text |
 | City of Barrie | `hiring_platform` (barrie.hiringplatform.ca, VidCruiter: one plain list, one page per job; a page with a "noindex" tag is treated as forbidden, as the platform's robots.txt asks) | added 2026-12-22: 33 jobs, all with full text |
 | Teck Resources, Nutrien | `sf_rmk` with `"list": "sitemap"` and `"canada_only": true`: the sitemap does not say where a job is, so the job page's "Location:" line decides; jobs abroad are remembered in `elsewhere.json` and not read again (`listed_jobs.save_in_countries`, shared with `phenom`). Addresses ending in a US ZIP code are never opened (389 of Nutrien's 604) | added 2026-12-22: of about 96 and 215 pages to read, only the Canadian ones are shown |
@@ -353,7 +365,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
 2. **AHS:** decided 2026-12-15: read as a browser (done).
 3. **"Collect now" button:** decided 2026-12-22: not wanted. The owner (on Windows) is happy with the collection every
    3 hours. Do not build it unless they ask again.
-4. **Job Bank through Firecrawl:** decided 2026-12-22: yes (done, see chat 1's area at the top).
+4. **Job Bank:** decided 2026-12-22: no. An earlier yes the same day was taken back; see "Where jobs may come from" at the top.
 5. The owner said they want to think about a better overall plan before more is built.
 
 ## Housekeeping

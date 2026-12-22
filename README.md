@@ -44,6 +44,18 @@ Scheduled collection (the Collect jobs workflow) fetches every source in `source
 `"enabled": false`. To add, pause or resume a source, change `sources.json` through a pull request; the workflow itself
 stays the same. A paused source is skipped, and the jobs already collected from it are kept.
 
+## Where jobs may come from
+
+Jobs are collected only from an employer's own official job site, or the hiring system that site links to. The employers are
+well known and fit one of three groups: public organizations, private companies, and non-profits.
+
+- **Job Bank (jobbank.gc.ca), LinkedIn and Indeed are not used as sources.** Third parties post there, it is hard to confirm that
+  they are real employers, and Job Bank often cuts descriptions short.
+- Job Bank may help to find the name of an employer. Its jobs are then collected from the employer's own job site, or not at all.
+- Small local businesses without a careers page (a neighbourhood store, an auto shop, a phone shop) are left out.
+
+The full rule is in `docs/HANDOFF.md`.
+
 ## Adding a careers site
 
 Many employers' job pages are hosted on a job-board service, or publish standard job data for search engines. Job
