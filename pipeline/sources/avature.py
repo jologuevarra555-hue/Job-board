@@ -52,7 +52,10 @@ def parse_list(html: str) -> tuple:
         if not m:
             continue
         cells = [_clean(c.get_text(" ")) for c in tr.find_all(["td", "th"])]
-        rows.append({"url": a["href"].split("?")[0], "job_id": m.group(1), "title": _clean(a.get_text(" ")),
+        # A posting written only in French has an empty link on the English list; its address still names it.
+        title = _clean(a.get_text(" ")) or _clean(re.sub(r"[-_]+", " ", re.search(r"/JobDetail/([^/]+)/", a["href"])
+                                                                         .group(1)))
+        rows.append({"url": a["href"].split("?")[0], "job_id": m.group(1), "title": title,
                      "location": cells[1] if len(cells) > 1 else None})
     return rows, total
 
@@ -75,7 +78,8 @@ def parse_job(html: str, job_id: str) -> dict:
         raise ParseError(f"the page is for job {labels['job number']}, not {job_id}")
     text = "\n".join(parts)
     m = CLOSING.search(text)
-    out = {"text": text or None, "category": labels.get("category"),
+    h2 = soup.select_one("h2.title--11")
+    out = {"title": _clean(h2.get_text(" ")) if h2 else None, "text": text or None, "category": labels.get("category"),
            "employment_status": ", ".join(x for x in (labels.get("type of contract"),
                                                       labels.get("full time / part time?")) if x) or None}
     loc = re.search(r"Location\(s\):\s*([^\n]+)", text)

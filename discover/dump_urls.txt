@@ -1,5 +1,2 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://sait-jobs.multiscreensite.com/ => lever
-https://www.cityofkingston.ca/careers => njoyn|careers\.cityofkingston
-https://careers.cityofkingston.ca/
-https://www.nanaimo.ca/your-government/careers/job-postings => /job-postings/
+https://int.brantford.ca/API/HR/JobPostings/postings_govstack.json

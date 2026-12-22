@@ -135,8 +135,9 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 }
 /* a press is felt at once, before the page changes */
 .row:active { scale: .985; transition-duration: .08s; }
-/* a job tapped open, glowing softly while the fox bounds over to press it (board.js "jobopen") */
-.row.row-waiting { outline: 2px solid light-dark(rgb(8 100 81 / .3), rgb(131 221 192 / .4)); outline-offset: 3px;
+/* a job tapped open, or a Tracker step tapped, glowing softly while a helper bounds over to press it
+   (board.js "jobopen", "jobmove") */
+.row.row-waiting, .go.go-waiting { outline: 2px solid light-dark(rgb(8 100 81 / .3), rgb(131 221 192 / .4)); outline-offset: 3px;
   animation: row-wait .6s ease-in-out infinite alternate; }
 @keyframes row-wait { to { outline-color: light-dark(rgb(8 100 81 / .6), rgb(131 221 192 / .8)); } }
 .row.sel {

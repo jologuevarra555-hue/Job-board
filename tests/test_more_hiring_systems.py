@@ -145,6 +145,18 @@ class Avature(unittest.TestCase):
                               '__label">Job number</div><div class="article__content__view__field__value">9</div></div>',
                               "1")
 
+    def test_french_only_posting_has_a_title(self):
+        # The English list leaves a French-only posting's link empty; the address and the job page still name it.
+        rows, _ = avature.parse_list(
+            '<p>of 1</p><table class="table--jobs"><tr><th><a href="https://emplois.bnc.ca/en_CA/careers/JobDetail/'
+            '39921-CONSEILLER-EN-GESTION-DE-PATRIMOINE/37564"> </a></th><td>Montreal</td></tr></table>')
+        self.assertEqual(rows[0]["title"], "39921 CONSEILLER EN GESTION DE PATRIMOINE")
+        job = avature.parse_job(
+            '<h2 class="title title--11 fw--500">39921 - CONSEILLER EN GESTION DE PATRIMOINE</h2>'
+            '<div class="article__content__view__field"><div class="article__content__view__field__label">Job number'
+            '</div><div class="article__content__view__field__value">37564</div></div>', "37564")
+        self.assertEqual(job["title"], "39921 - CONSEILLER EN GESTION DE PATRIMOINE")
+
 
 class AdpWorkforceNow(unittest.TestCase):
     SRC = {"id": "markham", "company": "City of Markham", "cid": "c-1", "ccId": "19000101_000001",

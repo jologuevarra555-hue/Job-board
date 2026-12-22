@@ -11,7 +11,9 @@ How it works:
     {"id": "example", "company": "Example Org", "adapter": "schema_jobs", "url": "https://careers.example.org/",
      "sitemap_url": "https://careers.example.org/sitemap.xml", "job_path": "/job/", "enabled": true}
 
-Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable" (with "refresh_hours", see below).
+Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable" (with "refresh_hours", see below),
+"crawl_delay" (seconds between requests, when the site's robots.txt asks for more than one) and "text_selector" (CSS: the
+parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's).
 
 No HTTP happens in the parsing functions, only in fetch_source."""
 import hashlib
@@ -21,6 +23,8 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
 
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..htmltext import html_to_text
@@ -173,7 +177,7 @@ def _date(v):
     return m.group(1) if m else None
 
 
-def parse_job_page(page_html: str) -> dict:
+def parse_job_page(page_html: str, text_selector: "str | None" = None) -> dict:
     """The job's fields from its JobPosting data. Raises ParseError when the page has none (reported as a retrieval
     problem, never treated as 'the job closed')."""
     posts = [p for p in find_postings(page_html) if _s(p.get("title"))]
@@ -185,6 +189,9 @@ def parse_job_page(page_html: str) -> dict:
         extra = j.get(k)
         if isinstance(extra, str) and extra.strip() and html_to_text(extra)[:80] not in text:
             text += "\n" + html_to_text(extra)
+    if text_selector:
+        shown = "\n".join(html_to_text(str(b)) for b in BeautifulSoup(page_html, "html.parser").select(text_selector)).strip()
+        text = shown if len(shown) > len(text) else text
     ident = j.get("identifier")
     org = j.get("hiringOrganization")
     emp = j.get("employmentType")
@@ -192,7 +199,7 @@ def parse_job_page(page_html: str) -> dict:
         "source_job_id": _s(ident.get("value") if isinstance(ident, dict) else ident),
         "title": _s(j.get("title")),
         "category": _s(j.get("occupationalCategory") if isinstance(j.get("occupationalCategory"), str) else None),
-        "employment_status": ", ".join(str(e).replace("_", " ").title() for e in emp) if isinstance(emp, list)
+        "employment_status": (", ".join(str(e).replace("_", " ").title() for e in emp if _s(e)) or None) if isinstance(emp, list)
         else (_s(emp).replace("_", " ").title() if _s(emp) else None),
         "department": _s(org.get("department")) if isinstance(org, dict) and org.get("department") else None,
         "classification": None,
@@ -246,6 +253,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     existing = read_json(out_file, default=None) or {}
     old = {p["canonical_url"]: p for p in existing.get("postings", [])}
     kept_msg = f"Kept {len(old)} existing postings unchanged."
+    delay = max(float(delay), float(source.get("crawl_delay", 0)))
     try:
         entries, listing_body = list_jobs(source, fetch_fn, robots_fn)
     except FetchError as e:
@@ -285,11 +293,11 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             try:
                 if not robots_fn(url):
                     raise FetchError("blocked by robots.txt")
-                if fetched_n:
+                if fetched_n or source.get("crawl_delay"):      # the list was a request too
                     sleep(delay)
                 fetched_n += 1
                 page = fetch_fn(url, expect="html")
-                job = parse_job_page(page.body.decode("utf-8", errors="replace"))
+                job = parse_job_page(page.body.decode("utf-8", errors="replace"), source.get("text_selector"))
                 text = job.pop("text")
                 rec.update(source_job_id=job["source_job_id"], title=job["title"], section=job["category"],
                            application_url=job["application_url"] or url, document_text=text,

@@ -39,6 +39,7 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
                   "salary_text": st.get("salary_text"), "closing_date": st.get("closing_date"),
                   "closing_date_text": st.get("closing_date_text"), "application_email": None,
                   "document_location": st.get("location")}
+        fields = {k: None if isinstance(v, str) and not v.strip() else v for k, v in fields.items()}   # blank = not given
         by = {k: "structured" for k, v in fields.items() if v and k != "document_location"}
     else:
         fields, by = extract_fields(text)
