@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:40:39+00:00",
+  "generated_at": "2026-12-22T08:48:34+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 16462,
-    "matches": 10911,
-    "excluded": 5551
+    "normalized": 16516,
+    "matches": 10944,
+    "excluded": 5572
   },
   "matches": [
     {
@@ -13380,6 +13380,27 @@
       "matched_terms": [
         "research",
         "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/1908e967-bcd6-45db-8042-010f809edbd4/view",
+      "source_id": "archway",
+      "title": "Team Lead",
+      "company": "Archway Community Services",
+      "location": "Abbotsford, BC",
+      "employment_status": "Full time, Permanent",
+      "listing_section": null,
+      "salary_text": "$32.00 an hour",
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/1908e967-bcd6-45db-8042-010f809edbd4/view",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
         "community"
       ],
       "match_scope": "sections",
@@ -27697,6 +27718,28 @@
       "flags": []
     },
     {
+      "job_key": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/092849dd-51b0-44cb-8808-e8b9e17be1e9/view",
+      "source_id": "archway",
+      "title": "WorkLink Pre-Employment Skills Coordinator",
+      "company": "Archway Community Services",
+      "location": "Abbotsford, BC",
+      "employment_status": "Full time, Fixed term",
+      "listing_section": null,
+      "salary_text": "Wage: $30.00 per hour",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/092849dd-51b0-44cb-8808-e8b9e17be1e9/view",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.blood.ca/job/Ottawa-Coordinator%2C-Stakeholder-Support-ON-K1G-4J5/609092117/",
       "source_id": "bloodservices",
       "title": "Coordinator, Stakeholder Support",
@@ -40709,6 +40752,31 @@
       "flags": []
     },
     {
+      "job_key": "https://secure.collage.co/jobs/canadianwomen/67962",
+      "source_id": "canadianwomen",
+      "title": "Senior Manager, Annual Giving",
+      "company": "Canadian Women's Foundation",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$77,000 - $85,000 CAD per year",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://secure.collage.co/jobs/canadianwomen/67962",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:33+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://easyapply.co/job/workbc-client-advisor-customized-employment-developer-1",
       "source_id": "beaconcs",
       "title": "WorkBC Client Advisor-Customized Employment Developer",
@@ -46044,6 +46112,49 @@
       "first_seen": "2026-12-14T02:15:31+00:00",
       "matched_terms": [
         "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/d0a2b00b-e7fa-46f8-95f5-d1cdd13541e9/view",
+      "source_id": "archway",
+      "title": "WorkBC Site Supervisor (Talent Pool)",
+      "company": "Archway Community Services",
+      "location": "Abbotsford, BC",
+      "employment_status": "Full time, Permanent",
+      "listing_section": null,
+      "salary_text": "$38.95 an hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/d0a2b00b-e7fa-46f8-95f5-d1cdd13541e9/view",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/66d4c7e8-198b-433e-a053-973cd4e19090/view",
+      "source_id": "archway",
+      "title": "WorkBC Centre Manager (Talent Pool)",
+      "company": "Archway Community Services",
+      "location": "Abbotsford, BC",
+      "employment_status": "Full time, Permanent",
+      "listing_section": null,
+      "salary_text": "$45.92 an hour",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/66d4c7e8-198b-433e-a053-973cd4e19090/view",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "research",
         "community"
       ],
       "match_scope": "sections",
@@ -66675,6 +66786,667 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/526857",
+      "source_id": "reena",
+      "title": "Primary Care Physician",
+      "company": "Reena",
+      "location": "Thornhill, ON",
+      "employment_status": "Full Time",
+      "listing_section": "Reena Health Services",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/526857",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/531634",
+      "source_id": "reena",
+      "title": "Administrative Assistant/Receptionist (Part-Time, Weekends)",
+      "company": "Reena",
+      "location": "Thornhill, ON",
+      "employment_status": "Permanent - Part Time",
+      "listing_section": "Multiple Locations",
+      "salary_text": "Compensation: CA$18.00 / hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/531634",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/573660",
+      "source_id": "reena",
+      "title": "Part-Time Driver",
+      "company": "Reena",
+      "location": "927 Clarke Ave. West (Battle Centre), Thornhill, ON L4J 8G6",
+      "employment_status": "Part Time",
+      "listing_section": "927 Clarke Ave. West (Battle Centre), Thornhill, ON L4J 8G6",
+      "salary_text": "Compensation: CA$19.70 / hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/573660",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/581188",
+      "source_id": "reena",
+      "title": "Direct Support Professional - Part Time (PT)",
+      "company": "Reena",
+      "location": "Thornhill, ON",
+      "employment_status": "Part Time",
+      "listing_section": "Various Group Homes/Residence",
+      "salary_text": "Compensation: CA$26.30 / hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/581188",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/608471",
+      "source_id": "reena",
+      "title": "Recreational Support Worker – Part-Time (Contract, Winter Session)",
+      "company": "Reena",
+      "location": "Thornhill, ON",
+      "employment_status": "Seasonal - Part Time",
+      "listing_section": "Outreach",
+      "salary_text": "Compensation: CA$18.50 - CA$19.77 / hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/608471",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/622419",
+      "source_id": "reena",
+      "title": "Tenant Service Coordinator- 18 months Contract",
+      "company": "Reena",
+      "location": "Property and Facilities, 1 Promenade Circle, #308, Thornhill, ON, L4J 4P8",
+      "employment_status": "Full Time",
+      "listing_section": "Property and Facilities, 1 Promenade Circle, #308, Thornhill, ON, L4J 4P8",
+      "salary_text": "Compensation: CA$52,000 / year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/622419",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/624052",
+      "source_id": "reena",
+      "title": "Direct Support Supervisor",
+      "company": "Reena",
+      "location": "Thornhill, ON",
+      "employment_status": "Full Time",
+      "listing_section": "Operations",
+      "salary_text": "Compensation: CA$71,500 / year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/624052",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/625852",
+      "source_id": "reena",
+      "title": "Program Manager - 6 Months Contract",
+      "company": "Reena",
+      "location": "Thornhill, ON",
+      "employment_status": "Contract / Temp",
+      "listing_section": "Operations",
+      "salary_text": "Compensation: CA$85,000 / year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/625852",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/625883",
+      "source_id": "reena",
+      "title": "Property Supervisor",
+      "company": "Reena",
+      "location": "Lebovic, 49 Lebovic Campus Drive, Vaughan, ON, L6A 4V4",
+      "employment_status": "Full Time",
+      "listing_section": "Lebovic, 49 Lebovic Campus Drive, Vaughan, ON, L6A 4V4",
+      "salary_text": "Compensation: CA$62,700 / year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/625883",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/631643",
+      "source_id": "reena",
+      "title": "Facilities Manager",
+      "company": "Reena",
+      "location": "927 Clarke Ave. West (Battle Centre), Thornhill, ON L4J 8G6",
+      "employment_status": "Full Time",
+      "listing_section": "927 Clarke Ave. West (Battle Centre), Thornhill, ON L4J 8G6",
+      "salary_text": "Compensation: CA$78,000 / year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.reena.org/jobs/631643",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://plus.avanti.ca/job-board/bfc701da-25f6-454b-b10e-4d472a2cc284/08f5bd76-1541-4167-bd33-3824735c6a84/view",
+      "source_id": "ottawamission",
+      "title": "Addictions Support Counsellor",
+      "company": "The Ottawa Mission",
+      "location": "Ottawa, ON",
+      "employment_status": "Part time",
+      "listing_section": null,
+      "salary_text": "$22.43 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://plus.avanti.ca/job-board/bfc701da-25f6-454b-b10e-4d472a2cc284/08f5bd76-1541-4167-bd33-3824735c6a84/view",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/10901c7d74ba-autism-tutor-2026-3",
+      "source_id": "stamant",
+      "title": "Autism Tutor - 2026-3",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$17.58 to $24.54 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/10901c7d74ba-autism-tutor-2026-3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/a29d4fd1a507-behaviour-analyst-autism",
+      "source_id": "stamant",
+      "title": "Behaviour Analyst - Autism",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/a29d4fd1a507-behaviour-analyst-autism",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/802755f36f22-clinical-resource-nurse-crn-behavioural-support",
+      "source_id": "stamant",
+      "title": "Clinical Resource Nurse (CRN) - Behavioural Support",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$46.02 to $56.35 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/802755f36f22-clinical-resource-nurse-crn-behavioural-support",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/1a744a1471d6-french-bilingual-support-worker",
+      "source_id": "stamant",
+      "title": "French Bilingual Support Worker",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Other",
+      "listing_section": null,
+      "salary_text": "$17.92 to $21.94 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/1a744a1471d6-french-bilingual-support-worker",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/c4481f5cb951-instructional-assistant-2026-3",
+      "source_id": "stamant",
+      "title": "Instructional Assistant - 2026-3",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Other",
+      "listing_section": null,
+      "salary_text": "$22.53 to $26.03 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/c4481f5cb951-instructional-assistant-2026-3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/7f73d54d8ba6-jordan-s-principle-counsellor",
+      "source_id": "stamant",
+      "title": "Jordan's Principle Counsellor",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$40.71 to $51.51 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/7f73d54d8ba6-jordan-s-principle-counsellor",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/ec31e4013f35-lead-hand-facility-maintenance",
+      "source_id": "stamant",
+      "title": "Lead Hand, Facility Maintenance",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$48.73 to $50.16 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/ec31e4013f35-lead-hand-facility-maintenance",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/997c0c17a096-licensed-practical-nurse-lpn",
+      "source_id": "stamant",
+      "title": "Licensed Practical Nurse (LPN)",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$33.23 to $41.85 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/997c0c17a096-licensed-practical-nurse-lpn",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/a817fb6ae05e-physiotherapist",
+      "source_id": "stamant",
+      "title": "Physiotherapist",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$43.96 to $50.96 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/a817fb6ae05e-physiotherapist",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/04ffd6bf7606-registered-nurse-ii",
+      "source_id": "stamant",
+      "title": "Registered Nurse II",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/04ffd6bf7606-registered-nurse-ii",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/20df7aebef94-senior-autism-tutor",
+      "source_id": "stamant",
+      "title": "Senior Autism Tutor",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/20df7aebef94-senior-autism-tutor",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/a68c117422f8-supported-independent-living-support-worker-2026",
+      "source_id": "stamant",
+      "title": "Supported Independent Living - Support Worker - 2026",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$17.92 to $21.94 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/a68c117422f8-supported-independent-living-support-worker-2026",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/16281be899f2-team-leader-community-residential-program-2026",
+      "source_id": "stamant",
+      "title": "Team Leader - Community Residential Program 2026",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$24.47 to $30.53 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/16281be899f2-team-leader-community-residential-program-2026",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/21f2eb0e95a9-treatment-staff-children-s-respite-winnipeg-2026-3",
+      "source_id": "stamant",
+      "title": "Treatment Staff - Children's Respite (Winnipeg) - 2026-3",
+      "company": "St.Amant",
+      "location": "Winnipeg, MB",
+      "employment_status": "Other",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://st-amant.breezy.hr/p/21f2eb0e95a9-treatment-staff-children-s-respite-winnipeg-2026-3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:34+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.greenpeace.org/canada/en/job/77242/digital-fundraising-marketing-specialist-3/",
+      "source_id": "greenpeace",
+      "title": "Digital Fundraising & Marketing Specialist",
+      "company": "Greenpeace Canada",
+      "location": "Anywhere in Canada, hybrid – remote. We have offices in Toronto, Montreal and Vancouver.",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: January 11, 2026",
+      "posting_url": "https://www.greenpeace.org/canada/en/job/77242/digital-fundraising-marketing-specialist-3/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:33+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.greenpeace.org/canada/en/job/77209/greenspeakers-manager-one-year-contract/",
+      "source_id": "greenpeace",
+      "title": "Greenspeakers Manager (contract)",
+      "company": "Greenpeace Canada",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: January 7, 2026",
+      "posting_url": "https://www.greenpeace.org/canada/en/job/77209/greenspeakers-manager-one-year-contract/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:33+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.the519.org/jobs/cleaner-casual-relief/",
+      "source_id": "the519",
+      "title": "Cleaner (Casual/Relief)",
+      "company": "The 519",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$17.73/hour starting rate (City of Toronto 2024 Wage Grid for Union Staff); (Range $17.73/hour-$21.74/hour)",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.the519.org/jobs/cleaner-casual-relief/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:46:33+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f8c562c-cfbb-4305-a8d0-7f42f645f6ba&ccId=9203184502222_3&jobId=9208052056476_39&lang=en_US",
@@ -301167,6 +301939,118 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/259",
+      "title": "Intervenant.e au suivi psychosocial - Prévention",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/257",
+      "title": "Animateur·trice de la vie communautaire",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/255",
+      "title": "Intervenant.e au suivi psychosocial - Relogement",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/253",
+      "title": "Superviseur.e de site en itinérance - Service aux femmes",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/252",
+      "title": "Nettoyeur·euse",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/251",
+      "title": "Intervenant·e de proximité",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/249",
+      "title": "Coordonnateur·trice clinique - Proximité et Café Mission",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/242",
+      "title": "Directeur·trice | Gestion des installations, de l’immobilier et de la maintenance préventive",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/237",
+      "title": "Superviseur·e du service de prévention en itinérance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/228",
+      "title": "Partenaire d'affaires RH - Acquisition de talents",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/226",
+      "title": "Recruteur·euse",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/209",
+      "title": "Intervenant·e au suivi psychosocial - Service Urgence",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/199",
+      "title": "Intervenant·e en santé urbaine",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/fr-CA/obm/CANDIDATEPORTAL/jobs/121",
+      "title": "Superviseur.e de site en itinérance - Service Hommes/Mixte",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/lesymcaquebec/CANDIDATEPORTAL/jobs/7971",
       "title": "KK LIT Counsellor",
       "reasons": [
@@ -302817,6 +303701,62 @@
     {
       "job_key": "https://www.novascotiaspca.ca/careers/spca-thrift-store-coordinator-lower-sackville/",
       "title": "SPCA Thrift Store Coordinator – Lower Sackville",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://plus.avanti.ca/job-board/9e71907e-f17b-4a59-a9d4-cc05d8010a29/687e7369-91b9-4065-8103-c63259f7dd2f/view",
+      "title": "Payroll Clerk",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.reena.org/jobs/586725",
+      "title": "On-Call Weekend Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/713461867664-case-worker-term",
+      "title": "Case Worker - term",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/26af6df13f7d-casual-direct-support-professional-ste-anne-mb",
+      "title": "Casual Direct Support Professional (Ste.Anne, MB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/1a6350499e28-casual-direct-support-professional-stonewall-mb",
+      "title": "Casual Direct Support Professional (Stonewall MB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/0648476e3d0c-casual-direct-support-professional-northwest-winnipeg",
+      "title": "Casual Direct Support Professional (Northwest Winnipeg)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://st-amant.breezy.hr/p/27042d0e1f39-groundskeeper-2026-3",
+      "title": "GroundsKeeper- 2026-3",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
