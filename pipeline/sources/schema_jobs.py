@@ -16,6 +16,8 @@ Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable
 parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's),
 "automatic_deadline_days" (ATB: 180): the site gives every job a validThrough exactly that long after its posting time.
 That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is.
+"max_pages_per_run": at most this many job pages per run, new jobs first (Interior Health lists over 1,300);
+"job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
 
 No HTTP happens in the parsing functions, only in fetch_source."""
@@ -176,8 +178,8 @@ def _salary(bs):
 
 
 def _date(v):
-    m = re.match(r"(\d{4}-\d{2}-\d{2})", str(v or ""))
-    return m.group(1) if m else None
+    m = re.match(r"(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)", str(v or ""))      # Interior Health writes 2026-12-1
+    return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else None
 
 
 def _automatic(posted, until, days) -> bool:
@@ -203,7 +205,7 @@ def parse_job_page(page_html: str, text_selector: "str | None" = None, automatic
     if text_selector:
         shown = "\n".join(html_to_text(str(b)) for b in BeautifulSoup(page_html, "html.parser").select(text_selector)).strip()
         text = shown if len(shown) > len(text) else text
-    ident = j.get("identifier")
+    ident = j.get("identifier") or j.get("identifer")            # misspelled by Interior Health
     org = j.get("hiringOrganization")
     emp = j.get("employmentType")
     until = None if _automatic(j.get("datePosted"), j.get("validThrough"), automatic_deadline_days) else j.get("validThrough")
@@ -248,7 +250,8 @@ def list_jobs(source, fetch_fn, robots_fn):
             cu = canonical(u)
             if cu not in seen and is_job_url(cu, job_path, base):
                 seen.add(cu)
-                rows.append((cu, lastmod))
+                if not source.get("job_pattern") or re.search(source["job_pattern"], cu, re.I):
+                    rows.append((cu, lastmod))
         return rows, b"".join(bodies)
     if not robots_fn(base):
         raise FetchError(f"robots.txt does not allow fetching {base}")
@@ -285,7 +288,19 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     stamp_all = bool(source.get("sitemap_lastmod_unreliable"))
     refresh = float(source.get("refresh_hours", 24))
     listed = {u for u, _ in entries}
-    for url, lastmod in entries[:limit] if limit else entries:
+
+    def up_to_date(prior, lastmod):
+        return prior.get("structured") and not prior.get("retrieval_error") and \
+            (lastmod is None and source.get("sitemap_url") is None and prior.get("document_fetched_at", "")[:10] == now[:10]
+             or (lastmod is not None and prior.get("sitemap_lastmod") == lastmod)
+             or (stamp_all and _hours_since(prior.get("document_fetched_at"), now) < refresh))
+    entries = entries[:limit] if limit else entries
+    waiting = set()                                # job pages left for the next run
+    if source.get("max_pages_per_run"):
+        due = [u for u, lastmod in entries if not up_to_date(old.get(u, {}), lastmod)]
+        due.sort(key=lambda u: old.get(u, {}).get("document_fetched_at") or "")       # never read, then the oldest
+        waiting = set(due[int(source["max_pages_per_run"]):])
+    for url, lastmod in entries:
         prior = old.get(url, {})
         rec = {
             "canonical_url": url, "source_job_id": prior.get("source_job_id"), "title": prior.get("title") or url,
@@ -296,11 +311,11 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             "document_pages": None, "document_fetched_at": prior.get("document_fetched_at"),
             "retrieval_error": None, "sitemap_lastmod": prior.get("sitemap_lastmod"), "structured": prior.get("structured"),
         }
-        unchanged = prior.get("structured") and not prior.get("retrieval_error") and \
-            (lastmod is None and source.get("sitemap_url") is None and prior.get("document_fetched_at", "")[:10] == now[:10]
-             or (lastmod is not None and prior.get("sitemap_lastmod") == lastmod)
-             or (stamp_all and _hours_since(prior.get("document_fetched_at"), now) < refresh))
-        if not unchanged:
+        if url in waiting:
+            rec["retrieval_error"] = prior.get("retrieval_error")
+            if not rec.get("structured"):
+                continue
+        elif not up_to_date(prior, lastmod):
             page = None
             try:
                 if not robots_fn(url):
@@ -346,5 +361,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                  "retrieved_at": now, "listing_sha256": hashlib.sha256(listing_body).hexdigest(),
                                  "postings": postings})
     errors = sum(1 for p in records.values() if p["retrieval_error"])
+    later = f" {len(waiting)} job pages wait for the next run (max_pages_per_run)." if waiting else ""
     return RunResult("ok", f"{len(records)} postings processed ({fetched_n} pages downloaded), {errors} with retrieval "
-                           f"problems, {sum(1 for p in postings if not p['listed_now'])} no longer listed.", postings)
+                           f"problems, {sum(1 for p in postings if not p['listed_now'])} no longer listed.{later}", postings)

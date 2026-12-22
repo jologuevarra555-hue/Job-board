@@ -11,8 +11,7 @@ browser keeps (fetch.cookie_session(): in memory for one run, nothing signed in 
    date, when the site shows one), and "28 jobs found." above them;
  * one job: the same address with Page=HRS_APP_JBPST_FL&JobOpeningId=<id>&PostingSeq=1 (2 or 3 for a job posted again), read by
    calgary_peoplesoft.parse_job_page (title, job ID, location, full/part time, posting text).
-sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id" ("portal" when the address has
-another word than EMPLOYEE there: CAREER at SickKids). Optional, for sites that name
+sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id". Optional, for sites that name
 their fields differently (Western University, checked 2026-12-21): "list_fields" (list field name -> element id prefix, over
 FIELDS) and "job_fields" (job field -> element id on the job page; "salary": [low id, high id], labelled by the page).
 "browser_list": true reads the list with a real browser (pipeline/browser.py) when the plain page shows only part of it
@@ -29,7 +28,7 @@ from ..fetch import FetchError, cookie_session, fetch as default_fetch, robots_a
 from .. import browser
 from . import calgary_peoplesoft, listed_jobs
 
-PATH = "/psc/{site}/{portal}/{node}/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL"
+PATH = "/psc/{site}/EMPLOYEE/{node}/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL"
 MAX_JOBS = 1000
 MAX_POSTING_SEQ = 3
 FIELDS = {"title": "SCH_JOB_TITLE", "job_id": "HRS_APP_JBSCH_I_HRS_JOB_OPENING_ID", "location": "LOCATION",
@@ -46,8 +45,7 @@ def _clean(s) -> str:
 
 
 def base_url(source) -> str:
-    return "https://" + source["host"] + PATH.format(site=source["site"], node=source["node"],
-                                                      portal=source.get("portal", "EMPLOYEE"))
+    return "https://" + source["host"] + PATH.format(site=source["site"], node=source["node"])
 
 
 def list_url(source) -> str:
@@ -177,7 +175,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     def read(row):
         # A job posted again keeps its job ID with a higher posting number (PostingSeq=2, 3): when posting 1 is not a
         # job page, the next ones are tried, and the job's link points at the one that is.
-        for seq in range(1, MAX_POSTING_SEQ + 1):
+        last = int(source.get("max_posting_seq", MAX_POSTING_SEQ))      # TransLink posts some jobs again and again
+        for seq in range(1, last + 1):
             url = row["url"] if seq == 1 else row["url"].replace("&PostingSeq=1", f"&PostingSeq={seq}")
             page = get(url, expect="html")
             try:
@@ -185,7 +184,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             except calgary_peoplesoft.SessionRefused:
                 raise
             except (ParseError, calgary_peoplesoft.ParseError):
-                if seq == MAX_POSTING_SEQ:
+                if seq == last:
                     raise
                 continue
             if seq > 1:

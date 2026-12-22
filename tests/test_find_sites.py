@@ -54,6 +54,19 @@ class FindSites(unittest.TestCase):
         self.assertEqual(r["platforms"][0]["platform"], "workday")
         self.assertEqual(r["links"], ["https://x.wd3.myworkdayjobs.com/en-US/Site"])
 
+    def test_name_of_workdays_canada_filter(self):
+        import json
+        from types import SimpleNamespace
+        from unittest import mock
+        from pipeline.sources import workday
+        body = json.dumps({"total": 9, "jobPostings": [], "facets": [
+            {"facetParameter": "timeType", "values": [{"descriptor": "Full time", "id": "1", "count": 9}]},
+            {"facetParameter": "locationMainGroup", "values": [{"facetParameter": "locationHierarchy1", "values": [
+                {"descriptor": "Canada", "id": "abc", "count": 4}, {"descriptor": "France", "id": "f", "count": 5}]}]}]})
+        with mock.patch.object(workday, "post_json", return_value=SimpleNamespace(body=body.encode())):
+            got = fs.canada_filters({"host": "x.wd3.myworkdayjobs.com", "tenant": "x", "site": "S"})
+        self.assertEqual(got, [("locationHierarchy1", "abc", 4)])
+
     def test_one_odd_page_does_not_stop_the_others(self):
         import contextlib
         import io

@@ -1,41 +1,14 @@
 # Chat 1's sample pages (scripts/find_sites.py, only = dump:dump_urls_chat1). "<address> => <pattern>" also reads two matching links.
-https://yyc.careers/Opportunity.aspx?JobId=1210
-https://careers.worksafebc.com/robots.txt
-https://careers.worksafebc.com/
-https://sunnybrook.ca/join-our-team/current-opportunities/
-https://careers.lhsc.on.ca/robots.txt
-https://careers.lhsc.on.ca/
-https://www.mapleleaffoods.com/careers/job-search/
-https://careers.icbc.com/robots.txt
-https://careers.icbc.com/
-https://jobs.interiorhealth.ca/robots.txt
-https://jobs.interiorhealth.ca/
-https://jobs.phsa.ca/robots.txt
-https://jobs.phsa.ca/
-https://careers.sgi.sk.ca/
-https://horizonnb.itacit.com/robots.txt
-https://horizonnb.itacit.com/itacit-career-ui/postings?CLIENT=73224542677&SID=3&LANGUAGE=en
-https://careers.atkinsrealis.com/robots.txt
-https://careers.atkinsrealis.com/en/jobs?location=Canada => /en/jobs?/[^?]*[0-9]
-https://gjobs.neogov.ca/careers/home/index?agency=calgarypubliclibrary&sort=PositionTitle&isDescendingSort=false
-https://eips.simplication.com/Applicant/jobposting/jobpostings.aspx
-https://jobs.fraserhealth.ca/robots.txt
-https://jobs.fraserhealth.ca/
-https://careers.vch.ca/robots.txt
-https://careers.vch.ca/
-https://careers.providencehealthcare.org/robots.txt
-https://careers.providencehealthcare.org/
-https://jobs.humber.ca/robots.txt
-https://careers.humber.ca/robots.txt
-https://careers.stantec.com/robots.txt
-https://stantec.jobs/robots.txt
-https://stantec.jobs/
-https://careers.definity.com/robots.txt
-https://careers.definity.com/
-https://jobs.definityfinancial.com/
-https://careers.emera.com/robots.txt
-https://careers.blood.ca/robots.txt
-https://jobs.blood.ca/robots.txt
-https://careers.rrc.ca/robots.txt
-https://careers.ottawahospital.on.ca/robots.txt
-https://careers.yvr.ca/robots.txt
+https://stantec.jobs/calgary-ab/junior-project-controller/B19F947F04664E8199F3A42F3559A968/job/
+https://stantec.jobs/thunder-bay-on/junior-project-controller/0A61670CE13D42079D5A9BB7049954B6/job/
+https://careers.atkinsrealis.com/en/jobs/instrumentation-and-controls-engineer-r-167063
+https://sunnybrook.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en => (?i)job
+https://jobs.bombardier.com/sitemap.xml => /job/
+https://www.mapleleaffoods.com/careers/job-search/ => /job
+https://hhsc.taleo.net/careersection/sitemap.jss?portalCode=2&lang=en => jobdetail
+https://edmonton.taleo.net/careersection/sitemap.jss?portalCode=epl-ext&lang=en => jobdetail
+https://hhsc.taleo.net/careersection/2/jobsearch.ftl?lang=en&dropListSize=100
+https://hhsc.taleo.net/robots.txt
+https://careersconnect.translink.bc.ca/psc/EXT/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2
+https://wsib-iaepup.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations,flexFieldsFacet.values&finder=findReqs;siteNumber=CX_1001,facetsList=LOCATIONS%3BTITLES%3BCATEGORIES,limit=25,sortBy=POSTING_DATES_DESC
+https://wsib-iaepup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?mode=location

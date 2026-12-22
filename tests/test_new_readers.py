@@ -151,6 +151,20 @@ class BoardData(unittest.TestCase):
                           "https://apply.workable.com/j/4B655CEDB2"))
         self.assertIn("Job Level: ENG D", first["text"])
         self.assertIsNone(second["employment_status"])       # "Other" says nothing
+
+    def test_french_copies_and_deadlines_in_the_text(self):                    # Export Development Canada, 2026-12-22
+        def job(n, title, text):
+            return {"title": title, "shortcode": str(n), "url": f"https://apply.workable.com/j/{n}", "description": text}
+        jobs = jb.parse_board("workable", json.dumps({"jobs": [
+            job(1, "Administrator, Corporate Communications (18 month contract) - EN 386", "Application deadline: January 4, 2027 at 12:00PM ET"),
+            job(2, "Administrateur(-trice), Communications d’entreprise - FR386", "Date limite pour postuler : le 4 janvier 2027 à 12 h"),
+            job(3, "696 FR - Analyste (principal(e)) des risques", "Date limite pour postuler : 14 septembre 2026"),
+            job(4, "Financing Manager - EN 999", "Application Deadline: January 12th, 2027"),
+            {**job(5, "Director, Mid-Market Lending - EN 220", "Application deadline: January 6, 2026"), "published_on": "2026-12-08"}]}).encode())
+        self.assertEqual([j["closing_date"] for j in jobs], ["2027-01-04", "2027-01-04", "2026-09-14", "2027-01-12", None])
+        self.assertEqual([j["source_job_id"] for j in jb.without_french_copies(jobs)], ["1", "3", "4", "5"])
+
+    def test_workable_addresses(self):
         self.assertEqual(jb.board_from_url("https://apply.workable.com/altalink/?lng=en"), ("workable", "altalink"))
         self.assertIsNone(jb.board_from_url("https://apply.workable.com/j/4B655CEDB2"))     # one job, not a board
 
@@ -173,6 +187,17 @@ class BoardCollection(TempData):
     def run_with(self, body):
         return ADAPTERS["job_board_api"].fetch_source(self.SRC, self.dir, fetch_fn=FakeFetch({jb.api_url("lever", "acme"): body}),
                                                       robots_fn=allow, sleep=lambda s: None)
+
+    def test_jobs_at_offices_abroad_are_left_out(self):                        # Export Development Canada: Seoul
+        src = {**self.SRC, "platform": "workable", "canada_only": True}
+        job = lambda n, city, country: {"title": f"Job {n}", "shortcode": str(n), "url": f"https://apply.workable.com/j/{n}",
+                                        "description": "<p>text</p>", "city": city, "country": country}
+        body = json.dumps({"jobs": [job(1, "Ottawa", "Canada"), job(2, "Seoul", "South Korea"), job(3, "", "")]}).encode()
+        r = ADAPTERS["job_board_api"].fetch_source(src, self.dir, fetch_fn=FakeFetch({jb.api_url("workable", "acme"): body}),
+                                                   robots_fn=allow, sleep=lambda s: None)
+        self.assertTrue(r.ok, r.message)
+        self.assertEqual(sorted(p["title"] for p in r.postings), ["Job 1", "Job 3"])
+        self.assertNotIn("countries", json.dumps(r.postings))
 
     def test_collects_then_keeps_jobs_that_left(self):
         r = self.run_with(LEVER)

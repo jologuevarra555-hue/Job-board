@@ -39,6 +39,37 @@ class SchemaJobsText(unittest.TestCase):
                         {"id": "x", "company": "X", "url": "https://example.ca/"}, {})
         self.assertIsNone(job["employment_status"])
 
+    def test_interior_health_writes_dates_and_job_numbers_its_own_way(self):
+        job = schema_jobs.parse_job_page('<script type="application/ld+json">{"@type": "JobPosting", "title": "Nurse", "datePosted": '
+                                         '"2026-12-1", "identifer": 2491408, "description": "Text"}</script>')
+        self.assertEqual((job["posted_date"], job["source_job_id"]), ("2026-12-01", "2491408"))
+
+    def test_page_limit_reads_new_jobs_first_and_the_pattern_picks_addresses(self):
+        towns, lastmod, asked = ["calgary-ab", "leeds-gbr", "regina-sk", "halifax-ns", "denver-co"], {}, []
+        address = lambda t: f"https://x.jobs/{t}/engineer/job/"
+        src = {"id": "x", "company": "X", "url": "https://x.jobs/", "sitemap_url": "https://x.jobs/sitemap.xml", "job_path": "/job/",
+               "job_pattern": r"^https://x\.jobs/[^/]*-(ab|sk|ns)/", "max_pages_per_run": 2}
+
+        def fetch(url, **kw):
+            if url.endswith(".xml"):
+                body = "<urlset>" + "".join(f"<url><loc>{address(t)}</loc><lastmod>{lastmod.get(t, '2026-12-01')}</lastmod></url>"
+                                            for t in towns) + "</urlset>"
+            else:
+                asked.append(url.split("/")[3])
+                body = '<script type="application/ld+json">{"@type": "JobPosting", "title": "Engineer", "description": "Text"}</script>'
+            return Fetched(url, url, 200, "text/html", body.encode(), "", f"2026-12-22T00:00:{len(asked):02d}+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            read = lambda: schema_jobs.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda t: None)
+            first = read()
+            self.assertEqual((asked, len(first.postings)), (["calgary-ab", "regina-sk"], 2))
+            self.assertIn("1 job pages wait for the next run", first.message)
+            lastmod.update({"calgary-ab": "2026-12-20", "regina-sk": "2026-12-20"})     # both changed, but Halifax is new
+            asked.clear()
+            second = read()
+            self.assertEqual((asked[:1], len(asked), len(second.postings)), (["calgary-ab"], 2, 3))
+            self.assertIn("halifax-ns", asked)
+            self.assertTrue(all(q["document_text"] == "Text" and q["listed_now"] for q in second.postings))
+
     def test_crawl_delay_is_kept(self):
         waits = []
 
