@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T03:39:02+00:00",
+  "generated_at": "2026-12-22T03:40:21+00:00",
   "evaluated_on": "2026-12-21",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,11 +40,60 @@
     }
   },
   "counts": {
-    "normalized": 12487,
-    "matches": 8498,
+    "normalized": 12508,
+    "matches": 8519,
     "excluded": 3989
   },
   "matches": [
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Commercial-Building-Inspector-SK/608973017/",
+      "source_id": "saskatoon",
+      "title": "Commercial Building Inspector",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Commercial-Building-Inspector-SK/608973017/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Parks-Superintendent-SK/608765117/",
+      "source_id": "saskatoon",
+      "title": "Parks Superintendent",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-21",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Parks-Superintendent-SK/608765117/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "crime",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
     {
       "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72423",
       "source_id": "concordia",
@@ -6256,6 +6305,52 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Animal-Care-Specialist-I-SK/609012417/",
+      "source_id": "saskatoon",
+      "title": "Animal Care Specialist I",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-22",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Animal-Care-Specialist-I-SK/609012417/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Clerk-Steno-11-SK/609012617/",
+      "source_id": "saskatoon",
+      "title": "Clerk-Steno 11",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-22",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Clerk-Steno-11-SK/609012617/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72892",
       "source_id": "dalhousie",
       "title": "Social Work - (2) Lecturers/Assistant Professors, Term (Mi’kmaq/Indigenous)",
@@ -8483,6 +8578,76 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Fire-Service-Instructor-%28Water-Response%29-SK/609058417/",
+      "source_id": "saskatoon",
+      "title": "Fire Service Instructor (Water Response)",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Fire-Service-Instructor-%28Water-Response%29-SK/609058417/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Revenue-Control-Coordinator-SK/609039517/",
+      "source_id": "saskatoon",
+      "title": "Revenue Control Coordinator",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Revenue-Control-Coordinator-SK/609039517/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Labourer-%28Fleet%29-SK/609049917/",
+      "source_id": "saskatoon",
+      "title": "Labourer (Fleet)",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Labourer-%28Fleet%29-SK/609049917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.glowinthecloud.com/rd-polytech/20261217001?l=en",
       "source_id": "rdpolytech",
       "title": "Library Services Manager",
@@ -10399,6 +10564,123 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Senior-Financial-Business-Partner-Community-Services-SK/608870317/",
+      "source_id": "saskatoon",
+      "title": "Senior Financial Business Partner - Community Services",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Senior-Financial-Business-Partner-Community-Services-SK/608870317/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Superintendent-Asset-Preservation-SK/608885717/",
+      "source_id": "saskatoon",
+      "title": "Superintendent Asset Preservation",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Superintendent-Asset-Preservation-SK/608885717/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Service-Supervisor-SK/608859917/",
+      "source_id": "saskatoon",
+      "title": "Service Supervisor",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Service-Supervisor-SK/608859917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "investigation",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Millwright-SK/608845517/",
+      "source_id": "saskatoon",
+      "title": "Millwright",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Millwright-SK/608845517/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Plumber-SK/608845417/",
+      "source_id": "saskatoon",
+      "title": "Plumber",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Plumber-SK/608845417/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Senior-Financial-Planner---CIRO-MFD-AMF_2612206",
@@ -23104,6 +23386,52 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Transit-Bus-Operator-SK/598650917/",
+      "source_id": "saskatoon",
+      "title": "Transit Bus Operator",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Transit-Bus-Operator-SK/598650917/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Mechanic-%28Journeyperson%29-Transit-SK/606917717/",
+      "source_id": "saskatoon",
+      "title": "Mechanic (Journeyperson) Transit",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Mechanic-%28Journeyperson%29-Transit-SK/606917717/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Senior-Human-Resources-Consultant--IT-_R157331",
       "source_id": "intact",
       "title": "Senior Human Resources Consultant (IT)",
@@ -27667,6 +27995,52 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Mechanical-Shop-Supervisor-SK/608005117/",
+      "source_id": "saskatoon",
+      "title": "Mechanical Shop Supervisor",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Mechanical-Shop-Supervisor-SK/608005117/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Communications-Technologist-SK/609011617/",
+      "source_id": "saskatoon",
+      "title": "Communications Technologist",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Communications-Technologist-SK/609011617/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://universityaffairs.ca/search-jobs/?job_id=72887",
       "source_id": "macewan",
       "title": "Assistant Professor, Musicology",
@@ -29207,6 +29581,53 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Building-Operator-SK/609180317/",
+      "source_id": "saskatoon",
+      "title": "Building Operator",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Building-Operator-SK/609180317/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Emergency-Management-Technician-SK/609072117/",
+      "source_id": "saskatoon",
+      "title": "Emergency Management Technician",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Emergency-Management-Technician-SK/609072117/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Montreal-Quebec/Director--Enterprise-Architecture-Strategy--Core-Platform_JR00128032",
@@ -58839,6 +59260,81 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Lead-Negotiator-SK/606919517/",
+      "source_id": "saskatoon",
+      "title": "Lead Negotiator",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Lead-Negotiator-SK/606919517/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-City-Solicitor-SK/606926017/",
+      "source_id": "saskatoon",
+      "title": "City Solicitor",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-City-Solicitor-SK/606926017/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.saskatoon.ca/job/Saskatoon-Mechanic-%28Journeyman%29-%28Weekend-Shift%29-SK/600398817/",
+      "source_id": "saskatoon",
+      "title": "Mechanic (Journeyman) (Weekend Shift)",
+      "company": "City of Saskatoon",
+      "location": "Saskatoon, SK, CA",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.saskatoon.ca/job/Saskatoon-Mechanic-%28Journeyman%29-%28Weekend-Shift%29-SK/600398817/",
+      "application_email": null,
+      "first_seen": "2026-12-22T03:39:38+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Waterloo-Ontario/Senior-Software-Engineer--Operations---Core-Java---iOS-focus_JR00128905",
