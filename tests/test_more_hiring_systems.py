@@ -190,6 +190,17 @@ class AdpWorkforceNow(unittest.TestCase):
         self.assertTrue(all(u.startswith("https://workforcenow.adp.com/mascsr/default/careercenter/public/")
                             for u in asked))
 
+    def test_skipped_titles_are_never_read(self):
+        p0 = json.dumps({"jobRequisitions": [self.req("92_1", "Support Home Contractor - North"), self.req("92_2", "Cook")],
+                         "meta": {"totalNumber": 2}})
+        pages = {"job-requisitions/92_2?": json.dumps({**self.req("92_2", "Cook"), "requisitionDescription": "<p>Cook.</p>"}),
+                 "$skip=0": p0}
+        r, saved, asked = run(adp_wfn, {**self.SRC, "skip_titles": "support home contractor"}, pages)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(set(saved), {"2"})
+        self.assertNotIn("The list showed", r.message)                 # the list was read whole
+        self.assertFalse([u for u in asked if "92_1?" in u])
+
 
 if __name__ == "__main__":
     unittest.main()

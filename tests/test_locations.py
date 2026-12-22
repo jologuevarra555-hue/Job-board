@@ -31,6 +31,12 @@ class Locations(unittest.TestCase):
                          {"ON": ["Milton"]})
         self.assertEqual(resolve("unknown", "123 Main Street", "")[0], {})
 
+    def test_non_profits_with_building_names(self):
+        self.assertEqual(resolve("covenanthousebc", "Covenant House Vancouver - Seymour", "")[0], {"BC": ["Vancouver"]})
+        self.assertEqual(resolve("banffcentre", "AB- Banff", "")[0], {"AB": ["Banff"]})
+        self.assertEqual(resolve("robinhood", "Edmonton, AB", "")[0], {"AB": ["Edmonton"]})
+        self.assertEqual(resolve("costi", "Simcoe County", "")[0], {"ON": []})      # not Toronto, where COSTI's office is
+
     def test_town_then_building(self):
         self.assertEqual(resolve("keyera", "Calgary Suncor Building", "")[0], {"AB": ["Calgary"]})
         self.assertEqual(resolve("keyera", "South Cheecham", "")[0], {"AB": []})

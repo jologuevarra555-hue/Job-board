@@ -38,6 +38,12 @@ LOCAL = {
     "nwpolytech": "Grande Prairie AB", "langara": "Vancouver BC", "oldscollege": "Olds AB", "algonquin": "Ottawa ON",
     "georgebrown": "Toronto ON", "sickkids": "Toronto ON", "apsc": "Edmonton AB",
     "cochrane": "Cochrane AB", "canmore": "Canmore AB", "morinville": "Morinville AB", "brandon": "Brandon MB",
+    # non-profits that work in one city
+    **dict.fromkeys(("boylestreet", "edmontonhumane", "bgcbigs", "homewardtrust", "cmhaedmonton"), "Edmonton AB"),
+    **dict.fromkeys(("calgarydropin", "calgaryhomeless", "carya"), "Calgary AB"),
+    **dict.fromkeys(("torontohumane", "stridestoronto", "woodgreen", "ysm", "jvstoronto"), "Toronto ON"),
+    "robinhood": "Sherwood Park AB", "banffcentre": "Banff AB", "covenanthousebc": "Vancouver BC",
+    "oldbrewery": "Montréal QC",
 }
 # school boards and cities whose job location is a school, building or community centre in their own city
 BUILDINGS_ONLY = {"epsb", "cbe", "ecsd", "burnaby", "oakville", "delta", "newwestminster", "stcatharines",
@@ -48,7 +54,12 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             **dict.fromkeys(("keyera", "aer", "afsc", "albertainnovates", "altalink", "lakeland"), "AB"),
             **dict.fromkeys(("bcferries", "bclc", "bctransit", "translink"), "BC"),
             **dict.fromkeys(("lcbo", "olg", "wsib", "metrolinx", "seneca", "sheridan", "thp"), "ON"),
-            "sasktel": "SK", "nshealth": "NS", "novascotia": "NS", "nbpower": "NB"}
+            "sasktel": "SK", "nshealth": "NS", "novascotia": "NS", "nbpower": "NB",
+            # non-profits that work in one province
+            **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany"), "AB"),
+            **dict.fromkeys(("raincity", "optionsbc", "ymcabc", "bcspca", "successbc", "cmhabc", "issbc"), "BC"),
+            **dict.fromkeys(("costi", "cmhaontario", "ymcathreerivers", "ymcaswo", "ontariospca"), "ON"),
+            "ymcaquebec": "QC"}
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}
 

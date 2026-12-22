@@ -24,6 +24,8 @@ from . import listed_jobs, schema_jobs
 from .listed_jobs import ParseError
 
 BASE = "https://tre.tbe.taleo.net/tre01/ats/careers/v2/"
+# Taleo keeps its customers on several servers: Banff Centre's jobs are on phe.tbe.taleo.net/phe02.
+SERVER = re.compile(r"https://[a-z0-9]+\.tbe\.taleo\.net/[a-z0-9]+/ats/careers/v2/")
 MAX_PAGES = 60
 # Read from the page as written: an HTML parser turns "&currentTime" in this link into "\u00a4tTime" (&curren; is a sign).
 NEXT = re.compile(r"""<a\b[^>]*href="([^"]+)"[^>]*class="jscroll-next\"""")
@@ -37,12 +39,18 @@ def _t(el):
     return " ".join(el.get_text(" ").split()) if el else ""
 
 
+def base(source) -> str:
+    """The Taleo server this employer is on, from the job list's address in sources.json."""
+    m = SERVER.match(source.get("url") or "")
+    return m.group(0) if m else BASE
+
+
 def list_url(source) -> str:
-    return f"{BASE}searchResults?org={source['org']}&cws={source['cws']}"
+    return f"{base(source)}searchResults?org={source['org']}&cws={source['cws']}"
 
 
 def job_url(source, rid) -> str:
-    return f"{BASE}viewRequisition?org={source['org']}&cws={source['cws']}&rid={rid}"
+    return f"{base(source)}viewRequisition?org={source['org']}&cws={source['cws']}&rid={rid}"
 
 
 def parse_list(html: str, page_url: str, source) -> tuple:
@@ -57,7 +65,7 @@ def parse_list(html: str, page_url: str, source) -> tuple:
     if not rows and not more and "oracletaleocwsv2" not in html:
         raise ParseError("this doesn't look like a Taleo Business job list: the site layout may have changed")
     nxt = urljoin(page_url, more.group(1).replace("&amp;", "&")) if more and rows else None
-    if nxt and urlsplit(nxt).hostname != urlsplit(BASE).hostname:
+    if nxt and urlsplit(nxt).hostname != urlsplit(base(source)).hostname:
         nxt = None
     return rows, nxt
 

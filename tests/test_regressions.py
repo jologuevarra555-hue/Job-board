@@ -71,6 +71,13 @@ class SimilarProblems(unittest.TestCase):
         self.assertEqual(f["employment_status"], "Regular FT")
 
     def test_pay_range_wrapped_over_a_line_break_without_a_label(self):
+        for benefit in ("Benefits, including $750 per practitioner and $2,000 annually in mental health services.",
+                        "In addition, the incumbent will receive the Bilingualism Bonus of $800 per year."):
+            self.assertIsNone(extract_fields(benefit)[0]["salary_text"])
+            f, _ = extract_fields("Wage range: $33.92 to $41.70 per hour\n\n" + benefit)
+            self.assertEqual(f["salary_text"], "Wage range: $33.92 to $41.70 per hour")
+        line = "Salary: $86,348 to $106,671 - entitled to an education allowance of $3,850 per year."
+        self.assertIn("$86,348", extract_fields(line)[0]["salary_text"])
         f, by = extract_fields("Pay Grade 23: $40.34 to\n$47.62 per hour\n\nat time of posting\n\nBody")
         self.assertEqual(f["salary_text"], "Pay Grade 23: $40.34 to $47.62 per hour")
         self.assertEqual(by["salary_text"], "pattern")
