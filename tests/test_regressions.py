@@ -130,6 +130,9 @@ class ThroughNormalize(unittest.TestCase):
         self.assertEqual(closing("2026-12-17", "2027-01-04")[0], "2027-01-04")
         self.assertEqual(closing("2026-12-17", "2026-12-10")[0], "2026-12-10")                       # posted again: really over
         self.assertEqual(closing(None, "2026-01-04")[0], "2026-01-04")
+        self.assertEqual(closing("2026-09-21", "2126-09-21"), (None, None))                    # Accor: 100 years = no deadline
+        self.assertEqual(closing(None, "2126-09-21"), (None, None))
+        self.assertEqual(closing(None, "2030-12-29")[0], "2030-12-29")                          # a GC Jobs inventory
 
 
 if __name__ == "__main__":

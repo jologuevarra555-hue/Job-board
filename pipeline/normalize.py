@@ -46,6 +46,16 @@ def _year_typo(posted, closing) -> bool:
         return False
 
 
+def _no_deadline(posted, closing) -> bool:
+    """A deadline 20 years or more after the job was posted is a site's way to say that it has none (Accor: 100 years to the
+    second). GC Jobs' inventories really stay open for some years, so only such a date is left out."""
+    try:
+        start = date.fromisoformat(str(posted)[:10]) if posted else date.today()
+        return (date.fromisoformat(closing) - start).days >= 20 * 365
+    except (TypeError, ValueError):
+        return False
+
+
 def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
     text = p.get("document_text") or None
     st = p.get("structured")
@@ -60,6 +70,8 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
         if _year_typo(st.get("posted_date"), fields["closing_date"]):
             fields["closing_date_text"] = fields["closing_date_text"] or fields["closing_date"]
             fields["closing_date"] = None
+        if _no_deadline(st.get("posted_date"), fields["closing_date"]):
+            fields["closing_date"] = fields["closing_date_text"] = None
         by = {k: "structured" for k, v in fields.items() if v and k != "document_location"}
     else:
         fields, by = extract_fields(text)
