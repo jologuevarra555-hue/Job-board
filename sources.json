@@ -11311,18 +11311,22 @@
     {
       "id": "penticton",
       "company": "City of Penticton",
-      "adapter": "prevueaps",
-      "url": "https://penticton.prevueaps.ca/jobs/",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-penticton",
       "official_domain": "penticton.ca",
-      "found_on": "https://www.penticton.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
       "enabled": false,
       "home": "Penticton BC",
       "default_location": "Penticton, BC",
-      "refresh_hours": 168,
-      "also_official": [
-        "penticton.prevueaps.ca"
-      ],
-      "also_official_note": "penticton.ca's careers page links to penticton.prevueaps.ca, checked 2026-12-22."
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 8,
+      "refresh_hours": 336
     },
     {
       "id": "princegeorge",
@@ -11338,7 +11342,8 @@
       "also_official": [
         "princegeorgejobs.prevueaps.ca"
       ],
-      "also_official_note": "princegeorge.ca's careers page links to princegeorgejobs.prevueaps.ca, checked 2026-12-22."
+      "also_official_note": "princegeorge.ca's careers page links to princegeorgejobs.prevueaps.ca, checked 2026-12-22.",
+      "title_noise": "\\s*-?\\s*\\(Internal/External\\s*-?\\s*#[\\d/]+\\)"
     },
     {
       "id": "medicinehat",
@@ -11415,42 +11420,33 @@
     {
       "id": "townofolds",
       "company": "Town of Olds",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "town-of-olds",
+      "adapter": "avanti_plus",
+      "url": "https://plus.avanti.ca/job-board/ff396dc2-f7b8-463a-af1d-2ef74302a672",
       "official_domain": "olds.ca",
+      "found_on": "https://www.olds.ca/council-administration/careers/",
       "also_official": [
-        "municipalinfonet.com"
+        "plus.avanti.ca"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "also_official_note": "olds.ca's careers page links to this board on plus.avanti.ca (Avanti), checked 2026-12-22.",
       "enabled": false,
       "home": "Olds AB",
       "default_location": "Olds, AB",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168
     },
     {
       "id": "taber",
       "company": "Town of Taber",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "town-of-taber",
+      "adapter": "own_pages",
+      "url": "https://www.taber.ca/town-services/employment",
+      "job_path": "^/Home/Components/JobPosts/Job/\\d+/\\d+$",
       "official_domain": "taber.ca",
-      "also_official": [
-        "municipalinfonet.com"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "found_on": "https://www.taber.ca/town-services/employment",
+      "title_selector": ".jobs_widget h2.detail-title",
+      "text_selector": ".jobs_widget",
       "enabled": false,
       "home": "Taber AB",
       "default_location": "Taber, AB",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168
     },
     {
       "id": "edson",
@@ -11515,42 +11511,36 @@
     {
       "id": "levis",
       "company": "Ville de Lévis",
-      "adapter": "municipal_network",
-      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "employer": "ville-de-levis",
+      "adapter": "own_pages",
+      "url": "https://levisrecrute.com/emploi/",
+      "job_path": "^/emploi/[a-z0-9-]+/?$",
       "official_domain": "ville.levis.qc.ca",
+      "found_on": "https://levis.ca/fr/ville/decouvrir-levis/carrieres",
       "also_official": [
-        "rimq.qc.ca"
+        "levisrecrute.com"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "also_official_note": "levis.ca's careers page links to levisrecrute.com, the city's own job site, checked 2026-12-22.",
       "enabled": false,
       "home": "Lévis QC",
       "default_location": "Lévis, QC",
-      "lane": "rimq",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168
     },
     {
       "id": "terrebonne",
       "company": "Ville de Terrebonne",
-      "adapter": "municipal_network",
-      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "employer": "ville-de-terrebonne",
-      "official_domain": "ville.terrebonne.qc.ca",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/cl4/xweb/xweb.asp?page=joblisting&CLID=71764&lang=1",
+      "official_domain": "terrebonne.ca",
+      "found_on": "https://terrebonne.ca/carrieres/",
+      "max_pages_per_run": 300,
       "also_official": [
-        "rimq.qc.ca"
+        "clients.njoyn.com"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "also_official_note": "terrebonne.ca's careers page links to this job list on clients.njoyn.com (Njoyn), checked 2026-12-22.",
       "enabled": false,
       "home": "Terrebonne QC",
       "default_location": "Terrebonne, QC",
-      "lane": "rimq",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168
     },
     {
       "id": "drumheller",
