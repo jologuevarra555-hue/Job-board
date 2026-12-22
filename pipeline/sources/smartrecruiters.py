@@ -5,6 +5,7 @@ SmartRecruiters' data address (api.smartrecruiters.com) does not allow robots in
 pages have no such rule (careers. sends /robots.txt to jobs.smartrecruiters.com, which has none):
  * the job list: https://careers.smartrecruiters.com/<company>, jobs in groups by place ("Aurora, Canada", "5 jobs"), and its
    further pages /<company>/api/groups?page=1, 2, ... ("data-groups-pages" says how many there are);
+ * a small employer's list has no groups and no further pages: one plain list;
  * one job: https://jobs.smartrecruiters.com/<company>/<number>-<title>, with schema.org fields written in the page.
 Groups of another country are left out; a job whose group names no country is opened, and its own country decides.
 "board" in sources.json is the company's name in the address. A job in English and in French with the same reference number
@@ -48,6 +49,16 @@ def parse_groups(html: str, company: str) -> tuple:
             rows.append({"url": f"https://jobs.smartrecruiters.com/{m.group(1)}/{m.group(2)}", "posting_url": a["href"].strip(),
                          "job_id": m.group(2), "title": _s(title.get_text(" ")) if title else None, "group": head,
                          "employment_status": _s(kind.get_text(" ")) if kind else None, "reference": ref.group(1) if ref else None})
+    if more is None and not rows:
+        # A small employer's page has one plain list, without groups (County of Grande Prairie, Merritt). From ten jobs on
+        # there may be more than the page shows: then the count is set too high, so that no job is marked as gone.
+        for a in soup.select("ul.js-openings-load li.opening-job a[href]"):
+            m, title, kinds = JOB.match(a["href"].strip()), a.select_one("h4"), a.select(".job-desc")
+            if m and title and m.group(1).lower() == company.lower():
+                rows.append({"url": f"https://jobs.smartrecruiters.com/{m.group(1)}/{m.group(2)}", "posting_url": a["href"].strip(),
+                             "job_id": m.group(2), "title": _s(title.get_text(" ")), "group": None,
+                             "employment_status": _s(kinds[-1].get_text(" ")) if kinds else None, "reference": None})
+        return rows, len(rows) if len(rows) < 10 else 2 * len(rows), 1 if rows else None
     pages = str(more["data-groups-pages"]) if more else ""
     return [r for r in rows if r["title"]], stated, int(pages) if pages.isdigit() else None
 
