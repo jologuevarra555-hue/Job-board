@@ -29,7 +29,7 @@ SERVER = re.compile(r"https://[a-z0-9]+\.tbe\.taleo\.net/[a-z0-9]+/ats/careers/v
 MAX_PAGES = 60
 # Read from the page as written: an HTML parser turns "&currentTime" in this link into "\u00a4tTime" (&curren; is a sign).
 NEXT = re.compile(r"""<a\b[^>]*href="([^"]+)"[^>]*class="jscroll-next\"""")
-LOCATION = ("location", "work location", "job location", "location of work")
+LOCATION = ("location", "office location", "work location", "job location", "location of work")
 PAY = ("pay range", "salary range", "salary", "pay", "wage", "hourly rate", "rate of pay", "compensation", "pay rate")
 STATUS = ("employment duration", "employment type", "job type", "status", "employment status", "position type")
 DEPARTMENT = ("department", "sfu department descr", "division")
@@ -96,12 +96,19 @@ def fields(soup) -> dict:
     return out
 
 
+def shown(soup) -> dict:
+    """The title and text as the page shows them, for an employer whose pages carry no job data (Doane Grant Thornton)."""
+    title, body = soup.select_one(".oracletaleocwsv2-job-description > strong"), soup.select_one('[name="cwsJobDescription"]')
+    return {"title": _t(title), "description": str(body)} if title and len(_t(body)) >= 200 else {}
+
+
 def parse_job(html: str) -> dict:
     posts = [p for p in schema_jobs.find_postings(html) if p.get("title")]
-    if not posts:
+    soup = BeautifulSoup(html, "html.parser")
+    j = posts[0] if posts else shown(soup)
+    if not j.get("title"):
         raise ParseError("no job data on the page: the job may have just closed, or the site layout changed")
-    j = posts[0]
-    found = fields(BeautifulSoup(html, "html.parser"))
+    found = fields(soup)
     low = {k.lower(): v for k, v in found.items()}
     first = lambda names: next((low[n] for n in names if low.get(n)), None)   # noqa: E731
     text = "\n".join([f"{k}: {v}" for k, v in found.items()] + [html_to_text(j.get("description") or "")]).strip()

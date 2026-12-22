@@ -33,6 +33,9 @@ from .listed_jobs import ParseError
 JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})(?:-[a-z]{2}_[A-Z]{2})?/?$")
 CA_CODE = {"AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"}      # none is a US state
 US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Student-NC-27806/606580217/
+# the first letter of a Canadian postal code; X is both the Northwest Territories and Nunavut, so it says nothing here
+POSTAL_PROVINCE = {"A": "NL", "B": "NS", "C": "PE", "E": "NB", **dict.fromkeys("GHJ", "QC"), **dict.fromkeys("KLMNP", "ON"),
+                   "R": "MB", "S": "SK", "T": "AB", "V": "BC", "Y": "YT"}
 MAX_LIST_PAGES = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
@@ -170,6 +173,23 @@ def _written_place(text: str):
     return m.group(1) if m else None
 
 
+def _place_in_address(url: str, title: str):
+    """These sites build a job's address as town, title, province, postal code: ".../job/Saanichton-Member-Services-
+    Representative-Brit-V8M-2H8/1459783700/" -> "Saanichton, BC". For employers that show the town nowhere else (Coast
+    Capital). Only with a Canadian postal code at the end and the page's own title after the town; else None."""
+    m = re.search(r"/job/([^/]+)-([ABCEGHJ-NPRSTVY])\d[A-Z]-\d[A-Z]\d/\d+/?$", unquote(url or ""))
+    words = lambda s: re.sub(r"[^\w]+", "-", s or "").strip("-").lower()
+    at = f"-{words(title)}-"
+    slug = re.sub(r"[^\w']+", "-", m.group(1)) if m else ""
+    cut = f"{slug.lower()}-".find(at) if words(title) else -1
+    if cut < 1:
+        return None
+    province = POSTAL_PROVINCE[m.group(2)]
+    town = re.sub(rf" {province}$", "", slug[:cut].replace("-", " "))        # Deloitte: "Toronto-ON-<title>-ON-M5H-0A9"
+    town = re.sub(r"\b(John)(?: apos)? s$", r"\1's", town.replace("_", "."))         # "St_-John-apos-s"
+    return f"{town.title() if town.isupper() else town}, {province}"
+
+
 def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
     """date_order "mdy": this employer writes its closing dates as numbers, month first ("Closing Date: 12/31/2026",
     Saskatoon). Never guessed: without it such a date is left as text."""
@@ -198,7 +218,8 @@ def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
         closing = None
     return {
         "title": title,
-        "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")) or _written_place(text),
+        "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")) or _written_place(text)
+        or _place_in_address(url, title),
         "posted_date": posted,
         "closing_date": closing,
         "closing_date_text": closing_text,
@@ -335,4 +356,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "Saved postings were kept unchanged.")
     if total and len(rows) < total * 0.95:
         complete = False
+    if source.get("location_search") == "Canada":       # Under Armour's search for Canada also shows a shop in Mercedes, Texas
+        rows = [r for r in rows if not US_ZIP.search(r["url"])]
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

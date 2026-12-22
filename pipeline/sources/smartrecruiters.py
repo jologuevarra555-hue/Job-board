@@ -20,7 +20,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .sf_rmk import CLOSING, parse_date
+from .sf_rmk import CA_CODE, CLOSING, parse_date
 
 CAREERS = "https://careers.smartrecruiters.com"
 MAX_PAGES = 150
@@ -66,6 +66,8 @@ def parse_groups(html: str, company: str) -> tuple:
 def country(group) -> "str | None":
     """The country a group's heading names: "Aurora, Canada" -> "Canada"; None for a heading that is not a place."""
     parts = [p.strip() for p in (group or "").split(",")]
+    if len(parts) > 1 and parts[-1] in CA_CODE:                      # AECOM leaves the country out for some: "Calgary, AB"
+        return "Canada"
     return parts[-1] if len(parts) > 1 and parts[-1] else None
 
 

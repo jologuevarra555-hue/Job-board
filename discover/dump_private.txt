@@ -2,17 +2,59 @@
 # Already read, 2026-12-22: Amazon, Apple, Puma (run 50980842017); Nike, McDonald's (50982289193); IKEA, Ford, L'Oreal, Sanofi,
 # Cargill, Rexall, GFL, Hilton, Geotab, MNP, Tim Hortons, the Phenom robots.txt files (51056007897); Costco, Lululemon, Sobeys,
 # Shopify, SmartRecruiters, Ashby and others (51057873896); their job pages and the Phenom "Canada" lists (51060044231);
-# Costco's positions, the Michaels list's pages, ATCO (51060652837); Sobeys' scripts, H&M, Accor, Lightspeed, D2L (51062762950).
-https://jobs.sobeyscareers.com/
-POST https://jobs.sobeyscareers.com/wp-admin/admin-ajax.php action=Sobeys_Search_Filter&nonce={nonce}&current=1&keyword=&category=&location=&language=en&page_slug=homepage&postperpage=100
-POST https://jobs.sobeyscareers.com/wp-admin/admin-ajax.php action=Sobeys_Search_Filter&nonce={nonce}&current=2&keyword=&category=&location=&language=en&page_slug=homepage&postperpage=10
-https://careers.atco.com/robots.txt
-https://careers.atco.com/global/en/search-results
-https://careers.atco.com/global/en/sitemap.xml
-https://careers.atco.com/global/en/sitemap_index.xml
-https://careers.accor.com/vacanciessitemap.xml
-https://careers.hootsuite.com/
-https://careers.hootsuite.com/sitemap.xml
-https://career.hm.com/app/mu-plugins/hmcareer/build/job-search.js
-https://www.homehardware.ca/robots.txt
-https://www.homehardware.ca/en/corporate-careers-listing
+# Costco's positions, the Michaels list's pages, ATCO (51060652837); Sobeys' scripts, H&M, Accor, Lightspeed, D2L (51062762950);
+# Sobeys' list, Accor's sitemap, Hootsuite, Home Hardware (51067677505).
+https://career.hm.com/ca-en/search/
+POST https://career.hm.com/ca-en/wp-json/hm/v1/sr/jobs/search page=1&fulltext=&order_by=
+https://jobs-ca.pwc.com/robots.txt
+https://jobs-ca.pwc.com/ca/en/search-results?qcountry=Canada&size=100&from=0
+https://www.jobs-ups.ca/robots.txt
+https://www.jobs-ups.ca/sitemap.xml
+https://www.jobs-ups.ca/search-jobs
+https://www.mondelezinternational.com/robots.txt
+https://www.mondelezinternational.com/careers/jobs/?term=&countrycode=CA
+https://www.gapinc.com/en-us/careers
+https://jobs.gapinc.com/robots.txt
+https://jobs.gapinc.com/jobs
+https://careers.aramark.com/robots.txt
+https://careers.aramark.com/jobs
+https://search-careers.gm.com/robots.txt
+https://search-careers.gm.com/en/jobs/?country=Canada
+https://jobs.siemens.com/robots.txt
+https://jobs.siemens.com/en_US/externaljobs/SearchJobs/Canada
+https://careers.jacobs.com/robots.txt
+https://careers.jacobs.com/en_US/careers/SearchJobs/Canada
+https://careers.cbre.com/robots.txt
+https://careers.cbre.com/en_US/careers/SearchJobs/Canada
+https://careers.compass-canada.com/robots.txt
+https://careers.compass-canada.com/search/?q=&locationsearch=
+https://jobdetails.nestle.com/robots.txt
+https://jobdetails.nestle.com/search/?q=&locationsearch=Canada
+https://jobs.construction-benefits.com/robots.txt
+https://jobs.construction-benefits.com/Graham/search/?q=
+https://www.google.com/robots.txt
+https://www.google.com/about/careers/applications/jobs/results/?location=Canada
+https://www.ibm.com/careers/search
+https://www.salesforce.com/company/careers/jobs/?country=Canada
+https://careers.kraftheinzcompany.com/
+https://www.kinaxis.com/en/careers
+https://www.gianttiger.com/pages/careers
+https://www.princessauto.com/en/careers
+https://www.structube.com/en_ca/careers
+https://www.farmboy.ca/careers/
+https://web.aw.ca/en/careers
+https://earls.ca/careers/
+https://thekeg.com/en/careers
+https://www.cactusclubcafe.com/hiring/
+https://www.ubisoft.com/en-us/company/careers/search
+https://www.skipthedishes.com/careers
+https://www.instacart.careers/
+https://www.equitablebank.ca/careers
+https://www.meridiancu.ca/about-meridian/careers
+https://about.pursuit.com/careers/
+https://www.honda.ca/en/careers
+https://aecom.com/careers/
+https://paladinsecurity.com/careers/
+https://www.pfizer.ca/en/careers
+https://www.footlocker.com/jobs
+https://www.inditexpeople.com/
