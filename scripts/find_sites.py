@@ -223,6 +223,8 @@ ONE_PERSON = re.compile(
     r"\b(?:young|elderly|older|autistic|non-?verbal) (?:man|woman|lady|gentleman|boy|girl)\b|\bgentleman\b|"
     r"\b(?<![/(])(?:he|she) (?:is|has|enjoys|likes|loves|lives|uses|needs|requires)\b|"
     r"\b(?<!/)(?:his|her) (?:home|family|room|apartment|parents|mother|father|routines?|disability|condition)\b|"
+    r"\b(?:two|three|four|2|3|4) (?:ladies|gentlemen|women|men|individuals|people|clients|adults|housemates|roommates) (?:who|that) "
+    r"(?:share|live)s?\b|\bshar(?:e|es|ing) (?:their|his|her) own home\b|\b(?:two|three|four|2|3|4) (?:ladies|gentlemen) (?:are|is|living|looking)\b|"
     r"\b(?:the|this|our) (?:client|individual|person|resident|participant) (?:has an?|enjoys|likes|loves|lives|uses)\b", re.I)
 
 

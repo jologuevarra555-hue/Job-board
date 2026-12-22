@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 197 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34, listed below by trial). An empty list is normal for a
+- **Total: 257 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 60, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -55,6 +55,17 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   `pinpoint`), St.Amant (Breezy, read with `schema_jobs`; its homeshare postings are left out, because they look for a home for
   one particular adult), Old Brewery Mission (its French Dayforce list), Greenpeace Canada (its deadlines carry last year's
   number, so no deadline is shown), The 519, Canadian Women's Foundation (Collage).
+- **Switched on after the eighth trial, 60 more:**
+  - One PDF or Word file per job (reader `pdf_list`): Forests Canada, effect:hope, La Tablée des Chefs, Confederation Centre of the
+    Arts, MCAF, Qajuqturvik, Grandview Kids, John McGivney Centre, CMHA Ottawa, Na-Me-Res, ACSA, North York Harvest, Autism Ontario,
+    Arthritis Society, Special Olympics Canada, Terry Fox Foundation, Canadian Foodgrains Bank, Kidney Foundation, Klinic, ISANS,
+    YWCA Regina, Unlimited Potential, West Neighbourhood House, NiGiNan, Hospice Calgary, Providence, Civida, Miskanawah,
+    ANHBC, VGH + UBC Hospital Foundation, Vancouver Symphony, Arts Club, BWSS, Easter Seals BC, IRCOM, JCFS Winnipeg, BGC Durham,
+    Windsor-Essex CAS, Bruce Grey CFS, Parkdale Queen West CHC, TAIBU, Hamilton Child and Family Supports.
+  - Own pages: YMCA of Hamilton Burlington Brantford, Lu'ma, Centretown CHC, Children's Cottage. Hiring systems: Royal Alexandra
+    Hospital Foundation, GEF Seniors Housing, Saskatoon Open Door, Carefirst, Blue Door, Skills for Change, Miles Nadal JCC, Ndinawe,
+    Good Shepherd Hamilton, Cota, MPA Society, Calgary Dream Centre, EveryMind, Regina Open Door.
+- **Left out on purpose:** SACLA (Lethbridge): nearly every posting describes the people living in one numbered house.
 - **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
   not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the
   entries that are being tried (2026-12-22): 28 + 30 more with PDF postings, and 28 found on the third list's own careers pages. CMHA York moved to UKG and stays off.
