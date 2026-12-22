@@ -1,12 +1,14 @@
 """Readers written for the non-profits: EasyApply, organizations' own pages, and JazzHR pages without job data
 (real pages of 2026-12-22, trimmed)."""
+import io
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pinpoint
+from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pdf_list, pinpoint
 
 FIX = Path(__file__).parent / "fixtures"
 LONG = "<p>" + "Provides care and support to residents. " * 8 + "</p>"
@@ -212,6 +214,108 @@ class Registered(unittest.TestCase):
             self.assertIs(ADAPTERS[name], module)
 
 
+def pdf(*lines):
+    """A small PDF file with these lines of text."""
+    draw = "BT /F1 11 Tf 40 760 Td 14 TL " + " ".join(f"({x}) Tj T*" for x in lines) + " ET"
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+            f"<< /Length {len(draw)} >>\nstream\n{draw}\nendstream", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, starts = "%PDF-1.4\n", []
+    for i, o in enumerate(objs, 1):
+        starts.append(len(out))
+        out += f"{i} 0 obj\n{o}\nendobj\n"
+    table = "".join(f"{s:010d} 00000 n \n" for s in starts)
+    return (f"{out}xref\n0 6\n0000000000 65535 f \n{table}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{len(out)}\n%%EOF").encode()
+
+
+def docx(*lines, head=""):
+    ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    body = "".join(f"<w:p><w:r><w:t>{x}</w:t></w:r></w:p>" for x in lines)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("word/document.xml", f"{head}<w:document {ns}><w:body>{body}</w:body></w:document>")
+    return buf.getvalue()
+
+
+class PdfList(unittest.TestCase):
+    """A careers page with one PDF or Word file per job (Elizabeth Fry, CMHA Ottawa)."""
+    URL = "https://fry.example/careers/"
+    SRC = {"id": "f", "company": "F", "url": URL}
+    DUTIES = ["Prepares meals for the residents and keeps the kitchen clean and safe every day of the week."] * 4
+
+    def go(self, src, pages, robots=lambda u: True):
+        def get(url, **_):
+            body = pages[url]
+            return Fetched(url, url, 200, "text/html", body if isinstance(body, bytes) else body.encode(), "sha", "2026-12-22T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = pdf_list.fetch_source(src, Path(tmp), fetch_fn=get, robots_fn=robots, sleep=lambda s: None)
+        return r, {p["title"]: p for p in r.postings}
+
+    def test_titles_places_and_texts(self):
+        page = """<nav><a href="/menu.pdf">Menu</a></nav><main><h2>Housing</h2>
+          <a href="/a.pdf">Cook – Relief – Rosewood, Surrey, BC (#26-RS-045)</a>
+          <h3>Outreach Worker</h3><p>Join us.</p><a href="http://fry.example/b.docx">Click Here</a>
+          <h3>Driver</h3><a href="https://files.example/c.pdf">View Posting (PDF)</a>
+          <a href="/report.pdf">Annual Report</a></main>"""
+        files = {"https://fry.example/a.pdf": pdf("Wage: $22.50 per hour", *self.DUTIES),
+                 "https://fry.example/b.docx": docx("Location: Ottawa, ON", "Closing date: January 15, 2027", *self.DUTIES),
+                 "https://files.example/c.pdf": pdf("A scan")}
+        r, jobs = self.go(dict(self.SRC, skip_links="report"), {self.URL: page, **files})
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertEqual(list(jobs), ["Cook – Relief – Rosewood, Surrey, BC (#26-RS-045)", "Outreach Worker", "Driver"])
+        cook, worker, driver = jobs.values()
+        self.assertEqual(cook["structured"]["location"], "Rosewood, Surrey, BC")
+        self.assertIn("$22.50", cook["structured"]["salary_text"])
+        self.assertIn("Prepares meals", cook["document_text"])
+        self.assertEqual((worker["structured"]["location"], worker["structured"]["closing_date"]), ("Ottawa, ON", "2027-01-15"))
+        self.assertEqual(driver["posting_url"], self.URL)                # kept on another host: visitors open the page
+        self.assertIn("no readable text", driver["retrieval_error"])
+
+    def test_words_that_only_describe_the_link_are_no_title(self):
+        for words in ("Click Here", "click here for the full posting.", "Download Job Description", "Learn More", "PDF", "Voir l'offre"):
+            self.assertTrue(pdf_list.VAGUE.fullmatch(words), words)
+        for words in ("Cook", "Information Officer", "Job Developer", "Reader Services Clerk"):
+            self.assertFalse(pdf_list.VAGUE.fullmatch(words), words)
+        self.assertEqual(pdf_list.TAIL.sub("", "Coordinator, GIS View PDF"), "Coordinator, GIS")
+
+    def test_section_headings_numbers_and_dates_are_not_the_title(self):
+        page = """<h2>Open Positions:</h2><a href="/a.pdf">PDF</a>
+          <h3>Court Clerk</h3><a href="/b.pdf">#WECAS-26-13</a><a href="/b.pdf">Learn More &amp; Apply</a>
+          <a href="/c.pdf">2026-096 – Case Manager (Queen West)</a> <a href="/d.pdf">Supervisor – Apply by October 1, 2026</a>
+          <a href="/e.pdf">Cutter Casual</a> <a href="/e.docx">Cutter Casual: Word Document</a>"""
+        rows = pdf_list.parse_listing(page, self.URL, self.SRC)
+        self.assertEqual([(r["title"], r["job_id"], r["closing_text"]) for r in rows],
+                         [(None, None, None), ("Court Clerk", None, None), ("Case Manager (Queen West)", "2026-096", None),
+                          ("Supervisor", None, "October 1, 2026"), ("Cutter Casual", None, None)])
+        job = pdf_list.parse_document(pdf("Position Title: Cook", *self.DUTIES), rows[0])        # the document names it
+        self.assertEqual(job["title"], "Cook")
+        self.assertEqual(pdf_list.parse_document(pdf(*self.DUTIES), rows[3])["closing_date"], "2026-10-01")
+        with self.assertRaises(pdf_list.ParseError):
+            pdf_list.parse_document(pdf(*self.DUTIES), rows[0])
+
+    def test_cards_with_the_title_below_the_link(self):
+        page = """<div class="card"><a href="/a.pdf">Job Posting</a><h4>Director</h4></div>
+                  <div class="card"><a href="/b.pdf">Job Posting</a><h4>Usher</h4></div>"""
+        rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, job_selector=".card"))
+        self.assertEqual([(r["title"], r["url"][-6:]) for r in rows], [("Director", "/a.pdf"), ("Usher", "/b.pdf")])
+
+    def test_a_document_that_cannot_be_read_is_reported(self):
+        for body in (b"<html>", docx("Short"), docx(*self.DUTIES)[:60], docx(*self.DUTIES, head="<!DOCTYPE x>"), b"\xd0\xcf\x11\xe0old"):
+            with self.assertRaises(pdf_list.ParseError):
+                pdf_list.document_text(body)
+
+    def test_no_documents_is_an_empty_list_only_when_the_page_says_so(self):
+        page = {self.URL: "<main><p>There are no openings right now.</p></main>"}
+        self.assertEqual(self.go(self.SRC, page)[0].status, "parse_failed")
+        self.assertEqual(self.go(dict(self.SRC, empty_text="no openings"), page)[0].status, "no_postings_found")
+
+    def test_robots_rules_are_kept(self):
+        self.assertEqual(self.go(self.SRC, {}, robots=lambda u: False)[0].status, "blocked_by_robots")
+        page = {self.URL: '<main><a href="/a.pdf">Cook</a></main>'}
+        _, jobs = self.go(self.SRC, page, robots=lambda u: not u.endswith(".pdf"))
+        self.assertIn("robots.txt", jobs["Cook"]["retrieval_error"])
+
+
 class OnePage(unittest.TestCase):
     """All jobs on one page, each in a block that opens (YMCA of Hamilton Burlington Brantford)."""
     URL = "https://ymca.example/jobs"
@@ -236,6 +340,19 @@ class OnePage(unittest.TestCase):
         self.assertIn("Hamilton, ON", first["structured"]["location"])
         self.assertIn("$19.25", first["structured"]["salary_text"])
         self.assertIn("Provides care", first["document_text"])
+
+    def test_a_block_with_only_a_link_is_read_from_its_document(self):
+        doc = "https://ymca.example/media/4977"
+        page = '<div class="accordion-item"><h4>Cook Lead</h4><a href="/media/4977">View Posting</a></div>'
+
+        def get(url, **_):
+            body = page.encode() if url == self.URL else pdf("Location: Haliburton, ON", *PdfList.DUTIES)
+            return Fetched(url, url, 200, "text/html", body, "sha", "2026-12-22T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = one_page.fetch_source(self.SRC, Path(tmp), fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None)
+        job = r.postings[0]
+        self.assertEqual((r.status, job["title"], job["posting_url"], job["structured"]["location"]), ("ok", "Cook Lead", doc, "Haliburton, ON"))
+        self.assertIn("Prepares meals", job["document_text"])
 
     def test_no_blocks_is_an_empty_list_only_when_the_page_says_so(self):
         page = {self.URL: "<main><p>There are no openings right now.</p></main>"}

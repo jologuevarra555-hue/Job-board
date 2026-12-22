@@ -71,6 +71,19 @@ LOCAL.update({
     "swchc": "Ottawa ON", "pqchc": "Ottawa ON", "seochc": "Ottawa ON", "wabano": "Ottawa ON", "islamicfamily": "Edmonton AB",
     "kidscancercare": "Calgary AB", "calgaryhealthfoundation": "Calgary AB", "baci": "Burnaby BC", "inclusionlangley": "Langley BC",
     "westnh": "Toronto ON", "hotdocs": "Toronto ON", "nbs": "Toronto ON", "tvcc": "London ON",
+    "jmccentre": "Windsor ON", "cmhaottawa": "Ottawa ON", "nameres": "Toronto ON", "workingwomen": "Toronto ON",
+    "northyorkharvest": "Toronto ON", "evas": "Toronto ON", "discoveryhouse": "Calgary AB", "klinic": "Winnipeg MB",
+    "habitatedmonton": "Edmonton AB",
+    "niginan": "Edmonton AB", "civida": "Edmonton AB", "royalalexfoundation": "Edmonton AB", "hospicecalgary": "Calgary AB",
+    "providencechildren": "Calgary AB", "miskanawah": "Calgary AB", "childrenscottage": "Calgary AB",
+    "calgarydreamcentre": "Calgary AB", "drpeter": "Vancouver BC", "vghfoundation": "Vancouver BC",
+    "artsclub": "Vancouver BC", "collingwoodnh": "Vancouver BC", "froghollow": "Vancouver BC", "lnhs": "Vancouver BC",
+    "nanaimoacl": "Nanaimo BC", "burnabynh": "Burnaby BC", "rayinc": "Winnipeg MB", "ircom": "Winnipeg MB",
+    "winnipegsymphony": "Winnipeg MB", "jcfswinnipeg": "Winnipeg MB", "kanikanichihk": "Winnipeg MB",
+    "protectchildren": "Winnipeg MB", "ndinawe": "Winnipeg MB", "pqwchc": "Toronto ON", "taibu": "Toronto ON",
+    "srchc": "Toronto ON", "skillsforchange": "Toronto ON", "mnjcc": "Toronto ON", "cota": "Toronto ON",
+    "wecas": "Windsor ON", "hamiltoncfs": "Hamilton ON", "centretownchc": "Ottawa ON", "saskopendoor": "Saskatoon SK",
+    "reginaopendoor": "Regina SK",
 })
 REGIONAL.update({
     **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany", "parklandclass", "hopemission",
@@ -83,7 +96,13 @@ REGIONAL.update({
     **dict.fromkeys(("chats", "nucleus", "cmhahalton", "cmhapeel", "cmhahkpr", "soahac", "360kids", "acces", "ncpeel",
                      "erinoakkids", "langs", "uja", "vha", "yeehong", "ymcahbb", "jfcs", "yorkcas", "familyconnexions", "dilico",
                      "caminowellbeing", "ymcaneo", "durhamcas", "rock", "woodview", "habitatgta", "lansdowne", "pathstone"), "ON"),
-    **dict.fromkeys(("bccfa", "pacificahousing", "bgcokanagan", "canucksautism"), "BC"), "veloquebec": "QC",
+    **dict.fromkeys(("bccfa", "pacificahousing", "bgcokanagan", "canucksautism", "efrybc"), "BC"), "veloquebec": "QC", "tableedeschefs": "QC",
+    **dict.fromkeys(("grandview", "acsa", "autismontario"), "ON"), **dict.fromkeys(("ncsa", "upcs"), "AB"), "ywcaregina": "SK",
+    "isans": "NS", "mcaf": "NB",
+    **dict.fromkeys(("anhbc", "uniti", "bwss", "eastersealsbc", "hollyburn", "mpasociety", "icavictoria"), "BC"),
+    **dict.fromkeys(("workingcentre", "bgcdurham", "huronperthcas", "brucegreycfs", "algomacas", "johnhowardon", "highlandshores",
+                     "carefirst", "bluedoor", "everymind", "goodshepherdhamilton"), "ON"),
+    **dict.fromkeys(("lfsfamily", "abconservation", "sacla", "gef"), "AB"),
 })
 # chat 4's private employers that work in one province and write a branch's name ("Burquitlam Branch")
 REGIONAL["coastcapital"] = "BC"

@@ -119,6 +119,9 @@ class PublicEmployers(unittest.TestCase):
         html = (FIX / "scout_talent_list.html").read_text(encoding="utf-8")
         rows = scout_talent.parse_listing(html, "https://rdos.scouterecruit.net/")
         self.assertEqual(len(rows), 3)
+        self.assertEqual(len(scout_talent.parse_listing(html, "https://rdos-list.scouterecruit.net/")), 3)     # the list on its own address
+        with self.assertRaises(scout_talent.ParseError):
+            scout_talent.parse_listing(html, "https://elsewhere.example/")
         self.assertEqual({k: rows[0][k] for k in ("job_id", "title", "location", "posted_date", "closing_date")}, {
             "job_id": "EXT2652", "title": "Scale Attendant (Part-Time Temporary)", "location": "Keremeos and Oliver, BC",
             "posted_date": "2026-12-09", "closing_date": "2026-12-24"})

@@ -8,6 +8,7 @@ with no page of its own per job. One reader for all of them; what differs is sai
  * "title_selector" (CSS, default: the block's first heading): the title inside that block.
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
+A block that holds only a link to its posting ("View Posting") is a job too: that PDF or Word file is read (pdf_list.py).
 A job's address is the page's address and its title ("https://example.org/careers/#cook"), so a job keeps its record from
 one run to the next; visitors open the page itself. A block that is too short to be a posting is not a job. When no block at
 all is found, that counts as an empty list only if the page still says the "empty_text" given in sources.json (a pattern for
@@ -23,9 +24,11 @@ from bs4 import BeautifulSoup
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
+from ..urls import same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
 from .own_pages import _place, _said, _text
+from .pdf_list import parse_document
 
 MIN_TEXT = 200          # shorter than this is a notice, not a posting
 APPLY = re.compile(r"apply|view (?:the |full )?(?:job|posting)|full (?:job )?(?:posting|description)", re.I)
@@ -51,6 +54,9 @@ def parse_page(html: str, url: str, source) -> list:
             x.decompose()
         text = html_to_text(str(block)).strip()
         if len(text) < int(source.get("min_text", MIN_TEXT)):
+            document = next((u for u, words in links if same_site(u, url) and APPLY.search(words)), None)
+            if document:
+                rows.append({"url": document, "posting_url": document, "title": title, "job_id": None})
             continue
         slug = _slug(title)
         used[slug] = used.get(slug, 0) + 1
@@ -89,5 +95,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if not rows:
         return RunResult("no_postings_found", "The page says there are no openings. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
-    return listed_jobs.save(source, out_root, rows, listing_sha=sha, complete=not unread, limit=limit,
+    return listed_jobs.save(source, out_root, rows, read=lambda r: parse_document(get(r["url"]).body, r), listing_sha=sha, complete=not unread, limit=limit,
                             note="".join(f" {e}." for e in unread))
