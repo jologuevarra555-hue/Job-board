@@ -15,9 +15,11 @@ parse functions.
 Optional: "skip_titles", a pattern (upper or lower case alike) for jobs that are never read or saved. Robin Hood
 Association (2026-12-22) uses it for home support jobs whose text describes the one person the worker would live with.
 
-Optional: "lang": "fr_CA" for an employer that posts in French only: the English list is then empty (Renaissance Québec,
-2026-12-22: 0 jobs in English, 46 in French). Without "lang", an empty Canadian English list is looked up in U.S. English and
-in French as well (e4c shows its jobs in U.S. English only): an empty list and a list in another language look the same.
+Languages: a job is only on the list of the language it was posted in, and nothing on the page says there is another list.
+So the Canadian English list is read and then the French one, for the jobs that are not on the first (2026-12-22: Leon's 7,
+L'Arche 4, The Brick 2, Tennis Canada 1); when both are empty, the U.S. English one too (e4c). A job on two lists is saved
+once, from the first.
+Optional: "lang", to read one list only: "fr_CA" (Renaissance Québec), or "en_US" where that one has them all (Parkland CLASS).
 """
 import json
 import re
@@ -31,7 +33,7 @@ from .sf_rmk import CLOSING, parse_date
 
 API = "https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
 PAGE = "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
-LANGUAGES = ("en_CA", "en_US", "fr_CA")
+LANGUAGES = ("en_CA", "fr_CA", "en_US")      # the last one only when the others are empty
 PER_PAGE = 20
 MAX_JOBS = 500
 
@@ -96,7 +98,7 @@ def parse_list(body: bytes) -> tuple:
 
 def row(source, req) -> dict:
     item = req["itemID"]
-    return {"url": job_link(source, item), "job_id": req.get("clientRequisitionID") or item, "item_id": item,
+    return {"url": job_link(source, item), "lang": _lang(source), "job_id": req.get("clientRequisitionID") or item, "item_id": item,
             "title": (req.get("requisitionTitle") or "").strip(), "location": _place(req), "salary_text": _pay(req),
             "posted_date": (req.get("postDate") or "")[:10] or None}
 
@@ -123,20 +125,23 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     skip = re.compile(source["skip_titles"], re.I) if source.get("skip_titles") else None
     try:
+        rows, seen, listed, total, sha = [], set(), 0, 0, None
         for lang in [source["lang"]] if source.get("lang") else LANGUAGES:
-            source, rows, seen, total, sha = dict(source, lang=lang), [], set(), None, None
-            while len(rows) < MAX_JOBS + 1:
-                got = get(list_url(source, len(rows)))
-                sha = sha or got.sha256
-                reqs, stated = parse_list(got.body)
-                total = stated if total is None else total
-                new = [row(source, r) for r in reqs if r.get("itemID") and r["itemID"] not in seen]
-                seen.update(r["item_id"] for r in new)
-                rows += new
-                if not new or (total is not None and len(rows) >= total):
-                    break
-            if rows:
+            if rows and lang == LANGUAGES[-1]:
                 break
+            here, ids, stated = dict(source, lang=lang), set(), None
+            while len(rows) < MAX_JOBS + 1:
+                got = get(list_url(here, len(ids)))
+                sha = sha or got.sha256
+                reqs, says = parse_list(got.body)
+                stated = says if stated is None else stated
+                new = [r for r in reqs if r.get("itemID") and r["itemID"] not in ids]
+                ids.update(r["itemID"] for r in new)
+                rows += [row(here, r) for r in new if r["itemID"] not in seen]
+                seen |= ids
+                if not new or (stated is not None and len(ids) >= stated):
+                    break
+            listed, total = listed + len(ids), total + max(stated or 0, len(ids))
     except FetchError as e:
         kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
@@ -148,8 +153,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if len(rows) > MAX_JOBS:
         return RunResult("parse_failed", f"more than {MAX_JOBS} jobs listed (the safety limit). "
                                          "Saved postings were kept unchanged.")
-    complete = total is None or len(rows) >= total      # counted before the skipped titles are left out
-    listed = len(rows)
+    complete = listed >= total      # over all lists read, counted before the skipped titles are left out
     if skip:
         rows = [r for r in rows if not skip.search(r["title"])]
         if not rows:
@@ -157,7 +161,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                                   "Saved postings were kept unchanged.")
 
     def read(r):
-        return parse_detail(get(detail_url(source, r["item_id"])).body)
+        return parse_detail(get(detail_url(dict(source, lang=r["lang"]), r["item_id"])).body)
 
     note = "" if complete else f"The list showed {listed} of the {total} jobs it states."
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit,

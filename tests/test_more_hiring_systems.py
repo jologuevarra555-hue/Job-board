@@ -217,17 +217,40 @@ class AdpWorkforceNow(unittest.TestCase):
         self.assertTrue(all("lang=fr_CA&locale=fr_CA" in u for u in asked))
         self.assertTrue(saved["1"]["posting_url"].endswith("&lang=fr_CA"))
 
+    def test_jobs_posted_in_french_only_are_read_too(self):
+        def listing(total, *jobs):
+            return json.dumps({"jobRequisitions": [self.req(*j) for j in jobs], "meta": {"totalNumber": total}})
+        cook, clerk, driver = ("92_1", "Cook"), ("92_2", "Commis"), ("92_3", "Chauffeur")
+        pages = {"job-requisitions/92_1?cid=c-1&ccId=19000101_000001&lang=en_CA":
+                     json.dumps({**self.req(*cook), "requisitionDescription": "<p>Cook.</p>"}),
+                 "job-requisitions/92_2?cid=c-1&ccId=19000101_000001&lang=fr_CA":
+                     json.dumps({**self.req(*clerk), "requisitionDescription": "<p>Trier.</p>"}),
+                 "job-requisitions/92_3?cid=c-1&ccId=19000101_000001&lang=fr_CA":
+                     json.dumps({**self.req(*driver), "requisitionDescription": "<p>Livrer.</p>"}),
+                 "lang=en_CA&locale=en_CA&$top=20&$skip=0": listing(1, cook),
+                 "lang=fr_CA&locale=fr_CA&$top=20&$skip=0": listing(3, ("92_1", "Cuisinier"), clerk),   # Cook, in both
+                 "lang=fr_CA&locale=fr_CA&$top=20&$skip=2": listing(3, driver)}
+        r, saved, asked = run(adp_wfn, self.SRC, pages)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertNotIn("The list showed", r.message)
+        self.assertEqual({k: (p["title"], p["posting_url"][-5:]) for k, p in saved.items()},
+                         {"1": ("Cook", "en_CA"), "2": ("Commis", "fr_CA"), "3": ("Chauffeur", "fr_CA")})
+        self.assertFalse([u for u in asked if "lang=en_US" in u])
+        pages["lang=fr_CA&locale=fr_CA&$top=20&$skip=2"] = listing(3)                                  # one it states is not shown
+        r, saved, asked = run(adp_wfn, self.SRC, pages)
+        self.assertIn("The list showed 3 of the 4 jobs it states.", r.message)
+
     def test_an_empty_list_is_looked_up_in_the_other_languages(self):
         none = json.dumps({"jobRequisitions": [], "meta": {"totalNumber": 0}})
         some = json.dumps({"jobRequisitions": [self.req("92_1", "Cook")], "meta": {"totalNumber": 1}})
         pages = {"job-requisitions/92_1?": json.dumps({**self.req("92_1", "Cook"), "requisitionDescription": "<p>Cook.</p>"}),
-                 "lang=en_CA": none, "lang=en_US": some}
+                 "lang=en_CA": none, "lang=fr_CA": none, "lang=en_US": some}
         r, saved, asked = run(adp_wfn, self.SRC, pages)
         self.assertEqual(r.status, "ok", r.message)
         self.assertTrue(saved["1"]["posting_url"].endswith("&lang=en_US"))
         r, saved, asked = run(adp_wfn, self.SRC, {"job-requisitions?": none})
         self.assertEqual(r.status, "no_postings_found")
-        self.assertEqual([u.partition("&lang=")[2][:5] for u in asked], ["en_CA", "en_US", "fr_CA"])
+        self.assertEqual([u.partition("&lang=")[2][:5] for u in asked], ["en_CA", "fr_CA", "en_US"])
         r, saved, asked = run(adp_wfn, {**self.SRC, "lang": "fr_CA"}, {"job-requisitions?": none})
         self.assertEqual(len(asked), 1)                                # a language that was given is the only one asked
 
