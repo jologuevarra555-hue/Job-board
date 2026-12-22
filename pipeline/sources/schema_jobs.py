@@ -21,7 +21,7 @@ That is the hiring system's own default, not a deadline, so it is not shown as o
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
 Loblaw, whose data has neither the pay nor the store: "salary_pattern" (regular expression: its groups are the pay, looked
 for in the posting's own text) and "department_selector" (CSS: the logo or the words that name the store; "department_names"
-corrects a name the site writes oddly).
+corrects names the site shortens).
 
 No HTTP happens in the parsing functions, only in fetch_source."""
 import hashlib
@@ -276,8 +276,7 @@ def _add_shown(job: dict, page_html: str, source: dict) -> None:
         job["salary_text"] = " ".join(g for g in m.groups() if g) if m else None
     if source.get("department_selector") and not job["department"]:
         el = BeautifulSoup(page_html, "html.parser").select_one(source["department_selector"])
-        name = _s(el.get("alt") or el.get_text(" ")) if el else None
-        job["department"] = (source.get("department_names") or {}).get(name, name)
+        job["department"] = _s(el.get("alt") or el.get_text(" ")) if el else None
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
@@ -366,6 +365,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                     continue                      # never read: no title, nothing to show
         if source.get("employment_type_unreliable") and rec.get("structured"):
             rec["structured"] = dict(rec["structured"], employment_status=None)      # also for jobs saved before
+        st = rec.get("structured") or {}
+        if st.get("department") in source.get("department_names", {}):
+            rec["structured"] = dict(st, department=source["department_names"][st["department"]])
         records[url] = rec
     kept = []
     for u, prior in old.items():

@@ -58,6 +58,11 @@ class Loblaw(unittest.TestCase):
             self.assertEqual(validate.validate_job(j), [])
             self.assertNotEqual(trust.check_job(j, SRC)[0], "hide")
 
+    def test_shortened_store_names_are_written_out(self):
+        self.pages[CASHIER] = self.pages[CASHIER].replace("Nofrills", "Your Ind Grocer")
+        _, saved = self.run_once()
+        self.assertEqual([p["structured"]["department"] for p in saved["postings"]], ["Your Independent Grocer", None])
+
     def test_addresses_without_accents_stay_as_they_are(self):
         for url in (MECHANIC, CASHIER, SITE + "/a%20b/job/R1?x=1&y=%2F"):
             self.assertEqual(ascii_url(url), url)

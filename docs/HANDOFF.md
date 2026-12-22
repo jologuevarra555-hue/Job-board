@@ -97,8 +97,15 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
   button: collection every 3 hours is enough.
 - **Lessons from this round:**
   - A save held as "Concurrent changes ... Branch kept for review" only means another chat changed the same file
-    (sources.json, HANDOFF.md, locations.py, sources/__init__.py) first: merge the newest main and run
+    (sources.json, HANDOFF.md, locations.py) first: merge the newest main and run
     `scripts/safe-push.sh` again. Two chats saving often can race; save soon after merging.
+  - Owner's wish, 2026-12-22: chats adding different employers must not hold each other up. A new reader is only a new
+    file in `pipeline/sources/` (its file name is the adapter name; nothing to register in `__init__.py`). An employer's
+    home town or province goes in its own sources.json entry (`"home": "Windsor ON"` or `"home": "ON"`), not in
+    `pipeline/locations.py`. Since
+    pull request 14 (merged by the owner that day) sources.json is compared employer by employer, and each save is
+    published as soon as its tests pass (before, a run that hit GitHub's 20-minute limit lost every save it had tested).
+    Every waiting save costs about 3 minutes of tests, so put sample-page lists and small changes together in one save.
   - A held branch that a later save already merged stays listed on the dashboard; tell the owner it can be thrown away
     (2026-12-21: `chat/1221-212656-26263-19102` and `chat/1221-214243-23886-694`, both Covenant Health, now in Build 77).
   - A line like "pip install ..." in a .py file makes the review check hold the save for the owner.
@@ -166,6 +173,7 @@ may come from"), or open data.
 Real Canadian Superstore, Maxi, Provigo, Zehrs, Joe Fresh ...; not Shoppers Drug Mart). robots.txt allows everything. The sitemap's change
 dates are real, so a page is read once and again only when it changed; `max_pages_per_run` spreads the first reading over several
 collections. The job data has no pay and no store name: `salary_pattern` and `department_selector` take them from the page.
+First reading: 400 jobs, all but 3 with text, 362 with pay. One was in the United States: `pipeline/abroad.py` leaves such jobs out.
 
 **Held branch:** `chat/1221-214946-8997-12641` is chat 2's own old copy, already in Build 78: the owner can reject it on the dashboard.
 
