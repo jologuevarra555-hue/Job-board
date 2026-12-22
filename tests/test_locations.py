@@ -37,6 +37,11 @@ class Locations(unittest.TestCase):
         self.assertEqual(resolve("robinhood", "Edmonton, AB", "")[0], {"AB": ["Edmonton"]})
         self.assertEqual(resolve("costi", "Simcoe County", "")[0], {"ON": []})      # not Toronto, where COSTI's office is
 
+    def test_a_region_names_its_province_and_leaves_other_places_alone(self):
+        for said, places in (("Greater Toronto Area", {"ON": []}), ("Burnaby, Lower Mainland", {"BC": ["Burnaby"]}),
+                             ("Edmonton; Greater Toronto Area", {"AB": ["Edmonton"], "ON": []})):
+            self.assertEqual(resolve("", said, "")[0], places)
+
     def test_town_then_building(self):
         self.assertEqual(resolve("keyera", "Calgary Suncor Building", "")[0], {"AB": ["Calgary"]})
         self.assertEqual(resolve("keyera", "South Cheecham", "")[0], {"AB": []})

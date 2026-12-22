@@ -15,8 +15,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
 A link to a page that is gone (HTTP 404) is left out: people could not open that job either.
 The day a job was posted is the page's own publication date, where it states one. The job's text gives the pay, closing date
-and hours where it states them (pipeline/extract.py). A page whose text is not found is reported, never guessed at. The fetching rules (robots.txt, waiting, what counts as closed) are
-html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
+and hours where it states them (pipeline/extract.py). A page whose text is not found is reported, never guessed at.
+The fetching rules (robots.txt, waiting, what counts as closed) are html_pages.fetch_source's, unchanged. No HTTP happens in the parse functions."""
 import re
 from datetime import date
 from types import SimpleNamespace
@@ -107,12 +107,14 @@ def parse_job_page(html: str, url: str, source) -> dict:
     place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
+        place = next((_text(x) for x in soup.select(".ATS-commitment-and-location span") if any(resolve("", _text(x), "")[0].values())), None)
     for dot in soup.select(".ATS-bullet-point"):          # Collage: a drawn dot between "Full Time", "Remote" and the pay
         dot.replace_with(soup.new_tag("br"))
     body = soup.select(source["text_selector"]) if source.get("text_selector") else [soup.find("main") or soup.find("article")]
     for b in filter(None, body):
-        for x in b.find_all(["script", "style", "nav", "form", "header", "footer", "noscript"]):
-            x.decompose()
+        for x in b.find_all(["script", "style", "nav", "form", "header", "footer", "noscript"]) + b.select(".author-block"):
+            x.decompose()                                 # .author-block: about the employee who wrote the page (Greenpeace)
     text = "\n".join(filter(None, (html_to_text(str(b)).strip() for b in body if b))).strip()
     if len(text) < MIN_TEXT:
         raise ParseError("the job's text was not found in the page: the site layout may have changed")
@@ -121,9 +123,10 @@ def parse_job_page(html: str, url: str, source) -> dict:
     if re.fullmatch(r"(?:open|closed|active)\b.*", status, re.I):            # the posting's status, not the job's
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
-            "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status"),
+            "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
             "department": _said(text, "Department"), "classification": None, "location": _place(text, place),
-            "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None), "posted_date": _posted(html), "closing_date": found.get("closing_date"),
+            "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
+            "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
 

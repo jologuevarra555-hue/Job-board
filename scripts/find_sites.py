@@ -217,6 +217,20 @@ def find_one(c: dict) -> dict:
     return r
 
 
+# words of a posting that describes the one person who would be supported (their age, habits, family or condition), not the job
+ONE_PERSON = re.compile(
+    r"\b\d{1,2}[- ]years?[- ]old (?:man|woman|boy|girl|male|female|individual|client|person|gentleman|lady)\b|"
+    r"\b(?:young|elderly|older|autistic|non-?verbal) (?:man|woman|lady|gentleman|boy|girl)\b|\bgentleman\b|"
+    r"\b(?<![/(])(?:he|she) (?:is|has|enjoys|likes|loves|lives|uses|needs|requires)\b|"
+    r"\b(?<!/)(?:his|her) (?:home|family|room|apartment|parents|mother|father|routines?|disability|condition)\b|"
+    r"\b(?:the|this|our) (?:client|individual|person|resident|participant) (?:has an?|enjoys|likes|loves|lives|uses)\b", re.I)
+
+
+def about_one_person(text: str) -> list:
+    """The telling words, so a chat reads that posting before switching the employer on ("skip_titles")."""
+    return sorted({m.lower() for m in ONE_PERSON.findall(text or "")})
+
+
 def trial(ids, pages=None) -> int:
     """Runs the readers of just these sources (as Collect jobs would) into a throwaway copy of their data and prints
     each result and the most common problems, so a fix can be checked without a full collection. Saves nothing.
@@ -255,6 +269,9 @@ def trial(ids, pages=None) -> int:
             print(f"TRIAL   {len(withtext)}/{len(posts)} with full text"
                   + (f"; sample: {withtext[0].get('title')!r}, {len(withtext[0]['document_text'])} characters" if withtext else ""),
                   file=sys.stderr)
+            for p in withtext:                    # only the words: this log is public
+                if words := about_one_person(p["document_text"]):
+                    print(f"TRIAL   READ FIRST, may describe one person: {p.get('title')} {words[:6]} {p.get('posting_url') or ''}", file=sys.stderr)
             if pages:
                 from pipeline import normalize, trust, validate
                 file = Path(tmp) / "raw" / sid / "postings.json"
