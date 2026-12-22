@@ -2838,6 +2838,170 @@
       "default_location": "St. Albert, AB",
       "lane": "abmunis",
       "refresh_hours": 168
+    },
+    {
+      "id": "cn",
+      "company": "CN (Canadian National Railway)",
+      "adapter": "sf_rmk",
+      "url": "https://careers.cn.ca",
+      "list": "sitemap",
+      "canada_only": true,
+      "official_domain": "cn.ca",
+      "found_on": "https://careers.cn.ca/",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "kamloops",
+      "company": "City of Kamloops",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-kamloops",
+      "official_domain": "kamloops.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "default_location": "Kamloops, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "kelowna",
+      "company": "City of Kelowna",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-kelowna",
+      "official_domain": "kelowna.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "default_location": "Kelowna, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "mapleridge",
+      "company": "City of Maple Ridge",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-maple-ridge",
+      "official_domain": "mapleridge.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "default_location": "Maple Ridge, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "coquitlam",
+      "company": "City of Coquitlam",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-coquitlam",
+      "official_domain": "coquitlam.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "default_location": "Coquitlam, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "chilliwack",
+      "company": "City of Chilliwack",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-chilliwack",
+      "official_domain": "chilliwack.com",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "default_location": "Chilliwack, BC",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "kingston",
+      "company": "City of Kingston",
+      "adapter": "municipal_network",
+      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "employer": "city-of-kingston",
+      "official_domain": "cityofkingston.ca",
+      "also_official": [
+        "municipalinfonet.com"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "enabled": false,
+      "default_location": "Kingston, ON",
+      "lane": "municipalinfonet",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "longueuil",
+      "company": "Ville de Longueuil",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-longueuil",
+      "official_domain": "longueuil.quebec",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "default_location": "Longueuil, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
+    },
+    {
+      "id": "laval",
+      "company": "Ville de Laval",
+      "adapter": "municipal_network",
+      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "employer": "ville-de-laval",
+      "official_domain": "laval.ca",
+      "also_official": [
+        "rimq.qc.ca"
+      ],
+      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
+      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "enabled": false,
+      "default_location": "Laval, QC",
+      "lane": "rimq",
+      "crawl_delay": 20,
+      "max_pages_per_run": 10,
+      "refresh_hours": 336
     }
   ]
 }

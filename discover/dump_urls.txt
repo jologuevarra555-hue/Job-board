@@ -1,3 +1,9 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://municipalinfonet.com/sitemap_index_MS.xml => (?i)job|emploi
-https://rimq.qc.ca/sitemap_index_FM.xml => (?i)job|emploi|offre
+https://municipalinfonet.com/job/opportunity/municipal/496764/city-of-kamloops/office-administration/british-columbia/records-management-systems-rms-clerk-ii-training-opportunity.html
+https://rimq.qc.ca/offre/emplois/municipal/495857/ville-de-longueuil/postes-techniques/monteregie/agente-ou-agent-de-police-recrue-poste-regulier-.html
+https://municipalinfonet.com/job/opportunity/municipal/496760/city-of-kamloops/office-administration/british-columbia/records-management-systems-rms-clerk-ii.html
+https://rimq.qc.ca/offre/emplois/municipal/495841/ville-de-longueuil/postes-techniques/monteregie/technicienne-ou-technicien-en-amenagement-interieur.html
+https://municipalinfonet.com/job/opportunity/municipal/495651/city-of-kelowna/police-services/british-columbia/police-services-records-clerk.html
+https://rimq.qc.ca/offre/emplois/municipal/493554/ville-de-laval/postes-de-soutien/laval/technicien-ne-en-bibliotheque-banque-de-candidature.html
+https://municipalinfonet.com/job/opportunity/municipal/492792/city-of-maple-ridge/property-management/british-columbia/senior-manager-corporate-real-estate-land-strategy.html
+https://municipalinfonet.com/job_doc/job_doc_500370_6b1851af6072a.pdf

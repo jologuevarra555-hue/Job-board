@@ -80,16 +80,28 @@ answered GitHub's computers (18 time-outs of 18), so it can only be read through
 **Laval's open data is no use (checked 2026-12-22, do not retry):** the file on donneesquebec.ca is re-dated every day, but it is an
 archive: 1,818 postings, almost all from 2017 to 2023, none open.
 
+**Open boards where our "blocked" employers post jobs themselves (found 2026-12-22):**
+- `abmunis` = Alberta Municipalities' board (abmunis.ca/jobs, 44 jobs): **Okotoks** (1 job) and **St. Albert** (none today).
+- `municipal_network` = the Municipal Information Network, English (municipalinfonet.com, 264 jobs) and French (rimq.qc.ca, 372):
+  **Kamloops** (25), **Kelowna** (3), **Maple Ridge** (2), **Longueuil** (3), **Laval** (2); **Coquitlam**, **Chilliwack** and **Kingston**
+  post there too but have none today. 20 s between pages, so 10 job pages a run. This makes Job Bank through Firecrawl unnecessary
+  for these cities (it may still list a few more of their jobs).
+- A city with 0 jobs in the last three lines is normal: it appears by itself when it posts there.
+- **CN:** cn.ca refuses, but its own job site careers.cn.ca allows reading (`sf_rmk`, sitemap, `canada_only`). Every job is there in
+  English and in French under one "Req Id": shown once, in English; a job in French only is shown too.
+- **Toronto Police: a clear no.** careers.tps.ca answers "forbidden" (403), robots.txt included. Do not go around it.
+
 **Next steps, easiest first:**
-1. **Maple Ridge: not added on purpose.** Its HiringPlatform pages open like Barrie's, but the list and both sampled job pages carry
+1. **Maple Ridge's own pages: not read on purpose.** They open like Barrie's, but the list and both sampled job pages carry
    `<meta name="robots" content="noindex,nofollow,nosnippet,noarchive">`, and the platform's robots.txt says such a tag overrides
-   its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off;
-   the city could be asked, or its jobs could come from Job Bank (next point).
-2. **Kelowna, Coquitlam, Chilliwack, Kamloops, Maple Ridge through Job Bank:** waits for the owner. They said yes to Firecrawl for
-   chat 1's four employers; five more would add about 150 list pages a month plus the job pages, and the ceiling is 400 for
-   everything. Reading these five every third day (`"min_hours": 70`) would be about 50 list pages.
-3. Nothing found yet: CN, Toronto Police, Longueuil, Kingston, St. Albert, Okotoks. The hiring system of York Region, Newmarket,
-   Whitehorse and Kamloops (HRSmart) allows single job pages (`/hr/ats/Posting/view/<n>`) but forbids the list.
+   its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off.
+2. **More towns from the same two boards**, one sources.json entry each: Penticton (4 jobs), Prince George, Yellowknife, West Kelowna,
+   Medicine Hat, Leduc County; Lévis, Gatineau, Terrebonne, Trois-Rivières; and on abmunis.ca Olds, Drumheller, Taber, Edson.
+3. **data/normalized/jobs.json is 82 MB and GitHub refuses files over 100 MB** (about 16,000 jobs). When that happens no
+   collection can be saved. 62 MB of it is the posting texts, which are also in data/raw/. Fix this before adding Loblaw or
+   chat 1's next 100 employers.
+4. Still blocked: York Region, Newmarket, Whitehorse (HRSmart allows single job pages, `/hr/ats/Posting/view/<n>`, but forbids the
+   list) and Toronto Police.
 
 Sample pages (each is gzip + base64 between DUMP-BEGIN and DUMP-END in the log of a Find job sites run): Barrie, Maple Ridge and
 ATB in run 50962400294. To get new ones: put addresses in `discover/dump_urls.txt`, save, run Find job sites with `only` = `dump`.

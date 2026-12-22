@@ -12,7 +12,8 @@ sources.json gives "url" (the site's base address, for example https://jobs.toro
 (optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad.
 "date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "canada_only": true, with
 "list": "sitemap" (Teck, Nutrien: jobs in several countries, and the sitemap does not say where): the job page's own
-"Location:" line decides, and an address ending in a US ZIP code is not opened at all. Only /search/ and /job/ pages are
+"Location:" line decides, and an address ending in a US ZIP code is not opened at all. CN lists each job in English and in
+French under one "Req Id": it is shown once (listed_jobs.save_in_countries). Only /search/ and /job/ pages are
 requested. No HTTP happens in the parse functions."""
 import html as htmllib
 import re
@@ -29,6 +30,7 @@ from . import listed_jobs
 from .listed_jobs import ParseError
 
 JOB_PATH = re.compile(r"/job/[^/]+/(\d{3,})(?:-[a-z]{2}_[A-Z]{2})?/?$")
+CA_CODE = {"AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"}      # none is a US state
 US_ZIP = re.compile(r"-[A-Z]{2}-\d{5}/\d+/?$")          # /job/Aurora-Co-op-Student-NC-27806/606580217/
 MAX_LIST_PAGES = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -118,9 +120,32 @@ def _fact(text: str, *labels):
     return " ".join(m.group(1).split()) if m else None
 
 
+def posting_dates(facts: str):
+    """(start, end, the end as written) from CN's "Posting Start Date: 12/16/26" and "Posting End Date: 12/22/2026 12:59 AM
+    EST" lines, month first (its French pages write the start as 2026-12-16)."""
+    def day(*labels):
+        m = re.search(rf"(?mi)^(?:{'|'.join(labels)})\s*:\s*((?:(\d{{1,2}})/(\d{{1,2}})/(?:20)?(\d\d)\b|(20\d\d-\d\d-\d\d))[^\n]*)$", facts)
+        if not m:
+            return None, None
+        iso = m.group(5) or f"20{m.group(4)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+        try:
+            return datetime.strptime(iso, "%Y-%m-%d").date().isoformat(), m.group(1).strip()
+        except ValueError:
+            return None, None
+    start, _ = day("Posting Start Date", "Date de début de la publication")
+    end, written = day("Posting End Date", "Date de fin de la publication")
+    if start and end and end < start:            # seen on CN: posted December 10, "end date" November 30, still listed
+        end = written = None
+    return start, end, written
+
+
 def canadian_places(place: str) -> str:
     """'Calgary, AB, CAN, T2J 7E8 | Reno, NV, USA, 89501' -> 'Calgary, AB': the places in Canada, without country and
-    postal code; '' when the line names other countries only. A line that is no place raises ParseError."""
+    postal code; '' when the line names other countries only. CN writes 'Aldershot - ON, Homewood - IL'. A line that is no
+    place raises ParseError."""
+    dashed = [re.fullmatch(r"\s*(\S.*?)\s+-\s+([A-Z]{2})\s*", p) for p in (place or "").split(",")]
+    if all(dashed):
+        return "; ".join(dict.fromkeys(f"{m.group(1)}, {m.group(2)}" for m in dashed if m.group(2) in CA_CODE))
     if "," not in (place or ""):
         raise ParseError("the job page does not say in which country the job is")
     found = [m.group(1) for p in place.split("|") if (m := re.match(r"\s*(.*?),?\s*\b(?:Canada|CAN)\b", p, re.I))]
@@ -227,12 +252,21 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         page = get(row["url"], expect="html")
         html = page.body.decode("utf-8", errors="replace")
         job = parse_job_page(html, row["url"], source.get("date_order", ""))
-        facts = html_to_text(str(BeautifulSoup(html, "html.parser").select_one(".job") or ""))
-        place = _fact(facts, "Location", "Ubicación")
+        soup = BeautifulSoup(html, "html.parser")
+        facts = html_to_text(str(soup.select_one(".job") or ""))
+        place = _fact(facts, "Location", "Job Location", "Ubicación", "Emplacement de l.emploi")
         job["location"] = canadian_places(place)
         if not job["location"]:
             raise listed_jobs.Elsewhere([place])
         job["employment_status"] = _fact(facts, "Job Type", "Employment Type")
+        start, end, written = posting_dates(facts)
+        if start:
+            job["posted_date"] = start
+        if end and not job["closing_date"]:
+            job["closing_date"], job["closing_date_text"] = end, written
+        requisition = _fact(facts, "Req Id", "ID de dem\\.")
+        if requisition:
+            job["requisition"], job["language"] = requisition, (soup.html.get("lang") or "")[:2].lower() if soup.html else ""
         return job
 
     if source.get("list") == "sitemap":          # sites whose search page is filled in by the browser

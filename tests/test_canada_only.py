@@ -79,5 +79,67 @@ class CanadaOnly(unittest.TestCase):
                 sf_rmk.canadian_places(nothing)
 
 
+CN = "https://careers.example.ca"
+ENGLISH, FRENCH, FRENCH_ONLY, CHICAGO = (CN + f"/job/{x}/" for x in (
+    "Smithers-Foreperson-BC-V0J-2N0/607531617", "Smithers-Contrema%C3%AEtre-BC-V0J-2N0/607531717",
+    "Montreal-Stage-Queb-H3B-2M9/608485117", "Homewood-Engineer-IL-Illi/608485999"))
+
+
+def rail(lang, title, number, place, start, end):
+    names = {"en-US": ("Req Id", "Job Location", "Posting Start Date", "Posting End Date"),
+             "fr-CA": ("ID de dem.", "Emplacement de l’emploi", "Date de début de la publication",
+                       "Date de fin de la publication")}[lang]
+    lines = "".join(f"<div><span>{n}:</span></div><div>{v}</div>" for n, v in zip(names, (number, place, start, end)))
+    return (f'<html lang="{lang}"><div class="job"><h1><span itemprop="title">{title}</span></h1>{lines}'
+            f'<span itemprop="description"><p>Look after the track, day and night.</p></span></div></html>')
+
+
+class English(unittest.TestCase):
+    """CN lists each job twice, in English and in French, under one number."""
+    def setUp(self):
+        self.asked, self.pages = [], {
+            ENGLISH: rail("en-US", "Track Foreperson", "1320", "Smithers - BC", "12/10/26", "11/30/2026 11:59 EDT"),
+            FRENCH: rail("fr-CA", "Contremaître", "1320", "Smithers - BC", "2026-12-10", "11/30/2026 11:59 EDT"),
+            FRENCH_ONLY: rail("fr-CA", "Stage", "1572", "Montreal - QC, Homewood - IL", "2026-12-11", "02/27/27"),
+            CHICAGO: rail("en-US", "Engineer", "1600", "Homewood - IL", "12/11/26", "02/27/27")}
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = tmp.name
+
+    def run_once(self, listed):
+        def fetch(url, **kw):
+            self.asked.append(url)
+            body = "<urlset>" + "".join(f"<url><loc>{u}</loc></url>" for u in listed) + "</urlset>" \
+                if url.endswith("/sitemap.xml") else self.pages[url]
+            return Fetched(url, url, 200, "text/html", body.encode(), "sha", "2026-12-22T04:00:00+00:00")
+        self.asked.clear()
+        return sf_rmk.fetch_source({"id": "cn", "company": "CN", "url": CN, "list": "sitemap", "canada_only": True}, self.tmp,
+                                   fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+
+    def test_each_job_once(self):
+        for opened in (4, 0):                                         # the second run opens no job page again
+            r = self.run_once([FRENCH, ENGLISH, FRENCH_ONLY, CHICAGO])
+            self.assertEqual(len(self.asked) - 1, opened)
+            self.assertEqual({p["title"]: p["structured"]["location"] for p in r.postings},
+                             {"Track Foreperson": "Smithers, BC", "Stage": "Montreal, QC"})
+        self.assertIn("1 jobs outside Canada left off", r.message)
+        self.assertIn("1 French copies", r.message)
+
+    def test_the_french_one_comes_back_when_the_english_one_is_gone(self):
+        self.run_once([FRENCH, ENGLISH])
+        shown = {p["title"] for p in self.run_once([FRENCH]).postings if p["listed_now"]}
+        self.assertEqual(shown, {"Contremaître"})
+
+    def test_dates(self):
+        jobs = {p["title"]: p["structured"] for p in self.run_once([ENGLISH, FRENCH_ONLY]).postings}
+        self.assertEqual((jobs["Stage"]["posted_date"], jobs["Stage"]["closing_date"]), ("2026-12-11", "2027-02-27"))
+        # an end date before the start date is a mistake in CN's system: left out, or the open job would look closed
+        self.assertEqual((jobs["Track Foreperson"]["posted_date"], jobs["Track Foreperson"].get("closing_date")),
+                         ("2026-12-10", None))
+        self.assertEqual(sf_rmk.posting_dates("Posting End Date:\n12/22/2026 12:59 AM EST"),
+                         (None, "2026-12-22", "12/22/2026 12:59 AM EST"))
+        self.assertEqual(sf_rmk.posting_dates("Posting End Date: 13/45/2026"), (None, None, None))
+
+
 if __name__ == "__main__":
     unittest.main()
