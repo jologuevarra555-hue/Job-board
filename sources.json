@@ -8293,7 +8293,7 @@
       "url": "https://efry.com/careers/",
       "official_domain": "efry.com",
       "found_on": "https://efry.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -8475,7 +8475,7 @@
       "skip_links": "board-director",
       "official_domain": "hfh.org",
       "found_on": "https://hfh.org/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -8518,7 +8518,7 @@
       "url": "https://discoveryhouse.ca/careers-practicums/",
       "official_domain": "discoveryhouse.ca",
       "found_on": "https://discoveryhouse.ca/careers-practicums/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -8575,7 +8575,7 @@
       "skip_titles_note": "Volunteer roles are not jobs, so they are left out.",
       "official_domain": "evas.ca",
       "found_on": "https://www.evas.ca/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -8701,7 +8701,7 @@
       "url": "https://www.drpeter.org/about/careers/",
       "official_domain": "drpeter.org",
       "found_on": "https://www.drpeter.org/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
     },
@@ -8850,7 +8850,7 @@
       "url": "https://www.h-pcas.ca/careers/",
       "official_domain": "h-pcas.ca",
       "found_on": "https://www.h-pcas.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -8872,7 +8872,7 @@
       "skip_titles_note": "Board members are volunteers.",
       "official_domain": "algomacas.org",
       "found_on": "https://algomacas.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sault Ste. Marie, ON",
       "refresh_hours": 168
     },
@@ -9407,9 +9407,10 @@
       "url": "https://www.lynwoodcharlton.ca/career-opportunities",
       "job_path": "^/[a-z0-9-]+/?$",
       "list_selector": "li.list-item",
+      "title_selector": "h2",
       "official_domain": "lynwoodcharlton.ca",
       "found_on": "https://www.lynwoodcharlton.ca/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168
     },
@@ -9421,6 +9422,22 @@
       "job_path": "^/careers/current-opportunities_/t\\d+/s\\d+-[a-z0-9-]+/?$",
       "official_domain": "genevacentre.ca",
       "found_on": "https://www.genevacentre.ca/careers/current-opportunities",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "rexdalechc",
+      "company": "Rexdale Community Health Centre",
+      "adapter": "own_pages",
+      "url": "https://www.rexdalechc.com/health-care-services-careers/job-openings",
+      "job_path": "^/jobs/[a-z0-9-]+/?$",
+      "text_selector": ".job-description",
+      "title_selector": "h1.entry-title",
+      "skip_titles": "volunteer|board of directors",
+      "skip_titles_note": "Volunteer roles are not jobs, so they are left out.",
+      "official_domain": "rexdalechc.com",
+      "found_on": "https://www.rexdalechc.com/health-care-services-careers/job-openings",
       "enabled": false,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
@@ -9852,9 +9869,10 @@
       "adapter": "own_pages",
       "url": "https://pathstonementalhealth.ca/careers/",
       "job_path": "^/career/[a-z0-9-]+/?$",
+      "text_selector": "article.type-career",
       "official_domain": "pathstonementalhealth.ca",
       "found_on": "https://pathstonementalhealth.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -9875,9 +9893,10 @@
       "adapter": "own_pages",
       "url": "https://univcan.ca/about-universities-canada/careers/",
       "job_path": "^/career/[a-z0-9-]+/?$",
+      "text_selector": ".single__content .content",
       "official_domain": "univcan.ca",
       "found_on": "https://univcan.ca/about-universities-canada/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -9900,9 +9919,10 @@
       "adapter": "own_pages",
       "url": "https://www.mbam.qc.ca/fr/carrieres/",
       "job_path": "^/fr/carrieres/[a-z0-9-]+/?$",
+      "title_selector": "h2",
       "official_domain": "mbam.qc.ca",
       "found_on": "https://www.mbam.qc.ca/fr/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168
     },
