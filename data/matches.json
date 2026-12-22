@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:36:57+00:00",
+  "generated_at": "2026-12-22T08:40:39+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 16298,
-    "matches": 10816,
-    "excluded": 5482
+    "normalized": 16462,
+    "matches": 10911,
+    "excluded": 5551
   },
   "matches": [
     {
@@ -9364,6 +9364,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643608_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Administrative Community Programs Worker Trai",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Up to $21.00 an hour",
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643608_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=33d7f5f9-292b-4299-aad7-89574902056e&ccId=26010399_576&jobId=9202919310098_19&lang=en_CA",
@@ -21196,6 +21219,51 @@
       "flags": []
     },
     {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643612_13&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Housing Advocate Follow up Support Worker",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$45,291.00 to $73,869.00",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643612_13&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/manager-of-workbc-contract",
+      "source_id": "beaconcs",
+      "title": "Manager of WorkBC Contract",
+      "company": "Beacon Community Services",
+      "location": "Sidney, BC",
+      "employment_status": "Temporary",
+      "listing_section": null,
+      "salary_text": "$79,700 to $88,500 per year",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/manager-of-workbc-contract",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:34+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://easyapply.co/job/zoo-veterinary-intern",
       "source_id": "assiniboinepark",
       "title": "Zoo Veterinary Intern",
@@ -24895,6 +24963,31 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/110",
+      "source_id": "ymcaswnb",
+      "title": "After School - School Aged Child Care Provider",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Quispamsis, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$17.12 - $27.79",
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/110",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/tor2716/CANDIDATEPORTAL/jobs/1981",
@@ -38719,6 +38812,77 @@
       "flags": []
     },
     {
+      "job_key": "https://glenbow.org/jobs/indigenous-program-coordinator/",
+      "source_id": "glenbow",
+      "title": "Indigenous Program Coordinator",
+      "company": "Glenbow Museum",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Grade 6 (SG6): Step 1 $29.61/hr",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://glenbow.org/jobs/indigenous-program-coordinator/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:39+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://glenbow.org/jobs/ticket-system-administrator/",
+      "source_id": "glenbow",
+      "title": "Ticket System Administrator",
+      "company": "Glenbow Museum",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Grade 6 (SG6): Step 1 $29.61/hr",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://glenbow.org/jobs/ticket-system-administrator/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:39+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://glenbow.org/jobs/manager-visitor-experience/",
+      "source_id": "glenbow",
+      "title": "Manager, Visitor Experience",
+      "company": "Glenbow Museum",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://glenbow.org/jobs/manager-visitor-experience/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:39+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://easyapply.co/job/production-coordinator-31",
       "source_id": "assiniboinepark",
       "title": "Production Coordinator",
@@ -40538,6 +40702,27 @@
       "posting_url": "https://recruitment.edmonton.ca/job/56332/Branch-Administrator",
       "application_email": null,
       "first_seen": "2026-10-28T06:39:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://easyapply.co/job/workbc-client-advisor-customized-employment-developer-1",
+      "source_id": "beaconcs",
+      "title": "WorkBC Client Advisor-Customized Employment Developer",
+      "company": "Beacon Community Services",
+      "location": "Sidney, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$31.69 per hour",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/workbc-client-advisor-customized-employment-developer-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:34+00:00",
       "matched_terms": [
         "community"
       ],
@@ -53081,6 +53266,29 @@
       "flags": []
     },
     {
+      "job_key": "https://ecojustice.bamboohr.com/careers/184",
+      "source_id": "ecojustice",
+      "title": "2027 Summer Law Student & 2028-29 Articling Student - Halifax",
+      "company": "Ecojustice",
+      "location": "Halifax, Nova Scotia",
+      "employment_status": "Full Time (1.00FTE)",
+      "listing_section": "Program - Students / Articling",
+      "salary_text": " $4,523/month",
+      "closing_date": "2027-01-18",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://ecojustice.bamboohr.com/careers/184",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:32+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://salvationarmyca.wd3.myworkdayjobs.com/tsacb/job/Victoria-BC/Licensed-Practical-Nurse_JR115090",
       "source_id": "salvationarmy",
       "title": "Licensed Practical Nurse",
@@ -54672,6 +54880,29 @@
       "flags": []
     },
     {
+      "job_key": "https://ecojustice.bamboohr.com/careers/183",
+      "source_id": "ecojustice",
+      "title": "2027 Summer Law Student - Ottawa",
+      "company": "Ecojustice",
+      "location": "Ottawa, Ontario",
+      "employment_status": "Full Time (1.00FTE)",
+      "listing_section": "Program - Students / Articling",
+      "salary_text": " $4,523/month",
+      "closing_date": "2027-01-20",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://ecojustice.bamboohr.com/careers/183",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:32+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.blood.ca/job/Ottawa-Summer-Law-Student-ON-K1G-4J5/609162217/",
       "source_id": "bloodservices",
       "title": "Summer Law Student",
@@ -55634,6 +55865,328 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-senior-instructors-canoe-kayak-camps/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Senior Instructors, Canoe/Kayak Camps",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $19.50 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-senior-instructors-canoe-kayak-camps/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-junior-instructors-canoe-kayak-camps/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Junior Instructors, Canoe/Kayak Camps",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $17.95 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-junior-instructors-canoe-kayak-camps/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-healthcare-specialist-camps/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Healthcare Specialist, Camps",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $23 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-healthcare-specialist-camps/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-dance-specialistcamps/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Dance Specialist,Camps",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $23 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-dance-specialistcamps/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-art-specialistcamps/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Art Specialist,Camps",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $23 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-art-specialistcamps/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-head-instructors-canoe-kayak-camps/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Head Instructors, Canoe/Kayak Camps",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $21.50 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-head-instructors-canoe-kayak-camps/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-camp-counsellors/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Camp Counsellors",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $17.95 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-camp-counsellors/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-inclusion-counsellors/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Inclusion Counsellors",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $20 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-inclusion-counsellors/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-program-lead-inclusion/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027 – Program Lead, Inclusion",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $22 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-program-lead-inclusion/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-camps-program-lead/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027 – Camps Program Lead",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $20 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-camps-program-lead/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-inclusion-supervisor/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027 – Inclusion Supervisor",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $24 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-inclusion-supervisor/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-camps-supervisor/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027 – Camps Supervisor",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $22 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-camps-supervisor/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-camps-office-administrator/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Camps Office Administrator",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $20 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-camps-office-administrator/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://harbourfrontcentre.com/job-post/camps-2027-coordinator-camp-operations/",
+      "source_id": "harbourfront",
+      "title": "Camps 2027- Coordinator, Camp Operations",
+      "company": "Harbourfront Centre",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate of Pay: $24 to $26 per hour",
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://harbourfrontcentre.com/job-post/camps-2027-coordinator-camp-operations/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:55+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=TOWNOFOA&cws=43&rid=4758",
@@ -66122,6 +66675,1696 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f8c562c-cfbb-4305-a8d0-7f42f645f6ba&ccId=9203184502222_3&jobId=9208052056476_39&lang=en_US",
+      "source_id": "e4c",
+      "title": "Casual Youth Worker",
+      "company": "e4c",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f8c562c-cfbb-4305-a8d0-7f42f645f6ba&ccId=9203184502222_3&jobId=9208052056476_39&lang=en_US",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f8c562c-cfbb-4305-a8d0-7f42f645f6ba&ccId=9203184502222_3&jobId=9207993867058_36&lang=en_US",
+      "source_id": "e4c",
+      "title": "Certified Teacher - Early Learning",
+      "company": "e4c",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f8c562c-cfbb-4305-a8d0-7f42f645f6ba&ccId=9203184502222_3&jobId=9207993867058_36&lang=en_US",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/696",
+      "source_id": "ymcaswnb",
+      "title": "Child Care & After School Coordinator",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/696",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/684",
+      "source_id": "ymcaswnb",
+      "title": "Financial Accountant",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$42,500.00 - $47,500.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/684",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/667",
+      "source_id": "ymcaswnb",
+      "title": "Volunteer & Community Engagement Coordinator",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$37,000.00 - $40,000.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/667",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/640",
+      "source_id": "ymcaswnb",
+      "title": "Payroll & Finance Administrator",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$34,000.00 - $38,000.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/640",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/636",
+      "source_id": "ymcaswnb",
+      "title": "Substitute Language Instructor",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$20.89 - $21.90",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/636",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/612",
+      "source_id": "ymcaswnb",
+      "title": "Language Program Supervisor",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$48,900.00 - $55,000.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/612",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/588",
+      "source_id": "ymcaswnb",
+      "title": "Fitness Coach",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$15.90 - $22.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/588",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/560",
+      "source_id": "ymcaswnb",
+      "title": "Welcome Desk Service Representative",
+      "company": "YMCA of Southwestern New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs/560",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:37+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643608_72&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Supervisor, Cultural Camp",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Clarendon Stn, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$79,526.00 to $99,217.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643608_72&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643608_37&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Housing Services Support Worker",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$45,291.00 to $73,869.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643608_37&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201172170436_2&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Supervisor, Housing Advocacy and Follow-up Su",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$71,574.00 to $89,295.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201172170436_2&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643610_37&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Assistant Early Childhood Educator",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$22.69 to $29.60 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643610_37&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643610_2&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Relief Registered Early Childhood Educator",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$26.35 to $34.38 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201170643610_2&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201143656149_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Zhishay",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Scarborough, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$41,297.00 to $62,572.00",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201143656149_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201092054495_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Housing Services Support Worker (PT/Weekend) Mdewgaan Lodge",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$23.23 to $26.15 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201092054495_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201139220764_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Registered Early Childhood Educator",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Scarborough, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$26.35 to $34.38 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201139220764_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201023476141_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Housing Services Relief Worker",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Up to $23.23",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201023476141_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9200929691597_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Volunteer Driver",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9200929691597_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9200908374733_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Assistant Early Childhood Educator",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Scarborough, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$22.03 to $28.00 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9200908374733_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9200929692474_1&lang=en_CA",
+      "source_id": "nativechild",
+      "title": "Family Access Visit Worker",
+      "company": "Native Child and Family Services of Toronto",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$24.16 to $39.40 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9200929692474_1&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Technical-Specialist---Fuel-Systems_R005003",
+      "source_id": "csagroup",
+      "title": "Technical Specialist - Fuel Systems",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Technical-Specialist---Fuel-Systems_R005003",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Montreal/Technical-Specialist---Fuel-Systems-Spcialiste-technique---Systmes-d-alimentation-en-carburant_R005054",
+      "source_id": "csagroup",
+      "title": "Technical Specialist – Fuel Systems/Spécialiste technique – Systèmes d’alimentation en carburant",
+      "company": "CSA Group",
+      "location": "Montreal; Edmonton; Vancouver",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Montreal/Technical-Specialist---Fuel-Systems-Spcialiste-technique---Systmes-d-alimentation-en-carburant_R005054",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Operations-Support-Analyst_R005107",
+      "source_id": "csagroup",
+      "title": "Operations Support Analyst",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Operations-Support-Analyst_R005107",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "analyst",
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Manager--HR-Technology-Analytics-and-AI_R005112",
+      "source_id": "csagroup",
+      "title": "Manager, HR Technology Analytics and AI",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Manager--HR-Technology-Analytics-and-AI_R005112",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech-I---High-Tech_R004986",
+      "source_id": "csagroup",
+      "title": "Laboratory Tech I - High Tech",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech-I---High-Tech_R004986",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Technician---EMC_R004107",
+      "source_id": "csagroup",
+      "title": "Laboratory Technician - Electromagnetic Compatibility (EMC)",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Technician---EMC_R004107",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech---Wiring-Devices_R005073",
+      "source_id": "csagroup",
+      "title": "Laboratory Tech - Wiring Devices",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech---Wiring-Devices_R005073",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech-I_R005059",
+      "source_id": "csagroup",
+      "title": "Laboratory Tech I",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech-I_R005059",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Technician-II---Gas-Appliances_R004827",
+      "source_id": "csagroup",
+      "title": "Laboratory Technician II - Gas Appliances",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Technician-II---Gas-Appliances_R004827",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Team-Lead---Field-Evaluations_R004935-1",
+      "source_id": "csagroup",
+      "title": "Team Lead - Field Evaluations",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Team-Lead---Field-Evaluations_R004935-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Manager--Corporate-Communications_R004996",
+      "source_id": "csagroup",
+      "title": "Manager, Corporate Communications",
+      "company": "CSA Group",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Manager--Corporate-Communications_R004996",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:18+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3",
+      "source_id": "phoenixyouth",
+      "title": "Key Worker - Phoenix Youth Shelter",
+      "company": "Phoenix Youth Programs",
+      "location": "Phoenix Youth Shelter, 1094 Tower Rd. Halifax, NS.",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3-yk4dp-5at2p-mdp73",
+      "source_id": "phoenixyouth",
+      "title": "Case Manager: Parent Support Specialization - Phoenix Centre for Youth",
+      "company": "Phoenix Youth Programs",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3-yk4dp-5at2p-mdp73",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-m2tt8-wjss8-jpamd-9e2zs-5mzxr",
+      "source_id": "phoenixyouth",
+      "title": "Youth Worker, Phoenix Youth Shelter",
+      "company": "Phoenix Youth Programs",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-m2tt8-wjss8-jpamd-9e2zs-5mzxr",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3-yk4dp-jzhfg-fjem7-ttehr-8gsx8-hjwec",
+      "source_id": "phoenixyouth",
+      "title": "Development Officer, Capital Campaign",
+      "company": "Phoenix Youth Programs",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3-yk4dp-jzhfg-fjem7-ttehr-8gsx8-hjwec",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:02+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3-sf3hw",
+      "source_id": "phoenixyouth",
+      "title": "Relief Worker - Phoenix Youth Shelter, Phoenix House, Phoenix Centre for Youth",
+      "company": "Phoenix Youth Programs",
+      "location": "Halifax, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Awake overnight availability (between 11pm and 8am) with overnight shift premium of $1/hour for hours worked within this shift- weekday and weekend; $24.25 per hour ($25.25 per hour for overnight shifts)",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.phoenixyouth.ca/career-opportunities/blog-post-title-one-eyy5m-rnxss-6egmk-jdncp-29ksg-476j3-sf3hw",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:38:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/client-services-representative-stellarton-tartan-tails/",
+      "source_id": "novascotiaspca",
+      "title": "Client Services Representative – Stellarton Tartan Tails",
+      "company": "Nova Scotia SPCA",
+      "location": null,
+      "employment_status": "Full-Time, Permanent",
+      "listing_section": null,
+      "salary_text": "Compensation: From $18.00/hour, with additional considerations based on skill and experience",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.novascotiaspca.ca/careers/client-services-representative-stellarton-tartan-tails/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:52+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "location_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/shelter-manager-dartmouth-spca-shelter/",
+      "source_id": "novascotiaspca",
+      "title": "Shelter Manager – Dartmouth SPCA Shelter",
+      "company": "Nova Scotia SPCA",
+      "location": "Nova Scotia SPCA – Dartmouth, Nova Scotia",
+      "employment_status": "Full-time",
+      "listing_section": null,
+      "salary_text": "Compensation: $27 – $32 per hour, with consideration for experience & qualifications",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.novascotiaspca.ca/careers/shelter-manager-dartmouth-spca-shelter/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:52+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/north-nova-operations-manager/",
+      "source_id": "novascotiaspca",
+      "title": "North Nova Operations Manager",
+      "company": "Nova Scotia SPCA",
+      "location": "Nova Scotia SPCA – Stellarton, Nova Scotia",
+      "employment_status": "Full-time",
+      "listing_section": null,
+      "salary_text": "Compensation: $27 – $32 per hour, with consideration for experience & qualifications",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.novascotiaspca.ca/careers/north-nova-operations-manager/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:52+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/doctor-of-veterinary-medicine-full-time-term/",
+      "source_id": "winnipeghumane",
+      "title": "Doctor of Veterinary Medicine | Full-time TERM",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/doctor-of-veterinary-medicine-full-time-term/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/registered-veterinary-technologist-rvt-casual-relief/",
+      "source_id": "winnipeghumane",
+      "title": "Registered Veterinary Technologist (RVT) | Full Time TERM",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate: $22.23 – $29.85/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/registered-veterinary-technologist-rvt-casual-relief/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/senior-veterinarian-clinic-full-time-2/",
+      "source_id": "winnipeghumane",
+      "title": "Senior Veterinarian, Clinic | Full-time",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/senior-veterinarian-clinic-full-time-2/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/animal-care-attendant-part-time/",
+      "source_id": "winnipeghumane",
+      "title": "Animal Care Attendant | Part-time",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/animal-care-attendant-part-time/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/clinic-assistant-reception-1-casual/",
+      "source_id": "winnipeghumane",
+      "title": "Clinic Assistant Reception 1 | Casual",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate: $17.57 – $22.85/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/clinic-assistant-reception-1-casual/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/clinic-assistant-surgery-1-casual/",
+      "source_id": "winnipeghumane",
+      "title": "Clinic Assistant Surgery 1 | Casual",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate: $17.57 – $22.85/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/clinic-assistant-surgery-1-casual/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://winnipeghumanesociety.ca/career/registered-veterinary-technologist-rvt-casual-relief-2/",
+      "source_id": "winnipeghumane",
+      "title": "Registered Veterinary Technologist (RVT) | Casual Relief",
+      "company": "Winnipeg Humane Society",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Rate: $22.23 – $29.85/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://winnipeghumanesociety.ca/career/registered-veterinary-technologist-rvt-casual-relief-2/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:46+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://perimeterinstitute.ca/jobs/ray-laflamme-early-career-chair-quantum-computing-and-quantum-information",
+      "source_id": "perimeter",
+      "title": "The Ray Laflamme Early Career Chair in Quantum Computing and Quantum Information",
+      "company": "Perimeter Institute",
+      "location": "Waterloo, ON",
+      "employment_status": "Faculty",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://perimeterinstitute.ca/jobs/ray-laflamme-early-career-chair-quantum-computing-and-quantum-information",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://perimeterinstitute.ca/jobs/tenure-track-faculty-appointment-elementary-particle-theory",
+      "source_id": "perimeter",
+      "title": "Tenure Track Faculty Appointment in Elementary Particle Theory",
+      "company": "Perimeter Institute",
+      "location": "Waterloo, ON",
+      "employment_status": "Faculty",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://perimeterinstitute.ca/jobs/tenure-track-faculty-appointment-elementary-particle-theory",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:44+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://perimeterinstitute.ca/jobs/tenure-track-faculty-appointment-intersection-artificial-intelligence-and-theoretical-physics",
+      "source_id": "perimeter",
+      "title": "Tenure Track Faculty Appointment at the Intersection of Artificial Intelligence and Theoretical Physics",
+      "company": "Perimeter Institute",
+      "location": "Waterloo, ON",
+      "employment_status": "Faculty",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://perimeterinstitute.ca/jobs/tenure-track-faculty-appointment-intersection-artificial-intelligence-and-theoretical-physics",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://perimeterinstitute.ca/jobs/perimeter-postdoctoral-program",
+      "source_id": "perimeter",
+      "title": "Perimeter Postdoctoral Program",
+      "company": "Perimeter Institute",
+      "location": "Waterloo, ON",
+      "employment_status": "Postdoctoral Researchers",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://perimeterinstitute.ca/jobs/perimeter-postdoctoral-program",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:44+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://perimeterinstitute.ca/jobs/visiting-researchers-program",
+      "source_id": "perimeter",
+      "title": "Visiting Researchers Program",
+      "company": "Perimeter Institute",
+      "location": "Waterloo, ON",
+      "employment_status": "Other Research Positions",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://perimeterinstitute.ca/jobs/visiting-researchers-program",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:44+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://perimeterinstitute.ca/jobs/technology-specialist-ii-service-delivery-1-year-contract-opportunity",
+      "source_id": "perimeter",
+      "title": "Technology Specialist II, Service Delivery-1 Year Contract Opportunity",
+      "company": "Perimeter Institute",
+      "location": "Waterloo, ON",
+      "employment_status": "Administrative",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://perimeterinstitute.ca/jobs/technology-specialist-ii-service-delivery-1-year-contract-opportunity",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:44+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://unisonalberta.com/careers/program-assistant-connected-at-home/",
+      "source_id": "unisonalberta",
+      "title": "Program Assistant, Connected at Home",
+      "company": "Unison Alberta",
+      "location": "Calgary, Kerby Centre",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$35,267 – 37,123 per year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://unisonalberta.com/careers/program-assistant-connected-at-home/",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:37+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/housing-front-desk-worker-1",
+      "source_id": "askwellness",
+      "title": "Housing Front Desk Worker",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$24.34 to $27.88 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/housing-front-desk-worker-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/enhanced-care-nursing-coordinator-rn",
+      "source_id": "askwellness",
+      "title": "Enhanced Care Nursing Coordinator RN",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$47.26 to $57.84 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/enhanced-care-nursing-coordinator-rn",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/tenant-support-worker-34",
+      "source_id": "askwellness",
+      "title": "Tenant Support Worker - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Penticton, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$26.49 to $30.36 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/tenant-support-worker-34",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/life-skills-worker-5",
+      "source_id": "askwellness",
+      "title": "Life Skills Worker - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$26.49 to $30.36 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/life-skills-worker-5",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/care-aide-11",
+      "source_id": "askwellness",
+      "title": "Care Aide - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$29.22 to $33.54 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/care-aide-11",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/tenant-support-worker-casual-5",
+      "source_id": "askwellness",
+      "title": "Tenant Support Worker - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$26.49 to $30.36 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/tenant-support-worker-casual-5",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/licensed-practical-nurse-lpn-tioat-4",
+      "source_id": "askwellness",
+      "title": "Licensed Practical Nurse - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$34.84 to $43.87 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/licensed-practical-nurse-lpn-tioat-4",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/tenant-support-worker-36",
+      "source_id": "askwellness",
+      "title": "Shelter Support Worker - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$29.60 to $32.11 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/tenant-support-worker-36",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/recovery-support-worker-1",
+      "source_id": "askwellness",
+      "title": "Recovery Support Worker - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$29.22 to $33.54 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/recovery-support-worker-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/tenant-support-worker-casual-3",
+      "source_id": "askwellness",
+      "title": "Tenant Support Worker - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Merritt, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$26.49 to $30.36 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/tenant-support-worker-casual-3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/general-cook-3",
+      "source_id": "askwellness",
+      "title": "Cook - Casual",
+      "company": "ASK Wellness Society",
+      "location": "Kamloops, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$25.91 to $29.75 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/general-cook-3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/people-and-culture-administrator",
+      "source_id": "beaconcs",
+      "title": "People and Culture Administrator",
+      "company": "Beacon Community Services",
+      "location": "Victoria, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$55,000 to $62,000 per year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://easyapply.co/job/people-and-culture-administrator",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/childcare-worker-otter-be-fun-3",
+      "source_id": "beaconcs",
+      "title": "Childcare Worker - Otter Be Fun",
+      "company": "Beacon Community Services",
+      "location": "Brentwood Bay, BC",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$22.49 to $23.86 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Applications will be accepted until the position is filled.",
+      "posting_url": "https://easyapply.co/job/childcare-worker-otter-be-fun-3",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/early-childhood-educator-infant-toddler-16",
+      "source_id": "beaconcs",
+      "title": "Early Childhood Educator, 3-5 Group Care",
+      "company": "Beacon Community Services",
+      "location": "Saanichton, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$24.21 to $26.36 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Applications will be accepted until the position is filled",
+      "posting_url": "https://easyapply.co/job/early-childhood-educator-infant-toddler-16",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://easyapply.co/job/housing-support-team-lead-5",
+      "source_id": "beaconcs",
+      "title": "Housing Support Team Lead",
+      "company": "Beacon Community Services",
+      "location": "Victoria, BC",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$33.23 to $35.26 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Applications will be accepted until the position is filled U",
+      "posting_url": "https://easyapply.co/job/housing-support-team-lead-5",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:34+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://feednovascotia.bamboohr.com/careers/17",
+      "source_id": "feednovascotia",
+      "title": "Warehouse Coordinator",
+      "company": "Feed Nova Scotia",
+      "location": "Dartmouth, Nova Scotia",
+      "employment_status": "Full-Time",
+      "listing_section": "Warehouse and Logistics",
+      "salary_text": "Starting Salary $60,058.82",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://feednovascotia.bamboohr.com/careers/17",
+      "application_email": null,
+      "first_seen": "2026-12-22T08:37:32+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/indwell/CANDIDATEPORTAL/jobs/9241",
@@ -299604,6 +301847,374 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201292810076_88&lang=fr_CA",
+      "title": "Gerant.e adjoint.e de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201292810452_90&lang=fr_CA",
+      "title": "Assistant.e gerant.e de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201292810452_31&lang=fr_CA",
+      "title": "Conseiller.e en sante et securite de travail",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201292806515_22&lang=fr_CA",
+      "title": "Conseiller en évaluation et mesure d'impact",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201289613037_251&lang=fr_CA",
+      "title": "Caissier.e",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201289613037_193&lang=fr_CA",
+      "title": "Manutentionnaire - Prepose.e aux donateurs",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201289613037_67&lang=fr_CA",
+      "title": "Étiqueteur.se",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201289613037_134&lang=fr_CA",
+      "title": "Commis à la production",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201289612782_30&lang=fr_CA",
+      "title": "Commis plancher & cabine",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286519384_9&lang=fr_CA",
+      "title": "Assistant.e gerant.e de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286519384_274&lang=fr_CA",
+      "title": "Assistant.e gerant.e de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286518815_216&lang=fr_CA",
+      "title": "Gerant.e de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286519726_243&lang=fr_CA",
+      "title": "Porteur.se de cle - 3ème clé",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286522438_215&lang=fr_CA",
+      "title": "Manutentionnaire",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286519726_178&lang=fr_CA",
+      "title": "Gerant.e adjoint.e",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286518815_144&lang=fr_CA",
+      "title": "Assistant.e gerant.e de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286519384_182&lang=fr_CA",
+      "title": "Assistant.e gerant.e en magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286522438_103&lang=fr_CA",
+      "title": "Coordonnateur.rice de plancher en librairie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286519726_105&lang=fr_CA",
+      "title": "Conseiller.e en emploi",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201286518815_55&lang=fr_CA",
+      "title": "Conseiller.e en emploi",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201283658548_65&lang=fr_CA",
+      "title": "Fripe - Trieur.se",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201283658231_196&lang=fr_CA",
+      "title": "Coordonnateur.trice relations partenaires",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201283658548_183&lang=fr_CA",
+      "title": "Conseiller.e construction renovation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201283658231_79&lang=fr_CA",
+      "title": "Technicien.ne en maintenance des batiments",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201283658930_45&lang=fr_CA",
+      "title": "Administrateur.trice des avantages sociaux",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201283658575_41&lang=fr_CA",
+      "title": "Ebeniste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201281150458_110&lang=fr_CA",
+      "title": "Intervenant.e socioprofessionnel.le (ÉTUDIANT(E))",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201281168670_216&lang=fr_CA",
+      "title": "Intervenant.e socioprofessionnel.le",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201281151717_139&lang=fr_CA",
+      "title": "Commis de production en vente au détail",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201281151717_82&lang=fr_CA",
+      "title": "Commis à la production - étiquetage",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201281168670_96&lang=fr_CA",
+      "title": "Commis au tri des dons",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201250418018_1&lang=fr_CA",
+      "title": "Camionneur.se demenageur.se classe 3",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201278532618_133&lang=fr_CA",
+      "title": "Chef.fe caissier.e",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201278532618_37&lang=fr_CA",
+      "title": "Commis à la production",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201278533136_24&lang=fr_CA",
+      "title": "Commis à la production",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201275759973_185&lang=fr_CA",
+      "title": "Assistant.e gerant.e magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201272370552_54&lang=fr_CA",
+      "title": "Gestionnaire de magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201253333590_1&lang=fr_CA",
+      "title": "Trieur.se - projet d'expansion",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201274308712_52&lang=fr_CA",
+      "title": "Porteur ou porteuse de clé - 3e clé",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201272312216_81&lang=fr_CA",
+      "title": "Analyste, planification et analyse financiere",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201263674523_1&lang=fr_CA",
+      "title": "Coordonnateur.rice juridique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201253316510_1&lang=fr_CA",
+      "title": "trieur.euse marchandise des partenaires",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201261131397_1&lang=fr_CA",
+      "title": "Prepose.e a l'entretien menager - magasin",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201258903736_1&lang=fr_CA",
+      "title": "Partenaire d'affaires Ressources Humaines",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201253325866_1&lang=fr_CA",
+      "title": "Etiqueteur.rice de projet d'expansion",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&jobId=9201252899948_1&lang=fr_CA",
+      "title": "Camionneur demenageur classe 1",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://mitacs.bamboohr.com/careers/1839",
       "title": "Delivery Manager",
       "reasons": [
@@ -299828,6 +302439,54 @@
       "closing_status": "expired"
     },
     {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Product-Safety-Certifier---Wire---Cable_R005144",
+      "title": "Product Safety Certifier - Wire & Cable",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Edmonton/Regional-Technical-Lead---Heat-Trace-Hazloc_R005133",
+      "title": "Regional Technical Lead - Heat Trace/Hazloc",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Hawarden/Regional-Technical-Lead_R005081",
+      "title": "Regional Technical Lead",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Tech-I_R005042",
+      "title": "Laboratory Tech I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Commercial-Manager--Field-Approvals-Directeur-commercial--Homologations-sur-le-terrain_R005078",
+      "title": "Commercial Manager, Field Approvals/Directeur commercial, Homologations sur le terrain",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://csagroup.wd3.myworkdayjobs.com/csagroup/job/Toronto/Laboratory-Technician---Water-Quality-Exposure---Inorganics-Lab_R005037",
+      "title": "Laboratory Technician - Water Quality Exposure / Inorganics Lab",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://easyapply.co/job/relief-kitchen-helper",
       "title": "KITCHEN HELPER",
       "reasons": [
@@ -300026,6 +302685,142 @@
         "closed: closing date 2026-11-09 has passed"
       ],
       "closing_status": "expired"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201143666603_1&lang=en_CA",
+      "title": "Indigenous Child & Family Wellness Worker",
+      "reasons": [
+        "closed: closing date 2026-11-03 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201120531847_1&lang=en_CA",
+      "title": "Housing Services Support Worker",
+      "reasons": [
+        "closed: closing date 2026-09-10 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201151758876_38&lang=en_CA",
+      "title": "Supervisor, Bekaadendang Program",
+      "reasons": [
+        "closed: closing date 2026-11-19 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&jobId=9201151741572_37&lang=en_CA",
+      "title": "Enikwenimaaged",
+      "reasons": [
+        "closed: closing date 2026-11-18 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://easyapply.co/job/senior-manager-finance",
+      "title": "Senior Manager, Finance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://easyapply.co/job/custodian-432",
+      "title": "Custodian",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://easyapply.co/job/health-care-assistant-parry-morning-shift-1",
+      "title": "Health Care Assistant - Parry - Evening Shift",
+      "reasons": [
+        "closed: closing date 2026-10-16 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://easyapply.co/job/property-services-administrative-coordinator",
+      "title": "Property Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://easyapply.co/job/recovery-support-worker-2",
+      "title": "Recovery Support Worker",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://easyapply.co/job/maintenance-technician-2274",
+      "title": "Maintenance Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://easyapply.co/job/cleaner-casual-3",
+      "title": "Cleaner - Casual",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://easyapply.co/job/cook-3149",
+      "title": "Cook- Casual",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/reception-office-administration-dartmouth-spca-shelter/",
+      "title": "Reception & Office Administration – Dartmouth SPCA Shelter",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/thrift-store-coordinator-cape-breton-spca-thrift/",
+      "title": "Thrift Store Coordinator – Cape Breton SPCA Thrift",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/thrift-store-soft-goods-lead-sackville-spca-thrift/",
+      "title": "Thrift Store Soft Goods Lead – Lower Sackville",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/thrift-store-hard-goods-lead-sackville-spca-thrift/",
+      "title": "Thrift Store Hard Goods Lead – Lower Sackville",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.novascotiaspca.ca/careers/spca-thrift-store-coordinator-lower-sackville/",
+      "title": "SPCA Thrift Store Coordinator – Lower Sackville",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
     }
   ]
 }
