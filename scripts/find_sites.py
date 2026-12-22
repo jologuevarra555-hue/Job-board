@@ -20,6 +20,7 @@ import html as htmllib
 import json
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -247,12 +248,16 @@ def dump_pages(listfile: Path):
     import base64
     import gzip
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
-    done = set()
+    done, seen_hosts = set(), set()
     while queue:
         url, _, pattern = (x.strip() for x in queue.pop(0).partition(" => "))
         if url in done:
             continue
         done.add(url)
+        host = urlsplit(url).hostname
+        if host in seen_hosts:
+            time.sleep(5)                 # several pages of one site: at the pace its robots.txt may ask for (Job Bank: 5 s)
+        seen_hosts.add(host)
         try:
             if not robots_allows(url):
                 print(f"DUMP-SKIP {url} robots.txt does not allow it", file=sys.stderr)

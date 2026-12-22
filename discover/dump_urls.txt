@@ -1,2 +1,35 @@
 # Sample pages for building readers (scripts/find_sites.py, only = dump). "<address> => <pattern>" also reads two matching links.
-https://int.brantford.ca/API/HR/JobPostings/postings_govstack.json
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Kelowna&fprov=BC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Coquitlam&fprov=BC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Chilliwack&fprov=BC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Kamloops&fprov=BC => /jobsearch/jobposting/\d+
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Maple+Ridge&fprov=BC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Whitehorse&fprov=YT
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=University+of+Regina&fprov=SK
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=University+of+Lethbridge&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=ATB+Financial&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Suncor
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Suncor+Energy
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Sun+Life
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Ville+de+Laval&fprov=QC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Toronto+Police+Service&fprov=ON
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=University+of+Alberta&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=University+of+Calgary&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Canadian+National+Railway
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=CN
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Alberta+Blue+Cross&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Ville+de+Longueuil&fprov=QC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Kingston&fprov=ON
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+St.+Albert&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Town+of+Okotoks&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=University+of+Manitoba&fprov=MB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=York+Region&fprov=ON
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Regional+Municipality+of+York&fprov=ON
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Town+of+Newmarket&fprov=ON
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=University+of+Victoria&fprov=BC
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Mount+Royal+University&fprov=AB
+https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=City+of+Barrie&fprov=ON
+https://www.civicjobs.ca/jobs => /jobs/|/job/
+https://www.abmunis.ca/careers => job
+https://rmalberta.com/about/job-board/ => job
+https://universityaffairs.ca/search-jobs/ => job_id=\d+
