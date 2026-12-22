@@ -14867,14 +14867,15 @@
       "url": "https://penticton.scouterecruit.net/",
       "official_domain": "penticton.ca",
       "found_on": "https://www.penticton.ca/city-hall/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "home": "Penticton BC",
       "default_location": "Penticton, BC",
       "refresh_hours": 168,
       "also_official": [
-        "penticton.scouterecruit.net"
+        "penticton.scouterecruit.net",
+        "cityofpenticton.scouterecruit.net"
       ],
-      "also_official_note": "penticton.ca's Career Opportunities page shows penticton.scouterecruit.net, checked 2026-12-22."
+      "also_official_note": "penticton.ca's Career Opportunities page shows the city's job list on penticton.scouterecruit.net, whose jobs open on cityofpenticton.scouterecruit.net, checked 2026-12-22."
     },
     {
       "id": "princegeorge",
