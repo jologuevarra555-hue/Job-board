@@ -70,6 +70,16 @@ class CanadaOnly(unittest.TestCase):
         self.pages = dict(PAGES)
         self.assertEqual(len(self.run_once().postings), 1)            # tried again on the next run
 
+    def test_a_feed_names_the_country_itself(self):               # Kinross, Colgate: no job page is opened
+        item = lambda n, title, place: (f"<item><title>{title} ({place})</title><link>{SITE}/job/x/60000000{n}/</link><g:id>{n}</g:id>"
+                                        f"<description>What you will do</description><g:location>{place}</g:location></item>")
+        feed = "<rss><channel>" + item(1, "Engineer", "Toronto, ON, CA, M5H 0A9") + item(2, "Mechanic", "Republic, WA, US") \
+            + item(3, "Intern", "Amsterdam, NH, NL") + item(4, "Geologist", "CL") + item(5, "Clerk", "San Jose, CA, US, 95110") \
+            + "</channel></rss>"
+        got = lambda url, **kw: Fetched(url, url, 200, "text/xml", feed.encode(), "sha", "2026-12-22T04:00:00+00:00")
+        r = sf_rmk.fetch_source(self.src, self.tmp, fetch_fn=got, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual([(p["title"], p["structured"]["location"]) for p in r.postings], [("Engineer", "Toronto, ON, CA, M5H 0A9")])
+
     def test_places(self):
         self.assertEqual(sf_rmk.canadian_places("Trail, BC, Canada"), "Trail, BC")
         self.assertEqual(sf_rmk.canadian_places("Reno, NV, USA, 89501 | Delta, BC, CAN, V4G 1B6"), "Delta, BC")
