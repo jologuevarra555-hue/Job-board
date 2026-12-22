@@ -197,6 +197,15 @@ class Bombardier(unittest.TestCase):
             found = sf_rmk._bare_place(f"Job Description\nPlanner\n{line}\nRequisition ID:\n32701")
             self.assertEqual((found, sf_rmk.canadian_places(found)), (line, place))
 
+    def test_a_page_without_a_place_whose_address_ends_in_the_province(self):      # Graham
+        at = lambda path, title: sf_rmk._region_in_address(SITE + "/Graham/job/" + path, title)      # noqa: E731
+        self.assertEqual(at("Saskatoon-HSE-Administrator-Industrial-SK/1451945500/", "HSE Administrator - Industrial"), "Saskatoon, SK, CAN")
+        self.assertEqual(at("Fort-McMurray-Planner-%26-Scheduler-AB/1/", "Planner & Scheduler"), "Fort McMurray, AB, CAN")
+        self.assertEqual(at("Regina-Labourer-SK/1/", "Another title"), "SK, CAN")
+        self.assertEqual(sf_rmk.canadian_places(at("Lima-HSE-Coordinator-US-Industrial-OH/1/", "HSE Coordinator- US Industrial")), "")
+        for unknown in ("Lima-Peru-Engineer/1/", "Perth-Engineer-ZZ/1/", "Saskatoon-Analyst-SK-S7K-5R6/1/"):
+            self.assertIsNone(at(unknown, "Engineer"))
+
     def test_a_sentence_is_never_taken_for_a_place(self):
         self.assertIsNone(sf_rmk._bare_place("Requisition ID:\n5\nWe work in Dorval, Montreal and the USA, so join us\nHello, dear YOU all"))
 
