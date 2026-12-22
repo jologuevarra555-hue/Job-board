@@ -63,7 +63,7 @@ class SavingAndMerging(unittest.TestCase):
                     "GIT_CONFIG_NOSYSTEM": "1", "AUTO_MERGE_COPY": ""}
         self.run_in(self.dir, "git", "init", "-q", "--bare", "-b", "main", "hub")
         self.owner = self.clone("owner")
-        for name in ("auto-merge.sh", "safe-push.sh", "check_overlap.py", "review_check.py"):
+        for name in ("auto-merge.sh", "safe-push.sh", "check_overlap.py", "review_check.py", "run_tests.py"):
             (self.owner / "scripts").mkdir(exist_ok=True)
             shutil.copy(ROOT / "scripts" / name, self.owner / "scripts")
         for path, body in (("pipeline/__init__.py", ""), ("notes.md", "one\n"), ("sources.json", text(A, B)),
@@ -140,6 +140,56 @@ class SavingAndMerging(unittest.TestCase):
         self.push("one", "two")
         self.assertIn("'notes.md'", self.robot())
         self.assertEqual(self.waiting(), ["two"])
+
+    def save_again(self, name, rows, new_name, **files):
+        """The same chat goes on working on top of its waiting save, and saves again."""
+        chat = self.dir / name
+        (chat / "sources.json").write_text(text(*rows), encoding="utf-8")
+        for path, body in files.items():
+            (chat / path.replace("_", ".")).write_text(body)
+        self.run_in(chat, "git", "commit", "-qam", f"wip: {new_name}")
+        self.run_in(chat, "git", "push", "-q", "origin", f"HEAD:refs/heads/chat/{new_name}")
+
+    def test_an_older_copy_goes_in_with_the_newer_one(self):
+        self.branch("one", (A, B, X), notes_md="first\n")
+        self.push("one")
+        self.save_again("one", (A, B, X, Y), "one-b", notes_md="second\n")
+        self.save_again("one", (A, B_ON, X, Y), "one-c", notes_md="third\n")
+        said = self.robot()
+        self.assertEqual(self.waiting(), [], said)
+        self.assertIn("chat/one: everything in it is also in chat/one-c", said)
+        self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(), ["Build 2: one-c", "Build 1: start"])
+        self.assertEqual(self.hub("show", "main:notes.md"), "third")
+        # safe-push.sh of the chat that saved first finds its own name, so it reports the save as merged
+        body = self.hub("log", "-1", "--format=%b", "main").splitlines()
+        self.assertEqual(sorted(body), ["From chat/one", "From chat/one-b", "From chat/one-c"])
+
+    def test_an_older_copy_waits_while_the_newer_one_is_held(self):
+        self.branch("one", (A, B, X))
+        self.push("one")
+        self.save_again("one", (A, B, X, Y), "one-b")
+        chat = self.dir / "one"
+        (chat / "tests/test_ok.py").write_text("import unittest\n\n\nclass T(unittest.TestCase):\n    def test_ok(self):\n"
+                                               "        self.fail('broken')\n")
+        self.run_in(chat, "git", "commit", "-qam", "wip: breaks a test")
+        self.run_in(chat, "git", "push", "-q", "origin", "HEAD:refs/heads/chat/one-b")
+        said = self.robot()
+        self.assertIn("test_ok (test_ok.T.test_ok)", said)
+        self.assertIn("NOT MERGED: chat/one-b\n", said)
+        self.assertEqual(self.waiting(), ["one", "one-b"])
+        self.assertEqual(self.hub("log", "--format=%s", "main"), "Build 1: start")
+        self.hub("update-ref", "-d", "refs/heads/chat/one-b")                                      # the owner rejects it
+        said = self.robot()
+        self.assertEqual(self.waiting(), [], said)
+        self.assertEqual(self.hub("log", "-1", "--format=%s", "main"), "Build 2: one")
+
+    def test_the_same_save_under_two_names_goes_in_once(self):
+        self.branch("one", (A, B, X))
+        self.push("one")
+        self.run_in(self.dir / "one", "git", "push", "-q", "origin", "HEAD:refs/heads/chat/two")
+        said = self.robot()
+        self.assertEqual(self.waiting(), [], said)
+        self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(), ["Build 2: one", "Build 1: start"])
 
     def test_out_of_time_leaves_the_rest_waiting(self):
         self.branch("one", (A, B, X))
