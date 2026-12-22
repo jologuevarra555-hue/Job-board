@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:09:05+00:00",
+  "generated_at": "2026-12-22T22:26:40+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 54430,
-    "matches": 35107,
-    "excluded": 19323
+    "normalized": 54398,
+    "matches": 35091,
+    "excluded": 19307
   },
   "matches": [
     {
@@ -167434,29 +167434,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.lever.co/riocan/71806c0c-cef1-4965-b2a9-7690c71204eb",
-      "source_id": "riocan",
-      "title": "Join Our Team at RioCan",
-      "company": "RioCan",
-      "location": "Various locations",
-      "employment_status": "Various",
-      "listing_section": "*RioCan General Application*",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.lever.co/riocan/71806c0c-cef1-4965-b2a9-7690c71204eb",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:35:00+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://jobs.lever.co/riocan/c1abf729-0b46-407f-ac89-3a541ebedf90",
       "source_id": "riocan",
       "title": "Manager, Workforce Optimization",
@@ -205866,30 +205843,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/superiorplus/SPCAREERS/jobs/36373",
-      "source_id": "superiorpropane",
-      "title": "Register Now: Talent Community",
-      "company": "Superior Propane",
-      "location": "Milton, ON; Cambridge, ON; Waterloo, ON; Kitchener, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.dayforcehcm.com/en-US/superiorplus/SPCAREERS/jobs/36373",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:13+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://fa-eomj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/4005",
       "source_id": "firstwestcu",
       "title": "Financial Advisor (Town Centre Branch)",
@@ -210586,201 +210539,6 @@
       ],
       "match_scope": "sections",
       "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-ExtractionTailings-Area-Engineer-Kearl-AB-T6B-2T4/1460513400/",
-      "source_id": "exxonmobil",
-      "title": "Extraction/Tailings Area Engineer - Kearl",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-ExtractionTailings-Area-Engineer-Kearl-AB-T6B-2T4/1460513400/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Environmental-&-Regulatory-Advisor-Midstream-%28E&R-Advisor%29-AB-T6B-2T4/1459329700/",
-      "source_id": "exxonmobil",
-      "title": "Environmental & Regulatory Advisor Midstream (E&R Advisor)",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Environmental-&-Regulatory-Advisor-Midstream-%28E&R-Advisor%29-AB-T6B-2T4/1459329700/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Principal-Mine-Tailings-and-Closure-AB-T6B-2T4/1421144000/",
-      "source_id": "exxonmobil",
-      "title": "Principal - Mine Tailings and Closure",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Principal-Mine-Tailings-and-Closure-AB-T6B-2T4/1421144000/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "research",
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Business-Planning-and-Performance-Advisor-AB-T6B-2T4/1415444500/",
-      "source_id": "exxonmobil",
-      "title": "Business Planning and Performance Advisor",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Business-Planning-and-Performance-Advisor-AB-T6B-2T4/1415444500/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Senior-External-Reporting-Advisor-AB-T6B-2T4/1415445500/",
-      "source_id": "exxonmobil",
-      "title": "Senior External Reporting Advisor",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Senior-External-Reporting-Advisor-AB-T6B-2T4/1415445500/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "research"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Calgary-Human-Resources-Labour-Advisor-Edmonton-AB-T2C-5N1/1448163700/",
-      "source_id": "exxonmobil",
-      "title": "Human Resources Labour Advisor - Edmonton",
-      "company": "ExxonMobil Canada",
-      "location": "Calgary, AB, CA, T2C 5N1",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Calgary-Human-Resources-Labour-Advisor-Edmonton-AB-T2C-5N1/1448163700/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Planning-&-Stewardship-Advisor-AB-T6B-2T4/1415445100/",
-      "source_id": "exxonmobil",
-      "title": "Planning & Stewardship Advisor",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Planning-&-Stewardship-Advisor-AB-T6B-2T4/1415445100/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Remediation-Portfolio-Manager-AB-T6B-2T4/1453540400/",
-      "source_id": "exxonmobil",
-      "title": "Remediation Portfolio Manager",
-      "company": "ExxonMobil Canada",
-      "location": "Edmonton, AB, CA, T6B 2T4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Remediation-Portfolio-Manager-AB-T6B-2T4/1453540400/",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:29:57+00:00",
-      "matched_terms": [
-        "research",
-        "investigation",
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
         "closing_date_unknown"
       ]
     },
@@ -357987,29 +357745,6 @@
       ]
     },
     {
-      "job_key": "https://www.westfraser.com/jobs/high-prairie-general-application",
-      "source_id": "westfraser",
-      "title": "High Prairie - General Application",
-      "company": "West Fraser",
-      "location": "High Prairie, AB",
-      "employment_status": "Full-Time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://www.westfraser.com/jobs/high-prairie-general-application",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:52:32+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://rockyview.simplication.com/Applicant/jobposting/jobdetails.aspx?JOB_POSTING_ID=e416bd01-16af-42f6-a148-b299a4ac09d3&locale=en",
       "source_id": "rockyviewschools",
       "title": "Temporary Part-Time Middle School Physical Education Teacher - Muriel Clayton Middle School",
@@ -392191,30 +391926,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Toronto-ON/Senior-Data-Engineer_REQ541419",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:41:12+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Chicago-IL/JLL-s-Talent-Network_REQ445692",
-      "source_id": "jll",
-      "title": "JLL's Talent Network",
-      "company": "JLL Canada",
-      "location": "13 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Chicago-IL/JLL-s-Talent-Network_REQ445692",
       "application_email": null,
       "first_seen": "2026-12-22T19:41:12+00:00",
       "matched_terms": [],
@@ -713628,30 +713339,6 @@
       ]
     },
     {
-      "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Toronto-Ontario/Future-Opportunities_JR00106798",
-      "source_id": "sunlife",
-      "title": "Future Opportunities",
-      "company": "Sun Life",
-      "location": "7 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Toronto-Ontario/Future-Opportunities_JR00106798",
-      "application_email": null,
-      "first_seen": "2026-12-22T03:36:53+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Toronto-Ontario/Director--Internal-Audit_JR00130557",
       "source_id": "sunlife",
       "title": "Director, Internal Audit",
@@ -714361,30 +714048,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Calgary-Alberta/Advisor-Trainee--Advisor-Development-Program_JR00122372",
-      "application_email": null,
-      "first_seen": "2026-12-22T03:36:53+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Montreal-Quebec/Future-Opportunities_JR00106806",
-      "source_id": "sunlife",
-      "title": "Future Opportunities",
-      "company": "Sun Life",
-      "location": "3 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/job/Montreal-Quebec/Future-Opportunities_JR00106806",
       "application_email": null,
       "first_seen": "2026-12-22T03:36:53+00:00",
       "matched_terms": [],
@@ -800451,31 +800114,6 @@
       ]
     },
     {
-      "job_key": "https://careers.deloitte.ca/job/Toronto%2C-ON-Student-talent-community-future-opportunities-ON-M5H-0A9/1198038900/",
-      "source_id": "deloitte",
-      "title": "Student talent community: future opportunities",
-      "company": "Deloitte Canada",
-      "location": "Toronto, ON, CA, M5H 0A9",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://careers.deloitte.ca/job/Toronto%2C-ON-Student-talent-community-future-opportunities-ON-M5H-0A9/1198038900/",
-      "application_email": null,
-      "first_seen": "2026-12-16T01:50:25+00:00",
-      "matched_terms": [
-        "research",
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://careers.deloitte.ca/job/Edmonton%2C-AB-Senior-Manager%2C-Business-Tax-Edmonton-AB-T5J-4E4/1332368200/",
       "source_id": "deloitte",
       "title": "Senior Manager, Business Tax - Edmonton",
@@ -803117,33 +802755,6 @@
       "application_email": null,
       "first_seen": "2026-12-16T01:50:25+00:00",
       "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://careers.deloitte.ca/job/Vancouver%2C-BC-Indigenous-%28First-Nations%2C-Metis-&-Inuit%29-talent-community-future-opportunities-BC-V7X-1P4/1459024400/",
-      "source_id": "deloitte",
-      "title": "Indigenous (First Nations, Metis & Inuit) talent community: future opportunities",
-      "company": "Deloitte Canada",
-      "location": "Vancouver, BC, CA, V7X 1P4",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://careers.deloitte.ca/job/Vancouver%2C-BC-Indigenous-%28First-Nations%2C-Metis-&-Inuit%29-talent-community-future-opportunities-BC-V7X-1P4/1459024400/",
-      "application_email": null,
-      "first_seen": "2026-12-16T01:50:25+00:00",
-      "matched_terms": [
-        "analyst",
-        "research",
-        "crime",
         "community"
       ],
       "match_scope": "full_text",
@@ -891565,120 +891176,8 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Cold-Lake-Operations-Advisor-AB-T0A-2E0/1460056200/",
-      "title": "Operations Advisor",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Cold-Lake-Plant-Operator-%28Cold-Lake%2C-AB%29-AB-T0A-2E0/1459694300/",
-      "title": "Plant Operator (Cold Lake, AB)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Kearl-Lake-Engineering-Students-Kearl-AB-T6B-3P9/1459570500/",
-      "title": "Engineering Students - Kearl",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.exxonmobil.com/ExxonMobil/job/Electrical-Maintenance-Technician-%28HebronHibernia%29/1458485700/",
       "title": "Electrical Maintenance Technician (Hebron/Hibernia)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Sarnia-Industrial-Control-Systems-Engineer-ON-N7T-7M5/1450633000/",
-      "title": "Industrial Control Systems Engineer",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Cold-Lake-Field-Operator-%284-Month-Student-Trainee%29-AB-T0A-2E0/1457918000/",
-      "title": "Field Operator (4-Month Student Trainee)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Opportunity-Management-Advisor-Mine-Water-AB-T6B-2T4/1456416600/",
-      "title": "Opportunity Management Advisor - Mine Water",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Opportunity-Management-Advisor-Tailings-AB-T6B-2T4/1456433500/",
-      "title": "Opportunity Management Advisor - Tailings",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Senior-Internal-Auditor-AB-T6B-2T4/1414111000/",
-      "title": "Senior Internal Auditor",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Cold-Lake-Plant-Operator-Student-%28Cold-Lake%2C-AB%29-AB-T0A-2E0/1456124900/",
-      "title": "Plant Operator - Student (Cold Lake, AB)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Cold-Lake-InstrumentationElectricianMillwright-Technician-4-Month-Trainee-%28Cold-Lake%2C-AB%29-AB-T0A-2E0/1456007300/",
-      "title": "Instrumentation/Electrician/Millwright Technician - 4-Month Trainee (Cold Lake, AB)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Cold-Lake-Indigenous-Internship-Program-Temporary-%28Cold-Lake%2C-AB%29-AB-T0A-2E0/1455248800/",
-      "title": "Indigenous Internship Program - Temporary (Cold Lake, AB)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Sarnia-Electrical-Power-Distribution-Engineer-ON-N7T-7M5/1454786300/",
-      "title": "Electrical Power Distribution Engineer",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Midstream-Business-Development-Advisor-Refined-Products-AB-T6B-2T4/1426950900/",
-      "title": "Midstream Business Development Advisor - Refined Products",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.exxonmobil.com/Imperial/job/Edmonton-Mine-Plant-Machinery-Engineer-Experienced-Kearl-AB-T6B-2T4/1443661800/",
-      "title": "Mine Plant Machinery Engineer - Experienced - Kearl",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -899455,14 +898954,6 @@
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/mcelhanney/CANDIDATEPORTAL/jobs/9149",
       "title": "Geomatics Internship - May 2027",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/mcelhanney/CANDIDATEPORTAL/jobs/9118",
-      "title": "2027 Early Talent Expression of Interest Form - Internships & New Graduates",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -929722,198 +929213,6 @@
     {
       "job_key": "https://apply.workable.com/j/58799CAE19",
       "title": "Food Runner - JOEY Yorkdale",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/E4F7F6B341",
-      "title": "General Application Form - JOEY Barlow",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/57F03FDF68",
-      "title": "General Application Form - JOEY Bell Tower",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/4C299BE913",
-      "title": "General Application Form - JOEY Bentall One",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/EDB91D2D8A",
-      "title": "General Application Form - JOEY Burnaby",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/4B3886C7B1",
-      "title": "General Application Form - JOEY Burrard",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/A86F666A52",
-      "title": "General Application Form - JOEY Chinook",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/823568DE72",
-      "title": "General Application Form - JOEY Coquitlam",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/5F2F00D7F9",
-      "title": "General Application Form - JOEY Crowfoot",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/422B360A9E",
-      "title": "General Application Form - JOEY Don Mills",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/CAF0BFF77B",
-      "title": "General Application Form - JOEY Eaton Centre",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/C7735B7BFF",
-      "title": "General Application Form - JOEY Eau Claire",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/B5170DE963",
-      "title": "General Application Form - JOEY Kelowna",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/BE18009EF0",
-      "title": "General Application Form - JOEY Kenaston",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/99A2F8DC16",
-      "title": "General Application Form - JOEY King Street",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/5CF828FB56",
-      "title": "General Application Form - JOEY Lansdowne",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/44C8DE246E",
-      "title": "General Application Form - JOEY Markville",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/2646380001",
-      "title": "General Application Form - JOEY Mayfield",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/373C6FEFD6",
-      "title": "General Application Form - JOEY Polo Park",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/CABF001533",
-      "title": "General Application Form - JOEY Rideau",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/0B65A72E7D",
-      "title": "General Application Form - JOEY Sherway Gardens",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/4B12828E14",
-      "title": "General Application Form - JOEY Sherwood Park",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/EEB480B37C",
-      "title": "General Application Form - JOEY Shipyards",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/D48CA7C619",
-      "title": "General Application Form - JOEY South Common",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://apply.workable.com/j/A5CCC3BF2E",
-      "title": "General Application Form - JOEY Yorkdale",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -962759,14 +962058,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://fa-esfc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/17225",
-      "title": "General Application (Part-time)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://fa-esfc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/17202",
       "title": "File Maintenance Team Member",
       "reasons": [
@@ -985463,6 +984754,198 @@
     {
       "job_key": "https://rimq.qc.ca/offre/emplois/municipal/477118/ville-de-trois-rivieres/postes-de-soutien/mauricie/journalieres-ou-journaliers.html",
       "title": "Journalières ou journaliers",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496029/ville-de-saguenay/postes-techniques/saguenay-lac-saint-jean/pompiere-pompier.html",
+      "title": "Pompière & pompier",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496012/ville-de-saguenay/postes-techniques/saguenay-lac-saint-jean/technicien-ne-traitement-des-eaux.html",
+      "title": "Technicien(ne) traitement des eaux",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495798/ville-de-saguenay/postes-cadres/saguenay-lac-saint-jean/avocat-e-.html",
+      "title": "Avocat(e)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495605/ville-de-saguenay/postes-techniques/saguenay-lac-saint-jean/technicien-ne-en-genie.html",
+      "title": "Technicien(ne) en génie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495416/ville-de-saguenay/postes-techniques/saguenay-lac-saint-jean/technicien-ne-en-appareillage.html",
+      "title": "Technicien(ne) en appareillage",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495406/ville-de-saguenay/postes-cadres/saguenay-lac-saint-jean/directeur-trice-.html",
+      "title": "Directeur(trice)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495164/ville-de-saguenay/professionnels/saguenay-lac-saint-jean/conseiller-ere-en-architecture-technologique.html",
+      "title": "Conseiller(ère) en architecture technologique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/494971/ville-de-saguenay/postes-cadres/saguenay-lac-saint-jean/conseiller-ere-relations-avec-les-citoyen.html",
+      "title": "Conseiller(ère) relations avec les citoyen",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496460/ville-de-shawinigan/postes-techniques/mauricie/technicienne-ou-technicien-juridique-contentieux.html",
+      "title": "Technicienne ou technicien juridique - contentieux",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496453/ville-de-shawinigan/professionnels/mauricie/chauffeuses-ou-chauffeurs-de-vehicules-lourds-et-journalieres-ou-journaliers.html",
+      "title": "Chauffeuses ou chauffeurs de véhicules lourds et journalières ou journaliers",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496384/ville-de-shawinigan/postes-cadres/mauricie/cheffe-ou-chef-de-division-genie.html",
+      "title": "Cheffe ou chef de division - génie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496112/ville-de-shawinigan/postes-cadres/mauricie/superviseuse-ou-superviseur-immeubles.html",
+      "title": "Superviseuse ou superviseur - immeubles",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496086/ville-de-shawinigan/postes-techniques/mauricie/inspectrice-ou-inspecteur.html",
+      "title": "Inspectrice ou inspecteur",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496043/ville-de-shawinigan/professionnels/mauricie/aviseuse-ou-aviseur-technique-division-de-l-eau.html",
+      "title": "Aviseuse ou aviseur technique - division de l'eau",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496032/ville-de-shawinigan/professionnels/mauricie/analyste-programmeuse-ou-analyste-programmeur.html",
+      "title": "Analyste-programmeuse ou analyste-programmeur",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496629/ville-de-drummondville/postes-techniques/centre-du-quebec/technicien-ne-a-la-paie-et-aux-avantages-sociaux-remplacement-d-un-conge-de-maternite.html",
+      "title": "Technicien(ne) à la paie et aux avantages sociaux - Remplacement d'un congé de maternité",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496479/ville-de-drummondville/postes-techniques/centre-du-quebec/prepose-e-a-l-operation-du-traitement-des-eaux.html",
+      "title": "Préposé(e) à l’opération du traitement des eaux",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496478/ville-de-drummondville/postes-de-soutien/centre-du-quebec/prepose-e-aux-plateaux-sportifs-poste-contractuel.html",
+      "title": "Préposé(e) aux plateaux sportifs - Poste contractuel",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496465/ville-de-drummondville/postes-techniques/centre-du-quebec/operateur-ou-operatrice-usine-de-traitement-des-eaux-usees.html",
+      "title": "Opérateur ou opératrice – Usine de traitement des eaux usées",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496310/ville-de-drummondville/professionnels/centre-du-quebec/charge-e-de-projet-batiments.html",
+      "title": "Chargé(e) de projet Bâtiments",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496172/ville-de-drummondville/postes-de-soutien/centre-du-quebec/specialiste-en-experience-citoyen-mandat-a-duree-indeterminee.html",
+      "title": "Spécialiste en expérience citoyen - Mandat à durée indéterminée",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/495777/ville-de-drummondville/postes-cadres/centre-du-quebec/coordonnateur-trice-au-service-de-l-urbanisme.html",
+      "title": "Coordonnateur(trice) au Service de l'urbanisme",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/494931/ville-de-drummondville/postes-cadres/centre-du-quebec/chef-fe-de-division-projets-et-mobilite.html",
+      "title": "Chef(fe) de division - Projets et mobilité",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://rimq.qc.ca/offre/emplois/municipal/496597/ville-de-saint-jerome/postes-techniques/laurentides/technicien-ne-a-l-approvisionnement.html",
+      "title": "Technicien(ne) à l'approvisionnement",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
