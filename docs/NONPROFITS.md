@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 163 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31, listed below by trial). An empty list is normal for a
+- **Total: 276 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -55,9 +55,25 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   `pinpoint`), St.Amant (Breezy, read with `schema_jobs`; its homeshare postings are left out, because they look for a home for
   one particular adult), Old Brewery Mission (its French Dayforce list), Greenpeace Canada (its deadlines carry last year's
   number, so no deadline is shown), The 519, Canadian Women's Foundation (Collage).
+- **Switched on after the eighth trial, 68 more:**
+  - One PDF or Word file per job (reader `pdf_list`): Forests Canada, effect:hope, La Tablée des Chefs, Confederation Centre of the
+    Arts, MCAF, Qajuqturvik, Grandview Kids, John McGivney Centre, CMHA Ottawa, Na-Me-Res, ACSA, North York Harvest, Autism Ontario,
+    Arthritis Society, Special Olympics Canada, Terry Fox Foundation, Canadian Foodgrains Bank, Kidney Foundation, Klinic, ISANS,
+    YWCA Regina, Unlimited Potential, West Neighbourhood House, NiGiNan, Hospice Calgary, Providence, Civida, Miskanawah,
+    ANHBC, VGH + UBC Hospital Foundation, Vancouver Symphony, Arts Club, BWSS, Easter Seals BC, IRCOM, JCFS Winnipeg, BGC Durham,
+    Windsor-Essex CAS, Bruce Grey CFS, Parkdale Queen West CHC, TAIBU, Hamilton Child and Family Supports.
+  - All jobs in one long page (reader `one_page`, `heading_selector` splits a text at its headings): Central Toronto Youth Services,
+    Black Creek CHC, Atlohsa, Le Chaînon, Royal Winnipeg Ballet, Dog Guides. UNITI (PDF), Hollyburn (hiring system).
+  - Own pages: YMCA of Hamilton Burlington Brantford, Lu'ma, Centretown CHC, Children's Cottage. Hiring systems: Royal Alexandra
+    Hospital Foundation, GEF Seniors Housing, Saskatoon Open Door, Carefirst, Blue Door, Skills for Change, Miles Nadal JCC, Ndinawe,
+    Good Shepherd Hamilton, Cota, MPA Society, Calgary Dream Centre, EveryMind, Regina Open Door.
+- **Switched on after the ninth trial, 11 more:** Elizabeth Fry Society of Greater Vancouver, Eva's, Habitat for Humanity Edmonton,
+  Discovery House, Dr. Peter Centre, Huron-Perth CAS, Algoma CAS (PDF); Lynwood Charlton, Universities Canada, Montreal Museum of Fine
+  Arts, Pathstone (own pages).
+- **Left out on purpose:** SACLA (Lethbridge) and Spectrum Society (Vancouver): their postings describe the people who live in one home.
 - **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
   not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the
-  third list's entries that are being tried (2026-12-22), and L'Arche (its postings are read for private details first). CMHA York moved to UKG and stays off.
+  entries that are being tried (2026-12-22): 28 + 30 more with PDF postings, and 28 found on the third list's own careers pages. CMHA York moved to UKG and stays off.
 - **SCOPE Society is on**, without its respite postings (`skip_titles`): the one of 2026-10-29 describes the person who would stay
   in the worker's home. `skip_titles` now works for every reader that saves through `listed_jobs.py`.
 - **Third list, 447 names** (`discover/candidates_nonprofits3a.json`, `3b`), looked up 2026-12-22. New reader `one_page`: all jobs on
@@ -68,6 +84,16 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
     Excellence Canada, Birds Canada, Jack.org; Food Banks Mississauga and Skate Canada (empty).
   - Dayforce: SOAHAC, 360°kids, Power to Change; ACCES Employment and Newcomer Centre of Peel (empty). Workday: VHA, Yee Hong.
   - Breakfast Club (HRWize, read with `own_pages`), Mila, Osteoporosis Canada, CIHI, Langs, ErinoakKids.
+- **Switched on after their trial of 2026-12-22, 34 more:** STARS, Pembina Institute, Kids Cancer Care, Canucks Autism Network, Islamic
+  Family, BGC Okanagan (45 jobs), Camino Wellbeing, Somerset West CHC, South-East Ottawa CHC, ROCK, Reception House, National Ballet
+  School, Wabano, TVCC, Lansdowne, Calgary Health Foundation and Pacifica Housing (both empty), BACI, Inclusion Langley, BC Centre
+  for Ability, JF&CS, York CAS, Simcoe Muskoka Family Connexions, Dilico (68 jobs), L'Arche, MakeWay, YMCA of Oakville, YMCA of
+  Northeastern Ontario, Durham CAS, Pinecrest-Queensway CHC, Woodview, Habitat GTA, Hot Docs, Vélo Québec. None of their postings
+  describes one person.
+- **Jobs that are PDF or Word files:** `pipeline/sources/pdf_list.py`, one reader for every such careers page (Elizabeth Fry, CMHA
+  Ottawa, Eva's, ...). Settings only where the page needs them; the file's first lines say which. A scan or an old `.doc` is reported.
+- **ApplicantPro** (Good Shepherd Hamilton) is the same system as PrevueAPS (`prevueaps`), and **ScouteRecruit** (Cota, MPA Society) is
+  Scout Talent (`scout_talent`).
 - **Volunteer roles and unpaid placements are not jobs:** left out with `skip_titles`.
 - **Rise People may not be read.** Its robots.txt forbids everything, but it is sent compressed, and `fetch.py` read it as a file without
   rules until 2026-12-22 (a few empty sample pages were opened). `fetch.py` now unpacks it, and rules that cannot be read mean stop.
@@ -98,6 +124,5 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
   Education, Tims Camps, MaRS, Vector Institute, Skylark, Ottawa Food Bank, Ottawa Salus, Acclaim Health, Stratford Festival,
   FoodShare (Rippling, 403). SmartRecruiters' data (David Suzuki Foundation): robots.txt says no.
 - **Jobs only on Indeed or Jobboom:** Elves Society, Welcome Hall Mission, Maison du Père.
-- **Still to do:** StartDate (Cool Aid, Canuck Place: filled in by script); HRWize (Breakfast Club: its job pages have standard job
-  data); postings that are PDF files (Eva's, YWCA Regina, ISANS, Kidney Foundation, Klinic,
-  Foodgrains Bank, UP Community Services); and pages that show every job on one page (SARCAN, Dans la rue, Shaw Festival).
+- **Still to do:** StartDate (Cool Aid, Canuck Place: filled in by script), and sites that show every job
+  on one page without blocks (CTYS, Black Creek CHC, SARCAN, Dans la rue, Shaw Festival).

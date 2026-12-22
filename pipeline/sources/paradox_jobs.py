@@ -9,7 +9,8 @@ Checked against the real pages on 2026-12-22 (tests/fixtures/paradox_*). Their r
 "join_towns": true (McDonald's: about 4,800 jobs, the same few posts at every restaurant, word for word): the same post at several
 restaurants of one town is shown once, and its text lists the restaurants with a link to each one's own page.
 "list_hours" (default 0): a long list (McDonald's: nearly 500 pages) is read again only after so many hours; the runs between read
-the job pages still waiting. The list as last read is kept in list.json next to postings.json.
+the job pages still waiting. The list as last read is kept in list.json next to postings.json; when a run's time ends in the
+middle of it, the next run goes on from that page.
 robots.txt is honoured. No HTTP happens in the parse functions."""
 import json
 import re
@@ -106,26 +107,27 @@ def with_restaurants(text: str, row: dict) -> str:
     return "\n".join([text, f"Open at {len(spots)} restaurants in {row['location']}:"] + [f"{street}: {url}" for street, url in spots])
 
 
-def read_list(source, get) -> tuple:
-    """(rows, total, complete, sha) of the whole list, every country."""
+def read_list(source, get, start=1, already=0) -> tuple:
+    """(rows, total, complete, sha, next page) of the whole list, every country. "next page" is None unless the run's time ended
+    first; reading then goes on there next time (start, and already = how many rows the pages before it had)."""
     base, rows, seen, total, sha = source["url"].rstrip("/"), [], set(), None, None
-    for page in range(1, MAX_PAGES + 1):
+    for page in range(start, MAX_PAGES + 1):
         try:
             if page > 1 and exhausted():
-                return rows, total, False, sha
+                return rows, total, False, sha, page
             got = get(base if page == 1 else f"{base}/page/{page}", expect="html")
             new, stated = parse_list(got.body.decode("utf-8", errors="replace"), base)
         except (FetchError, ParseError):
-            if page == 1:
+            if page == start:
                 raise
-            return rows, total, False, sha         # a later page failed: keep what was read, mark nothing closed
+            return rows, total, False, sha, None   # a later page failed: keep what was read, mark nothing closed
         sha, total = sha or got.sha256, stated if total is None else total
         unseen = [r for r in new if r["url"] not in seen]
         rows += unseen
         seen.update(r["url"] for r in new)
-        if not unseen or len(rows) >= total:      # a site that ignores the page number would show page 1 for ever
+        if not unseen or already + len(rows) >= total:      # a site that ignores the page number would show page 1 for ever
             break
-    return rows, total, len(rows) >= (total or 0) * 0.95, sha
+    return rows, total, already + len(rows) >= (total or 0) * 0.95, sha, None
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None,
@@ -136,22 +138,27 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     kept, hours, now = read_json(out_dir / "list.json", default=None) or {}, float(source.get("list_hours", 0)), utcnow()
     fresh = bool(kept.get("rows")) and hours and \
         datetime.fromisoformat(now) - datetime.fromisoformat(kept["read_at"]) < timedelta(hours=hours)
-    if fresh:
+    more = kept if fresh and kept.get("next_page") else {}
+    if fresh and not more:
         rows, complete, sha = kept["rows"], kept["complete"], kept.get("sha")
     else:
         try:
-            rows, _, complete, sha = read_list(source, get)
+            rows, _, complete, sha, after = read_list(source, get, more.get("next_page", 1), more.get("listed", 0))
         except (FetchError, ParseError) as e:
             kind = ("parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e)
                     else "fetch_failed")
             return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
         wanted = source.get("countries") or ["Canada"]
-        rows, everywhere = in_countries(rows, wanted), len(rows)
+        rows, everywhere = in_countries(rows, wanted), len(rows) + more.get("listed", 0)
+        if more:
+            before = {r["url"] for r in more["rows"]}
+            rows, sha = more["rows"] + [r for r in rows if r["url"] not in before], more.get("sha") or sha
         if not rows:
             return RunResult("no_postings_found", f"None of the {everywhere} jobs listed is in {', '.join(wanted)}. Not treating "
                                                   "that as 'all closed'. Saved postings were kept unchanged.")
         if hours:
-            write_json_atomic(out_dir / "list.json", {"read_at": now, "complete": complete, "sha": sha, "rows": rows})
+            write_json_atomic(out_dir / "list.json", {"read_at": more.get("read_at", now), "complete": complete, "sha": sha,
+                                                        "next_page": after, "listed": everywhere, "rows": rows})
     if source.get("join_towns"):
         old = {p["canonical_url"] for p in (read_json(out_dir / "postings.json", default=None) or {}).get("postings", [])}
         rows = join_towns(rows, old)

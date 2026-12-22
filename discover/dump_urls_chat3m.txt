@@ -1,0 +1,28 @@
+# Chat 3's sample pages: careers pages of the fifth list (second half), and job pages of sites whose text was not found
+https://www.shalomvillage.ca/job-opportunities/
+https://www.torontowildlifecentre.com/about-us/jobs/
+https://www.albertadoctors.org/practice/employment-opportunities/
+https://www.fondationstejustine.org/a-propos/oeuvrer-fondation/
+https://uhnfoundation.ca/careers/
+https://www.cancercarefdn.mb.ca/careers/
+https://goodbear.ca/about/careers/
+https://athletics.ca/about-ac/employment/
+https://www.swimming.ca/employment-opportunities/
+https://www.nwac.ca/careers
+https://cheofoundation.com/about-cheo/careers/
+https://www.metisnation.org/careers
+https://www.ncct.on.ca/about-us/career-opportunities
+https://mns.ca/careers
+https://www.rainbowrailroad.org/work-with-us
+https://www.employabilities.ab.ca/careers
+https://www.zebracentre.ca/careers
+https://renascent.ca/about-us/careers/
+https://goodshepherd.ca/join-our-team/
+https://albertametis.com/careers/
+https://childrenshospitals.ca/about-us/careers/
+https://stmichaelshomes.org/about/job-opportunities/
+https://www.goodwillindustries.ca/join-our-team/
+https://medecinsdumonde.ca/emploi-stage/ => /offre/[a-z0-9-]+
+https://crossroadschildren.ca/careers => /casual-[a-z0-9-]+
+https://www.alzheimercalgary.ca/who-we-are/the-organization/career-opportunities/current-opportunities => /current-opportunities/.+
+https://efryottawa.com/careers-volunteering/careers/ => \.pdf|/careers/.+

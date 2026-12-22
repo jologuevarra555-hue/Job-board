@@ -1,0 +1,23 @@
+# Chat 3's sample pages: well-known non-profits whose real careers page was found by a web search
+https://dixonhall.org/careers/ => /(?:career|careers|job|jobs)/.+|\.pdf
+https://tngcommunityto.org/about-tng/tng-careers
+https://www.dailybread.ca/about/careers/
+https://www.unitedwaygt.org/about-us/join-our-team/career-opportunities/
+https://www.ywcatoronto.org/aboutus/careersatywcatoronto/currentopportunities
+https://kerrysplace.org/working-at-kerrys-place/employment-autism-ontario/ => /career/.+
+https://www.moissonmontreal.org/emploi/ => /emploi/.+
+https://homesfirst.on.ca/join-our-team/
+https://www.coastmentalhealth.com/work-at-coast/careers/
+https://www.prospectnow.ca/prospect-career-opportunities/
+https://ywcabc.org/careers
+https://righttoplay.ca/en-ca/national-offices/national-office-canada/careers/
+https://closertohome.com/careers/
+https://www.tiff.net/careers
+https://wwf.ca/careers/
+https://amnesty.ca/about/careers
+https://www.torontocas.ca/careers/
+https://cysticfibrosis.ca/careers
+https://www.childrenshospital.ab.ca/careers
+https://muscle.ca/take-action/career-opportunities/ => /job/.+
+https://www.aptn.ca/careers/
+https://www.goodwillindustries.ca/join-our-team/ => /careers/.+
