@@ -1140,6 +1140,19 @@
       "refresh_hours": 168
     },
     {
+      "id": "saskatoon",
+      "company": "City of Saskatoon",
+      "adapter": "sf_rmk",
+      "url": "https://careers.saskatoon.ca",
+      "official_domain": "saskatoon.ca",
+      "found_on": "https://careers.saskatoon.ca/go/View-All-Jobs/2649217",
+      "enabled": true,
+      "default_location": "Saskatoon, SK",
+      "date_order": "mdy",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
+    },
+    {
       "id": "canadalife",
       "company": "Canada Life",
       "adapter": "sf_rmk",

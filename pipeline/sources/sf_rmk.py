@@ -9,8 +9,9 @@ These sites all share one layout (the Government of Alberta's site is one too, w
    (.jobdescription or [itemprop=description]), the location (.jobGeoLocation) and the posting date (#job-date).
    A closing date is read from the posting text when the employer writes one ("Closing Date: January 9, 2027").
 sources.json gives "url" (the site's base address, for example https://jobs.toronto.ca/jobsatcity). "location_search"
-(optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad. Only /search/ and
-/job/ pages are requested. No HTTP happens in the parse functions."""
+(optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad.
+"date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). Only /search/ and /job/
+pages are requested. No HTTP happens in the parse functions."""
 import html as htmllib
 import re
 import time
@@ -31,10 +32,19 @@ MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", 
 CLOSING = re.compile(r"(?:closing date|closes|close date|posting end date|deadline(?: to apply)?|apply by|"
                      r"date de fermeture|date limite)\s*[:\-]?\s*(?:[A-Za-z]+day,?\s*)?([A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4}|"
                      r"\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}\.?,?\s+\d{4})", re.I)
+CLOSING_MDY = re.compile(r"closing date\s*:?\s*(\d{1,2})/(\d{1,2})/(20\d\d)\b", re.I)
 
 
 def _t(el):
     return " ".join(el.get_text(" ").split()) if el else None
+
+
+def _real_day(m) -> bool:
+    try:
+        datetime(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+        return True
+    except ValueError:
+        return False
 
 
 def parse_date(s):
@@ -99,22 +109,31 @@ def parse_listing(html: str, page_url: str) -> tuple:
     return rows, total
 
 
-def parse_job_page(html: str, url: str) -> dict:
+def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
+    """date_order "mdy": this employer writes its closing dates as numbers, month first ("Closing Date: 12/31/2026",
+    Saskatoon). Never guessed: without it such a date is left as text."""
     soup = BeautifulSoup(html, "html.parser")
     desc = soup.select_one(".jobdescription") or soup.select_one("[itemprop=description]")
-    h1 = soup.select_one("#job-title") or soup.select_one("[itemprop=title]") or soup.select_one("h1")
-    if desc is None or not _t(h1):
+    title = _t(soup.select_one("#job-title") or soup.select_one("[itemprop=title]") or soup.select_one("h1"))
+    if not title and desc is not None:       # Saskatoon's pages have no heading, only the page's own og:title
+        og = soup.select_one('meta[property="og:title"]')
+        title = " ".join((og.get("content") or "").split()) if og else None
+    if desc is None or not title:
         raise ParseError("job details not found in the page: the site layout may have changed")
     text = html_to_text(str(desc))
     m = CLOSING.search(text)
     closing_text = m.group(0).strip() if m else None
+    closing = parse_date(m.group(1)) if m else None
+    if not m and date_order == "mdy" and (m := CLOSING_MDY.search(text)):
+        closing_text = m.group(0).strip()
+        closing = parse_date(f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}") if _real_day(m) else None
     meta = {x.get("itemprop"): x.get("content") for x in soup.select("meta[itemprop]") if x.get("content")}
     posted = _t(soup.select_one("#job-date")) or meta.get("datePosted")
     return {
-        "title": _t(h1),
+        "title": title,
         "location": _t(soup.select_one(".jobGeoLocation")) or _t(soup.select_one("[itemprop=jobLocation]")),
         "posted_date": parse_date(re.sub(r"^Date:?\s*", "", posted or "", flags=re.I)) if posted else None,
-        "closing_date": parse_date(m.group(1)) if m else None,
+        "closing_date": closing,
         "closing_date_text": closing_text,
         "text": text[:listed_jobs.MAX_CHARS] or None,
     }
@@ -178,7 +197,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
 
     def read(row):
         page = get(row["url"], expect="html")
-        return parse_job_page(page.body.decode("utf-8", errors="replace"), row["url"])
+        return parse_job_page(page.body.decode("utf-8", errors="replace"), row["url"], source.get("date_order", ""))
 
     if source.get("list") == "sitemap":          # sites whose search page is filled in by the browser
         try:
