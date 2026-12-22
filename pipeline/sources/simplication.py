@@ -45,10 +45,13 @@ def parse_listing(html: str, host: str) -> list:
     return list(rows.values())
 
 
-def parse_job(html: str, row: dict) -> dict:
+def parse_job(html: str, row: dict, province=None) -> dict:
     job = schema_jobs.parse_job_page(html)
     if not re.match(r"\d{4}-\d\d-\d\d", row.get("closing_text") or ""):     # "Ongoing": a date in the job's data is no deadline
         job.update(closing_date=None, closing_date_text=None)
+    place = re.fullmatch(r"(.+), N/A", job["location"] or "")               # some jobs name only the town ("Cochrane, N/A")
+    if place:
+        job["location"] = f"{place[1]}, {province}" if province else place[1]
     return job
 
 
@@ -65,6 +68,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "Saved postings were kept unchanged.")
     if len(rows) > MAX_JOBS:
         return RunResult("parse_failed", f"{len(rows)} jobs listed, more than the safety limit. Nothing was changed.")
+    province = (source.get("default_location") or "").rpartition(", ")[2] or None
     return listed_jobs.save(
         source, out_root, rows, listing_sha=page.sha256, limit=limit, parse_errors=(ParseError, schema_jobs.ParseError),
-        read=lambda row: parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace"), row))
+        read=lambda row: parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace"), row, province))
