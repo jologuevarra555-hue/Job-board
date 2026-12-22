@@ -4894,6 +4894,20 @@
       "refresh_hours": 168,
       "job_pattern": "^(?!.*homeshare)",
       "job_pattern_note": "Homeshare postings ask someone to take one particular adult with a disability into their home, so they are left out."
+    },
+    {
+      "id": "loblaw",
+      "company": "Loblaw",
+      "adapter": "schema_jobs",
+      "url": "https://careers.loblaw.ca/jobs",
+      "sitemap_url": "https://careers.loblaw.ca/sitemap.xml",
+      "job_path": "/job/R",
+      "max_jobs": 4500,
+      "max_pages_per_run": 300,
+      "official_domain": "loblaw.ca",
+      "found_on": "https://www.loblaw.ca/",
+      "enabled": false,
+      "refresh_hours": 336
     }
   ]
 }
