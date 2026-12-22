@@ -1727,6 +1727,18 @@
       "enabled": true,
       "default_location": "Brantford, ON",
       "refresh_hours": 168
+    },
+    {
+      "id": "torontohydro",
+      "company": "Toronto Hydro",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.torontohydro.com",
+      "official_domain": "torontohydro.com",
+      "found_on": "https://www.torontohydro.com/careers",
+      "enabled": true,
+      "default_location": "Toronto, ON",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168
     }
   ]
 }

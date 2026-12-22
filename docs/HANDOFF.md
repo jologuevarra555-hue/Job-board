@@ -105,6 +105,10 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
   (listed under `hidden` in board.json). "Earn $X a day" or free-mail contact shows a "Check before applying" note.
   All ~1,500 real jobs passed when it was built; keep patterns worded about the applicant to avoid false hits.
 
+Toronto Hydro (`sf_rmk`, jobs.torontohydro.com, 18 jobs) was added 2026-12-22 as the first real test of New employers.
+Looked at the same day, not added: Teck and Nutrien (jobs.teck.com, jobs.nutrien.com) can be read through their sitemap
+(97 and 609 jobs), but it does not say where a job is, and both list jobs in the US and elsewhere: they need a "Canada only" step first.
+
 ## Next sites (from the finder, sorted 2026-12-21)
 The finder's full report (Find job sites run of 2026-12-15) covered 199 employers; 147 were missing. The easy ones (an
 existing reader fits) were added on 2026-12-21, see the table above. What is left, easiest first:
