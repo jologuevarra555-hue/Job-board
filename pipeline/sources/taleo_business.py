@@ -8,7 +8,8 @@ Oakville, Burnaby, Delta, New Westminster, St. Catharines, Edmonton Catholic Sch
    for one run, nothing signed in to), one page after another, exactly as the page's own scrolling does;
  * one job: viewRequisition?org=..&cws=..&rid=.., plain HTML with a schema.org JobPosting (title, dates, description) and
    labelled fields beside it ("Closing Date", "Pay range:", "Union/Affiliation:", ...).
-sources.json gives "org" and "cws" (both in the address the employer's website links to) and "url" (the list).
+sources.json gives "org" and "cws" (both in the address the employer's website links to) and "url" (the list). Taleo keeps
+some employers on another of its servers (exo: phh.tbe.taleo.net/phh04): "base" is then the address up to ".../careers/v2/".
 The employers share one server, so they share the lane "taleo_business" and are read one after another.
 No HTTP happens in the parse functions."""
 import re
@@ -37,12 +38,16 @@ def _t(el):
     return " ".join(el.get_text(" ").split()) if el else ""
 
 
+def base(source) -> str:
+    return source.get("base") or BASE
+
+
 def list_url(source) -> str:
-    return f"{BASE}searchResults?org={source['org']}&cws={source['cws']}"
+    return f"{base(source)}searchResults?org={source['org']}&cws={source['cws']}"
 
 
 def job_url(source, rid) -> str:
-    return f"{BASE}viewRequisition?org={source['org']}&cws={source['cws']}&rid={rid}"
+    return f"{base(source)}viewRequisition?org={source['org']}&cws={source['cws']}&rid={rid}"
 
 
 def parse_list(html: str, page_url: str, source) -> tuple:
@@ -57,7 +62,7 @@ def parse_list(html: str, page_url: str, source) -> tuple:
     if not rows and not more and "oracletaleocwsv2" not in html:
         raise ParseError("this doesn't look like a Taleo Business job list: the site layout may have changed")
     nxt = urljoin(page_url, more.group(1).replace("&amp;", "&")) if more and rows else None
-    if nxt and urlsplit(nxt).hostname != urlsplit(BASE).hostname:
+    if nxt and urlsplit(nxt).hostname != urlsplit(base(source)).hostname:
         nxt = None
     return rows, nxt
 

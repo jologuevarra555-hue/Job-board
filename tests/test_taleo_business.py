@@ -26,6 +26,15 @@ class TaleoBusiness(unittest.TestCase):
         self.assertIn("&currentTime=", nxt)
         self.assertTrue(nxt.isascii())
 
+    def test_another_taleo_server(self):
+        src = {**SRC, "org": "AMT", "cws": "39", "base": "https://phh.tbe.taleo.net/phh04/ats/careers/v2/"}
+        page = LIST.replace("tre.tbe.taleo.net", "phh.tbe.taleo.net").replace("/tre01/", "/phh04/")
+        rows, nxt = tb.parse_list(page, tb.list_url(src), src)
+        self.assertTrue(rows[0]["url"].startswith("https://phh.tbe.taleo.net/phh04/ats/careers/v2/viewRequisition?org=AMT&cws=39&rid="))
+        self.assertTrue(nxt.startswith("https://phh.tbe.taleo.net/phh04/"))
+        away = page.replace('href="/phh04/', 'href="https://tre.tbe.taleo.net/phh04/')
+        self.assertIsNone(tb.parse_list(away, tb.list_url(src), src)[1])      # a link to another server is not followed
+
     def test_job(self):
         j = tb.parse_job(JOB)
         self.assertEqual(j["title"], "Assessment Administrator")
