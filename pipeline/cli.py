@@ -62,7 +62,14 @@ def lane(source) -> str:
     return f"workday-{m.group(1)}" if m else source["id"]
 
 
-def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False):
+def new_sources(root, sources) -> list:
+    """The employers that are switched on and have no saved jobs file yet."""
+    return [s for s in sources if s.get("enabled", True) is not False
+            and not (Path(root) / "data" / "raw" / s["id"] / "postings.json").exists()]
+
+
+def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False,
+                  only_new=False):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
@@ -71,6 +78,8 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
     sources = list(load_sources(root).values())
     if only_slow:                                 # the hourly Workday catch-up: just the employers marked "slow"
         sources = [s for s in sources if s.get("slow")]
+    if only_new:                                  # right after a chat adds an employer: just the ones never read yet
+        sources = new_sources(root, sources)
 
     def one(s):
         name = s.get("company") or s["id"]
@@ -122,16 +131,17 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
 
 
 def cmd_fetch_enabled(args):
-    rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow)
+    rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow,
+                                          only_new=args.only_new)
     from . import labour
     # Statistics Canada's figures ride along with a real run (not a test's copy of the project); never fails the run
-    if not args.only_slow and ROOT.resolve() == labour.ROOT:
+    if not (args.only_slow or args.only_new) and ROOT.resolve() == labour.ROOT:
         rows.append(("labour", "Statistics Canada labour market figures",
                      "success" if not (r := labour.update(if_due=True)).startswith("failed") else "skipped", r))
     if args.summary:                              # one line per source for the run's summary page
         lines = [f"- Fetch {_one_line(name, 80)}: {outcome}" + ("" if outcome == "success" else f" ({_one_line(msg)})")
                  for _, name, outcome, msg in rows]
-        Path(args.summary).write_text("\n".join(lines or ["- Fetch: no sources listed in sources.json"]) + "\n")
+        Path(args.summary).write_text("\n".join(lines or ["- Fetch: nothing to read"]) + "\n")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:                                       # lets Collect jobs run Normalize when at least one fetch worked
         with open(out, "a") as f:
@@ -185,7 +195,7 @@ def cmd_normalize(args):
         print("PROBLEM:", p)
     if res.rejected:
         print(f"{len(res.rejected)} records were rejected: see data/normalized/rejected.json")
-    return 1 if res.problems or res.rejected else 0
+    return 1 if (res.problems or res.rejected) and not args.allow_rejected else 0
 
 
 def cmd_report(args):
@@ -267,9 +277,11 @@ def main(argv=None):
     fe.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     fe.add_argument("--summary", help="also write one line per source to this file (Markdown)")
     fe.add_argument("--only-slow", action="store_true", help='only the sources marked "slow" (hourly catch-up)')
+    fe.add_argument("--only-new", action="store_true", help="only employers with no saved jobs yet (just added)")
     x = sub.add_parser("fixture")
     x.add_argument("source")
-    sub.add_parser("normalize")
+    nz = sub.add_parser("normalize")
+    nz.add_argument("--allow-rejected", action="store_true", help="rejected records are listed but are not a failure")
     sub.add_parser("report")
     lb = sub.add_parser("labels")
     lb.add_argument("source")

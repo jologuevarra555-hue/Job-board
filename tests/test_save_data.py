@@ -188,6 +188,64 @@ class SaveData(unittest.TestCase):
         self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
         self.assertEqual(run(self.remote, "rev-parse", "main"), before)           # no extra commit
 
+    # --- the employer list or its data changes on GitHub while a run is reading (2026-12-21: a 30 minute run was lost)
+
+    def their_push(self, *files):
+        b = Path(self.tmp.name) / "other"
+        run(self.tmp.name, "clone", str(self.remote), str(b))
+        for rel, obj in files:
+            write(b, rel, obj)
+        run(b, "add", "-A")
+        run(b, "commit", "-m", "theirs")
+        run(b, "push", "origin", "main")
+
+    def on_main(self, rel):
+        return json.loads(run(self.remote, "show", f"main:{rel}"))
+
+    @staticmethod
+    def rebuild(repo):
+        """Stands in for normalize and filter: the job list is every title in the employers' files, by employer."""
+        raw = sorted(Path(repo).glob("data/raw/*/postings.json"))
+        jobs = {p.parent.name: [x["title"] for x in json.loads(p.read_text())["postings"]] for p in raw}
+        write(repo, NORM, {"generated_at": "t2", "jobs": jobs})
+        write(repo, MATCH, {"generated_at": "t2", "evaluated_on": "2026-10-15", "matches": sorted(jobs)})
+
+    def test_an_employer_added_during_the_run_does_not_lose_the_run(self):
+        self.their_push(("sources.json", {"sources": [{"id": "new"}]}))
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.rebuild(self.a)
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=self.rebuild), 0)
+        self.assertEqual(self.on_main(NORM)["jobs"], {"vpd": ["A", "B"]})
+        self.assertEqual(self.on_main("sources.json"), {"sources": [{"id": "new"}]})
+
+    def test_another_runs_new_employer_ends_up_in_the_same_job_list(self):
+        other = "data/raw/leduc/postings.json"
+        self.their_push((other, raw_doc(titles=("L",))), (NORM, {"generated_at": "t9", "jobs": {"vpd": ["A"], "leduc": ["L"]}}))
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.rebuild(self.a)
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=self.rebuild), 0)
+        self.assertEqual(self.on_main(NORM)["jobs"], {"vpd": ["A", "B"], "leduc": ["L"]})
+
+    def test_two_runs_reading_the_same_new_employer_keep_the_first_copy(self):
+        new = "data/raw/leduc/postings.json"
+        self.their_push((new, raw_doc(titles=("FIRST",))))
+        write(self.a, new, raw_doc(titles=("SECOND",)))
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.rebuild(self.a)
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=self.rebuild), 0)
+        self.assertEqual(self.on_main(NORM)["jobs"], {"vpd": ["A", "B"], "leduc": ["FIRST"]})
+
+    def test_a_failed_rebuild_saves_nothing(self):
+        self.their_push(("sources.json", {"sources": []}))
+        write(self.a, RAW, raw_doc(titles=("A", "B")))
+        self.rebuild(self.a)
+        before = run(self.remote, "rev-parse", "main")
+
+        def broken(repo):
+            raise RuntimeError("normalize failed")
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None, rebuild=broken), 1)
+        self.assertEqual(run(self.remote, "rev-parse", "main"), before)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

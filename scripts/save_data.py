@@ -9,6 +9,10 @@ Rules:
  * A file whose only differences are timestamps is left alone. Otherwise every run would make a commit.
  * If the push is rejected because someone else pushed first, it syncs and tries again (up to 4 times).
    Retry only this run's real changes. A conflicting batch fails together, preserving the remote version.
+ * The job list and matches (DERIVED) are worked out from the employers' files and sources.json. When any of those
+   changed on GitHub during the run (a chat added an employer), they are worked out again on top of the newest version, so
+   what this run read is kept (until 2026-12-21 the whole run was thrown away). Two runs that read the same brand-new
+   employer keep the copy saved first; two different versions of an employer that was already saved still stop the save.
  * The commit message contains [skip ci], and the workflow has no push trigger for data files."""
 import argparse
 import json
@@ -20,6 +24,7 @@ from pathlib import Path
 
 PATTERNS = ["data/raw/*/postings.json", "data/normalized/jobs.json", "data/normalized/rejected.json",
             "data/matches.json", "data/firecrawl_usage.json", "data/labour.json"]
+DERIVED = {"data/normalized/jobs.json", "data/normalized/rejected.json", "data/matches.json"}
 # Fields that change on every run without meaning anything changed. (listing_sha256 is a hash of the whole
 # web page, which can differ from visit to visit even when the job list is identical.)
 VOLATILE = {"retrieved_at", "last_seen", "document_fetched_at", "generated_at", "evaluated_on", "listing_sha256"}
@@ -89,7 +94,15 @@ def branch_name(repo):
     return os.environ.get("GITHUB_REF_NAME") or git(repo, "rev-parse", "--abbrev-ref", "HEAD", capture=True).stdout.strip()
 
 
-def save(repo, dry_run=False, push=True, sleep=time.sleep):
+def rebuild_derived(repo):
+    """Works out the job list and the matches again from the files now in the project folder."""
+    for args in (["pipeline.cli", "normalize", "--allow-rejected"], ["pipeline.filter_cli", "run"]):
+        r = subprocess.run([sys.executable, "-m", *args], cwd=repo, text=True, capture_output=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"{' '.join(args)} failed: {(r.stderr or r.stdout).strip()[-1500:]}")
+
+
+def save(repo, dry_run=False, push=True, sleep=time.sleep, rebuild=rebuild_derived):
     repo = Path(repo)
     real = stage(repo, dry_run)
     if dry_run:
@@ -115,30 +128,48 @@ def save(repo, dry_run=False, push=True, sleep=time.sleep):
             break
         git(repo, "fetch", "origin", branch)
         changed = set(git(repo, "diff", "--name-only", base, "FETCH_HEAD", capture=True).stdout.splitlines())
-        pending = []
+        pending, derived = [], [p for p in real if p in DERIVED]
         for path in real:
             if path not in changed:
                 pending.append(path)
+            elif path in DERIVED:
+                continue                          # worked out again below
+            elif path.startswith("data/raw/") and not _exists(repo, base, path):
+                print(f"{path}: another run saved this new employer first. Its copy is kept.")
             elif not _same_data(repo, mine, path):
                 print(f"Concurrent update to {path}. Skipping the entire batch.", file=sys.stderr)
                 return 1
-        if not pending:
+        # Derived files must not be published against another run's different inputs: work them out again.
+        again = bool(derived) and any(p.startswith(("data/raw/", "data/normalized/")) or p in DERIVED
+                                      or p in ("sources.json", "filters.toml") for p in changed)
+        if again:
+            pending = [p for p in pending if p not in DERIVED]
+        if not pending and not again:
             print("The remote already has this data.")
             return 0
-        # Derived files must not be published against another run's different inputs.
-        if any(p.startswith("data/normalized/") or p == "data/matches.json" for p in pending):
-            inputs = {p for p in changed if p.startswith(("data/raw/", "data/normalized/"))
-                      or p in ("sources.json", "filters.toml")}
-            if inputs.difference(real):
-                print("Collection inputs changed. Rebuild from the new snapshot.", file=sys.stderr)
-                return 1
         # Detached retry leaves the original local commit available. Never reset the checkout.
         git(repo, "switch", "--detach", "FETCH_HEAD")
-        git(repo, "restore", "--source", mine, "--staged", "--worktree", "--", *pending)
+        if pending:
+            git(repo, "restore", "--source", mine, "--staged", "--worktree", "--", *pending)
+        if again:
+            print("The employer list or its data changed during this run: working out the job list again with it.")
+            try:
+                rebuild(repo)
+            except RuntimeError as e:
+                print(f"{e}\nThe data files were NOT saved to GitHub.", file=sys.stderr)
+                return 1
+            pending = stage(repo)
+            if not pending:
+                print("The remote already has this data.")
+                return 0
         git(repo, *IDENT, "commit", "--only", "-m", MESSAGE, "--", *pending)
         sleep(attempt * 3)
     print("Could not push after several attempts. The data files were NOT saved to GitHub.", file=sys.stderr)
     return 1
+
+
+def _exists(repo, ref, path):
+    return git(repo, "cat-file", "-e", f"{ref}:{path}", check=False, capture=True).returncode == 0
 
 
 def _same_data(repo, mine, path):

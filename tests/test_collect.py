@@ -249,6 +249,18 @@ class OnlySlow(unittest.TestCase):
                                            say=lambda *a, **k: None, only_slow=True)
         self.assertEqual([r[0] for r in rows], ["b"])
 
+    def test_only_new_employers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": "saved", "company": "A", "url": "https://a.ca/"},
+                {"id": "off", "company": "B", "url": "https://b.ca/", "enabled": False},
+                {"id": "new", "company": "C", "url": "https://c.ca/"}]}))
+            (Path(tmp) / "data/raw/saved").mkdir(parents=True)
+            (Path(tmp) / "data/raw/saved/postings.json").write_text("{}")
+            rows, _, _ = cli.fetch_enabled(Path(tmp), run=lambda s, out, delay: RunResult("ok", "fine"),
+                                           say=lambda *a, **k: None, only_new=True)
+        self.assertEqual([r[0] for r in rows], ["new"])
+
 
 class Lanes(unittest.TestCase):
     def test_workday_clusters_share_a_lane(self):
