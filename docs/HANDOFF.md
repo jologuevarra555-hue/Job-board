@@ -100,9 +100,10 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
     (sources.json, HANDOFF.md, locations.py) first: merge the newest main and run
     `scripts/safe-push.sh` again. Two chats saving often can race; save soon after merging.
   - Owner's wish, 2026-12-22: chats adding different employers must not hold each other up. A new reader is only a new
-    file in `pipeline/sources/` (its file name is the adapter name; nothing to register in `__init__.py`). The save
-    `chat/1222-134537-10071-672` compares sources.json employer by employer and publishes each save as soon as its
-    tests pass; it changes the merge rules, so it works once the owner accepts it on the dashboard (Code review).
+    file in `pipeline/sources/` (its file name is the adapter name; nothing to register in `__init__.py`). Since
+    pull request 14 (merged by the owner that day) sources.json is compared employer by employer, and each save is
+    published as soon as its tests pass (before, a run that hit GitHub's 20-minute limit lost every save it had tested).
+    Every waiting save costs about 3 minutes of tests, so put sample-page lists and small changes together in one save.
   - A held branch that a later save already merged stays listed on the dashboard; tell the owner it can be thrown away
     (2026-12-21: `chat/1221-212656-26263-19102` and `chat/1221-214243-23886-694`, both Covenant Health, now in Build 77).
   - A line like "pip install ..." in a .py file makes the review check hold the save for the owner.
