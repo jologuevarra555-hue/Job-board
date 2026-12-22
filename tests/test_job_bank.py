@@ -2,11 +2,12 @@
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from pipeline import normalize, trust, validate
+from pipeline import board, normalize, trust, validate
 from pipeline.fetch import FetchError
 from pipeline.sources import job_bank as jb
 
@@ -26,6 +27,25 @@ def run(src, tmp, listing=LIST, job=DIRECT, **kw):
     res = jb.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=waits.append, **kw)
     f = Path(tmp) / "raw" / src["id"] / "postings.json"
     return res, json.loads(f.read_text()) if f.exists() else None, asked, waits
+
+
+class NotUsed(unittest.TestCase):
+    """The owner's rule of 2026-12-22 ("Where jobs may come from" in docs/HANDOFF.md). Only the owner changes it."""
+
+    def test_no_open_job_board_is_switched_on(self):
+        on = [s["id"] for s in SOURCES.values() if s.get("enabled", True)
+              and (s["adapter"] == "job_bank" or board.from_open_board(s["url"]))]
+        self.assertEqual(on, [], "collect from the employer's own job site, not from Job Bank, LinkedIn or Indeed")
+
+    def test_saved_jobs_from_job_bank_are_not_shown(self):
+        base = dict(listed_now=True, closing_date=None, title="Planner", company="City of Victoria", source_id="victoria")
+        urls = [jb.job_url(1), "https://www.guichetemplois.gc.ca/jobsearch/offredemploi/2", "https://ca.indeed.com/viewjob?jk=3",
+                "https://careers.victoria.ca/jobs/4", "https://jobs.notindeed.com/5"]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "jobs.json"
+            f.write_text(json.dumps({"jobs": [dict(base, job_key=u, posting_url=u) for u in urls]}))
+            shown = [j["posting_url"] for j in board.load_jobs(Path(tmp), date(2026, 12, 22), f)]
+        self.assertEqual(shown, urls[3:])
 
 
 class Parse(unittest.TestCase):

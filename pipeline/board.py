@@ -29,8 +29,19 @@ VARIOUS = "Various / across Alberta"
 PROVINCES = {"AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU", "CANADA"}
 
 
+# Jobs read from these sites are never shown, saved ones included (owner's decision, 2026-12-22): third parties post there and it is
+# hard to tell which employers are real. See "Where jobs may come from" in docs/HANDOFF.md.
+NOT_SHOWN_FROM = ("jobbank.gc.ca", "guichetemplois.gc.ca", "linkedin.com", "indeed.com")
+
+
 class Refusal(Exception):
     pass
+
+
+def from_open_board(url) -> bool:
+    """Whether a job page is on one of the sites in NOT_SHOWN_FROM."""
+    host = (urlsplit(url).hostname or "") if isinstance(url, str) else ""
+    return any(host == d or host.endswith("." + d) for d in NOT_SHOWN_FROM)
 
 
 def closing_zone(root) -> str:
@@ -73,7 +84,7 @@ def split_places(loc: str, source: str = "") -> list:
 
 
 def load_jobs(root: Path, today: date, jobs_file=None) -> list:
-    """Every saved job that is still listed and whose closing date has not passed."""
+    """Every saved job that is still listed, whose closing date has not passed and that is not from an open board."""
     path = Path(jobs_file) if jobs_file else Path(root) / "data" / "normalized" / "jobs.json"
     try:
         norm = read_jobs(path)
@@ -89,7 +100,7 @@ def load_jobs(root: Path, today: date, jobs_file=None) -> list:
         configured = {s["id"]: s for s in sources.get("sources", [])}
         records = merge_browser_jobs(root, records, configured, today)
     for j in records:
-        if not j.get("listed_now", True):
+        if not j.get("listed_now", True) or from_open_board(j.get("posting_url")):
             continue
         cd = j.get("closing_date")
         if cd and date.fromisoformat(cd) < today:
