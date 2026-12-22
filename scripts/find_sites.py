@@ -71,8 +71,15 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("avature_site", r"https?://[a-z0-9.-]*avacdn\.net" + URL),
     ("schema_jobposting", r'"@type"\s*:\s*"JobPosting"'),
 ]
-CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work (?:with|for) us|join (?:our|the) team|"
+CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work(?:ing)? (?:with|for|at) |work-(?:with|for)-us|join (?:our|the) team|"
                           r"opportunit|recrut|hiring|vacanc|postings?", re.I)
+# pages where a charity helps other people find work, sells sponsorships or reports on jobs: not its own openings
+HELPS_OTHERS = re.compile(r"employment[- ]?(?:services?|supports?|programs?|cent(?:re|er)s?|assistance|solutions|works)|(?:supported|pre)[- ]employment|"
+                          r"/(?:our-)?(?:programs?|services?|news|blog|events?|resources|find-help|need-help)(?:-|/)|sponsor|funding|volunt|"
+                          r"job[- ]?seekers?|(?:find|need)[- ](?:a[- ])?(?:job|work)|employers|training", re.I)
+# menu pages that often hold the careers link when the home page has none ("About us > Careers")
+ABOUT_WORDS = re.compile(r"^(?:about|who we are|our (?:team|people|organi[sz]ation)|get involved|contact|connect|à propos|qui sommes|"
+                         r"nous joindre|s.impliquer|impliquez)", re.I)
 COMMON_PATHS = ("/careers", "/jobs", "/employment", "/careers/", "/en/careers", "/about/careers")
 LINK = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", re.I | re.S)
 FRAME = re.compile(r"""<iframe\b[^>]*?src\s*=\s*["']([^"']+)["']""", re.I)
@@ -101,7 +108,7 @@ def career_links(html: str, base: str, domain: str) -> list:
         if not (on_site or known):
             continue
         score = (3 if CAREER_WORDS.search(text) else 0) + (2 if re.search(r"career|job|employ", url, re.I) else 0) + \
-            (4 if known else 0)
+            (4 if known else 0) - (6 if not known and HELPS_OTHERS.search(f"{urlsplit(url).path} {text}") else 0)
         out.append((score, url))
     seen, ranked = set(), []
     for _, url in sorted(out, key=lambda x: -x[0]):
@@ -109,6 +116,18 @@ def career_links(html: str, base: str, domain: str) -> list:
             seen.add(url)
             ranked.append(url)
     return ranked
+
+
+def about_links(html: str, base: str, domain: str) -> list:
+    """The "About us", "Get involved" and "Contact" pages of the official site, in the page's own order."""
+    out = []
+    for href, text in LINK.findall(html):
+        url = urljoin(base, htmllib.unescape(href.strip()))
+        text = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+        if (ABOUT_WORDS.search(text) and url.startswith(("https://", "http://")) and url not in out
+                and official(urlsplit(url).hostname or "", domain) and urlsplit(url).path.strip("/")):
+            out.append(url)
+    return out
 
 
 def outside_links(html: str, base: str, domain: str) -> list:
@@ -161,7 +180,20 @@ def find(c: dict) -> dict:
             result["problems"].append(str(e)[:200])
     queue = list(starts)
     if home:
-        queue += career_links(home[0], home[1], domain)[:3]
+        first = career_links(home[0], home[1], domain)[:3]
+        # only help for job seekers, or nothing at all: look for "Careers" on the site's About pages too
+        if not any(not HELPS_OTHERS.search(urlsplit(u).path) for u in first):
+            for page in about_links(home[0], home[1], domain)[:3]:
+                try:
+                    html, final = get(page)
+                except FetchError as e:
+                    result["problems"].append(str(e)[:200])
+                    continue
+                own = [u for u in career_links(html, final, domain) if not HELPS_OTHERS.search(urlsplit(u).path)]
+                if own:
+                    first = own[:2] + first[:1]
+                    break
+        queue += first
     queue += [f"https://www.{domain}{p}" for p in COMMON_PATHS[:2]]
     tried = set()
     for url in queue:
@@ -225,6 +257,7 @@ ONE_PERSON = re.compile(
     r"\b(?<!/)(?:his|her) (?:home|family|room|apartment|parents|mother|father|routines?|disability|condition)\b|"
     r"\b(?:two|three|four|2|3|4) (?:ladies|gentlemen|women|men|individuals|people|clients|adults|housemates|roommates) (?:who|that) "
     r"(?:share|live)s?\b|\bshar(?:e|es|ing) (?:their|his|her) own home\b|\b(?:two|three|four|2|3|4) (?:ladies|gentlemen) (?:are|is|living|looking)\b|"
+    r"\blocation description: ?(?:extensive|total|full|complex|challenging|high|personal)\b|"          # what one house's residents need
     r"\b(?:the|this|our) (?:client|individual|person|resident|participant) (?:has an?|enjoys|likes|loves|lives|uses)\b", re.I)
 
 

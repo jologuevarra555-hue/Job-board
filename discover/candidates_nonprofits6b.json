@@ -1,0 +1,407 @@
+{
+ "note": "Chat 3, list 6b: unions, professional bodies, automobile clubs, independent schools, sport and policy bodies not looked at before (docs/NONPROFITS.md), 2026-12-22. Run: only = list:nonprofits6b",
+ "candidates": [
+  {
+   "name": "Lakefield College School",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "lcs.on.ca"
+  },
+  {
+   "name": "Pickering College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pickeringcollege.on.ca"
+  },
+  {
+   "name": "Lower Canada College",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lcc.ca"
+  },
+  {
+   "name": "Ashbury College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ashbury.ca"
+  },
+  {
+   "name": "Mulgrave School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "mulgrave.com"
+  },
+  {
+   "name": "West Point Grey Academy",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "wpga.ca"
+  },
+  {
+   "name": "Southridge School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "southridge.bc.ca"
+  },
+  {
+   "name": "Meadowridge School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "meadowridge.bc.ca"
+  },
+  {
+   "name": "Balmoral Hall School",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "balmoralhall.com"
+  },
+  {
+   "name": "St. John's-Ravenscourt School",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "sjr.mb.ca"
+  },
+  {
+   "name": "Rothesay Netherwood School",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "rns.cc"
+  },
+  {
+   "name": "Halifax Grammar School",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "hgs.ns.ca"
+  },
+  {
+   "name": "Mission Aviation Fellowship",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "maf.ca"
+  },
+  {
+   "name": "Focus on the Family Canada",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "focusonthefamily.ca"
+  },
+  {
+   "name": "Mississauga Food Bank",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "themississaugafoodbank.org"
+  },
+  {
+   "name": "Toronto Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "torontofoundation.ca"
+  },
+  {
+   "name": "CanadaHelps",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "canadahelps.org"
+  },
+  {
+   "name": "Broadbent Institute",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "broadbentinstitute.ca"
+  },
+  {
+   "name": "Institute for Research on Public Policy",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "irpp.org"
+  },
+  {
+   "name": "Pointe-à-Callière",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "pacmusee.qc.ca"
+  },
+  {
+   "name": "McMichael Canadian Art Collection",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mcmichael.com"
+  },
+  {
+   "name": "Arts Umbrella",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "artsumbrella.com"
+  },
+  {
+   "name": "Tarragon Theatre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tarragontheatre.com"
+  },
+  {
+   "name": "Lifesaving Society Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "lifesavingsociety.com"
+  },
+  {
+   "name": "KidSport Canada",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "kidsportcanada.ca"
+  },
+  {
+   "name": "National Association of Friendship Centres",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "nafc.ca"
+  },
+  {
+   "name": "Sierra Club Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sierraclub.ca"
+  },
+  {
+   "name": "YMCA of Northumberland",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcanorthumberland.com"
+  },
+  {
+   "name": "YMCA of Owen Sound Grey Bruce",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ymcaowensound.on.ca"
+  },
+  {
+   "name": "YMCA of Greater Moncton",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "ymcamoncton.com"
+  },
+  {
+   "name": "YMCA of Fredericton",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "ymcafredericton.nb.ca"
+  },
+  {
+   "name": "YWCA Cambridge",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcacambridge.ca"
+  },
+  {
+   "name": "YWCA St. Thomas-Elgin",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ywcaste.ca"
+  },
+  {
+   "name": "YWCA Prince Albert",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "ywcaprincealbert.ca"
+  },
+  {
+   "name": "YWCA Lloydminster",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ywcalloydminster.ca"
+  },
+  {
+   "name": "BGC Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "boysandgirlsclubsofcalgary.ca"
+  },
+  {
+   "name": "Golf Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "golfcanada.ca"
+  },
+  {
+   "name": "Canada Basketball",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "basketball.ca"
+  },
+  {
+   "name": "Rugby Canada",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "rugby.ca"
+  },
+  {
+   "name": "Gymnastics Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "gymcan.org"
+  },
+  {
+   "name": "Cycling Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cyclingcanada.ca"
+  },
+  {
+   "name": "Alpine Canada",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "alpinecanada.org"
+  },
+  {
+   "name": "Canadian Sport Institute Pacific",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "csipacific.ca"
+  },
+  {
+   "name": "Canadian Sport Institute Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "csiontario.ca"
+  },
+  {
+   "name": "Hockey Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "hockeyalberta.ca"
+  },
+  {
+   "name": "BC Hockey",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bchockey.net"
+  },
+  {
+   "name": "Ontario Soccer",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ontariosoccer.net"
+  },
+  {
+   "name": "Pacific National Exhibition",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pne.ca"
+  },
+  {
+   "name": "Canadian Film Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfccreates.com"
+  },
+  {
+   "name": "Canadian Canoe Museum",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "canoemuseum.ca"
+  },
+  {
+   "name": "Canada Green Building Council",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cagbc.org"
+  },
+  {
+   "name": "Forest Stewardship Council Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ca.fsc.org"
+  },
+  {
+   "name": "Canadian Climate Institute",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "climateinstitute.ca"
+  },
+  {
+   "name": "Toronto and Region Conservation Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "trcf.ca"
+  },
+  {
+   "name": "Credit Counselling Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "nomoredebts.org"
+  },
+  {
+   "name": "Prosper Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "prospercanada.org"
+  },
+  {
+   "name": "Volunteer Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "volunteer.ca"
+  },
+  {
+   "name": "Canadian Council for Refugees",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ccrweb.ca"
+  },
+  {
+   "name": "Community Food Centres Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfccanada.ca"
+  },
+  {
+   "name": "Pro Bono Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "probonoontario.org"
+  },
+  {
+   "name": "Ontario Hospital Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oha.com"
+  },
+  {
+   "name": "AdvantAge Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "advantageontario.ca"
+  },
+  {
+   "name": "Colleges Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "collegesontario.org"
+  },
+  {
+   "name": "AFS Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "afscanada.org"
+  },
+  {
+   "name": "Shad Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "shad.ca"
+  },
+  {
+   "name": "Loran Scholars",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "loranscholars.ca"
+  },
+  {
+   "name": "Teach For Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "teachforcanada.ca"
+  }
+ ]
+}

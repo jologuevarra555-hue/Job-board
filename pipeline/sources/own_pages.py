@@ -13,10 +13,12 @@ hiring system or standard job data behind it. One reader for all of them; what d
    and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
+ * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
  * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
+ * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
 text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
@@ -67,8 +69,11 @@ class ParseError(Exception):
     pass
 
 
+INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")         # EGADZ: "F\u200dull Time Receptionist" cannot be found by "full time"
+
+
 def _text(el) -> str:
-    return " ".join(el.get_text(" ").split()) if el else ""
+    return " ".join(INVISIBLE.sub("", el.get_text(" ")).split()) if el else ""
 
 
 def _said(text, *names):
@@ -155,7 +160,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
     for a in (a for part in where_listed for a in part.find_all("a", href=True)):
         url = canonical(absolute(base, a["href"].strip()).partition("#")[0])
         pdf = _is_pdf(url)
-        url = url.partition("?")[0] if pdf else url                  # "?sfvrsn=3a1e" only names the file's version
+        url = url.partition("?")[0] if pdf or source.get("drop_query") else url    # "?sfvrsn=3a1e" only names the file's version
         where = urlsplit(url)
         if not url.startswith("https://") or not same_site(url, base_url) or where.query:
             continue
@@ -203,6 +208,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
     place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)
     if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
         place = next((_text(x) for x in soup.select(".ATS-commitment-and-location span") if any(resolve("", _text(x), "")[0].values())), None)
     for dot in soup.select(".ATS-bullet-point"):          # Collage: a drawn dot between "Full Time", "Remote" and the pay
@@ -217,8 +223,14 @@ def parse_job_page(html: str, url: str, source) -> dict:
     named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
     named = named[0].strip() if named else None
     found, _ = extract_fields(text)
+    if source.get("day_first") and not found.get("closing_date") and (
+            m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline") or "")):
+        try:
+            found.update(closing_date=date(int(m[3]), int(m[2]), int(m[1])).isoformat(), closing_date_text=m[0])
+        except ValueError:                                # not a day of the calendar: say nothing
+            pass
     status = found.get("employment_status") or ""
-    if re.fullmatch(r"(?:open|closed|active)\b.*", status, re.I):            # the posting's status, not the job's
+    if re.fullmatch(r"(?:open|closed|active|this posting)\b.*", status, re.I | re.S):     # the posting's status, not the job's
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),

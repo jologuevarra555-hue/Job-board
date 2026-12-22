@@ -4,6 +4,9 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from tests.real_board import real_board
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -17,7 +20,8 @@ class PublishedSite(unittest.TestCase):
         spec.loader.exec_module(cls.mod)
         cls.tmp = Path(tempfile.mkdtemp())
         cls.out = cls.tmp / "site"
-        cls.data = cls.mod.build(cls.out)
+        with patch.object(cls.mod, "build_board", real_board):
+            cls.data = cls.mod.build(cls.out)
 
     @classmethod
     def tearDownClass(cls):

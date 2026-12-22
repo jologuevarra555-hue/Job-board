@@ -7,6 +7,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 from pipeline.fetch import FetchError, Fetched
 from pipeline.sources import ADAPTERS, avanti_plus, beaumont_jazzhr, easyapply, one_page, own_pages, pdf_list, pinpoint
 
@@ -100,6 +102,11 @@ class OwnPages(unittest.TestCase):
         self.assertEqual(province["location"], "British Columbia")
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
+
+    def test_a_date_with_the_day_first_is_only_read_where_the_site_is_known_for_it(self):
+        page = "<main><h1>Aide</h1><p>" + "The aide supports people at home and in town. " * 6 + "</p><h4>Closing Date</h4><h4>{} 4:30 pm</h4></main>"
+        said = lambda day, **more: own_pages.parse_job_page(page.format(day), self.HOME, dict(self.SRC, **more))["closing_date"]
+        self.assertEqual([said("29/12/2026"), said("05/01/2027", day_first=True), said("31/02/2027", day_first=True)], [None, "2027-01-05", None])
 
     def test_pay_beside_drawn_dots(self):
         dot = '<span class="ATS-bullet-point"></span>'
@@ -301,19 +308,57 @@ class PdfList(unittest.TestCase):
                             ("Data Analyst – Sept 2026", "Data Analyst"), ("Manager – Homeshare (Job Description Attached)", "Manager – Homeshare"),
                             ("Senior InHouse Counsel Job Posting – Hybrid Role", "Senior InHouse Counsel – Hybrid Role"),
                             ("Case Manager (12-Month Term)", "Case Manager (12-Month Term)"), ("Position Coordinator", "Position Coordinator"),
-                            ("Nurse – External Relations", "Nurse – External Relations")):
+                            ("Nurse – External Relations", "Nurse – External Relations"),
+                            ("Housing Programs Coordinator – 1 full time position available.", "Housing Programs Coordinator")):
             self.assertEqual(pdf_list.tidy_title(shown), name)
         self.assertEqual(pdf_list._value("Permanent Full -Time Program: Maintenance Start Date: ASAP"), "Permanent Full-time")
         self.assertEqual(pdf_list._value("Surrey, New Westminster Hourly Rate: $31.56"), "Surrey, New Westminster")
         self.assertTrue(pdf_list.VAGUE.fullmatch("Closing date"))
+        page = '<main><p>Case Manager</p><p>' + 'The case manager supports young people. ' * 5 + '</p><a href="/a.pdf">LEARN MORE</a></main>'
+        self.assertEqual(pdf_list.parse_listing(page, self.URL, {"title_selector": "p"})[0]["title"], "Case Manager")
+        for vague in ("Learn more + apply", "Read the job posting for details."):
+            self.assertTrue(pdf_list.VAGUE.fullmatch(vague), vague)
+        self.assertEqual(pdf_list.tidy_title("Offre d’emploi – Créateur.trice de contenu"), "Créateur.trice de contenu")
         page = '<main><a href="/media/Social Worker (Full Time) 2026.pdf">Social Worker</a></main>'
         self.assertEqual(pdf_list.parse_listing(page, self.URL, {})[0]["url"].rsplit("/", 1)[1], "Social%20Worker%20(Full%20Time)%202026.pdf")
+
+    def test_short_links_start_where_the_page_says(self):
+        """Durham North's page has <base href="https://www.cldn.ca/">; an address on another site is not followed."""
+        page = '<base href="{}"><h3>Team Leader</h3><a href="docs/leader.pdf">Read more</a>'
+        for base, wanted in (("https://org.example/", "https://org.example/docs/leader.pdf"), ("", "https://org.example/about/docs/leader.pdf"),
+                             ("https://elsewhere.example/", "https://org.example/about/docs/leader.pdf")):
+            rows = pdf_list.parse_listing(page.format(base), "https://org.example/about/careers", {})
+            self.assertEqual([r["url"] for r in rows], [wanted], base)
+        rows = own_pages.parse_listing('<base href="/"><a href="jobs/cook">Cook</a>', "https://org.example/about/careers", {"job_path": "^/jobs/"})
+        self.assertEqual([r["url"] for r in rows], ["https://org.example/jobs/cook"])
+
+    def test_the_postings_number_and_status_are_not_the_jobs(self):
+        """KW Habilitation: "(Job ID: 26123189)" in the title, and "Vacancy Status: This posting relates to current vacancies"."""
+        page = f"<h1>PART-TIME Worker (Job ID: 26123189)</h1><main>{LONG}<p>Vacancy Status: This posting relates to current vacancies.</p></main>"
+        job = own_pages.parse_job_page(page, "https://org.example/jobs/worker", {})
+        self.assertEqual((job["title"], job["employment_status"]), ("PART-TIME Worker", None))
+
+    def test_invisible_characters_are_not_part_of_a_title(self):
+        page = '<h1>F\u200dull Time Recep\u00adtionist</h1>'
+        self.assertEqual(own_pages._text(BeautifulSoup(page, "html.parser").h1), "Full Time Receptionist")
 
     def test_cards_with_the_title_below_the_link(self):
         page = """<div class="card"><a href="/a.pdf">Job Posting</a><h4>Director</h4></div>
                   <div class="card"><a href="/b.pdf">Job Posting</a><h4>Usher</h4></div>"""
         rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, job_selector=".card"))
         self.assertEqual([(r["title"], r["url"][-6:]) for r in rows], [("Director", "/a.pdf"), ("Usher", "/b.pdf")])
+
+    def test_a_job_that_links_to_another_jobs_document_does_not_rename_it(self):
+        card = '<li class="card"><a class="name">{}</a><div><a href="{}">See the posting here</a></div></li>'
+        page = card.format("Accountant", "/a.pdf") + card.format("Peer Worker", "/a.pdf") + card.format("Cook", "/b.pdf")
+        rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, job_selector=".card", title_selector=".name"))
+        self.assertEqual([(r["title"], r["url"].rsplit("/", 1)[1]) for r in rows], [("Accountant", "a.pdf"), ("Cook", "b.pdf")])
+
+    def test_a_branch_named_at_the_start_gives_the_town(self):
+        """YMCA of Central East Ontario: "Hourly – Belleville Branch" is work in Belleville, not at the head office in Peterborough."""
+        places, row = {"Balsillie Branch": "Peterborough, ON", "Belleville Branch": "Belleville, ON"}, {"title": "Personal Trainer"}
+        for first, place in (("Hourly – Belleville Branch", "Belleville, ON"), ("Hourly – Balsillie Branch", "Peterborough, ON"), ("Hourly", None)):
+            self.assertEqual(pdf_list.parse_document(pdf("Personal Trainer", first, *self.DUTIES), row, places)["location"], place)
 
     def test_a_document_that_cannot_be_read_is_reported(self):
         for body in (b"<html>", docx("Short"), docx(*self.DUTIES)[:60], docx(*self.DUTIES, head="<!DOCTYPE x>"), b"\xd0\xcf\x11\xe0old"):
@@ -369,6 +414,11 @@ class OnePage(unittest.TestCase):
         self.assertNotIn("Our address", rows[1]["text"])
         rows = one_page.parse_page(self.block("Support Worker (Click to Expand)"), self.URL, self.SRC)
         self.assertEqual(rows[0]["title"], "Support Worker")
+
+    def test_a_job_marked_as_filled_is_left_out(self):
+        page = self.block("Cook") + self.block("Navigator").replace("<p>", "<p>(POSITION FILLED)</p><p>", 1)
+        self.assertEqual([r["title"] for r in one_page.parse_page(page, self.URL, self.SRC)], ["Cook", "Navigator"])
+        self.assertEqual([r["title"] for r in one_page.parse_page(page, self.URL, dict(self.SRC, skip_text="position filled"))], ["Cook"])
 
     def test_a_block_with_only_a_link_is_read_from_its_document(self):
         doc = "https://ymca.example/media/4977"

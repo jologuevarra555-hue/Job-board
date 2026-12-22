@@ -15,6 +15,14 @@ class FindSites(unittest.TestCase):
         self.assertFalse(fs.official("toronto.ca.evil.com", "toronto.ca"))
         self.assertFalse(fs.official("faketoronto.ca", "toronto.ca"))
 
+    def test_a_charitys_own_jobs_come_before_its_help_for_job_seekers(self):
+        """Dixon Hall, TNG and Kerry's Place: "Employment Services" is a program for others, "Careers" is the job list."""
+        html = ('<a href="/employment-services/">Employment Services</a><a href="/programs/employment/">Employment</a>'
+                '<a href="/need-a-job/">Need a job?</a><a href="/join-our-team/">Join our team</a><a href="/careers/">Careers</a>')
+        got = fs.career_links(html, "https://hall.example/", "hall.example")
+        self.assertEqual(got[:2], ["https://hall.example/careers/", "https://hall.example/join-our-team/"])
+        self.assertEqual(len(got), 5)
+
     def test_career_links_keep_official_and_known_systems_only(self):
         html = ('<a href="/careers">Careers</a><a href="https://scam-jobs.example/apply">Jobs here</a>'
                 '<a href="https://td.wd3.myworkdayjobs.com/TD_Bank_Careers">Search jobs</a><a href="/news">News</a>')
@@ -53,6 +61,34 @@ class FindSites(unittest.TestCase):
         self.assertNotIn("https://evil.example/jobs", opened)
         self.assertEqual(r["platforms"][0]["platform"], "workday")
         self.assertEqual(r["links"], ["https://x.wd3.myworkdayjobs.com/en-US/Site"])
+
+    def test_careers_link_that_only_stands_on_the_about_page(self):
+        pages = {"https://www.shelter.example/": '<a href="/services/employment">Employment</a><a href="/about">About us</a>'
+                                                 '<a href="https://other.example/about">About them</a>',
+                 "https://www.shelter.example/about": '<a href="/about/join-us/careers">Careers</a>',
+                 "https://www.shelter.example/about/join-us/careers": '<a href="https://shelter.bamboohr.com/careers">Openings</a>'}
+        opened = []
+
+        class Page:
+            def __init__(self, url):
+                self.final_url, self.body = url, pages[url].encode()
+
+        def fake(url, **_):
+            opened.append(url)
+            if url not in pages:
+                raise fs.FetchError(f"{url}: HTTP 404")
+            return Page(url)
+
+        old = fs.fetch, fs.robots_allows
+        fs.fetch, fs.robots_allows = fake, lambda url: True
+        try:
+            r = fs.find({"name": "Shelter", "domain": "shelter.example"})
+        finally:
+            fs.fetch, fs.robots_allows = old
+        self.assertEqual(r["platforms"][0]["platform"], "bamboohr")
+        self.assertEqual(r["found_on"], "https://www.shelter.example/about/join-us/careers")
+        self.assertNotIn("https://other.example/about", opened)
+        self.assertLessEqual(len(opened), fs.MAX_REQUESTS)
 
     def test_name_of_workdays_canada_filter(self):
         import json
@@ -124,6 +160,7 @@ class OnePerson(unittest.TestCase):
         for text in ("Our client is a 24-year-old man who loves swimming.", "help a young lady maneuver herself with a walker",
                      "He enjoys music and uses a wheelchair.", "The individual lives in the south of the city."):
             self.assertTrue(fs.about_one_person(text), text)
+        self.assertTrue(fs.about_one_person("Location Description: Extensive health care needs and personal care. Feeding tubes."))
         for text in ("Applicants must be at least 16 years old.", "He/she is responsible for the site.",
                      "Support individuals with disabilities in their homes.", ""):
             self.assertEqual(fs.about_one_person(text), [], text)

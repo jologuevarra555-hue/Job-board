@@ -38,6 +38,13 @@ class Locations(unittest.TestCase):
         self.assertEqual(resolve("robinhood", "Edmonton, AB", "")[0], {"AB": ["Edmonton"]})
         self.assertEqual(resolve("costi", "Simcoe County", "")[0], {"ON": []})      # not Toronto, where COSTI's office is
 
+    def test_the_area_around_a_town_is_that_town(self):
+        """Muscular Dystrophy Canada: "Location: Ottawa area". The Greater Toronto Area stays a region, "work area" no place."""
+        self.assertEqual(resolve("", "Ottawa area", "")[0], {"ON": ["Ottawa"]})
+        self.assertEqual(resolve("", "Halifax Area, NS", "")[0], {"NS": ["Halifax"]})
+        self.assertNotIn("Toronto", str(resolve("", "Greater Toronto Area", "")[0]))
+        self.assertEqual(resolve("", "work area", "")[0], {})
+
     def test_a_region_names_its_province_and_leaves_other_places_alone(self):
         for said, places in (("Greater Toronto Area", {"ON": []}), ("Burnaby, Lower Mainland", {"BC": ["Burnaby"]}),
                              ("Edmonton; Greater Toronto Area", {"AB": ["Edmonton"], "ON": []})):
