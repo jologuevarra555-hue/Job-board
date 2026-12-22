@@ -7624,7 +7624,8 @@
       "found_on": "https://unitedwaywinnipeg.ca/",
       "enabled": true,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^general applica"
     },
     {
       "id": "mainstreetproject",
@@ -9644,6 +9645,142 @@
       "refresh_hours": 168
     },
     {
+      "id": "ywcalgary",
+      "company": "YW Calgary",
+      "adapter": "ukg_jobs",
+      "url": "https://www.ywcalgary.ca/careers/",
+      "official_domain": "ywcalgary.ca",
+      "found_on": "https://www.ywcalgary.ca/careers/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "youthdale",
+      "company": "Youthdale Treatment Centres",
+      "adapter": "ukg_jobs",
+      "url": "https://www.youthdale.ca/careers",
+      "official_domain": "youthdale.ca",
+      "found_on": "https://www.youthdale.ca/careers",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "afn",
+      "company": "Assembly of First Nations",
+      "adapter": "bamboohr",
+      "url": "https://afn.bamboohr.com/careers",
+      "official_domain": "afn.ca",
+      "found_on": "https://afn.ca/about-us/work-with-afn/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "egadz",
+      "company": "EGADZ (Saskatoon Downtown Youth Centre)",
+      "adapter": "own_pages",
+      "url": "https://www.egadz.ca/employment",
+      "job_path": "^/jobs/[^/]+/?$",
+      "official_domain": "egadz.ca",
+      "found_on": "https://www.egadz.ca/employment",
+      "enabled": false,
+      "default_location": "Saskatoon, SK",
+      "refresh_hours": 168
+    },
+    {
+      "id": "turningpoints",
+      "company": "Turning Points Collaborative Society",
+      "adapter": "own_pages",
+      "url": "https://turningpoints.ngo/get-involved/work-for-us",
+      "job_path": "^/jobs/[^/]+/?$",
+      "official_domain": "turningpoints.ngo",
+      "found_on": "https://turningpoints.ngo/get-involved/work-for-us",
+      "enabled": false,
+      "default_location": "Vernon, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "kwhab",
+      "company": "KW Habilitation",
+      "adapter": "own_pages",
+      "url": "https://kwhab.ca/join-us/careers-at-kw-habilitation-2/",
+      "job_path": "^/join-us/careers-at-kw-habilitation-2/(?!job-application)[^/]+/?$",
+      "official_domain": "kwhab.ca",
+      "found_on": "https://kwhab.ca/join-us/careers-at-kw-habilitation-2/",
+      "enabled": false,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "breakthrought1d",
+      "company": "Breakthrough T1D Canada",
+      "adapter": "own_pages",
+      "url": "https://jobs-ca.silkroad.com/breakthrought1d/ca",
+      "job_path": "^/breakthrought1d/ca/jobs/\\d+/?$",
+      "also_official": [
+        "jobs-ca.silkroad.com"
+      ],
+      "also_official_note": "breakthrought1d.ca's careers page links to jobs-ca.silkroad.com (SilkRoad), checked 2026-12-22.",
+      "official_domain": "breakthrought1d.ca",
+      "found_on": "https://jobs-ca.silkroad.com/breakthrought1d/ca",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ymcaceo",
+      "company": "YMCA of Central East Ontario",
+      "adapter": "pdf_list",
+      "url": "https://ymcaofceo.ca/careers/",
+      "skip_links": "application-for-employment",
+      "official_domain": "ymcaofceo.ca",
+      "found_on": "https://ymcaofceo.ca/careers/",
+      "enabled": false,
+      "default_location": "Peterborough, ON",
+      "refresh_hours": 168,
+      "home": "ON"
+    },
+    {
+      "id": "cics",
+      "company": "Centre for Immigrant and Community Services",
+      "adapter": "pdf_list",
+      "url": "https://cicscanada.com/get-involved/careers/",
+      "job_selector": ".list-row",
+      "title_selector": ".list-row-title",
+      "official_domain": "cicscanada.com",
+      "found_on": "https://cicscanada.com/get-involved/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "mhchs",
+      "company": "Medicine Hat Community Housing Society",
+      "adapter": "pdf_list",
+      "url": "https://mhchs.ca/opportunities/",
+      "list_selector": "#career",
+      "official_domain": "mhchs.ca",
+      "found_on": "https://mhchs.ca/opportunities/",
+      "enabled": false,
+      "default_location": "Medicine Hat, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cll",
+      "company": "Community Living London",
+      "adapter": "one_page",
+      "url": "https://www.cll.on.ca/careers",
+      "job_selector": ".sqs-html-content:has(> h3)",
+      "title_selector": "h3",
+      "official_domain": "cll.on.ca",
+      "found_on": "https://www.cll.on.ca/careers",
+      "enabled": false,
+      "default_location": "London, ON",
+      "refresh_hours": 168
+    },
+    {
       "id": "kiwassa",
       "company": "Kiwassa Neighbourhood House",
       "adapter": "adp_wfn",
@@ -9652,7 +9789,7 @@
       "ccId": "19000101_000001",
       "official_domain": "kiwassa.ca",
       "found_on": "https://www.kiwassa.ca/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
     },
@@ -9663,9 +9800,10 @@
       "url": "https://kcrcommunity.bamboohr.com/careers",
       "official_domain": "kcr.ca",
       "found_on": "https://kcr.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kelowna, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^general applica"
     },
     {
       "id": "thresholdhousing",
@@ -9674,7 +9812,7 @@
       "url": "https://thresholdhousing.bamboohr.com/careers",
       "official_domain": "thresholdhousing.ca",
       "found_on": "https://www.thresholdhousing.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168
     },
@@ -9704,7 +9842,8 @@
       "found_on": "https://www.communitylivingessex.org/footer/job-opportunities/",
       "enabled": true,
       "default_location": "Essex, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "clsarnia",
@@ -9716,7 +9855,8 @@
       "found_on": "https://communitylivingsarnia.org/",
       "enabled": true,
       "default_location": "Sarnia, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "clhamilton",
@@ -9728,7 +9868,8 @@
       "found_on": "https://communitylivinghamilton.com/",
       "enabled": true,
       "default_location": "Hamilton, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "cldufferin",
@@ -9740,7 +9881,8 @@
       "found_on": "https://communitylivingdufferin.ca/",
       "enabled": true,
       "default_location": "Orangeville, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "deafblindontario",
@@ -9751,7 +9893,8 @@
       "found_on": "https://deafblindontario.com/",
       "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "streethaven",
@@ -9764,7 +9907,8 @@
       "found_on": "https://streethaven.org/job-opening/",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "wocrc",
@@ -9776,7 +9920,8 @@
       "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "dayforce",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "amhskfla",
@@ -9789,7 +9934,8 @@
       "found_on": "https://amhs-kfla.ca/careers-volunteering/careers/",
       "enabled": true,
       "default_location": "Kingston, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "slcslondon",
@@ -9800,7 +9946,8 @@
       "found_on": "https://www.slcs.ca/careers/ft-case-worker-supported-independent-living-sil/",
       "enabled": true,
       "default_location": "London, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "empowersimcoe",
@@ -9814,7 +9961,8 @@
       "official_domain": "empowersimcoe.ca",
       "found_on": "https://www.empowersimcoe.ca/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "ymcamedicinehat",
@@ -9845,7 +9993,8 @@
       "found_on": "https://vacfss.com/careers",
       "enabled": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "BC"
     },
     {
       "id": "arcprograms",
@@ -9856,7 +10005,8 @@
       "found_on": "https://www.arcprograms.com/careers/",
       "enabled": true,
       "default_location": "Kelowna, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "BC"
     },
     {
       "id": "pgnfc",
@@ -9884,7 +10034,8 @@
       "found_on": "https://www.growwithtrellis.ca/careers/",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "ahwc",
@@ -9917,7 +10068,8 @@
       "official_domain": "kwsphumane.ca",
       "found_on": "https://kwsphumane.ca/careers",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "aggv",
@@ -10001,7 +10153,8 @@
       "found_on": "https://symphonynovascotia.ca/about/career-opportunities/",
       "enabled": true,
       "default_location": "Halifax, NS",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "NS"
     },
     {
       "id": "mccordstewart",
@@ -10030,7 +10183,8 @@
       "found_on": "https://capebreton.ymca.ca/careers/",
       "enabled": true,
       "default_location": "Sydney, NS",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "NS"
     },
     {
       "id": "dovercourt",
@@ -10042,7 +10196,8 @@
       "found_on": "https://dovercourt.org/about-dovercourt/employment/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "bgchamiltonhalton",
@@ -10053,7 +10208,8 @@
       "found_on": "https://www.bgchh.com/careers/",
       "enabled": true,
       "default_location": "Hamilton, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "bgcsoutheast",
@@ -10064,7 +10220,8 @@
       "found_on": "https://www.bgcsoutheast.ca/get-involved/join-our-team/",
       "enabled": true,
       "default_location": "Kingston, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "habitathmd",
@@ -10076,7 +10233,8 @@
       "official_domain": "habitathmd.ca",
       "found_on": "https://habitathmd.ca/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "habitatsouthernab",
@@ -10088,7 +10246,8 @@
       "found_on": "https://www.habitatsouthernab.ca/careers",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "cvts",
@@ -10101,7 +10260,8 @@
       "found_on": "https://cvts.ca/about/careers/",
       "enabled": true,
       "default_location": "Courtenay, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "BC"
     },
     {
       "id": "vafcs",
@@ -10115,7 +10275,8 @@
       "found_on": "https://vafcs.org/careers",
       "enabled": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "BC"
     },
     {
       "id": "foodbanksalberta",
@@ -10126,7 +10287,8 @@
       "official_domain": "foodbanksalberta.ca",
       "found_on": "https://foodbanksalberta.ca/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "kindred",
@@ -10140,7 +10302,8 @@
       "found_on": "https://www.kindred.ca/careers/",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "gspady",
@@ -10153,7 +10316,8 @@
       "found_on": "https://www.gspady.org/join-our-team",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "reginahumane",
@@ -10205,7 +10369,8 @@
       "found_on": "https://hiring.sunbeamcommunity.ca/",
       "enabled": true,
       "default_location": "Kitchener, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "missionserviceslondon",
@@ -10217,7 +10382,8 @@
       "found_on": "https://www.missionservices.ca/careers",
       "enabled": true,
       "default_location": "London, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "metacentre",
@@ -10229,7 +10395,8 @@
       "found_on": "https://metacentre.ca/careers/",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "symewoolner",
@@ -10241,7 +10408,8 @@
       "found_on": "https://symewoolner.org/careers/",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "crossroadsottawa",
@@ -10254,7 +10422,8 @@
       "found_on": "https://crossroadschildren.ca/careers",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "banyan",
@@ -10268,7 +10437,8 @@
       "found_on": "https://banyancommunityservices.org/work-with-us/current-opportunities/",
       "enabled": true,
       "default_location": "Hamilton, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "clstcatharines",
@@ -10281,7 +10451,8 @@
       "found_on": "https://www.clstcatharines.ca/careers",
       "enabled": true,
       "default_location": "St. Catharines, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "surreyhospitalsfdn",
@@ -10327,7 +10498,8 @@
       "found_on": "https://www.oma.org/about-the-oma/careers/job-postings/",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "itk",
@@ -10521,7 +10693,8 @@
       "official_domain": "kerrysplace.org",
       "found_on": "https://kerrysplace.org/working-at-kerrys-place/employment-autism-ontario/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "musculardystrophy",
@@ -10578,7 +10751,8 @@
       "found_on": "https://stmichaelshomes.org/about/job-opportunities/",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "albertametis",
@@ -10588,7 +10762,8 @@
       "official_domain": "albertametis.com",
       "found_on": "https://albertametis.com/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "mns",
@@ -10600,7 +10775,8 @@
       "official_domain": "mns.ca",
       "found_on": "https://mns.ca/opportunities/hr-careers",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "SK"
     },
     {
       "id": "jghfoundation",
@@ -10645,7 +10821,8 @@
       "found_on": "https://www.shalomvillage.ca/job-opportunities/",
       "enabled": true,
       "default_location": "Hamilton, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "cancercarefdn",
@@ -10666,7 +10843,8 @@
       "official_domain": "employabilities.ab.ca",
       "found_on": "https://www.employabilities.ab.ca/careers",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "AB"
     },
     {
       "id": "efryottawa",
@@ -10677,7 +10855,8 @@
       "found_on": "https://efryottawa.com/careers-volunteering/careers/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "cheofoundation",
@@ -10701,7 +10880,8 @@
       "found_on": "https://goodshepherd.ca/join-our-team/",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "goodwillogl",
@@ -10713,7 +10893,8 @@
       "found_on": "https://www.goodwillindustries.ca/join-our-team/",
       "enabled": true,
       "refresh_hours": 168,
-      "place_pattern": "^[A-Z][\\w .'-]+, ON$"
+      "place_pattern": "^[A-Z][\\w .'-]+, ON$",
+      "home": "ON"
     },
     {
       "id": "torontowildlife",
@@ -10738,7 +10919,8 @@
       "found_on": "https://www.startmeupniagara.ca/site/job-opportunities",
       "enabled": true,
       "default_location": "St. Catharines, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "alzheimermb",
@@ -10762,7 +10944,8 @@
       "found_on": "https://www.chkc.org/about/careers/",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "abionacentre",
@@ -10773,7 +10956,8 @@
       "found_on": "https://www.abionacentre.ca/careers/",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "jfsottawa",
@@ -10785,7 +10969,8 @@
       "found_on": "https://www.jfsottawa.com/careers/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "cldn",
@@ -10796,7 +10981,8 @@
       "found_on": "https://www.cldn.ca/employment/",
       "enabled": true,
       "default_location": "Port Perry, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "clck",
@@ -10808,7 +10994,8 @@
       "found_on": "https://www.clc-k.ca/careers/",
       "enabled": true,
       "default_location": "Chatham, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "fsottawa",
@@ -10823,7 +11010,8 @@
       "found_on": "https://familyservicesottawa.org/careers/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "ON"
     },
     {
       "id": "mila",
@@ -11015,7 +11203,8 @@
       "found_on": "https://familyconnexions.ca/current-jobs/",
       "enabled": true,
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "transfer list"
     },
     {
       "id": "dilico",

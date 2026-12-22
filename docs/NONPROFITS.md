@@ -17,7 +17,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 382 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3, listed below by trial). An empty list is normal for a
+- **Total: 385 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -106,8 +106,12 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
     Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
 - **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
   WUSC is read without its consultancies abroad.
+- **Home provinces of new employers stand in sources.json ("home": "ON")**, not in pipeline/locations.py: chat 2's reader for it is on its way
+  to main. Until then a small town written without its province may show without one.
 - **Second lookup of 215 names, 2026-12-22:** Canadian Centre for Architecture on (SmartRecruiters' public pages, as in PRIVATE.md); Kiwassa (ADP),
-  KCR Community Resources and Threshold Housing (BambooHR) prepared, off until their trial. Read by hand and left off: jobs only on Indeed (Downtown
+  KCR Community Resources and Threshold Housing (BambooHR) on after their trial. Prepared, off until their trial: Assembly of First Nations, EGADZ,
+  Turning Points, KW Habilitation, Breakthrough T1D, YMCA of Central East Ontario, CICS, Medicine Hat Community Housing, Community Living London, and
+  YW Calgary and Youthdale, whose own pages link to each UKG job (chat 5's `ukg_jobs`; other UKG employers stay unreadable). Read by hand and left off: jobs only on Indeed (Downtown
   Mission of Windsor, Hiatus House, Kamloops Aboriginal Friendship Society, Thresholds Homes and Supports), UKG (YMCA-YWCA of Winnipeg), robots.txt
   says no (Winspear Centre), other employers' jobs (Manitoba Metis Federation), nothing open or no list in the page (Kinvia, Yukon Conservation
   Society, Gardiner Museum, David Suzuki Foundation, Clements Centre, Meals on Wheels Edmonton, McMan Calgary, Citadel Theatre: a request for
