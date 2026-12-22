@@ -90,6 +90,12 @@ class OwnPages(unittest.TestCase):
         self.assertNotIn("Your name", j["text"])
         other = own_pages.parse_job_page(self.AIDE.replace("Calgary, AB", "In person."), self.HOME, self.SRC)
         self.assertIsNone(other["location"])
+        shown = own_pages.parse_job_page('<h6 class="town">Victoria</h6>' + self.AIDE.replace("Location: Calgary, AB", ""), self.HOME,
+                                         {**self.SRC, "location_selector": "h6.town"})
+        self.assertEqual(shown["location"], "Victoria")
+        province = own_pages.parse_job_page(self.AIDE.replace("Location: Calgary, AB", "Province</p><p>British Columbia"),
+                                            self.HOME, self.SRC)
+        self.assertEqual(province["location"], "British Columbia")
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
 

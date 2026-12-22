@@ -3821,7 +3821,7 @@
       "ccId": "19000101_000001",
       "official_domain": "thealex.ca",
       "found_on": "https://www.thealex.ca/impact/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "lane": "adp",
       "refresh_hours": 168
@@ -3835,7 +3835,7 @@
       "ccId": "51997736_3",
       "official_domain": "telusworldofscienceedmonton.ca",
       "found_on": "https://telusworldofscienceedmonton.ca/get-involved/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "lane": "adp",
       "refresh_hours": 168
@@ -3849,7 +3849,7 @@
       "ccId": "19000101_000001",
       "official_domain": "calgaryzoo.com",
       "found_on": "https://www.calgaryzoo.com/careers-volunteering/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "lane": "adp",
       "refresh_hours": 168
@@ -3863,10 +3863,12 @@
       "ccId": "19000101_000001",
       "official_domain": "parklandclass.org",
       "found_on": "https://www.parklandclass.org/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Red Deer, AB",
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "proprietor",
+      "skip_titles_note": "Proprietor postings ask people to share their home and describe the one person who would live there (disability, behaviour, where they live): left out, like Robin Hood Association's (2026-12-22)."
     },
     {
       "id": "mhcc",
@@ -3877,7 +3879,7 @@
       "ccId": "19000101_000001",
       "official_domain": "mentalhealthcommission.ca",
       "found_on": "https://mentalhealthcommission.ca/what-we-do/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -3891,7 +3893,7 @@
       "ccId": "19000101_000001",
       "official_domain": "manitobapossible.ca",
       "found_on": "https://www.manitobapossible.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "lane": "adp",
       "refresh_hours": 168
@@ -3905,7 +3907,7 @@
       "ccId": "19000101_000001",
       "official_domain": "magma-amgm.org",
       "found_on": "https://magma-amgm.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Moncton, NB",
       "lane": "adp",
       "refresh_hours": 168
@@ -3919,7 +3921,7 @@
       "ccId": "19000101_000001",
       "official_domain": "stellascircle.ca",
       "found_on": "https://stellascircle.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. John's, NL",
       "lane": "adp",
       "refresh_hours": 168
@@ -3933,7 +3935,7 @@
       "ccId": "19000101_000001",
       "official_domain": "surreyplace.ca",
       "found_on": "https://www.surreyplace.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -3947,7 +3949,7 @@
       "ccId": "19000101_000001",
       "official_domain": "ottawahumane.ca",
       "found_on": "https://ottawahumane.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -3961,7 +3963,7 @@
       "ccId": "26010399_576",
       "official_domain": "ysb.ca",
       "found_on": "https://www.ysb.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -3975,7 +3977,7 @@
       "ccId": "19000101_000001",
       "official_domain": "rbg.ca",
       "found_on": "https://www.rbg.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Burlington, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -3989,7 +3991,7 @@
       "ccId": "19000101_000001",
       "official_domain": "mission-services.com",
       "found_on": "https://mission-services.com/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hamilton, ON",
       "lane": "adp",
       "refresh_hours": 168
@@ -3998,7 +4000,7 @@
       "id": "renaissance",
       "company": "Renaissance",
       "adapter": "adp_wfn",
-      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&lang=en_CA",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=735b9333-1d66-4f1e-99e6-bf17f89fad8b&ccId=19000101_000001&lang=fr_CA",
       "cid": "735b9333-1d66-4f1e-99e6-bf17f89fad8b",
       "ccId": "19000101_000001",
       "official_domain": "renaissancequebec.ca",
@@ -4006,7 +4008,8 @@
       "enabled": false,
       "default_location": "Montréal, QC",
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "lang": "fr_CA"
     },
     {
       "id": "ywcasaskatoon",
@@ -4017,7 +4020,7 @@
       "ccId": "19000101_000001",
       "official_domain": "ywcasaskatoon.com",
       "found_on": "https://ywcasaskatoon.com/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saskatoon, SK",
       "lane": "adp",
       "refresh_hours": 168
@@ -4043,7 +4046,7 @@
       "url": "https://yess.bamboohr.com/careers",
       "official_domain": "yess.org",
       "found_on": "https://yess.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4065,7 +4068,7 @@
       "url": "https://amii.bamboohr.com/careers",
       "official_domain": "amii.ca",
       "found_on": "https://www.amii.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4076,7 +4079,7 @@
       "url": "https://greatervancouverfoodbank.bamboohr.com/careers",
       "official_domain": "foodbank.bc.ca",
       "found_on": "https://foodbank.bc.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Burnaby, BC",
       "refresh_hours": 168
     },
@@ -4087,7 +4090,7 @@
       "url": "https://cusointernational.bamboohr.com/careers",
       "official_domain": "cusointernational.org",
       "found_on": "https://cusointernational.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168
     },
@@ -4098,7 +4101,7 @@
       "url": "https://mitacs.bamboohr.com/careers",
       "official_domain": "mitacs.ca",
       "found_on": "https://www.mitacs.ca/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -4108,7 +4111,7 @@
       "url": "https://associationfornewcanadians.bamboohr.com/careers",
       "official_domain": "ancnl.ca",
       "found_on": "https://www.ancnl.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. John's, NL",
       "refresh_hours": 168
     },
@@ -4119,7 +4122,7 @@
       "url": "https://thestop.bamboohr.com/careers",
       "official_domain": "thestop.org",
       "found_on": "https://www.thestop.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -4130,7 +4133,7 @@
       "url": "https://coc.bamboohr.com/careers",
       "official_domain": "coc.ca",
       "found_on": "https://www.coc.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -4141,7 +4144,7 @@
       "url": "https://wesley.bamboohr.com/careers",
       "official_domain": "wesley.ca",
       "found_on": "https://wesley.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168
     },
@@ -4152,7 +4155,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/connective/CANDIDATEPORTAL/jobs",
       "official_domain": "connective.ca",
       "found_on": "https://connective.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
       "refresh_hours": 168
     },
@@ -4163,7 +4166,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/tor2716/CANDIDATEPORTAL/jobs",
       "official_domain": "chs.ca",
       "found_on": "https://www.chs.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
       "refresh_hours": 168
     },
@@ -4174,7 +4177,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/compassion/CANDIDATEPORTAL/jobs",
       "official_domain": "compassion.ca",
       "found_on": "https://www.compassion.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "London, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -4186,7 +4189,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/peelcas/CANDIDATEPORTAL/jobs",
       "official_domain": "peelcas.org",
       "found_on": "https://www.peelcas.org/get-involved/careers-working-at-peel-cas",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Mississauga, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -4198,7 +4201,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/circleofcare/CANDIDATEPORTAL/jobs",
       "official_domain": "circleofcare.com",
       "found_on": "https://circleofcare.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -4210,7 +4213,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/indwell/CANDIDATEPORTAL/jobs",
       "official_domain": "indwell.ca",
       "found_on": "https://indwell.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hamilton, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -4222,7 +4225,7 @@
       "url": "https://jobs.dayforcehcm.com/en-US/evergreen/CANDIDATEPORTAL/jobs",
       "official_domain": "evergreen.ca",
       "found_on": "https://www.evergreen.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "lane": "dayforce",
       "refresh_hours": 168
@@ -4234,7 +4237,7 @@
       "url": "https://baptisthousingseniorsliving.applytojob.com/apply",
       "official_domain": "baptisthousing.org",
       "found_on": "https://www.baptisthousing.org/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -4244,7 +4247,7 @@
       "url": "https://parkinsoncanada.applytojob.com/apply",
       "official_domain": "parkinson.ca",
       "found_on": "https://www.parkinson.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -4255,7 +4258,8 @@
       "official_domain": "cmha-yr.on.ca",
       "found_on": "https://cmha-yr.on.ca/",
       "enabled": false,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-22: the JazzHR list no longer shows jobs in a readable form; cmha-yr.on.ca now sends applicants to UKG (recruiting.ultipro.ca), which is not readable. Kept off."
     },
     {
       "id": "visionloss",
@@ -4266,7 +4270,7 @@
       "board": "vlrc",
       "official_domain": "visionlossrehab.ca",
       "found_on": "https://visionlossrehab.ca/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168
     },
     {
@@ -4280,7 +4284,7 @@
       "also_official_note": "lumenus.ca's careers page links to lumenus.hiringplatform.ca (HiringPlatform by VidCruiter), checked 2026-12-22.",
       "official_domain": "lumenus.ca",
       "found_on": "https://www.lumenus.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -4293,7 +4297,7 @@
       "tenant": "csagroup",
       "site": "csagroup",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
@@ -4318,7 +4322,7 @@
       "also_official_note": "winnifredstewart.com's careers page links to winnifredstewart.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "winnifredstewart.com",
       "found_on": "https://www.winnifredstewart.com/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4333,7 +4337,7 @@
       "also_official_note": "ywcahamilton.org's careers page links to ywcahamilton.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "ywcahamilton.org",
       "found_on": "https://ywcahamilton.org/about/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168
     },
@@ -4348,7 +4352,7 @@
       "also_official_note": "heritagepark.ca's careers page links to heritagepark.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "heritagepark.ca",
       "found_on": "https://heritagepark.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
@@ -4363,7 +4367,7 @@
       "also_official_note": "abcheadstart.org's careers page links to abcheadstartsociety.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "abcheadstart.org",
       "found_on": "https://www.abcheadstart.org/get-involved/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4378,7 +4382,7 @@
       "also_official_note": "phoenixsociety.com's careers page links to phoenixsociety.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "phoenixsociety.com",
       "found_on": "https://phoenixsociety.com/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Surrey, BC",
       "refresh_hours": 168
     },
@@ -4393,7 +4397,7 @@
       "also_official_note": "assiniboinepark.ca's careers page links to assiniboineparkconservancy.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "assiniboinepark.ca",
       "found_on": "https://www.assiniboinepark.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168
     },
@@ -4408,7 +4412,7 @@
       "also_official_note": "unitedwaywinnipeg.ca's careers page links to unitedwaywinnipegcareers.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "unitedwaywinnipeg.ca",
       "found_on": "https://unitedwaywinnipeg.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168
     },
@@ -4423,23 +4427,8 @@
       "also_official_note": "mainstreetproject.ca's careers page links to mainstreetproject.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
       "official_domain": "mainstreetproject.ca",
       "found_on": "https://www.mainstreetproject.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168
-    },
-    {
-      "id": "calgaryhumane",
-      "company": "Calgary Humane Society",
-      "adapter": "easyapply",
-      "url": "https://calgaryhumane.easyapply.co/",
-      "also_official": [
-        "easyapply.co"
-      ],
-      "also_official_note": "calgaryhumane.ca's careers page links to calgaryhumane.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
-      "official_domain": "calgaryhumane.ca",
-      "found_on": "https://www.calgaryhumane.ca/careers/",
-      "enabled": false,
-      "default_location": "Calgary, AB",
       "refresh_hours": 168
     },
     {
@@ -4450,7 +4439,7 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "hopemission.com",
       "found_on": "https://hopemission.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4463,7 +4452,7 @@
       "skip_titles": "template",
       "official_domain": "shepherdscare.org",
       "found_on": "https://www.shepherdscare.org/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4477,9 +4466,10 @@
       "text_selector": ".working_at_phs",
       "official_domain": "phs.ca",
       "found_on": "https://www.phs.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "location_selector": ".working_at_phs h6.subtitle"
     },
     {
       "id": "ywcabc",
@@ -4489,7 +4479,7 @@
       "job_path": "^/careers/[a-z0-9-]+/?$",
       "official_domain": "ywcabc.org",
       "found_on": "https://ywcabc.org/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
     },
@@ -4502,7 +4492,7 @@
       "text_selector": ".elementor-location-single",
       "official_domain": "cltoronto.ca",
       "found_on": "https://cltoronto.ca/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
     },
@@ -4514,7 +4504,7 @@
       "job_path": "^/careers-[a-z0-9-]+/?$",
       "official_domain": "bentarrow.ca",
       "found_on": "https://bentarrow.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
     },
@@ -4551,6 +4541,281 @@
       "job_path": "^/en/job-postings/[a-z0-9-]+/?$",
       "official_domain": "sja.ca",
       "found_on": "https://sja.ca/en/careers",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "familyservicetoronto",
+      "company": "Family Service Toronto",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=57d8282e-c46e-4a14-b6c4-cd8630b45171&ccId=9203462203533_3&lang=en_CA",
+      "cid": "57d8282e-c46e-4a14-b6c4-cd8630b45171",
+      "ccId": "9203462203533_3",
+      "official_domain": "familyservicetoronto.org",
+      "found_on": "https://familyservicetoronto.org/get-involved/employment/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nativechild",
+      "company": "Native Child and Family Services of Toronto",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9a8676c0-01ed-4771-b210-f71a3d340f5f&ccId=19000101_000003&lang=en_CA",
+      "cid": "9a8676c0-01ed-4771-b210-f71a3d340f5f",
+      "ccId": "19000101_000003",
+      "official_domain": "nativechild.org",
+      "found_on": "https://nativechild.org/about-us/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "lane": "adp",
+      "refresh_hours": 168
+    },
+    {
+      "id": "e4c",
+      "company": "e4c",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5f8c562c-cfbb-4305-a8d0-7f42f645f6ba&ccId=9203184502222_3&lang=en_US",
+      "cid": "5f8c562c-cfbb-4305-a8d0-7f42f645f6ba",
+      "ccId": "9203184502222_3",
+      "official_domain": "e4calberta.org",
+      "found_on": "https://e4calberta.org/careers/",
+      "enabled": false,
+      "default_location": "Edmonton, AB",
+      "lane": "adp",
+      "refresh_hours": 168,
+      "lang": "en_US"
+    },
+    {
+      "id": "innfromthecold",
+      "company": "Inn from the Cold",
+      "adapter": "bamboohr",
+      "url": "https://innfromthecold.bamboohr.com/careers",
+      "official_domain": "innfromthecold.org",
+      "found_on": "https://innfromthecold.org/careers/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ecojustice",
+      "company": "Ecojustice",
+      "adapter": "bamboohr",
+      "url": "https://ecojustice.bamboohr.com/careers",
+      "official_domain": "ecojustice.ca",
+      "found_on": "https://ecojustice.ca/join-our-team/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "wusc",
+      "company": "World University Service of Canada",
+      "adapter": "bamboohr",
+      "url": "https://wusc.bamboohr.com/careers",
+      "official_domain": "wusc.ca",
+      "found_on": "https://wusc.ca/careers/",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cifar",
+      "company": "CIFAR",
+      "adapter": "bamboohr",
+      "url": "https://cifar.bamboohr.com/careers",
+      "official_domain": "cifar.ca",
+      "found_on": "https://cifar.ca/career/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "feednovascotia",
+      "company": "Feed Nova Scotia",
+      "adapter": "bamboohr",
+      "url": "https://feednovascotia.bamboohr.com/careers",
+      "official_domain": "feednovascotia.ca",
+      "found_on": "https://feednovascotia.ca/career-postings/",
+      "enabled": false,
+      "default_location": "Dartmouth, NS",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ymcaswnb",
+      "company": "YMCA of Southwestern New Brunswick",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/yswnb/CANDIDATEPORTAL/jobs",
+      "official_domain": "swnb.ymca.ca",
+      "found_on": "https://swnb.ymca.ca/about/careers/",
+      "enabled": false,
+      "default_location": "Saint John, NB",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "telusspark",
+      "company": "TELUS Spark Science Centre",
+      "adapter": "easyapply",
+      "url": "https://telussparksciencecentre.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "sparkscience.ca's careers page links to telussparksciencecentre.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "sparkscience.ca",
+      "found_on": "https://www.sparkscience.ca/careers",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "beaconcs",
+      "company": "Beacon Community Services",
+      "adapter": "easyapply",
+      "url": "https://beaconcommunityservices.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "beaconcs.ca's careers page links to beaconcommunityservices.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "beaconcs.ca",
+      "found_on": "https://beaconcs.ca/careers/",
+      "enabled": false,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "askwellness",
+      "company": "ASK Wellness Society",
+      "adapter": "easyapply",
+      "url": "https://askwellnesssociety.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "askwellness.ca's careers page links to askwellnesssociety.easyapply.co (EasyApply by GetHired); its jobs open on easyapply.co, checked 2026-12-22.",
+      "official_domain": "askwellness.ca",
+      "found_on": "https://askwellness.ca/careers/",
+      "enabled": false,
+      "default_location": "Kamloops, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "unisonalberta",
+      "company": "Unison Alberta",
+      "adapter": "own_pages",
+      "url": "https://unisonalberta.com/careers/",
+      "job_path": "^/careers/[a-z0-9-]+/?$",
+      "official_domain": "unisonalberta.com",
+      "found_on": "https://unisonalberta.com/careers/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "glenbow",
+      "company": "Glenbow Museum",
+      "adapter": "own_pages",
+      "url": "https://glenbow.org/about/careers/",
+      "job_path": "^/jobs/[a-z0-9-]+/?$",
+      "official_domain": "glenbow.org",
+      "found_on": "https://glenbow.org/about/careers/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "perimeter",
+      "company": "Perimeter Institute",
+      "adapter": "own_pages",
+      "url": "https://perimeterinstitute.ca/careers",
+      "job_path": "^/jobs/[a-z0-9-]+/?$",
+      "official_domain": "perimeterinstitute.ca",
+      "found_on": "https://perimeterinstitute.ca/careers",
+      "enabled": false,
+      "default_location": "Waterloo, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "greenpeace",
+      "company": "Greenpeace Canada",
+      "adapter": "own_pages",
+      "url": "https://www.greenpeace.org/canada/en/jobs/",
+      "job_path": "^/canada/en/job/\\d+/[a-z0-9-]+/?$",
+      "official_domain": "greenpeace.org",
+      "found_on": "https://www.greenpeace.org/canada/en/jobs/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "winnipeghumane",
+      "company": "Winnipeg Humane Society",
+      "adapter": "own_pages",
+      "url": "https://winnipeghumanesociety.ca/about/who-we-are/careers/",
+      "job_path": "^/career/[a-z0-9-]+/?$",
+      "official_domain": "winnipeghumanesociety.ca",
+      "found_on": "https://winnipeghumanesociety.ca/about/who-we-are/careers/",
+      "enabled": false,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "novascotiaspca",
+      "company": "Nova Scotia SPCA",
+      "adapter": "own_pages",
+      "url": "https://www.novascotiaspca.ca/careers/",
+      "job_path": "^/careers/[a-z0-9-]+/?$",
+      "official_domain": "novascotiaspca.ca",
+      "found_on": "https://www.novascotiaspca.ca/careers/",
+      "enabled": false,
+      "refresh_hours": 168
+    },
+    {
+      "id": "the519",
+      "company": "The 519",
+      "adapter": "own_pages",
+      "url": "https://www.the519.org/about/careers/",
+      "job_path": "^/jobs/[a-z0-9-]+/?$",
+      "official_domain": "the519.org",
+      "found_on": "https://www.the519.org/about/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "harbourfront",
+      "company": "Harbourfront Centre",
+      "adapter": "own_pages",
+      "url": "https://harbourfrontcentre.com/careers/",
+      "job_path": "^/job-post/[a-z0-9-]+/?$",
+      "official_domain": "harbourfrontcentre.com",
+      "found_on": "https://harbourfrontcentre.com/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "phoenixyouth",
+      "company": "Phoenix Youth Programs",
+      "adapter": "own_pages",
+      "url": "https://www.phoenixyouth.ca/career-opportunities",
+      "job_path": "^/career-opportunities/[a-z0-9-]+/?$",
+      "official_domain": "phoenixyouth.ca",
+      "found_on": "https://www.phoenixyouth.ca/career-opportunities",
+      "enabled": false,
+      "default_location": "Halifax, NS",
+      "refresh_hours": 168
+    },
+    {
+      "id": "canadianwomen",
+      "company": "Canadian Women's Foundation",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/canadianwomen",
+      "job_path": "^/jobs/canadianwomen/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "canadianwomen.org's careers page uses Collage (secure.collage.co/jobs/canadianwomen), whose page links back to it, checked 2026-12-22.",
+      "official_domain": "canadianwomen.org",
+      "found_on": "https://secure.collage.co/jobs/canadianwomen",
       "enabled": false,
       "refresh_hours": 168
     }

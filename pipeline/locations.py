@@ -51,17 +51,25 @@ REGIONAL = {**dict.fromkeys(("alberta", "ahs", "wcb", "nait", "rmwb", "norquest"
             "sasktel": "SK", "interiorhealth": "BC", "icbc": "BC", "nshealth": "NS", "novascotia": "NS"}
 # chat 3's non-profits: those that work in one city, and those that work in one province
 LOCAL.update({
-    **dict.fromkeys(("boylestreet", "edmontonhumane", "bgcbigs", "homewardtrust", "cmhaedmonton"), "Edmonton AB"),
-    **dict.fromkeys(("calgarydropin", "calgaryhomeless", "carya"), "Calgary AB"),
-    **dict.fromkeys(("torontohumane", "stridestoronto", "woodgreen", "ysm", "jvstoronto"), "Toronto ON"),
+    **dict.fromkeys(("boylestreet", "edmontonhumane", "bgcbigs", "homewardtrust", "cmhaedmonton", "twose", "yess",
+                     "winnifredstewart", "abcheadstart", "bentarrow"), "Edmonton AB"),
+    **dict.fromkeys(("calgarydropin", "calgaryhomeless", "carya", "thealex", "calgaryzoo", "scopesociety", "heritagepark"), "Calgary AB"),
+    **dict.fromkeys(("torontohumane", "stridestoronto", "woodgreen", "ysm", "jvstoronto", "surreyplace", "thestop",
+                     "operacanada", "circleofcare", "lumenus", "cltoronto"), "Toronto ON"),
     "robinhood": "Sherwood Park AB", "banffcentre": "Banff AB", "covenanthousebc": "Vancouver BC",
-    "oldbrewery": "Montréal QC",
+    "oldbrewery": "Montréal QC", "ottawahumane": "Ottawa ON", "ysbottawa": "Ottawa ON",
+    "manitobapossible": "Winnipeg MB", "assiniboinepark": "Winnipeg MB", "unitedwaywinnipeg": "Winnipeg MB",
+    "mainstreetproject": "Winnipeg MB", "missionhamilton": "Hamilton ON", "wesleyurban": "Hamilton ON", "ywcahamilton": "Hamilton ON",
+    "ywcasaskatoon": "Saskatoon SK", "creativeoptions": "Regina SK", "magma": "Moncton NB", "stellascircle": "St. John's NL",
 })
 REGIONAL.update({
-    **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany"), "AB"),
-    **dict.fromkeys(("raincity", "optionsbc", "ymcabc", "bcspca", "successbc", "cmhabc", "issbc"), "BC"),
-    **dict.fromkeys(("costi", "cmhaontario", "ymcathreerivers", "ymcaswo", "ontariospca"), "ON"),
-    "ymcaquebec": "QC",
+    **dict.fromkeys(("casamentalhealth", "cssalberta", "woodshomes", "bethany", "parklandclass", "hopemission",
+                     "shepherdscare"), "AB"),
+    **dict.fromkeys(("raincity", "optionsbc", "ymcabc", "bcspca", "successbc", "cmhabc", "issbc", "vancouverfoodbank",
+                     "connective", "baptisthousing", "phoenixsociety", "phs", "ywcabc"), "BC"),
+    **dict.fromkeys(("costi", "cmhaontario", "ymcathreerivers", "ymcaswo", "ontariospca", "rbg", "peelcas",
+                     "indwell", "cmhayork"), "ON"),
+    "ymcaquebec": "QC", "renaissance": "QC", "ancnl": "NL",
 })
 # employers that write the town and then the building: "Calgary Suncor Building", "Edmonton Regional Office"
 TOWN_FIRST = {"keyera", "aer"}

@@ -14,6 +14,9 @@ parse functions.
 
 Optional: "skip_titles", a pattern (upper or lower case alike) for jobs that are never read or saved. Robin Hood
 Association (2026-12-22) uses it for home support jobs whose text describes the one person the worker would live with.
+
+Optional: "lang": "fr_CA" for an employer that posts in French only: the English list is then empty (Renaissance Québec,
+2026-12-22: 0 jobs in English, 46 in French).
 """
 import json
 import re
@@ -31,8 +34,12 @@ PER_PAGE = 20
 MAX_JOBS = 500
 
 
+def _lang(source) -> str:
+    return source.get("lang") or "en_CA"
+
+
 def _query(source) -> str:
-    return f"cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&lang=en_CA&locale=en_CA"
+    return f"cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&lang={_lang(source)}&locale={_lang(source)}"
 
 
 def list_url(source, skip: int) -> str:
@@ -44,7 +51,7 @@ def detail_url(source, item_id: str) -> str:
 
 
 def job_link(source, item_id: str) -> str:
-    return f"{PAGE}?cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&jobId={item_id}&lang=en_CA"
+    return f"{PAGE}?cid={source['cid']}&ccId={source.get('ccId', '19000101_000001')}&jobId={item_id}&lang={_lang(source)}"
 
 
 def _place(req) -> str:

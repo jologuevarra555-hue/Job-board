@@ -201,6 +201,15 @@ class AdpWorkforceNow(unittest.TestCase):
         self.assertNotIn("The list showed", r.message)                 # the list was read whole
         self.assertFalse([u for u in asked if "92_1?" in u])
 
+    def test_an_employer_that_posts_in_french_only(self):
+        p0 = json.dumps({"jobRequisitions": [self.req("92_1", "Commis")], "meta": {"totalNumber": 1}})
+        pages = {"job-requisitions/92_1?": json.dumps({**self.req("92_1", "Commis"), "requisitionDescription": "<p>Trier.</p>"}),
+                 "$skip=0": p0}
+        r, saved, asked = run(adp_wfn, {**self.SRC, "lang": "fr_CA"}, pages)
+        self.assertEqual(r.status, "ok", r.message)
+        self.assertTrue(all("lang=fr_CA&locale=fr_CA" in u for u in asked))
+        self.assertTrue(saved["1"]["posting_url"].endswith("&lang=fr_CA"))
+
 
 if __name__ == "__main__":
     unittest.main()

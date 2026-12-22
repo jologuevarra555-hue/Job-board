@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline.extract import check_fields, extract_fields, scan_labels
-from pipeline.normalize import normalize_all
+from pipeline.normalize import build_job, normalize_all
 
 HEADER = ("TITLE: Forensic Video Analyst I\nDIVISION: Investigation\n"
           "SECTION: Forensic Services, Forensic Video Unit\nSTATUS: Regular Full-Time\n"
@@ -119,6 +119,17 @@ class ThroughNormalize(unittest.TestCase):
         self.assertEqual([j["employment_status"] for j in jobs],
                          ["Regular Full-Time"] * 3 + ["Temporary Full-Time", "Temporary Part-Time"])
         self.assertFalse([w for j in jobs for w in j["warnings"] if w.startswith("check_")])
+
+    def test_a_deadline_with_last_years_number_does_not_hide_the_job(self):
+        def closing(posted, closes):
+            p = raw("Clerk", "https://e.ca/1", "Clerk. Closing Date: " + closes)
+            p["structured"] = {"posted_date": posted, "closing_date": closes, "closing_date_text": closes + " (as posted)"}
+            j = build_job(p, {"id": "t", "company": "T"}, {})
+            return j["closing_date"], j["closing_date_text"]
+        self.assertEqual(closing("2026-12-17", "2026-01-04"), (None, "2026-01-04 (as posted)"))      # Government of Alberta
+        self.assertEqual(closing("2026-12-17", "2027-01-04")[0], "2027-01-04")
+        self.assertEqual(closing("2026-12-17", "2026-12-10")[0], "2026-12-10")                       # posted again: really over
+        self.assertEqual(closing(None, "2026-01-04")[0], "2026-01-04")
 
 
 if __name__ == "__main__":

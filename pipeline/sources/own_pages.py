@@ -9,6 +9,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "text_selector" (CSS): the part of the job page that holds the posting. Without it: the page's <main> or <article>.
  * "title_selector" (CSS, default "h1"): the job's title on its page. The links often say only "Learn more". A page
    without it: the page's <title>, up to the " | " before the organization's name.
+ * "location_selector" (CSS): where the page shows the job's town, for an organization with work in several (PHS: Vancouver
+   and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
 A link to a page that is gone (HTTP 404) is left out: people could not open that job either.
@@ -50,11 +52,13 @@ def _said(text, *names):
     return None
 
 
-def _place(text):
-    """What a "Location" line says, when it names a town: "In person." or a shelter's name is left to the place in
-    sources.json ("default_location") and pipeline/locations.py."""
-    said = _said(text, "Location", "Work Location")
-    return said if said and any(resolve("", said, "")[0].values()) else None
+def _place(text, shown=None):
+    """The place the page shows ("location_selector"), else what a "Location" or "Province" line says, when it names a
+    town or province: "In person." or a shelter's name is left to pipeline/locations.py."""
+    for said in (shown, _said(text, "Location", "Work Location"), _said(text, "Province")):
+        if said and resolve("", said, "")[0]:
+            return said
+    return None
 
 
 def parse_listing(html: str, base_url: str, source) -> list:
@@ -83,6 +87,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
 def parse_job_page(html: str, url: str, source) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     title = _text(soup.select_one(source.get("title_selector") or "h1")) or re.split(r" [|–] ", _text(soup.title))[0]
+    place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
     body = soup.select(source["text_selector"]) if source.get("text_selector") else [soup.find("main") or soup.find("article")]
@@ -98,7 +103,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status"),
-            "department": _said(text, "Department"), "classification": None, "location": _place(text),
+            "department": _said(text, "Department"), "classification": None, "location": _place(text, place),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
