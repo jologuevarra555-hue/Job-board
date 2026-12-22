@@ -208,6 +208,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
     place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)
     if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
         place = next((_text(x) for x in soup.select(".ATS-commitment-and-location span") if any(resolve("", _text(x), "")[0].values())), None)
     for dot in soup.select(".ATS-bullet-point"):          # Collage: a drawn dot between "Full Time", "Remote" and the pay
@@ -229,7 +230,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
         except ValueError:                                # not a day of the calendar: say nothing
             pass
     status = found.get("employment_status") or ""
-    if re.fullmatch(r"(?:open|closed|active)\b.*", status, re.I):            # the posting's status, not the job's
+    if re.fullmatch(r"(?:open|closed|active|this posting)\b.*", status, re.I | re.S):     # the posting's status, not the job's
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),

@@ -56,7 +56,8 @@ TAIL = re.compile(r"[\s\-–—|:]*(?:\(?\b(?:view|download|open|read)\b(?: the|
                   r"\((?:pdf|docx?)[^)]*\)|\bpdf|:? word document|\.pdf|\.docx?)\s*$", re.I)
 # what a title carries besides the title: "Position: ...", "... | Deadline: December 15, 2026", "... (Office: 8210 Yellowhead Trail NW)"
 LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|offre d['’]emploi|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
-EXTRA = re.compile(r"[\s|–—-]*(?:\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
+EXTRA = re.compile(r"[\s|–—-]*(?:[–—-] ?\d+ (?:(?:full|part)[- ]time )?(?:positions?|openings?)(?: available)?|"
+                   r"\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
                    r"\((?:job description attached|internal ?(?:/|&|and) ?external|external|internal/external posting)\)|"
                    r"(?:\||[–—-]) ?(?:application )?(?:deadline|closing date|closes)\b.*|"
                    r"[–—-] ?(?:january|february|march|april|may|june|july|august|september|october|november|december|"

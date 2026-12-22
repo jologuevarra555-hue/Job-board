@@ -308,7 +308,8 @@ class PdfList(unittest.TestCase):
                             ("Data Analyst – Sept 2026", "Data Analyst"), ("Manager – Homeshare (Job Description Attached)", "Manager – Homeshare"),
                             ("Senior InHouse Counsel Job Posting – Hybrid Role", "Senior InHouse Counsel – Hybrid Role"),
                             ("Case Manager (12-Month Term)", "Case Manager (12-Month Term)"), ("Position Coordinator", "Position Coordinator"),
-                            ("Nurse – External Relations", "Nurse – External Relations")):
+                            ("Nurse – External Relations", "Nurse – External Relations"),
+                            ("Housing Programs Coordinator – 1 full time position available.", "Housing Programs Coordinator")):
             self.assertEqual(pdf_list.tidy_title(shown), name)
         self.assertEqual(pdf_list._value("Permanent Full -Time Program: Maintenance Start Date: ASAP"), "Permanent Full-time")
         self.assertEqual(pdf_list._value("Surrey, New Westminster Hourly Rate: $31.56"), "Surrey, New Westminster")
@@ -330,6 +331,12 @@ class PdfList(unittest.TestCase):
             self.assertEqual([r["url"] for r in rows], [wanted], base)
         rows = own_pages.parse_listing('<base href="/"><a href="jobs/cook">Cook</a>', "https://org.example/about/careers", {"job_path": "^/jobs/"})
         self.assertEqual([r["url"] for r in rows], ["https://org.example/jobs/cook"])
+
+    def test_the_postings_number_and_status_are_not_the_jobs(self):
+        """KW Habilitation: "(Job ID: 26123189)" in the title, and "Vacancy Status: This posting relates to current vacancies"."""
+        page = f"<h1>PART-TIME Worker (Job ID: 26123189)</h1><main>{LONG}<p>Vacancy Status: This posting relates to current vacancies.</p></main>"
+        job = own_pages.parse_job_page(page, "https://org.example/jobs/worker", {})
+        self.assertEqual((job["title"], job["employment_status"]), ("PART-TIME Worker", None))
 
     def test_invisible_characters_are_not_part_of_a_title(self):
         page = '<h1>F\u200dull Time Recep\u00adtionist</h1>'

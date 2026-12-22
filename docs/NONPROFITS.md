@@ -107,11 +107,14 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Still off after the trial of 2026-12-22** (the other 43 of the two groups above are on): McConnell Foundation (its BambooHR gives no list).
   WUSC is read without its consultancies abroad.
 - **Home provinces of new employers stand in sources.json ("home": "ON" or "home": "Windsor ON")**, not in pipeline/locations.py (Build 158).
+- **Sixth lists, 2026-12-22** (`candidates_nonprofits6a.json`, `6b`): 134 unions, professional bodies, automobile clubs, independent schools, sport and
+  policy bodies. All are non-profit organizations; credit unions and co-ops stay private (docs/HANDOFF.md).
 - **Second lookup of 215 names, 2026-12-22:** Canadian Centre for Architecture on (SmartRecruiters' public pages, as in PRIVATE.md); Kiwassa (ADP),
   KCR Community Resources and Threshold Housing (BambooHR) on after their trial. On after their trial too:
   Assembly of First Nations, EGADZ, Turning Points, YMCA of Central East Ontario (`places`: a branch gives its town), CICS, Medicine Hat Community
   Housing, Community Living London, and YW Calgary, whose own page links to each UKG job (chat 5's `ukg_jobs`; other UKG employers stay unreadable).
-  Off until a job page has been sampled: KW Habilitation, Breakthrough T1D (SilkRoad), Youthdale (also links to UKG jobs). Read by hand and left off: jobs only on Indeed (Downtown
+  Being tried: KW Habilitation, Breakthrough T1D (SilkRoad job pages carry standard job data: `schema_jobs`), Community Living Oshawa/Clarington.
+  Youthdale stays off: the UKG links on its own page lead to pages without a job. Read by hand and left off: jobs only on Indeed (Downtown
   Mission of Windsor, Hiatus House, Kamloops Aboriginal Friendship Society, Thresholds Homes and Supports), UKG (YMCA-YWCA of Winnipeg), robots.txt
   says no (Winspear Centre), other employers' jobs (Manitoba Metis Federation), nothing open or no list in the page (Kinvia, Yukon Conservation
   Society, Gardiner Museum, David Suzuki Foundation, Clements Centre, Meals on Wheels Edmonton, McMan Calgary, Citadel Theatre: a request for

@@ -9658,7 +9658,7 @@
       "enabled": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
-      "skip_titles": "practicum"
+      "skip_titles": "practicum|student placement"
     },
     {
       "id": "youthdale",
@@ -9716,14 +9716,15 @@
       "found_on": "https://kwhab.ca/join-us/careers-at-kw-habilitation-2/",
       "enabled": false,
       "default_location": "Kitchener, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".elementor-location-single"
     },
     {
       "id": "breakthrought1d",
       "company": "Breakthrough T1D Canada",
-      "adapter": "own_pages",
+      "adapter": "schema_jobs",
       "url": "https://jobs-ca.silkroad.com/breakthrought1d/ca",
-      "job_path": "^/breakthrought1d/ca/jobs/\\d+/?$",
+      "job_path": "/breakthrought1d/ca/jobs/",
       "also_official": [
         "jobs-ca.silkroad.com"
       ],
@@ -12660,6 +12661,18 @@
       "found_on": "https://www.merritt.ca/government/careers/",
       "enabled": true,
       "default_location": "Merritt, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cloc",
+      "company": "Community Living Oshawa/Clarington",
+      "adapter": "one_page",
+      "url": "https://communitylivingoc.ca/employment/current-opportunities/",
+      "heading_selector": ".elementor-widget-container > h1 + p, .elementor-widget-container > h1 + p + p:has(> strong), .elementor-widget-container > h3",
+      "official_domain": "communitylivingoc.ca",
+      "found_on": "https://communitylivingoc.ca/employment/current-opportunities/",
+      "enabled": false,
+      "default_location": "Oshawa, ON",
       "refresh_hours": 168
     }
   ]

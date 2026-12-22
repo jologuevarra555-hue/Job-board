@@ -1,0 +1,407 @@
+{
+ "note": "Chat 3, list 6a: unions, professional bodies, automobile clubs, independent schools, sport and policy bodies not looked at before (docs/NONPROFITS.md), 2026-12-22. Run: only = list:nonprofits6a",
+ "candidates": [
+  {
+   "name": "Public Service Alliance of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "psacunion.ca"
+  },
+  {
+   "name": "OPSEU/SEFPO",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "opseu.org"
+  },
+  {
+   "name": "BC General Employees' Union",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcgeu.ca"
+  },
+  {
+   "name": "Hospital Employees' Union",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "heu.org"
+  },
+  {
+   "name": "Ontario Nurses' Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ona.org"
+  },
+  {
+   "name": "British Columbia Nurses' Union",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcnu.org"
+  },
+  {
+   "name": "Alberta Union of Provincial Employees",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "aupe.org"
+  },
+  {
+   "name": "United Nurses of Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "una.ca"
+  },
+  {
+   "name": "Elementary Teachers' Federation of Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "etfo.ca"
+  },
+  {
+   "name": "Ontario Secondary School Teachers' Federation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "osstf.on.ca"
+  },
+  {
+   "name": "Alberta Teachers' Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "teachers.ab.ca"
+  },
+  {
+   "name": "BC Teachers' Federation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bctf.ca"
+  },
+  {
+   "name": "Professional Institute of the Public Service of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pipsc.ca"
+  },
+  {
+   "name": "Canadian Labour Congress",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "canadianlabour.ca"
+  },
+  {
+   "name": "College of Nurses of Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cno.org"
+  },
+  {
+   "name": "College of Physicians and Surgeons of Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cpso.on.ca"
+  },
+  {
+   "name": "College of Physicians and Surgeons of BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "cpsbc.ca"
+  },
+  {
+   "name": "BC College of Nurses and Midwives",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bccnm.ca"
+  },
+  {
+   "name": "Law Society of British Columbia",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "lawsociety.bc.ca"
+  },
+  {
+   "name": "Law Society of Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "lawsociety.ab.ca"
+  },
+  {
+   "name": "APEGA",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "apega.ca"
+  },
+  {
+   "name": "Royal College of Physicians and Surgeons of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "royalcollege.ca"
+  },
+  {
+   "name": "Canadian Bar Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cba.org"
+  },
+  {
+   "name": "Canadian Chamber of Commerce",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "chamber.ca"
+  },
+  {
+   "name": "Toronto Region Board of Trade",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bot.com"
+  },
+  {
+   "name": "Greater Vancouver Board of Trade",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "boardoftrade.com"
+  },
+  {
+   "name": "Canadian Federation of Independent Business",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfib-fcei.ca"
+  },
+  {
+   "name": "CAA South Central Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "caasco.com"
+  },
+  {
+   "name": "CAA Club Group",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "caa.ca"
+  },
+  {
+   "name": "BCAA",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcaa.com"
+  },
+  {
+   "name": "Alberta Motor Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ama.ab.ca"
+  },
+  {
+   "name": "CAA Manitoba",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "caamanitoba.com"
+  },
+  {
+   "name": "CAA Saskatchewan",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "caask.ca"
+  },
+  {
+   "name": "CAA-Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "caaquebec.com"
+  },
+  {
+   "name": "CAA Atlantic",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "atlantic.caa.ca"
+  },
+  {
+   "name": "CAA North and East Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "caaneo.ca"
+  },
+  {
+   "name": "CAA Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "caaniagara.ca"
+  },
+  {
+   "name": "Pacific Blue Cross",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pac.bluecross.ca"
+  },
+  {
+   "name": "Manitoba Blue Cross",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "mb.bluecross.ca"
+  },
+  {
+   "name": "Saskatchewan Blue Cross",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "sk.bluecross.ca"
+  },
+  {
+   "name": "Medavie Blue Cross",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "medaviebc.ca"
+  },
+  {
+   "name": "CIRA",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cira.ca"
+  },
+  {
+   "name": "TRIUMF",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "triumf.ca"
+  },
+  {
+   "name": "Genome BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "genomebc.ca"
+  },
+  {
+   "name": "CANARIE",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "canarie.ca"
+  },
+  {
+   "name": "Invest Ottawa",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "investottawa.ca"
+  },
+  {
+   "name": "Accreditation Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "accreditation.ca"
+  },
+  {
+   "name": "Institute for Clinical Evaluative Sciences",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ices.on.ca"
+  },
+  {
+   "name": "Holland Bloorview Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hollandbloorview.ca"
+  },
+  {
+   "name": "Menno Place",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "mennoplace.ca"
+  },
+  {
+   "name": "Upper Canada College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ucc.on.ca"
+  },
+  {
+   "name": "Branksome Hall",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "branksome.on.ca"
+  },
+  {
+   "name": "Havergal College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "havergal.on.ca"
+  },
+  {
+   "name": "Crescent School",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "crescentschool.org"
+  },
+  {
+   "name": "Bishop Strachan School",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bss.on.ca"
+  },
+  {
+   "name": "Ridley College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ridleycollege.com"
+  },
+  {
+   "name": "Appleby College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "appleby.on.ca"
+  },
+  {
+   "name": "St. Andrew's College",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sac.on.ca"
+  },
+  {
+   "name": "Shawnigan Lake School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "shawnigan.ca"
+  },
+  {
+   "name": "Brentwood College School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "brentwood.ca"
+  },
+  {
+   "name": "St. George's School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "stgeorges.bc.ca"
+  },
+  {
+   "name": "York House School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "yorkhouse.ca"
+  },
+  {
+   "name": "Crofton House School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "croftonhouse.ca"
+  },
+  {
+   "name": "St. Michaels University School",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "smus.ca"
+  },
+  {
+   "name": "Strathcona-Tweedsmuir School",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "sts.ab.ca"
+  },
+  {
+   "name": "Webber Academy",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "webberacademy.ca"
+  },
+  {
+   "name": "Trinity College School",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tcs.on.ca"
+  }
+ ]
+}
