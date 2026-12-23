@@ -29,26 +29,28 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    (`"listed_now": false` there) no longer turn a "Collect jobs" run red.
 2. (Done 2026-12-23.) Stripe has `"max_jobs": 1500` (its board lists 727 jobs worldwide). Check after the next collection that its jobs are read afresh.
 3. **About 48 prepared employers still need a trial that works.** 42 use Workday, which has turned most of them away with HTTP 429 so far. Three or four per run, one per server, a few hours apart:
-   - The best-known first: wd3: `canadagoose`, `cineplex`, `fidelity`, `ia`, `samsung`; wd5: `nvidia` (NVIDIA refuses the usual Canada filter and needs its own)
+   - The best-known first: wd3: `canadagoose` (new filter by place), `cineplex`, `fidelity`, `ia`, `samsung`; wd5: `nvidia` (new filter). All six were refused (429) again on 2026-12-23 at 21:00 UTC
    - wd3: `telushealth` (109 jobs in Canada), `foresters`, `fednav`, `nortonrose`, `swarovski`, `intelcom`, `agropur`, `irvingoil`, `diageo`, `agf`, `tricon`, `canopygrowth`, `guillevin`, `elementfleet`,
      `heidelbergmaterials`, `gadventures`, `firstquantum`, `bacardi`, `corby`, `sandvik`, `valeo`, `richemont`, `claimspro`, `uniselect`
-   - wd1: `micron`, `concentrix`, `pitneybowes`, `ags`, `ribbon` (it answered 422)
-   - wd5: `gevernova`, `workdayinc`. wd103: `lego` (4 jobs), `clydeco`, `slr`. (`expedia` on wd108 passed and is on.)
+   - wd1: `ags`, `micron` (its filter for Canada does not work), `pitneybowes` (no jobs in Canada), `ribbon` (422: address changed)
+   - wd5: `gevernova`, `workdayinc`. wd103: `clydeco`, `slr`. On since 2026-12-23: `lego`, `concentrix`, `expedia`.
    - Other systems: `metro` (its sitemaps answered 404), `morguard` (robots.txt out of order, HTTP 503), `lpcorp` (its job pages have another layout, `.joblayouttoken`, and name the mill, not the country), `mondelez` (its address gives 404), `globant` (robots.txt forbids its search),
      `asana` (cities without a country). Tried on 2026-12-23 and off with a note: `ashgrove`, `victoriassecret`, `performanceauto`, `firstcapital`. On since that day: `signet` (Peoples Jewellers and Mappins, 97 jobs), `campbells` (1). `thyssenkrupp` (wd12) needs a place filter of its own first.
 4. **The ninth and tenth list of names**, looked up and tried 2026-12-23 (`discover/candidates_private9a.json` to `10c.json`, 273 names).
    **On, ninth list:** `shoppersdrugmart` (3,317 jobs, 400 pages a run: complete after about nine collections), `agecare` (771), `cgi` (414 in Canada; `njoyn.py` turns its pages), `promutuel` (80), `bunge` (66, with Viterra), `runningroom`,
    `amico`, `highline`, `kawarthadairy`, `centurion`, `naturefresh`, `woodfibrelng`, `larian`, `wolfmidstream`, `duca`, `levio`, `harvestoperations`, `alpac`, `central1`, `yncu`, `expedia` (new filter), `affinitycu`, `nlcu`,
    `newfoundlandpower`, `jacobbros`. **On, tenth list:** `reliancehome` (130), `enercare` (108), `evertz`, `canadianlinen`, `qehome`, `oxfordfrozen`, `domanbuilding`, `sungro`, `showcase`, `xpo`, `altaml`, `mobilia`, `teppermans`,
-   `carters` (54, OshKosh), `cooperequipment` (42), `motorola` (25), `pattisonfood` (18 office jobs of Save-On-Foods' owner), `unisys` (2).
+   `carters` (54, OshKosh), `cooperequipment` (42), `motorola` (25), `pattisonfood` (18 office jobs of Save-On-Foods' owner), `unisys` (2),
+   `amrize` (Lafarge, about 130), `retirementconcepts` (87), `securiguard` (66), `soprema` (38), `solace`, `tecsys` (30), `goodfood` (22), `nasdaqverafin` (21), `transx` (19), `gwlrealty` (15), `naturalfactors`, `datacm`, `airnorth` (10),
+   `flipp` (9), `tophat` (7), `americold` (6), `cronos`, `mariner` (5), `arcfieldcanada`, `organigram`, `pivotree`, `potentiarenewables`, `hellofresh`.
    **Prepared, off until their trial:**
    - Workday (a few per run): `accesscu`, `zebra` (new filter by place), `childrensplace` (new filter by province), `sndl`, `soti`, `lumentum`, `peoplecorporation`, `sunriseseniorliving`, `greystar`;
-   - other systems: `amrize` (Lafarge; 135 jobs in Canada in its sitemap), `omterra` (Siemens Energy's new name), `interpipeline`, `ndi`, `irdeto`, `babcockcanada`, `americold`, `soprema`, `organigram`, `naturalfactors`, `pivotree`,
-     `genoadesign`, `mariner`, `datacm`, `goodfood`, `realmatters`, `arcfieldcanada`, `hellofresh`, `solace`, `tecsys`, `marchnetworks`, `flipp`, `nasdaqverafin`, `cronos`, `benchsci`, `xero`, `tophat`, `transx`, `retirementconcepts`,
-     `potentiarenewables`, `gwlrealty`, `empirecommunities`, `airnorth`, `candorail`, `justenergy`, `securiguard`, `impark`;
+   - other systems: `omterra` (Siemens Energy's new name; 60 jobs in Canada, the reader does not find the place on its job pages yet), `ndi`, `irdeto`, `babcockcanada` (each with a new way to find the jobs in Canada), `marchnetworks`,
+     `interpipeline` (look at its list), `impark` (67 jobs, most in the United States, no towns: look at its feed);
    - own pages: `olddutch` (20 jobs), `countrygrocer` (18), `premieremoisson`, `uni`, `taigabuilding`, `haivision`, `cmgl`, `agtfoods`.
    **Tried, still off:** `jarlette` (25 EasyApply lists, one per care home, read together with `more_urls`, but no jobs seen), `kinectrics` (its pages do not say the country), `converge` and `conduent` (first ten jobs all abroad),
-   `dialpad` (empty board), `fluevog` (no jobs in Canada that day), `caressantcare` (list filled in by the browser), `nexgen` (robots.txt does not allow the feed). Pages to look at: `discover/dump_private27.txt`.
+   `dialpad`, `benchsci`, `justenergy`, `realmatters`, `genoadesign` (empty lists that day), `candorail` (404), `empirecommunities` and `xero` (first ten jobs all abroad), `fluevog` (no jobs in Canada that day), `caressantcare` (list filled in by the browser), `nexgen` (robots.txt does not allow the feed). Pages to look at: `discover/dump_private28.txt`.
+   **Next: the eleventh list**, `discover/candidates_private11a.json` and `11b.json` (101 names; of 725 well-known names 599 were already covered).
    **Robot check, so left alone:** Peoplecare, Spectrum Health Care, GreenFirst, Orkin, Promation. **Only on Indeed:** Buy-Low, Harmony Beef, HyLife, MAAX, OMNI, Loch Lomond Villa, primacare. **List filled in by the browser:** Avril, Emil Anderson, Direct Energy.
    Jobs written out on one page per province: Fabricland. Synergy now sends people to Conexus Credit Union (UKG).
    Already in lists we read: Red River Co-op (`fcl`), DeSerres (`renaudbray`), Prospera (`coastcapital`), Tangerine (`scotiabank`). **UKG only** (its robots.txt forbids the list): Vessi, Kindred, Beem, Cambrian, Steinbach, Northern,
@@ -64,11 +66,11 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
 **How to add an employer**
-1. *Which hiring system?* Put the names in a new `discover/candidates_private11a.json` (copy the layout of 8a: name, kind, province, domain, start;
+1. *Which hiring system?* Put the names in a new `discover/candidates_private12a.json` (copy the layout of 8a: name, kind, province, domain, start;
    a name may stand on one list only), save, then start **Find job sites** on `main` with
-   `only` = `list:private11a`. About 90 names fit in one run (30 minutes at most):
+   `only` = `list:private12a`. About 90 names fit in one run (30 minutes at most):
    ```bash
-   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private11a"
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private12a"
    ```
    Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
 2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on,
@@ -77,7 +79,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private28.txt` and run `only` = `dump:dump_private28`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private29.txt` and run `only` = `dump:dump_private29`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**

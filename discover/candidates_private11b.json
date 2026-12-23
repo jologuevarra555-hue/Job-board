@@ -1,0 +1,455 @@
+{
+ "note": "The Private chat's eleventh list, part b of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "BAE Systems Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "baesystems.com",
+   "start": [
+    "https://jobs.baesystems.com/"
+   ]
+  },
+  {
+   "name": "Waiward",
+   "kind": "private",
+   "province": "CA",
+   "domain": "waiward.com",
+   "start": [
+    "https://waiward.com/careers/"
+   ]
+  },
+  {
+   "name": "Camso",
+   "kind": "private",
+   "province": "CA",
+   "domain": "camso.co",
+   "start": [
+    "https://camso.co/en/careers"
+   ]
+  },
+  {
+   "name": "Electro Cables",
+   "kind": "private",
+   "province": "CA",
+   "domain": "electrocables.com",
+   "start": [
+    "https://www.electrocables.com/careers"
+   ]
+  },
+  {
+   "name": "Nexans Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nexans.ca",
+   "start": [
+    "https://www.nexans.ca/careers"
+   ]
+  },
+  {
+   "name": "Southwire Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "southwire.com",
+   "start": [
+    "https://careers.southwire.com/"
+   ]
+  },
+  {
+   "name": "Northern Cables",
+   "kind": "private",
+   "province": "CA",
+   "domain": "northerncables.com",
+   "start": [
+    "https://www.northerncables.com/careers"
+   ]
+  },
+  {
+   "name": "Leviton Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leviton.com",
+   "start": [
+    "https://www.leviton.com/careers"
+   ]
+  },
+  {
+   "name": "S&C Electric Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sandc.com",
+   "start": [
+    "https://www.sandc.com/en/careers/"
+   ]
+  },
+  {
+   "name": "G&W Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gwelectric.com",
+   "start": [
+    "https://www.gwelectric.com/careers/"
+   ]
+  },
+  {
+   "name": "Canadian Bearings",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadianbearings.com",
+   "start": [
+    "https://www.canadianbearings.com/careers"
+   ]
+  },
+  {
+   "name": "Noble Trade",
+   "kind": "private",
+   "province": "CA",
+   "domain": "noble.ca",
+   "start": [
+    "https://www.noble.ca/careers"
+   ]
+  },
+  {
+   "name": "Boone Plumbing",
+   "kind": "private",
+   "province": "CA",
+   "domain": "booneplumbing.com",
+   "start": [
+    "https://www.booneplumbing.com/careers"
+   ]
+  },
+  {
+   "name": "Moen Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "moen.ca",
+   "start": [
+    "https://www.fbin.com/careers"
+   ]
+  },
+  {
+   "name": "Masco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mascocanada.com",
+   "start": [
+    "https://www.mascocanada.com/careers"
+   ]
+  },
+  {
+   "name": "Sika Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sika.ca",
+   "start": [
+    "https://can.sika.com/en/careers.html"
+   ]
+  },
+  {
+   "name": "Tremco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tremcosealants.com",
+   "start": [
+    "https://www.tremcosealants.com/careers/"
+   ]
+  },
+  {
+   "name": "Kingspan Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kingspan.com",
+   "start": [
+    "https://careers.kingspan.com/"
+   ]
+  },
+  {
+   "name": "Polytainers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "polytainers.com",
+   "start": [
+    "https://www.polytainers.com/careers"
+   ]
+  },
+  {
+   "name": "Canadian Solar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadiansolar.com",
+   "start": [
+    "https://www.canadiansolar.com/careers/"
+   ]
+  },
+  {
+   "name": "Silfab Solar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "silfabsolar.com",
+   "start": [
+    "https://silfabsolar.com/careers/"
+   ]
+  },
+  {
+   "name": "Capstone Infrastructure",
+   "kind": "private",
+   "province": "CA",
+   "domain": "capstoneinfrastructure.com",
+   "start": [
+    "https://www.capstoneinfrastructure.com/careers"
+   ]
+  },
+  {
+   "name": "Lallemand",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lallemand.com",
+   "start": [
+    "https://www.lallemand.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Diversey Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "solenis.com",
+   "start": [
+    "https://www.solenis.com/en/careers"
+   ]
+  },
+  {
+   "name": "Terrapure",
+   "kind": "private",
+   "province": "CA",
+   "domain": "terrapureenv.com",
+   "start": [
+    "https://www.terrapureenv.com/careers"
+   ]
+  },
+  {
+   "name": "Burgundy Diamond Mines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "burgundydiamonds.com",
+   "start": [
+    "https://burgundydiamonds.com/careers/"
+   ]
+  },
+  {
+   "name": "Vital Metals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vitalmetals.com",
+   "start": [
+    "https://vitalmetals.com/careers"
+   ]
+  },
+  {
+   "name": "Copper Mountain Mine",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cumtn.com",
+   "start": [
+    "https://www.cumtn.com/careers"
+   ]
+  },
+  {
+   "name": "Conuma Resources",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conuma.com",
+   "start": [
+    "https://conuma.com/careers/"
+   ]
+  },
+  {
+   "name": "Sompo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sompo-intl.com",
+   "start": [
+    "https://www.sompo-intl.com/careers/"
+   ]
+  },
+  {
+   "name": "Allianz Global Assistance Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "allianz-assistance.ca",
+   "start": [
+    "https://www.allianz-assistance.ca/en/careers.html"
+   ]
+  },
+  {
+   "name": "Sprott",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sprott.com",
+   "start": [
+    "https://sprott.com/careers/"
+   ]
+  },
+  {
+   "name": "Jim Pattison Lease",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jimpattisonlease.com",
+   "start": [
+    "https://www.jimpattisonlease.com/careers"
+   ]
+  },
+  {
+   "name": "Foss National Leasing",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fossnational.com",
+   "start": [
+    "https://www.fossnational.com/careers"
+   ]
+  },
+  {
+   "name": "LGM Financial Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lgm.ca",
+   "start": [
+    "https://www.lgm.ca/careers"
+   ]
+  },
+  {
+   "name": "Fix Network",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fixnetwork.com",
+   "start": [
+    "https://www.fixnetwork.com/careers"
+   ]
+  },
+  {
+   "name": "CDK Global Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cdkglobal.com",
+   "start": [
+    "https://www.cdkglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Sheridan Nurseries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sheridannurseries.com",
+   "start": [
+    "https://sheridannurseries.com/careers"
+   ]
+  },
+  {
+   "name": "BrightPath Kids",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brightpathkids.com",
+   "start": [
+    "https://brightpathkids.com/ca/careers/"
+   ]
+  },
+  {
+   "name": "Kids & Company",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kidsandcompany.com",
+   "start": [
+    "https://kidsandcompany.com/careers/"
+   ]
+  },
+  {
+   "name": "Kumon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kumon.com",
+   "start": [
+    "https://www.kumon.com/ca-en/careers"
+   ]
+  },
+  {
+   "name": "Sylvan Learning Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sylvanlearning.com",
+   "start": [
+    "https://www.sylvanlearning.com/careers"
+   ]
+  },
+  {
+   "name": "Collingwood School",
+   "kind": "private",
+   "province": "CA",
+   "domain": "collingwood.org",
+   "start": [
+    "https://www.collingwood.org/careers"
+   ]
+  },
+  {
+   "name": "Yorkville University",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yorkvilleu.ca",
+   "start": [
+    "https://www.yorkvilleu.ca/careers/"
+   ]
+  },
+  {
+   "name": "CDI College",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cdicollege.ca",
+   "start": [
+    "https://www.cdicollege.ca/careers/"
+   ]
+  },
+  {
+   "name": "triOS College",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trios.com",
+   "start": [
+    "https://www.trios.com/careers/"
+   ]
+  },
+  {
+   "name": "Herzing College",
+   "kind": "private",
+   "province": "CA",
+   "domain": "herzing.ca",
+   "start": [
+    "https://www.herzing.ca/careers"
+   ]
+  },
+  {
+   "name": "LaSalle College",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lasallecollege.com",
+   "start": [
+    "https://www.lcieducation.com/en/careers"
+   ]
+  },
+  {
+   "name": "Navitas Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "navitas.com",
+   "start": [
+    "https://careers.navitas.com/"
+   ]
+  },
+  {
+   "name": "ILAC",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ilac.com",
+   "start": [
+    "https://www.ilac.com/careers/"
+   ]
+  }
+ ]
+}
