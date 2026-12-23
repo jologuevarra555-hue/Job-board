@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:12:36+00:00",
+  "generated_at": "2026-12-23T16:12:20+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 67022,
-    "matches": 39223,
-    "excluded": 27799
+    "normalized": 66905,
+    "matches": 39161,
+    "excluded": 27744
   },
   "matches": [
     {
@@ -64993,6 +64993,30 @@
       "flags": []
     },
     {
+      "job_key": "https://www.protectchildren.ca/en/get-involved/careers/senior-legal-counsel/",
+      "source_id": "protectchildren",
+      "title": "Senior Legal Counsel",
+      "company": "Canadian Centre for Child Protection",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.protectchildren.ca/en/get-involved/careers/senior-legal-counsel/",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:06:31+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://mcgill.wd3.myworkdayjobs.com/mcgill_careers/job/McConnell-Eng-Bldg/Teaching-Assistant--ECSE-433_JR0000084448",
       "source_id": "mcgill",
       "title": "Teaching Assistant- ECSE 433",
@@ -116534,6 +116558,81 @@
       "flags": []
     },
     {
+      "job_key": "https://bigbrothersbigsisters.ca/careers-national-director-finance/",
+      "source_id": "bbbscanada",
+      "title": "National Director, Finance",
+      "company": "Big Brothers Big Sisters of Canada",
+      "location": "Remote",
+      "employment_status": "Permanent, 0.8 Full-Time Language Requirement: English",
+      "listing_section": null,
+      "salary_text": "Hiring Salary Range: $90,000 to $100,000 per year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bigbrothersbigsisters.ca/careers-national-director-finance/",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:06:32+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bigbrothersbigsisters.ca/careers-national-coordinator-quality-assurance-bilingual-preferred-french-english/",
+      "source_id": "bbbscanada",
+      "title": "National Coordinator, Quality Assurance – Bilingual preferred (French/English)",
+      "company": "Big Brothers Big Sisters of Canada",
+      "location": null,
+      "employment_status": "1-year contract, full time (70 hours bi-weekly) Language Requirement: English required (bilingual preferred – French/English)",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bigbrothersbigsisters.ca/careers-national-coordinator-quality-assurance-bilingual-preferred-french-english/",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:06:32+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "location_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.protectchildren.ca/en/get-involved/careers/bilingual-child-protection-analyst/",
+      "source_id": "protectchildren",
+      "title": "Bilingual Child Protection Analyst — Cybertip.ca",
+      "company": "Canadian Centre for Child Protection",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.protectchildren.ca/en/get-involved/careers/bilingual-child-protection-analyst/",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:06:31+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "investigation"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.citi.com/job/mississauga/senior-auditor-i/287/103529628176",
       "source_id": "citi",
       "title": "Senior Auditor I",
@@ -155304,31 +155403,6 @@
       ]
     },
     {
-      "job_key": "https://sidlee.com/en/careers/job-listing/jobdetails?gh_jid=8312737",
-      "source_id": "sidlee",
-      "title": "Freelance Producer - Talent Pipeline",
-      "company": "Sid Lee",
-      "location": "Toronto, Ontario, Canada",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://sidlee.com/en/careers/job-listing/jobdetails?gh_jid=8312737",
-      "application_email": null,
-      "first_seen": "2026-12-23T04:05:09+00:00",
-      "matched_terms": [
-        "intelligence",
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://sidlee.com/en/careers/job-listing/jobdetails?gh_jid=8333862",
       "source_id": "sidlee",
       "title": "Junior Producer",
@@ -163188,29 +163262,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.lever.co/blackbirdinteractive/498bb3c2-b23f-4aed-8fdd-ee80649e381d",
-      "source_id": "blackbird",
-      "title": "General Application",
-      "company": "Blackbird Interactive",
-      "location": "Vancouver, BC, Canada",
-      "employment_status": null,
-      "listing_section": "General",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.lever.co/blackbirdinteractive/498bb3c2-b23f-4aed-8fdd-ee80649e381d",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:50:01+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://broadridge.wd5.myworkdayjobs.com/Careers/job/Toronto-ON/Security-Operations-Engineer--SOC-Engineering---Automation---Hybrid-_JR1088135",
       "source_id": "broadridge",
       "title": "Security Operations Engineer (SOC Engineering & Automation) (Hybrid)",
@@ -165173,30 +165224,6 @@
       ]
     },
     {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Senior-Strategist---Strategic-Sourcing--Contract--Talent-Pool_10014474",
-      "source_id": "brucepower",
-      "title": "Senior Strategist - Strategic Sourcing (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Senior-Strategist---Strategic-Sourcing--Contract--Talent-Pool_10014474",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [
-        "research",
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Communications-Development-Student_10014327",
       "source_id": "brucepower",
       "title": "Communications Development Student",
@@ -165209,270 +165236,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Communications-Development-Student_10014327",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Quality-Specialist--Contract--Talent-Pool_10014141",
-      "source_id": "brucepower",
-      "title": "Quality Specialist (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Quality-Specialist--Contract--Talent-Pool_10014141",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Manager--Procurement-Readiness--Contract--Talent-Pool_10013984",
-      "source_id": "brucepower",
-      "title": "Project Manager, Procurement Readiness (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Manager--Procurement-Readiness--Contract--Talent-Pool_10013984",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Contract-Management-Specialist--PMC-Project-Delivery--Contract--Talent-Pool_10013983",
-      "source_id": "brucepower",
-      "title": "Contract Management Specialist, PMC Project Delivery (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Contract-Management-Specialist--PMC-Project-Delivery--Contract--Talent-Pool_10013983",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Risk-Specialist-Risk-Lead--Contract--Talent-Pool_10012868",
-      "source_id": "brucepower",
-      "title": "Risk Specialist/Risk Lead (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Risk-Specialist-Risk-Lead--Contract--Talent-Pool_10012868",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Manager--Contract--Talent-Pool_10012109",
-      "source_id": "brucepower",
-      "title": "Project Manager/Project Lead (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Manager--Contract--Talent-Pool_10012109",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Controls-Lead--Contract--Talent-Pool_10012117",
-      "source_id": "brucepower",
-      "title": "Project Controls Lead (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Controls-Lead--Contract--Talent-Pool_10012117",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Coordinator-Program-Coordinator--Contract--Talent-Pool_10012110",
-      "source_id": "brucepower",
-      "title": "Project Coordinator/Program Coordinator (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Coordinator-Program-Coordinator--Contract--Talent-Pool_10012110",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Controls---Cost--Contract--Talent-Pool_10012113",
-      "source_id": "brucepower",
-      "title": "Project Controls - Cost (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Controls---Cost--Contract--Talent-Pool_10012113",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Controls---Schedule-Planner--Contract--Talent-Pool_10012112",
-      "source_id": "brucepower",
-      "title": "Project Controls - Schedule/Planner (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Project-Controls---Schedule-Planner--Contract--Talent-Pool_10012112",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Estimator--Contract--Talent-Pool_10012111",
-      "source_id": "brucepower",
-      "title": "Estimator (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Estimator--Contract--Talent-Pool_10012111",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:40:02+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Work-Management-Coordinator--Contract--Talent-Pool_10012118",
-      "source_id": "brucepower",
-      "title": "Work Management Coordinator (Contract) Talent Pool",
-      "company": "Bruce Power",
-      "location": "Bruce Power",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Work-Management-Coordinator--Contract--Talent-Pool_10012118",
       "application_email": null,
       "first_seen": "2026-12-23T03:40:02+00:00",
       "matched_terms": [],
@@ -167591,30 +167354,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/redrivermutual/CANDIDATEPORTAL/jobs/3260",
-      "source_id": "redrivermutual",
-      "title": "Future Opportunities Req# 1",
-      "company": "Red River Mutual",
-      "location": "Winnipeg, MB; Altona, MB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.dayforcehcm.com/en-US/redrivermutual/CANDIDATEPORTAL/jobs/3260",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:38:46+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/siskinds/CANDIDATEPORTAL/jobs/974",
       "source_id": "siskinds",
       "title": "Class Actions Lawyer Req# 138",
@@ -167679,29 +167418,6 @@
       "first_seen": "2026-12-23T03:38:21+00:00",
       "matched_terms": [
         "intelligence"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jamppharma.zohorecruit.com/jobs/Careers/589893000023398021",
-      "source_id": "jamppharma",
-      "title": "Inspecteur Qualité , Banque de candidature Quart de jour, soir et nuit",
-      "company": "Jamp Pharma",
-      "location": "Lévis",
-      "employment_status": "Permanent - temps plein / Permanent - Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jamppharma.zohorecruit.com/jobs/Careers/589893000023398021",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:38:21+00:00",
-      "matched_terms": [
-        "investigation"
       ],
       "match_scope": "full_text",
       "flags": [
@@ -169669,29 +169385,6 @@
       ]
     },
     {
-      "job_key": "https://gurustudio.bamboohr.com/careers/11",
-      "source_id": "gurustudio",
-      "title": "General Application",
-      "company": "Guru Studio",
-      "location": "Toronto, Ontario",
-      "employment_status": "TBC",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://gurustudio.bamboohr.com/careers/11",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:38:00+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://gurustudio.bamboohr.com/careers/212",
       "source_id": "gurustudio",
       "title": "Senior Systems Administrator",
@@ -171363,52 +171056,6 @@
         "community"
       ],
       "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://job-boards.greenhouse.io/mejuri/jobs/4709716006",
-      "source_id": "mejuri",
-      "title": "Future Opportunities - Store Manager",
-      "company": "Mejuri",
-      "location": "Canada",
-      "employment_status": null,
-      "listing_section": "Stores",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://job-boards.greenhouse.io/mejuri/jobs/4709716006",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:37:36+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://job-boards.greenhouse.io/mejuri/jobs/4719175006",
-      "source_id": "mejuri",
-      "title": "Lead Piercer- Future Opportunities",
-      "company": "Mejuri",
-      "location": "Canada",
-      "employment_status": null,
-      "listing_section": "Piercing",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://job-boards.greenhouse.io/mejuri/jobs/4719175006",
-      "application_email": null,
-      "first_seen": "2026-12-23T03:37:36+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
       "flags": [
         "closing_date_unknown"
       ]
@@ -190321,52 +189968,6 @@
       ]
     },
     {
-      "job_key": "https://ratehubinc.applytojob.com/apply/kT1tBp5Zb5/Customer-Service-Broker-Personal-Lines-AB-Pipeline-Collection",
-      "source_id": "ratehub",
-      "title": "Customer Service Broker - Personal Lines (AB) - (Pipeline Collection)",
-      "company": "Ratehub",
-      "location": "Remote",
-      "employment_status": "Full Time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ratehubinc.applytojob.com/apply/kT1tBp5Zb5/Customer-Service-Broker-Personal-Lines-AB-Pipeline-Collection",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:40:31+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://ratehubinc.applytojob.com/apply/NkJtB6ZlmW/Customer-Service-Broker-Personal-Lines-ON-Pipeline-Collection",
-      "source_id": "ratehub",
-      "title": "Customer Service Broker - Personal Lines (ON) - (Pipeline Collection)",
-      "company": "Ratehub",
-      "location": "Toronto, ON",
-      "employment_status": "Full-time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ratehubinc.applytojob.com/apply/NkJtB6ZlmW/Customer-Service-Broker-Personal-Lines-ON-Pipeline-Collection",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:40:31+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://ratehubinc.applytojob.com/apply/XBSLdPJHiB/Client-Service-Assistant-Life-Insurance",
       "source_id": "ratehub",
       "title": "Client Service Assistant (Life Insurance)",
@@ -202988,30 +202589,6 @@
       ]
     },
     {
-      "job_key": "https://rcgt.wd3.myworkdayjobs.com/External/job/Val-dOr/Stagiaire---Fiscalit_R004246",
-      "source_id": "rcgt",
-      "title": "Tax Internship (Summer, Fall and Winter) - Unsolicited applcation",
-      "company": "Raymond Chabot Grant Thornton",
-      "location": "5 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://rcgt.wd3.myworkdayjobs.com/External/job/Val-dOr/Stagiaire---Fiscalit_R004246",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:12:49+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://rcgt.wd3.myworkdayjobs.com/External/job/Stagiaire---Conseil_R004247",
       "source_id": "rcgt",
       "title": "Internship - M&A and Corporate Finance",
@@ -203024,56 +202601,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://rcgt.wd3.myworkdayjobs.com/External/job/Stagiaire---Conseil_R004247",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:12:49+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "location_unknown",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://rcgt.wd3.myworkdayjobs.com/External/job/Recovery-and-Reorganization-Internship--Summer--Fall-and-Winter-_R005888",
-      "source_id": "rcgt",
-      "title": "Recovery and Reorganization Internship (Summer, Fall and Winter) - Unsolicited application",
-      "company": "Raymond Chabot Grant Thornton",
-      "location": null,
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://rcgt.wd3.myworkdayjobs.com/External/job/Recovery-and-Reorganization-Internship--Summer--Fall-and-Winter-_R005888",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:12:49+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "location_unknown",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://rcgt.wd3.myworkdayjobs.com/External/job/Stagiaire-collgial_R003121",
-      "source_id": "rcgt",
-      "title": "Accounting Internship (professional or college degree) - Unsolicited application",
-      "company": "Raymond Chabot Grant Thornton",
-      "location": null,
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://rcgt.wd3.myworkdayjobs.com/External/job/Stagiaire-collgial_R003121",
       "application_email": null,
       "first_seen": "2026-12-23T02:12:49+00:00",
       "matched_terms": [],
@@ -221587,30 +221114,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://fa-evvx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/The-Redpath-Group/job/8006",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:48:45+00:00",
-      "matched_terms": [
-        "research"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://fa-evvx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/The-Redpath-Group/job/7703",
-      "source_id": "redpath",
-      "title": "Expression of Interest: Senior Engineering & Senior Designer Opportunities",
-      "company": "Redpath Mining",
-      "location": "North Bay, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evvx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/The-Redpath-Group/job/7703",
       "application_email": null,
       "first_seen": "2026-12-23T01:48:45+00:00",
       "matched_terms": [
@@ -244247,31 +243750,6 @@
       "flags": [
         "employment_type_unknown",
         "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://bba.csod.com/ux/ats/careersite/4/requisition/2194/application?c=bba&jobboardid=0#1",
-      "source_id": "bba",
-      "title": "Spontaneous Application",
-      "company": "BBA Consultants",
-      "location": null,
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://bba.csod.com/ux/ats/careersite/4/requisition/2194/application?c=bba&jobboardid=0#1",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:10:42+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "location_unknown",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
       ]
     },
     {
@@ -279048,75 +278526,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.lever.co/lvs1/4eca2b89-12d9-4d88-a213-138281278b96",
-      "source_id": "longview",
-      "title": "Future Opportunity - SOC Analyst, Junior",
-      "company": "Long View Systems",
-      "location": "Calgary",
-      "employment_status": "Permanent Employee",
-      "listing_section": "Edmonton Branch",
-      "salary_text": "CAD 52900 to 69431 per year",
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.lever.co/lvs1/4eca2b89-12d9-4d88-a213-138281278b96",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:59:30+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.lever.co/lvs1/06979ecd-1ea9-4cad-bfe1-6e71549178c3",
-      "source_id": "longview",
-      "title": "Future Opportunity - SOC Analyst, Senior",
-      "company": "Long View Systems",
-      "location": "Calgary",
-      "employment_status": "Permanent Employee",
-      "listing_section": "Edmonton Branch",
-      "salary_text": "CAD 71400 to 93660 per year",
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.lever.co/lvs1/06979ecd-1ea9-4cad-bfe1-6e71549178c3",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:59:30+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.lever.co/lvs1/6a684a47-47d3-4b52-a839-cf520546e458",
-      "source_id": "longview",
-      "title": "Future Opportunity - SOC Team Lead",
-      "company": "Long View Systems",
-      "location": "Calgary",
-      "employment_status": "Permanent Employee",
-      "listing_section": "Edmonton Branch",
-      "salary_text": "CAD 82100 to 107730 per year",
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.lever.co/lvs1/6a684a47-47d3-4b52-a839-cf520546e458",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:59:30+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://jobs.lever.co/lvs1/9c189bc0-2ef5-4afa-bccf-3fd8160f2b54",
       "source_id": "longview",
       "title": "Manager, Tax",
@@ -279583,52 +278992,6 @@
       "match_scope": "sections",
       "flags": [
         "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://join.disneycareers.com/global/en/job/10167322/Lead-Previs-Artist-Expression-of-Interest-ILM-Vancouver",
-      "source_id": "disney",
-      "title": "Lead Previs Artist - Expression of Interest - ILM Vancouver",
-      "company": "Disney",
-      "location": "Vancouver, British Columbia, Canada",
-      "employment_status": "Full Time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://join.disneycareers.com/global/en/job/10167322/Lead-Previs-Artist-Expression-of-Interest-ILM-Vancouver",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:58:41+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://join.disneycareers.com/global/en/job/10167320/Senior-Previs-Artist-Generalist-Expression-of-Interest-ILM-Vancouver",
-      "source_id": "disney",
-      "title": "Senior Previs Artist (Generalist) - Expression of Interest - ILM Vancouver",
-      "company": "Disney",
-      "location": "Vancouver, British Columbia, Canada",
-      "employment_status": "Full Time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://join.disneycareers.com/global/en/job/10167320/Senior-Previs-Artist-Generalist-Expression-of-Interest-ILM-Vancouver",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:58:41+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
         "closing_date_unknown"
       ]
     },
@@ -308999,29 +308362,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.ashbyhq.com/neofinancial/f1aa04a8-de2c-4012-a91f-a370ed560116",
-      "source_id": "neofinancial",
-      "title": "Data Science - Future Opportunities",
-      "company": "Neo Financial",
-      "location": "Calgary, AB",
-      "employment_status": "Full-time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.ashbyhq.com/neofinancial/f1aa04a8-de2c-4012-a91f-a370ed560116",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:46:51+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://jobs.ashbyhq.com/neofinancial/85cc48da-bb92-482a-8180-07210528932d",
       "source_id": "neofinancial",
       "title": "District Sales Manager - Vancouver",
@@ -309034,52 +308374,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://jobs.ashbyhq.com/neofinancial/85cc48da-bb92-482a-8180-07210528932d",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:46:51+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.ashbyhq.com/neofinancial/4fd9f6cf-983e-4511-8b18-611a50a6f26e",
-      "source_id": "neofinancial",
-      "title": "Future Opportunities - Engineering Leadership",
-      "company": "Neo Financial",
-      "location": "Calgary, AB",
-      "employment_status": "Full-time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.ashbyhq.com/neofinancial/4fd9f6cf-983e-4511-8b18-611a50a6f26e",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:46:51+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.ashbyhq.com/neofinancial/c107582d-4631-4a9b-a56a-730c82ae47aa",
-      "source_id": "neofinancial",
-      "title": "Product Leadership - Future Opportunities",
-      "company": "Neo Financial",
-      "location": "Calgary, AB",
-      "employment_status": "Full-time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.ashbyhq.com/neofinancial/c107582d-4631-4a9b-a56a-730c82ae47aa",
       "application_email": null,
       "first_seen": "2026-12-22T21:46:51+00:00",
       "matched_terms": [
@@ -319311,30 +318605,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada/job/CANADA-STORE-SUPPORT-CENTER---7000/ECommerce-Brand-Advocate-Analyst_Req191795",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:35:45+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada/job/CANADA-STORE-SUPPORT-CENTER---7000/Replenishment-Analyst_Req185221",
-      "source_id": "homedepot",
-      "title": "Replenishment Analyst (For Future Opportunities)",
-      "company": "The Home Depot Canada",
-      "location": "CANADA STORE SUPPORT CENTER - 7000",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada/job/CANADA-STORE-SUPPORT-CENTER---7000/Replenishment-Analyst_Req185221",
       "application_email": null,
       "first_seen": "2026-12-22T21:35:45+00:00",
       "matched_terms": [
@@ -331768,29 +331038,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://careers.hubinternational.com/us/en/job/R0039561/Client-Care-Representative-Auto-Insurance-Trainee",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:33:38+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://careers.hubinternational.com/us/en/job/R0039594/Branch-Manager-Future-Opportunities",
-      "source_id": "hubinternational",
-      "title": "Branch Manager (Future Opportunities)",
-      "company": "HUB International",
-      "location": "Victoria, British Columbia, Canada",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://careers.hubinternational.com/us/en/job/R0039594/Branch-Manager-Future-Opportunities",
       "application_email": null,
       "first_seen": "2026-12-22T21:33:38+00:00",
       "matched_terms": [
@@ -345799,30 +345046,6 @@
       ]
     },
     {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234705",
-      "source_id": "bgis",
-      "title": "Préposé(e) à l’entretien mobile – Opportunités futures",
-      "company": "BGIS",
-      "location": "Montreal, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234705",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234407",
       "source_id": "bgis",
       "title": "Workplace Integration Manager",
@@ -347416,30 +346639,6 @@
       ]
     },
     {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234383",
-      "source_id": "bgis",
-      "title": "Mobile Cleaner - Future Opportunities",
-      "company": "BGIS",
-      "location": "Ottawa, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234383",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234384",
       "source_id": "bgis",
       "title": "Junior Drawing & Occupancy Technologist",
@@ -348924,30 +348123,6 @@
       ]
     },
     {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234013",
-      "source_id": "bgis",
-      "title": "Manager, Workplace Solutions (Drawing & Occupancy) - Future Opportunity",
-      "company": "BGIS",
-      "location": "Toronto, ON; Ottawa, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234013",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/234021",
       "source_id": "bgis",
       "title": "General Repair Technician II",
@@ -349851,30 +349026,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233609",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233610",
-      "source_id": "bgis",
-      "title": "Facility Manager III - Future Opportunities",
-      "company": "BGIS",
-      "location": "Vancouver, BC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233610",
       "application_email": null,
       "first_seen": "2026-12-22T21:31:39+00:00",
       "matched_terms": [
@@ -351908,30 +351059,6 @@
       ]
     },
     {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232093",
-      "source_id": "bgis",
-      "title": "Project Administrator (Future Opportunity)",
-      "company": "BGIS",
-      "location": "Ottawa, ON; Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232093",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232078",
       "source_id": "bgis",
       "title": "Managing Director",
@@ -352136,30 +351263,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231929",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231883",
-      "source_id": "bgis",
-      "title": "Lease Administrator - Future Opportunities",
-      "company": "BGIS",
-      "location": "Markham, ON; Toronto, ON; Ottawa, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231883",
       "application_email": null,
       "first_seen": "2026-12-22T21:31:39+00:00",
       "matched_terms": [],
@@ -352592,30 +351695,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231544",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231547",
-      "source_id": "bgis",
-      "title": "Financial Shared Services Representative (Future Opportunities)",
-      "company": "BGIS",
-      "location": "Markham, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/231547",
       "application_email": null,
       "first_seen": "2026-12-22T21:31:39+00:00",
       "matched_terms": [],
@@ -353096,30 +352175,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/230958",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/229124",
-      "source_id": "bgis",
-      "title": "Intermediate Interior Designer - Future Opportunities",
-      "company": "BGIS",
-      "location": "Ottawa, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/229124",
       "application_email": null,
       "first_seen": "2026-12-22T21:31:39+00:00",
       "matched_terms": [],
@@ -354428,30 +353483,6 @@
       ]
     },
     {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228493",
-      "source_id": "bgis",
-      "title": "Junior Interior Designer - Future Opportunities",
-      "company": "BGIS",
-      "location": "Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228493",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228456",
       "source_id": "bgis",
       "title": "RCC Operating Technologist",
@@ -354494,104 +353525,6 @@
       "match_scope": "none",
       "flags": [
         "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228259",
-      "source_id": "bgis",
-      "title": "Intermediate Financial Analyst - Future Opportunities",
-      "company": "BGIS",
-      "location": "Markham, ON; Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228259",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228260",
-      "source_id": "bgis",
-      "title": "Accounting / Reporting Manager II - Future Opportunities",
-      "company": "BGIS",
-      "location": "Ottawa, ON; Markham, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228260",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228261",
-      "source_id": "bgis",
-      "title": "Procurement Specialist - Future Opportunities",
-      "company": "BGIS",
-      "location": "Markham, ON; Winnipeg, MB; Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228261",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228263",
-      "source_id": "bgis",
-      "title": "Lease Analyst - Future Opportunities",
-      "company": "BGIS",
-      "location": "Markham, ON; Ottawa, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/228263",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:39+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
         "employment_type_unknown",
         "closing_date_unknown",
         "no_document_text"
@@ -356825,30 +355758,6 @@
       ]
     },
     {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113604",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Joliette",
-      "company": "exp",
-      "location": "Joliette, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113604",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113444",
       "source_id": "expglobal",
       "title": "Intermediate Civil / Municipal Engineer",
@@ -357909,30 +356818,6 @@
       ]
     },
     {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113438",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Sherbrooke",
-      "company": "exp",
-      "location": "Sherbrooke, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113438",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113442",
       "source_id": "expglobal",
       "title": "Senior Civil Engineering Technologist / Technician",
@@ -357973,78 +356858,6 @@
       "first_seen": "2026-12-22T21:31:16+00:00",
       "matched_terms": [
         "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113440",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Drummondville ou de Victoriaville",
-      "company": "exp",
-      "location": "Drummondville, QC; Victoriaville, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113440",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113443",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Montréal ou de Laval",
-      "company": "exp",
-      "location": "Montreal, QC; Laval, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113443",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113414",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Lévis",
-      "company": "exp",
-      "location": "Levis, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113414",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
       ],
       "match_scope": "full_text",
       "flags": [
@@ -358165,54 +356978,6 @@
       "first_seen": "2026-12-22T21:31:16+00:00",
       "matched_terms": [
         "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113406",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Trois-Rivières",
-      "company": "exp",
-      "location": "Trois-Rivieres, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113406",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113413",
-      "source_id": "expglobal",
-      "title": "Technicienne ou technicien en environnement et géotechnique (Banque de candidature- Saison 2027) Gatineau",
-      "company": "exp",
-      "location": "Gatineau, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113413",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:31:16+00:00",
-      "matched_terms": [
-        "investigation"
       ],
       "match_scope": "full_text",
       "flags": [
@@ -427382,30 +426147,6 @@
         "community"
       ],
       "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://careers.lululemon.com/en_US/careers/JobDetail/Expression-of-Interest-Executive-Assistant-Vancouver/61621",
-      "source_id": "lululemon",
-      "title": "Expression of Interest | Executive Assistant | Vancouver",
-      "company": "Lululemon",
-      "location": "Vancouver, British Columbia",
-      "employment_status": "Full-time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://careers.lululemon.com/en_US/careers/JobDetail/Expression-of-Interest-Executive-Assistant-Vancouver/61621",
-      "application_email": null,
-      "first_seen": "2026-12-22T20:48:56+00:00",
-      "matched_terms": [
-        "policy",
-        "community"
-      ],
-      "match_scope": "full_text",
       "flags": [
         "closing_date_unknown"
       ]
@@ -526308,30 +525049,6 @@
       ]
     },
     {
-      "job_key": "https://bayshore.taleo.net/careersection/bs_ex/jobdetail.ftl?job=26004248&lang=en",
-      "source_id": "bayshore",
-      "title": "Future Opportunities - Program Manager",
-      "company": "Bayshore HealthCare",
-      "location": "Mississauga, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://bayshore.taleo.net/careersection/bs_ex/jobdetail.ftl?job=26004248&lang=en",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:40:48+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://bayshore.taleo.net/careersection/bs_ex/jobdetail.ftl?job=26004420&lang=en",
       "source_id": "bayshore",
       "title": "Registered Pharmacy Technician",
@@ -543005,30 +541722,6 @@
       ]
     },
     {
-      "job_key": "https://careers.bhp.com/job/Engineer-Summer-Student%2C-Potash-Talent-Pool/1437479700/",
-      "source_id": "bhp",
-      "title": "Engineer Summer Student, Potash | Talent Pool",
-      "company": "BHP Canada",
-      "location": "Canada",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://careers.bhp.com/job/Engineer-Summer-Student%2C-Potash-Talent-Pool/1437479700/",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:38:15+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://careers.bhp.com/job/Superintendent-Health-&-Hygiene/1444286000/",
       "source_id": "bhp",
       "title": "Superintendent Health & Hygiene",
@@ -553954,30 +552647,6 @@
       ]
     },
     {
-      "job_key": "https://ejov.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/27578",
-      "source_id": "ghd",
-      "title": "Senior Environmental Scientist or Engineer (Contaminated Sites) – Halifax - Talent Pool",
-      "company": "GHD Canada",
-      "location": "Dartmouth, NS",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ejov.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/27578",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:35:48+00:00",
-      "matched_terms": [
-        "research"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://ejov.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/27336",
       "source_id": "ghd",
       "title": "Intermediate Bridge CAD Designer",
@@ -562125,54 +560794,6 @@
       "first_seen": "2026-12-22T19:33:25+00:00",
       "matched_terms": [
         "intelligence",
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.newmont.com/us/en/job/45032/Expression-of-Interest-Experienced-Project-Controls-Planners",
-      "source_id": "newmont",
-      "title": "Expression of Interest: Experienced Project Controls Planners",
-      "company": "Newmont Canada",
-      "location": "Dease Lake, British Columbia, Canada",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.newmont.com/us/en/job/45032/Expression-of-Interest-Experienced-Project-Controls-Planners",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:33:13+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.newmont.com/us/en/job/45102/Expression-of-Interest-E-I-Engineers-Red-Chris-Block-Cave",
-      "source_id": "newmont",
-      "title": "Expression of Interest: E&I Engineers Red Chris Block Cave",
-      "company": "Newmont Canada",
-      "location": "Dease Lake, British Columbia, Canada",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.newmont.com/us/en/job/45102/Expression-of-Interest-E-I-Engineers-Red-Chris-Block-Cave",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:33:13+00:00",
-      "matched_terms": [
         "community"
       ],
       "match_scope": "full_text",
@@ -578283,30 +576904,6 @@
       ]
     },
     {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Leonard-QC/Banque-de-candidatures---Usine-St-Lonard_JR63282",
-      "source_id": "saputo",
-      "title": "Banque de candidatures - Usine St-Léonard",
-      "company": "Saputo",
-      "location": "Saint-Leonard, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Leonard-QC/Banque-de-candidatures---Usine-St-Lonard_JR63282",
-      "application_email": null,
-      "first_seen": "2026-12-22T15:00:25+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Intern--Derivates-Product-Sales_JR68559",
       "source_id": "saputo",
       "title": "Intern, Derivates Product Sales",
@@ -579590,30 +578187,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada/job/BRACEBRIDGE-STORE---7164/Specialty-Sales-Associate-Part-Time---7164-Bracebridge_Req199113",
-      "application_email": null,
-      "first_seen": "2026-12-22T14:58:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada/job/CALGARY-STOCK--FLOW-CAMPUS---7279/General-Warehouse-Associate--Future-Opportunities----Weekday---Weekend-Shifts---CALGARY---DFC-SFC--_Req201636",
-      "source_id": "homedepot",
-      "title": "General Warehouse Associate (Future Opportunities) - Weekday & Weekend Shifts < CALGARY - DFC/SFC >",
-      "company": "The Home Depot Canada",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://homedepot.wd5.myworkdayjobs.com/CareerDepotCanada/job/CALGARY-STOCK--FLOW-CAMPUS---7279/General-Warehouse-Associate--Future-Opportunities----Weekday---Weekend-Shifts---CALGARY---DFC-SFC--_Req201636",
       "application_email": null,
       "first_seen": "2026-12-22T14:58:26+00:00",
       "matched_terms": [],
@@ -651720,29 +650293,6 @@
       ]
     },
     {
-      "job_key": "https://jobs.ashbyhq.com/wealthsimple/93453282-d95c-42a3-87e4-b13df7d9ec03",
-      "source_id": "wealthsimple",
-      "title": "Future Opportunities - North Star: Calling all Canadians Abroad",
-      "company": "Wealthsimple",
-      "location": "Remote (Canada)",
-      "employment_status": "Full-time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.ashbyhq.com/wealthsimple/93453282-d95c-42a3-87e4-b13df7d9ec03",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:32:15+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://jobs.ashbyhq.com/wealthsimple/d7faccd9-76a6-4b22-85c0-bb5d522fd7f2",
       "source_id": "wealthsimple",
       "title": "Graphic & Motion Designer, Growth",
@@ -658149,30 +656699,6 @@
       "first_seen": "2026-12-22T13:31:25+00:00",
       "matched_terms": [
         "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://careers.staples.ca/hcmUI/CandidateExperience/en/sites/StaplesCanada/job/78269",
-      "source_id": "staples",
-      "title": "Delivery Drivers | Join Our Talent Community | Dartmouth",
-      "company": "Staples Canada",
-      "location": "Dartmouth, NS",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://careers.staples.ca/hcmUI/CandidateExperience/en/sites/StaplesCanada/job/78269",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:31:25+00:00",
-      "matched_terms": [
-        "community"
       ],
       "match_scope": "sections",
       "flags": [
@@ -983319,14 +981845,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.gsk.com/gb/en/job/412231/Technicien-CQ-Opportunités-futures",
-      "title": "Technicien CQ - Opportunités futures",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.gsk.com/gb/en/job/436033/Chef-Automation",
       "title": "Chef Automation",
       "reasons": [
@@ -986993,14 +985511,6 @@
     {
       "job_key": "https://fa-emoz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/23261",
       "title": "Logistics Coordinator",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://fa-emoz-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/23418",
-      "title": "Trailer Technician - Future Opportunities",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -992561,46 +991071,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://careers.bhp.com/job/Electrician-&-Instrumentation-Talent-Pool/1367160400/",
-      "title": "Electrician & Instrumentation | Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://careers.bhp.com/job/Surface-Production-Operator-Talent-Pool/1354188300/",
-      "title": "Surface Production Operator | Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://careers.bhp.com/job/Millwright-Talent-Pool/1366460400/",
-      "title": "Millwright | Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://careers.bhp.com/job/Mining-Supervisor-Talent-Pool/1366459900/",
-      "title": "Mining Supervisor | Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://careers.bhp.com/job/Underground-MinersOperators-Talent-Pool/1356029800/",
-      "title": "Underground Miners/Operators | Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://careers.bhp.com/job/Supervisor-Electrical-&-Instrumentation-%28Underground%29/1456714200/",
       "title": "Supervisor Electrical & Instrumentation (Underground)",
       "reasons": [
@@ -996587,14 +995057,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.construction-benefits.com/Graham/job/Toronto-Project-Director%2C-Major-Projects-%28Future-Opportunities%29-Ontario-ON/1411293200/",
-      "title": "Project Director, Major Projects (Future Opportunities) - Ontario",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.construction-benefits.com/Graham/job/Calgary-Project-Manager-Bridge-Infrastructure-AB/1412457500/",
       "title": "Project Manager - Bridge Infrastructure",
       "reasons": [
@@ -1000150,46 +998612,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://eklv.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/721",
-      "title": "Sales Associate (Chicoutimi) - Talent Pipeline",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://eklv.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/723",
-      "title": "Sales Associate (Rimouski) - Talent Pipeline",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://eklv.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/724",
-      "title": "Sales Associate (Saint-Georges) - Talent Pipeline",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://eklv.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/710",
-      "title": "Sales Associate (Greater Montreal Area) - Talent Pipeline",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://eklv.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/711",
-      "title": "Sales Associate (Quebec City Region) - Talent Pipeline",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://hckz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/9295",
       "title": "Planner II, Ship Completions",
       "reasons": [
@@ -1001559,14 +999981,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113603",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Joliette",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113649",
       "title": "Candidate ou Candidat à la profession d’ingénieur (CPI), Commande et protection – Énergie (Montréal ou Drummondville)",
       "reasons": [
@@ -1002143,14 +1000557,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113409",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Saguenay",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113415",
       "title": "Ingénieure ou Ingénieur intermédiaire – Géotechnique (Lévis)",
       "reasons": [
@@ -1002159,56 +1000565,8 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113366",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Sherbrooke",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113387",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Lévis",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113394",
       "title": "Office and Project Administrator – Halifax",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113396",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Gatineau",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113367",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Granby",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113369",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Drummondville ou Victoriaville",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://elcn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/113368",
-      "title": "Technicienne ou Technicien de chantier – Contrôle des matériaux (Banque de candidatures – Saison 2027) Trois-Rivières",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1003697,14 +1002055,6 @@
     {
       "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232718",
       "title": "Portfolio Real Estate Strategy Manager",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://fa-evcg-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232063",
-      "title": "Jr. Building Condition Assessor (Future New Grad Opportunity!)",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1011624,14 +1009974,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.pomerleau.ca/en_US/Jobs/JobDetail/6366/3090",
-      "title": "Bassin de Candidatures - Coordonnateur·trice de projets - Civil & Infrastructure",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.pomerleau.ca/en_US/Jobs/JobDetail/6351/3075",
       "title": "Project Controller (PCO) - Industrial",
       "reasons": [
@@ -1016374,14 +1014716,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://black-mcdonald-limited.breezy.hr/p/44596be7095601-facilities-maintenance-technician-for-future-consideration",
-      "title": "Facilities Maintenance Technician (For Future Consideration)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://black-mcdonald-limited.breezy.hr/p/88549f99f8e701-intern-it-help-desk-winter",
       "title": "Intern- IT Help Desk (Winter)",
       "reasons": [
@@ -1016632,14 +1014966,6 @@
     {
       "job_key": "https://black-mcdonald-limited.breezy.hr/p/aaaf1f804c9801-general-accountant-contract",
       "title": "General Accountant - Contract",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://black-mcdonald-limited.breezy.hr/p/30d90afbfd8b01-hvac-journeyperson-technician-sudbury-future-opportunity",
-      "title": "HVAC Journeyperson Technician, Sudbury (Future Opportunity)",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1018960,22 +1017286,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.lever.co/lvs1/db40626f-8fa1-4d30-b760-aa36d9fafcac",
-      "title": "Future Opportunity - Server Consultant, Senior",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.lever.co/lvs1/a3acc932-5d35-4f53-b1e8-dbbda5cd469e",
-      "title": "Future Opportunity - Service Desk Team Lead",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.lever.co/lvs1/d7b0fa58-b06f-4a26-ab0f-84d8edef7dea",
       "title": "Intermediate Network Consultant",
       "reasons": [
@@ -1019218,14 +1017528,6 @@
     {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=c2ab7c00-951d-4a33-97e3-1e1960dfedf1&ccId=9200826555771_2&jobId=9201528681856_1&lang=en_CA",
       "title": "Underground Engineer-in-Training",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=c2ab7c00-951d-4a33-97e3-1e1960dfedf1&ccId=9200826555771_2&jobId=9201464799769_1&lang=en_CA",
-      "title": "Underground Miners - Future Opportunities",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1026721,22 +1025023,6 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Program-Manager--Procurement-Readiness--Contract--Talent-Pool_10014456",
-      "title": "Program Manager, Procurement Readiness (Contract) Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Section-Manager--Engineering--PMC---Contract--Talent-Pool_10014423",
-      "title": "Section Manager, Engineering (PMC) (Contract) Talent Pool",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "open_until_date"
     },
     {
       "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Chef-Contrle-Qualit--QC-Manager-_550597",
@@ -1035165,14 +1033451,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://apply.workable.com/j/4958F7BE2D",
-      "title": "Join Our Team - General Interest Application",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://apply.workable.com/j/CED9628308",
       "title": "Journeyperson Powerline Technician (434A / Red Seal)",
       "reasons": [
@@ -1036369,14 +1034647,6 @@
     {
       "job_key": "https://technica-mining.breezy.hr/p/a433c714c923-superviseur-entretien-mecanique-mobile",
       "title": "Superviseur Entretien Mécanique Mobile",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://technica-mining.breezy.hr/p/ddd735559c49-estimator-expression-of-interest",
-      "title": "Estimator- Expression of Interest",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1038098,14 +1036368,6 @@
     {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=06351502-0666-4c6f-9a0b-165c5faeab35&ccId=9200782716939_2&jobId=9201938399107_1&lang=en_CA",
       "title": "Customer Service Representative",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=06351502-0666-4c6f-9a0b-165c5faeab35&ccId=9200782716939_2&jobId=9201891723791_1&lang=en_CA",
-      "title": "Expression of Interest - Aircraft Maintenance Engineers",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1039992,22 +1038254,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/sunshine/CANDIDATEPORTAL/jobs/17043",
-      "title": "General Expression of Interest - Winter 2027/28 Req# 2947",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/sunshine/CANDIDATEPORTAL/jobs/17034",
-      "title": "General Expression of Interest - Summer 2027 Req# 2946",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/sunshine/CANDIDATEPORTAL/jobs/17010",
       "title": "Nikko Ramen Sous Chef - Winter 2026/27 Req# 2890",
       "reasons": [
@@ -1040018,14 +1038264,6 @@
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/sunshine/CANDIDATEPORTAL/jobs/16966",
       "title": "Payroll and Benefits Advisor Req# 2486",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/sunshine/CANDIDATEPORTAL/jobs/15478",
-      "title": "General Expression of Interest - Winter 2026/27 Req# 2510",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1040384,14 +1038622,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://ratehubinc.applytojob.com/apply/5s2Mqd8i5B/Sales-Broker-Leads-Provided-Personal-Lines-ON-Pipeline-Collection",
-      "title": "Sales Broker, Leads Provided - Personal Lines (ON) - (Pipeline Collection)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://ratehubinc.applytojob.com/apply/Th7pN0UvXq/Senior-Accountant",
       "title": "Senior Accountant",
       "reasons": [
@@ -1040538,22 +1038768,6 @@
     {
       "job_key": "https://jobs.lever.co/plooto/5d4c0d6f-310a-4085-af43-9842f4c22c21",
       "title": "Staff Customer Experience Strategist",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://job-boards.greenhouse.io/sonypicturesimageworks/jobs/4551278003",
-      "title": "Expression of Interest",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://job-boards.greenhouse.io/sonypicturesimageworks/jobs/6060207003",
-      "title": "Expression of Interest - Production",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1045536,14 +1043750,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.dayforcehcm.com/fr-CA/lemassif/CANDIDATEPORTAL/jobs/972",
-      "title": "Moniteur(trice) - École de glisse - Bassin de candidatures HIVER 2026-2027 Demande nº 34",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.dayforcehcm.com/fr-CA/lemassif/CANDIDATEPORTAL/jobs/1208",
       "title": "Cuisinier(ère) - Cafétéria Demande nº 60",
       "reasons": [
@@ -1046480,24 +1044686,8 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.dayforcehcm.com/fr-CA/gm/CANDIDATEPORTAL/jobs/324",
-      "title": "Candidature Spontanée Demande nº 3",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/CDSC/CANDIDATEPORTAL/jobs/3049",
       "title": "Administrative Assistant (1-year contract) Req# 738",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/fr-CA/kinova/CANDIDATEPORTAL/jobs/32",
-      "title": "Candidatures spontanées Demande nº 3",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1049296,14 +1047486,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://job-boards.greenhouse.io/parklandretirementcareers/jobs/4475622009",
-      "title": "Future Talent Pipeline - Food Service and Hospitality",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://job-boards.greenhouse.io/parklandretirementcareers/jobs/4507312009",
       "title": "Housekeeper - Caritas Residence - Casual",
       "reasons": [
@@ -1049682,14 +1047864,6 @@
     {
       "job_key": "https://job-boards.greenhouse.io/abcellera/jobs/8007420003",
       "title": "Director, DP MSAT",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://job-boards.greenhouse.io/abcellera/jobs/6578101003",
-      "title": "Do you dream big and want to make an impact? Work with us.",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1050088,14 +1048262,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://robotiq.bamboohr.com/careers/31",
-      "title": "Banque de candidatures",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://robotiq.bamboohr.com/careers/118",
       "title": "Ingénieur.e en conception mécanique",
       "reasons": [
@@ -1050168,24 +1048334,8 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://clarkwilsonllp.bamboohr.com/careers/242",
-      "title": "General Applicants",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://clarkwilsonllp.bamboohr.com/careers/247",
       "title": "Legal Assistant - Private Company Mergers & Acquisitions",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://mercuryfilmworks.bamboohr.com/careers/118",
-      "title": "Expression of Interest",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1057514,14 +1055664,6 @@
     {
       "job_key": "https://sidlee.com/en/careers/job-listing/jobdetails?gh_jid=8001167",
       "title": "Technologue en architecture Intermédiaire / Sénior",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://sidlee.com/en/careers/job-listing/jobdetails?gh_jid=3712247",
-      "title": "Unsolicited Application Architecture - Candidature spontanée en architecture",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1069376,14 +1067518,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://careers.bisontransport.com/ca/en/job/BICBTYCAR4426EXTERNALENCA/Entry-Level-Winnipeg-Shop-Roles-Future-Opportunities",
-      "title": "Entry Level Winnipeg Shop Roles - Future Opportunities",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://careers.bisontransport.com/ca/en/job/BICBTYCAR7600EXTERNALENCA/Cross-Border-Multi-Unit-Owner-Operator",
       "title": "Cross-Border Multi-Unit Owner-Operator",
       "reasons": [
@@ -1078357,14 +1076491,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.tjx.com/global/en/job/REQ182774/Merchandise-Assistant-1-Year-Contract-Future-Opportunities",
-      "title": "Merchandise Assistant - 1 Year Contract (Future Opportunities)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.tjx.com/global/en/job/REQ182785/Marshalls-Cataraqui-Centre-Retail-Store-Coordinator-Merchandise-Warehouse-Processing",
       "title": "Marshalls Cataraqui Centre - Retail Store Coordinator - Merchandise/Warehouse Processing",
       "reasons": [
@@ -1081655,22 +1079781,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.ashbyhq.com/jobber/17b5f86d-acee-4779-97de-dd2d825e56ce",
-      "title": "Account Executive, Outbound - Future Opportunities",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.ashbyhq.com/jobber/26625dc0-9990-49c5-a179-03324474e0ef",
-      "title": "Account Manager - Future Opportunities",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.ashbyhq.com/jobber/320245aa-78b1-45df-bbd8-3367797bae12",
       "title": "Customer Onboarding Specialist",
       "reasons": [
@@ -1081737,14 +1079847,6 @@
     {
       "job_key": "https://jobs.ashbyhq.com/jobber/77bbc8cc-9738-4697-bca6-c656abff47bd",
       "title": "Principal Engineer (AI, Office of the CEO)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.ashbyhq.com/jobber/137717af-6044-49ae-b410-3419780d8fc9",
-      "title": "Product Support Specialist - Future Opportunities",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1105648,14 +1103750,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://careers.atco.com/global/en/job/20931/Maintenance-Technician-Future-Opportunity",
-      "title": "Maintenance Technician - Future Opportunity",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://careers.atco.com/global/en/job/20836/Service-Technician",
       "title": "Service Technician",
       "reasons": [
@@ -1105892,15 +1103986,6 @@
       "title": "Project Manager",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://careers.atco.com/global/en/job/20954/Maintenance-Technician-Future-Opportunities",
-      "title": "Maintenance Technician - Future Opportunities",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
-        "no longer listed on the source page"
       ],
       "closing_status": "unknown"
     },
