@@ -20,18 +20,21 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
   - Government of Saskatchewan (134 jobs, full texts). Its own address passes the visitor on to an Oracle server, which is now `host`;
   - Government of New Brunswick (72 jobs, reader `newbrunswick`): **titles, towns and closing dates only**, see "Ask the owner first";
   - Town of Bonnyville (4; `pdf_list` now knows the "Download" buttons of WordPress Download Manager) and Magog (7; plain job data).
-- **Prepared, waiting for their trial:** Victoriaville and Blainville (reader `vip_jobs`, opened in a real browser: list only, like New
-  Brunswick). **Next:** MD of Greenview: `schema_jobs` with `https://mdgreenview.ab.ca/sitemap-post-type-job_listing.xml` reads its four
+  - Victoriaville (5) and Blainville (6): reader `vip_jobs`, opened in a real browser: list only, like New Brunswick;
+  - BC Securities Commission (1): its Taleo page has no job data behind it, so `taleo_business` takes the text the page shows.
+- **Next:** MD of Greenview: `schema_jobs` with `https://mdgreenview.ab.ca/sitemap-post-type-job_listing.xml` reads its four
   jobs, but the text on a job page is a summary; the full posting is a PDF it links to, which `schema_jobs` has to learn to add.
 
 **What to do next**
-1. Read the trials of `victoriaville` and `blainville`, switch on the good ones, then add MD of Greenview (just above).
-2. **BC Securities Commission** (`bcsc`, 1 job) and **Peel police** (`peelpolice`, 5 jobs): their lists are read, every job page fails
-   ("no job data on the page", "job details not found"). `discover/dump_urls_chat5r.txt` reads the pages behind it. Peel police uses
-   the system of TransLink, where jobs opened only when pressed in the list. Its list's "location" column holds departments, not towns.
+1. Add MD of Greenview (just above).
+2. **Peel police** (`peelpolice`, 5 jobs): its list is read, every job page fails ("job details not found"). It uses the system of
+   TransLink, where jobs opened only when pressed in the list; `dump_urls_chat5s` tries one address in a real browser. The "location"
+   column of its list holds departments, not towns: leave it out.
 3. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
-   Commission. Their job sites had no DNS answer on 2026-12-22. `dump_urls_chat5r` asks again; when they answer, one reader does them all.
-4. The rest of what chats 1 and 2 passed on to the Public chat: `docs/HANDOFF.md`, "Chat 1's open work" and "What chat 2 left".
+   Commission. Their job sites had no DNS answer on 2026-12-22 and again on 2026-12-23 (from GitHub). When they answer, one reader does
+   them all. `dump_urls_chat5s` looks whether the employers' own pages still send people there.
+4. The rest of what chats 1 and 2 passed on to the Public chat: `docs/HANDOFF.md`, "Chat 1's open work" and "What chat 2 left". Checked on
+   2026-12-23: the Legislative Assembly of Alberta and AGLC say themselves that they have no openings, and WSIB's list is still empty.
 5. **Look again in January:** Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
    Boucherville's list was empty too, and its list of job pages (`career-sitemap.xml`) answered with a robot check.
 
@@ -47,7 +50,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
 
 **How chat 5 works**
 - Chat sessions cannot open most employers' sites; GitHub's computers can. To get pages, put addresses in a new
-  `discover/dump_urls_chat5s.txt` (a to r are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5s`.
+  `discover/dump_urls_chat5t.txt` (a to s are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5t`.
   A line that starts with `BROWSER` opens the page in a real browser and also prints the addresses it asks for by itself (`DUMP-ASKED`):
   that shows how a list drawn by script gets its jobs. Nothing is typed or pressed, and robots.txt is asked first.
 - Prepare an employer in `sources.json` with `"enabled": false`, save, run **Find job sites** with `quick:<id>,<id>` (at most 10 job pages

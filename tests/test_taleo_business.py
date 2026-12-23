@@ -87,5 +87,24 @@ class TaleoBusiness(unittest.TestCase):
             self.assertIn("nothing was marked", r.message)
 
 
+class PageWithoutJobData(unittest.TestCase):
+    def test_bc_securities_commission(self):
+        """No schema.org data and no name on the text: it stands in the column beside the box with the title (2026-12-23)."""
+        html = ('<div class="row"><div class="col-md-4"><div class="well oracletaleocwsv2-job-description"><strong> Legal Counsel </strong><div class="row">'
+                '<div><span>Location</span><strong>Vancouver, BC</strong></div><div><span>Employment Duration</span><strong>Permanent - Full Time</strong></div>'
+                '<div><span>Closing Date</span><strong>1/8/27</strong></div></div></div><a href="applyRequisition?rid=601">Apply Now</a></div>'
+                f'<div class="col-md-8"><section><h2>Company Overview</h2><p>{"We regulate the markets. " * 20}</p></section></div></div>')
+        job = tb.parse_job(html)
+        self.assertEqual({k: job[k] for k in ("title", "location", "employment_status", "closing_date", "closing_date_text")}, {
+            "title": "Legal Counsel", "location": "Vancouver, BC", "employment_status": "Permanent - Full Time",
+            "closing_date": "2027-01-08", "closing_date_text": "1/8/27"})
+        self.assertIn("We regulate the markets.", job["text"])
+        self.assertNotIn("Apply Now", job["text"])
+        with self.assertRaises(tb.ParseError):                     # a page without its text is reported, never saved half
+            tb.parse_job(html.replace("We regulate the markets. ", ""))
+        self.assertEqual([tb.short_day(d) for d in ("12/31/26", "03/01/2027", "31/12/26", "Open until filled", None)],
+                         ["2026-12-31", None, None, None, None])
+
+
 if __name__ == "__main__":
     unittest.main()

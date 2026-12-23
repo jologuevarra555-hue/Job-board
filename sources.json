@@ -789,7 +789,7 @@
       "url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=BCSC&cws=38",
       "official_domain": "bcsc.bc.ca",
       "found_on": "https://www.bcsc.bc.ca/about/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Vancouver, BC",
       "org": "BCSC",
       "cws": "38",
@@ -26000,7 +26000,7 @@
       "skip_titles": "^banque de (?:talents|candidatures)|candidatures? spontanée",
       "official_domain": "victoriaville.ca",
       "found_on": "https://victoriaville.ca/communications-et-emplois/travailler-a-ville-de-victoriaville",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoriaville, QC",
       "home": "Victoriaville QC"
     },
@@ -26012,7 +26012,7 @@
       "skip_titles": "^banque de (?:talents|candidatures)|candidatures? spontanée",
       "official_domain": "blainville.ca",
       "found_on": "https://blainville.ca/ville/administration-municipale/travailler-a-blainville",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Blainville, QC",
       "home": "Blainville QC"
     },

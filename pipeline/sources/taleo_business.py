@@ -13,7 +13,7 @@ The employers share one server, so they share the lane "taleo_business" and are 
 No HTTP happens in the parse functions."""
 import re
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -96,9 +96,21 @@ def fields(soup) -> dict:
     return out
 
 
+def short_day(written):
+    """'1/8/27' -> '2027-01-08': the month comes first where Taleo writes the year in two digits (BC Securities Commission's text
+    says "by January 8, 2027"). '03/01/2027' is left alone: Kawartha Lakes writes the day first."""
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d\d)", written or "")
+    try:
+        return date(2000 + int(m[3]), int(m[1]), int(m[2])).isoformat() if m else None
+    except ValueError:
+        return None
+
+
 def shown(soup) -> dict:
-    """The title and text as the page shows them, for an employer whose pages carry no job data (Doane Grant Thornton)."""
-    title, body = soup.select_one(".oracletaleocwsv2-job-description > strong"), soup.select_one('[name="cwsJobDescription"]')
+    """The title and text as the page shows them, for an employer whose pages carry no job data: Doane Grant Thornton, and BC
+    Securities Commission, whose text has no name of its own and stands in the column beside the box with the title."""
+    title = soup.select_one(".oracletaleocwsv2-job-description > strong")
+    body = soup.select_one('[name="cwsJobDescription"]') or soup.select_one("div:has(> .oracletaleocwsv2-job-description) ~ div section")
     return {"title": _t(title), "description": str(body)} if title and len(_t(body)) >= 200 else {}
 
 
@@ -112,7 +124,7 @@ def parse_job(html: str) -> dict:
     low = {k.lower(): v for k, v in found.items()}
     first = lambda names: next((low[n] for n in names if low.get(n)), None)   # noqa: E731
     text = "\n".join([f"{k}: {v}" for k, v in found.items()] + [html_to_text(j.get("description") or "")]).strip()
-    closing = closing_day(j.get("validThrough"))
+    closing = closing_day(j.get("validThrough")) or (None if posts else short_day(low.get("closing date")))
     return {
         "title": " ".join(str(j["title"]).split()),
         "location": first(LOCATION) or schema_jobs._place(j.get("jobLocation")),
