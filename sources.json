@@ -1444,7 +1444,7 @@
       "url": "https://careers.saskatchewan.ca/en/sites/CX_1/jobs",
       "official_domain": "saskatchewan.ca",
       "found_on": "https://www.saskatchewan.ca/residents/jobs-working-and-training/careers-in-the-saskatchewan-public-service/find-and-apply-for-jobs",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Regina, SK",
       "host": "fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com",
       "site_number": "CX_1",
@@ -25204,7 +25204,7 @@
       "url": "https://town.bonnyville.ab.ca/employment-opportunities/",
       "official_domain": "town.bonnyville.ab.ca",
       "found_on": "https://town.bonnyville.ab.ca/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Bonnyville, AB",
       "refresh_hours": 168,
       "home": "Bonnyville AB"
@@ -25216,7 +25216,7 @@
       "url": "https://www.ere.gnb.ca/competition.aspx",
       "official_domain": "gnb.ca",
       "found_on": "https://www2.gnb.ca/content/gnb/en/departments/finance/human_resources/content/employment.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "New Brunswick",
       "refresh_hours": 168,
       "home": "NB"
@@ -25231,7 +25231,7 @@
       "crawl_delay": 10,
       "official_domain": "ville.magog.qc.ca",
       "found_on": "https://www.ville.magog.qc.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Magog, QC",
       "home": "Magog QC"
     },
@@ -25981,6 +25981,30 @@
       "also_official": [
         "employmenthero.com"
       ]
+    },
+    {
+      "id": "victoriaville",
+      "company": "Ville de Victoriaville",
+      "adapter": "vip_jobs",
+      "url": "https://recrutement.victoriaville.ca/default",
+      "skip_titles": "^banque de (?:talents|candidatures)|candidatures? spontanée",
+      "official_domain": "victoriaville.ca",
+      "found_on": "https://victoriaville.ca/communications-et-emplois/travailler-a-ville-de-victoriaville",
+      "enabled": false,
+      "default_location": "Victoriaville, QC",
+      "home": "Victoriaville QC"
+    },
+    {
+      "id": "blainville",
+      "company": "Ville de Blainville",
+      "adapter": "vip_jobs",
+      "url": "https://emplois.blainville.ca/default",
+      "skip_titles": "^banque de (?:talents|candidatures)|candidatures? spontanée",
+      "official_domain": "blainville.ca",
+      "found_on": "https://blainville.ca/ville/administration-municipale/travailler-a-blainville",
+      "enabled": false,
+      "default_location": "Blainville, QC",
+      "home": "Blainville QC"
     },
     {
       "id": "foodbankscanada",

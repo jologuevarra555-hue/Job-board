@@ -7,7 +7,7 @@ from pathlib import Path
 from pipeline.fetch import Fetched, FetchError
 from pipeline.locations import resolve
 from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, newbrunswick, newfoundland,
-                              prevueaps, schema_jobs, scout_talent, sf_rmk)
+                              prevueaps, schema_jobs, scout_talent, sf_rmk, vip_jobs)
 
 FIX = Path(__file__).parent / "fixtures"
 NOW = "2026-12-22T12:00:00+00:00"
@@ -197,6 +197,38 @@ class PublicEmployers(unittest.TestCase):
         data = {"@type": "JobPosting", "title": "Ice Plant Operator", "description": "&lt;div&gt;&lt;strong&gt;Job Type&lt;/strong&gt;: Full-time&lt;/div&gt;"}
         page = f'<script type="application/ld+json">{json.dumps(data)}</script>'
         self.assertEqual(schema_jobs.parse_job_page(page)["text"], "Job Type: Full-time")
+
+    def test_vip(self):
+        """Victoriaville and Blainville: the table of a page drawn by script; a posting opens only when pressed, so only the list is read."""
+        html, url = (FIX / "vip_jobs_blainville.html").read_text(encoding="utf-8"), "https://emplois.blainville.ca/default"
+        rows = vip_jobs.parse_list(html, url)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0], {
+            "url": url + "#00826", "posting_url": url, "job_id": "NS1226-E022", "category": "Emploi étudiant et stages",
+            "title": "Coordonnateur (trice) adjoint (e) - Camps de jour (poste étudiant)", "location": None,
+            "employment_status": "Temps partiel - Temporaire", "posted_date": "2026-12-17", "closing_text": "06/01/2027", "closing_date": "2027-01-06"})
+        # Victoriaville's table has a place and no last day
+        cell = lambda n, *said: f'<td colidx="{n}">' + "".join(f'<span cor="1">{x}</span>' for x in said) + "</td>"
+        heads = ("Titre de l'emploi", "Type de l'emploi", "Région Emplacement", "Date d'affichage", "Partager")
+        line = "".join((cell(0, "Préventionniste", "No de requête :  00744 - Catégorie: Sécurité incendie", "No de concours : 2026-43"),
+                        cell(1, "Temps plein - Temporaire"), cell(2, "Victoriaville", ""), cell(3, "03/09/2026"), cell(4)))
+        table = f'<table><thead><tr>{"".join(f"<td colidx={n}>{h}</td>" for n, h in enumerate(heads))}</tr></thead><tbody>%s</tbody></table>'
+        row = vip_jobs.parse_list(table % f'<tr recno="1">{line}</tr>', url)[0]
+        self.assertEqual((row["job_id"], row["location"], row["posted_date"], row["closing_date"], row["category"]),
+                         ("2026-43", "Victoriaville, QC", "2026-09-03", None, "Sécurité incendie"))
+        with self.assertRaises(vip_jobs.ParseError):
+            vip_jobs.parse_list("<html><body>Votre navigateur</body></html>", url)
+        source = {"id": "x", "company": "Ville", "url": url}
+        with tempfile.TemporaryDirectory() as tmp:
+            asked = []
+            run = lambda page, ok=True: vip_jobs.fetch_source(source, tmp, robots_fn=lambda u: ok,
+                                                              render=lambda u, **kw: asked.append((u, kw)) or [page])
+            result = run(html)
+            self.assertEqual((result.status, len(result.postings)), ("ok", 2))
+            self.assertEqual(asked, [(url, {"wait_for": "tr[recno]", "scroll_rows": "tr[recno]"})])      # nothing is pressed
+            self.assertEqual(run(table % "").status, "no_postings_found")
+            self.assertEqual(run(html, ok=False).status, "blocked_by_robots")
+            self.assertEqual(len(asked), 2)
 
 
 if __name__ == "__main__":
