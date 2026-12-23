@@ -15,7 +15,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
    North Bay, Timmins, Ontario").
  * "row_selector" and "row_location" (CSS): the careers page's row around a job's link, and the part of that row with the
    town, for job pages that do not name it (Pan American Silver, White Spot).
- * "title_prefix": a pattern cut from the start of titles ("Careers: ").
+ * "title_prefix": a pattern cut from the start of titles ("Careers: "); "title_suffix": one cut from their end
+   (Collingwood Neighbourhood House: "Internal/External Job Posting #HC01-26-06").
  * "more_pages": the address of the list's further pages, "https://example.org/careers?page={page}", from page 2 until a page
    adds no job (Mondou). When one of them cannot be read, nothing is changed in this run.
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
@@ -222,6 +223,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
     place = (shown.get(source["location_attribute"]) or "").strip() if shown and source.get("location_attribute") else _text(shown)
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    if source.get("title_suffix"):
+        title = re.sub(rf"(?:{source['title_suffix']})$", "", title).strip(" -–—,") or title
     title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)
     if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
         place = next((_text(x) for x in soup.select(".ATS-commitment-and-location span") if any(resolve("", _text(x), "")[0].values())), None)

@@ -19578,7 +19578,7 @@
       "title_prefix": "Careers: ",
       "official_domain": "bigbrothersbigsisters.ca",
       "found_on": "https://bigbrothersbigsisters.ca/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168,
       "text_selector": ".wpb-content-wrapper"
     },
@@ -20552,8 +20552,9 @@
       "url": "https://www.specialolympics.ca/work-with-us/",
       "official_domain": "specialolympics.ca",
       "found_on": "https://www.specialolympics.ca/work-with-us/",
-      "enabled": true,
-      "refresh_hours": 168
+      "enabled": false,
+      "refresh_hours": 168,
+      "note": "Switched off 2026-12-23: its site answered HTTP 403 in three reads in a row (two collections and a trial). A refusal is a no; worth one more look in January."
     },
     {
       "id": "terryfox",
@@ -20987,6 +20988,7 @@
       "adapter": "own_pages",
       "url": "https://www.cnh.bc.ca/careers/",
       "job_path": "^/(?=[a-z0-9-]*(?:part-time|full-time|casual|on-call|permanent|temporary|term))[a-z0-9-]+/?$",
+      "title_suffix": "\\s*Internal/External Job Posting\\b.*",
       "official_domain": "cnh.bc.ca",
       "found_on": "https://www.cnh.bc.ca/careers/",
       "enabled": false,
@@ -21052,9 +21054,10 @@
       "adapter": "own_pages",
       "url": "https://www.protectchildren.ca/en/get-involved/careers/",
       "job_path": "^/en/get-involved/careers/[a-z0-9-]+/?$",
+      "title_prefix": "Careers:\\s*",
       "official_domain": "protectchildren.ca",
       "found_on": "https://www.protectchildren.ca/en/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168
     },
@@ -25939,6 +25942,36 @@
       "also_official": [
         "employmenthero.com"
       ]
+    },
+    {
+      "id": "foodbankscanada",
+      "company": "Food Banks Canada",
+      "adapter": "schema_jobs",
+      "url": "https://foodbankscanada.ca/about-us/careers/",
+      "job_host": "engagedhr.teamtailor.com",
+      "job_path": "/jobs/",
+      "official_domain": "foodbankscanada.ca",
+      "found_on": "https://foodbankscanada.ca/about-us/careers/",
+      "enabled": false,
+      "refresh_hours": 168,
+      "also_official": [
+        "engagedhr.teamtailor.com"
+      ],
+      "also_official_note": "Food Banks Canada's own careers page links to each of its jobs on the site of its recruiter, Engaged HR (checked 2026-12-23). Only those links are read, never the recruiter's whole list, which holds other employers' jobs."
+    },
+    {
+      "id": "ccastoronto",
+      "company": "Catholic Children's Aid Society of Toronto",
+      "adapter": "camh_oracle",
+      "url": "https://fa-epeq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2002/jobs",
+      "official_domain": "torontoccas.org",
+      "found_on": "https://torontoccas.org/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "host": "fa-epeq-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site_number": "CX_2002",
+      "site_name": "CX_2002",
+      "refresh_hours": 168
     }
   ]
 }

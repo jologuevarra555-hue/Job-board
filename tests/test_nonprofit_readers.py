@@ -114,6 +114,15 @@ class OwnPages(unittest.TestCase):
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
 
+    def test_words_around_the_title_are_cut_where_the_site_is_known_for_them(self):
+        title = lambda h1, **more: own_pages.parse_job_page(f"<h1>{h1}</h1>" + self.AIDE, self.HOME, {**self.SRC, **more})["title"]
+        end = {"title_suffix": r"\s*Internal/External Job Posting\b.*"}
+        self.assertEqual(title("Physiotherapist – Part-Time, Permanent Internal/External Job Posting – #HC01-26-06", **end),
+                         "Physiotherapist – Part-Time, Permanent")
+        self.assertEqual(title("Program Leader – Peer to Peer", **end), "Program Leader – Peer to Peer")
+        self.assertEqual(title("Internal/External Job Posting #7", **end), "Internal/External Job Posting #7")      # never an empty title
+        self.assertEqual(title("Careers: Senior Legal Counsel", title_prefix=r"Careers:\s*"), "Senior Legal Counsel")
+
     def test_a_date_with_the_day_first_is_only_read_where_the_site_is_known_for_it(self):
         page = "<main><h1>Aide</h1><p>" + "The aide supports people at home and in town. " * 6 + "</p><h4>Closing Date</h4><h4>{} 4:30 pm</h4></main>"
         said = lambda day, **more: own_pages.parse_job_page(page.format(day), self.HOME, dict(self.SRC, **more))["closing_date"]

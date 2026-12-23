@@ -1,0 +1,13 @@
+# Chat 3: pages for the open work of 2026-12-23 (docs/NONPROFITS.md): texts the reader did not find, and hiring systems not tried yet
+https://liver.ca/careers/ => ^https://liver\.ca/career/
+https://symewoolner.org/careers/ => ^https://symewoolner\.org/[a-z0-9-]*(?:worker|coordinator|manager|supervisor|cook|assistant|educator|counsellor)
+https://foodbankscanada.ca/about-us/careers/
+https://torontoccas.org/careers/
+https://www.akfc.ca/fr/career-opportunities/
+https://metacentre.ca/careers/ => ^https://metacentre\.ca/careers/[a-z0-9-]+
+https://www.cnh.bc.ca/careers/ => ^https://www\.cnh\.bc\.ca/[a-z0-9-]*better-at-home
+https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=e0f022cd-bc07-413e-b713-e5ac5aa05232&ccId=19000101_000001&lang=en_CA&locale=en_CA&$top=20&$skip=0
+https://cmha.calgary.ab.ca/job/2-8/
+https://cmha.calgary.ab.ca/sitemap.xml => job
+https://bbbscalgary.ca/jobs/ => ^https://bbbscalgary\.ca/jobs/[a-z0-9-]+
+https://bbbscalgary.ca/careers/
