@@ -72,6 +72,7 @@ class AutomaticDeadline(unittest.TestCase):
         self.assertIsNone(self.job(automatic, automatic_deadline_days=180)["closing_date"])
         self.assertIsNone(self.job(automatic, automatic_deadline_days=180)["closing_date_text"])
         self.assertEqual(self.job(chosen, automatic_deadline_days=180)["closing_date"], "2027-01-15")
+        self.assertIsNone(self.job(chosen, automatic_deadline_days="always")["closing_date"])          # Enterprise: made anew at every visit
         self.assertEqual(self.job(automatic)["closing_date"], "2027-06-19")      # only where sources.json says so
         self.assertEqual(self.job(None, automatic_deadline_days=180)["closing_date"], None)
 

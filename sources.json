@@ -13048,10 +13048,9 @@
       "url": "https://careers.hercrentals.com",
       "official_domain": "hercrentals.com",
       "found_on": "https://careers.hercrentals.com",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada.",
       "list": "sitemap",
       "canada_only": true,
       "place_without_label": true
@@ -13294,9 +13293,8 @@
       "job_pattern": "-[0-9]{4,}/?$",
       "official_domain": "norr.com",
       "found_on": "https://norr.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada.",
       "sitemap_url": "https://norr.com/norr_career-sitemap.xml"
     },
     {
@@ -13310,9 +13308,8 @@
       "max_pages_per_run": 300,
       "official_domain": "calian.com",
       "found_on": "https://careers.calian.com/",
-      "enabled": false,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada."
+      "enabled": true,
+      "refresh_hours": 168
     },
     {
       "id": "enterprisemobility",
@@ -13320,13 +13317,17 @@
       "adapter": "schema_jobs",
       "url": "https://www.enterprisemobility.ca/en/careers.html",
       "sitemap_url": "https://www.enterprisemobility.ca/content/careers-web/careers-ca/en_us/careers/job/sitemap.xml",
-      "job_path": "/careers/job.html/",
+      "job_path": "/job.html/",
       "max_pages_per_run": 300,
       "official_domain": "enterprisemobility.ca",
       "found_on": "https://www.enterprisemobility.ca/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada."
+      "more_sitemaps": [
+        "https://www.enterprisemobility.ca/content/careers-web/careers-ca/fr_ca/careers/job/sitemap.xml"
+      ],
+      "automatic_deadline_days": "always",
+      "automatic_deadline_days_note": "Its data gives a closing date two months from the moment the page is opened."
     },
     {
       "id": "nike",

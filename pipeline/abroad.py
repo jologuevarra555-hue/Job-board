@@ -46,6 +46,7 @@ Santa_Monica Santa_Barbara Santa_Ana Sacramento Oakland Berkeley Long_Beach Anah
 Menlo_Park Cupertino Burbank Glendale Pasadena Torrance El_Segundo Culver_City Costa_Mesa Newport_Beach Huntington_Beach Hayward Milpitas Livermore Temecula
 Stockton Modesto Folsom Roseville Rancho_Cordova Thousand_Oaks Oxnard Camarillo Brea Fullerton Tustin Chula_Vista Emeryville Walnut_Creek San_Ramon
 Foster_City Petaluma Napa""".split()} - {key(c) for c in CITIES}
+REMOTE = re.compile(r"Remote[\s:-]+(.+)|(.+?)[\s-]+Remote", re.I)
 ISO_REGION = re.compile(r"([A-Z]{2})-[A-Z0-9]{1,3}")          # "BENGALURU, IN-KA", "Cologne, DE-NW" (Dayforce)
 BIG = {key(c) for c in ("Toronto", "Montréal", "Ottawa", "Calgary", "Edmonton", "Winnipeg", "Mississauga", "Québec")}
 OPEN_ENDED = re.compile(r"\+\s*\d+\s*more|\b(?:\d+|multiple|various|several)\s+(?:possible\s+)?(?:locations?|lieux|sites?)\b", re.I)
@@ -65,6 +66,10 @@ def _one(place: str) -> "bool | None":
     if any(province(p) or key(p) in BIG or re.search(r"\s(?:%s)$" % "|".join(PROVINCES), p) for p in parts):
         return False
     last = parts[-1]
+    if len(parts) == 1 and last in (STATE_CODES | COUNTRY_CODES):                     # the whole place is "DE" (Mitsubishi Heavy Industries)
+        return True
+    if (m := REMOTE.fullmatch(last)) and (m[1] or m[2]).strip(" -–") in {*COUNTRIES, "United States"}:       # "Remote US", "US Remote"
+        return True
     if key(last) in FOREIGN or key(last) in CITIES_ABROAD or US_FIRST.match(place.strip()):
         return True
     if len(parts) > 1 and (key(parts[0]) in FIRST or parts[0] in CODES3 or last in CODES3):

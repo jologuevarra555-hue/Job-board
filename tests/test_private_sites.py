@@ -19,7 +19,9 @@ def json_ld(value, until):
 class Lightspeed(unittest.TestCase):
     def test_pay_without_a_number_is_no_pay(self):
         self.assertIsNone(schema_jobs.parse_job_page(json_ld("TBD", "2026-12-08"))["salary_text"])
-        self.assertEqual(schema_jobs.parse_job_page(json_ld("25", "2026-12-08"))["salary_text"], "25 per hour")
+        self.assertEqual(schema_jobs.parse_job_page(json_ld("25", "2026-12-08"))["salary_text"], "$25 per hour")
+        for value, unit, shown in (("18.50", "Hourly", "$18.50 per hour"), ("55000.00", "Yearly", "$55,000 per year"), ("0", "HOUR", "0 per hour")):   # Enterprise
+            self.assertEqual(schema_jobs._salary({"currency": "CAD", "value": {"value": value, "unitText": unit}}), shown)
 
     def test_a_closing_date_the_system_made_up_is_not_shown(self):
         self.assertIsNone(schema_jobs.parse_job_page(json_ld("TBD", "2026-12-08"), None, 7)["closing_date"])
@@ -192,6 +194,18 @@ class NewerJobviteList(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             r = jobvite.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
         self.assertEqual([p["title"] for p in r.postings], ["Clerk 1", "Clerk 2"])
+
+
+class SitemapPerLanguage(unittest.TestCase):
+    """Enterprise Mobility lists its French jobs in a sitemap of their own (2026-12-23)."""
+    def test_both_are_read(self):
+        from pipeline.sources import schema_jobs
+        site = "https://www.example.ca"
+        sm = lambda path: f"<urlset><url><loc>{site}{path}</loc></url></urlset>"   # noqa: E731
+        pages = {f"{site}/en.xml": sm("/en/careers/job.html/1/london/detailer"), f"{site}/fr.xml": sm("/fr/emplois/job.html/2/dorval/chauffeur")}
+        src = {"url": f"{site}/en/careers.html", "sitemap_url": f"{site}/en.xml", "more_sitemaps": [f"{site}/fr.xml"], "job_path": "/job.html/"}
+        rows, _ = schema_jobs.list_jobs(src, lambda u, **k: SimpleNamespace(body=pages[u].encode()), lambda u: True)
+        self.assertEqual([u.rsplit("/", 1)[1] for u, _ in rows], ["detailer", "chauffeur"])
 
 
 class SamplesOfAForm(unittest.TestCase):

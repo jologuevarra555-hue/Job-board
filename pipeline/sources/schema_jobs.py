@@ -15,7 +15,9 @@ Optional: "max_jobs" (safety limit, default 300) and "sitemap_lastmod_unreliable
 "crawl_delay" (seconds between requests, when the site's robots.txt asks for more than one), "text_selector" (CSS: the
 parts of the job page that hold the posting, for a site whose JobPosting data has only the first part of it, as Lethbridge's),
 "automatic_deadline_days" (ATB: 180): the site gives every job a validThrough exactly that long after its posting time.
-That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is.
+That is the hiring system's own default, not a deadline, so it is not shown as one; any other validThrough is. "always":
+the site makes a new one at every visit (Enterprise Mobility: two months from now), so none is ever used;
+"more_sitemaps": further lists of job pages, for a site with one per language (Enterprise Mobility);
 "max_pages_per_run": at most this many job pages per run, new jobs first (Interior Health lists over 1,300);
 "job_host": the hiring site the employer's own page links to, when the job pages are there (Outward Bound Canada: employmenthero.com);
 "job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
@@ -172,9 +174,13 @@ def _salary(bs):
     v = bs.get("value") if isinstance(bs.get("value"), dict) else {"value": bs.get("value")}
     lo, hi, one = v.get("minValue"), v.get("maxValue"), v.get("value")
     unit = str(v.get("unitText") or bs.get("unitText") or "").lower()
-    per = {"hour": "per hour", "year": "per year", "month": "per month", "week": "per week", "day": "per day"}.get(unit, "")
+    per = {"hour": "per hour", "year": "per year", "month": "per month", "week": "per week", "day": "per day",
+           "hourly": "per hour", "yearly": "per year", "annually": "per year", "annual": "per year", "monthly": "per month",
+           "weekly": "per week", "daily": "per day"}.get(unit, "")
     cur = bs.get("currency") or ""
-    money = lambda x: f"${x:,.2f}".replace(".00", "") if isinstance(x, (int, float)) else str(x)
+    # a number written as text: "18.50" (Enterprise Mobility); "0" and "TBD" stay as they are
+    number = lambda x: float(x) if isinstance(x, str) and re.fullmatch(r"[1-9]\d*(?:\.\d+)?", x.strip()) else x   # noqa: E731
+    money = lambda x: f"${number(x):,.2f}".replace(".00", "") if isinstance(number(x), (int, float)) else str(x)
     if lo not in (None, "") and hi not in (None, ""):
         txt = f"{money(lo)} to {money(hi)}"
     elif one not in (None, "", {}):
@@ -193,6 +199,8 @@ def _date(v):
 
 def _automatic(posted, until, days) -> bool:
     """True when `until` is exactly `days` days after `posted`, to the second: a date no person chose."""
+    if days == "always":
+        return True
     try:
         return bool(days) and datetime.fromisoformat(until) - datetime.fromisoformat(posted) == timedelta(days=days)
     except (TypeError, ValueError):
@@ -244,7 +252,7 @@ def list_jobs(source, fetch_fn, robots_fn):
     job_path = source.get("job_path") or "/job"
     base = source["url"]
     if source.get("sitemap_url"):
-        todo, pages, bodies = [source["sitemap_url"]], [], []
+        todo, pages, bodies = [source["sitemap_url"], *source.get("more_sitemaps", [])], [], []
         for _ in range(MAX_SITEMAPS + 1):
             if not todo:
                 break
