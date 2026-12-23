@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:02:45+00:00",
+  "generated_at": "2026-12-23T17:10:28+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 67726,
-    "matches": 39698,
-    "excluded": 28028
+    "normalized": 67837,
+    "matches": 39780,
+    "excluded": 28057
   },
   "matches": [
     {
@@ -5352,6 +5352,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9136cf47-7ddb-4acc-a762-1322345649e3&ccId=19000101_000001&jobId=9201035520711_4&lang=en_CA",
+      "source_id": "unitedforliteracy",
+      "title": "Regional Manager, Toronto",
+      "company": "United for Literacy",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$64,000.00 to $72,000.00",
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9136cf47-7ddb-4acc-a762-1322345649e3&ccId=19000101_000001&jobId=9201035520711_4&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:00+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102293",
@@ -23928,6 +23951,54 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/treatment-counsellors-op-26-159/",
+      "source_id": "ongwanada",
+      "title": "Treatment Counsellors – OP-26-159",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/treatment-counsellors-op-26-159/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/community-support-worker-op-26-133/",
+      "source_id": "ongwanada",
+      "title": "Community Support Worker – OP-26-133",
+      "company": "Ongwanada",
+      "location": "Various Kingston, Gananoque, and Napanee Community Settings",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/community-support-worker-op-26-133/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/ymcasm/CANDIDATEPORTAL/jobs/22688",
       "source_id": "ymcasimcoemuskoka",
       "title": "Assistant Teacher FT - Barrie",
@@ -35925,6 +35996,73 @@
       ],
       "match_scope": "full_text",
       "flags": []
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/12/Community-Outreach-Specialist-Contract-Various-2026-12.pdf",
+      "source_id": "fredvictor",
+      "title": "Community Outreach Specialist",
+      "company": "Fred Victor",
+      "location": "145 Queen St. E, Moss Park and surrounding areas",
+      "employment_status": "Bargaining Unit, Full Time and Reduced Full-time, Part-time Contract (January 15 - March",
+      "listing_section": null,
+      "salary_text": "Rate: $21.29 per hour",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/12/Community-Outreach-Specialist-Contract-Various-2026-12.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://national.ballet.ca/about-us/join-our-team/#technical-director",
+      "source_id": "nationalballet",
+      "title": "Technical Director",
+      "company": "National Ballet of Canada",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary range: $100,000 to $115,000 per annum",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://national.ballet.ca/about-us/join-our-team/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:05+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9136cf47-7ddb-4acc-a762-1322345649e3&ccId=19000101_000001&jobId=9201031559676_49&lang=en_CA",
+      "source_id": "unitedforliteracy",
+      "title": "Instructor Coordinator - Northwestern Ontario",
+      "company": "United for Literacy",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Up to $45,330.00",
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9136cf47-7ddb-4acc-a762-1322345649e3&ccId=19000101_000001&jobId=9201031559676_49&lang=en_CA",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:00+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/metis/CANDIDATEPORTAL/jobs/3102",
@@ -71160,6 +71298,144 @@
       "flags": []
     },
     {
+      "job_key": "https://www.mamawi.com/26-12-01-resource-development-worker-ft-care-homes/",
+      "source_id": "mamawi",
+      "title": "Resource Development Worker FT",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.mamawi.com/26-12-01-resource-development-worker-ft-care-homes/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/journey-navigator-astum-api-niikinaahk/",
+      "source_id": "mamawi",
+      "title": "Journey Navigator",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.mamawi.com/journey-navigator-astum-api-niikinaahk/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/heart-helper-circle-of-care-2/",
+      "source_id": "mamawi",
+      "title": "Heart Helper FT (Mon&Tues/Sat&Sun) Circle of Care",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.mamawi.com/heart-helper-circle-of-care-2/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/heart-helper-circle-of-care/",
+      "source_id": "mamawi",
+      "title": "Heart Helper FT (Wed&Thurs/Sat&Sun) Circle of Care",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.mamawi.com/heart-helper-circle-of-care/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/for-every-family-initiative-fefi-community-helper-larsen/",
+      "source_id": "mamawi",
+      "title": "For Every Family Initiative (FEFI) Community Helper",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.mamawi.com/for-every-family-initiative-fefi-community-helper-larsen/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/family-group-conference-mentor-full-time-term-isobels-place/",
+      "source_id": "mamawi",
+      "title": "Family Group Conference Mentor FT Term",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications/Experience",
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.mamawi.com/family-group-conference-mentor-full-time-term-isobels-place/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102457",
       "source_id": "saskgov",
       "title": "Multimedia Communications Specialist",
@@ -81225,6 +81501,48 @@
       "matched_terms": [
         "research",
         "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=501178&PostingSeq=1",
+      "source_id": "peelpolice",
+      "title": "Recruiter-Talent Acquisition",
+      "company": "Peel Regional Police",
+      "location": "Mississauga, ON",
+      "employment_status": "Temporary, Full-Time",
+      "listing_section": "Recruitment and Staff Support",
+      "salary_text": "Hourly Range: $35.46 - $55.61",
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=501178&PostingSeq=1",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:56+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=500956&PostingSeq=1",
+      "source_id": "peelpolice",
+      "title": "Specialist-Sr Network Infra",
+      "company": "Peel Regional Police",
+      "location": "Mississauga, ON",
+      "employment_status": "Regular, Full-Time",
+      "listing_section": "ITS Infra and Data Centre Ops",
+      "salary_text": "Salary Range: $74,183.00 - $124,990.00",
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=500956&PostingSeq=1",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:56+00:00",
+      "matched_terms": [
+        "research"
       ],
       "match_scope": "sections",
       "flags": []
@@ -119541,6 +119859,30 @@
       "flags": []
     },
     {
+      "job_key": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=501120&PostingSeq=1",
+      "source_id": "peelpolice",
+      "title": "Special Constable",
+      "company": "Peel Regional Police",
+      "location": "Mississauga, ON",
+      "employment_status": "Permanent, Full-Time Permanent, Part-Time",
+      "listing_section": "Court Bureau",
+      "salary_text": "Salary Rate: Hourly Rate: $73,750.00 $35.46/hour",
+      "closing_date": "2027-04-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=501120&PostingSeq=1",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:56+00:00",
+      "matched_terms": [
+        "crime",
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://careers.torontomu.ca/psc/hrcgprd/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1&JobOpeningId=399061&PostingSeq=1",
       "source_id": "torontomu",
       "title": "(RTA) W27 - Academic Assistant (formerly TA/GA) - November Hiring Cycle",
@@ -123065,6 +123407,1616 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/12/Relief-Community-Cook-2026-12.pdf",
+      "source_id": "fredvictor",
+      "title": "Relief Community Cook",
+      "company": "Fred Victor",
+      "location": "Toronto, ON",
+      "employment_status": "Bargaining Unit, Relief, Permanent",
+      "listing_section": null,
+      "salary_text": "Rate: $24.14 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/12/Relief-Community-Cook-2026-12.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/12/24-Hour-Services-Relief-Worker-24-Hour-Respite-2026-12.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Relief Worker",
+      "company": "Fred Victor",
+      "location": "701 Fleet Street, Toronto",
+      "employment_status": "Bargaining Unit, Permanent, Relief",
+      "listing_section": null,
+      "salary_text": "Rate: $22.65 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/12/24-Hour-Services-Relief-Worker-24-Hour-Respite-2026-12.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/10/24-Hour-Services-Mental-Health-and-Addictions-Case-Manager-24-HR-Respite-FT-P-2026-10.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Mental Health and Addictions Case Manager",
+      "company": "Fred Victor",
+      "location": "701 Fleet Street, Toronto",
+      "employment_status": "Bargaining Unit, Full-time, Permanent",
+      "listing_section": null,
+      "salary_text": "Rate: $29.40 per hour; • For the 24-Hour Services Mental Health and Addictions Case Manager, Fred Victor offers $29.40 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/10/24-Hour-Services-Mental-Health-and-Addictions-Case-Manager-24-HR-Respite-FT-P-2026-10.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/07/24-Hour-Services-Relief-Worker-BUS-2026-07.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Relief Worker, Bethlehem United Shelter",
+      "company": "Fred Victor",
+      "location": "1161 Caledonia Road, North York, ON, M6A 2W9",
+      "employment_status": "Bargaining Unit, Permanent, Relief",
+      "listing_section": null,
+      "salary_text": "Rate: $22.65 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/07/24-Hour-Services-Relief-Worker-BUS-2026-07.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/10/24-Hour-Services-Respite-Worker-RFT-P-2026-10.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Respite Worker",
+      "company": "Fred Victor",
+      "location": "701 Fleet Street, Toronto",
+      "employment_status": "Bargaining Unit, Permanent, Reduced Full-time",
+      "listing_section": null,
+      "salary_text": "Rate: $29.40 per hour; • For the 24-Hour Services Respite Worker, Fred Victor offers $29.40 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/10/24-Hour-Services-Respite-Worker-RFT-P-2026-10.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/11/24-Hour-Services-Shelter-Worker-BUS-RFT-P-2026-11.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Shelter Worker, Bethlehem United Shelter",
+      "company": "Fred Victor",
+      "location": "1161 Caledonia Road, North York, ON, M6A 2W9",
+      "employment_status": "Reduced Full-time, Permanent, Bargaining Unit",
+      "listing_section": null,
+      "salary_text": "Rate: $29.40 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/11/24-Hour-Services-Shelter-Worker-BUS-RFT-P-2026-11.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/11/24-Hour-Services-Shelter-Worker-Fatima-House-FT-P-2026-11.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Shelter Worker, Fatima House (Women’s Hostel)",
+      "company": "Fred Victor",
+      "location": "1059 College Street, Toronto",
+      "employment_status": "Bargaining Unit, Full-time, Permanent",
+      "listing_section": null,
+      "salary_text": "Rate: $29.40 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/11/24-Hour-Services-Shelter-Worker-Fatima-House-FT-P-2026-11.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/11/24-Hour-Services-Shelter-Worker-with-CM-Duties-TSFOW-PT-P-2026-11.pdf",
+      "source_id": "fredvictor",
+      "title": "24-Hour Services Shelter Worker with Case Management Duties, Mary Sheffield House",
+      "company": "Fred Victor",
+      "location": "512 Jarvis Street, Toronto, ON",
+      "employment_status": "Bargaining Unit, Part-time, Permanent",
+      "listing_section": null,
+      "salary_text": "Rate: $25.72 per hour; • For the 24-Hour Services Shelter Worker with Case Management Duties, Fred Victor offers $25.72 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/11/24-Hour-Services-Shelter-Worker-with-CM-Duties-TSFOW-PT-P-2026-11.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/07/Housing-Relief-Worker-2026-07.pdf",
+      "source_id": "fredvictor",
+      "title": "Housing Relief Worker",
+      "company": "Fred Victor",
+      "location": "Toronto, ON",
+      "employment_status": "Bargaining Unit, Permanent, Relief (occasional shifts – as needed)",
+      "listing_section": null,
+      "salary_text": "Rate: $22.65 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/07/Housing-Relief-Worker-2026-07.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/11/Manager-24-Hour-Services.pdf",
+      "source_id": "fredvictor",
+      "title": "Manager, 24-HR Services",
+      "company": "Fred Victor",
+      "location": "701 Fleet Street, Toronto",
+      "employment_status": "Full time, Non-Bargaining Unit, Permanent",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/11/Manager-24-Hour-Services.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/10/Recovery-Facilitator-EPI-FT-P.pdf",
+      "source_id": "fredvictor",
+      "title": "Recovery Facilitator, Early Psychosis Intervention (EPI)",
+      "company": "Fred Victor",
+      "location": "Toronto, ON",
+      "employment_status": "Bargaining Unit, Permanent, Full-time",
+      "listing_section": null,
+      "salary_text": "Rate: $25.72 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/10/Recovery-Facilitator-EPI-FT-P.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/09/Relief-Cook-2026-09-Repost.pdf",
+      "source_id": "fredvictor",
+      "title": "Relief Cook",
+      "company": "Fred Victor",
+      "location": "Toronto, ON",
+      "employment_status": "Bargaining Unit, Permanent, Relief",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/09/Relief-Cook-2026-09-Repost.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/10/Supported-Employment-and-Education-SEE-Specialist-FT-P.pdf",
+      "source_id": "fredvictor",
+      "title": "Supported Employment and Education Specialist, Early Psychosis Intervention (EPI)",
+      "company": "Fred Victor",
+      "location": "Toronto, ON",
+      "employment_status": "Bargaining Unit, Full-time, Permanent",
+      "listing_section": null,
+      "salary_text": "Rate: $31.30 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.fredvictor.org/wp-content/uploads/2026/10/Supported-Employment-and-Education-SEE-Specialist-FT-P.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://mdgreenview.ab.ca/job/lifeguard2-2/",
+      "source_id": "mdgreenview",
+      "title": "LIFEGUARD 2",
+      "company": "Municipal District of Greenview No. 16",
+      "location": "VALLEYVIEW, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://mdgreenview.ab.ca/job/lifeguard2-2/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://mdgreenview.ab.ca/job/roadssupervisor/",
+      "source_id": "mdgreenview",
+      "title": "ROADS SUPERVISOR (SOUTH)",
+      "company": "Municipal District of Greenview No. 16",
+      "location": "GRANDE CACHE, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://mdgreenview.ab.ca/job/roadssupervisor/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://mdgreenview.ab.ca/job/utilityoperator/",
+      "source_id": "mdgreenview",
+      "title": "UTILITY OPERATOR",
+      "company": "Municipal District of Greenview No. 16",
+      "location": "VALLEYVIEW, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://mdgreenview.ab.ca/job/utilityoperator/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://mdgreenview.ab.ca/job/labourer/",
+      "source_id": "mdgreenview",
+      "title": "LABOURER",
+      "company": "Municipal District of Greenview No. 16",
+      "location": "GRANDE CACHE, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://mdgreenview.ab.ca/job/labourer/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:14+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://moncton.ymca.ca/wp-content/uploads/2026/11/People-and-Cultures-2026-Posting.pdf",
+      "source_id": "ymcamoncton",
+      "title": "Manager, People and Cultures",
+      "company": "YMCA of Greater Moncton",
+      "location": "Moncton, NB",
+      "employment_status": "Permanent Full-time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://moncton.ymca.ca/wp-content/uploads/2026/11/People-and-Cultures-2026-Posting.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "research",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://soulpepper.ca/wp-content/uploads/2026/12/Director-of-Development-Job-Posting-December-2026.pdf",
+      "source_id": "soulpepper",
+      "title": "Director of Development",
+      "company": "Soulpepper Theatre Company",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://soulpepper.ca/wp-content/uploads/2026/12/Director-of-Development-Job-Posting-December-2026.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex28cbes-navigatormhw",
+      "source_id": "thekettle",
+      "title": "Community-Based Employment Services (CBES) Navigator/Mental Health Worker - Part-time - SEED Program",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Part-time Hours and Days: Tuesday to Friday: 9:00AM to 5:00PM Hourly Rate: $33.49 per hour + benefits",
+      "listing_section": null,
+      "salary_text": "$33.49 per hour + benefits",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex28cbes-navigatormhw",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex29mental-health-worker",
+      "source_id": "thekettle",
+      "title": "Mental Health Worker - East 8th & Triumph",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Temporary Part-time Until Return of the Incumbent",
+      "listing_section": null,
+      "salary_text": "$33.49 per hour + benefits",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex29mental-health-worker",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex23mental-health-worker-sylvias-place-pt-08-v2",
+      "source_id": "thekettle",
+      "title": "Mental Health Worker - Sylvia’s Place - Part Time",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Part-time Working Schedule: Friday & Saturday: 8:30AM - 4:30PM Sunday & Monday: 3:00PM -11:00PM Hourly rate: $33.49 per hour + benefits",
+      "listing_section": null,
+      "salary_text": "$33.49 per hour + benefits",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex23mental-health-worker-sylvias-place-pt-08-v2",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex21-mental-health-worker",
+      "source_id": "thekettle",
+      "title": "Mental Health Worker - Temporary Full Time - Supported Housing",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Temporary Full-time Until the return of the Incumbent Working Schedule: Saturday - Wednesday - 9:00AM - 5:00PM Hourly rate: $33.49 per hour + benefits",
+      "listing_section": null,
+      "salary_text": "$33.49 per hour + benefits",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex21-mental-health-worker",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex9-mental-health-worker-sylvias-place-casual",
+      "source_id": "thekettle",
+      "title": "Mental Health Worker - Sylvia’s Place - Casual",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Casual",
+      "listing_section": null,
+      "salary_text": "$33.49 per hour + 10% each hour worked in lieu of vacation & statutory holiday.",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex9-mental-health-worker-sylvias-place-casual",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex10-overnight-mental-health-worker-peggys-place-casual",
+      "source_id": "thekettle",
+      "title": "Overnight Mental Health Worker - Peggy’s Place - Casual",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Casual (On Call) (Must have some overnight availability)",
+      "listing_section": null,
+      "salary_text": "$33.49 per hour + 10% each hour worked in lieu of vacation & statutory holiday.",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex10-overnight-mental-health-worker-peggys-place-casual",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.thekettle.ca/2026ex8-security-attendant-kettle-on-burrard-casual",
+      "source_id": "thekettle",
+      "title": "Security Attendant - Kettle on Burrard - Casual",
+      "company": "The Kettle Society",
+      "location": "Vancouver, BC Canada",
+      "employment_status": "Casual",
+      "listing_section": null,
+      "salary_text": "$25.01 per hour plus 10% of straight time pay in lieu of scheduled vacation and paid statutory holidays",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.thekettle.ca/2026ex8-security-attendant-kettle-on-burrard-casual",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:12+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/temporary-full-time-supervisor-supportive-living-mnu-26-24/",
+      "source_id": "ongwanada",
+      "title": "Temporary Full Time Supervisor, Supportive Living- MNU-26-24",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/temporary-full-time-supervisor-supportive-living-mnu-26-24/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/temporary-full-time-specialist-human-resources-mnu-26-23/",
+      "source_id": "ongwanada",
+      "title": "Temporary Full Time Specialist, Human Resources- MNU-26-23",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$66,847 – $75,198",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/temporary-full-time-specialist-human-resources-mnu-26-23/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/temporary-part-time-supervisor-complex-medical-care-mnu-26-21/",
+      "source_id": "ongwanada",
+      "title": "Temporary Part Time Supervisor, Complex Medical Care – MNU-26-21",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/temporary-part-time-supervisor-complex-medical-care-mnu-26-21/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-hydrotherapy-facilitator-cu-26-17/",
+      "source_id": "ongwanada",
+      "title": "Permanent Casual Hydrotherapy Facilitator- CU-26-17",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-hydrotherapy-facilitator-cu-26-17/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-vocational-life-skills-instructor-op-26-227/",
+      "source_id": "ongwanada",
+      "title": "Permanent Casual Vocational & Life Skills Instructor – OP-26-227",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-vocational-life-skills-instructor-op-26-227/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-program-facilitator-cu-26-14/",
+      "source_id": "ongwanada",
+      "title": "Permanent Casual Program Facilitator – CU-26-14",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-program-facilitator-cu-26-14/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-part-time-registered-practical-nurse-op-26-85/",
+      "source_id": "ongwanada",
+      "title": "Permanent Part Time Registered Practical Nurses- OP-26-85",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-part-time-registered-practical-nurse-op-26-85/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-registered-practical-nurses-op-26-150/",
+      "source_id": "ongwanada",
+      "title": "Permanent Casual Registered Practical Nurses – OP-26-150",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-casual-registered-practical-nurses-op-26-150/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-part-time-pharmacist-mnu-26-01/",
+      "source_id": "ongwanada",
+      "title": "Permanent Part Time Pharmacist- MNU-26-01",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-part-time-pharmacist-mnu-26-01/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/permanent-full-time-professional-practice-lead-psychologist/",
+      "source_id": "ongwanada",
+      "title": "Permanent Full Time Professional Practice Lead, Psychologist",
+      "company": "Ongwanada",
+      "location": "Kingston, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ongwanada.com/about-ongwanada/careers/permanent-full-time-professional-practice-lead-psychologist/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.pchs4u.com/assets/img/pdf/careers/jp-irt-2026.pdf",
+      "source_id": "pchs",
+      "title": "IRT Clinician",
+      "company": "Punjabi Community Health Services",
+      "location": "Brampton, ON",
+      "employment_status": "New position.",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.pchs4u.com/assets/img/pdf/careers/jp-irt-2026.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:10+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/maintenance-worker-operations/",
+      "source_id": "mamawi",
+      "title": "Maintenance Worker",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "DOQ DOE",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/maintenance-worker-operations/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/support-helper-casual-astum-api-niikinaahk/",
+      "source_id": "mamawi",
+      "title": "Support Helper Casual",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/support-helper-casual-astum-api-niikinaahk/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/support-mentor-casual-amoowigamig/",
+      "source_id": "mamawi",
+      "title": "Support Mentor Casual",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$21.00/ hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/support-mentor-casual-amoowigamig/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/home-based-crisis-intervention-mentor-casual-3/",
+      "source_id": "mamawi",
+      "title": "Home-Based Crisis Intervention Mentor Casual",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "To be negotiated",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/home-based-crisis-intervention-mentor-casual-3/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/heart-helpers-various-positions-hands-of-mother-earth-home/",
+      "source_id": "mamawi",
+      "title": "Heart Helpers Various Positions",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$18.41 – $24.52 depending on position (Daily Travel Incentives Provided)",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/heart-helpers-various-positions-hands-of-mother-earth-home/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/heart-helper-casual-isobels-place/",
+      "source_id": "mamawi",
+      "title": "Heart Helper Casual",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/heart-helper-casual-isobels-place/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/heart-helper-casual-circle-of-care/",
+      "source_id": "mamawi",
+      "title": "Heart Helper Casual",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/heart-helper-casual-circle-of-care/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.mamawi.com/heart-helper-care-homes-casual/",
+      "source_id": "mamawi",
+      "title": "Heart Helper Casual",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Subject to Qualifications and Location",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://www.mamawi.com/heart-helper-care-homes-casual/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://newdawn.ca/jobs/custodial-cleaner-2/",
+      "source_id": "newdawn",
+      "title": "Custodial Cleaner",
+      "company": "New Dawn Enterprises",
+      "location": "Sydney, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$18.00/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://newdawn.ca/jobs/custodial-cleaner-2/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://newdawn.ca/jobs/maintenance-technician/",
+      "source_id": "newdawn",
+      "title": "Maintenance Technician",
+      "company": "New Dawn Enterprises",
+      "location": "Sydney, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$22.00-25.00 hourly",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://newdawn.ca/jobs/maintenance-technician/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://newdawn.ca/jobs/licensed-practical-nurse-lpn/",
+      "source_id": "newdawn",
+      "title": "Licensed Practical Nurse (LPN)",
+      "company": "New Dawn Enterprises",
+      "location": "Sydney, NS",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$30.45/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://newdawn.ca/jobs/licensed-practical-nurse-lpn/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://waterfirst.ngo/nov-2026-senior-manager-of-drinking-water-job-posting/",
+      "source_id": "waterfirst",
+      "title": "Senior Manager of Drinking Water",
+      "company": "Water First Education & Training",
+      "location": "Creemore, ON",
+      "employment_status": "Senior Management",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://waterfirst.ngo/nov-2026-senior-manager-of-drinking-water-job-posting/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://genomealberta.ca/about/careers/#business-development-commercialization-strategy-term-employment-position",
+      "source_id": "genomealberta",
+      "title": "Business Development & Commercialization Strategy - Term Employment Position",
+      "company": "Genome Alberta",
+      "location": "Calgary or Edmonton, Alberta",
+      "employment_status": "Part-time, Term (12 months)",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://genomealberta.ca/about/careers/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:07+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://genomealberta.ca/about/careers/#program-grant-coordinator",
+      "source_id": "genomealberta",
+      "title": "Program/Grant Coordinator",
+      "company": "Genome Alberta",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://genomealberta.ca/about/careers/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:07+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://genomealberta.ca/about/careers/#sector-innovation-manager-natural-resources",
+      "source_id": "genomealberta",
+      "title": "Sector Innovation Manager - Natural Resources",
+      "company": "Genome Alberta",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://genomealberta.ca/about/careers/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:07+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bgcbc.ca/jobs/youth-counsellor/",
+      "source_id": "bgcbc",
+      "title": "Youth Counsellor",
+      "company": "BGC South Coast BC",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bgcbc.ca/jobs/youth-counsellor/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:07+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://bgcbc.ca/jobs/support-counsellor-seasonal-summer-camp/",
+      "source_id": "bgcbc",
+      "title": "Support Counsellor - Seasonal Summer Camp",
+      "company": "BGC South Coast BC",
+      "location": "Vancouver, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://bgcbc.ca/jobs/support-counsellor-seasonal-summer-camp/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:07+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fringetheatre.ca/work/#festival-security-staff-licensed-up-to-15-positions-available",
+      "source_id": "fringetheatre",
+      "title": "Festival Security Staff (Licensed) – up to 15 positions available",
+      "company": "Edmonton Fringe Theatre",
+      "location": "Edmonton, AB",
+      "employment_status": "Festival contract",
+      "listing_section": null,
+      "salary_text": "Compensation: $18/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.fringetheatre.ca/work/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.fringetheatre.ca/work/#festival-security-staff-alcohol-service-monitor-events-up-to-15-positions-available",
+      "source_id": "fringetheatre",
+      "title": "Festival Security Staff (Alcohol Service Monitor / Events) – up to 15 positions available",
+      "company": "Edmonton Fringe Theatre",
+      "location": "Edmonton, AB",
+      "employment_status": "Festival contract",
+      "listing_section": null,
+      "salary_text": "Compensation: $17-18/hr",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.fringetheatre.ca/work/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#seniors-facilitator-active-and-connected-seniors-program",
+      "source_id": "culturelink",
+      "title": "Seniors Facilitator, Active and Connected Seniors Program",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Compensation: $22.27 – $23.61 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#manager-finance",
+      "source_id": "culturelink",
+      "title": "Manager, Finance",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Range: $75,000 – $95,000 per annum",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#operations-executive-assistant",
+      "source_id": "culturelink",
+      "title": "Operations Executive Assistant",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Range: $57,000 – $67,000 per annum",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#senior-manager-partnership-and-resource-development",
+      "source_id": "culturelink",
+      "title": "Senior Manager, Partnership and Resource Development",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Range: $72,000 – $95,000 per annum",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#youth-worker",
+      "source_id": "culturelink",
+      "title": "Youth Worker",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Compensation: $27.17 – $28.84 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#youth-worker-seasonal",
+      "source_id": "culturelink",
+      "title": "Youth Worker (Seasonal)",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Compensation: $27.17-$28.84 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Until filled",
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.culturelink.ca/about-us/careers-placements/#manager-programs-and-services",
+      "source_id": "culturelink",
+      "title": "Manager, Programs and Services",
+      "company": "CultureLink Settlement and Community Services",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Range: $70,000 – $85,000 per annum",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.culturelink.ca/about-us/careers-placements/",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:04:06+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://facsniagara.betterteam.com/after-hours-worker-16",
+      "source_id": "facsniagara",
+      "title": "After Hours Worker",
+      "company": "Family and Children's Services Niagara",
+      "location": "St. Catharines, Ontario",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "$17.95 to $30.63 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://facsniagara.betterteam.com/after-hours-worker-16",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:58+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://facsniagara.betterteam.com/child-protection-worker-13",
+      "source_id": "facsniagara",
+      "title": "Child Protection Worker",
+      "company": "Family and Children's Services Niagara",
+      "location": "St. Catharines, Ontario",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": "$41.57 to $52.60 per hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://facsniagara.betterteam.com/child-protection-worker-13",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:58+00:00",
+      "matched_terms": [
+        "investigation",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://login.hrwize.com/hr/recruitment/job/bdb1074a4dbfa217e9d146d3e71bd6c2/56341",
+      "source_id": "lihc",
+      "title": "Systems Navigator",
+      "company": "London InterCommunity Health Centre",
+      "location": "London",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://login.hrwize.com/hr/recruitment/job/bdb1074a4dbfa217e9d146d3e71bd6c2/56341",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:57+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://login.hrwize.com/hr/recruitment/job/bdb1074a4dbfa217e9d146d3e71bd6c2/56266",
+      "source_id": "lihc",
+      "title": "Nurse Practitioner",
+      "company": "London InterCommunity Health Centre",
+      "location": "London",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://login.hrwize.com/hr/recruitment/job/bdb1074a4dbfa217e9d146d3e71bd6c2/56266",
+      "application_email": null,
+      "first_seen": "2026-12-23T17:03:57+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://recrutement.victoriaville.ca/default#00773",
@@ -970226,6 +972178,22 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=501094&PostingSeq=1",
+      "title": "Architect-Cloud & Virtual Infr",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=2000&JobOpeningId=501136&PostingSeq=1",
+      "title": "Communicator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://cityofthompson.applytojobs.ca/public+works/52702",
       "title": "Equipment Operator III",
       "reasons": [
@@ -1156816,6 +1158784,14 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://login.hrwize.com/hr/recruitment/job/bdb1074a4dbfa217e9d146d3e71bd6c2/56340",
+      "title": "Coordinator; Facilities and Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d7c4caa8-0371-4bbf-8980-c1cdc2738eec&ccId=19000101_000001&jobId=9201544946313_22&lang=en_CA",
       "title": "Manager, Fund Development",
       "reasons": [
@@ -1163367,6 +1165343,22 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://facsniagara.betterteam.com/daycare-support-worker-2",
+      "title": "Daycare Support Worker (RPT)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://facsniagara.betterteam.com/daycare-program-assistant-6",
+      "title": "Daycare Program Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=e8521046-52d7-4fbe-8a3b-3b9c0bb72f0c&ccId=19000101_000001&jobId=9201893415570_2&lang=en_CA",
       "title": "REGIONAL SERVICES (BRANDON) - Direct Support Worker (Casual)",
       "reasons": [
@@ -1164345,6 +1166337,199 @@
     {
       "job_key": "https://www.moissonmontreal.org/emploi/#conducteur-trice-de-camion-classe-3",
       "title": "CONDUCTEUR.TRICE DE CAMION, CLASSE 3",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://national.ballet.ca/about-us/join-our-team/#audience-and-donor-services-representative",
+      "title": "Audience and Donor Services Representative",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.icmanitoba.com/get-involved/join-the-team/#access-english-centre-client-support-desk-term",
+      "title": "Access English Centre Client Support Desk – Term",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.fringetheatre.ca/work/#patron-services-box-office-manager",
+      "title": "Patron Services & Box Office Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.mamawi.com/26-11-07-youth-support-helper-female-yellow-shawl/",
+      "title": "Youth Support Helper (Female)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.mamawi.com/early-childhood-educator-ece-ii-temporary/",
+      "title": "Early Childhood Educator (ECE II) (Temporary)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.mamawi.com/youth-support-helper-male-yellow-shawl-program/",
+      "title": "Youth Support Helper (Male)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.mamawi.com/cfs-liaison-fefi-part-time-term-nagijeung-abinoojiik/",
+      "title": "CFS Liaison FEFI PT Term",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.mamawi.com/care-planner-full-time-term-wi-che-win/",
+      "title": "Care Planner FT Term",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.mamawi.com/respite-helpers-casual-yellow-shawl/",
+      "title": "Respite Helpers Casual",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.mamawi.com/child-care-assistant-casual-child-development-centre/",
+      "title": "Care Assistant Casual",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.glowinthecloud.com/fondation-chu-sainte-justine/20261210001?l=fr",
+      "title": "Adjoint(e) administratif(ve)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bgcbc.ca/jobs/activity-leader/",
+      "title": "Activity Leaders Position",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bgcbc.ca/jobs/seasonal-summer-camp-positions/",
+      "title": "Seasonal Summer Camp Positions",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bgcbc.ca/jobs/manager-camp-potlatch/",
+      "title": "Manager, Camp Potlatch",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://bgcbc.ca/jobs/program-director/",
+      "title": "Program Director - Seasonal Summer Camp Position",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/temporary-full-time-registered-nurse-op-26-264/",
+      "title": "Temporary Full Time Registered Nurse- OP-26-264",
+      "reasons": [
+        "closed: closing date 2026-12-15 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://www.ongwanada.com/about-ongwanada/careers/residential-counsellors-op-26-200/",
+      "title": "Residential Counsellors- OP-26-200",
+      "reasons": [
+        "closed: closing date 2026-12-07 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://moncton.ymca.ca/wp-content/uploads/2026/07/2026-Employment-Opportunity-Posting-Sing-It-On-w-deadline.pdf",
+      "title": "Sing It On Facilitator",
+      "reasons": [
+        "closed: closing date 2026-07-24 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://moncton.ymca.ca/wp-content/uploads/2026/09/All-Wheels-Park-Monitor.pdf",
+      "title": "All Wheels Park Monitor",
+      "reasons": [
+        "closed: closing date 2026-10-02 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://moncton.ymca.ca/wp-content/uploads/2026/07/Career-posting-2026.pdf",
+      "title": "Exercise Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "closed: closing date 2026-07-31 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Job-Posting-ECE-Casual.pdf",
+      "title": "Early Years Casual Childcare Worker",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Job-Posting-School-Age-Casual.pdf",
+      "title": "School Age Casual Childcare Worker",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/12/Senior-Manager-Donor-Services-FT-C-2026-12.pdf",
+      "title": "Senior Manager, Donor Services",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.fredvictor.org/wp-content/uploads/2026/11/Maintenance-Worker-Property-Services-FT-P-2026-11-repost.pdf",
+      "title": "Maintenance Worker – Property Services",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
