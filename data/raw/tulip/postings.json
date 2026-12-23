@@ -1,0 +1,39 @@
+{
+  "source_id": "tulip",
+  "company": "Tulip Retail",
+  "listing_url": "https://tulip.bamboohr.com/careers",
+  "retrieved_at": "2026-12-23T02:40:43+00:00",
+  "listing_sha256": "597bf0307fa98c0f75a6fe5740d39dd610f12c6e32b09f83c51a2b8716866b2f",
+  "listing_count": 1,
+  "postings": [
+    {
+      "canonical_url": "https://tulip.bamboohr.com/careers/340",
+      "source_job_id": "340",
+      "title": "Senior Software Developer (AI-first, Full-stack)",
+      "section": "Engineering",
+      "company": "Tulip Retail",
+      "posting_url": "https://tulip.bamboohr.com/careers/340",
+      "listing_url": "https://tulip.bamboohr.com/careers",
+      "application_url": null,
+      "first_seen": "2026-12-23T02:40:43+00:00",
+      "last_seen": "2026-12-23T02:40:43+00:00",
+      "listed_now": true,
+      "document_text": "About Tulip\nTulip is a leading clienteling platform for omnichannel retail. Fashion, luxury and beauty brands use it to build stronger relationships with their customers, in store and online. Our platform covers clienteling, outreach, appointments, mobile POS and AI-powered tools.\nWe use AI coding agents day to day, and we already have AI features in production.\nThe role\nWe're looking for a full-stack developer in Canada to join our engineering team. You'll build features across the whole stack, from back-end services and APIs to cross-platform apps on iOS, Android and the web. AI is a normal part of how we build software and of the products we ship.\nWe want someone who already works this way. You use agents to write, test and review code, and you know where they go wrong. You've also put AI into products people use, and you take care when customer data is involved.\nAs a senior developer, you'll make the design calls, keep the code ready for what's coming next, and help the developers around you get better.\nWhat you will do\nOwn product areas end to end. Write code across the stack (data, back end and front end), and keep the design simple enough to grow with the roadmap.\nShape the work, then build it. Work with product and design to turn a problem into a plan that fits the time available. Say when it doesn't fit, and decide what to cut.\nBuild things other teams build on. Other teams integrate with what you own, so your design decisions affect them too.\nKeep it healthy in production: useful dashboards, alerts people don't ignore, and enough analytics to know if a feature landed.\nBuild AI features into our products, such as LLM calls, agents with tools, prompts and evaluations, with proper safeguards for customer data.\nFollow your features all the way to the client. Work with customer-facing teams on rollouts and stay involved until the client has signed off.\nDig into production issues with logs, data and code, fix the root cause, and explain what happened to the people talking to the client.\nLead the developers on your products day to day: split the work, unblock people, and keep things moving.\nSet the standard for code review and testing, mentor developers, and take part in interviews as we hire.\nTry new tools and agents, and help bring the ones that work to the rest of engineering.\nWhat you bring\n8+ years building and running production web applications, with solid experience on both the back end and the front end.\nYou've owned a product area before: you designed it, people came to you with questions about it, and you kept improving it.\nStrong PHP, RESTful API design and MySQL. If your background is in another back-end language, you need to be happy working in PHP every day.\nStrong React Native, React and TypeScript, ideally on apps that ship to iOS, Android and the web from one codebase.\nExperience working with data in BigQuery.\nYou build with AI agents every day and can walk us through how you plan the work and check what they produce. You've shipped at least one LLM-based feature to real users.\nComfortable working across systems you didn't build. You can read an unfamiliar codebase and design for the whole flow, not just your piece.\nYou've mentored developers, and you can explain technical trade-offs clearly in English to people who aren't engineers.\nNice to have\nMessaging at scale: email deliverability, SMS, queues and rate-limited senders.\nExperience with a major cloud platform, ideally Google Cloud.\nBuilding or maintaining a shared component library.\nMCP servers or internal AI tools that other developers use.\nA background in retail, luxury, CRM or clienteling.\nRunning hack days, guilds or other internal learning.",
+      "document_sha256": "460661390d2a82a26abd2ca46df785afa1e7b9123395ddfba4aace1b18e70350",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-23T02:40:43+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "Senior Software Developer (AI-first, Full-stack)",
+        "employment_status": "Full-Time",
+        "department": "Engineering",
+        "location": "Toronto, Ontario",
+        "source_job_id": "340",
+        "posted_date": "2026-12-10"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    }
+  ]
+}
