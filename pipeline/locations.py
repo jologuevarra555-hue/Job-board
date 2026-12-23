@@ -284,6 +284,10 @@ def sites(text, hint):
             part = near[1]
         if following and key(town := STREET_TOWN.sub("", part)) in CITIES and following in CITIES[key(town)]:
             part = town
+        # "Calgary Office", "Montreal HQ", "Langley Township": the town, not "Field Office", "Quebec Office" or Nike's "LONDON OFFICE"
+        if (near := re.fullmatch(r"(\S.*?) (?:office|HQ|headquarters|hub|township)", part, re.I)) and key(part) not in CITIES \
+                and key(near[1]) in CITIES and key(near[1]) not in {"field", "home", "head", "main", "central", "business", "front", "corporate", "quebec", "london", "paris"}:
+            part = near[1]
         if re.search(r"\b(?:street|avenue|road|drive|boulevard|floor|tower|building|campus|centre|center|highway|rue|office)\b", part, re.I):
             if not re.search(r"\d", part):
                 continue

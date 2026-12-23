@@ -99,6 +99,8 @@ class Locations(unittest.TestCase):
                                 "CAN - Winnipeg MB Gamble Pl": {"MB": ["Winnipeg"]}, "Toronto Canada": {"ON": ["Toronto"]},
                                 "Canada-Toronto; Canada-Remote": {"ON": ["Toronto"]}, "Canada": {},
                                 "Sherbrooke, CA-Quebec, Canada": {"QC": ["Sherbrooke"]},
+                                "Calgary Office": {"AB": ["Calgary"]}, "Montreal HQ, QC": {"QC": ["Montréal"]},
+                                "Langley Township, BC": {"BC": ["Langley"]}, "Field Office": {}, "Home Office": {}, "LONDON OFFICE": {},
                                 "Paradise, Newfoundland": {"NL": ["Paradise"]}}.items():
             self.assertEqual(resolve("example", place, "")[0], expected, place)
 

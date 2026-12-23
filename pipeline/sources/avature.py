@@ -60,8 +60,8 @@ def _blocks(soup) -> list:
     """The rows of a list shown as blocks."""
     rows = []
     for art in soup.select("article.article--result"):
-        a = art.select_one('a[href*="/JobDetail/"]')
-        m = re.search(r"/JobDetail/(?:[^/?#]+/)?(\d+)", a["href"]) if a is not None else None
+        a = art.select_one('a[href*="/JobDetail/"], a[href*="/FolderDetail/"]')                  # Rosewood: FolderDetail
+        m = re.search(r"/(?:Job|Folder)Detail/(?:[^/?#]+/)?(\d+)", a["href"]) if a is not None else None
         if not m:
             continue
         where = art.select_one(".list-item-location") or art.select_one(".article__header__text__subtitle span")
@@ -144,6 +144,8 @@ def parse_job(html: str, job_id: str) -> dict:
     loc = re.search(r"Location\(s\):\s*([^\n]+)", text)
     if loc:
         out["work_address"] = loc.group(1).strip()
+    elif labels.get("province/city"):
+        out["location"] = labels["province/city"]
     if m:
         out["closing_date"], out["closing_date_text"] = parse_date(m.group(1)), m.group(0).strip()
     return {k: v for k, v in out.items() if v}

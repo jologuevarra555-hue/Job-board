@@ -88,6 +88,46 @@ class Sobeys(unittest.TestCase):
         self.assertEqual((result.status, sent), ("fetch_failed", []))
 
 
+class ListOnSeveralPages(unittest.TestCase):
+    """Mondou's hiring site: ten jobs a page, plain pages without job data."""
+    SRC = {"id": "x", "company": "X", "adapter": "own_pages", "url": "https://jobs.example.ca/list?LCID=3084", "job_path": r"^/offre/[a-z-]+_\d+$",
+           "more_pages": "https://jobs.example.ca/list?page={page}&LCID=3084", "text_selector": "#text"}
+
+    def read(self, broken=None, robots=lambda u: True):
+        from pipeline.fetch import FetchError
+        asked = []
+
+        def fetch(url, **kw):
+            asked.append(url)
+            if broken and broken in url:
+                raise FetchError(f"{url}: HTTP 500")
+            n = 2 if "page=2" in url else 3 if "page=3" in url else 1
+            jobs = [f"/offre/commis-{'abc'[n - 1]}_{n}{k}" for k in range(2)] if n < 3 else ["/offre/commis-b_20"]
+            body = "".join(f'<a href="{j}">Commis {j[-2:]}</a>' for j in jobs) if "/list" in url else "<h1>Commis</h1><div id=text>" + "Servir les clients. " * 20 + "</div>"
+            return SimpleNamespace(body=body.encode(), final_url=url, sha256="0", fetched_at="2026-12-23T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = own_pages.fetch_source(self.SRC, tmp, fetch_fn=fetch, robots_fn=robots, sleep=lambda s: None)
+        return r, [u for u in asked if "/list" in u]
+
+    def test_reads_on_until_a_page_adds_nothing(self):
+        r, lists = self.read()
+        self.assertEqual((r.status, len(r.postings), len(lists)), ("ok", 4, 3))
+
+    def test_a_missing_page_closes_nothing(self):
+        self.assertEqual(self.read(broken="page=2")[0].status, "parse_failed")
+        self.assertEqual(self.read(robots=lambda u: "page=" not in u)[0].status, "parse_failed")
+
+
+class Rosewood(unittest.TestCase):
+    def test_folder_links_and_the_town(self):
+        from pipeline.sources import avature
+        rows, _ = avature.parse_list('<article class="article article--result"><h3><a href="https://careers.example.com/en_US/x/FolderDetail/Vancouver-Canada-Cook/43">Cook</a></h3>'
+                                     '<div class="article__header__text__subtitle"><span class="list-item-Country">Canada</span></div></article>')
+        self.assertEqual([(r["job_id"], r["title"], r["location"]) for r in rows], [("43", "Cook", "Canada")])
+        field = '<div class="article__content__view__field"><div class="article__content__view__field__label">{}</div><div class="article__content__view__field__value">{}</div></div>'
+        self.assertEqual(avature.parse_job(field.format("Province/City", "Vancouver, B.C.") + field.format("Department", "Kitchen"), "43")["location"], "Vancouver, B.C.")
+
+
 class SamplesOfAForm(unittest.TestCase):
     def test_the_form_carries_the_visitors_number_of_the_page_before(self):
         sent = []
