@@ -1,0 +1,62 @@
+{
+  "source_id": "unisys",
+  "company": "Unisys",
+  "listing_url": "https://unisys.wd5.myworkdayjobs.com/External",
+  "retrieved_at": "2026-12-23T21:26:31+00:00",
+  "listing_sha256": "03b8b5915fce3efd19103e99fdbb9bcbb27ad14def8c97ef99c4eef1c8c9c593",
+  "listing_count": 2,
+  "postings": [
+    {
+      "canonical_url": "https://unisys.wd5.myworkdayjobs.com/External/job/Winnipeg-MB-Canada/Field-Engineer-Technician---Winnipeg_REQ577069",
+      "source_job_id": "REQ577069",
+      "title": "Field Engineer Technician - Winnipeg",
+      "section": null,
+      "company": "Unisys",
+      "posting_url": "https://unisys.wd5.myworkdayjobs.com/External/job/Winnipeg-MB-Canada/Field-Engineer-Technician---Winnipeg_REQ577069",
+      "listing_url": "https://unisys.wd5.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-23T21:26:31+00:00",
+      "last_seen": "2026-12-23T21:26:31+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "the Workday job details is not readable data (Expecting value: line 1 column 1 (char 0)): Workday's format may have changed",
+      "structured": {
+        "title": "Field Engineer Technician - Winnipeg",
+        "location": "Winnipeg, MB, Canada",
+        "source_job_id": "REQ577069"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://unisys.wd5.myworkdayjobs.com/External/job/Cambridge-ON-Canada/Onsite-Service-Engineer--Data-Center_REQ577161",
+      "source_job_id": "REQ577161",
+      "title": "Onsite Service Engineer/ Data Center",
+      "section": null,
+      "company": "Unisys",
+      "posting_url": "https://unisys.wd5.myworkdayjobs.com/External/job/Cambridge-ON-Canada/Onsite-Service-Engineer--Data-Center_REQ577161",
+      "listing_url": "https://unisys.wd5.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-23T21:26:31+00:00",
+      "last_seen": "2026-12-23T21:26:31+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "the Workday job details is not readable data (Expecting value: line 1 column 1 (char 0)): Workday's format may have changed",
+      "structured": {
+        "title": "Onsite Service Engineer/ Data Center",
+        "location": "Cambridge, ON, Canada",
+        "source_job_id": "REQ577161"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    }
+  ]
+}
