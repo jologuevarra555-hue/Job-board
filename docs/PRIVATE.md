@@ -4,13 +4,15 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 254)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 255)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
-- The board shows 70,011 jobs from 1,623 employers. About 960 entries are private employers (`"skip_talent_pools"` in `sources.json`, less the non-profits that use it too): about 780 are on,
+- The board shows 70,011 jobs from 1,623 employers. About 960 entries are private employers (`"skip_talent_pools"` in `sources.json`, less the non-profits that use it too): about 805 are on,
   with about 48,900 jobs. Finning (30 of 30) and Stripe are complete, CAE has 72 of 76, TD 272 of 591 so far; Shoppers fills in 400 at a time.
-- **Towns:** a Workday job whose page is not read yet now takes its town from its own address (`pipeline/workday_place.py`; 340 jobs had none).
+- **Towns:** a Workday job whose page is not read yet now takes its town from its own address (`pipeline/workday_place.py`; 340 jobs had none). An employer with its own way to write places
+  ("ST JEROME STORE - 7147", "Canada - Ottawa ON 2100-112 Kent Street") says so in its entry: `place_wording` (pattern → what to put there) and then `places` (own words → town). Home Depot, Aviva,
+  Best Buy, Equifax, Puma, IPEX, Desjardins and Circle K have it; about 300 of their jobs had no town.
 - **Talent pool ads are off** (the owner's decision of 2026-12-23, for this list): see "Good to know".
 - Nothing of this chat is waiting to be saved. The old `chat/1221-...` and `chat/1222-...` branches on GitHub are held for the owner's review: leave them.
 
@@ -46,17 +48,23 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    `sndl` (202: Value Buds, Wine and Beyond, Liquor Depot), `peoplecorporation` (75), `sunriseseniorliving` (66), `babcockcanada` (34), `greystar` and `olddutch` (20 each), `countrygrocer` (18), `marchnetworks` (9), `ndi` (8), `zebra` (5), `taigabuilding` (4).
    **Prepared, off until their trial:**
    - Workday (a few per run): `accesscu`, `childrensplace` (new filter by province), `soti`, `lumentum`;
-   - readers mended on 2026-12-23, so a new trial is due: `jarlette` (25 EasyApply lists, one per care home, in the newer layout), `kinectrics` (asks its search for Canada: 41 jobs), `omterra` (Siemens Energy's new name; 60 jobs in Canada),
-     `impark` (only the jobs paid in "CA$"; its lot codes give the town), `interpipeline` (9 jobs in Alberta on its list), `xero` (33 of 117 jobs in Vancouver: `trial:xero`), `premieremoisson`, `uni` (pages in an older encoding), `haivision`, `cmgl`, `agtfoods`;
+   - readers mended on 2026-12-23 and on since then: `jarlette` (64 jobs; 25 EasyApply lists, one per care home), `omterra` (60, Siemens Energy's new name), `kinectrics` (41), `xero` (34 of 117 are in Canada), `uni` (23), `premieremoisson` (10),
+     `interpipeline` (9), `impark` (8, only the jobs paid in "CA$"), `cmgl` (6), `haivision`, `agtfoods` (3 each);
    **Tried, still off:** `converge` and `conduent` (first ten jobs all abroad), `irdeto` (no jobs in Canada),
    `dialpad`, `benchsci`, `justenergy`, `realmatters`, `genoadesign` (empty lists that day), `candorail` (404), `empirecommunities` (first ten jobs all abroad), `fluevog` (no jobs in Canada that day), `caressantcare` (list filled in by the browser), `nexgen` (robots.txt does not allow the feed).
-   **Metro and Jean Coutu:** the lists on `talent.metro.ca` and `talent.jeancoutu.com` are filled in by the browser; `discover/dump_private29.txt` looks for the data address behind them. Use it only if robots.txt allows it.
-   **The eleventh list**, `discover/candidates_private11a.json` and `11b.json` (101 names; of 725 well-known names 599 were already covered). Part a, looked up 2026-12-23, prepared and off until their trial:
-   `farrow`, `agatlabs`, `ulsolutions`, `intertek`, `abmcanada`, `cineflix`, `bigviking`, `houle`, `eurofins`, `skyservice`, `gategourmet` (wd3), `convergint` (wd501). Part b: `sandc`, `southwire`, `baesystems`, `mascocanada`,
-   `electrocables`, `kidsandcompany`, `canadiansolar` (wd5), `cdk` (wd1), `sompo` (wd103), `silfab`, `terrapure`, `sheridannurseries`, `sprott`, `navitas`, `yorkvilleu`, `cdicollege`. **UKG only:** Rocky Mountaineer, Canucks Sports, Sunrise Soya, Canadian Bearings.
+   **Metro, Food Basics, Super C, Jean Coutu, Brunet:** `talent.metro.ca` allows readers (robots.txt: "Allow: /") and names one list per chain there (`metro_sitemap.xml`, `food_basics_sitemap.xml`, `jean_coutu_sitemap.xml`,
+   `super_c_sitemap.xml`, `brunet_sitemap.xml`, `pharma_sitemap.xml`). `discover/dump_private30.txt` samples them; then the entry `metro` can be mended.
+   **The eleventh list**, `discover/candidates_private11a.json` and `11b.json` (101 names; of 725 well-known names 599 were already covered). Tried 2026-12-23 and **on**: `eurofins` (72), `agatlabs` (62), `skyservice` (34), `houle` (32),
+   `intertek` (21), `sandc` (17), `yorkvilleu` (12), `ulsolutions` (9), `bigviking` (5), `southwire`, `electrocables` (4 each), `farrow` (3), `sprott`, `terrapure`, `sheridannurseries` (2 each), `cineflix`, `kidsandcompany` (1 each).
+   Off with a note: `baesystems` (1,438 jobs worldwide, no filter for Canada yet), `abmcanada`, `mascocanada`, `navitas`, `silfab` (no jobs in Canada that day). Workday, still to try: `cdk` (no filter for Canada), `sompo` (429). Workday, **on**: `convergint` (51), `canadiansolar` (31), `gategourmet` (16). **UKG only:** Rocky Mountaineer, Canucks Sports, Sunrise Soya, Canadian Bearings.
    **No reader:** Orangetheory (CareerPlug), Appletree (Avanti), General Dynamics Land Systems (ttcportals, look at it), Element Materials (iCIMS), Fix Network (Rippling), LGM (SilkRoad). Fit4Less is in `goodlife`. **Refused (403):** dnata, True North Sports, Equans, NovAtel, Camso, Diversey,
    Copper Mountain, Allianz Assistance, Foss, Lallemand, Kumon, Collingwood School, Herzing. To look at: Nexans (career.nexans.com), G&W, Moen (fbin.com), triOS.
-   **Next:** the twelfth list (`12a`, `12b`, 77 names), and 36 well-known names of the lists 3a to 5b that now have a better careers address (Toromont, SMS Equipment, John Deere, Blakes, Laurentian Bank, Cirque du Soleil, Lyft, MongoDB...).
+   **The twelfth list** (`12a`, `12b`, 77 names). Part a, prepared and off until their trial: `notion`, `grammarly`, `plaid`, `verkada`, `tailscale`, `janeapp`, `floatfinancial`, `clearco`, `rewind`, `fieldeffect`, `elsevier` (wd3), `zendesk` (wd1), `goto` (wd5), `zipcar` (wd1).
+   Refused (403): Gusto, Turo, Simon & Schuster. No reader: Communauto (HiBob). Confluent now sends people to IBM (check that `ibm` has them). Filled in by the browser: Discord, Airtable, Samsara, Zscaler, Roblox, PagerDuty, Workato, Riot, Fivetran, Ripple, Rippling, Deel, Clutch, Veeva, Modo. Part b, prepared and off until their trial: `nativeshoes`, `rockymountainsoap`, `vercel`, `aspectbiosystems`, `anthropic`, `webflow`, `openai`, `svante`, `vertex` (wd501), `moderna` (wd1), `omniabio`, `execulink`;
+   and from their own careers pages: `keewatinair`, `carsonair`, `customheli`, `westower` (sister companies of `calmair` and `palairlines`), `lantic`, `guilbault`. SaskTel International's jobs are in `sasktel`.
+   **Refused or forbidden:** Peloton, Yelp, eBay, Silk & Snow (403 or robots.txt). To look at (list filled in by the browser): Burger King, Glossier, Robinhood, Mozilla, Etsy, Automattic, On Running (Eightfold).
+   36 well-known names of the lists 3a to 5b were looked up again with a better address: only Laurentian Bank (`jobs.banquelaurentienne.ca`), Rothmans (`join.pmicareers.com`), Bee-Clean (`hr.findd.io`), Dilawri (`hr4.com`) and
+   Benjamin Moore (ADP) showed where their jobs are; `dump_private30` samples them. Toromont, SMS Equipment, John Deere, Hyundai, Nissan, BMW, Orano, Peyto answer 404 everywhere; Blakes and CCL do not answer; Gateway Casinos has a wrong certificate.
    **Robot check, so left alone:** Peoplecare, Spectrum Health Care, GreenFirst, Orkin, Promation. **Only on Indeed:** Buy-Low, Harmony Beef, HyLife, MAAX, OMNI, Loch Lomond Villa, primacare. **List filled in by the browser:** Avril, Emil Anderson, Direct Energy.
    Jobs written out on one page per province: Fabricland. Synergy now sends people to Conexus Credit Union (UKG).
    Already in lists we read: Red River Co-op (`fcl`), DeSerres (`renaudbray`), Prospera (`coastcapital`), Tangerine (`scotiabank`). **UKG only** (its robots.txt forbids the list): Vessi, Kindred, Beem, Cambrian, Steinbach, Northern,

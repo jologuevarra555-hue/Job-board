@@ -346,6 +346,7 @@ def province_first(location):
 
 
 PLACES = {}         # {employer: {its own words for a place (a pattern): the town they mean}}
+WORDING = {}        # {employer: [(a pattern in its places, what to put there)]}
 
 
 def add_homes(employers):
@@ -353,8 +354,12 @@ def add_homes(employers):
     "home": "ON". New employers go there, not in LOCAL and REGIONAL above: chats can add those at the same time.
     "places" says what an employer's own words mean, when they are the job's whole place or, for a job without one, stand in
     its title: {"Peel/Dufferin": "Brampton, ON; Orangeville, ON"}, {"Stratford Centre": "Stratford, ON"}. pdf_list.py also looks
-    for them at the top of a document."""
+    for them at the top of a document.
+    "place_wording" says how it writes every place, as a pattern and what to put there: {"^(.+?) STORE - \\\\d+$": "\\\\1"} for Home
+    Depot's "TROIS RIVIERES STORE - 7169". It comes before "places"."""
     for s in employers:
+        if s.get("place_wording"):
+            WORDING[s["id"]] = [(re.compile(k), v) for k, v in s["place_wording"].items()]
         if s.get("places"):
             PLACES[s["id"]] = s["places"]
         home = s.get("home")
@@ -391,6 +396,12 @@ def resolve(source, location, description, url="", title=""):
                         "Penfield 740", "Stewart Biology Bldg", "McLennan Library", "Brown Student Serv.",
                         "McGill College 2001", "Day, Chancellor,Hall", "Macdonald Eng. Bldg.", "JGH - Jewish General Hosp."}:
             return {"QC": ["Montréal"]}, False
+    location = re.sub(r"^Locations?\s*:?\s+(?=[A-Z])", "", location)         # the label was read too: "Location Newmarket, Ontario" (Zanchin)
+    if source in WORDING:
+        parts = [p.strip() for p in location.split(";")]
+        for pattern, said in WORDING[source]:
+            parts = [pattern.sub(said, p).strip() for p in parts]
+        location = "; ".join(parts)
     for words, meant in PLACES.get(source, {}).items():
         if re.fullmatch(words, location, re.I) or not location and re.search(words, title, re.I):
             location, description = meant, description.replace(location, meant) if location else description     # its text says "Location: Peel/Dufferin" too

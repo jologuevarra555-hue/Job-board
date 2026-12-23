@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pipeline.locations import LOCAL, REGIONAL, add_homes, resolve
+from pipeline.locations import LOCAL, PLACES, REGIONAL, WORDING, add_homes, resolve
 from pipeline.sources.listed_jobs import save
 
 
@@ -65,6 +65,18 @@ class Locations(unittest.TestCase):
             for wrong in ("Windsor", "Windsor, Ontario", "WindsorON"):
                 with self.assertRaises(ValueError):
                     add_homes([{"id": "t4", "home": wrong}])
+
+    def test_an_employers_own_way_to_write_places(self):
+        """Home Depot, Aviva and Best Buy (2026-12-23): "place_wording" takes the store numbers off, "places" explains the rest."""
+        with mock.patch.dict(PLACES), mock.patch.dict(WORDING):
+            add_homes([{"id": "hd", "place_wording": {r"^ST ": "SAINT ", r"^(.+?) STORE - \d+$": r"\1"}, "places": {"TUSCANY": "Calgary, AB"}},
+                       {"id": "av", "place_wording": {r"^Canada - (.+?) (ON|QC) \d.*$": r"\1, \2"}}])
+            for place, towns in (("TROIS RIVIERES STORE - 7169", {"QC": ["Trois-Rivières"]}), ("ST JEROME STORE - 7147", {"QC": ["Saint-Jérôme"]}),
+                                 ("TUSCANY STORE - 7250", {"AB": ["Calgary"]})):
+                self.assertEqual(resolve("hd", place, "")[0], towns, place)
+            self.assertEqual(resolve("av", "Canada - Ottawa ON 2100-112 Kent Street; Canada - Toronto ON 100 King St W", "")[0], {"ON": ["Ottawa", "Toronto"]})
+        self.assertEqual(resolve("x", "Location Newmarket, Ontario", "")[0], {"ON": ["Newmarket"]})      # Zanchin: the label was read too
+        self.assertEqual(resolve("x", "Locations : Toronto, Canada", "")[0], {"ON": ["Toronto"]})
 
     def test_shortened_town_names(self):
         for written, code, town in (("Val-D'Or, QC", "QC", "Val-d'Or"), ("St-Georges, QC", "QC", "Saint-Georges"),
