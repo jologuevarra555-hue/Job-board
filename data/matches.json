@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:19:23+00:00",
+  "generated_at": "2026-12-23T16:38:39+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,11 +40,34 @@
     }
   },
   "counts": {
-    "normalized": 66930,
-    "matches": 39172,
-    "excluded": 27758
+    "normalized": 67147,
+    "matches": 39343,
+    "excluded": 27804
   },
   "matches": [
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18153",
+      "source_id": "newbrunswick",
+      "title": "Operations Worker I",
+      "company": "Government of New Brunswick",
+      "location": "Moncton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
     {
       "job_key": "https://clients.njoyn.com/cl2/xweb/XWeb.asp?ntkn=c&clid=51330&Page=JobDetails&Jobid=J0926-0259&brid=382906&lang=1",
       "source_id": "cibcmellon",
@@ -5351,6 +5374,121 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102293",
+      "source_id": "saskgov",
+      "title": "Assistant Trust Officer",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102293",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102230",
+      "source_id": "saskgov",
+      "title": "Fire Dispatcher",
+      "company": "Government of Saskatchewan",
+      "location": "Denare Beach, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102230",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102207",
+      "source_id": "saskgov",
+      "title": "Firearms Officer",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102207",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102210",
+      "source_id": "saskgov",
+      "title": "Firearms Officer",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102210",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102256",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Creighton, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102256",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://capri.wd1.myworkdayjobs.com/Michael_Kors/job/Mississauga/MK-Square-One---Seasonal-Sales-Assistant_R_788146",
@@ -12557,6 +12695,171 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102298",
+      "source_id": "saskgov",
+      "title": "Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102298",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102311",
+      "source_id": "saskgov",
+      "title": "Senior Policy Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102311",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102348",
+      "source_id": "saskgov",
+      "title": "Administrative Support",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102348",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102021",
+      "source_id": "saskgov",
+      "title": "Court Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102021",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102159",
+      "source_id": "saskgov",
+      "title": "Director, International Relations Unit",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102159",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102201",
+      "source_id": "saskgov",
+      "title": "Pipeline Engineer",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102201",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102292",
+      "source_id": "saskgov",
+      "title": "Emergency Duty Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Buffalo Narrows, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102292",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://mlse.wd3.myworkdayjobs.com/MLSE/job/Toronto-Ontario/Member-Services-Lead_JR0001034",
       "source_id": "mlse",
       "title": "Member Services Lead",
@@ -17370,6 +17673,30 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102438",
+      "source_id": "saskgov",
+      "title": "Community Residential Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102438",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Private-Banking-Officer--Private-Wealth_R260024555",
       "source_id": "bmo",
       "title": "Private Banking Officer, Private Wealth",
@@ -19363,6 +19690,77 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102250",
+      "source_id": "saskgov",
+      "title": "Income Assistance Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102250",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102246",
+      "source_id": "saskgov",
+      "title": "Deputy Local Registrar",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102246",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102290",
+      "source_id": "saskgov",
+      "title": "Probation Officer Community Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Lloydminster, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-27",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102290",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://empowersimcoe.prevueaps.ca/jobs/32055",
       "source_id": "empowersimcoe",
       "title": "Flex Support Worker Barrie III",
@@ -20071,6 +20469,75 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r76-2026-27-34",
+      "source_id": "newbrunswick",
+      "title": "Family Group Conference Coordinator",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-28",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18072",
+      "source_id": "newbrunswick",
+      "title": "Maintenance Repairworker I",
+      "company": "Government of New Brunswick",
+      "location": "Bathurst, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-28",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102263",
+      "source_id": "saskgov",
+      "title": "Probation Officer Community Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "La Ronge, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-28",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102263",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CAN/Branch-Manager_R260032559",
@@ -23320,6 +23787,99 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r76-2026-27-39",
+      "source_id": "newbrunswick",
+      "title": "Administrative Support",
+      "company": "Government of New Brunswick",
+      "location": "St. Stephen, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r85-2026-27-681",
+      "source_id": "newbrunswick",
+      "title": "Electrician",
+      "company": "Government of New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/100107",
+      "source_id": "saskgov",
+      "title": "Scheduling Officer",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/100107",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102469",
+      "source_id": "saskgov",
+      "title": "Court Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102469",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://careers.wrha.mb.ca/job/Selkirk-Indigenous-Health-Skaabe-MB/609206617/",
@@ -32347,6 +32907,287 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r37-2026-27-31",
+      "source_id": "newbrunswick",
+      "title": "Technical Services Manager",
+      "company": "Government of New Brunswick",
+      "location": "Moncton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102143",
+      "source_id": "saskgov",
+      "title": "Assistant Supervisor",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102143",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102265",
+      "source_id": "saskgov",
+      "title": "Sex Offender Specialist",
+      "company": "Government of Saskatchewan",
+      "location": "Buffalo Narrows, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102265",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "crime",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102264",
+      "source_id": "saskgov",
+      "title": "Sex Offender Specialist",
+      "company": "Government of Saskatchewan",
+      "location": "La Ronge, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102264",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "crime",
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102267",
+      "source_id": "saskgov",
+      "title": "Manager, Capital Planning",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102267",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102357",
+      "source_id": "saskgov",
+      "title": "Children's Services Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102357",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102307",
+      "source_id": "saskgov",
+      "title": "Case Coordinator",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102307",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102332",
+      "source_id": "saskgov",
+      "title": "Assistant Supervisor",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102332",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102333",
+      "source_id": "saskgov",
+      "title": "Assistant Supervisor",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102333",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102352",
+      "source_id": "saskgov",
+      "title": "Assistant Supervisor",
+      "company": "Government of Saskatchewan",
+      "location": "Nipawin, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102352",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102362",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Meadow Lake, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102362",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102225",
+      "source_id": "saskgov",
+      "title": "Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102225",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://careers.albertahealthservices.ca/jobs/occupational-therapist-i-610131",
       "source_id": "ahs",
       "title": "Occupational Therapist I",
@@ -34899,6 +35740,311 @@
       ],
       "match_scope": "full_text",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2022-23-0481",
+      "source_id": "newbrunswick",
+      "title": "Elevator Inspector",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#17506",
+      "source_id": "newbrunswick",
+      "title": "Quality Assurance Analyst",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15466",
+      "source_id": "newbrunswick",
+      "title": "Salesforce Developer",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15403",
+      "source_id": "newbrunswick",
+      "title": "Senior Business Analyst",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15408",
+      "source_id": "newbrunswick",
+      "title": "Senior Project Manager",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102512",
+      "source_id": "saskgov",
+      "title": "Assistant Deputy Director, Operations",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102512",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102517",
+      "source_id": "saskgov",
+      "title": "Sex Offender Specialist",
+      "company": "Government of Saskatchewan",
+      "location": "Fort Qu'Appelle, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102517",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "crime",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102135",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Weyburn, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102135",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102144",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Estevan, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102144",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102251",
+      "source_id": "saskgov",
+      "title": "Conservation Officer",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102251",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "crime",
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102309",
+      "source_id": "saskgov",
+      "title": "Project Specialist",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102309",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102392",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Fort Qu'Appelle, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102392",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102088",
+      "source_id": "saskgov",
+      "title": "Indigenous Policy and Planning Consultant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102088",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://www.frontenaccounty.ca/government/careers/current-opportunities/#personal-support-worker",
@@ -42927,6 +44073,268 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102338",
+      "source_id": "saskgov",
+      "title": "Facility Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102338",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102218",
+      "source_id": "saskgov",
+      "title": "Corrections Worker 2",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102218",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102329",
+      "source_id": "saskgov",
+      "title": "Assistant to the Regional Executive Director",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102329",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102458",
+      "source_id": "saskgov",
+      "title": "Children's Services Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Yorkton, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102458",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102343",
+      "source_id": "saskgov",
+      "title": "Facility Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102343",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102310",
+      "source_id": "saskgov",
+      "title": "Senior Financial Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102310",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "public safety",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102314",
+      "source_id": "saskgov",
+      "title": "Financial Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102314",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102272",
+      "source_id": "saskgov",
+      "title": "Planning Consultant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102272",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102305",
+      "source_id": "saskgov",
+      "title": "Fire Dispatcher",
+      "company": "Government of Saskatchewan",
+      "location": "Big River, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102305",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102028",
+      "source_id": "saskgov",
+      "title": "Crown Prosecutor",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102028",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102002",
+      "source_id": "saskgov",
+      "title": "Crown Prosecutor",
+      "company": "Government of Saskatchewan",
+      "location": "Meadow Lake, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102002",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://cibc.wd3.myworkdayjobs.com/search/job/Oshawa-ON/Financial-Advisor-CIRO-ID--Urban-_2624192",
       "source_id": "cibc",
       "title": "Financial Advisor CIRO-ID (Urban)",
@@ -46052,6 +47460,52 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102051",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Yorkton, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102051",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102142",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Swift Current, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102142",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://brucepower.wd3.myworkdayjobs.com/BrucePower/job/Bruce-Power/Business-and-Finance-Development-Student_10014340",
       "source_id": "brucepower",
       "title": "Business and Finance Development Student",
@@ -47458,6 +48912,100 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18084",
+      "source_id": "newbrunswick",
+      "title": "Plant Manager",
+      "company": "Government of New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-1016",
+      "source_id": "newbrunswick",
+      "title": "Policing Program Analyst - Pay Band 4",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r18-2026-2027-062",
+      "source_id": "newbrunswick",
+      "title": "Prep Worker",
+      "company": "Government of New Brunswick",
+      "location": "Mount Carleton Provincial Park, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18120",
+      "source_id": "newbrunswick",
+      "title": "Programmer Analyst",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://cibc.wd3.myworkdayjobs.com/search/job/Calgary-AB/Financial-Advisor---IIROC--Urban-_2626680",
@@ -50986,6 +52534,240 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18144",
+      "source_id": "newbrunswick",
+      "title": "Deskside Support Technician",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18182",
+      "source_id": "newbrunswick",
+      "title": "Financial Accountant",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#26-2000-c40",
+      "source_id": "newbrunswick",
+      "title": "Quality Assurance Monitor",
+      "company": "Government of New Brunswick",
+      "location": "Campbellton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18135",
+      "source_id": "newbrunswick",
+      "title": "Senior Resident Engineer - Engineer 4",
+      "company": "Government of New Brunswick",
+      "location": "Bathurst, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102308",
+      "source_id": "saskgov",
+      "title": "Deputy Sheriff - Estevan",
+      "company": "Government of Saskatchewan",
+      "location": "Estevan, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102308",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102328",
+      "source_id": "saskgov",
+      "title": "Probation Officer Community Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Meadow Lake, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102328",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101933",
+      "source_id": "saskgov",
+      "title": "Senior Policy Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "La Ronge, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101933",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102397",
+      "source_id": "saskgov",
+      "title": "Director, Strategic Initiatives",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102397",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102084",
+      "source_id": "saskgov",
+      "title": "Registered Nurse",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102084",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102281",
+      "source_id": "saskgov",
+      "title": "Probation Officer Community Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102281",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://countyofessex.applytojob.com/apply/VDICNjYUVG/Human-Resources-Business-Partner-EMS",
@@ -60887,6 +62669,288 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r18-2026-2027-064",
+      "source_id": "newbrunswick",
+      "title": "Visitor Services Manager",
+      "company": "Government of New Brunswick",
+      "location": "Prince William, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102276",
+      "source_id": "saskgov",
+      "title": "Supervisor, Child Protection",
+      "company": "Government of Saskatchewan",
+      "location": "Buffalo Narrows, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102276",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102502",
+      "source_id": "saskgov",
+      "title": "Court Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102502",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102510",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Buffalo Narrows, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102510",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102183",
+      "source_id": "saskgov",
+      "title": "Children's Services Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Melfort, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102183",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102188",
+      "source_id": "saskgov",
+      "title": "Court Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102188",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102470",
+      "source_id": "saskgov",
+      "title": "Court Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102470",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102476",
+      "source_id": "saskgov",
+      "title": "Court Administrative Assistant",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102476",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102434",
+      "source_id": "saskgov",
+      "title": "Probation Officer Community Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102434",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102388",
+      "source_id": "saskgov",
+      "title": "Administrative Support",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102388",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102317",
+      "source_id": "saskgov",
+      "title": "Financial Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102317",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102206",
+      "source_id": "saskgov",
+      "title": "Forest Ecosystem Protection Technician-Silviculture-Term",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102206",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://careers.albertahealthservices.ca/jobs/advanced-care-paramedic-610126",
       "source_id": "ahs",
       "title": "Advanced Care Paramedic",
@@ -65183,6 +67247,98 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18163",
+      "source_id": "newbrunswick",
+      "title": "Administrative Officer",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18103",
+      "source_id": "newbrunswick",
+      "title": "Engineer 1-2",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102187",
+      "source_id": "saskgov",
+      "title": "Emergency Duty Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Creighton, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102187",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102216",
+      "source_id": "saskgov",
+      "title": "Executive Coordinator",
+      "company": "Government of Saskatchewan",
+      "location": "La Ronge, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102216",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://www.protectchildren.ca/en/get-involved/careers/senior-legal-counsel/",
       "source_id": "protectchildren",
       "title": "Senior Legal Counsel",
@@ -68066,6 +70222,99 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102457",
+      "source_id": "saskgov",
+      "title": "Multimedia Communications Specialist",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102457",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102545",
+      "source_id": "saskgov",
+      "title": "Probation Officer Community Youth Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102545",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102521",
+      "source_id": "saskgov",
+      "title": "Training Advisor",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102521",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102226",
+      "source_id": "saskgov",
+      "title": "Manager Personnel Internal Program Delivery",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-07",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102226",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://zanchinauto.talentnest.com/posting/247693",
       "source_id": "zanchin",
       "title": "Parts Advisor - BMW Kingston (26307)",
@@ -70920,6 +73169,167 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18205",
+      "source_id": "newbrunswick",
+      "title": "Advisor or Senior Advisor",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#daaf-26-09",
+      "source_id": "newbrunswick",
+      "title": "Agrologist / Integrated Pest Management Weed Specialist",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#26-2000-c41",
+      "source_id": "newbrunswick",
+      "title": "Bilingual Program Consultant - 2 Contract Positions",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-1133",
+      "source_id": "newbrunswick",
+      "title": "Legal Assistant -ASL4",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#80-26-005",
+      "source_id": "newbrunswick",
+      "title": "Manager of Accounting Services",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r76-2026-27-41",
+      "source_id": "newbrunswick",
+      "title": "Program Delivery Manager",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r18-2026-2027-061",
+      "source_id": "newbrunswick",
+      "title": "Senior Financial Strategist",
+      "company": "Government of New Brunswick",
+      "location": "Marysville Place (Fredericton), NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://countyofessex.applytojob.com/apply/2Z7XYTXofI/Primary-Care-Paramedic-PartTime",
@@ -75835,6 +78245,174 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102507",
+      "source_id": "saskgov",
+      "title": "Judicial Officer",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102507",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102473",
+      "source_id": "saskgov",
+      "title": "Director, Safety",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102473",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102342",
+      "source_id": "saskgov",
+      "title": "Executive Director, Resource Management",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102342",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102200",
+      "source_id": "saskgov",
+      "title": "Executive Director, Energy Policy",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102200",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102223",
+      "source_id": "saskgov",
+      "title": "Marshal - New Recruit",
+      "company": "Government of Saskatchewan",
+      "location": "North Battleford, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102223",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102244",
+      "source_id": "saskgov",
+      "title": "Marshal - Experienced Officer",
+      "company": "Government of Saskatchewan",
+      "location": "North Battleford, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102244",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102040",
+      "source_id": "saskgov",
+      "title": "Executive Director, Consumer Protection Division",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-09",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102040",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "investigation",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/Senior-Commercial-Cash-Management-Manager---Bilingual_2624628-1",
       "source_id": "cibc",
       "title": "Senior Commercial Cash Management Manager - Bilingual",
@@ -77589,6 +80167,98 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r18-2026-2027-065",
+      "source_id": "newbrunswick",
+      "title": "Carpenter",
+      "company": "Government of New Brunswick",
+      "location": "Prince William, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#26-2000-024",
+      "source_id": "newbrunswick",
+      "title": "Director of Assessment and Analysis",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#26-2000-025",
+      "source_id": "newbrunswick",
+      "title": "Learning Specialist",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#35-26-308",
+      "source_id": "newbrunswick",
+      "title": "Psychiatric Patient Advocate",
+      "company": "Government of New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-10",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://clients.njoyn.com/cl4/xweb/xweb.asp?clid=74827&Page=JobDetails&Jobid=J1126-0610&brid=467231&lang=1",
@@ -80166,6 +82836,264 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18020",
+      "source_id": "newbrunswick",
+      "title": "Demand Analyst",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#dnr-26-15",
+      "source_id": "newbrunswick",
+      "title": "Director, Regulatory Affairs",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#dnr-26-16",
+      "source_id": "newbrunswick",
+      "title": "Director, Strategic Planning and Intergovernmental Relations",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18156",
+      "source_id": "newbrunswick",
+      "title": "Engineering and Field Level V, Claims Analyst",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18185",
+      "source_id": "newbrunswick",
+      "title": "Financial Analyst, Revenue Accounting",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-1061",
+      "source_id": "newbrunswick",
+      "title": "Lawyer or Senior Lawyer",
+      "company": "Government of New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18196",
+      "source_id": "newbrunswick",
+      "title": "Operation Worker I",
+      "company": "Government of New Brunswick",
+      "location": "Perth-Andover, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102523",
+      "source_id": "saskgov",
+      "title": "Investigator",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102523",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101759",
+      "source_id": "saskgov",
+      "title": "Child Protection Worker",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101759",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102303",
+      "source_id": "saskgov",
+      "title": "Executive Director, Crown Land Management",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102303",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102478",
+      "source_id": "saskgov",
+      "title": "Facilities and Asset Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102478",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://cfmws.wd10.myworkdayjobs.com/CFMWS/job/College-Militaire-Royal-St-Jean/Prpose-ou-Prpos-au-bar-casse-crote_R101280",
@@ -86256,6 +89184,75 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18118",
+      "source_id": "newbrunswick",
+      "title": "Electrical Engineering Technologist, Engineering and Field Level VII",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-14",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#ocysa-2026-03",
+      "source_id": "newbrunswick",
+      "title": "Individual Case Specialist",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-14",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102361",
+      "source_id": "saskgov",
+      "title": "Operation Standards Engineer",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-14",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102361",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://recruit.uwo.ca/psc/hrprdwebER/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1&JobOpeningId=45506&PostingSeq=1",
       "source_id": "western",
       "title": "Research Assistant",
@@ -86785,6 +89782,101 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18195",
+      "source_id": "newbrunswick",
+      "title": "Maintenance Repair Worker I",
+      "company": "Government of New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18151",
+      "source_id": "newbrunswick",
+      "title": "Mechanic Supervisor",
+      "company": "Government of New Brunswick",
+      "location": "Tide Head, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101825",
+      "source_id": "saskgov",
+      "title": "Senior Program Analyst",
+      "company": "Government of Saskatchewan",
+      "location": "Saskatoon, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101825",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102213",
+      "source_id": "saskgov",
+      "title": "Boreal Landscape Analyst - Term",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102213",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "analyst",
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://kenvue.wd5.myworkdayjobs.com/kenvue/job/North-America-Canada-Ontario-Guelph/Processing-Operator---Weekend-Shift---Fixed-Term-12-months_2607050229W",
@@ -90316,6 +93408,29 @@
       "flags": []
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102306",
+      "source_id": "saskgov",
+      "title": "Executive Director, Mineral Policy",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-16",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102306",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://zanchinauto.talentnest.com/posting/241960",
       "source_id": "zanchin",
       "title": "Licensed Technician - Milton Volkswagen (26264)",
@@ -91510,6 +94625,29 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-1083",
+      "source_id": "newbrunswick",
+      "title": "Public Health Inspector",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-17",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2495290",
       "source_id": "gcjobs",
       "title": "Heritage Interpreter (Student/Youth)",
@@ -92574,6 +95712,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101963",
+      "source_id": "saskgov",
+      "title": "Director of Forest Stewardship and Strategic Planning",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-18",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101963",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://countyofessex.applytojob.com/apply/AaNwyZ7oc3/Regional-Project-Advisor-Legacy-Oil-And-Gas-Wells",
@@ -95385,6 +98546,52 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18179",
+      "source_id": "newbrunswick",
+      "title": "Architectural Technologist, Engineering and Field Level VII",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-20",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#ag-nb-2027",
+      "source_id": "newbrunswick",
+      "title": "Auditor General of New Brunswick",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-20",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://careers.albertahealthservices.ca/jobs/physiotherapist-i-610125",
       "source_id": "ahs",
       "title": "Physiotherapist I",
@@ -97958,6 +101165,29 @@
       ]
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#26-2000-026",
+      "source_id": "newbrunswick",
+      "title": "Assistant Deputy Minister",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2495419",
       "source_id": "gcjobs",
       "title": "STUDENTS - Various Positions",
@@ -98594,6 +101824,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#18188",
+      "source_id": "newbrunswick",
+      "title": "Mechanical Engineering Technologist, Engineering and Field Level VIII",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-25",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://jobpostings.alberta.ca/job/Peter-Lougheed-Provincial-Park-William-Watson-Lodge-Visitor-Services-Attendant/609216817/",
@@ -99513,6 +102766,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#17775",
+      "source_id": "newbrunswick",
+      "title": "Mechanical Engineering Technologist, Engineering and Field Level VII",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-28",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/mydayforce/alljobs/jobs/105122",
@@ -100666,6 +103942,29 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-1092-1093",
+      "source_id": "newbrunswick",
+      "title": "Lawyer 1 or 2",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/isl/CANDIDATEPORTAL/jobs/1756",
       "source_id": "islengineering",
       "title": "Project Delivery Lead, Transportation Req# 481",
@@ -101527,6 +104826,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#35-26-298",
+      "source_id": "newbrunswick",
+      "title": "Medical Officer of Health",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://bmo.wd3.myworkdayjobs.com/External/job/Halifax-NS-CAN/Senior-Relationship-Manager_R260034947-1",
@@ -103785,6 +107107,54 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102214",
+      "source_id": "saskgov",
+      "title": "Crown Prosecutor",
+      "company": "Government of Saskatchewan",
+      "location": "Regina, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102214",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101473",
+      "source_id": "saskgov",
+      "title": "Wildland Firefighter (Crew Member)",
+      "company": "Government of Saskatchewan",
+      "location": "Prince Albert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-02-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101473",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://extendicare.wd10.myworkdayjobs.com/Paramed2023/job/LTC---Mayerthorpe---4706---54th-Street-Mayerthorpe-Alberta/Full-Time-Health-Care-Aide-Extendicare-Mayerthorpe_R38104",
@@ -111159,6 +114529,29 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-0182",
+      "source_id": "newbrunswick",
+      "title": "Lawyer 1 or 2",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-03-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://careers.albertahealthservices.ca/jobs/occupational-therapist-ii-607947",
       "source_id": "ahs",
       "title": "Occupational Therapist II",
@@ -111688,6 +115081,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r18-2026-2027-063",
+      "source_id": "newbrunswick",
+      "title": "Parks NB Student Positions",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-03-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://careers.albertahealthservices.ca/jobs/registered-nurse-608917",
@@ -112313,6 +115729,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#on-call-employee-asl-2",
+      "source_id": "newbrunswick",
+      "title": "On-Call Employee (ASL 2)",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-03-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://milton.wd10.myworkdayjobs.com/TownOfMilton/job/Milton-Civic-Operations-Centre/Seasonal-Maintenance-Operator--Parks----Winter-2027_JR26-1481",
@@ -113478,6 +116917,29 @@
       "flags": []
     },
     {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r76-2026-27-18",
+      "source_id": "newbrunswick",
+      "title": "Social Worker",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-02",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/vetstrategy/VSCareer/jobs/69221",
       "source_id": "vetstrategy",
       "title": "Specialist Veterinarian Req# 7315",
@@ -113635,6 +117097,29 @@
       "match_scope": "full_text",
       "flags": [
         "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r76-2026-27-30",
+      "source_id": "newbrunswick",
+      "title": "Social Worker with After Hours Emergency Social Services",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-23",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "no_document_text"
       ]
     },
     {
@@ -115201,6 +118686,100 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101417",
+      "source_id": "saskgov",
+      "title": "2027 Business and Finance Summer Student Employment Opportunities",
+      "company": "Government of Saskatchewan",
+      "location": "SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-09-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101417",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101430",
+      "source_id": "saskgov",
+      "title": "2027 Safety and Security Summer Student Employment Opportunities",
+      "company": "Government of Saskatchewan",
+      "location": "SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-09-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101430",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "public safety",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101434",
+      "source_id": "saskgov",
+      "title": "2027 Law Summer Student Employment Opportunities",
+      "company": "Government of Saskatchewan",
+      "location": "SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-09-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101434",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101439",
+      "source_id": "saskgov",
+      "title": "2027 Science and Engineering Summer Student Employment Opportunities",
+      "company": "Government of Saskatchewan",
+      "location": "SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-09-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101439",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:48+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobsearch.gov.mb.ca/advancedResult.action?ID=130575",
@@ -116789,6 +120368,439 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#24-6236-001",
+      "source_id": "newbrunswick",
+      "title": "Assistant Regional Director (PB5)",
+      "company": "Government of New Brunswick",
+      "location": "Campbellton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#2025-snb-sjl",
+      "source_id": "newbrunswick",
+      "title": "Casual Inventory - Clean Laundry Processor / Laundry Services Worker",
+      "company": "Government of New Brunswick",
+      "location": "Saint John, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r76-2025-26-12",
+      "source_id": "newbrunswick",
+      "title": "Casual Opportunities",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#21-78-200",
+      "source_id": "newbrunswick",
+      "title": "Correctional Officer I-II",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#17036",
+      "source_id": "newbrunswick",
+      "title": "Customer service representative",
+      "company": "Government of New Brunswick",
+      "location": "Woodstock, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15000",
+      "source_id": "newbrunswick",
+      "title": "Highway Supervisor I-II",
+      "company": "Government of New Brunswick",
+      "location": "Robinsonville, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15300",
+      "source_id": "newbrunswick",
+      "title": "Highway Supervisor I-II",
+      "company": "Government of New Brunswick",
+      "location": "Val D'Amour, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15631",
+      "source_id": "newbrunswick",
+      "title": "Intermediate or Independent Conference Interpreter",
+      "company": "Government of New Brunswick",
+      "location": "New Brunswick",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-0432",
+      "source_id": "newbrunswick",
+      "title": "Lawyer or Senior Lawyer",
+      "company": "Government of New Brunswick",
+      "location": "Edmundston, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#r78-2026-0253",
+      "source_id": "newbrunswick",
+      "title": "Legal Assistant - ASL 4",
+      "company": "Government of New Brunswick",
+      "location": "Bathurst, Campbellton & Edmundston, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#16008",
+      "source_id": "newbrunswick",
+      "title": "Mechanic (AST & T&T) (AST or T&T)",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#13658",
+      "source_id": "newbrunswick",
+      "title": "Mechanic (AST and T&T)",
+      "company": "Government of New Brunswick",
+      "location": "St-André, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15402",
+      "source_id": "newbrunswick",
+      "title": "Mechanic (AST and T&T)",
+      "company": "Government of New Brunswick",
+      "location": "Tide Head, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#16007",
+      "source_id": "newbrunswick",
+      "title": "Mechanic (AST or T&T)",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://www.ere.gnb.ca/competition.aspx#15215",
+      "source_id": "newbrunswick",
+      "title": "Operations Worker III Snowfighter (Inventory)",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.ere.gnb.ca/competition.aspx",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:50+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://town.bonnyville.ab.ca/download/human-resources-manager/?wpdmdl=292215",
+      "source_id": "bonnyville",
+      "title": "Human Resources Director",
+      "company": "Town of Bonnyville",
+      "location": "Bonnyville, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: This position will remain open until ﬁlled.",
+      "posting_url": "https://town.bonnyville.ab.ca/download/human-resources-manager/?wpdmdl=292215",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:49+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://town.bonnyville.ab.ca/download/casual-lifeguard-2/?wpdmdl=292034",
+      "source_id": "bonnyville",
+      "title": "Full-Time Intermediate Lifeguard",
+      "company": "Town of Bonnyville",
+      "location": "Bonnyville, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: This position will remain open until ﬁlled.",
+      "posting_url": "https://town.bonnyville.ab.ca/download/casual-lifeguard-2/?wpdmdl=292034",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:49+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://town.bonnyville.ab.ca/download/building-resilient-caregivers-facilitator/?wpdmdl=291596",
+      "source_id": "bonnyville",
+      "title": "Building Resilient Caregivers Facilitator",
+      "company": "Town of Bonnyville",
+      "location": "Bonnyville, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://town.bonnyville.ab.ca/download/building-resilient-caregivers-facilitator/?wpdmdl=291596",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:32:49+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://bigbrothersbigsisters.ca/careers-national-director-finance/",
@@ -957263,6 +961275,310 @@
       "closing_status": "expired"
     },
     {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102141",
+      "title": "Administrative Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102426",
+      "title": "Administrative Support",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102436",
+      "title": "Tradesperson",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101830",
+      "title": "Communications Consultant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102155",
+      "title": "Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102456",
+      "title": "Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101782",
+      "title": "Manager, GIS",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101985",
+      "title": "Database Coordinator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102087",
+      "title": "Traffic Safety Court Prosecutor - Rosthern",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102175",
+      "title": "Journeyperson Heavy Equipment Mechanic",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102356",
+      "title": "Maintenance Mechanic",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102358",
+      "title": "Building Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102381",
+      "title": "Traffic Safety Court Prosecutor - Prince Albert",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102387",
+      "title": "Forensic Pathologist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102334",
+      "title": "Executive Coordinator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102351",
+      "title": "Tradesperson",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102359",
+      "title": "Communications Consultant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102389",
+      "title": "Clerk, Scheduling and Timekeeping",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102118",
+      "title": "Clerical Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102020",
+      "title": "Deputy Sheriff",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102224",
+      "title": "EMS Claims Payment and Service Billings Assessor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102283",
+      "title": "Accounting Clerk",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102125",
+      "title": "Occupational Health Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102279",
+      "title": "Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101668",
+      "title": "Investigator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101964",
+      "title": "Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102242",
+      "title": "Apprentice Mechanic",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102252",
+      "title": "Administrative Support",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102239",
+      "title": "Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102041",
+      "title": "Director, Enforcement",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/102073",
+      "title": "Equipment Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101418",
+      "title": "2027 Agricultural, Environmental, and Forestry Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101423",
+      "title": "2027 Facilities and General Labour Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101425",
+      "title": "2027 Human Services Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101424",
+      "title": "2027 Highway Maintenance Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101428",
+      "title": "2027 Office Administration Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101429",
+      "title": "2027 Parks, Culture and Sport Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/101438",
+      "title": "2027 Geological Survey Summer Student Employment Opportunities",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://jobsearch.gov.mb.ca/advancedResult.action?ID=130565",
       "title": "Executive Financial Officer and Assistant Deputy Minister",
       "reasons": [
@@ -1148883,6 +1153199,70 @@
     {
       "job_key": "https://countyofessex.applytojob.com/apply/IOY3UpUOKA/SPH202620-Registered-Practical-Nurse-RPN-Part-Time",
       "title": "SPH2026-20 Registered Practical Nurse (RPN) - Part Time",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://town.bonnyville.ab.ca/download/administrative-support-ii-property-taxes/?wpdmdl=292363",
+      "title": "Administrative Support II - Property Taxes",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4746701-prepose-e-a-la-paie-j1x-1y4-magog",
+      "title": "Préposé·e à la paie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4728241-agent-e-de-service-aux-citoyens-poste-temporaire-de-9-mois-j1x-1y4-magog",
+      "title": "Agent·e de service aux citoyens (poste temporaire de 9 mois)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4720823-technicien-ne-en-documentation-poste-temporaire-9-mois-j1x-2z4-magog",
+      "title": "Technicien·ne en documentation (poste temporaire 9 mois)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4712195-responsable-du-contentieux-avocat-e-et-greffier-iere-adjoint-e-j1x-1y4-magog",
+      "title": "Responsable du contentieux, avocat·e et greffier·ière adjoint·e",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4711994-technicien-ne-en-genie-civil-division-ingenierie-poste-temporaire-dun-an-j1x-2x1-magog",
+      "title": "Technicien·ne en génie civil, Division ingénierie (poste temporaire d'un an)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4669967-technicien-ne-a-la-paie-j1x-1y4-magog",
+      "title": "Technicien·ne à la paie",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4645165-directeur-trice-tresorerie-et-finances-j1x-1y4-magog",
+      "title": "Directeur·trice trésorerie et finances",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
