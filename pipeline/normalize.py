@@ -14,6 +14,7 @@ Safety rules:
  * A posting its employer's "skip_titles" leaves out (left_out.py) is not in jobs.json either, whichever reader saved it.
  * A paused source ("enabled": false) keeps its saved jobs: its raw file is still read, and having none is not an error."""
 import hashlib
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -122,6 +123,14 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
     return job
 
 
+def skipped_place(source, location) -> bool:
+    """Whether every place of the job fits the employer's "skip_locations", its own names for places abroad ("Cripple Creek & Victor",
+    "NFS VALMONTONE"). The Workday reader leaves such jobs out of the list; here it also counts for jobs saved before."""
+    pattern = source.get("skip_locations")
+    places = [p.strip() for p in (location or "").split(";") if p.strip()]
+    return bool(pattern and places) and all(re.search(pattern, p, re.I) for p in places)
+
+
 def once_each(jobs, sources) -> list:
     """Each address once. Two employers can share one hiring site: jobs.exxonmobil.com lists Imperial's 22 jobs, which Imperial's
     own part of it (/Imperial) has too (2026-12-22). The job stays with the employer whose "url" is nearest to its address,
@@ -175,7 +184,7 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
                 if key in by_key:
                     built.append(by_key[key])      # keep the older valid version
                 continue
-            if abroad(job["location"]):
+            if abroad(job["location"]) or skipped_place(src, job["location"]):
                 result.abroad[src["id"]] = result.abroad.get(src["id"], 0) + 1
                 continue
             job["location"] = places_here(job["location"])

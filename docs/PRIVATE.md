@@ -4,7 +4,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 233)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 246)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 10:12 UTC)
@@ -123,6 +123,9 @@ without a note waits for its trial.
   is shown as "Toronto, ON, Canada". Places written with brackets stay as they are.
 - **Greenhouse and Lever boards of worldwide employers:** many write "Chennai" or "Japan, Tokyo" without a country, which the board cannot
   recognise as abroad. `"canadian_places_only": true` keeps only jobs with a place that is Canadian by its own words.
+  `"skip_locations"` is a pattern for an employer's own names of places abroad ("Cripple Creek & Victor", "Houston Office", "Brisbane, QLD"). Since 2026-12-23 it works for every reader and also for jobs saved before
+  (`skipped_place` in `pipeline/normalize.py`): a job goes only when all its places fit the pattern. Set for Nike, SSR Mining, TC Energy, CIBC, TD, Boart Longyear, Enbridge, Telesat, Onni and Hatch: 59 ads left.
+  Nike's site ignores the Canada filter, so its list is not read afresh until it has a filter that works (try `facet_pattern` on `locations`).
 - **Taleo employers that also hire abroad** (Bell Textron): `"canada_only": true` for `taleo_classic`.
 - **Breezy and CATS One sites** (Black & McDonald, Bimbo): ordinary job links, tried with `schema_jobs`.
 - **Employers with jobs around the world, Canadian ones only:** `job_pattern` on the job's address does it for `schema_jobs` (Lightspeed's

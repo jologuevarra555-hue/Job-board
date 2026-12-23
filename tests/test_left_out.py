@@ -8,8 +8,10 @@ from unittest import mock
 from pipeline import cli, locations
 from pipeline.abroad import abroad
 from pipeline.left_out import left_out
-from pipeline.normalize import normalize_all
+from pipeline.normalize import normalize_all, skipped_place
 from pipeline.sources import bamboohr, dayforce, listed_jobs, pdf_list
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def posting(n, title):
@@ -68,6 +70,23 @@ class BadAddresses(unittest.TestCase):
                     self.assertEqual(cli.main(["normalize"]), code)
                 rejected = json.loads((Path(tmp) / "data" / "normalized" / "rejected.json").read_text(encoding="utf-8"))
                 self.assertEqual([r.get("listed_now", True) for r in rejected], [listed])
+
+
+class SkippedPlaces(unittest.TestCase):
+    def test_the_employers_own_names_for_places_abroad(self):              # also for jobs saved before the pattern was added
+        mine = {"id": "example", "skip_locations": "Cripple Creek|Houston"}
+        self.assertTrue(skipped_place(mine, "Cripple Creek & Victor"))
+        self.assertTrue(skipped_place(mine, "Houston Office; Cripple Creek & Victor"))
+        for place in ("Houston Office; Calgary, AB", "Saskatoon, SK, Canada", "2 Locations", "", None):
+            self.assertFalse(skipped_place(mine, place), place)
+        self.assertFalse(skipped_place({"id": "example"}, "Houston Office"))
+
+    def test_nike_shows_only_places_that_name_canada(self):
+        entry = next(s for s in json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))["sources"] if s["id"] == "nike")
+        for place in ("Montreal, Quebec", "Mirabel, Canada", "Rocky View, Canada", "London, Ontario"):
+            self.assertFalse(skipped_place(entry, place), place)
+        for place in ("NFS VALMONTONE", "Oxford Street, London", "Melbourne, Victoria", "CFS CN BEIJING BADALING"):
+            self.assertTrue(skipped_place(entry, place), place)
 
 
 class TalentPools(unittest.TestCase):

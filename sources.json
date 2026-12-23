@@ -1733,7 +1733,9 @@
       "slow": true,
       "crawl_delay": 5,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "skip_locations": "^(?:TX|FL|IL|NY|GA|CT|DE|MA|MI|NJ|OH|WI)\\b ?-|^Boston, MA$|\\bNSW$",
+      "skip_locations_note": "Its offices in the United States and Australia, written without the country (2026-12-23)."
     },
     {
       "id": "canadiantire",
@@ -1853,7 +1855,9 @@
       "slow": true,
       "crawl_delay": 5,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "skip_locations": ", USA$|^Houston\\b",
+      "skip_locations_note": "Its places in the United States; a job that is also open in Canada stays (2026-12-23)."
     },
     {
       "id": "mcgill",
@@ -1908,7 +1912,9 @@
         ]
       },
       "applied_facets_note": "Canada only: it also lists jobs in Houston and Mexico.",
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "skip_locations": "\\bHouston\\b|\\bCharleston\\b|\\bWest Virginia\\b",
+      "skip_locations_note": "Its offices in the United States, written without the country (2026-12-23)."
     },
     {
       "id": "td",
@@ -1928,7 +1934,9 @@
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests (2026-12-15/16): read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "skip_talent_pools": true,
       "skip_titles": "\\bevergreen\\b",
-      "skip_titles_note": "A recruitment event of June 2026 kept open to collect resumes (\"Evergreen\"), not a job (2026-12-23)."
+      "skip_titles_note": "A recruitment event of June 2026 kept open to collect resumes (\"Evergreen\"), not a job (2026-12-23).",
+      "skip_locations": "^Washington, District of Columbia$",
+      "skip_locations_note": "An office of its bank in the United States, written without the country (2026-12-23)."
     },
     {
       "id": "ajax",
@@ -4029,7 +4037,9 @@
       "platform": "lever",
       "board": "telesat",
       "canada_only": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_locations": "^LATAM\\b|^Seoul\\b",
+      "skip_locations_note": "Its jobs for Latin America and Korea (2026-12-23)."
     },
     {
       "id": "spotify",
@@ -10170,7 +10180,9 @@
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
-      "applied_facets_note": "Canada only: it also lists jobs in Los Angeles, Phoenix and Seattle."
+      "applied_facets_note": "Canada only: it also lists jobs in Los Angeles, Phoenix and Seattle.",
+      "skip_locations": "^Fremont\\b",
+      "skip_locations_note": "Its building site in California (2026-12-23)."
     },
     {
       "id": "ipex",
@@ -10314,7 +10326,9 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_locations": "Cripple Creek|Pirquitas|Jujuy",
+      "skip_locations_note": "Its mines in Colorado and Argentina (2026-12-23)."
     },
     {
       "id": "sulzer",
@@ -10429,7 +10443,9 @@
       "enabled": true,
       "skip_talent_pools": true,
       "lane": "dayforce",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_locations": "\\bQLD$",
+      "skip_locations_note": "Its places in Queensland, Australia (2026-12-23)."
     },
     {
       "id": "concertproperties",
@@ -14050,7 +14066,9 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_locations": "^(?!.*\\b(?:Canada|Alberta|British Columbia|Manitoba|New Brunswick|Newfoundland|Nova Scotia|Ontario|Prince Edward Island|Qu[ée]bec|Saskatchewan)\\b)",
+      "skip_locations_note": "Its site ignores the filter for Canada (2026-12-22 and 23), and its shops abroad have names that say no country (\"NFS VALMONTONE\", \"Oxford Street, London\"): only places that name Canada or a province are shown (\"Montreal, Quebec\", \"Mirabel, Canada\")."
     },
     {
       "id": "bestbuy",
@@ -14787,7 +14805,9 @@
       "location_search": "Canada",
       "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_locations": "^Belo Horizonte\\b",
+      "skip_locations_note": "Its site writes CA behind an office in Brazil (2026-12-23)."
     },
     {
       "id": "novachem",
