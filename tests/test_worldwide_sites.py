@@ -136,9 +136,11 @@ class GM(unittest.TestCase):
                 "@type": "JobPosting", "title": "Engineer", "description": "<p>Build things.</p>" * 20,
                 "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": town}}}) + "</script>"
         self.assertEqual(paged_jobs.parse_job(job("Remote - Canada: Select locations"), self.SOURCE)["location"], "Remote - Canada: Select locations")
-        for town in ("Remote - US: Select locations", "London"):
-            with self.assertRaises(paged_jobs.ParseError):
-                paged_jobs.parse_job(job(town), self.SOURCE)
+        with self.assertRaises(paged_jobs.ParseError):
+            paged_jobs.parse_job(job("London"), self.SOURCE)
+        with self.assertRaises(paged_jobs.listed_jobs.Elsewhere) as away:       # said to be abroad: not opened again
+            paged_jobs.parse_job(job("Remote - US: All locations"), self.SOURCE)
+        self.assertNotIsInstance(away.exception, paged_jobs.ParseError)
 
     def test_a_site_that_counts_its_pages_from_zero(self):                      # Ferrero
         self.asked = []

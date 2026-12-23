@@ -32,6 +32,11 @@ class Njoyn(unittest.TestCase):
         self.assertIsNone(coded[0]["employment_status"])
         self.assertEqual(njoyn._kind("FT"), "FT")
 
+    def test_a_link_without_the_client_number(self):
+        page = "https://clients.njoyn.com/cl2/xweb/xweb.asp?page=joblisting&CLID=51330&lang=1"
+        self.assertEqual(njoyn.job_url("XWeb.asp?NTKN=c&Page=JobDetails&Jobid=J1226-0137&BRID=384795&SBDID=1", page),
+                         "https://clients.njoyn.com/cl2/xweb/XWeb.asp?ntkn=c&clid=51330&Page=JobDetails&Jobid=J1226-0137&brid=384795&lang=1")
+
     def test_a_job_in_the_employers_own_frame(self):               # CIBC Mellon: each label stands on a line above its value
         lines = {"Job Number:": "J0926-0005", "Employment Type:": "Full Time", "City:": "Toronto", "Posting Date:": "December 18, 2026",
                  "Closing Date:": "January 15, 2027"}

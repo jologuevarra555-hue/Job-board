@@ -62,6 +62,8 @@ def job_url(href: str, list_url: str) -> str:
     h = urlsplit(href)
     path = h.path if h.path.startswith("/") else s.path.rsplit("/", 1)[0] + "/" + h.path
     q = {k.lower(): v for k, v in parse_qsl(h.query, keep_blank_values=True)}
+    if "clid" not in q:                     # CIBC Mellon's links leave out whose job it is; without it the page stays empty
+        q.update({k.lower(): v for k, v in parse_qsl(s.query) if k.lower() in ("clid", "lang")})
     parts = [(k if k != "jobid" else "Jobid", q[k]) for k in KEEP if k in q]
     parts = [("Page", v) if k == "page" else (k, v) for k, v in parts]
     return urlunsplit(("https", s.netloc, path, urlencode(parts), ""))

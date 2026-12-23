@@ -56,7 +56,8 @@ def parse_job(html: str, source) -> dict:
             country = " ".join(str(country.get("name") if isinstance(country, dict) else country or "").split())
             if not country and isinstance(a, dict):         # Dropbox: only addressLocality "Remote - Canada: Select locations"
                 town = next((a[k] for k in ("addressLocality", "name") if isinstance(a.get(k), str)), "")
-                country = "Canada" if re.search(r"\bCanada\b", town) and names_canada(town) else ""
+                away = re.match(r"Remote - ([A-Z][A-Za-z ]+):", town)          # "Remote - US: All locations"
+                country = "Canada" if re.search(r"\bCanada\b", town) and names_canada(town) else away[1] if away else ""
             if country.lower() in ("canada", "ca", "can"):
                 here.append({"@type": "Place", "address": a})
             elif country:
