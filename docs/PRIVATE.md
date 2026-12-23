@@ -144,7 +144,7 @@ without a note waits for its trial.
 - **Sixth list, looked up 2026-12-23:** 98 entries prepared (off until their trial). **UKG only:** All Weather Windows, Atlantic Packaging, Aird & Berlis, ADF Group, Big White, Cargojet, Germain Hotels,
   Hallmark, InnVest, Hopewell, Lerners, Mawer, Messer, Mosaic Forest, Pacific Western, Perkins&Will, Richter, RJC, Steele Auto, Thyssen Mining. **iCIMS:** Canada's Wonderland, Flatiron, MSCI, Power Corporation,
   Quanta, Snap-on, Publicis Sapient. **Other systems without a reader:** Great Wolf Lodge and Timken (paradox), B2Gold, E.S. Fox and IG Wealth (older SuccessFactors), Smurfit Westrock (Avature), Swagelok, HDR, Lockton, MCAP.
-- **Trials of 2026-12-23:** 103 employers of the third to sixth list passed and are on (Westland, 123Dentist, VetStrategy, Kruger Products, Multimatic, Laura, Chandos, Pfaff, Mary Brown's, Dumas, KF Aerospace, Equifax, dentalcorp, Sleeman, TMX, Raymond Chabot, Kenvue, Crombie...).
+- **Trials of 2026-12-23:** 115 employers of the third to sixth list passed and are on (EQ Bank, CGC, Stingray, Dropbox, Gilead, CrowdStrike, Haleon, Fresenius, Fiera Capital, Westland, 123Dentist, VetStrategy, Kruger Products, Multimatic, Laura, Chandos, Pfaff, Mary Brown's, Dumas, KF Aerospace, Equifax, dentalcorp, Sleeman, TMX, Raymond Chabot, Kenvue, Crombie...).
   Off, no jobs in Canada now: Major Drilling (11 jobs, all in the United States), MillerKnoll, La-Z-Boy, Steelcase, Haworth, Torex Gold, Tripadvisor, Westmont Hospitality, Global Furniture, La Presse (empty list). Würth: robots.txt says no. Workday servers wd3 and wd1 answered 429 to most trials, even for robots.txt: try those again, one or two per run. A trial now also says how many
   of all listed jobs are clearly abroad and which places the others have (`towns` in `scripts/find_sites.py`).
 - **Ten more of the sixth list prepared from the links on their careers pages:** Würth and Crombie (HiringPlatform), TI Automotive (PrevueAPS), Technica (Breezy), Cascade Aerospace, Clark Builders, Smart & Biggar,
@@ -153,5 +153,11 @@ without a note waits for its trial.
   earlier lookup missed got better start pages in their own lists (Giant Tiger, Princess Auto, Arc'teryx, Barrick: it says it only advertises on jobs.barrick.com, Celestica, Labatt, Hyatt, IHG...).
 - **Town names (`pipeline/locations.py`):** a large town that shares its name with a hamlet elsewhere is the large one when no province is given ("Burnaby (North Road)",
   "Sherbrooke", "Vaughan"); "60 Guildwood Parkway Scarborough", "CA-ON", "Toronto Canada" and "CAN - Winnipeg MB Gamble Pl" are read too: about 480 more jobs found by town.
+- **Seventh list, first look-ups (2026-12-23):** 25 entries prepared, off until their trial: Peoples Jewellers/Mappins, Fallsview Casino, SLR, Alliance Ground, Woodbine, Intelcom, Renaud-Bray, Oliver & Bonacini,
+  Ramboll, Northern Reflections, Deerhurst, Parq, PAL Airlines, PURE Casino, Air Inuit, Denny's, Grouse Mountain, Pickle Barrel, Marmot Basin, Sunshine Village, Calm Air, Pacific Coastal, Vale Base Metals, Celestica,
+  Signature Aviation. **Refused our program (left alone):** Groupe BMR, Shangri-La, Choice Hotels, Canac, Healthy Planet, Challenger, Torstar, Summit Air. SIR Corp: iCIMS. Sample pages for the others: `discover/dump_private14.txt`.
+- **TalentNest sites** (Pomeroy Lodging, Zanchin): reader `paged_jobs`, `https://<name>.talentnest.com/en?page={page}`, first page 0, rows `.posting`.
+- **Njoyn inside the employer's own frame** (CIBC Mellon): the job is in `.side-nav-content .widget-container`; `njoyn.py` reads it.
+- **Off after a trial:** FIS (no filter for Canada, the whole world is listed), Viatris (no jobs in Canada now). Flight Centre: 5 of 20 pages read, then pages without the job; it now waits 5 seconds between pages.
 - **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry
   (sample pages: `discover/dump_private.txt`).

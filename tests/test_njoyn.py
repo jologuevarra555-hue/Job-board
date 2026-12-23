@@ -32,6 +32,16 @@ class Njoyn(unittest.TestCase):
         self.assertIsNone(coded[0]["employment_status"])
         self.assertEqual(njoyn._kind("FT"), "FT")
 
+    def test_a_job_in_the_employers_own_frame(self):               # CIBC Mellon: each label stands on a line above its value
+        lines = {"Job Number:": "J0926-0005", "Employment Type:": "Full Time", "City:": "Toronto", "Posting Date:": "December 18, 2026",
+                 "Closing Date:": "January 15, 2027"}
+        html = ('<div class="side-nav">Careers Home</div><div class="side-nav-content"><div class="widget-container"><h2>Analytics Manager</h2>'
+                + "".join(f"<div>{k}</div><div>{v}</div>" for k, v in lines.items()) + "<p>You lead the team.</p></div></div>")
+        d = njoyn.parse_job_page(html, "u")
+        self.assertEqual((d["location"], d["employment_status"], d["posted_date"], d["closing_date"]),
+                         ("Toronto", "Full Time", "2026-12-18", "2027-01-15"))
+        self.assertNotIn("Careers Home", d["text"])
+
     def test_job_pages(self):
         d = njoyn.parse_job_page((FX / "njoyn_vaughan_job.html").read_text(), "u")
         self.assertEqual(d["title"], "Senior Manager, Business and Sector Development")

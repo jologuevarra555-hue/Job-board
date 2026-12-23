@@ -26,10 +26,11 @@ KEEP = ("ntkn", "clid", "page", "jobid", "brid", "lang")       # the parts of a 
 LABELS = ("Job Number", "Job Title", "Position ID", "Competition Number", "Position Title", "Min Salary", "Max Salary",
           "Job Type", "Job Category", "Department", "Number of Positions",
           "Number Of Positions", "Date Posted", "Closing Date", "Salary", "Hours of work", "Union", "Physical Location",
-          "Location", "Subgroup")
+          "Location", "Subgroup", "City", "Posting Date", "Employment Type")
 # Employers name the same lines differently ("Job Number", "Position ID", "Competition number"), in any letter case.
 LABEL_RE = re.compile(r"(?mi)^\s*(" + "|".join(re.escape(x) for x in LABELS) + r")\s*:\s*(.+?)\s*$")
-SAME = {"position id": "job number", "competition number": "job number", "position title": "job title"}
+SAME = {"position id": "job number", "competition number": "job number", "position title": "job title",
+        "posting date": "date posted", "employment type": "job type"}
 
 
 def _t(el):
@@ -98,7 +99,8 @@ def parse_job_page(html: str, url: str) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     for t in soup(["script", "style", "nav", "header", "footer", "noscript"]):
         t.decompose()
-    boxes = soup.select(".njnPageSection, .NjnContentContainer, #njnMainContent, .njnContentContainer")
+    boxes = soup.select(".njnPageSection, .NjnContentContainer, #njnMainContent, .njnContentContainer") or soup.select(
+        ".side-nav-content .widget-container")       # CIBC Mellon's own frame around the job
     if not boxes:
         raise ParseError("the Njoyn job text was not found: the site layout may have changed")
     box = max(boxes, key=lambda b: len(b.get_text()))
@@ -122,7 +124,7 @@ def parse_job_page(html: str, url: str) -> dict:
         "category": labels.get("job category"),
         "department": labels.get("department"),
         "salary_text": labels.get("salary"),
-        "location": labels.get("physical location") or labels.get("location"),
+        "location": labels.get("physical location") or labels.get("location") or labels.get("city"),
         "posted_date": njoyn_date(labels.get("date posted")),
         "closing_date": njoyn_date(closing),
         "closing_date_text": closing,
