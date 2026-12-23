@@ -24381,10 +24381,23 @@
       "job_selector": ".sb-jobs-api .accordion-item",
       "title_selector": ".accordion-item__toggle",
       "title_prefix": "[A-Z]{4,8} – ",
+      "skip_text": "(?s)^(?!.*external applicants).*internal competition",
+      "skip_text_note": "\"Internal Competition\" stands before every competition number there, also when the posting is for external applicants. Only a posting that never speaks of external applicants is left out.",
       "official_domain": "frontenaccounty.ca",
       "found_on": "https://www.frontenaccounty.ca/government/careers/current-opportunities/",
       "enabled": false,
       "default_location": "Glenburnie, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "countyofessex",
+      "company": "County of Essex",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://countyofessex.applytojob.com/apply",
+      "official_domain": "countyofessex.ca",
+      "found_on": "https://www.countyofessex.ca/county-government/careers-and-volunteering/career-opportunities/",
+      "enabled": false,
+      "default_location": "Essex, ON",
       "refresh_hours": 168
     },
     {
