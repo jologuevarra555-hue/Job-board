@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T02:58:07+00:00",
+  "generated_at": "2026-12-23T03:12:32+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 61317,
-    "matches": 37659,
-    "excluded": 23658
+    "normalized": 61473,
+    "matches": 37695,
+    "excluded": 23778
   },
   "matches": [
     {
@@ -11118,6 +11118,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6154",
+      "source_id": "landinggroup",
+      "title": "Jacksons Landing Line Cook",
+      "company": "The Landing Group",
+      "location": "Burlington, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-24",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6154",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://kenvue.wd5.myworkdayjobs.com/kenvue/job/North-America-Canada-Ontario-Guelph/Quality-Technician-II---Second-Shift_2607048966W",
@@ -46651,6 +46674,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4959",
+      "source_id": "landinggroup",
+      "title": "Taylors Landing is looking for a Line Cook to join our team!",
+      "company": "The Landing Group",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-01",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4959",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/montanascareers/jobs/6094",
@@ -116938,6 +116984,818 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6165",
+      "source_id": "landinggroup",
+      "title": "The Landing Group, Downtown Core - General Manager",
+      "company": "The Landing Group",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6165",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6092",
+      "source_id": "landinggroup",
+      "title": "Harpers Landing - Sous Chef",
+      "company": "The Landing Group",
+      "location": "Oakville, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6092",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5981",
+      "source_id": "landinggroup",
+      "title": "General Manager - Harpers Landing",
+      "company": "The Landing Group",
+      "location": "Oakville, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5981",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5607",
+      "source_id": "landinggroup",
+      "title": "Dishwasher/Utility Associate",
+      "company": "The Landing Group",
+      "location": "Oakville, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5607",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5130",
+      "source_id": "landinggroup",
+      "title": "OWENS Landing is looking for a LINE COOK to join our team!",
+      "company": "The Landing Group",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5130",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5122",
+      "source_id": "landinggroup",
+      "title": "OWENS Landing is looking for a HOST to join our team!",
+      "company": "The Landing Group",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5122",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5107",
+      "source_id": "landinggroup",
+      "title": "Jacksons Landing Server",
+      "company": "The Landing Group",
+      "location": "Burlington, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5107",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5071",
+      "source_id": "landinggroup",
+      "title": "OWENS Landing is looking for a Bartender to join our team!",
+      "company": "The Landing Group",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5071",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4846",
+      "source_id": "landinggroup",
+      "title": "Jacksons Landing Host",
+      "company": "The Landing Group",
+      "location": "Burlington, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4846",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4557",
+      "source_id": "landinggroup",
+      "title": "Baxters Landing - Bartender",
+      "company": "The Landing Group",
+      "location": "Oshawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4557",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4472",
+      "source_id": "landinggroup",
+      "title": "Assistant General Manager",
+      "company": "The Landing Group",
+      "location": "Oakville, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4472",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4393",
+      "source_id": "landinggroup",
+      "title": "Owens Landing is looking for a HOST to join our team!",
+      "company": "The Landing Group",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4393",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4170",
+      "source_id": "landinggroup",
+      "title": "Jacksons Landing Bartender",
+      "company": "The Landing Group",
+      "location": "Burlington, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4170",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/3120",
+      "source_id": "landinggroup",
+      "title": "HUNTERS Landing is looking for a SERVER to join our team!",
+      "company": "The Landing Group",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/3120",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/3031",
+      "source_id": "landinggroup",
+      "title": "Baxters Landing - Server",
+      "company": "The Landing Group",
+      "location": "Oshawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/3031",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/2680",
+      "source_id": "landinggroup",
+      "title": "Service Manager, Jacksons Landing",
+      "company": "The Landing Group",
+      "location": "Burlington, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/2680",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/2154",
+      "source_id": "landinggroup",
+      "title": "Jacksons Landing - Bartender",
+      "company": "The Landing Group",
+      "location": "Burlington, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/2154",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/2149",
+      "source_id": "landinggroup",
+      "title": "Hunters Landing - Bartender",
+      "company": "The Landing Group",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/2149",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/1200",
+      "source_id": "landinggroup",
+      "title": "Hunters Landing is looking for a Host to join our team!",
+      "company": "The Landing Group",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/1200",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/1019",
+      "source_id": "landinggroup",
+      "title": "Kellys Landing - Street Team",
+      "company": "The Landing Group",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/1019",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/922",
+      "source_id": "landinggroup",
+      "title": "Baxters Landing - Line Cook",
+      "company": "The Landing Group",
+      "location": "Oshawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/922",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:07:31+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.algonet.com/job/naval-architect/",
+      "source_id": "algomacentral",
+      "title": "Naval Architect",
+      "company": "Algoma Central",
+      "location": "St. Catharines, Ontario",
+      "employment_status": "Full-time/Permanent",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.algonet.com/job/naval-architect/",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:46+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.algonet.com/job/technical-superintendent-4/",
+      "source_id": "algomacentral",
+      "title": "Technical Superintendent",
+      "company": "Algoma Central",
+      "location": "St. Catharines (with extensive travel), Ontario",
+      "employment_status": "Full-time/Permanent",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.algonet.com/job/technical-superintendent-4/",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:46+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8792587002",
+      "source_id": "later",
+      "title": "Influencer Marketing Coordinator",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Services",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8792587002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8738715002",
+      "source_id": "later",
+      "title": "Manager, Talent Partnerships",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Services",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8738715002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8863354002",
+      "source_id": "later",
+      "title": "Senior Data Platform Engineer",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8863354002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8811513002",
+      "source_id": "later",
+      "title": "Senior Engineer (Platform)",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8811513002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8811161002",
+      "source_id": "later",
+      "title": "Senior Engineer (Product)",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8811161002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8751067002",
+      "source_id": "later",
+      "title": "Senior Identity Engineer",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8751067002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8552308002",
+      "source_id": "later",
+      "title": "Senior MLOps Engineer",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8552308002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8912014002",
+      "source_id": "later",
+      "title": "Senior Software Engineer (Security Team)",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8912014002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8750809002",
+      "source_id": "later",
+      "title": "Staff Engineer (Platform)",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Engineering",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8750809002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8377478002",
+      "source_id": "later",
+      "title": "VP Partnerships",
+      "company": "Later",
+      "location": "Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Sales",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8377478002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://job-boards.greenhouse.io/later/jobs/8726004002",
+      "source_id": "later",
+      "title": "VP, User Experience",
+      "company": "Later",
+      "location": "Remote - Canada; Vancouver, British Columbia, Canada",
+      "employment_status": null,
+      "listing_section": "Product",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://job-boards.greenhouse.io/later/jobs/8726004002",
+      "application_email": null,
+      "first_seen": "2026-12-23T03:03:44+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://careers.celestica.com/job/Newmarket-Engineer%2C-Manufacturing-Electronics-Test-Development-ON/1460443533/",
@@ -996563,6 +997421,966 @@
     {
       "job_key": "https://jobs.legaultgroup.com/offre-de-emploi/emploi-chef-d-equipe_4104.aspx",
       "title": "Chef d'équipe",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.algonet.com/job/supervisor-accounts-receivable/",
+      "title": "Supervisor, Accounts Receivable",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.algonet.com/job/second-engineer-tanker-2/",
+      "title": "Second Engineer, Tanker",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.algonet.com/job/captain-tanker/",
+      "title": "Captain, Tanker",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.algonet.com/job/captain-dry-bulk/",
+      "title": "Captain, Dry Bulk",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.algonet.com/job/second-engineer-dry-bulk/",
+      "title": "Second Engineer – Dry Bulk",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/eastsidemarioscareers/jobs/5741",
+      "title": "East Side Mario's - General Manager, Windsor, Ontario",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/eastsidemarioscareers/jobs/5670",
+      "title": "East Side Mario's Hourly Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/eastsidemarioscareers/jobs/2897",
+      "title": "East Side Mario's Red Deer - Now Hiring Line Cooks",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/eastsidemarioscareers/jobs/731",
+      "title": "Day Host",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/6074",
+      "title": "Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/5953",
+      "title": "Dishawasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/4701",
+      "title": "Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/4684",
+      "title": "Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/3838",
+      "title": "Dish Washer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/3836",
+      "title": "Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs/2028",
+      "title": "Supervisor Hourly",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/6201",
+      "title": "DISHWASHER - OLIVE GARDEN 51 REENDERS DR WINNIPEG",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/6157",
+      "title": "Olive Garden - To Go/EXPO Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/6156",
+      "title": "Olive Garden Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/6155",
+      "title": "Olive Garden Host",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/6043",
+      "title": "Olive Garden - Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5987",
+      "title": "LINE COOK - OLIVE GARDEN WINNIPEG POLO PARK",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5951",
+      "title": "Olive Garden - Line Cook (Calgary)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5933",
+      "title": "SERVERS - OLIVE GARDEN 51 REENDERS DR WINNIPEG",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5829",
+      "title": "Olive Garden Busser",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5724",
+      "title": "Olive Garden, Ottawa - Prep/Sauce",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5721",
+      "title": "Olive Garden, Ajax - Dishwasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5698",
+      "title": "Olive Garden, Ottawa - Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5696",
+      "title": "Olive Garden Ottawa - Bartender",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5694",
+      "title": "Olive Garden Ottawa - Host",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5594",
+      "title": "BUSSER - OLIVE GARDEN POLO PARK WINNIPEG",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5531",
+      "title": "Olive Garden, Waterloo - Restaurant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5527",
+      "title": "Olive Garden, Waterloo - General Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5479",
+      "title": "Olive Garden Ajax Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5401",
+      "title": "Olive Garden, Ajax - Prep Cook/Saucer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5153",
+      "title": "ToGo Specialist Calgary Olive Garden",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5067",
+      "title": "Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/5065",
+      "title": "Dishwasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4930",
+      "title": "Server Olive Garde Edmonton south",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4854",
+      "title": "HOST - OLIVE GARDEN WINNIPEG POLO PARK",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4865",
+      "title": "Olive Garden Langley - Restaurant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4860",
+      "title": "Olive Garden Edmonton - Restaurant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4715",
+      "title": "Olive Garden To Go Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4298",
+      "title": "Host",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4240",
+      "title": "Expo, Olive Garden Ajax",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/4235",
+      "title": "Supervisor, Olive Garden Ajax",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3877",
+      "title": "Host (Calgary Olive Garden)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3631",
+      "title": "line cook - Olive Garden",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3485",
+      "title": "Olive Garden - Prep Cook (Vaughan)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3483",
+      "title": "Olive Garden - Server (Vaughan)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3481",
+      "title": "Olive Garden - Host (Vaughan)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3479",
+      "title": "Olive Garden - Busser (Vaughan)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3477",
+      "title": "Olive Garden - Bartender (Vaughan)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3373",
+      "title": "Olive Garden - Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3291",
+      "title": "Line Cooks Needed!",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3263",
+      "title": "To Go Specialist, Ottawa",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/3065",
+      "title": "Dishwasher Olive Garden south",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/2805",
+      "title": "Server",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/2478",
+      "title": "Dishwasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/2476",
+      "title": "LineCook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/2186",
+      "title": "Olive Garden - ToGo specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/2033",
+      "title": "Busser",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1865",
+      "title": "Line Cook - Olive Garden",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1863",
+      "title": "Dishwasher - Olive Garden",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1861",
+      "title": "Olive Garden Prep Cook Position",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1726",
+      "title": "Olive Garden Hourly Host",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1541",
+      "title": "server",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1538",
+      "title": "to go specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1265",
+      "title": "Olive Garden Dishwasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1248",
+      "title": "Olive Garden - Server",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1227",
+      "title": "Prep Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/1010",
+      "title": "Olive Garden Hiring Host Position",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/997",
+      "title": "Line Cook Olive Garden",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs/745",
+      "title": "Olive Garden Canada - Server (Regina)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/biermarktcareers/jobs/2777",
+      "title": "Dishwasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6200",
+      "title": "The Burgers' Priest - Grill",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6198",
+      "title": "The Burger's Priest - Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6196",
+      "title": "The Burger's Priest Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6179",
+      "title": "BP line Crew- vaughan",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6161",
+      "title": "The Burger's Priest Fryer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6159",
+      "title": "BP Supervisor Hourly",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6140",
+      "title": "BP Crew - Grill",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6138",
+      "title": "BP Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6130",
+      "title": "Burger's Priest Kitchen Crew",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5835",
+      "title": "The Burger's Priest - Crew Member",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5617",
+      "title": "The Burger's Priest - Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6078",
+      "title": "The Burgers priest- Grill cook.",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6076",
+      "title": "The Burgers Priest Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6031",
+      "title": "BP Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/6016",
+      "title": "BP Line",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5897",
+      "title": "The Burger's priest Crew member",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5875",
+      "title": "The Burger's Priest- York Mills - Supervisor Hourly",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5873",
+      "title": "The Burger's Priest - York Mills - Cashier",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5871",
+      "title": "The Burger's Priest - York Mills - Crew Member (Grill/Fry)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5865",
+      "title": "The Burger's Priest - Crew Member - Cashier",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5863",
+      "title": "The Burger's Priest - Bloor - Crew Member (Grill/Fry)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5850",
+      "title": "The Burgers Priest - Cashier",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5848",
+      "title": "The Burgers Priest - Crew Member",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5734",
+      "title": "The Burger's Priest- Crew Member - Bayfield",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5691",
+      "title": "BP- Grill",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5685",
+      "title": "The Burger's Priest - Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5683",
+      "title": "The Burger's Priest - Crew Member",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5643",
+      "title": "The Burger's Priest - Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5611",
+      "title": "BP GRILL",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5609",
+      "title": "Supervisor - BP Guelph",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5588",
+      "title": "BP Supervisor Hourly -Mississauga - Hurontario",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5517",
+      "title": "The Burger's Priest - Guest Experience Team Member",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5443",
+      "title": "The Burger’s Priest General Manager - Eglinton",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5375",
+      "title": "Crew member - Grill Station",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5212",
+      "title": "BP Fryer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/5197",
+      "title": "BP Fryer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/4652",
+      "title": "The Burger's Priest Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/4528",
+      "title": "The Burgers Priest Grill",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/4002",
+      "title": "Crew Member - Danforth",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/3919",
+      "title": "BP Cashier",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/3437",
+      "title": "The Burgers Priest - Oakville is Hiring",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs/3055",
+      "title": "The Burger's Priest Crew Member",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/6166",
+      "title": "Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/5109",
+      "title": "Jacksons Landing - Dishwasher",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs/4320",
+      "title": "Dishwasher/Utility Associate - Harpers Landing",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
