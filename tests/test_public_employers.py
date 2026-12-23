@@ -230,6 +230,43 @@ class PublicEmployers(unittest.TestCase):
             self.assertEqual(run(html, ok=False).status, "blocked_by_robots")
             self.assertEqual(len(asked), 2)
 
+    def test_the_full_posting_behind_a_summary(self):
+        """MD of Greenview: the job's page is a summary that links to the whole posting as a PDF."""
+        url = "https://town.example/job/lifeguard/"
+        link = '<p>Lifeguard summary.</p><a href="https://elsewhere.example/a.pdf">x</a> <a href="/files/lifeguard.pdf">CLICK HERE TO SEE THE FULL POSTING</a>'
+        data = {"@type": "JobPosting", "title": "LIFEGUARD 2", "description": link, "identifier": {"value": "https://dev.example/?p=25851"}}
+        page = f'<script type="application/ld+json">{json.dumps(data)}</script>'
+        self.assertEqual(schema_jobs.linked_posting(page, url), "https://town.example/files/lifeguard.pdf")
+        self.assertIsNone(schema_jobs.parse_job_page(page)["source_job_id"])                 # an address is not a job number
+        source = {"id": "x", "company": "Town", "url": "https://town.example/jobs/", "sitemap_url": "https://town.example/s.xml",
+                  "job_path": "/job/", "linked_posting": True}
+        sitemap = f"<urlset><url><loc>{url}</loc><lastmod>2026-12-17</lastmod></url></urlset>"
+        asked = []
+
+        def fetch(u, **kw):
+            asked.append(u)
+            if u.endswith(".pdf"):
+                if self.pdf_error:
+                    raise FetchError(self.pdf_error)
+                return Fetched(u, u, 200, "application/pdf", b"%PDF", "sha", NOW)
+            return Fetched(u, u, 200, "text/html", (sitemap if u.endswith(".xml") else page).encode(), "sha", NOW)
+        whole = schema_jobs.pdf_to_text
+        schema_jobs.pdf_to_text = lambda body: ("Wage: $30.12 to $36.40 per hour", 1)
+        try:
+            for error, text, problem in (("", "Wage: $30.12 to $36.40 per hour", None), ("expected a PDF but got a Word file", "Lifeguard summary.", None),
+                                         ("HTTP 503", None, "HTTP 503")):
+                self.pdf_error = error
+                with tempfile.TemporaryDirectory() as tmp:
+                    result = schema_jobs.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+                    if text is None:                      # read again in the next run, never saved half
+                        self.assertNotEqual(result.status, "ok")
+                        continue
+                    self.assertIn(text, result.postings[0]["document_text"])
+                    self.assertTrue(result.postings[0]["document_text"].startswith("Lifeguard summary."))
+        finally:
+            schema_jobs.pdf_to_text = whole
+        self.assertNotIn("https://elsewhere.example/a.pdf", asked)
+
 
 if __name__ == "__main__":
     unittest.main()

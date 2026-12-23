@@ -1593,13 +1593,20 @@
       "url": "https://careers.peelpolice.ca/psc/HR92RECP/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2000",
       "official_domain": "peelpolice.ca",
       "found_on": "https://www.peelpolice.ca/careers/civilian-careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Mississauga, ON",
       "host": "careers.peelpolice.ca",
       "site": "HR92RECP",
       "node": "HRMS",
       "site_id": "2000",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "job_id_hidden": true,
+      "list_fields": {
+        "location": "NO_TOWN_IN_THE_LIST"
+      },
+      "max_posting_seq": 1,
+      "home": "Mississauga ON",
+      "list_fields_note": "The list's location column holds the department, so it is not read as a place."
     },
     {
       "id": "thompson",
@@ -27798,6 +27805,22 @@
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
+    },
+    {
+      "id": "mdgreenview",
+      "company": "Municipal District of Greenview No. 16",
+      "adapter": "schema_jobs",
+      "url": "https://mdgreenview.ab.ca/jobs/",
+      "sitemap_url": "https://mdgreenview.ab.ca/sitemap-post-type-job_listing.xml",
+      "job_path": "/job/",
+      "linked_posting": true,
+      "official_domain": "mdgreenview.ab.ca",
+      "found_on": "https://mdgreenview.ab.ca/jobs/",
+      "enabled": true,
+      "default_location": "Valleyview, AB",
+      "home": "Valleyview AB",
+      "automatic_deadline_days": "always",
+      "automatic_deadline_note": "The date in the job data (always the end of a month) is the day the ad comes off the page. The posting read on 2026-12-23 says \"accepting applications until a suitable candidate is found\"."
     }
   ]
 }

@@ -14,6 +14,8 @@ browser keeps (fetch.cookie_session(): in memory for one run, nothing signed in 
 sources.json gives "host", "site" (after /psc/), "node" (after /EMPLOYEE/) and "site_id". Optional, for sites that name
 their fields differently (Western University, checked 2026-12-21): "list_fields" (list field name -> element id prefix, over
 FIELDS) and "job_fields" (job field -> element id on the job page; "salary": [low id, high id], labelled by the page).
+"job_id_hidden": true (Peel police, checked 2026-12-23): the site's own job ID field is missing on its job pages. The ID comes from the
+table of facts in the posting's text, with the pay and the kind of work; a posting without that table must have the list's title.
 "browser_list": true reads the list with a real browser (pipeline/browser.py) when the plain page shows only part of it
 (Western shows 50 of its jobs until you scroll); without the browser, the partial list is used and nothing is marked closed.
 "browser_jobs": true (TransLink; the owner allowed it on 2026-12-22): a job whose own address answers with the job list
@@ -22,6 +24,7 @@ Never requested: the apply, sign-in, account or search-form actions. robots.txt 
 import re
 import time
 from datetime import datetime
+from html import escape
 
 from bs4 import BeautifulSoup
 
@@ -126,9 +129,37 @@ def _job_extras(html: str, job_fields: dict) -> dict:
     return out
 
 
-def read_job(html: str, job_id: str, job_fields=None) -> dict:
-    job = calgary_peoplesoft.parse_job_page(html)
+def fact_table(html: str) -> tuple:
+    """Peel police writes a posting's facts in a table inside its text, two to a row: "Status:" | "Temporary, Full-Time" |
+    "Hourly Range" | "$35.46 - $55.61". Gives the page with a line for each of them, and the facts themselves."""
+    soup, facts = BeautifulSoup(html, "html.parser"), {}
+    for table in soup.select('[id^="HRS_SCH_PSTDSC_DESCRLONG$"] table'):
+        found = {}
+        for tr in table.find_all("tr"):
+            cells = tr.find_all("td")
+            for label, value in zip(cells[::2], cells[1::2]):
+                if label.find("strong") and _clean(label.get_text(" ")) and _clean(value.get_text(" ")):
+                    found[_clean(label.get_text(" ")).rstrip(": ")] = _clean(value.get_text(" "))
+        if "Job Id" in found:
+            facts.update(found)
+            table.replace_with(BeautifulSoup("".join(f"<p>{escape(k)}: {escape(v)}</p>" for k, v in found.items()), "html.parser"))
+    return str(soup), facts
+
+
+def read_job(html: str, job_id: str, job_fields=None, hidden_id_title=None) -> dict:
+    """`hidden_id_title`: the job's title in the list, for a site whose job pages do not show the job ID ("job_id_hidden")."""
+    facts = {}
+    if hidden_id_title is not None:
+        html, facts = fact_table(html)
+    job = calgary_peoplesoft.parse_job_page(html, needs_id=hidden_id_title is None)
     job.update(_job_extras(html, job_fields or {}))      # the site's own fields are more exact than the labels
+    if hidden_id_title is not None and not job["source_job_id"]:
+        if not facts.get("Job Id") and job["title"] != hidden_id_title:
+            raise ParseError(f"the page is for the job \"{job['title']}\", not \"{hidden_id_title}\"")
+        job["source_job_id"] = facts.get("Job Id") or job_id
+        job["employment_status"] = job["employment_status"] or facts.get("Status")
+        pay = next((k for k, v in facts.items() if "$" in v), None)
+        job["salary_text"] = job["salary_text"] or (f"{pay}: {facts[pay]}" if pay else None)
     if job["source_job_id"] != job_id:
         raise ParseError(f"the page is for job {job['source_job_id']}, not {job_id}")
     for k in ("category", "posted_date"):                  # these come from the list
@@ -231,7 +262,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             url = row["url"] if seq == 1 else row["url"].replace("&PostingSeq=1", f"&PostingSeq={seq}")
             page = get(url, expect="html")
             try:
-                job = read_job(page.body.decode("utf-8", errors="replace"), row["job_id"], source.get("job_fields"))
+                job = read_job(page.body.decode("utf-8", errors="replace"), row["job_id"], source.get("job_fields"),
+                               row["title"] if source.get("job_id_hidden") else None)
             except calgary_peoplesoft.SessionRefused:
                 raise
             except (ParseError, calgary_peoplesoft.ParseError):

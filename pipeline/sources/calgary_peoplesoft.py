@@ -116,9 +116,10 @@ def read_labels(text: str) -> dict:
     return found
 
 
-def parse_job_page(html: str) -> dict:
+def parse_job_page(html: str, needs_id: bool = True) -> dict:
     """Raises SessionRefused for the site's cookie error page and ParseError for anything that is not a job page.
-    Both are reported as retrieval problems, never as 'the job closed'."""
+    Both are reported as retrieval problems, never as 'the job closed'. needs_id=False: a site that does not show the job ID
+    on its job pages (Peel police); the caller then checks in another way that it is the right job."""
     soup = BeautifulSoup(html, "html.parser")
     title_tag = soup.find("title")
     page_text = _clean(soup.get_text(" "))[:3000].lower()
@@ -131,7 +132,7 @@ def parse_job_page(html: str) -> dict:
     title, jid = field("HRS_SCH_WRK2_POSTING_TITLE"), field("HRS_SCH_WRK2_HRS_JOB_OPENING_ID")
     sections = sorted(soup.find_all(id=re.compile(r"^HRS_SCH_PSTDSC_DESCRLONG\$\d+$")),
                       key=lambda e: int(e["id"].rsplit("$", 1)[1]))
-    if not title or not jid or not sections:
+    if not title or not sections or (needs_id and not jid):
         raise ParseError("job details not found in the page: the site layout may have changed")
     text = "\n".join(t for t in (html_to_text(str(s)) for s in sections) if t)
     labels = read_labels(text)

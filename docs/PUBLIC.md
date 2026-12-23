@@ -22,20 +22,20 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
   - Town of Bonnyville (4; `pdf_list` now knows the "Download" buttons of WordPress Download Manager) and Magog (7; plain job data).
   - Victoriaville (5) and Blainville (6): reader `vip_jobs`, opened in a real browser: list only, like New Brunswick;
   - BC Securities Commission (1): its Taleo page has no job data behind it, so `taleo_business` takes the text the page shows.
-- **Next:** MD of Greenview: `schema_jobs` with `https://mdgreenview.ab.ca/sitemap-post-type-job_listing.xml` reads its four
-  jobs, but the text on a job page is a summary; the full posting is a PDF it links to, which `schema_jobs` has to learn to add.
+  - MD of Greenview (`mdgreenview`, 4 jobs): the text on a job page is a summary; `linked_posting` adds the PDF with the full posting. The
+    end date in its job data is the end of a month, while the posting read says "until a suitable candidate is found": it is not shown;
+  - Peel police (`peelpolice`, 5): its job pages do open at their own address, nothing has to be pressed. They only lack the site's job
+    number field (`job_id_hidden`), so the number, pay and kind of work come from the table inside the text.
+  Together: 11 employers, 263 jobs at their trials.
 
 **What to do next**
-1. Add MD of Greenview (just above).
-2. **Peel police** (`peelpolice`, 5 jobs): its list is read, every job page fails ("job details not found"). It uses the system of
-   TransLink, where jobs opened only when pressed in the list; `dump_urls_chat5s` tries one address in a real browser. The "location"
-   column of its list holds departments, not towns: leave it out.
-3. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
+1. Check that the 11 employers above are on the board with their jobs (**New employers** reads them after the merge).
+2. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
    Commission. Their job sites had no DNS answer on 2026-12-22 and again on 2026-12-23 (from GitHub). When they answer, one reader does
-   them all. `dump_urls_chat5s` looks whether the employers' own pages still send people there.
-4. The rest of what chats 1 and 2 passed on to the Public chat: `docs/HANDOFF.md`, "Chat 1's open work" and "What chat 2 left". Checked on
+   them all. The pages of Guelph, Peel Region, Manitoba Public Insurance and the Securities Commission still send people there.
+3. The rest of what chats 1 and 2 passed on to the Public chat: `docs/HANDOFF.md`, "Chat 1's open work" and "What chat 2 left". Checked on
    2026-12-23: the Legislative Assembly of Alberta and AGLC say themselves that they have no openings, and WSIB's list is still empty.
-5. **Look again in January:** Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
+4. **Look again in January:** Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
    Boucherville's list was empty too, and its list of job pages (`career-sitemap.xml`) answered with a robot check.
 
 **Ask the owner first**

@@ -204,5 +204,36 @@ class JobsOpenedFromTheList(unittest.TestCase):
 
 
 
+class PeelPolice(unittest.TestCase):
+    """The job pages do not show the job ID in its own field: it stands in a table inside the text, with the pay (2026-12-23)."""
+    PAGE = ('<span id="HRS_SCH_WRK2_POSTING_TITLE">Recruiter</span><span id="HRS_SCH_PSTDSC_DESCRLONG$0"><table>'
+            '<tr><td><strong>Posting Title:</strong></td><td>Recruiter</td><td><strong>Department:</strong></td><td>Recruitment</td></tr>'
+            '<tr><td><strong>Status:</strong></td><td>Temporary, Full-Time</td><td><strong>Hourly Range</strong></td><td>$35.46 - $55.61</td></tr>'
+            '<tr><td><strong>Job Id:</strong></td><td>501178</td><td><strong>Additional Info:</strong></td><td></td></tr></table></span>'
+            '<span id="HRS_SCH_PSTDSC_DESCRLONG$1"><p>Run the whole recruitment.</p></span>')
+
+    def test_the_table_of_facts(self):
+        job = ps.read_job(self.PAGE, "501178", None, "Recruiter")
+        self.assertEqual({k: job[k] for k in ("source_job_id", "title", "employment_status", "salary_text")}, {
+            "source_job_id": "501178", "title": "Recruiter", "employment_status": "Temporary, Full-Time",
+            "salary_text": "Hourly Range: $35.46 - $55.61"})
+        self.assertEqual(job["text"].split("\n"), ["Posting Title: Recruiter", "Department: Recruitment", "Status: Temporary, Full-Time",
+                                                   "Hourly Range: $35.46 - $55.61", "Job Id: 501178", "Run the whole recruitment."])
+
+    def test_it_must_be_the_right_job(self):
+        with self.assertRaises(ps.ParseError):                                          # another job's page
+            ps.read_job(self.PAGE, "501094", None, "Recruiter")
+        plain = self.PAGE.replace("Job Id:", "Grade:")                                  # no job ID anywhere: the title decides
+        self.assertEqual(ps.read_job(plain, "501178", None, "Recruiter")["source_job_id"], "501178")
+        with self.assertRaises(ps.ParseError):
+            ps.read_job(plain, "501178", None, "Architect")
+        with self.assertRaises(ps.calgary_peoplesoft.ParseError):                       # every other site still has to show it
+            ps.read_job(self.PAGE, "501178")
+
+    def test_the_department_is_not_a_place(self):
+        rows, _ = ps.parse_listing(LIST, str, {"location": "NO_TOWN_IN_THE_LIST"})
+        self.assertIsNone(rows[0]["location"])
+
+
 if __name__ == "__main__":
     unittest.main()

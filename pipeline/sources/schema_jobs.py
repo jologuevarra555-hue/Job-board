@@ -24,6 +24,8 @@ the site makes a new one at every visit (Enterprise Mobility: two months from no
 "list_selector" (CSS; without a sitemap): only links in these parts of the list page, such as the rows that name Canada for an
 employer that also hires abroad (Uline: 'li:has(.jobLocation:-soup-contains(", Canada"))');
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
+"linked_posting" (MD of Greenview): the text is a summary with "Click here to see the full posting": the first PDF it links to on
+the employer's own site is read too and added below it.
 Loblaw, whose data has neither the pay nor the store: "salary_pattern" (regular expression: its groups are the pay, looked
 for in the posting's own text) and "department_selector" (CSS: the logo or the words that name the store; "department_names"
 corrects names the site shortens).
@@ -44,6 +46,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..htmltext import html_to_text
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
 from ..urls import absolute, ascii_url, canonical, same_site
+from .vpd_civilian import ExtractError as PdfError, pdf_to_text
 
 MAX_JOBS = 300            # more job pages than this means job_path matches too much: stop and say so
 MAX_SITEMAPS = 5          # a sitemap index is followed this many child sitemaps deep, no more
@@ -231,8 +234,9 @@ def parse_job_page(page_html: str, text_selector: "str | None" = None, automatic
     org = j.get("hiringOrganization")
     emp = j.get("employmentType")
     until = None if _automatic(j.get("datePosted"), j.get("validThrough"), automatic_deadline_days) else j.get("validThrough")
+    number = _s(ident.get("value") if isinstance(ident, dict) else ident)
     return {
-        "source_job_id": _s(ident.get("value") if isinstance(ident, dict) else ident),
+        "source_job_id": None if re.match(r"https?://", number or "") else number,      # WP Job Manager gives an address, not a number
         "title": _s(j.get("title")),
         "category": _s(j.get("occupationalCategory") if isinstance(j.get("occupationalCategory"), str) else None),
         "employment_status": (", ".join(str(e).replace("_", " ").title() for e in emp if _s(e)) or None) if isinstance(emp, list)
@@ -295,6 +299,31 @@ def _add_shown(job: dict, page_html: str, source: dict) -> None:
     if source.get("department_selector") and not job["department"]:
         el = BeautifulSoup(page_html, "html.parser").select_one(source["department_selector"])
         job["department"] = _s(el.get("alt") or el.get_text(" ")) if el else None
+
+
+def linked_posting(page_html: str, url: str) -> "str | None":
+    """The address of the first PDF the posting's own text links to, on the employer's site."""
+    text = next(p.get("description") for p in find_postings(page_html) if _s(p.get("title"))) or ""
+    links = (canonical(absolute(url, a["href"].strip())) for a in BeautifulSoup(text, "html.parser").find_all("a", href=True))
+    return next((u for u in links if urlsplit(u).path.lower().endswith(".pdf") and same_site(u, url)), None)
+
+
+def _add_document(job: dict, page_html: str, url: str, fetch_fn, robots_fn, wait) -> None:
+    """The full posting below its summary ("linked_posting"). A scan or a Word file has no text to add: the summary stays."""
+    doc = linked_posting(page_html, url)
+    if not doc or not robots_fn(doc):
+        return
+    wait()
+    try:
+        text, _ = pdf_to_text(fetch_fn(doc, expect="pdf").body)
+    except PdfError:
+        return
+    except FetchError as e:
+        if "expected a PDF" in str(e):
+            return
+        raise                                     # a failed download: the job is tried again in the next run
+    if text:
+        job["text"] = f"{job['text'] or ''}\n\n{text}".strip()[:MAX_CHARS]
 
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
@@ -364,6 +393,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 html = page.body.decode("utf-8", errors="replace")
                 job = parse_job_page(html, source.get("text_selector"), source.get("automatic_deadline_days"))
                 _add_shown(job, html, source)
+                if source.get("linked_posting"):
+                    _add_document(job, html, url, fetch_fn, robots_fn, lambda: sleep(delay))
                 text = job.pop("text")
                 rec.update(source_job_id=job["source_job_id"], title=job["title"], section=job["category"],
                            application_url=job["application_url"] or url, document_text=text,
