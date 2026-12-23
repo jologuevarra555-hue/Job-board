@@ -1,0 +1,410 @@
+{
+ "note": "Chat 4's seventh list, part c of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "RWDI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rwdi.com",
+   "start": [
+    "https://rwdi.com/en_ca/careers/"
+   ]
+  },
+  {
+   "name": "Peoples Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "peoplestrust.com",
+   "start": [
+    "https://www.peoplesgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Haventree Bank",
+   "kind": "private",
+   "province": "CA",
+   "domain": "haventreebank.com",
+   "start": [
+    "https://www.haventreebank.com/careers"
+   ]
+  },
+  {
+   "name": "Canada Guaranty",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadaguaranty.ca",
+   "start": [
+    "https://canadaguaranty.ca/careers/"
+   ]
+  },
+  {
+   "name": "Mackenzie Investments",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mackenzieinvestments.com",
+   "start": [
+    "https://www.mackenzieinvestments.com/en/about/careers"
+   ]
+  },
+  {
+   "name": "Wellington-Altus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wellington-altus.ca",
+   "start": [
+    "https://wellington-altus.ca/careers/"
+   ]
+  },
+  {
+   "name": "Purpose Unlimited",
+   "kind": "private",
+   "province": "CA",
+   "domain": "purpose-unlimited.com",
+   "start": [
+    "https://www.purpose-unlimited.com/careers"
+   ]
+  },
+  {
+   "name": "Borrowell",
+   "kind": "private",
+   "province": "CA",
+   "domain": "borrowell.com",
+   "start": [
+    "https://borrowell.com/careers"
+   ]
+  },
+  {
+   "name": "Mogo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mogo.ca",
+   "start": [
+    "https://www.mogo.ca/careers"
+   ]
+  },
+  {
+   "name": "Ratehub",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ratehub.ca",
+   "start": [
+    "https://www.ratehub.ca/careers"
+   ]
+  },
+  {
+   "name": "Nesto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nesto.ca",
+   "start": [
+    "https://www.nesto.ca/careers/"
+   ]
+  },
+  {
+   "name": "Plooto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "plooto.com",
+   "start": [
+    "https://www.plooto.com/careers"
+   ]
+  },
+  {
+   "name": "Touchbistro",
+   "kind": "private",
+   "province": "CA",
+   "domain": "touchbistro.com",
+   "start": [
+    "https://www.touchbistro.com/careers/"
+   ]
+  },
+  {
+   "name": "Loopio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "loopio.com",
+   "start": [
+    "https://loopio.com/careers/"
+   ]
+  },
+  {
+   "name": "Tulip Retail",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tulip.com",
+   "start": [
+    "https://tulip.com/careers/"
+   ]
+  },
+  {
+   "name": "Ada Support",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ada.cx",
+   "start": [
+    "https://www.ada.cx/careers"
+   ]
+  },
+  {
+   "name": "Absorb Software",
+   "kind": "private",
+   "province": "CA",
+   "domain": "absorblms.com",
+   "start": [
+    "https://www.absorblms.com/careers"
+   ]
+  },
+  {
+   "name": "Helcim",
+   "kind": "private",
+   "province": "CA",
+   "domain": "helcim.com",
+   "start": [
+    "https://www.helcim.com/careers/"
+   ]
+  },
+  {
+   "name": "Later",
+   "kind": "private",
+   "province": "CA",
+   "domain": "later.com",
+   "start": [
+    "https://later.com/careers/"
+   ]
+  },
+  {
+   "name": "Unbounce",
+   "kind": "private",
+   "province": "CA",
+   "domain": "unbounce.com",
+   "start": [
+    "https://careers.unbounce.com/"
+   ]
+  },
+  {
+   "name": "Vidyard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vidyard.com",
+   "start": [
+    "https://www.vidyard.com/careers/"
+   ]
+  },
+  {
+   "name": "Axonify",
+   "kind": "private",
+   "province": "CA",
+   "domain": "axonify.com",
+   "start": [
+    "https://axonify.com/careers/"
+   ]
+  },
+  {
+   "name": "Sandvine",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sandvine.com",
+   "start": [
+    "https://www.sandvine.com/careers"
+   ]
+  },
+  {
+   "name": "Ross Video",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rossvideo.com",
+   "start": [
+    "https://www.rossvideo.com/company/careers/"
+   ]
+  },
+  {
+   "name": "Kongsberg Geospatial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kongsberggeospatial.com",
+   "start": [
+    "https://www.kongsberggeospatial.com/careers"
+   ]
+  },
+  {
+   "name": "Solink",
+   "kind": "private",
+   "province": "CA",
+   "domain": "solink.com",
+   "start": [
+    "https://solink.com/careers/"
+   ]
+  },
+  {
+   "name": "Assent",
+   "kind": "private",
+   "province": "CA",
+   "domain": "assent.com",
+   "start": [
+    "https://www.assent.com/careers/"
+   ]
+  },
+  {
+   "name": "Fullscript",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fullscript.com",
+   "start": [
+    "https://fullscript.com/careers"
+   ]
+  },
+  {
+   "name": "Klipfolio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "klipfolio.com",
+   "start": [
+    "https://www.klipfolio.com/careers"
+   ]
+  },
+  {
+   "name": "Workleap",
+   "kind": "private",
+   "province": "CA",
+   "domain": "workleap.com",
+   "start": [
+    "https://workleap.com/careers"
+   ]
+  },
+  {
+   "name": "Hopper",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hopper.com",
+   "start": [
+    "https://hopper.com/careers"
+   ]
+  },
+  {
+   "name": "SSENSE",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ssense.com",
+   "start": [
+    "https://www.ssense.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "AppDirect",
+   "kind": "private",
+   "province": "CA",
+   "domain": "appdirect.com",
+   "start": [
+    "https://www.appdirect.com/about/careers"
+   ]
+  },
+  {
+   "name": "Genetec",
+   "kind": "private",
+   "province": "CA",
+   "domain": "genetec.com",
+   "start": [
+    "https://www.genetec.com/careers"
+   ]
+  },
+  {
+   "name": "Matrox",
+   "kind": "private",
+   "province": "CA",
+   "domain": "matrox.com",
+   "start": [
+    "https://www.matrox.com/en/careers"
+   ]
+  },
+  {
+   "name": "WB Games Montreal",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wbgamesmontreal.com",
+   "start": [
+    "https://wbgamesmontreal.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Bioware",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bioware.com",
+   "start": [
+    "https://www.bioware.com/careers/"
+   ]
+  },
+  {
+   "name": "Digital Extremes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "digitalextremes.com",
+   "start": [
+    "https://www.digitalextremes.com/careers"
+   ]
+  },
+  {
+   "name": "Framestore",
+   "kind": "private",
+   "province": "CA",
+   "domain": "framestore.com",
+   "start": [
+    "https://www.framestore.com/careers"
+   ]
+  },
+  {
+   "name": "DNEG",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dneg.com",
+   "start": [
+    "https://www.dneg.com/join-us/"
+   ]
+  },
+  {
+   "name": "Sony Pictures Imageworks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "imageworks.com",
+   "start": [
+    "https://www.imageworks.com/job-postings"
+   ]
+  },
+  {
+   "name": "Industrial Light & Magic Vancouver",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ilm.com",
+   "start": [
+    "https://www.ilm.com/careers/"
+   ]
+  },
+  {
+   "name": "Mainframe Studios",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mainframe.ca",
+   "start": [
+    "https://mainframe.ca/careers"
+   ]
+  },
+  {
+   "name": "Atomic Cartoons",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atomiccartoons.com",
+   "start": [
+    "https://www.atomiccartoons.com/careers"
+   ]
+  },
+  {
+   "name": "Jim Pattison Auto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jpautogroup.com",
+   "start": [
+    "https://www.jpautogroup.com/careers"
+   ]
+  }
+ ]
+}

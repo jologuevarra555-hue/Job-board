@@ -185,7 +185,10 @@ for value in [*LOCAL.values(), "Lac La Biche AB", "Sherwood Park AB", "Fort McMu
               "La Crête AB", "Québec QC", "Lloydminster SK", "Lloydminster AB", "Val-d'Or QC",
               "Wabasca AB", "Evansburg AB", "Red Earth Creek AB", "Worsley AB", "Fort Vermilion AB",
               "Tsuut'ina AB", "Acheson AB", "Spruce View AB", "100 Mile House BC", "Skookumchuck BC", "Lundar MB",
-              "Starbuck MB", "Rankin Inlet NU", "Sauble Beach ON", "Longlac ON", "Northbrook ON"]:
+              "Starbuck MB", "Rankin Inlet NU", "Sauble Beach ON", "Longlac ON", "Northbrook ON",
+              "McLeese Lake BC", "Tsawwassen BC", "Salt Spring Island BC", "Balzac AB", "Rocky View County AB", "Fort McKay AB",
+              "Blue Ridge AB", "Grovedale AB", "Balmertown ON", "Darlington ON", "Hermitage NL", "New Annan PE", "Slemon Park PE",
+              "Deschambault QC"]:
     name, code = value.rsplit(" ", 1)
     CITIES[key(name)][code] = name
 
@@ -195,7 +198,13 @@ PREFERRED = {key(n): c for c, names in {
     "ON": ["Toronto", "Ottawa", "London", "Kingston", "Hamilton", "Waterloo", "Brampton"],
     "MB": ["Winnipeg"], "NS": ["Halifax"], "NB": ["Saint John"],
 }.items() for n in names}
-ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal"}
+# large towns that share their name with a hamlet elsewhere: "Burnaby (North Road)" at White Spot, "Sherbrooke" at Linen Chest
+PREFERRED.update({key(n): c for c, names in {
+    "BC": ["Burnaby", "Richmond", "Abbotsford", "Delta"], "AB": ["Lethbridge"], "MB": ["Brandon"], "PE": ["Charlottetown"],
+    "ON": ["Kitchener", "Vaughan", "Thornhill", "Newmarket", "Burlington", "Milton", "Scarborough", "Oakville", "Cambridge", "Windsor"],
+    "QC": ["Sherbrooke", "Kirkland"],
+}.items() for n in names})
+ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal", "rockyview": "rockyviewcounty"}
 # how employers shorten a town's name; only tried when the province is given and the name as written is unknown there
 SHORT = {"st": "Saint", "ste": "Sainte", "n": "North", "s": "South", "e": "East", "w": "West"}
 FORMER = {("QC", key(old)): new for old, new in (             # towns that joined a larger one or changed name, still used in addresses
@@ -203,9 +212,10 @@ FORMER = {("QC", key(old)): new for old, new in (             # towns that joine
     ("Sainte-Foy", "Québec"), ("Cap-de-la-Madeleine", "Trois-Rivières"), ("Saint-Jean-Richelieu", "Saint-Jean-sur-Richelieu"),
     ("Asbestos", "Val-des-Sources"), ("Ancienne-Lorette", "L'Ancienne-Lorette"), ("Sainte-Sauveur", "Saint-Sauveur"),
     ("Saint-Augustin", ""))}                                  # "St-Augustin" can be two towns: only the province is shown
-FORMER.update({("NB", "grandmananisland"): "Grand Manan", ("SK", "pinehouselake"): "Pinehouse"})
+FORMER.update({("NB", "grandmananisland"): "Grand Manan", ("SK", "pinehouselake"): "Pinehouse",
+               ("QC", "mountroyal"): "Mont-Royal", ("QC", "villemontroyal"): "Mont-Royal", ("NL", "goosebay"): "Happy Valley-Goose Bay"})
 CODES = {key(v): c for c, v in PROVINCES.items()}
-CODES.update(nouveaubrunswick="NB", terreneuve="NL")
+CODES.update(nouveaubrunswick="NB", terreneuve="NL", newfoundland="NL")
 # regions that lie wholly in one province: the province is known, the town is not. They say nothing about the places next to
 # them ("Edmonton; Greater Toronto Area"), except for a town whose province is not known otherwise.
 AREAS = {key(n): c for n, c in (("Greater Toronto Area", "ON"), ("GTA", "ON"), ("Metro Vancouver", "BC"),
@@ -214,6 +224,11 @@ MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|
 LABEL = re.compile(r"^(?:(?:primary|other|job|work|office|additional|possible|alternate|available|eligible|preferred) )?"
                    r"(?:locations?(?:\(s\))?|city|town|municipality|work sites?|workplaces?|place of work|lieux? de travail|ville|province|address)\s*[:\-–]?\s*$", re.I)
 BASED = re.compile(r"\b(?:(?:(?:position|role|job|candidate|you) (?:is |will be |can be |may be )?|^)(?:based|located) in|work out of|work from|position (?:is|will be) in|can be based at|locations? include|lieu de travail à)\s+([^.!?\n]{2,250})", re.I)
+
+
+# "60 Guildwood Parkway Scarborough", "514 Deline St. Peterborough": the town after the street
+STREET_TOWN = re.compile(r"^.*\d.*\b(?:street|st|road|rd|avenue|ave|drive|dr|boulevard|blvd|parkway|pkwy|crescent|cres|lane|way|highway|hwy|line|trail)\b\.?"
+                         r"(?:\s+(?:[NSEW]\b\.?|north\b|south\b|east\b|west\b))?\s+(?=[^\W\d])", re.I)
 
 
 def evidence(text):
@@ -246,6 +261,7 @@ def sites(text, hint):
     text = re.sub(r"^(?:various|multiple|several|any|all)(?: locations?)? (?:in|across|throughout) ", "", text, flags=re.I)
     text = re.sub(r"\b[A-Z]\d[A-Z] *\d[A-Z]\d\b", "", text)
     text = re.sub(r"Newfoundland and Labrador", "NL", text, flags=re.I)
+    text = re.sub(r"\bCA-(?=[A-Z])|\bCanada-(?=[A-Z])|(?<=[a-zé])\s+Canada\b", "", text)      # "Vaughan, CA-ON", "Canada-Toronto", "Toronto Canada"
     parts = [v.strip(" .:") for v in re.split(r"[,();/|&\n]| +[-–—] +|(?<!d['’])\b(?:or|and|ou|et|including)\b", text, flags=re.I) if v.strip(" .:")]
     codes = [province(p) for p in parts]
     common = set(filter(None, codes))
@@ -266,6 +282,8 @@ def sites(text, hint):
         # "Ottawa area" (Muscular Dystrophy Canada): the town, when nothing but a province stands beside it
         if all(codes[:i] + codes[i+1:]) and (near := re.fullmatch(r"(?:the )?(\S.*?) area", part, re.I)) and key(part) not in CITIES and key(near[1]) in CITIES:
             part = near[1]
+        if following and key(town := STREET_TOWN.sub("", part)) in CITIES and following in CITIES[key(town)]:
+            part = town
         if re.search(r"\b(?:street|avenue|road|drive|boulevard|floor|tower|building|campus|centre|center|highway|rue|office)\b", part, re.I):
             if not re.search(r"\d", part):
                 continue
@@ -310,6 +328,7 @@ PROVINCE_FIRST = re.compile(r"(?:[A-Z]{3} )?(%s)[ -](?=[A-Z])([^,()]+)" % "|".jo
 def province_first(location):
     """'NS Truro; NS Telehealth Dartmouth' (Medavie) -> 'Truro, NS; Dartmouth, NS': the town each part ends with.
     'ON-Markham' (Bayshore) -> 'Markham, ON'."""
+    location = re.sub(r"\bCAN - (\D+?) (%s)\b[^;]*" % "|".join(PROVINCES), r"\1, \2", location)       # "CAN - Winnipeg MB Gamble Pl" (Ryder)
     parts = [p.strip() for p in location.split(";")]
     for i, part in enumerate(parts):
         if m := PROVINCE_FIRST.fullmatch(part):

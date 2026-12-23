@@ -97,7 +97,9 @@ class DocumentPlace(unittest.TestCase):
         for line in ("Location: Abbotsford Hourly Rate: $25.15 - $27.15", "Location: Abbotsford Rate Range: $34.84",
                      "  Location: Abbotsford Pay Rate: $29.43", "Location: Abbotsford"):
             self.assertEqual(pdf_list._town(f"Support Worker\n{line}\nThe job.", "efry"), "Abbotsford", line)
-            self.assertIsNone(pdf_list._town(f"Support Worker\n{line}\nThe job."), line)            # in Québec too
+            self.assertEqual(pdf_list._town(f"Support Worker\n{line}\nThe job."), "Abbotsford", line)     # the large one, not Québec's
+            line = line.replace("Abbotsford", "Woodstock")                                     # in Ontario, New Brunswick and Newfoundland
+            self.assertIsNone(pdf_list._town(f"Support Worker\n{line}\nThe job."), line)
         self.assertIsNone(pdf_list._town("Support Worker\nLocation: In person\nThe job.", "efry"))
 
 

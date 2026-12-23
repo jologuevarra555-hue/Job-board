@@ -1,0 +1,205 @@
+{
+ "note": "Chat 4's seventh list, part a of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "EQ Bank",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eqbank.ca",
+   "start": [
+    "https://www.eqbank.ca/company/careers",
+    "https://equitablebank.ca/job-openings",
+    "https://jobs.lever.co/eqbank"
+   ]
+  },
+  {
+   "name": "PetSmart Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "petsmart.ca",
+   "start": [
+    "https://careers.petsmart.com/",
+    "https://www.petsmart.ca/careers"
+   ]
+  },
+  {
+   "name": "Woodbine Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "woodbine.com",
+   "start": [
+    "https://woodbine.com/corporate/careers/",
+    "https://careers.woodbine.com/"
+   ]
+  },
+  {
+   "name": "PURE Canadian Gaming",
+   "kind": "private",
+   "province": "CA",
+   "domain": "purecanadiangaming.com",
+   "start": [
+    "https://purecanadiangaming.com/careers/"
+   ]
+  },
+  {
+   "name": "Banff Sunshine Village",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skibanff.com",
+   "start": [
+    "https://www.skibanff.com/careers",
+    "https://www.skibanff.com/jobs"
+   ]
+  },
+  {
+   "name": "Pacific Coastal Airlines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pacificcoastal.com",
+   "start": [
+    "https://www.pacificcoastal.com/careers/",
+    "https://www.pacificcoastal.com/about/careers/"
+   ]
+  },
+  {
+   "name": "Perimeter Aviation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "perimeter.ca",
+   "start": [
+    "https://www.perimeter.ca/careers/",
+    "https://perimeter.ca/careers/"
+   ]
+  },
+  {
+   "name": "Calm Air",
+   "kind": "private",
+   "province": "CA",
+   "domain": "calmair.com",
+   "start": [
+    "https://www.calmair.com/careers",
+    "https://www.calmair.com/about/careers"
+   ]
+  },
+  {
+   "name": "Canpar Express",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canpar.com",
+   "start": [
+    "https://www.canpar.com/en/about/careers.htm",
+    "https://www.canpar.com/careers"
+   ]
+  },
+  {
+   "name": "Intelcom",
+   "kind": "private",
+   "province": "CA",
+   "domain": "intelcom.ca",
+   "start": [
+    "https://intelcom.ca/en/careers/",
+    "https://dragonflyshipping.ca/careers"
+   ]
+  },
+  {
+   "name": "GLS Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gls-canada.com",
+   "start": [
+    "https://gls-group.com/CA/en/careers/",
+    "https://www.gls-canada.com/en/careers"
+   ]
+  },
+  {
+   "name": "Keolis Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "keoliscanada.com",
+   "start": [
+    "https://www.keoliscanada.com/en/careers",
+    "https://www.keoliscanada.com/en/join-us"
+   ]
+  },
+  {
+   "name": "Transdev Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "transdev.ca",
+   "start": [
+    "https://www.transdev.ca/en/careers/",
+    "https://www.transdev.ca/en/join-us/"
+   ]
+  },
+  {
+   "name": "Algoma Central",
+   "kind": "private",
+   "province": "CA",
+   "domain": "algonet.com",
+   "start": [
+    "https://www.algonet.com/careers/",
+    "https://www.algonet.com/careers/current-opportunities/"
+   ]
+  },
+  {
+   "name": "Husky Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "husky.co",
+   "start": [
+    "https://www.husky.co/en/careers/",
+    "https://www.husky.co/en-us/careers"
+   ]
+  },
+  {
+   "name": "CES Energy Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cesenergysolutions.com",
+   "start": [
+    "https://www.cesenergysolutions.com/careers",
+    "https://www.cesenergysolutions.com/careers/"
+   ]
+  },
+  {
+   "name": "Vale Base Metals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "valebasemetals.com",
+   "start": [
+    "https://valebasemetals.com/careers/",
+    "https://jobs.vale.com/"
+   ]
+  },
+  {
+   "name": "Healthy Planet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "healthyplanetcanada.com",
+   "start": [
+    "https://www.healthyplanetcanada.com/careers"
+   ]
+  },
+  {
+   "name": "Canac",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canac.ca",
+   "start": [
+    "https://www.canac.ca/en/careers",
+    "https://www.canac.ca/fr/carrieres",
+    "https://emplois.canac.ca/"
+   ]
+  },
+  {
+   "name": "Patrick Morin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "patrickmorin.com",
+   "start": [
+    "https://www.patrickmorin.com/carrieres",
+    "https://www.patrickmorin.com/fr/carrieres"
+   ]
+  }
+ ]
+}

@@ -130,6 +130,16 @@ class GM(unittest.TestCase):
         self.assertEqual([v["countries"] for v in elsewhere.values()], [["Brazil"]])
         self.assertEqual(sum("?page=" in u for u in self.asked), 3)
 
+    def test_a_page_whose_place_names_canada_but_no_country(self):              # Dropbox
+        def job(town):
+            return '<script type="application/ld+json">' + json.dumps({
+                "@type": "JobPosting", "title": "Engineer", "description": "<p>Build things.</p>" * 20,
+                "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": town}}}) + "</script>"
+        self.assertEqual(paged_jobs.parse_job(job("Remote - Canada: Select locations"), self.SOURCE)["location"], "Remote - Canada: Select locations")
+        for town in ("Remote - US: Select locations", "London"):
+            with self.assertRaises(paged_jobs.ParseError):
+                paged_jobs.parse_job(job(town), self.SOURCE)
+
     def test_a_site_that_counts_its_pages_from_zero(self):                      # Ferrero
         self.asked = []
         run(paged_jobs, {**self.SOURCE, "first_list_page": 0}, fetch_fn=self.fetch)

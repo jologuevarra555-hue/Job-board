@@ -19,7 +19,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from ..abroad import abroad
+from ..abroad import abroad, names_canada
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..urls import canonical, same_site
 from . import listed_jobs, schema_jobs
@@ -54,6 +54,9 @@ def parse_job(html: str, source) -> dict:
         for a in p.get("address") if isinstance(p, dict) and isinstance(p.get("address"), list) else [(p or {}).get("address")]:
             country = a.get("addressCountry") if isinstance(a, dict) else None
             country = " ".join(str(country.get("name") if isinstance(country, dict) else country or "").split())
+            if not country and isinstance(a, dict):         # Dropbox: only addressLocality "Remote - Canada: Select locations"
+                town = next((a[k] for k in ("addressLocality", "name") if isinstance(a.get(k), str)), "")
+                country = "Canada" if re.search(r"\bCanada\b", town) and names_canada(town) else ""
             if country.lower() in ("canada", "ca", "can"):
                 here.append({"@type": "Place", "address": a})
             elif country:

@@ -182,7 +182,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         row = rows.setdefault(url, {"url": url, "job_id": None, "title": "", "category": None, "employment_status": None,
                                     "department": None, "closing_text": None, "closing_date": None})
         if source.get("row_selector") and (around := a.css.closest(source["row_selector"])):
-            row["location"] = _text(around.select_one(source["row_location"])) or None
+            row["location"] = re.sub(r"^(?:location|lieu|city|ville)\s*:\s*", "", _text(around.select_one(source["row_location"])), flags=re.I) or None
         if pdf:
             row["said"] = f"{row.get('said', '')} {said}".strip()
             headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a, source.get("heading_selector")))

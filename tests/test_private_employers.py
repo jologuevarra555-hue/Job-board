@@ -214,7 +214,7 @@ class SharedSiteTest(unittest.TestCase):
 class TownInTheListTest(unittest.TestCase):
     """White Spot and Pan American Silver name the town only in the careers page's row, Baker Tilly only in an attribute."""
     LIST = """<div class="post"><div><h4>Line Cook</h4><h5>Abbotsford</h5></div><a href="/position/line-cook-61">Apply Now</a></div>
-              <div class="post"><div><h4>Server</h4><h5>Burnaby</h5></div><a href="/position/server-6">Apply Now</a></div>
+              <div class="post"><div><h4>Server</h4><h5>Location: Burnaby</h5></div><a href="/position/server-6">Apply Now</a></div>
               <a href="/position/office">Office</a>"""
 
     def test_the_row_around_the_link(self):

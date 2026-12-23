@@ -86,6 +86,22 @@ class Locations(unittest.TestCase):
         self.assertEqual(resolve("pcl", "Halifax, Nova Scotia, CA +2 more…", "")[0], {"NS": ["Halifax"]})
         self.assertEqual(resolve("seneca", "Newnham Campus", "")[0], {"ON": ["Toronto"]})
 
+    def test_large_towns_that_share_a_name(self):
+        for place, expected in {"Burnaby (North Road)": {"BC": ["Burnaby"]}, "Sherbrooke": {"QC": ["Sherbrooke"]},
+                                "Burlington, NL": {"NL": ["Burlington"]}, "Milton, Nova Scotia": {"NS": ["Milton"]},
+                                "Rocky View, CA-AB, Canada": {"AB": ["Rocky View County"]}, "Mount Royal, QC": {"QC": ["Mont-Royal"]}}.items():
+            self.assertEqual(resolve("example", place, "")[0], expected, place)
+
+    def test_other_ways_to_write_a_place(self):
+        for place, expected in {"LTC - Medex (Baseline Rd.) 1865 Baseline Road Ottawa , ON": {"ON": ["Ottawa"]},
+                                "850 4th Street East Owen Sound, Ontario": {"ON": ["Owen Sound"]},
+                                "100 King Street West, ON": {"ON": []},
+                                "CAN - Winnipeg MB Gamble Pl": {"MB": ["Winnipeg"]}, "Toronto Canada": {"ON": ["Toronto"]},
+                                "Canada-Toronto; Canada-Remote": {"ON": ["Toronto"]}, "Canada": {},
+                                "Sherbrooke, CA-Quebec, Canada": {"QC": ["Sherbrooke"]},
+                                "Paradise, Newfoundland": {"NL": ["Paradise"]}}.items():
+            self.assertEqual(resolve("example", place, "")[0], expected, place)
+
     def test_cached_detail_survives_summary(self):
         source = dict(id="sample", company="Example", url="https://example.org")
         rows = [dict(url=source["url"] + "/1", title="Program Officer", location="2 Locations")]

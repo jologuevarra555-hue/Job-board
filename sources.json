@@ -5312,7 +5312,7 @@
       "url": "https://tmx.wd3.myworkdayjobs.com/TMX_Careers",
       "official_domain": "tmx.com",
       "found_on": "https://www.tmx.com/en/careers",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -5329,8 +5329,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's third list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "agf",
@@ -5428,7 +5427,7 @@
       "url": "https://sleeman.wd3.myworkdayjobs.com/SBL",
       "official_domain": "sleemanbreweries.ca",
       "found_on": "https://www.sleemanbreweries.ca/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -5436,8 +5435,7 @@
       "tenant": "sleeman",
       "site": "SBL",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's third list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "arterra",
@@ -5463,7 +5461,7 @@
       "url": "https://dentalcorp.wd3.myworkdayjobs.com/dentalcorp",
       "official_domain": "dentalcorp.ca",
       "found_on": "https://www.dentalcorp.com/site/careers",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -5471,8 +5469,7 @@
       "tenant": "dentalcorp",
       "site": "dentalcorp",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's third list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "canopygrowth",
@@ -6658,7 +6655,7 @@
       "url": "https://unitytech.wd1.myworkdayjobs.com/Unity",
       "official_domain": "unity.com",
       "found_on": "https://unity.com/careers/positions",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -6677,8 +6674,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's third list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "abercrombie",
@@ -7642,7 +7638,7 @@
       "url": "https://invesco.wd1.myworkdayjobs.com/IVZ",
       "official_domain": "invesco.com",
       "found_on": "https://careers.invesco.com/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -7656,8 +7652,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fourth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "vermilionenergy",
@@ -7761,7 +7756,7 @@
       "url": "https://lkqcorp.wd5.myworkdayjobs.com/ExternalCareerSite-LKQ",
       "official_domain": "lkqcorp.com",
       "found_on": "https://lkqcorp.com/culture-and-careers/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -7777,8 +7772,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fourth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "gadventures",
@@ -8048,7 +8042,12 @@
       "search_url": "https://careers.hugoboss.com/global/en/search-results",
       "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Calgary, CA-ON, Canada": "Calgary, AB",
+        "Rocky View, CA-ON, Canada": "Rocky View County, AB"
+      },
+      "places_note": "Its site gives a few Alberta stores the province Ontario (2026-12-23)."
     },
     {
       "id": "atos",
@@ -8641,11 +8640,11 @@
       "tenant": "primerica",
       "site": "PRI",
       "applied_facets": {
-        "locationCountry": [
-          "a30a87ed25634629aa6c3958aa2b91ea"
+        "locations": [
+          "a714e12d24610162af9b59c9761f7c69"
         ]
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries.",
+      "applied_facets_note": "Canada only: its site has no filter for the country, so its place in Canada (Mississauga) is chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
       "note": "Prepared 2026-12-22 (chat 4's fifth list); switched on after a trial that shows its jobs in Canada."
@@ -8657,7 +8656,7 @@
       "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers",
       "official_domain": "paloaltonetworks.com",
       "found_on": "https://jobs.paloaltonetworks.com/en",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -8680,8 +8679,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fifth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "smithnephew",
@@ -8856,7 +8854,7 @@
       "url": "https://kenvue.wd5.myworkdayjobs.com/kenvue",
       "official_domain": "kenvue.com",
       "found_on": "https://jobs.kenvue.com/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -8870,8 +8868,7 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fifth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "logitech",
@@ -8903,7 +8900,7 @@
       "url": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers",
       "official_domain": "trimble.com",
       "found_on": "https://trimblecareers.trimble.com",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -8917,8 +8914,7 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fifth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "corby",
@@ -9155,7 +9151,7 @@
       "cid": "06acc40e-a205-49ea-acc1-a646de2d330c",
       "ccId": "19000101_000001",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: its list has only jobs in the United States. Look again later."
     },
     {
       "id": "ganong",
@@ -9266,7 +9262,7 @@
       "cid": "1c7fb0ee-a452-42a0-bb0d-786747fc0bb0",
       "ccId": "19000101_000001",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: its list has only jobs at hotels in the United States. Its hotels in Canada post elsewhere."
     },
     {
       "id": "westport",
@@ -9405,7 +9401,7 @@
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: its list has no filter for Canada; look up its Canadian places first."
     },
     {
       "id": "choiceproperties",
@@ -9520,7 +9516,7 @@
       "url": "https://flowserve.wd1.myworkdayjobs.com/applied",
       "official_domain": "flowserve.com",
       "found_on": "https://careers.flowserve.com/?utm_source=flowserve.com&utm_medium=referral&utm_campaign=careerssite&vs=4263",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9538,8 +9534,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "greif",
@@ -9595,7 +9590,7 @@
       "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers",
       "official_domain": "jabil.com",
       "found_on": "https://careers.jabil.com/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9603,14 +9598,13 @@
       "tenant": "jabil",
       "site": "Jabil_Careers",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "kearney",
@@ -9619,7 +9613,7 @@
       "url": "https://kearney.wd504.myworkdayjobs.com/external",
       "official_domain": "kearney.com",
       "found_on": "https://www.kearney.com/careers",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9633,8 +9627,7 @@
       },
       "applied_facets_note": "Canada only: its site has no filter for the country, so its Canadian towns are chosen (checked 2026-12-23).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "krugerproducts",
@@ -9689,7 +9682,7 @@
       "url": "https://onni.wd10.myworkdayjobs.com/Onni_External_Careers",
       "official_domain": "onni.com",
       "found_on": "https://onni.com/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9698,7 +9691,6 @@
       "site": "Onni_External_Careers",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
       "applied_facets": {
         "locationCountry": [
           "a30a87ed25634629aa6c3958aa2b91ea"
@@ -9800,7 +9792,7 @@
       "url": "https://sedgwick.wd1.myworkdayjobs.com/Sedgwick",
       "official_domain": "sedgwick.com",
       "found_on": "https://www.sedgwick.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9814,8 +9806,7 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "ssrmining",
@@ -9929,7 +9920,7 @@
       "url": "https://rcgt.wd3.myworkdayjobs.com/External",
       "official_domain": "rcgt.com",
       "found_on": "https://www.rcgt.com/fr/careers/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9937,8 +9928,7 @@
       "tenant": "rcgt",
       "site": "External",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "boartlongyear",
@@ -10111,7 +10101,8 @@
       "canada_only": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
+      "canadian_addresses": true
     },
     {
       "id": "gatescorp",
@@ -10120,12 +10111,11 @@
       "url": "https://careers.gates.com",
       "official_domain": "gates.com",
       "found_on": "https://careers.gates.com/",
-      "enabled": false,
+      "enabled": true,
       "list": "sitemap",
       "canada_only": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
       "canadian_addresses": true,
       "canadian_addresses_note": "Its job pages don't name the country; the end of a job's address does (province and postal code)."
     },
@@ -10141,7 +10131,7 @@
       "canada_only": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: its list shows no jobs in Canada. Look again later."
     },
     {
       "id": "lpcorp",
@@ -10164,12 +10154,11 @@
       "url": "https://jobs.sealedair.com",
       "official_domain": "sealedair.com",
       "found_on": "https://jobs.sealedair.com/",
-      "enabled": false,
+      "enabled": true,
       "list": "sitemap",
       "canada_only": true,
       "max_pages_per_run": 300,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "woodbridge",
@@ -10178,12 +10167,11 @@
       "url": "https://jobs.woodbridgegroup.com",
       "official_domain": "woodbridgegroup.com",
       "found_on": "https://jobs.woodbridgegroup.com/",
-      "enabled": false,
+      "enabled": true,
       "list": "sitemap",
       "canada_only": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
       "canadian_addresses": true,
       "canadian_addresses_note": "Its job pages don't name the country; the end of a job's address does (province and postal code)."
     },
@@ -10267,11 +10255,10 @@
       "url": "https://careers.smartrecruiters.com/Sia",
       "official_domain": "sia-partners.com",
       "found_on": "https://www.sia-partners.com/en/career/manager-cybersecurity-ai-trust-0",
-      "enabled": false,
+      "enabled": true,
       "board": "Sia",
       "max_pages_per_run": 300,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "bantrel",
@@ -10487,9 +10474,8 @@
       "url": "https://tirecraft.applytojob.com/apply",
       "official_domain": "tirecraft.com",
       "found_on": "https://tirecraft.com/career/",
-      "enabled": false,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "enabled": true,
+      "refresh_hours": 168
     },
     {
       "id": "cibcmellon",
@@ -10663,7 +10649,7 @@
       ],
       "also_official_note": "wurth.ca's careers page leads to wurth.hiringplatform.ca, its own hiring site (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: robots.txt does not allow its list to be read."
     },
     {
       "id": "crombie",
@@ -10672,13 +10658,12 @@
       "url": "https://crombie.hiringplatform.ca/list/careers",
       "official_domain": "crombie.ca",
       "found_on": "https://www.crombie.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "also_official": [
         "crombie.hiringplatform.ca"
       ],
       "also_official_note": "crombie.ca's careers page leads to crombie.hiringplatform.ca, its own hiring site (checked 2026-12-23).",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "tiautomotive",
@@ -10687,13 +10672,12 @@
       "url": "https://tiautomotivecanada.prevueaps.com/jobs/",
       "official_domain": "abctechnologies.com",
       "found_on": "https://tiautomotive.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "also_official": [
         "tiautomotivecanada.prevueaps.com"
       ],
       "also_official_note": "abctechnologies.com's careers page leads to tiautomotivecanada.prevueaps.com, its own hiring site (checked 2026-12-23).",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "technicamining",
@@ -10702,14 +10686,13 @@
       "url": "https://technica-mining.breezy.hr/",
       "official_domain": "technicamining.com",
       "found_on": "https://technicamining.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "job_path": "/p/",
       "also_official": [
         "technica-mining.breezy.hr"
       ],
       "also_official_note": "technicamining.com's careers page leads to technica-mining.breezy.hr, its own hiring site (checked 2026-12-23).",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "cascadeaerospace",
@@ -10718,7 +10701,7 @@
       "url": "https://careers.impgroup.com/Cascade",
       "official_domain": "cascadeaerospace.com",
       "found_on": "https://www.cascadeaerospace.com/join-the-team/",
-      "enabled": false,
+      "enabled": true,
       "list": "sitemap",
       "max_pages_per_run": 300,
       "sitemap_url": "https://careers.impgroup.com/sitemap.xml",
@@ -10726,8 +10709,7 @@
         "careers.impgroup.com"
       ],
       "also_official_note": "cascadeaerospace.com's careers page leads to careers.impgroup.com, the hiring site of its owner IMP Group (checked 2026-12-23).",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "clarkbuilders",
@@ -10738,14 +10720,15 @@
       "found_on": "https://www.clarkbuilders.com/careers",
       "enabled": false,
       "max_pages_per_run": 300,
-      "location_search": "Canada",
-      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
       "also_official": [
         "careers.turnerconstruction.com"
       ],
       "also_official_note": "clarkbuilders.com's careers page leads to careers.turnerconstruction.com, the hiring site of its owner Turner Construction (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
+      "list": "sitemap",
+      "canada_only": true,
+      "canadian_addresses": true
     },
     {
       "id": "smartbiggar",
@@ -10764,7 +10747,8 @@
       ],
       "also_official_note": "smartbiggar.ca's careers page leads to careers.iphlimited.com, the hiring site of its owner IPH (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
+      "canadian_addresses": true
     },
     {
       "id": "ashgrove",
@@ -10775,14 +10759,15 @@
       "found_on": "https://www.ashgrove.com/careers",
       "enabled": false,
       "max_pages_per_run": 300,
-      "location_search": "Canada",
-      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
       "also_official": [
         "jobs.crh.com"
       ],
       "also_official_note": "ashgrove.com's careers page leads to jobs.crh.com, the hiring site of its owner CRH (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada.",
+      "list": "sitemap",
+      "canada_only": true,
+      "canadian_addresses": true
     },
     {
       "id": "latecoere",
@@ -10795,12 +10780,11 @@
         "careers.latecoere.aero"
       ],
       "also_official_note": "avcorp.com now leads to www.latecoere.aero, whose jobs page leads to careers.latecoere.aero: Avcorp belongs to Latecoere (checked 2026-12-23).",
-      "enabled": false,
+      "enabled": true,
       "max_pages_per_run": 300,
       "location_search": "Canada",
       "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "ssab",
@@ -10813,7 +10797,7 @@
         "iaacwm.fa.ocs.oraclecloud.eu"
       ],
       "also_official_note": "ssab.com's careers page leads to iaacwm.fa.ocs.oraclecloud.eu, its own hiring site at Oracle (checked 2026-12-23).",
-      "enabled": false,
+      "enabled": true,
       "host": "iaacwm.fa.ocs.oraclecloud.eu",
       "site_number": "SSAB",
       "site_name": "SSAB",
@@ -10821,8 +10805,46 @@
       "country_note": "Canada only: it lists jobs in several countries.",
       "max_jobs": 8000,
       "max_pages_per_run": 150,
+      "refresh_hours": 168
+    },
+    {
+      "id": "eqbank",
+      "company": "EQ Bank",
+      "adapter": "job_board_api",
+      "platform": "lever",
+      "board": "eqbank",
+      "url": "https://jobs.lever.co/eqbank",
+      "official_domain": "eqbank.ca",
+      "found_on": "https://www.eqbank.ca/company/careers",
+      "enabled": false,
+      "canada_only": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "stingray",
+      "company": "Stingray",
+      "adapter": "own_pages",
+      "url": "https://jobs.stingray.com/",
+      "job_path": "^/job/[a-z0-9_-]+/?$",
+      "row_selector": ".wrap_job_item",
+      "row_location": ".job_loc",
+      "official_domain": "stingray.com",
+      "found_on": "https://jobs.stingray.com/",
+      "enabled": false,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "usg",
+      "company": "CGC (USG)",
+      "adapter": "teamtailor",
+      "url": "https://careers.usg.com/jobs",
+      "official_domain": "usg.com",
+      "found_on": "https://www.usg.com/content/usgcom/en/about-usg/careers.html",
+      "enabled": false,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
     },
     {
       "id": "nike",

@@ -1,0 +1,440 @@
+{
+ "note": "Chat 4's seventh list, part b of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Groupe BMR",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bmr.ca",
+   "start": [
+    "https://www.bmr.ca/en/careers",
+    "https://www.bmr.ca/fr/carrieres"
+   ]
+  },
+  {
+   "name": "Article",
+   "kind": "private",
+   "province": "CA",
+   "domain": "article.com",
+   "start": [
+    "https://www.article.com/careers",
+    "https://jobs.lever.co/article"
+   ]
+  },
+  {
+   "name": "Renaud-Bray",
+   "kind": "private",
+   "province": "CA",
+   "domain": "renaud-bray.com",
+   "start": [
+    "https://www.renaud-bray.com/carrieres.aspx",
+    "https://www.renaud-bray.com/Emplois.aspx"
+   ]
+  },
+  {
+   "name": "Canada Computers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadacomputers.com",
+   "start": [
+    "https://www.canadacomputers.com/en/content/careers",
+    "https://www.canadacomputers.com/careers"
+   ]
+  },
+  {
+   "name": "Northern Reflections",
+   "kind": "private",
+   "province": "CA",
+   "domain": "northernreflections.com",
+   "start": [
+    "https://www.northernreflections.com/careers",
+    "https://www.northernreflections.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Warehouse One",
+   "kind": "private",
+   "province": "CA",
+   "domain": "warehouseone.com",
+   "start": [
+    "https://www.warehouseone.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Moores Clothing",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mooresclothing.com",
+   "start": [
+    "https://www.mooresclothing.ca/careers",
+    "https://jobs.tailoredbrands.com/"
+   ]
+  },
+  {
+   "name": "Michael Hill Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "michaelhill.ca",
+   "start": [
+    "https://www.michaelhill.ca/careers",
+    "https://careers.michaelhill.com/"
+   ]
+  },
+  {
+   "name": "Signet Jewelers (Peoples)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "peoplesjewellers.com",
+   "start": [
+    "https://www.signetjewelers.com/careers",
+    "https://careers.signetjewelers.com/"
+   ]
+  },
+  {
+   "name": "Oak + Fort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oakandfort.ca",
+   "start": [
+    "https://oakandfort.ca/pages/careers"
+   ]
+  },
+  {
+   "name": "Ren's Pets",
+   "kind": "private",
+   "province": "CA",
+   "domain": "renspets.com",
+   "start": [
+    "https://www.renspets.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Global Pet Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "globalpetfoods.com",
+   "start": [
+    "https://www.globalpetfoods.com/careers/"
+   ]
+  },
+  {
+   "name": "Denny's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dennys.ca",
+   "start": [
+    "https://www.dennys.ca/careers"
+   ]
+  },
+  {
+   "name": "Triple O's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tripleos.com",
+   "start": [
+    "https://www.tripleos.com/careers"
+   ]
+  },
+  {
+   "name": "Blenz Coffee",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blenz.com",
+   "start": [
+    "https://blenz.com/careers"
+   ]
+  },
+  {
+   "name": "SIR Corp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sircorp.com",
+   "start": [
+    "https://www.sircorp.com/careers"
+   ]
+  },
+  {
+   "name": "Oliver & Bonacini",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oliverbonacini.com",
+   "start": [
+    "https://www.oliverbonacini.com/careers/",
+    "https://www.oliverbonacini.com/work-with-us"
+   ]
+  },
+  {
+   "name": "Pickle Barrel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "picklebarrel.ca",
+   "start": [
+    "https://www.picklebarrel.ca/careers"
+   ]
+  },
+  {
+   "name": "Smoke's Poutinerie",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smokespoutinerie.com",
+   "start": [
+    "https://smokespoutinerie.com/careers"
+   ]
+  },
+  {
+   "name": "BeaverTails",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beavertails.com",
+   "start": [
+    "https://beavertails.com/careers"
+   ]
+  },
+  {
+   "name": "Turtle Jack's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "turtlejacks.com",
+   "start": [
+    "https://turtlejacks.com/careers"
+   ]
+  },
+  {
+   "name": "State & Main",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stateandmain.ca",
+   "start": [
+    "https://www.stateandmain.ca/careers"
+   ]
+  },
+  {
+   "name": "Browns Socialhouse",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brownssocialhouse.com",
+   "start": [
+    "https://brownssocialhouse.com/careers"
+   ]
+  },
+  {
+   "name": "Rosewood Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rosewoodhotels.com",
+   "start": [
+    "https://www.rosewoodhotels.com/en/careers"
+   ]
+  },
+  {
+   "name": "Shangri-La Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shangri-la.com",
+   "start": [
+    "https://www.shangri-la.com/careers"
+   ]
+  },
+  {
+   "name": "Choice Hotels Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "choicehotels.ca",
+   "start": [
+    "https://www.choicehotels.ca/careers"
+   ]
+  },
+  {
+   "name": "Crescent Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crescenthotels.com",
+   "start": [
+    "https://www.crescenthotels.com/careers"
+   ]
+  },
+  {
+   "name": "Grouse Mountain",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grousemountain.com",
+   "start": [
+    "https://www.grousemountain.com/careers",
+    "https://www.grousemountain.com/jobs"
+   ]
+  },
+  {
+   "name": "Cypress Mountain",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cypressmountain.com",
+   "start": [
+    "https://www.cypressmountain.com/careers"
+   ]
+  },
+  {
+   "name": "Marmot Basin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skimarmot.com",
+   "start": [
+    "https://www.skimarmot.com/careers"
+   ]
+  },
+  {
+   "name": "Resorts of the Canadian Rockies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skircr.com",
+   "start": [
+    "https://skircr.com/careers"
+   ]
+  },
+  {
+   "name": "Horseshoe Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skylineinvestments.com",
+   "start": [
+    "https://horseshoeresort.com/careers"
+   ]
+  },
+  {
+   "name": "Deerhurst Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "deerhurstresort.com",
+   "start": [
+    "https://deerhurstresort.com/careers/"
+   ]
+  },
+  {
+   "name": "Niagara Casinos (Mohegan)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fallsviewcasinoresort.com",
+   "start": [
+    "https://moheganniagara.com/careers",
+    "https://www.fallsviewcasinoresort.com/careers"
+   ]
+  },
+  {
+   "name": "Casino Rama",
+   "kind": "private",
+   "province": "CA",
+   "domain": "casinorama.com",
+   "start": [
+    "https://www.casinorama.com/careers"
+   ]
+  },
+  {
+   "name": "River Cree Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rivercreeresort.com",
+   "start": [
+    "https://rivercreeresort.com/careers/"
+   ]
+  },
+  {
+   "name": "Parq Vancouver",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parqvancouver.com",
+   "start": [
+    "https://parqvancouver.com/careers/"
+   ]
+  },
+  {
+   "name": "Signature Aviation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "signatureaviation.com",
+   "start": [
+    "https://www.signatureaviation.com/careers/"
+   ]
+  },
+  {
+   "name": "Airport Terminal Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atsstl.com",
+   "start": [
+    "https://www.atsstl.com/careers"
+   ]
+  },
+  {
+   "name": "PAL Airlines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "palairlines.ca",
+   "start": [
+    "https://www.palairlines.ca/careers/",
+    "https://pal-aerospace.com/careers"
+   ]
+  },
+  {
+   "name": "Central Mountain Air",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flycma.com",
+   "start": [
+    "https://www.flycma.com/careers"
+   ]
+  },
+  {
+   "name": "Bearskin Airlines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bearskinairlines.com",
+   "start": [
+    "https://www.bearskinairlines.com/careers"
+   ]
+  },
+  {
+   "name": "Air Inuit",
+   "kind": "private",
+   "province": "CA",
+   "domain": "airinuit.com",
+   "start": [
+    "https://www.airinuit.com/en/careers"
+   ]
+  },
+  {
+   "name": "Air Creebec",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aircreebec.ca",
+   "start": [
+    "https://www.aircreebec.ca/careers"
+   ]
+  },
+  {
+   "name": "Summit Air",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flysummitair.com",
+   "start": [
+    "https://flysummitair.com/careers"
+   ]
+  },
+  {
+   "name": "Ramboll",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ramboll.com",
+   "start": [
+    "https://www.ramboll.com/careers"
+   ]
+  },
+  {
+   "name": "SLR Consulting",
+   "kind": "private",
+   "province": "CA",
+   "domain": "slrconsulting.com",
+   "start": [
+    "https://careers.slrconsulting.com/"
+   ]
+  }
+ ]
+}
