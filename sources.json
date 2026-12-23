@@ -1441,16 +1441,17 @@
       "id": "saskgov",
       "company": "Government of Saskatchewan",
       "adapter": "camh_oracle",
-      "url": "https://careers.saskatchewan.ca/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "url": "https://careers.saskatchewan.ca/en/sites/CX_1/jobs",
       "official_domain": "saskatchewan.ca",
       "found_on": "https://www.saskatchewan.ca/residents/jobs-working-and-training/careers-in-the-saskatchewan-public-service/find-and-apply-for-jobs",
       "enabled": false,
       "default_location": "Regina, SK",
-      "host": "careers.saskatchewan.ca",
+      "host": "fa-evgd-saasfaprod1.fa.ocs.oraclecloud.com",
       "site_number": "CX_1",
       "site_name": "CX_1",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "SK"
     },
     {
       "id": "manitoba",
@@ -25181,7 +25182,7 @@
       "skip_text_note": "\"Internal Competition\" stands before every competition number there, also when the posting is for external applicants. Only a posting that never speaks of external applicants is left out.",
       "official_domain": "frontenaccounty.ca",
       "found_on": "https://www.frontenaccounty.ca/government/careers/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Glenburnie, ON",
       "refresh_hours": 168
     },
@@ -25192,9 +25193,47 @@
       "url": "https://countyofessex.applytojob.com/apply",
       "official_domain": "countyofessex.ca",
       "found_on": "https://www.countyofessex.ca/county-government/careers-and-volunteering/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Essex, ON",
       "refresh_hours": 168
+    },
+    {
+      "id": "bonnyville",
+      "company": "Town of Bonnyville",
+      "adapter": "pdf_list",
+      "url": "https://town.bonnyville.ab.ca/employment-opportunities/",
+      "official_domain": "town.bonnyville.ab.ca",
+      "found_on": "https://town.bonnyville.ab.ca/employment-opportunities/",
+      "enabled": false,
+      "default_location": "Bonnyville, AB",
+      "refresh_hours": 168,
+      "home": "Bonnyville AB"
+    },
+    {
+      "id": "newbrunswick",
+      "company": "Government of New Brunswick",
+      "adapter": "newbrunswick",
+      "url": "https://www.ere.gnb.ca/competition.aspx",
+      "official_domain": "gnb.ca",
+      "found_on": "https://www2.gnb.ca/content/gnb/en/departments/finance/human_resources/content/employment.html",
+      "enabled": false,
+      "default_location": "New Brunswick",
+      "refresh_hours": 168,
+      "home": "NB"
+    },
+    {
+      "id": "magog",
+      "company": "Ville de Magog",
+      "adapter": "schema_jobs",
+      "url": "https://carrieres.ville.magog.qc.ca/fr_CA/annonces",
+      "sitemap_url": "https://carrieres.ville.magog.qc.ca/fr_CA/sitemap.xml",
+      "job_path": "/annonce/",
+      "crawl_delay": 10,
+      "official_domain": "ville.magog.qc.ca",
+      "found_on": "https://www.ville.magog.qc.ca/",
+      "enabled": false,
+      "default_location": "Magog, QC",
+      "home": "Magog QC"
     },
     {
       "id": "muskoka",

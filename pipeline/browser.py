@@ -75,6 +75,11 @@ class Visit:
     def __init__(self, context, error_type):
         self._ctx, self._error = context, error_type
 
+    def watch(self, note):
+        """note("GET https://...") for every page and data address the pages of this visit ask for by themselves: how a list that
+        is filled in by script gets its jobs (scripts/find_sites.py, to build a reader)."""
+        self._ctx.on("request", lambda r: note(f"{r.method} {r.url}") if r.resource_type in ("document", "xhr", "fetch") else None)
+
     def _open(self, url, frame):
         page = self._ctx.new_page()
         page.route("**/*", lambda route: route.abort() if route.request.resource_type in SKIP_TYPES

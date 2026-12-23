@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pipeline.fetch import Fetched, FetchError
 from pipeline.locations import resolve
-from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, newfoundland,
+from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, newbrunswick, newfoundland,
                               prevueaps, schema_jobs, scout_talent, sf_rmk)
 
 FIX = Path(__file__).parent / "fixtures"
@@ -127,6 +127,33 @@ class PublicEmployers(unittest.TestCase):
             self.assertNotIn(menu, text)
         with self.assertRaises(newfoundland.ParseError):
             newfoundland.parse_job_page('<body class="competition-details"><main>This competition has closed.</main></body>')
+
+    def test_new_brunswick(self):
+        """One table with every open competition; a posting has no address of its own, so only the list is read."""
+        url = "https://www.ere.gnb.ca/competition.aspx"
+        page = (FIX / "newbrunswick_list.html").read_text(encoding="utf-8")
+        rows = newbrunswick.parse_list(page, url)
+        self.assertEqual([(r["url"].partition("#")[2], r["job_id"], r["title"], r["location"], r["closing_date"]) for r in rows], [
+            ("18163", "18163", "Administrative Officer", "Fredericton, NB", "2027-01-06"),
+            ("r76-2026-27-39", "R76-2026-27-39", "Administrative Support", "St. Stephen, NB", "2026-12-29"),
+            ("r76-2025-26-12", "R76-2025-26-12", "Casual Opportunities", "New Brunswick", None),
+            ("18182", "18182", "Financial Accountant", "Fredericton, NB", "2027-01-04"),
+            ("15000", "15000", "Highway Supervisor I-II", "Robinsonville, NB", None),
+            ("r78-2026-0253", "R78-2026-0253", "Legal Assistant - ASL 4", "Bathurst, Campbellton & Edmundston, NB", None),
+            ("16007", "16007", "Mechanic (AST or T&T)", "Fredericton, NB", None),
+            ("on-call-employee-asl-2", None, "On-Call Employee (ASL 2)", "New Brunswick", "2027-03-31")])
+        self.assertEqual({r["posting_url"] for r in rows}, {url})
+        with self.assertRaises(newbrunswick.ParseError):
+            newbrunswick.parse_list(page.replace("Closing Date", "Date"), url)
+        asked = []
+
+        def fetch(address, **kw):
+            asked.append(address)
+            return Fetched(address, address, 200, "text/html", page.encode(), "sha", NOW)
+        with tempfile.TemporaryDirectory() as tmp:
+            source = {"id": "newbrunswick", "company": "Government of New Brunswick", "url": url}
+            result = newbrunswick.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual((result.status, len(result.postings), asked), ("ok", 8, [url]))
 
     def test_prevueaps(self):
         base, body = "https://northcowichan.prevueaps.ca/jobs/", (FIX / "prevueaps_list.json").read_bytes()

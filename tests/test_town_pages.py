@@ -4,8 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pipeline.extract import extract_fields
 from pipeline.fetch import Fetched, FetchError
-from pipeline.sources import civicplus, listed_jobs, one_page, own_pages, smartrecruiters, ukg_jobs
+from pipeline.sources import civicplus, listed_jobs, one_page, own_pages, pdf_list, smartrecruiters, ukg_jobs
 
 NOW = "2026-12-22T12:00:00+00:00"
 HOME = "https://www.town.ca/careers/"
@@ -111,6 +112,30 @@ class PdfPostings(unittest.TestCase):
         rows = one_page.parse_page(page, HOME, source)
         self.assertEqual([(r["title"], r["url"]) for r in rows],
                          [("Crossing Guard", HOME + "#crossing-guard"), ("Labourer", HOME + "#labourer")])
+
+    def test_postings_for_the_towns_own_staff_only(self):
+        """Frontenac writes "Internal Competition: <number>" in every posting: only the ones that never speak of outside applicants go."""
+        source = next(s for s in json.loads(Path("sources.json").read_text(encoding="utf-8"))["sources"] if s["id"] == "frontenaccounty")
+        block = ('<div class="accordion-item"><h3 class="accordion-item__toggle">{} – {}</h3><p>{}</p><p>Position/Status: Casual '
+                 'Internal Competition: {}</p><p>' + "Prepares and serves meals to the residents. " * 8 + "</p></div>")
+        page = ('<div class="sb-jobs-api">' + block.format("FMTDAD", "Dietary Aide", "Questions for\nexternal applicants.", "FMT-26-139")
+                + block.format("HMSOPS", "Ferry Operator", "Existing vacancy.", "MS-26-004") + "</div>")
+        rows = one_page.parse_page(page, HOME, source)
+        self.assertEqual([(r["title"], r["job_id"], r["employment_status"]) for r in rows], [("Dietary Aide", "FMT-26-139", "Casual")])
+
+    def test_the_number_of_an_internal_competition(self):
+        found = extract_fields("Status: Permanent Full-time Internal Competition: MS-26-004 Hourly Rate: $29.10 per hour")[0]
+        self.assertEqual((found["employment_status"], found["source_job_id"]), ("Permanent Full-time", "MS-26-004"))
+
+    def test_download_buttons(self):
+        """Town of Bonnyville, WordPress Download Manager: the button's address holds a number that is new at every visit."""
+        card = ('<div class="card"><h3 class="package-title"><a href="/download/{0}/">{1}</a></h3><div>1 file(s) 91.06 KB</div>'
+                '<a class="wpdm-download-link" data-downloadurl="https://www.town.ca/download/{0}/?wpdmdl={2}&amp;refresh=6b25{3}" href="#">Download</a></div>')
+        page = card.format("hr-manager", "Human Resources Director", 292215, "a") + card.format("lifeguard-2", "Lifeguard", 292034, "b")
+        for visit in (page, page.replace("refresh=6b25", "refresh=77")):
+            self.assertEqual([(r["title"], r["url"]) for r in pdf_list.parse_listing(visit, HOME, {})],
+                             [("Human Resources Director", "https://www.town.ca/download/hr-manager/?wpdmdl=292215"),
+                              ("Lifeguard", "https://www.town.ca/download/lifeguard-2/?wpdmdl=292034")])
 
     def test_jobs_on_ukg_that_the_employers_own_page_links_to(self):
         """Muskoka: its own page has the links; UKG's job page holds the posting as data."""

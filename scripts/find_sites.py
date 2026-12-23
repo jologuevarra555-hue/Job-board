@@ -31,7 +31,7 @@ from urllib.parse import quote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline.fetch import FetchError, crawl_delay, fetch, robots_allows  # noqa: E402
+from pipeline.fetch import Fetched, FetchError, crawl_delay, fetch, robots_allows  # noqa: E402
 
 MAX_REQUESTS = 8
 URL = r"""[^\s"'<>\\)]*"""
@@ -386,11 +386,24 @@ def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:
     return out[:most]
 
 
+def opened_in_browser(url: str):
+    from pipeline import browser
+    asked = []
+    with browser.visit() as v:
+        v.watch(asked.append)
+        body = v.html(url).encode("utf-8")
+    for address in dict.fromkeys(asked):
+        print(f"DUMP-ASKED {address[:500]}", file=sys.stderr)
+    return Fetched(url, url, 200, "text/html", body, "", "")
+
+
 def dump_pages(listfile: Path):
     """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
     written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. "<address> => <pattern>" also reads the
     first two links on that page (same site) whose address matches the pattern: a job list and two of its jobs in one run.
     "POST <address> <a=1&b=2>" sends the form a page's own search sends; {nonce} in it is the one on the last page read.
+    "BROWSER <address>" opens the page in a real browser (pipeline/browser.py), for a list that is filled in by script: the page as it
+    stands then, and a DUMP-ASKED line for each address it asked for its data. Nothing is typed or pressed.
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     import base64
     import gzip
@@ -399,12 +412,14 @@ def dump_pages(listfile: Path):
     while queue:
         line, form = queue.pop(0), None
         url, _, pattern = (x.strip() for x in line.partition(" => "))
+        in_browser = url.startswith("BROWSER ")
+        url = url.removeprefix("BROWSER ").strip()
         if line.startswith("POST "):
             _, address, form = line.split(None, 2)
             url, pattern = f"{address}#{form}", ""
-        if url in done:
+        if (url, in_browser) in done:
             continue
-        done.add(url)
+        done.add((url, in_browser))
         host = urlsplit(url).hostname
         if host in seen_hosts:
             time.sleep(max(5, crawl_delay(url)))      # several pages of one site: at the pace its robots.txt asks for
@@ -416,6 +431,8 @@ def dump_pages(listfile: Path):
             if form:
                 from pipeline.sources.sobeys_jobs import post_form
                 page = post_form(url.split("#")[0], form.replace("{nonce}", nonce))
+            elif in_browser:
+                page = opened_in_browser(url)
             else:
                 page = fetch(url, timeout=30, retries=1)
         except FetchError as e:

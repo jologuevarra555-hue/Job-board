@@ -8,7 +8,7 @@ from datetime import date
 
 # Labels we use. Anything else written as "ALL CAPS:" is still recognised as a label, but only as a
 # boundary, so an unknown label (DURATION, SHIFT, ...) can never leak into the field before it.
-KNOWN_NAMES = (r"COMP(?:ETITION)?\.?\s*END\s*DATE|CLOSING\s*DATE|COMPETITION|TITLE|CLASSIFICATION|DEPARTMENT|"
+KNOWN_NAMES = (r"COMP(?:ETITION)?\.?\s*END\s*DATE|CLOSING\s*DATE|(?:(?:INTERNAL|EXTERNAL)\s+)?COMPETITION|TITLE|CLASSIFICATION|DEPARTMENT|"
                r"DIVISION|SECTION|STATUS|HOURS\s+OF\s+WORK|SALARY|LOCATION|DURATION")
 # A label may follow a letter only when it starts with a capital ("...AnalystCOMPETITION:"), which is how
 # some extractors run lines together. "Relocation:" or "Subtitle:" therefore do not count as labels.
@@ -25,6 +25,7 @@ def _collapse(s: str) -> str:
 
 def norm_key(raw: str) -> str:
     k = re.sub(r"[\s.]+", " ", raw.upper()).strip(" :")
+    k = re.sub(r"^(?:INTERNAL|EXTERNAL) (?=COMPETITION$)", "", k)      # Frontenac: "Internal Competition: FMT-26-139"
     return "COMP END DATE" if re.fullmatch(r"COMP(?:ETITION)? END DATE", k) else k
 
 

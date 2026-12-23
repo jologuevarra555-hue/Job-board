@@ -1,4 +1,8 @@
 """Private employers read by the readers that exist already: what each entry in sources.json relies on (chat 4)."""
+import base64
+import contextlib
+import gzip
+import io
 import json
 import tempfile
 import unittest
@@ -6,6 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from pipeline import browser
 from pipeline.sources import own_pages, schema_jobs, sobeys_jobs
 from scripts import find_sites
 
@@ -220,6 +225,26 @@ class SamplesOfAForm(unittest.TestCase):
             f.write_text("https://jobs.example.ca/\nPOST https://jobs.example.ca/ajax action=List&nonce={nonce}&current=1\n")
             find_sites.dump_pages(f)
         self.assertEqual(sent, [("https://jobs.example.ca/ajax", "action=List&nonce=abc123&current=1")])
+
+    def test_a_page_in_a_real_browser(self):
+        """"BROWSER <address>": the page as its scripts leave it, and the addresses it asked for its data; robots.txt decides first."""
+        class Visit:
+            def watch(self, note):
+                self.note = note
+
+            def html(self, url):
+                self.note("GET https://jobs.example.ca/api/jobs")
+                return "<li>Planner</li>"
+        said = io.StringIO()
+        with tempfile.TemporaryDirectory() as d, patch.object(find_sites, "robots_allows", lambda u: "secret" not in u), \
+                patch.object(browser, "visit", lambda: contextlib.nullcontext(Visit())), contextlib.redirect_stderr(said):
+            f = Path(d) / "list.txt"
+            f.write_text("BROWSER https://jobs.example.ca/#/\nBROWSER https://secret.example.ca/\n")
+            find_sites.dump_pages(f)
+        lines = said.getvalue().splitlines()
+        self.assertEqual(lines[:2], ["DUMP-ASKED GET https://jobs.example.ca/api/jobs", "DUMP-BEGIN https://jobs.example.ca/#/ https://jobs.example.ca/#/"])
+        self.assertIn(b"Planner", gzip.decompress(base64.b64decode(lines[2].removeprefix("DUMP "))))
+        self.assertEqual(lines[4:], ["DUMP-SKIP https://secret.example.ca/ robots.txt does not allow it"])
 
 
 if __name__ == "__main__":

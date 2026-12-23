@@ -13,6 +13,8 @@ reader for all of them; what differs is said in sources.json:
  * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
    (a pattern) that the start of the document names (YMCA of Central East Ontario).
  * "pages", "skip_titles", "empty_text": as in one_page.py and listed_jobs.py.
+A page made with WordPress Download Manager (Town of Bonnyville) needs no setting: its "Download" buttons carry the document's address
+in "data-downloadurl", and the title stands above the button.
 The text is the document's own. A scan (a picture of text) is reported as unreadable, never guessed at, and so is the old
 Word format (.doc). A document kept on another host (a website builder's file store) is read from there, but visitors are
 sent to the careers page, on the organization's own site. Page and document are only read where robots.txt allows it.
@@ -36,6 +38,7 @@ from .own_pages import _place, _said, _text
 from .vpd_civilian import ExtractError, pdf_to_text
 
 DOCUMENT = r"\.(?:pdf|docx?)$"
+DOWNLOAD = re.compile(r"(?:^|&)wpdmdl=\d+")           # WordPress Download Manager: /download/<name>/?wpdmdl=<number>
 MIN_TEXT = 200                       # shorter than this is a cover page or a scan with a stamp, not a posting
 MAX_TITLE = 150                      # a longer text above a link describes the job, it does not name it
 MAX_UNPACKED = 20_000_000            # a Word file is a zip: never unpack more than this
@@ -141,17 +144,23 @@ def parse_listing(html: str, url: str, source) -> list:
     for x in soup.find_all(["script", "style", "nav", "header", "footer", "noscript"]):
         if not (x.name == "header" and x.find_parent("article")):
             x.decompose()
+    for button in soup.select("a[data-downloadurl]"):         # its "refresh" number is a new one at every visit
+        button["href"] = re.sub(r"[?&]refresh=[^&#]*", "", button["data-downloadurl"])
     parts = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
     path = re.compile(source.get("doc_path") or DOCUMENT, re.I)
     skip = re.compile(source.get("skip_links") or r"(?!)", re.I)
     heads = source.get("title_selector") or "h1, h2, h3, h4, h5, h6"
     rows, order = {}, {}
+
+    def is_document(link):
+        s = urlsplit(link)
+        return bool(path.search(s.path) or DOWNLOAD.search(s.query))
     if source.get("job_selector"):
         for card in soup.select(source["job_selector"]):
             title = next((t for t in map(_text, card.select(heads)) if t and not VAGUE.fullmatch(t)), "")
             for el in card.find_all("a", href=True):
                 link = absolute(base, el["href"].strip()).partition("#")[0]
-                if link.startswith("https://") and path.search(urlsplit(link).path) and not skip.search(unquote(link)):
+                if link.startswith("https://") and is_document(link) and not skip.search(unquote(link)):
                     link = quote(link, safe="%/:?&=~+,;@!$'()*")
                     if link not in rows:                  # a second job that links to the first one's document by mistake
                         rows[link], order[link] = title, ""
@@ -171,7 +180,7 @@ def parse_listing(html: str, url: str, source) -> list:
             if link.startswith("http://") and same_site(link, url):      # an old link to its own, now secure, website
                 link = "https" + link[4:]
             link, words = quote(link, safe="%/:?&=~+,;@!$'()*"), _text(el)       # some file names hold spaces
-            if not link.startswith("https://") or not path.search(urlsplit(link).path) or skip.search(unquote(link)) or skip.search(words):
+            if not link.startswith("https://") or not is_document(link) or skip.search(unquote(link)) or skip.search(words):
                 continue
             title = "" if VAGUE.fullmatch(words) else TAIL.sub("", words).strip(" -–—|:")
             if link in rows:                                  # one job linked twice: by its name and by a button
