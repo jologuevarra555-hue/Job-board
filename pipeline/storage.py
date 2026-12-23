@@ -67,6 +67,14 @@ def without_texts(jobs: list, texts: PostingTexts) -> list:
             {k: v for k, v in j.items() if k != "description"} for j in jobs]
 
 
+def write_jobs(path, doc: dict) -> None:
+    """Writes jobs.json with one job to a line and no indentation, which was a fifth of the file: on 2026-12-23 it had reached
+    104.0 of the 104.8 million bytes GitHub takes. Any JSON reader reads it as before."""
+    head = json.dumps({k: v for k, v in doc.items() if k != "jobs"}, ensure_ascii=False)
+    jobs = ",\n".join(json.dumps(j, ensure_ascii=False, separators=(",", ":")) for j in doc["jobs"])
+    write_bytes_atomic(path, f'{head[:-1]}, "jobs": [\n{jobs}\n]}}\n'.encode("utf-8"))
+
+
 def read_jobs(path, default=None):
     """data/normalized/jobs.json with the posting texts put back."""
     doc = read_json(path, default=None)

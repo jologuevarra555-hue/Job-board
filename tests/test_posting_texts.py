@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.normalize import normalize_all
-from pipeline.storage import read_jobs, read_json, write_json_atomic
+from pipeline.storage import read_jobs, read_json, write_jobs, write_json_atomic
 
 SRC = {"id": "acme", "company": "Acme", "url": "https://acme.ca/jobs", "default_location": "Calgary, AB"}
 
@@ -52,6 +52,19 @@ class PostingTextsStoredOnce(unittest.TestCase):
         self.assertTrue(normalize_all(self.data, [SRC]).wrote)
         self.assertNotIn("Drive the truck", self.list.read_text(encoding="utf-8"))
         self.assertEqual(read_jobs(self.list)["jobs"], before["jobs"])
+
+    def test_the_list_has_one_job_to_a_line_and_takes_no_room_for_looks(self):
+        self.save(posting(1, "Drive the truck."), posting(2, "Conduire à Québec."))
+        normalize_all(self.data, [SRC])
+        text, doc = self.list.read_text(encoding="utf-8"), read_json(self.list)
+        lines = text.splitlines()
+        self.assertEqual([json.loads(line.rstrip(","))["job_key"] for line in lines[1:-1]], [j["job_key"] for j in doc["jobs"]])
+        self.assertEqual(sorted(doc), ["extractor_version", "generated_at", "jobs"])
+        write_json_atomic(self.list, doc)                                         # as it was written until 2026-12-23
+        self.assertLess(len(text), len(self.list.read_text(encoding="utf-8")) * .85)
+        for jobs in ([], doc["jobs"]):
+            write_jobs(self.list, {**doc, "jobs": jobs})
+            self.assertEqual(read_json(self.list), {**doc, "jobs": jobs})
 
     def test_a_text_the_employers_file_does_not_have_stays_in_the_list(self):
         self.save(posting(1, "Drive the truck."))

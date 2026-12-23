@@ -24,7 +24,7 @@ from .abroad import abroad, places_here
 from .extract import check_fields, extract_fields
 from .fetch import utcnow
 from .left_out import left_out
-from .storage import PostingTexts, read_json, with_texts, without_texts, write_json_atomic
+from .storage import PostingTexts, read_json, with_texts, without_texts, write_jobs, write_json_atomic
 from .validate import validate_job
 
 EXTRACTOR_VERSION = 2
@@ -213,7 +213,7 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
     result.total = len(final)
     slim = without_texts(final, texts)
     if slim != saved:
-        write_json_atomic(out_file, {"generated_at": now(), "extractor_version": EXTRACTOR_VERSION, "jobs": slim})
+        write_jobs(out_file, {"generated_at": now(), "extractor_version": EXTRACTOR_VERSION, "jobs": slim})
         result.wrote = True
     rej_file = root / "normalized" / "rejected.json"
     old_rej = read_json(rej_file, default=None)
