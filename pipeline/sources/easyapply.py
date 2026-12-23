@@ -5,6 +5,8 @@ other non-profits. Written from their real pages of 2026-12-22 (tests/fixtures/e
    Job"), with the town and the hours as tags. A longer list goes on at /2, /3, ... (the "Next" link of ul.pagination);
  * "own_list": true in sources.json: "url" is the employer's own careers page, which links straight to each job on easyapply.co
    (YWCA Prince Albert); the title is then the job page's own.
+ * "more_urls" in sources.json: more lists of the same employer, one per home (Jarlette Health Services). A list without
+   jobs is fine as long as another has some; a list that cannot be read marks nothing closed;
  * one job: https://easyapply.co/job/<name-of-the-job>, which forwards to /a/<id>: plain HTML with a schema.org JobPosting
    (title, description, posted date, town, pay). Its validThrough is always 30 days after the day the page is opened: the
    system's own default, not the employer's deadline, so it is not used. A deadline is taken from the text only.
@@ -71,7 +73,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                  delay=1.0):
     from ..run import RunResult      # imported here to avoid a circular import
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
-    rows, sha, url, asked, complete = {}, None, source["url"], set(), True
+    rows, sha, asked, complete, failed = {}, None, set(), True, None
+    lists = [source["url"], *source.get("more_urls", [])]
+    url = lists.pop(0)
     while url and url not in asked:
         if len(asked) == MAX_PAGES:
             complete = False
@@ -82,15 +86,18 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             html = got.body.decode("utf-8", errors="replace")
             page, url = (parse_own_list(html), None) if source.get("own_list") else parse_list(html, got.final_url or url)
         except (FetchError, ParseError) as e:
-            if not rows:
-                kind = "parse_failed" if isinstance(e, ParseError) else \
-                    "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
-                return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
-            complete = False                 # a later page failed: keep what was read, mark nothing closed
-            break
-        sha = sha or got.sha256
+            complete, failed = False, failed or e        # a later page failed: keep what was read, mark nothing closed
+            page, url = [], None
+        else:
+            sha = sha or got.sha256
         for r in page:
             rows.setdefault(r["url"], r)
+        if not url and lists:
+            url = lists.pop(0)
+    if failed and not rows:
+        kind = "parse_failed" if isinstance(failed, ParseError) else \
+            "blocked_by_robots" if "robots.txt" in str(failed) else "fetch_failed"
+        return RunResult(kind, f"{failed}. Saved postings were kept unchanged.")
     if not rows:
         return RunResult("no_postings_found", "The job list shows no jobs. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")

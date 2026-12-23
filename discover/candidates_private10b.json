@@ -1,0 +1,509 @@
+{
+ "note": "The Private chat's tenth list, part b of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Shift4",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shift4.com",
+   "start": [
+    "https://www.shift4.com/careers"
+   ]
+  },
+  {
+   "name": "PocketHealth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pocket.health",
+   "start": [
+    "https://www.pockethealth.com/careers"
+   ]
+  },
+  {
+   "name": "Think Research",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thinkresearch.com",
+   "start": [
+    "https://www.thinkresearch.com/careers/"
+   ]
+  },
+  {
+   "name": "Closing the Gap Healthcare",
+   "kind": "private",
+   "province": "CA",
+   "domain": "closingthegap.ca",
+   "start": [
+    "https://www.closingthegap.ca/careers/"
+   ]
+  },
+  {
+   "name": "V!VA Retirement Communities",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vivalife.ca",
+   "start": [
+    "https://www.vivalife.ca/careers"
+   ]
+  },
+  {
+   "name": "Retirement Concepts",
+   "kind": "private",
+   "province": "CA",
+   "domain": "retirementconcepts.com",
+   "start": [
+    "https://www.retirementconcepts.com/careers/"
+   ]
+  },
+  {
+   "name": "Sunrise Senior Living",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunriseseniorliving.com",
+   "start": [
+    "https://careers.sunriseseniorliving.com/"
+   ]
+  },
+  {
+   "name": "OMNI Quality Living",
+   "kind": "private",
+   "province": "CA",
+   "domain": "omniqualityliving.ca",
+   "start": [
+    "https://omniqualityliving.ca/careers/"
+   ]
+  },
+  {
+   "name": "primacare Living Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "primacareliving.com",
+   "start": [
+    "https://www.primacareliving.com/careers/"
+   ]
+  },
+  {
+   "name": "UniversalCare Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "universalcare.ca",
+   "start": [
+    "https://universalcare.ca/careers/"
+   ]
+  },
+  {
+   "name": "Responsive Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "responsivegroup.ca",
+   "start": [
+    "https://responsivegroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "Steeves & Rozema",
+   "kind": "private",
+   "province": "CA",
+   "domain": "srgroup.ca",
+   "start": [
+    "https://www.srgroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "GEM Health Care Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gemhealthcare.com",
+   "start": [
+    "https://www.gemhealthcare.com/careers/"
+   ]
+  },
+  {
+   "name": "Loch Lomond Villa",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lochlomondvilla.com",
+   "start": [
+    "https://www.lochlomondvilla.com/careers"
+   ]
+  },
+  {
+   "name": "Greystar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greystar.com",
+   "start": [
+    "https://www.greystar.com/careers"
+   ]
+  },
+  {
+   "name": "Empire Communities",
+   "kind": "private",
+   "province": "CA",
+   "domain": "empirecommunities.com",
+   "start": [
+    "https://empirecommunities.com/careers/"
+   ]
+  },
+  {
+   "name": "Drewlo Holdings",
+   "kind": "private",
+   "province": "CA",
+   "domain": "drewloholdings.com",
+   "start": [
+    "https://www.drewloholdings.com/careers"
+   ]
+  },
+  {
+   "name": "Southwest Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "southwest.ca",
+   "start": [
+    "https://www.southwest.ca/careers/"
+   ]
+  },
+  {
+   "name": "Primaris REIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "primarisreit.com",
+   "start": [
+    "https://www.primarisreit.com/careers"
+   ]
+  },
+  {
+   "name": "GWL Realty Advisors",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gwlrealtyadvisors.com",
+   "start": [
+    "https://gwlrealtyadvisors.com/careers/"
+   ]
+  },
+  {
+   "name": "BGO (BentallGreenOak)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bgo.com",
+   "start": [
+    "https://www.bgo.com/careers/"
+   ]
+  },
+  {
+   "name": "Epic Investment Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "epicinvestmentservices.com",
+   "start": [
+    "https://www.epicinvestmentservices.com/careers"
+   ]
+  },
+  {
+   "name": "Turner & Townsend",
+   "kind": "private",
+   "province": "CA",
+   "domain": "turnerandtownsend.com",
+   "start": [
+    "https://www.turnerandtownsend.com/careers/"
+   ]
+  },
+  {
+   "name": "Eurovia Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eurovia.ca",
+   "start": [
+    "https://www.eurovia.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Flynn Group of Companies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flynncompanies.com",
+   "start": [
+    "https://flynncompanies.com/careers/"
+   ]
+  },
+  {
+   "name": "Plan Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "plangroup.ca",
+   "start": [
+    "https://www.plangroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "Guild Electric",
+   "kind": "private",
+   "province": "CA",
+   "domain": "guildelectric.com",
+   "start": [
+    "https://www.guildelectric.com/careers"
+   ]
+  },
+  {
+   "name": "Ainsworth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ainsworth.com",
+   "start": [
+    "https://www.ainsworth.com/careers"
+   ]
+  },
+  {
+   "name": "Daikin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "daikincomfort.com",
+   "start": [
+    "https://www.daikincomfort.com/careers"
+   ]
+  },
+  {
+   "name": "Just Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "justenergy.com",
+   "start": [
+    "https://justenergy.com/careers/"
+   ]
+  },
+  {
+   "name": "Fujitec Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fujitecamerica.com",
+   "start": [
+    "https://www.fujitecamerica.com/careers"
+   ]
+  },
+  {
+   "name": "Securiguard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "securiguard.com",
+   "start": [
+    "https://www.securiguard.com/careers/"
+   ]
+  },
+  {
+   "name": "Impark",
+   "kind": "private",
+   "province": "CA",
+   "domain": "impark.com",
+   "start": [
+    "https://www.impark.com/careers/"
+   ]
+  },
+  {
+   "name": "Indigo Park Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parkindigo.ca",
+   "start": [
+    "https://ca.parkindigo.com/en/careers"
+   ]
+  },
+  {
+   "name": "Precise ParkLink",
+   "kind": "private",
+   "province": "CA",
+   "domain": "precisebi.com",
+   "start": [
+    "https://www.precisebi.com/careers"
+   ]
+  },
+  {
+   "name": "Rates.ca",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rates.ca",
+   "start": [
+    "https://rates.ca/careers"
+   ]
+  },
+  {
+   "name": "People Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "peoplecorporation.com",
+   "start": [
+    "https://www.peoplecorporation.com/en/careers"
+   ]
+  },
+  {
+   "name": "BlueShore Financial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blueshorefinancial.com",
+   "start": [
+    "https://www.blueshorefinancial.com/careers"
+   ]
+  },
+  {
+   "name": "Interior Savings",
+   "kind": "private",
+   "province": "CA",
+   "domain": "interiorsavings.com",
+   "start": [
+    "https://www.interiorsavings.com/careers"
+   ]
+  },
+  {
+   "name": "Kawartha Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kawarthacu.com",
+   "start": [
+    "https://www.kawarthacu.com/careers"
+   ]
+  },
+  {
+   "name": "NuVista Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nvaenergy.com",
+   "start": [
+    "https://nvaenergy.com/careers/"
+   ]
+  },
+  {
+   "name": "Total Energy Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "totalenergy.ca",
+   "start": [
+    "https://totalenergy.ca/careers/"
+   ]
+  },
+  {
+   "name": "Source Energy Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sourceenergyservices.com",
+   "start": [
+    "https://sourceenergyservices.com/careers/"
+   ]
+  },
+  {
+   "name": "Heartland Generation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "heartlandgeneration.com",
+   "start": [
+    "https://www.heartlandgeneration.com/careers/"
+   ]
+  },
+  {
+   "name": "EDF Power Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edf-re.com",
+   "start": [
+    "https://www.edf-re.com/careers/"
+   ]
+  },
+  {
+   "name": "Potentia Renewables",
+   "kind": "private",
+   "province": "CA",
+   "domain": "potentiarenewables.com",
+   "start": [
+    "https://www.potentiarenewables.com/careers/"
+   ]
+  },
+  {
+   "name": "Exchange Income Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "exchangeincomecorp.ca",
+   "start": [
+    "https://www.exchangeincomecorp.ca/careers"
+   ]
+  },
+  {
+   "name": "Wasaya Airways",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wasaya.com",
+   "start": [
+    "https://www.wasaya.com/careers"
+   ]
+  },
+  {
+   "name": "Air North",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flyairnorth.com",
+   "start": [
+    "https://www.flyairnorth.com/careers"
+   ]
+  },
+  {
+   "name": "Neptune Terminals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "neptuneterminals.com",
+   "start": [
+    "https://www.neptuneterminals.com/careers/"
+   ]
+  },
+  {
+   "name": "Cando Rail & Terminals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "candorail.com",
+   "start": [
+    "https://www.candorail.com/careers/"
+   ]
+  },
+  {
+   "name": "SLH Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "slh.ca",
+   "start": [
+    "https://www.slh.ca/careers/"
+   ]
+  },
+  {
+   "name": "Arnold Bros. Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arnoldbros.com",
+   "start": [
+    "https://www.arnoldbros.com/careers/"
+   ]
+  },
+  {
+   "name": "TransX",
+   "kind": "private",
+   "province": "CA",
+   "domain": "transx.com",
+   "start": [
+    "https://transx.com/careers/"
+   ]
+  },
+  {
+   "name": "Groupe Guilbault",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupeguilbault.com",
+   "start": [
+    "https://www.groupeguilbault.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Gardewine",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gardewine.com",
+   "start": [
+    "https://www.gardewine.com/careers/"
+   ]
+  }
+ ]
+}

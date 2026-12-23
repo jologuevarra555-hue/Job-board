@@ -1,0 +1,509 @@
+{
+ "note": "The Private chat's tenth list, part a of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Reliance Home Comfort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "reliancehomecomfort.com",
+   "start": [
+    "https://reliancehomecomfort.com/careers/"
+   ]
+  },
+  {
+   "name": "Enercare",
+   "kind": "private",
+   "province": "CA",
+   "domain": "enercare.ca",
+   "start": [
+    "https://www.enercare.ca/careers"
+   ]
+  },
+  {
+   "name": "Direct Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "directenergy.ca",
+   "start": [
+    "https://www.directenergy.ca/careers"
+   ]
+  },
+  {
+   "name": "Teppermans",
+   "kind": "private",
+   "province": "CA",
+   "domain": "teppermans.com",
+   "start": [
+    "https://www.teppermans.com/careers"
+   ]
+  },
+  {
+   "name": "Dufresne Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dufresne.ca",
+   "start": [
+    "https://www.dufresnegroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Mobilia",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mobilia.ca",
+   "start": [
+    "https://www.mobilia.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Germain Larivière",
+   "kind": "private",
+   "province": "CA",
+   "domain": "germainlariviere.com",
+   "start": [
+    "https://www.germainlariviere.com/carrieres"
+   ]
+  },
+  {
+   "name": "QE Home",
+   "kind": "private",
+   "province": "CA",
+   "domain": "qehomelinens.com",
+   "start": [
+    "https://www.qehomelinens.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Carter's OshKosh",
+   "kind": "private",
+   "province": "CA",
+   "domain": "carters.com",
+   "start": [
+    "https://careers.carters.com/"
+   ]
+  },
+  {
+   "name": "The Children's Place",
+   "kind": "private",
+   "province": "CA",
+   "domain": "childrensplace.com",
+   "start": [
+    "https://corporate.childrensplace.com/careers"
+   ]
+  },
+  {
+   "name": "Bluenotes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bluenotesjeans.com",
+   "start": [
+    "https://bluenotesjeans.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Showcase",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shopatshowcase.com",
+   "start": [
+    "https://shopatshowcase.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Miniso Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "miniso.ca",
+   "start": [
+    "https://www.miniso.ca/pages/careers"
+   ]
+  },
+  {
+   "name": "Popeyes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "popeyes.ca",
+   "start": [
+    "https://careers.popeyes.com/"
+   ]
+  },
+  {
+   "name": "Pattison Food Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pattisonfoodgroup.com",
+   "start": [
+    "https://www.pattisonfoodgroup.com/careers"
+   ]
+  },
+  {
+   "name": "CEVA Logistics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cevalogistics.com",
+   "start": [
+    "https://www.cevalogistics.com/en/careers"
+   ]
+  },
+  {
+   "name": "XPO",
+   "kind": "private",
+   "province": "CA",
+   "domain": "xpo.com",
+   "start": [
+    "https://jobs.xpo.com/"
+   ]
+  },
+  {
+   "name": "Conduent",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conduent.com",
+   "start": [
+    "https://careers.conduent.com/"
+   ]
+  },
+  {
+   "name": "Unisys",
+   "kind": "private",
+   "province": "CA",
+   "domain": "unisys.com",
+   "start": [
+    "https://www.unisys.com/careers/"
+   ]
+  },
+  {
+   "name": "SHI Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shi.com",
+   "start": [
+    "https://www.shi.com/careers"
+   ]
+  },
+  {
+   "name": "Canadian Linen and Uniform Service",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadianlinen.com",
+   "start": [
+    "https://www.canadianlinen.com/careers"
+   ]
+  },
+  {
+   "name": "Orkin Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "orkincanada.ca",
+   "start": [
+    "https://www.orkincanada.ca/careers/"
+   ]
+  },
+  {
+   "name": "Weed Man",
+   "kind": "private",
+   "province": "CA",
+   "domain": "weedman.com",
+   "start": [
+    "https://www.weedman.com/careers"
+   ]
+  },
+  {
+   "name": "Wheaton Precious Metals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wheatonpm.com",
+   "start": [
+    "https://www.wheatonpm.com/about/careers/"
+   ]
+  },
+  {
+   "name": "Brookfield Renewable (Evolugen)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "evolugen.com",
+   "start": [
+    "https://www.evolugen.com/careers"
+   ]
+  },
+  {
+   "name": "Dialpad",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dialpad.com",
+   "start": [
+    "https://www.dialpad.com/careers/"
+   ]
+  },
+  {
+   "name": "BenchSci",
+   "kind": "private",
+   "province": "CA",
+   "domain": "benchsci.com",
+   "start": [
+    "https://www.benchsci.com/careers"
+   ]
+  },
+  {
+   "name": "General Fusion",
+   "kind": "private",
+   "province": "CA",
+   "domain": "generalfusion.com",
+   "start": [
+    "https://generalfusion.com/careers/"
+   ]
+  },
+  {
+   "name": "Gastops",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gastops.com",
+   "start": [
+    "https://www.gastops.com/careers/"
+   ]
+  },
+  {
+   "name": "Leavitt Machinery",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leavittmachinery.com",
+   "start": [
+    "https://www.leavittmachinery.com/careers"
+   ]
+  },
+  {
+   "name": "Strongco (Nors)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "strongco.com",
+   "start": [
+    "https://www.strongco.com/careers"
+   ]
+  },
+  {
+   "name": "Cooper Equipment Rentals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cooperequipment.ca",
+   "start": [
+    "https://www.cooperequipment.ca/careers"
+   ]
+  },
+  {
+   "name": "Battlefield Equipment (Toromont)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "battlefieldequipment.ca",
+   "start": [
+    "https://www.battlefieldequipment.ca/careers"
+   ]
+  },
+  {
+   "name": "Taiga Building Products",
+   "kind": "private",
+   "province": "CA",
+   "domain": "taigabuilding.com",
+   "start": [
+    "https://www.taigabuilding.com/careers"
+   ]
+  },
+  {
+   "name": "Doman Building Materials",
+   "kind": "private",
+   "province": "CA",
+   "domain": "domanbm.com",
+   "start": [
+    "https://domanbm.com/careers/"
+   ]
+  },
+  {
+   "name": "Sun Gro Horticulture",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sungro.com",
+   "start": [
+    "https://www.sungro.com/careers/"
+   ]
+  },
+  {
+   "name": "Bothwell Cheese",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bothwellcheese.com",
+   "start": [
+    "https://www.bothwellcheese.com/careers"
+   ]
+  },
+  {
+   "name": "Grain Millers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grainmillers.com",
+   "start": [
+    "https://www.grainmillers.com/careers"
+   ]
+  },
+  {
+   "name": "Oxford Frozen Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oxfordfrozenfoods.com",
+   "start": [
+    "https://www.oxfordfrozenfoods.com/careers/"
+   ]
+  },
+  {
+   "name": "Nortera Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "norterafoods.com",
+   "start": [
+    "https://norterafoods.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Taylor Farms Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "taylorfarms.com",
+   "start": [
+    "https://www.taylorfarms.com/careers/"
+   ]
+  },
+  {
+   "name": "Mucci Farms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "muccifarms.com",
+   "start": [
+    "https://muccifarms.com/careers/"
+   ]
+  },
+  {
+   "name": "Great Lakes Greenhouses",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greatlakesgreenhouses.com",
+   "start": [
+    "https://www.greatlakesgreenhouses.com/careers"
+   ]
+  },
+  {
+   "name": "Siemens Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "siemens-energy.com",
+   "start": [
+    "https://jobs.siemens-energy.com/"
+   ]
+  },
+  {
+   "name": "BWXT Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bwxt.com",
+   "start": [
+    "https://www.bwxt.com/careers"
+   ]
+  },
+  {
+   "name": "Kinectrics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kinectrics.com",
+   "start": [
+    "https://www.kinectrics.com/careers"
+   ]
+  },
+  {
+   "name": "Promation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "promation.com",
+   "start": [
+    "https://www.promation.com/careers"
+   ]
+  },
+  {
+   "name": "Northern Digital (NDI)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ndigital.com",
+   "start": [
+    "https://www.ndigital.com/about/careers/"
+   ]
+  },
+  {
+   "name": "Evertz",
+   "kind": "private",
+   "province": "CA",
+   "domain": "evertz.com",
+   "start": [
+    "https://evertz.com/careers/"
+   ]
+  },
+  {
+   "name": "Haivision",
+   "kind": "private",
+   "province": "CA",
+   "domain": "haivision.com",
+   "start": [
+    "https://www.haivision.com/about/careers/"
+   ]
+  },
+  {
+   "name": "Motorola Solutions Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "motorolasolutions.com",
+   "start": [
+    "https://www.motorolasolutions.com/en_us/about/careers.html"
+   ]
+  },
+  {
+   "name": "Computer Modelling Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cmgl.ca",
+   "start": [
+    "https://www.cmgl.ca/careers/"
+   ]
+  },
+  {
+   "name": "Enverus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "enverus.com",
+   "start": [
+    "https://www.enverus.com/careers/"
+   ]
+  },
+  {
+   "name": "AltaML",
+   "kind": "private",
+   "province": "CA",
+   "domain": "altaml.com",
+   "start": [
+    "https://altaml.com/careers/"
+   ]
+  },
+  {
+   "name": "Sage Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sage.com",
+   "start": [
+    "https://www.sage.com/en-ca/company/careers/"
+   ]
+  },
+  {
+   "name": "Xero",
+   "kind": "private",
+   "province": "CA",
+   "domain": "xero.com",
+   "start": [
+    "https://www.xero.com/careers/"
+   ]
+  }
+ ]
+}

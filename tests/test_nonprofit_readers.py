@@ -77,6 +77,21 @@ class EasyApply(unittest.TestCase):
         self.assertEqual(len(saved), 2)
         self.assertIn("nothing was marked", r.message)
 
+    def test_one_list_for_every_home(self):
+        """Jarlette Health Services has a list per care home; a home without jobs does not hide the others."""
+        homes = [f"https://{n}.easyapply.co/" for n in ("one", "two", "three")]
+        src = {"id": "homes", "company": "Homes", "url": homes[0], "more_urls": homes[1:]}
+        lists = {homes[0]: self.LIST, homes[1]: "<html>easyapply: no jobs</html>", homes[2]: self.LIST.replace("-heg-14", "-15")}
+        jobs = {r["url"]: self.JOB for u in homes for r in easyapply.parse_list(lists[u], u)[0]}
+        r, saved, _ = run(easyapply, src, {**lists, **jobs})
+        self.assertEqual((r.status, len(saved)), ("ok", len(jobs)))
+        self.assertEqual(len(jobs), 3)
+        r, saved, _ = run(easyapply, src, {**lists, **jobs, homes[0]: 500})      # one list out of order: the others are read
+        self.assertEqual(len(saved), 2)
+        self.assertIn("nothing was marked", r.message)
+        r, saved, _ = run(easyapply, src, {u: 500 for u in homes})
+        self.assertEqual(r.status, "fetch_failed")
+
 
 class OwnPages(unittest.TestCase):
     HOME = "https://care.example.org/careers/"

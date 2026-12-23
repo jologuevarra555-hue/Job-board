@@ -1,0 +1,509 @@
+{
+ "note": "The Private chat's tenth list, part c of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Loomis Express",
+   "kind": "private",
+   "province": "CA",
+   "domain": "loomisexpress.com",
+   "start": [
+    "https://www.loomisexpress.com/careers/"
+   ]
+  },
+  {
+   "name": "Nationex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nationex.com",
+   "start": [
+    "https://www.nationex.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Americold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "americold.com",
+   "start": [
+    "https://careers.americold.com/"
+   ]
+  },
+  {
+   "name": "Stackpole International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stackpole.com",
+   "start": [
+    "https://www.stackpole.com/careers"
+   ]
+  },
+  {
+   "name": "Spectra Premium",
+   "kind": "private",
+   "province": "CA",
+   "domain": "spectrapremium.com",
+   "start": [
+    "https://www.spectrapremium.com/en/careers"
+   ]
+  },
+  {
+   "name": "Litens Automotive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "litens.com",
+   "start": [
+    "https://www.litens.com/careers"
+   ]
+  },
+  {
+   "name": "Vicwest",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vicwest.com",
+   "start": [
+    "https://vicwest.com/careers/"
+   ]
+  },
+  {
+   "name": "MAAX",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maax.com",
+   "start": [
+    "https://maax.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "South Shore Furniture",
+   "kind": "private",
+   "province": "CA",
+   "domain": "southshorefurniture.com",
+   "start": [
+    "https://www.southshorefurniture.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Krug",
+   "kind": "private",
+   "province": "CA",
+   "domain": "krug.ca",
+   "start": [
+    "https://www.krug.ca/careers"
+   ]
+  },
+  {
+   "name": "Groupe Soucy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "soucy-group.com",
+   "start": [
+    "https://www.soucy-group.com/en/careers"
+   ]
+  },
+  {
+   "name": "Supremex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "supremex.com",
+   "start": [
+    "https://www.supremex.com/careers/"
+   ]
+  },
+  {
+   "name": "Data Communications Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "datacm.com",
+   "start": [
+    "https://www.datacm.com/careers/"
+   ]
+  },
+  {
+   "name": "CKF",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ckfinc.com",
+   "start": [
+    "https://www.ckfinc.com/careers"
+   ]
+  },
+  {
+   "name": "Building Products of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bpcan.com",
+   "start": [
+    "https://bpcan.com/careers/"
+   ]
+  },
+  {
+   "name": "Soprema Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "soprema.ca",
+   "start": [
+    "https://www.soprema.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Primo Brands Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "primowater.com",
+   "start": [
+    "https://careers.primobrands.com/"
+   ]
+  },
+  {
+   "name": "Ice River Sustainable Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "iceriversprings.com",
+   "start": [
+    "https://iceriversustainablesolutions.com/careers/"
+   ]
+  },
+  {
+   "name": "Refresco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "refresco.com",
+   "start": [
+    "https://www.refresco-na.com/careers/"
+   ]
+  },
+  {
+   "name": "Eska (Eaux Vives Water)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eska.ca",
+   "start": [
+    "https://eska.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Diamond Estates Wines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "diamondestates.ca",
+   "start": [
+    "https://www.diamondestates.ca/careers"
+   ]
+  },
+  {
+   "name": "Aurora Cannabis",
+   "kind": "private",
+   "province": "CA",
+   "domain": "auroramj.com",
+   "start": [
+    "https://www.auroramj.com/careers/"
+   ]
+  },
+  {
+   "name": "Organigram",
+   "kind": "private",
+   "province": "CA",
+   "domain": "organigram.ca",
+   "start": [
+    "https://www.organigram.ca/careers"
+   ]
+  },
+  {
+   "name": "Cronos Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thecronosgroup.com",
+   "start": [
+    "https://thecronosgroup.com/careers/"
+   ]
+  },
+  {
+   "name": "High Tide (Canna Cabana)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hightideinc.com",
+   "start": [
+    "https://hightideinc.com/careers/"
+   ]
+  },
+  {
+   "name": "SNDL (Value Buds, Wine and Beyond)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sndl.com",
+   "start": [
+    "https://sndl.com/careers/"
+   ]
+  },
+  {
+   "name": "Pure Sunfarms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "puresunfarms.com",
+   "start": [
+    "https://www.puresunfarms.com/careers/"
+   ]
+  },
+  {
+   "name": "Natural Factors",
+   "kind": "private",
+   "province": "CA",
+   "domain": "naturalfactors.com",
+   "start": [
+    "https://naturalfactors.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Herbalife",
+   "kind": "private",
+   "province": "CA",
+   "domain": "herbalife.com",
+   "start": [
+    "https://careers.herbalife.com/"
+   ]
+  },
+  {
+   "name": "Goodfood",
+   "kind": "private",
+   "province": "CA",
+   "domain": "makegoodfood.ca",
+   "start": [
+    "https://www.makegoodfood.ca/en/careers"
+   ]
+  },
+  {
+   "name": "HelloFresh Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hellofresh.ca",
+   "start": [
+    "https://careers.hellofresh.com/"
+   ]
+  },
+  {
+   "name": "Pivotree",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pivotree.com",
+   "start": [
+    "https://www.pivotree.com/careers/"
+   ]
+  },
+  {
+   "name": "Real Matters",
+   "kind": "private",
+   "province": "CA",
+   "domain": "realmatters.com",
+   "start": [
+    "https://www.realmatters.com/careers/"
+   ]
+  },
+  {
+   "name": "Docebo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "docebo.com",
+   "start": [
+    "https://www.docebo.com/company/careers/"
+   ]
+  },
+  {
+   "name": "Tecsys",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tecsys.com",
+   "start": [
+    "https://www.tecsys.com/company/careers"
+   ]
+  },
+  {
+   "name": "Plusgrade (Points)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "points.com",
+   "start": [
+    "https://www.points.com/careers"
+   ]
+  },
+  {
+   "name": "Blackline Safety",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blacklinesafety.com",
+   "start": [
+    "https://www.blacklinesafety.com/careers"
+   ]
+  },
+  {
+   "name": "Top Hat",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tophat.com",
+   "start": [
+    "https://tophat.com/careers/"
+   ]
+  },
+  {
+   "name": "Flipp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flipp.com",
+   "start": [
+    "https://corp.flipp.com/careers/"
+   ]
+  },
+  {
+   "name": "SOTI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "soti.net",
+   "start": [
+    "https://soti.net/careers/"
+   ]
+  },
+  {
+   "name": "Solace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "solace.com",
+   "start": [
+    "https://solace.com/careers/"
+   ]
+  },
+  {
+   "name": "Irdeto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "irdeto.com",
+   "start": [
+    "https://irdeto.com/careers/"
+   ]
+  },
+  {
+   "name": "March Networks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marchnetworks.com",
+   "start": [
+    "https://www.marchnetworks.com/careers/"
+   ]
+  },
+  {
+   "name": "Lumentum",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lumentum.com",
+   "start": [
+    "https://www.lumentum.com/en/careers"
+   ]
+  },
+  {
+   "name": "Syntronic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "syntronic.com",
+   "start": [
+    "https://syntronic.com/careers/"
+   ]
+  },
+  {
+   "name": "Roshel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "roshel.ca",
+   "start": [
+    "https://roshel.com/careers/"
+   ]
+  },
+  {
+   "name": "Colt Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coltcanada.com",
+   "start": [
+    "https://www.coltcanada.com/careers.html"
+   ]
+  },
+  {
+   "name": "Arcfield Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arcfield.ca",
+   "start": [
+    "https://www.arcfield.ca/careers"
+   ]
+  },
+  {
+   "name": "Top Aces",
+   "kind": "private",
+   "province": "CA",
+   "domain": "topaces.com",
+   "start": [
+    "https://topaces.com/careers/"
+   ]
+  },
+  {
+   "name": "Babcock Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "babcockcanada.com",
+   "start": [
+    "https://www.babcockcanada.com/careers"
+   ]
+  },
+  {
+   "name": "Mariner",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marinerinnovations.com",
+   "start": [
+    "https://www.marinerinnovations.com/careers"
+   ]
+  },
+  {
+   "name": "Verafin (Nasdaq)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "verafin.com",
+   "start": [
+    "https://verafin.com/careers/"
+   ]
+  },
+  {
+   "name": "Kraken Robotics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "krakenrobotics.com",
+   "start": [
+    "https://www.krakenrobotics.com/careers/"
+   ]
+  },
+  {
+   "name": "Genoa Design International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "genoadesign.com",
+   "start": [
+    "https://www.genoadesign.com/careers/"
+   ]
+  },
+  {
+   "name": "CoLab Software",
+   "kind": "private",
+   "province": "CA",
+   "domain": "colabsoftware.com",
+   "start": [
+    "https://www.colabsoftware.com/careers"
+   ]
+  },
+  {
+   "name": "Mysa",
+   "kind": "private",
+   "province": "CA",
+   "domain": "getmysa.com",
+   "start": [
+    "https://getmysa.com/pages/careers"
+   ]
+  }
+ ]
+}

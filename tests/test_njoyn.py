@@ -1,13 +1,22 @@
 """pipeline/sources/njoyn.py, checked on real Njoyn pages saved 2026-12-15 (Abbotsford, Vaughan, Carleton)."""
+import json
+import re
+import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
+from pipeline.fetch import FetchError
 from pipeline.sources import njoyn
 from pipeline.sources.listed_jobs import ParseError
 
 FX = Path(__file__).resolve().parent / "fixtures"
 ABB = "https://abbotsford.njoyn.com/CL3/xweb/xweb.asp?page=joblisting&CLID=55227&lang=1"
 CARL = "https://carleton.njoyn.com/CL2/xweb/xweb.asp?page=joblisting&CLID=53443&lang=1"
+
+
+def html(name):
+    return (FX / name).read_text(encoding="utf-8")
 
 
 class Njoyn(unittest.TestCase):
@@ -83,6 +92,66 @@ class OtherLabels(unittest.TestCase):
     def test_queens_position_title(self):
         d = self.page("queensu")
         self.assertEqual((d["title"], d["posted_date"], d["closing_date"]), ("Hub Coordinator", "2026-12-15", "2027-01-11"))
+
+
+class Cgi(unittest.TestCase):
+    """CGI's own frame: a list in pages of 50, with town and country, and a job page with its own head."""
+    URL = "https://cgi.njoyn.com/CORP/xweb/xweb.asp?page=joblisting&CLID=21001&CountryID=CA&lang=1"
+
+    def test_list_names_every_town_and_the_country(self):
+        rows = njoyn.parse_listing(html("njoyn_cgi_list.html"), self.URL)
+        self.assertEqual([r["job_id"] for r in rows], ["J1126-0872", "J1026-1682", "J1026-2586"])
+        self.assertEqual(rows[0]["towns"], ["Halifax", "Fredericton", "Moncton", "St. Johns", "Stratford"])
+        self.assertIn("Canada", rows[0]["countries"])
+        self.assertEqual(njoyn.page_count(html("njoyn_cgi_list.html")), 9)
+        self.assertEqual(njoyn.page_count(html("njoyn_carleton_list.html")), 1)
+
+    def test_job_page(self):
+        job = njoyn.parse_job_page(html("njoyn_cgi_job.html"), "u")
+        self.assertEqual((job["title"], job["location"], job["employment_status"], job["posted_date"]),
+                         ("Interoperability Solutions Architect", "Lafayette, Louisiana", "Full Time", "2026-12-23"))
+        self.assertTrue(job["text"].startswith("Position Description:"))
+        self.assertNotIn("consent to Google", job["text"])
+        self.assertNotIn("closing_date", job)           # "validThrough" is set by the system, not by the employer
+
+    def run_it(self, pages, **source):
+        """(result, the saved postings, the addresses asked for) of a run where the list has these pages."""
+        asked = []
+
+        def fetch(url, **_):
+            asked.append(url)
+            n = re.search(r"&pn=(\d+)", url)
+            body = html("njoyn_cgi_job.html") if "JobDetails" in url else pages[int(n.group(1)) - 1 if n else 0]
+            if body is None:
+                raise FetchError("HTTP 500")
+            return SimpleNamespace(body=body.encode(), final_url=url, sha256="x")
+        with tempfile.TemporaryDirectory() as d:
+            result = njoyn.fetch_source({"id": "cgi", "company": "CGI", "url": self.URL, **source}, d, fetch_fn=fetch,
+                                        robots_fn=lambda *a, **k: True, sleep=lambda s: None)
+            return result, json.loads((Path(d) / "raw/cgi/postings.json").read_text())["postings"], asked
+
+    def pages(self):
+        one, two = (html(f"njoyn_cgi_list{n}.html").replace("of 9", "of 2") for n in ("", "2"))
+        return [one, two]
+
+    def test_every_page_is_read_and_the_page_gives_the_province(self):
+        result, jobs, asked = self.run_it(self.pages())
+        self.assertEqual((result.status, len(jobs)), ("ok", 6))
+        self.assertEqual([u for u in asked if "joblisting" in u], [self.URL, self.URL + "&pn=2"])
+        first = next(j for j in jobs if j["source_job_id"] == "J1126-0872")
+        self.assertEqual(first["structured"]["location"],
+                         "Lafayette, Louisiana; Halifax; Fredericton; Moncton; St. Johns; Stratford")
+
+    def test_a_page_that_fails_closes_nothing(self):
+        for second in (None, self.pages()[0]):          # an error, or the first page once more
+            result, jobs, _ = self.run_it([self.pages()[0], second])
+            self.assertEqual(len(jobs), 3)
+            self.assertIn("nothing was marked as no longer listed", result.message)
+
+    def test_only_the_asked_country_stays(self):
+        first = self.pages()[0].replace('>Canada<', '>United States<', 1).replace('countryids="CA"', 'countryids="US"', 1)
+        _, jobs, _ = self.run_it([first, self.pages()[1]], country="CA")
+        self.assertEqual(len(jobs), 5)
 
 
 if __name__ == "__main__":
