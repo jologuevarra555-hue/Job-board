@@ -19,6 +19,7 @@ official domain). The script never searches the web, so look-alike or scam sites
 Polite: the honest robot name, robots.txt honoured, at most MAX_REQUESTS pages per employer, 12 employers at a time.
 Nothing is saved but the report."""
 import argparse
+import collections
 import html as htmllib
 import json
 import re
@@ -274,7 +275,6 @@ def trial(ids, pages=None) -> int:
     each result and the most common problems, so a fix can be checked without a full collection. Saves nothing.
     Run with only = trial:<id>,<id>,... or, for a first look at several employers, quick:<id>,<id>,...: the whole job
     list but at most 10 job pages each, and what the board would show for some of them."""
-    import collections
     import shutil
     import tempfile
     from pipeline.cli import load_sources
@@ -314,6 +314,7 @@ def trial(ids, pages=None) -> int:
                 from pipeline import normalize, trust, validate
                 file = Path(tmp) / "raw" / sid / "postings.json"
                 raw = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+                print(f"TRIAL   {towns(raw, source)}", file=sys.stderr)
                 for p in sorted(raw.get("postings", []), key=lambda p: not p.get("document_text"))[:8]:
                     try:
                         j = normalize.build_job(p, source, raw)
@@ -330,6 +331,20 @@ def trial(ids, pages=None) -> int:
                 st = p.get("structured") or {}
                 print(f"TRIAL     {p.get('title')} | {st.get('location')} | closes {st.get('closing_date')}", file=sys.stderr)
     return 0
+
+
+def towns(raw, source) -> str:
+    """How many of the listed jobs are clearly abroad (the board leaves those out), and the commonest places of the others."""
+    from pipeline import normalize
+    from pipeline.abroad import abroad
+    places = []
+    for p in raw.get("postings", []):
+        try:
+            places.append(normalize.build_job(p, source, raw)["location"])
+        except (KeyError, TypeError):
+            places.append(None)
+    here = collections.Counter(str(p) for p in places if not abroad(p))
+    return f"{len(places) - sum(here.values())} of {len(places)} clearly abroad; the others: {here.most_common(12)}"
 
 
 def canada_filters(source) -> list:

@@ -155,6 +155,16 @@ class FindSites(unittest.TestCase):
         self.assertEqual(names("<p>hello</p>"), [])
 
 
+class Towns(unittest.TestCase):
+    def test_jobs_abroad_are_counted(self):
+        jobs = [{"canonical_url": f"https://example.com/{i}", "posting_url": f"https://example.com/{i}", "title": "Cook", "company": "Example",
+                 "listing_url": "https://example.com", "first_seen": "2026-12-23", "last_seen": "2026-12-23",
+                 "structured": {"location": place}} for i, place in enumerate(["Houston, TX", "Toronto, ON", "Toronto, ON", None])]
+        source = {"id": "example", "company": "Example", "url": "https://example.com"}
+        told = fs.towns({"postings": jobs, "retrieved_at": "2026-12-23T00:00:00+00:00"}, source)
+        self.assertTrue(told.startswith("1 of 4 clearly abroad; the others: [('Toronto, ON', 2)"), told)
+
+
 class OnePerson(unittest.TestCase):
     def test_postings_about_one_person_are_pointed_out(self):
         for text in ("Our client is a 24-year-old man who loves swimming.", "help a young lady maneuver herself with a walker",

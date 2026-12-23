@@ -197,6 +197,10 @@ class AdpWorkforceNow(unittest.TestCase):
         self.assertTrue(all(u.startswith("https://workforcenow.adp.com/mascsr/default/careercenter/public/")
                             for u in asked))
 
+    def test_town_names(self):
+        town = lambda name: adp_wfn._place({"requisitionLocations": [{"address": {"cityName": name, "countrySubdivisionLevel1": {"codeValue": "NL"}}}]})
+        self.assertEqual([town("ST. JOHN&apos;S"), town("ST. JOHN'S"), town("GANDER")], ["St. John's, NL", "St. John's, NL", "Gander, NL"])
+
     def test_skipped_titles_are_never_read(self):
         p0 = json.dumps({"jobRequisitions": [self.req("92_1", "Support Home Contractor - North"), self.req("92_2", "Cook")],
                          "meta": {"totalNumber": 2}})

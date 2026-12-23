@@ -24,6 +24,7 @@ Optional: "lang", to read one list only: "fr_CA" (Renaissance Québec), or "en_U
 import json
 import re
 import time
+from html import unescape
 
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
@@ -62,7 +63,7 @@ def _place(req) -> str:
     for loc in req.get("requisitionLocations") or []:
         addr = loc.get("address") or {}
         prov = (addr.get("countrySubdivisionLevel1") or {}).get("codeValue")
-        city = (addr.get("cityName") or "").strip().title()
+        city = re.sub(r"(?<=[a-z])['’]S\b", "'s", unescape(addr.get("cityName") or "").strip().title())      # "St. John&apos;s"
         if city:
             return ", ".join(x for x in (city, prov) if x)
         name = ((loc.get("nameCode") or {}).get("shortName") or "").strip()

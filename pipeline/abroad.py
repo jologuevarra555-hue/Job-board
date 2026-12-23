@@ -79,7 +79,7 @@ def abroad(location) -> bool:
 SHARED = {key(c) for c in """London Paris Warsaw Sydney Cambridge Manchester Birmingham Melbourne Perth Brisbane Adelaide Wellington Brussels
 Zurich Milan Lisbon Athens Cairo Delhi Moscow Stockholm Copenhagen Glasgow Belfast Cardiff Bristol Leeds Liverpool Oxford Reading Newcastle
 Cork Limerick Leipzig Dresden Bordeaux Nantes Strasbourg Boston Dallas Houston Austin Denver Atlanta Miami Nashville Cleveland Raleigh Durham
-Washington Baltimore Lexington Louisville Lincoln Albany Hartford Odessa Florence Verona Turin Palermo""".split()}
+Washington Baltimore Lexington Louisville Lincoln Albany Hartford Odessa Florence Verona Turin Palermo Uxbridge""".split()}
 
 
 def names_canada(location) -> bool:
