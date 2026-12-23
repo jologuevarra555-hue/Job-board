@@ -4,11 +4,13 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, Version 228)
+## Start here (handoff for a new session, 2026-12-23, updated for Version 232)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 10:12 UTC)
-- The board shows 67,022 jobs from 1,559 employers. This list has 672 entries: 542 are on, with about 21,700 jobs, and 130 are off.
+- The board shows 67,022 jobs from 1,559 employers. This list has 791 entries (the ones with `"skip_talent_pools"` in `sources.json`): 649 are on,
+  with about 35,800 jobs, and 142 are off. (Earlier counts, 542 and 672, had missed this chat's first employers.)
+- **Talent pool ads are off** (the owner's decision of 2026-12-23, for this list): see "Good to know".
 - 94 employers were added between Version 221 and 228. The largest: St-Hubert, Enterprise/National/Alamo, Rocky Mountain Equipment, Calian, COBS Bread, Optima Living, WELL Health, U-Haul.
 - Nothing of this chat is waiting to be saved. The old `chat/1221-...` and `chat/1222-...` branches on GitHub are held for the owner's review: leave them.
 
@@ -22,17 +24,18 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    (`.../R586414/Gérant-e-de-magasin<space>6000653-ACT`), so `pipeline/validate.py` says "posting_url is not a web address". Writing that space as `%C2%A0` when the
    `phenom` reader takes the address should do it. Not tried yet.
 2. **Stripe is not refreshed:** its board lists 727 jobs worldwide, the limit is 500. Its entry needs `"max_jobs"` (see `pipeline/sources/job_board_api.py`). Its 30 saved jobs in Canada stay until then.
-3. **47 prepared employers still need a trial that works.** 38 use Workday, which has turned most of them away with HTTP 429 so far. Three or four per run, one per server, a few hours apart:
+3. **54 prepared employers still need a trial that works.** 44 use Workday, which has turned most of them away with HTTP 429 so far. Three or four per run, one per server, a few hours apart:
+   - The best-known first: wd3: `canadagoose`, `cineplex`, `fidelity`, `ia`, `samsung`; wd5: `nvidia` (NVIDIA refuses the usual Canada filter and needs its own)
    - wd3: `telushealth` (109 jobs in Canada), `foresters`, `fednav`, `nortonrose`, `swarovski`, `intelcom`, `agropur`, `irvingoil`, `diageo`, `agf`, `tricon`, `canopygrowth`, `guillevin`, `elementfleet`,
      `heidelbergmaterials`, `gadventures`, `firstquantum`, `bacardi`, `corby`, `sandvik`, `valeo`, `richemont`, `claimspro`, `uniselect`
    - wd1: `signet` (Peoples Jewellers and Mappins, 100+ shops), `micron`, `concentrix`, `pitneybowes`, `ags`, `ribbon` (it answered 422)
    - wd5: `campbells`, `gevernova`, `workdayinc`. wd103: `lego` (4 jobs), `clydeco`, `slr`. wd108: `expedia`
-   - Other systems: `morguard`, `ashgrove`, `lpcorp`, `victoriassecret`, `mondelez` (its address gives 404), `globant` (robots.txt forbids its search), `asana` (cities without a country),
+   - Other systems: `metro` (its sitemaps answered 404), `morguard`, `ashgrove`, `lpcorp`, `victoriassecret`, `mondelez` (its address gives 404), `globant` (robots.txt forbids its search), `asana` (cities without a country),
      `performanceauto` and `firstcapital` (their Jobvite lists were empty). `thyssenkrupp` (wd12) needs a place filter of its own first.
 4. **A ninth list of names.** The eight lists hold 1,758 names; 776 have an entry, most of the others stand under "Not read" with the reason. Good places to start: the names there marked "not sampled yet" and
    "to look up again" (HTTP 404), and the pages in `discover/dump_private16.txt` to `dump_private22.txt`.
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
-6. **On, but without jobs on the board:** `kellanova`, `softchoice`, `subway` (its one posting has no text).
+6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
 **How to add an employer**
 1. *Which hiring system?* Put the names in a new `discover/candidates_private9a.json` (copy the layout of 8a: name, kind, province, domain, start;
@@ -42,7 +45,8 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private9a"
    ```
    Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
-2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on. Keep the file's layout
+2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on,
+   and always put in `"skip_talent_pools": true`. Keep the file's layout
    (`json.dumps(data, indent=2, ensure_ascii=False)` and a line end), and add new entries after the last one of this list, so that other chats' lines do not change. Save: a trial reads `main`.
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
@@ -56,7 +60,11 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 - The full tests (`python3 scripts/run_tests.py`) take about three minutes; do not edit `sources.json` while they run.
 - **Red runs that are normal:** "Auto merge chat branches" (older held branches) and, until item 1 is done, "Collect jobs". In the run of 09:01 UTC 76 employers were not read; 70 of them use Workday, which
   answered 429. Their saved jobs stay on the board and the "Workday catch-up" run (every hour) goes on with them.
-- **Not decided by the owner:** whether "talent pool" and "future opportunities" ads should stay. They do now; this list has about 54 (Bruce Power 14, BGIS 12, BHP 6, Longview 5).
+- **Talent pool ads ("Talent Pool", "Future Opportunities", "Banque de candidatures", "General Application", "Expression of Interest") are not openings.** The owner had them removed on
+  2026-12-23. `"skip_talent_pools": true` does it, by the title (`TALENT_POOL` in `pipeline/left_out.py`, tests in `tests/test_left_out.py`); all 791 entries of this list have it: 121 ads left the board.
+  Real jobs with similar words stay ("Pipeline Technician", "join our team!", "Coordinator, Talent Pool").
+- **Not decided by the owner:** (a) the same ads of the other chats' employers, about 215 (TD 69, Sun Life 25, Deloitte 21, UHN 20, Alberta 12, Scotiabank 10...): the same option works there, but ask the owner and tell
+  the chat whose list it is. Public employers do hire from such pools. (b) Jobs with an ordinary title whose text says "This posting is for a future vacancy": at least 105 on this list, 71 of them at BGIS. They stay.
 
 ## Who does what (so nothing is done twice)
 - **Already on the board, do not add again:** BMO, Walmart Canada, RBC, TD, CIBC, Scotiabank, National Bank, Desjardins, ATB,
@@ -188,7 +196,7 @@ without a note waits for its trial.
 - **Sixth list** (`discover/candidates_private6a.json` to `6c.json`, 311 names): resorts, media, car dealers and parts, mining suppliers, law and accounting firms, builders, investment and
   building-product companies nobody had looked up before. Run with Find job sites, `only` = `list:private6a`.
 - **General applications** ("General application form", "talent community") are left out at JOEY, RioCan, Superior Propane, JLL, Sun Life, West Fraser, FCL, Deloitte and McElhanney
-  (`skip_titles`). Named jobs marked "future opportunities" (TD has 69) stay.
+  (`skip_titles`). Named jobs marked "future opportunities" are left out on this list since 2026-12-23 (see "Good to know" at the top); TD's 69 stay until the owner decides.
 - **Merck is off** (2026-12-23): its Workday site has no filter for Canada; the 283 jobs read were all abroad.
 - **A better filter makes a list shorter:** when it falls to less than half, `listed_jobs.py` keeps the old jobs for safety (Boehringer: 39 jobs abroad stayed). Put `"list_changed"`
   with the day and time in the entry, then the number counted before is not compared.

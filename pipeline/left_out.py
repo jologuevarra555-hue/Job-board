@@ -1,5 +1,8 @@
-"""Postings an employer's sources.json entry leaves out: "skip_titles", a pattern (upper or lower case alike) for what is not a
-job ("General applications", a call for volunteers) or must not be shown (a posting that describes the one person supported).
+"""Postings an employer's sources.json entry leaves out:
+ * "skip_titles", a pattern (upper or lower case alike) for what is not a job ("General applications", a call for volunteers)
+   or must not be shown (a posting that describes the one person supported).
+ * "skip_talent_pools": true, for ads that only collect resumes for later ("Talent Pool", "Future Opportunities", "Banque de
+   candidatures"), by the title. The owner's wish of 2026-12-23: people come to the board for real openings.
 
 It is applied in three places, so that it works for every reader and as soon as it is added: normalize.py leaves such a posting
 off the board even while an older saved copy still has it (Catholic Social Services, 2026-12-22: the site had been read nine
@@ -7,7 +10,25 @@ minutes before the pattern was added, and the posting stayed up for hours), and 
 html_pages.py) neither read it nor keep its older copy."""
 import re
 
+WORK = r"(?:coordinator|manager|specialist|advis[eo]r|director|partner|recruiter|lead|analyst|consultant|developer|engineer|support|administrator)"
+# "Coordinator, Talent Pool" and "Talent Community Manager" are jobs; "Program Manager (Contract) Talent Pool" is not
+TALENT_POOL = re.compile(rf"""
+    (?<!coordinator,\ )(?<!specialist,\ )(?<!manager,\ )(?<!advisor,\ )(?<!director,\ )(?<!partner,\ )
+        \btalent\ (?:pool|pipeline|community|network|bank)s?\b(?!\ {WORK})
+  | \bpipeline\ collection\b
+  | \bfuture\ (?:new\ grad\ )?(?:opportunit(?:y|ies)|consideration|openings?|vacanc(?:y|ies))\b
+  | \b(?:opportunit[ée]|possibilit[ée])s?(?:\ d['’]emploi)?[\ -]*futures?\b | \bfutures?\ opportunit[ée]s?\b
+  | \b(?:banque|bassin)\ de\ (?:candidat(?:ure)?|talent|cv)s?\b
+  | \bcandidatures?\ (?:spontan[ée]e?|ouverte|g[ée]n[ée]rale)s?\b
+  | \b(?:spontaneous|unsolicited)\ appl
+  | \bgeneral\ (?:interest\ )?appli?ca(?:tion|nt)s?\b(?!\ {WORK}) | \bopen\ applications?\b(?!\ {WORK})
+  | \bexpressions?\ of\ interest\b
+""", re.I | re.X)
+
 
 def left_out(source, title) -> bool:
+    title = title or ""
+    if source.get("skip_talent_pools") and TALENT_POOL.search(title):
+        return True
     pattern = source.get("skip_titles")
-    return bool(pattern and re.search(pattern, title or "", re.I))
+    return bool(pattern and re.search(pattern, title, re.I))

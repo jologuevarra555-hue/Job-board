@@ -54,6 +54,32 @@ class LeftOut(unittest.TestCase):
         self.assertEqual(saved["listing_count"], 1)
 
 
+class TalentPools(unittest.TestCase):
+    """"skip_talent_pools": ads that collect resumes for later are not openings."""
+    ON = {"id": "example", "skip_talent_pools": True}
+
+    def test_ads_that_collect_resumes(self):
+        for title in ("Program Manager, Procurement (Contract) Talent Pool", "Millwright | Talent Pool", "Sales Associate (Rimouski) - Talent Pipeline",
+                      "Lease Analyst - Future Opportunities", "Jr. Assessor (Future New Grad Opportunity!)", "Technician (For Future Consideration)",
+                      "Technicien CQ - Opportunités futures", "Technicienne (Banque de candidatures – Saison 2027)", "Moniteur - Bassin de candidatures HIVER",
+                      "Candidatures spontanées Demande nº 3", "Tax Internship - Unsolicited applcation", "Spontaneous Application", "General Application",
+                      "General Interest Application", "General Applicants", "Expression of Interest: E&I Engineers", "Sales Broker - (Pipeline Collection)",
+                      "Delivery Drivers | Join Our Talent Community | Dartmouth"):
+            self.assertTrue(left_out(self.ON, title), title)
+            self.assertFalse(left_out({"id": "example"}, title), title)
+
+    def test_openings_with_similar_words_stay(self):
+        for title in ("Pipeline Technician", "Experienced Pipeline TD", "OWENS Landing is looking for a HOST to join our team!", "Coordinator, Talent Pool",
+                      "Talent Community Manager", "Talent Acquisition Partner", "Building Future Leaders Program - Production Supervisor", "General Application Developer",
+                      "Futur policier | Sécurité", "Conseiller, Acquisition de talents", "Paid Internship, Summer 2027", None):
+            self.assertFalse(left_out(self.ON, title), title)
+
+    def test_works_together_with_skip_titles(self):
+        both = {**self.ON, "skip_titles": "dream big"}
+        self.assertTrue(left_out(both, "Do you dream big?") and left_out(both, "Cook - Talent Pool"))
+        self.assertFalse(left_out(both, "Cook"))
+
+
 class Places(unittest.TestCase):
     def setUp(self):
         for name in ("PLACES", "LOCAL", "REGIONAL"):
