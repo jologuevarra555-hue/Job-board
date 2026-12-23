@@ -2767,7 +2767,14 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
       "max_pages_per_run": 15,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Wayagamack, QC": "Trois-Rivières, QC",
+        "Ile-de-la-Potherie": "Trois-Rivières, QC",
+        "Place Turcot, QC": "Montréal, QC",
+        "Lasalle": "LaSalle, QC",
+        "Deer Lake Power, NL": "Deer Lake, NL"
+      }
     },
     {
       "id": "agropur",
@@ -3687,7 +3694,13 @@
       "also_official": [
         "jobs.lactalisexperience.fr"
       ],
-      "also_official_note": "lactalis.ca's careers page links to jobs.lactalisexperience.fr/LactalisCanada, the group's hiring site (checked 2026-12-22)."
+      "also_official_note": "lactalis.ca's careers page links to jobs.lactalisexperience.fr/LactalisCanada, the group's hiring site (checked 2026-12-22).",
+      "places": {
+        "405 TWM, Ontario, Canada, M9C 5J1": "Toronto, ON",
+        "Rakely, Ontario, Canada, M9C 5G2": "Toronto, ON",
+        "Longueuil DC, Quebec, Canada, J4G 2V2": "Longueuil, QC",
+        "Winchester CS, Ontario, Canada, K0C 2K1": "Winchester, ON"
+      }
     },
     {
       "id": "l3harris",
@@ -5544,7 +5557,10 @@
       "tenant": "alterra",
       "site": "BlueMountainResort",
       "max_pages_per_run": 15,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Blue Mountains, ON": "The Blue Mountains, ON"
+      }
     },
     {
       "id": "northlandpower",
@@ -5804,7 +5820,20 @@
       "refresh_hours": 168,
       "places": {
         "YOW B": "Ottawa, ON",
-        "YHZ GR": "Halifax, NS"
+        "YHZ GR": "Halifax, NS",
+        "YYC M": "Calgary, AB",
+        "YWG BW": "Winnipeg, MB",
+        "YFC C": "Fredericton, NB",
+        "YEA JA 10665": "Edmonton, AB",
+        "YQB NE": "Québec, QC",
+        "BBY WI": "Burnaby, BC",
+        "OAV N": "Oakville, ON",
+        "MRL L": "Montréal, QC",
+        "MRL CL 9545": "Montréal, QC",
+        "MRL PVM": "Montréal, QC",
+        "TOR VC 47": "Toronto, ON",
+        "YOW C": "Ottawa, ON",
+        "YOW W": "Ottawa, ON"
       }
     },
     {
@@ -8353,7 +8382,7 @@
       "url": "https://brucepower.wd3.myworkdayjobs.com/BrucePower",
       "official_domain": "brucepower.com",
       "found_on": "https://www.brucepower.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -8362,7 +8391,9 @@
       "site": "BrucePower",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fifth list); switched on after a trial that shows its jobs in Canada."
+      "places": {
+        "Bruce Power": "Tiverton, ON"
+      }
     },
     {
       "id": "foresters",
@@ -9718,8 +9749,10 @@
       "max_pages_per_run": 15,
       "refresh_hours": 168,
       "places": {
-        "CA - Oakville 1 - Office": "Oakville, ON",
-        "CA - Oakville 3 - Office": "Oakville, ON"
+        "CA - Oakville .*": "Oakville, ON",
+        "CA - (?:Pharmacy|Bermondsey) - .*": "Toronto, ON",
+        "CA - (?:Clarkson|Invader) - .*": "Mississauga, ON",
+        "CA - Saint-Jacques - .*": "Saint-Jacques, QC"
       }
     },
     {
@@ -10400,7 +10433,10 @@
       "official_domain": "dumasmining.com",
       "found_on": "https://dumasmining.com/careers/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Ceighton, SK": "Creighton, SK"
+      }
     },
     {
       "id": "torexgold",
@@ -10856,7 +10892,10 @@
       ],
       "also_official_note": "pomeroylodging.com's careers page leads to pomeroylodging.talentnest.com, its own job list (checked 2026-12-23).",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Kananaskis Village, AB": "Kananaskis, AB"
+      }
     },
     {
       "id": "zanchin",
@@ -11540,7 +11579,8 @@
       ],
       "also_official_note": "michaelhill.ca's careers page leads to careers.michaelhill.com, its own hiring site (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada.",
+      "crawl_delay": 5
     },
     {
       "id": "barrick",
@@ -11666,10 +11706,9 @@
       "url": "https://www.algonet.com/careers/jobs/",
       "official_domain": "algonet.com",
       "found_on": "https://www.algonet.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "job_path": "^/job/[a-z0-9-]+/?$",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada.",
       "text_selector": ".elementor-location-single"
     },
     {
@@ -11692,10 +11731,9 @@
       "url": "https://jobs.dayforcehcm.com/en-US/recipe/eastsidemarioscareers/jobs",
       "official_domain": "eastsidemarios.com",
       "found_on": "https://www.eastsidemarios.com/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "kelseys",
@@ -11704,10 +11742,9 @@
       "url": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs",
       "official_domain": "kelseys.ca",
       "found_on": "https://www.kelseys.ca/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "olivegarden",
@@ -11716,10 +11753,9 @@
       "url": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs",
       "official_domain": "olivegarden.ca",
       "found_on": "https://www.olivegarden.ca/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "biermarkt",
@@ -11728,10 +11764,9 @@
       "url": "https://jobs.dayforcehcm.com/en-US/recipe/biermarktcareers/jobs",
       "official_domain": "thebiermarkt.com",
       "found_on": "https://www.thebiermarkt.com/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "burgerspriest",
@@ -11740,10 +11775,9 @@
       "url": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs",
       "official_domain": "theburgerspriest.com",
       "found_on": "https://www.theburgerspriest.com/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "landinggroup",
@@ -11752,10 +11786,9 @@
       "url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs",
       "official_domain": "thelandinggroup.ca",
       "found_on": "https://www.thelandinggroup.ca/en/careers.html",
-      "enabled": false,
+      "enabled": true,
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "later",
@@ -11767,9 +11800,8 @@
       "canada_only": true,
       "official_domain": "later.com",
       "found_on": "https://later.com/careers/open-roles/",
-      "enabled": false,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "enabled": true,
+      "refresh_hours": 168
     },
     {
       "id": "nike",

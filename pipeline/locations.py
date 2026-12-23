@@ -392,6 +392,10 @@ def resolve(source, location, description, url="", title=""):
         if re.fullmatch(words, location, re.I) or not location and re.search(words, title, re.I):
             location, description = meant, description.replace(location, meant) if location else description     # its text says "Location: Peel/Dufferin" too
             break
+    else:
+        if PLACES.get(source) and ";" in location:                     # several places: "MRL L; YQB NE; YYC M" (Siemens Healthineers)
+            location = "; ".join(next((meant for words, meant in PLACES[source].items() if re.fullmatch(words, part, re.I)), part)
+                                 for part in map(str.strip, location.split(";")))
     location = province_first(location)
     if source in BUILDINGS_ONLY:
         # the location is a school or building name ("Bannerman", "Highfield Building"), and some school names are

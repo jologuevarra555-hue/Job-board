@@ -63,6 +63,9 @@ class Places(unittest.TestCase):
         locations.add_homes([{"id": "humane", "home": "Kitchener ON", "places": {"Stratford Centre": "Stratford, ON"}},
                              {"id": "autism", "home": "ON", "places": {"Peel/Dufferin": "Brampton, ON; Orangeville, ON"}}])
 
+    def test_several_places_in_the_employers_own_words(self):
+        self.assertEqual(locations.resolve("humane", "Stratford Centre; Guelph, ON", "")[0], {"ON": ["Stratford", "Guelph"]})
+
     def test_words_in_the_title_of_a_job_without_a_place(self):
         self.assertEqual(locations.resolve("humane", "", "", title="Host (Stratford Centre)")[0], {"ON": ["Stratford"]})
         self.assertEqual(locations.resolve("humane", "", "", title="Chief Executive Officer")[0], {"ON": ["Kitchener"]})
