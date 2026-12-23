@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .board import Refusal, build_board, get_today
+from .site_data import with_facets
 
 ROOT = Path(__file__).resolve().parent.parent
 UI = ROOT / "ui"
@@ -95,7 +96,7 @@ def make_handler(root: Path, today=None, jobs_file=None):
                     else self._json({"error": "No labour market figures saved yet"}, 404)
             if path == "/api/board":
                 try:
-                    return self._json(build_board(root, today, jobs_file))
+                    return self._json(with_facets(build_board(root, today, jobs_file)))
                 except Refusal as e:
                     return self._json({"error": str(e)}, 503)
             return self._json({"error": "Not found"}, 404)

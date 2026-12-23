@@ -1,24 +1,32 @@
 // The living sky and lake behind the glass look (ui/glass.css): drifting cloud wisps, a breathing sun and slow sunbeams
 // by day; aurora curtains, twinkling stars and the odd shooting star by night; the sun or moon glittering on the water
-// either way. It draws at most 30 times a second, holds still while the page is being scrolled (so every frame of the
-// scroll goes to the page), pauses when the tab is hidden or the sky is scrolled away, and draws one still frame for
-// people who ask for reduced motion.
+// either way.
+// Built to cost the page almost nothing. Every piece is drawn once and then only moved, turned or faded (glass.css,
+// "The sky's motion"), which the graphics chip does by itself, at the screen's own pace and without the page's help; so
+// the sky stays smooth while the board is busy, and the board stays smooth under it. The one thing drawn again and again
+// is the aurora: a picture 1/6 of the size, 10 times a second, which holds still while the page is being scrolled.
+// Reduced motion shows the same scene, still. A computer too slow for even this gets a still sky and plain glass (pace).
 (() => {
   "use strict";
   const root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const canvas = document.createElement("canvas");
-  canvas.className = "sky";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext("2d");
-  const glow = document.createElement("canvas"); // the aurora, drawn small and scaled up soft
-  const gctx = glow.getContext("2d");
+  const SVG = "http://www.w3.org/2000/svg";
+  const make = (tag, cls, parent) => {
+    const e = document.createElement(tag);
+    e.className = cls;
+    parent?.append(e);
+    return e;
+  };
+  const scene = make("div", "sky");
+  scene.setAttribute("aria-hidden", "true");
+  const air = make("div", "sky-air", scene), lake = make("div", "sky-lake", scene);
+  document.body.prepend(scene);
 
-  let W = 0, H = 0, sea = 0, dark = false, scrolling = false, stars = [], wisps = [], glints = [], shoot = null, nextShoot = 0;
-  let orbSpot = { x: 0, y: 0, r: 26 };
+  const LAKE = 150;                                       // how much of the lake moves, in px (glass.css has the same)
+  let W = 0, sea = 0, dark = false, sharp = 1, orbSpot = { x: 0, y: 0, r: 26 };
+  let orb = null, beams = null, path = null;
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const orbAt = () => orbSpot;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 
   // The sun or moon sits in the widest patch of open sky, whatever the size or shape of the window: beside
   // "Find your future." when the headline leaves room, in the empty sky at the sides of a wide screen (where its
@@ -73,7 +81,113 @@
     orbSpot = { x: (best.l + best.r) / 2, y: Math.max(r * 1.3, y), r };
   }
 
-  // one soft vertical stroke per aurora colour, stamped many times along each curtain
+  // ---------- the pieces ----------
+  function picture(cls, parent, w, h, scale) {            // a canvas drawn once, at the size it is shown
+    const c = make("canvas", cls, parent);
+    c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
+    const x = c.getContext("2d");
+    x.scale(scale, scale);
+    return { c, x };
+  }
+  // Something that moves to and fro or drifts for ever: how long one pass takes, begun at a random point of it.
+  // Nothing in the sky moves more than about a pixel in a 20th of a second, so in Chrome and Edge every piece takes its steps on the
+  // same 20 beats a second and the graphics chip rests in between. (Safari would hand stepped motion back to the page,
+  // so there, as in Firefox, it glides.) `parts`: how many stretches the motion has in glass.css.
+  const BEAT = .05, stepped = "userAgentData" in navigator;
+  function going(e, ...moves) {
+    const whole = moves.map(([s, parts]) => Math.max(1, Math.round(s / parts / BEAT)));     // beats in each stretch
+    e.style.animationDuration = moves.map(([, parts], i) => (whole[i] * parts * BEAT).toFixed(2) + "s").join();
+    e.style.animationDelay = moves.map(([, parts], i) => (-Math.floor(Math.random() * whole[i] * parts * 2) * BEAT).toFixed(2) + "s").join();
+    if (stepped) e.style.animationTimingFunction = whole.map(n => `steps(${n})`).join();
+  }
+
+  function clouds() {
+    const n = clamp(Math.round(W / 120), 6, 14);
+    for (let i = 0; i < n; i++) {
+      const k = rnd(.9, 2.4), e = make("i", "sky-wisp", air), art = document.createElementNS(SVG, "svg"), d = document.createElementNS(SVG, "path");
+      art.setAttribute("viewBox", "0 -4 125 7"); art.setAttribute("width", 125 * k); art.setAttribute("height", 7 * k);
+      d.setAttribute("d", "M0 0Q55 -6 125 0L27 2Z");
+      art.append(d); e.append(art);
+      e.style.top = `${(sea * rnd(.06, .8)).toFixed(1)}px`;
+      going(e, [(W + 320) / rnd(5, 14), 1]);
+    }
+  }
+
+  function sunbeams() {                                   // drawn small and scaled up, which also makes them soft
+    const { c, x } = picture("sky-beams", air, 512, 512, 1);
+    const g = x.createRadialGradient(256, 256, 0, 256, 256, 256);
+    g.addColorStop(0, "rgba(255,243,222,.34)"); g.addColorStop(.35, "rgba(255,243,222,.11)"); g.addColorStop(1, "rgba(255,243,222,0)");
+    x.fillStyle = g;
+    for (let i = 0; i < 14; i++) {
+      const a = i / 14 * Math.PI * 2, w = .05 + .035 * Math.sin(i * 2.3);
+      x.beginPath(); x.moveTo(256, 256); x.arc(256, 256, 256, a - w, a + w); x.closePath(); x.fill();
+    }
+    going(c, [350, 1]);
+    return c;
+  }
+
+  function stars() {                                      // most of them still, the brightest twinkling each in its own time
+    const { x } = picture("sky-stars", air, W, sea, sharp);
+    x.fillStyle = "#fff6d9";
+    const all = Array.from({ length: Math.min(420, Math.round(W * sea / 4200)) }, () => (
+      { x: rnd(0, W), y: sea * rnd(0, 1) ** 1.6, r: rnd(.4, 1.4), a: rnd(.35, 1) })).sort((a, b) => b.a * b.r - a.a * a.r);
+    const bright = all.splice(0, clamp(Math.round(W / 64), 10, 26));
+    for (const s of all) { x.globalAlpha = s.a * .72; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill(); }
+    for (const s of bright) {
+      const e = make("i", "sky-star", air);
+      e.style.left = `${s.x.toFixed(1)}px`; e.style.top = `${s.y.toFixed(1)}px`;
+      e.style.width = e.style.height = `${(s.r * 2.2).toFixed(1)}px`;
+      going(e, [rnd(1.4, 4.6), 4]);
+    }
+  }
+
+  // The glitter on the water: a path under the sun or moon, in four pictures that fade in and out of step with each
+  // other and go wherever it goes, and one of stray sparkles over the whole lake.
+  function glitter() {
+    const paint = (x, n, wide, strong) => {
+      for (let i = 0; i < n; i++) {
+        const at = rnd(0, wide), y = rnd(0, 1), w = rnd(8, 40) * (.4 + y), a = strong(at) * (dark ? .7 : 1);
+        x.fillStyle = dark ? `rgba(255,248,228,${a})` : `rgba(255,250,234,${a})`;
+        x.fillRect(at - w / 2, 4 + y ** 1.4 * (LAKE - 8), w, 1.5 + y * 1.5);
+      }
+    };
+    const scale = Math.min(sharp, 1.5), far = Math.max(90, W * .16), wide = far * 2 + 40;
+    const strays = picture("sky-strays", lake, W, LAKE, scale);
+    paint(strays.x, W / 14, W, () => .12);
+    going(strays.c, [5, 4]);
+    path = make("div", "sky-path", lake);
+    for (let i = 0; i < 4; i++) {
+      const p = picture("sky-glint", path, wide, LAKE, scale);
+      p.c.style.width = `${wide}px`; p.c.style.marginLeft = `${-wide / 2}px`;
+      paint(p.x, wide / 36, wide, x => Math.max(0, 1 - Math.abs(x - wide / 2) / far) * .9 + .1);
+      going(p.c, [rnd(1.3, 3.6), 4], [5, 4]);
+    }
+  }
+
+  function shine() {                                      // puts the sun or moon, its beams and its glitter where it belongs
+    const { x, y, r } = orbSpot, at = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+    orb.style.setProperty("--r", `${r.toFixed(1)}px`);
+    orb.style.transform = at;
+    if (beams) beams.parentNode.style.transform = at;
+    path.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  }
+
+  function shootingStar() {
+    clearTimeout(shootingStar.t);
+    if (!dark) return;
+    shootingStar.t = setTimeout(() => {
+      shootingStar();
+      if (!moving()) return;
+      const e = make("i", "sky-shoot", air), turn = rnd(146, 160), far = 420;
+      const from = `translate3d(${rnd(W * .15, W * .85).toFixed()}px,${rnd(10, sea * .35).toFixed()}px,0) rotate(${turn.toFixed(1)}deg)`;
+      e.style.width = `${rnd(110, 200).toFixed()}px`;
+      e.animate([{ transform: `${from} translateX(0)`, opacity: 0 }, { transform: `${from} translateX(${far / 2}px)`, opacity: 1 },
+        { transform: `${from} translateX(${far}px)`, opacity: 0 }], { duration: 900 }).finished.catch(() => {}).finally(() => e.remove());
+    }, rnd(6000, 13000));
+  }
+
+  // ---------- the aurora ----------
+  // one soft vertical stroke per colour, stamped many times along each curtain
   const strip = (rgb) => {
     const c = document.createElement("canvas"); c.width = 1; c.height = 64;
     const x = c.getContext("2d"), g = x.createLinearGradient(0, 64, 0, 0);
@@ -81,181 +195,102 @@
     g.addColorStop(.35, `rgba(${rgb},.35)`); g.addColorStop(1, `rgba(${rgb},0)`);
     x.fillStyle = g; x.fillRect(0, 0, 1, 64); return c;
   };
-  const curtains = [
-    { s: strip("90,240,190"), base: .5, amp: 34, f: .0031, sp: .22, tall: 1, a: .8, ph: 0 },
-    { s: strip("120,255,160"), base: .62, amp: 24, f: .0047, sp: -.16, tall: .75, a: .6, ph: 2 },
-    { s: strip("160,120,250"), base: .38, amp: 40, f: .0024, sp: .12, tall: .8, a: .45, ph: 4 },
-  ];
-
-  // The canvas's drawing is made at exactly the size it is shown, and redone whenever that size changes for any reason:
-  // the window resized, snapped to half the screen, zoomed, a phone turned, or the stylesheet arriving after this script
-  // first ran (which used to leave a 150px-tall drawing stretched over the whole sky, with an oval moon).
-  const size = () => { const r = canvas.getBoundingClientRect(); return { w: Math.round(r.width) || innerWidth, h: Math.round(r.height) || 560 }; };
-  function layout() {
-    ({ w: W, h: H } = size()); sea = Math.max(H - 150, H * .6);
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    glow.width = Math.ceil(W / 6); glow.height = Math.ceil(sea / 6);
-    dark = root.classList.contains("dark");
-    stars = Array.from({ length: Math.round(W * sea / 4200) }, () => ({
-      x: rnd(0, W), y: sea * rnd(0, 1) ** 1.6, r: rnd(.4, 1.4), p: rnd(0, 6.3), v: rnd(.6, 2.2), a: rnd(.35, 1) }));
-    wisps = Array.from({ length: 18 }, () => ({ x: rnd(-200, W), y: sea * rnd(.06, .8), k: rnd(.9, 2.4), v: rnd(5, 14) }));
-    glints = Array.from({ length: Math.round(W / 9) }, () => ({ x: rnd(0, W), y: rnd(0, 1), w: rnd(8, 40), p: rnd(0, 6.3), v: rnd(.8, 2.4) }));
-    place();
-    frame(performance.now(), true);
+  const aurora = { timer: 0, frame: 0, quiet: 0 };
+  function northernLights() {
+    const w = Math.ceil(W / 6), h = Math.ceil(sea / 6);
+    aurora.curtains ||= [
+      { s: strip("90,240,190"), base: .5, amp: 34, f: .0031, sp: .22, tall: 1, a: .8, ph: 0 },
+      { s: strip("120,255,160"), base: .62, amp: 24, f: .0047, sp: -.16, tall: .75, a: .6, ph: 2 },
+      { s: strip("160,120,250"), base: .38, amp: 40, f: .0024, sp: .12, tall: .8, a: .45, ph: 4 },
+    ];
+    aurora.glow = document.createElement("canvas"); aurora.glow.width = w + 8; aurora.glow.height = h;   // 4 over each side
+    aurora.g = aurora.glow.getContext("2d");
+    aurora.up = picture("sky-aurora", air, w, h, 1).x;    // the night sky with the curtains in it...
+    aurora.down = picture("sky-aurora", lake, w, 25, 1).x; // ...and their reflection on the water
+    const night = aurora.night = aurora.up.createLinearGradient(0, 0, 0, h);
+    night.addColorStop(0, "#0a1a2b"); night.addColorStop(.45, "#183957"); night.addColorStop(1, "#5d7f95");
+    const fade = aurora.fade = aurora.down.createLinearGradient(0, 0, 0, 25);
+    fade.addColorStop(0, "#000"); fade.addColorStop(.5, "#000"); fade.addColorStop(1, "transparent");
   }
-
-  function sky() {
-    const g = ctx.createLinearGradient(0, 0, 0, sea);
-    const [top, mid, low] = dark ? ["#0a1a2b", "#183957", "#5d7f95"] : ["#9fcbc5", "#c6e0dc", "#ffe2b4"];
-    g.addColorStop(0, top); g.addColorStop(.45, mid); g.addColorStop(1, low);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, sea);
-    const w = ctx.createLinearGradient(0, sea, 0, H);
-    w.addColorStop(0, dark ? "#e9b48e" : "#ffd59a"); w.addColorStop(.06, dark ? "#3c5c63" : "#a9d2c6");
-    w.addColorStop(1, dark ? "#22423f" : "#4c928a");
-    ctx.fillStyle = w; ctx.fillRect(0, sea, W, H - sea);
-  }
-
-  function aurora(t) {
-    gctx.clearRect(0, 0, glow.width, glow.height);
-    gctx.globalCompositeOperation = "lighter";
-    const q = 6;
-    for (const c of curtains) {
-      for (let x = 0; x < glow.width; x++) {
-        const px = x * q;
+  function drawAurora(now) {
+    const { g, glow, up, down } = aurora, t = now / 1000, q = 6, wide = glow.width, w = wide - 8, h = glow.height;
+    g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+    g.clearRect(0, 0, wide, h);
+    g.globalCompositeOperation = "lighter";
+    for (const c of aurora.curtains) {
+      for (let x = 0; x < wide; x += 2) {
+        const px = (x - 4) * q;
         const y = (sea * c.base + Math.sin(px * c.f + t * c.sp + c.ph) * c.amp
           + Math.sin(px * c.f * 2.7 - t * c.sp * 1.6) * c.amp * .45) / q;
         const pulse = .5 + .5 * Math.sin(px * .006 + t * .5 + c.ph) * Math.sin(px * .0021 - t * .19);
-        const h = (90 + 230 * c.tall * (.4 + pulse)) / q;
-        gctx.globalAlpha = c.a * (.35 + .65 * pulse);
-        gctx.drawImage(c.s, x, y - h, 2, h);
+        const tall = (90 + 230 * c.tall * (.4 + pulse)) / q;
+        g.globalAlpha = c.a * (.35 + .65 * pulse);
+        g.drawImage(c.s, x, y - tall, 4, tall);
       }
     }
-    gctx.globalAlpha = 1; gctx.globalCompositeOperation = "source-over";
-    ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.filter = "blur(5px)";
-    ctx.drawImage(glow, 0, 0, W, sea);
-    ctx.globalAlpha = .35; ctx.filter = "blur(10px)";             // its reflection on the water
-    ctx.translate(0, sea * 2); ctx.scale(1, -1);
-    ctx.drawImage(glow, 0, sea - (H - sea), W, H - sea);
-    ctx.restore();
+    up.globalCompositeOperation = "source-over"; up.filter = "none";
+    up.fillStyle = aurora.night; up.fillRect(0, 0, w, h);
+    up.globalCompositeOperation = "screen"; up.filter = "blur(.9px)";
+    up.drawImage(glow, -4, 0);
+    down.globalCompositeOperation = "source-over";
+    down.clearRect(0, 0, w, 25);
+    down.save(); down.globalAlpha = .42; down.filter = "blur(1.2px)"; down.translate(0, 25); down.scale(1, -1);
+    down.drawImage(glow, -4, 0, wide, 25);
+    down.restore();
+    down.globalCompositeOperation = "destination-in";     // fading out toward the shore
+    down.fillStyle = aurora.fade; down.fillRect(0, 0, w, 25);
+  }
+  const moving = () => !still.matches && !document.hidden && !root.classList.contains("lite");
+  function runAurora() {
+    clearTimeout(aurora.timer); cancelAnimationFrame(aurora.frame);
+    if (!dark || !moving()) return;
+    aurora.timer = setTimeout(() => {
+      // while a finger or wheel moves the page, and under an open dialog, the curtains hold still
+      if (performance.now() < aurora.quiet || document.querySelector("dialog[open]")) return runAurora();
+      aurora.frame = requestAnimationFrame(now => { drawAurora(now); runAurora(); });
+    }, 80);
   }
 
-  function orb(t) {
-    const { x, y, r } = orbAt(), breath = 1 + .045 * Math.sin(t * .9);
-    const halo = dark ? "rgba(214,232,255," : "rgba(255,186,101,";
-    for (const [k, a] of [[2.6 * breath, .1], [1.75 * breath, .16], [1.35, .2]]) {
-      ctx.fillStyle = halo + a + ")"; ctx.beginPath(); ctx.arc(x, y, r * k, 0, 7); ctx.fill();
-    }
-    const g = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
-    if (dark) { g.addColorStop(0, "#fffdf2"); g.addColorStop(1, "#f6eccb"); }
-    else { g.addColorStop(0, "#ffd08c"); g.addColorStop(1, "#ffb25a"); }
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  // ---------- putting the scene together ----------
+  // Made again only when the sky's size or the theme changes. A phone's toolbar sliding in or out also fires "resize"
+  // but leaves the sky's size alone, so nothing happens then.
+  const size = () => { const r = scene.getBoundingClientRect(); return { w: Math.round(r.width) || innerWidth, h: Math.round(r.height) || 560 }; };
+  function build() {
+    const s = size();
+    W = s.w; sea = Math.max(s.h - LAKE, 1); sharp = Math.min(devicePixelRatio || 1, 2);
+    dark = root.classList.contains("dark");
+    air.replaceChildren(); lake.replaceChildren();
+    beams = null;
+    if (dark) { northernLights(); drawAurora(performance.now()); stars(); }
+    else beams = sunbeams();
+    if (beams) make("div", "sky-turning", air).append(beams);
+    clouds();
+    orb = make("div", "sky-orb", air);
+    going(make("i", "sky-halo", orb), [3.4, 4]); make("i", "sky-disc", orb);
+    if (beams) { const R = Math.max(W, sea + LAKE) * .9; beams.style.width = beams.style.height = `${2 * R}px`; beams.style.margin = `${-R}px`; }
+    glitter();
+    place(); shine();
+    shootingStar(); runAurora();
   }
 
-  function water(t) {
-    const { x } = orbAt(), lake = H - sea;
-    ctx.save(); ctx.globalCompositeOperation = "screen";
-    for (const g of glints) {                       // the glitter path under the sun or moon, and a few stray sparkles
-      const d = Math.abs(g.x - x) / (W * .16);
-      const a = (Math.max(0, 1 - d) * .9 + .12) * (.5 + .5 * Math.sin(t * g.v + g.p));
-      if (a < .05) continue;
-      const y = sea + 4 + g.y ** 1.4 * (lake - 8), w = g.w * (.4 + g.y);
-      ctx.fillStyle = dark ? `rgba(255,246,220,${a * .7})` : `rgba(255,248,226,${a})`;
-      ctx.fillRect(g.x - w / 2 + Math.sin(t * .6 + g.p) * 6, y, w, 1.5 + g.y * 1.5);
-    }
-    ctx.restore();
-  }
-
-  function beams(t) {
-    const { x, y } = orbAt(), R = Math.max(W, H) * .9;
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, sea); ctx.clip();
-    ctx.translate(x, y); ctx.rotate(t * .018); ctx.globalCompositeOperation = "screen";
-    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
-    g.addColorStop(0, "rgba(255,236,200,.34)"); g.addColorStop(.35, "rgba(255,236,200,.1)"); g.addColorStop(1, "rgba(255,236,200,0)");
-    ctx.fillStyle = g;
-    for (let i = 0; i < 14; i++) {
-      const a = i / 14 * Math.PI * 2, w = .05 + .035 * Math.sin(i * 2.3 + t * .35);
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a - w, a + w); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function cloudWisps(t) {
-    ctx.fillStyle = dark ? "rgba(255,249,230,.08)" : "rgba(255,251,238,.7)";
-    for (const w of wisps) {
-      const x = ((w.x + t * w.v + 300) % (W + 600)) - 300, y = w.y, k = w.k;
-      ctx.beginPath(); ctx.moveTo(x, y);
-      ctx.quadraticCurveTo(x + 55 * k, y - 6 * k, x + 125 * k, y);
-      ctx.lineTo(x + 27 * k, y + 2 * k); ctx.closePath(); ctx.fill();
-    }
-  }
-
-  function night(t, now) {
-    ctx.fillStyle = "#fff6d9";
-    for (const s of stars) {
-      ctx.globalAlpha = s.a * (.55 + .45 * Math.sin(t * s.v + s.p));
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if (!shoot && now > nextShoot && !still.matches) {
-      shoot = { x: rnd(W * .15, W * .85), y: rnd(10, sea * .35), t0: now, ang: rnd(2.55, 2.8), len: rnd(110, 200) };
-    }
-    if (shoot) {
-      const p = (now - shoot.t0) / 900;
-      if (p >= 1) { shoot = null; nextShoot = now + rnd(6000, 13000); return; }
-      const d = p * 420, hx = shoot.x + Math.cos(shoot.ang) * d, hy = shoot.y + Math.sin(shoot.ang) * d;
-      const tx = hx - Math.cos(shoot.ang) * shoot.len, ty = hy - Math.sin(shoot.ang) * shoot.len;
-      const g = ctx.createLinearGradient(hx, hy, tx, ty);
-      g.addColorStop(0, `rgba(255,252,235,${Math.sin(p * Math.PI)})`); g.addColorStop(1, "rgba(255,252,235,0)");
-      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
-    }
-  }
-
-  let last = 0, raf = 0;
-  function frame(now, force) {
-    if (force && raf) cancelAnimationFrame(raf);  // a forced redraw replaces the one already waiting, never doubles it
-    raf = 0;
-    if (!force && now - last < 33) return loop();
-    last = now;
-    const t = now / 1000;
-    sky();
-    if (dark) night(t, now); else beams(t);
-    cloudWisps(t);
-    orb(t);
-    if (dark) aurora(t);
-    water(t);
-    loop();
-  }
-  function loop() {
-    if (raf || scrolling || still.matches || document.hidden || scrollY > H + 300) return;
-    raf = requestAnimationFrame(frame);
-  }
-  // While a finger or wheel moves the page the sky holds its last frame, then carries on a moment after it stops.
-  function scrolled() {
-    scrolling = true;
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    clearTimeout(scrolled.t);
-    scrolled.t = setTimeout(() => { scrolling = false; loop(); }, 180);
-  }
-
-  nextShoot = performance.now() + 2500;
-  layout();
-  // A phone's toolbar sliding in or out also fires "resize"; only a real change of the canvas's size redraws the scene.
+  build();
   const resized = () => {
-    clearTimeout(layout.t);
-    layout.t = setTimeout(() => { const s = size(); if (s.w !== W || Math.abs(s.h - H) > 1) layout(); }, 80);
+    clearTimeout(resized.t);
+    resized.t = setTimeout(() => { const s = size(); if (s.w !== W || Math.abs(s.h - LAKE - sea) > 1) build(); }, 80);
   };
   addEventListener("resize", resized);
   // The headline, the "Canada at work" card (it arrives a moment after the page) and the fonts move the open patch of
-  // sky; the sun or moon follows them there without redrawing the stars and clouds.
+  // sky; the sun or moon glides there.
   const moved = () => {
-    clearTimeout(place.t);
-    place.t = setTimeout(() => { const o = orbSpot; place(); if (o.x !== orbSpot.x || o.y !== orbSpot.y || o.r !== orbSpot.r) frame(performance.now(), true); }, 80);
+    clearTimeout(moved.t);
+    moved.t = setTimeout(() => {
+      const o = orbSpot;
+      place();
+      if (Math.abs(o.x - orbSpot.x) + Math.abs(o.y - orbSpot.y) + Math.abs(o.r - orbSpot.r) > .5) shine();
+    }, 80);
   };
   if (window.ResizeObserver) {
-    new ResizeObserver(resized).observe(canvas);
+    new ResizeObserver(resized).observe(scene);
     const watch = new ResizeObserver(moved);
     for (const sel of [".hero .intro", ".hero h1", ".top", ".controls"]) { const e = document.querySelector(sel); if (e) watch.observe(e); }
     const intro = document.querySelector(".hero .intro");
@@ -263,9 +298,42 @@
       .observe(intro, { childList: true });
   }
   if (document.fonts) document.fonts.ready.then(moved);
-  addEventListener("scroll", scrolled, { passive: true });
-  document.addEventListener("visibilitychange", loop);
-  still.addEventListener("change", () => frame(performance.now(), true));
-  new MutationObserver(() => { if (dark !== root.classList.contains("dark")) layout(); })
+  addEventListener("scroll", () => { aurora.quiet = performance.now() + 180; }, { passive: true });
+  document.addEventListener("visibilitychange", runAurora);
+  still.addEventListener("change", runAurora);
+  new MutationObserver(() => { if (dark !== root.classList.contains("dark")) { build(); pace(); } })
     .observe(root, { attributes: true, attributeFilter: ["class"] });
+
+  // ---------- a slow computer ----------
+  // A few seconds after the page is in, look at how fast it really draws. If two looks in a row find it under about 40
+  // pictures a second, the sky holds still and the header's glass stops blurring (".lite" in glass.css) for the rest of
+  // the visit, so that all the strength there is goes to scrolling and opening jobs. The helpers then never keep a tap
+  // waiting either (critters.js).
+  const lite = () => { root.classList.add("lite"); runAurora(); };
+  const store = { get: () => { try { return sessionStorage.getItem("lite"); } catch { return null; } },
+                  set: () => { try { sessionStorage.setItem("lite", "1"); } catch { /* storage off */ } } };
+  function look(next) {                                   // the usual time between two pictures, over 45 of them
+    const gaps = [];
+    let last = 0;
+    const f = t => {
+      if (document.hidden) return next(0);
+      if (last) gaps.push(t - last);
+      last = t;
+      gaps.length < 45 ? requestAnimationFrame(f) : next(gaps.sort((a, b) => a - b)[22]);
+    };
+    requestAnimationFrame(f);
+  }
+  function pace(looks = 0) {
+    clearTimeout(pace.t);
+    if (still.matches || root.classList.contains("lite")) return;
+    pace.t = setTimeout(() => {
+      if (document.hidden || document.querySelector(".boot")) return pace(looks);
+      look(gap => {
+        if (!gap) return pace(looks);                     // the tab was put away meanwhile: look again later
+        if (gap <= 25) return;
+        if (looks) { store.set(); lite(); } else pace(1);
+      });
+    }, looks ? 1500 : 3000);
+  }
+  if (store.get()) lite(); else pace();
 })();

@@ -202,14 +202,14 @@
       if (t) this.launch(at, lift, { x: this.x, y: t.y });
     }
     // Take off on a ballistic arc that lands on `t`: high enough to clear the way, quick enough to look athletic.
-    // `most`: the longest the flight may take (a quick errand bounds there in one snappy leap, under stronger gravity)
+    // `most`: the longest the flight may take (a quick errand dashes there in one snappy leap, under stronger gravity)
     launch(at, lift, t, most = .82) {
       const m = this.m, k = this.k, x0 = this.x, y0 = this.y, dx = t.x - x0;
       const rise = lift ?? (16 * k + Math.abs(dx) * m.arc + Math.abs(t.y - y0) * .06);
       const high = Math.max(y0, t.y) + 8 * k;              // the arc tops out below the top of the screen
       const top = clamp(Math.max(y0, t.y) + rise, high, Math.max(high, floorTop() - 54 * k));
       let G = m.gravity;
-      const T = Math.sqrt(2 * (top - y0) / G) + Math.sqrt(2 * (top - t.y) / G), dur = clamp(T, .26, most);
+      const T = Math.sqrt(2 * (top - y0) / G) + Math.sqrt(2 * (top - t.y) / G), dur = clamp(T, Math.min(.26, most), most);
       G *= (T / dur) ** 2;
       this.vy = Math.sqrt(2 * G * (top - y0)); this.vx = dx / dur;
       this.flight = { at, g: G, y0, t: 0, T: dur };
@@ -246,7 +246,10 @@
       for (const s of this.springs) s.step(h);
       const m = this.m, k = this.k, g = this.goal;
       if (g) { if (this.gv) g.lost = 0; else if ((g.lost += h) > .35) this.arrive(false); }
-      if (this.flight) return this.fly(h);
+      if (this.flight) {                             // the visitor is waiting: turn round in the air, never finish a leap first
+        if (g?.quick && this.gv && this.flight.at !== g.at) this.launch(g.at, g.lift, this.gv, g.quick);
+        return this.fly(h);
+      }
       if (this.perch) {                              // ride along with what it stands on; fall if it goes away
         const p = this.pv;
         if (!p) { this.fall(); return this.fly(h); }
@@ -265,7 +268,7 @@
         } else if (!this.perch && adx > (g.reach ?? m.reach) * k) { want = sign(dx) * this.cruise(g.pace, adx); steer = true; }
         else if (!this.prep) {                         // gather itself, then jump: a beat when running, longer from a stand
           this.prep = { at: g.at, lift: g.lift, most: g.quick,
-                        left: g.quick ? .06 : (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
+                        left: g.quick ? .03 : (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
         }
       }
       if (this.prep) {
@@ -414,6 +417,8 @@
         this.css(this.load, `translate(${(this.turn.v * 10 * k + lag).toFixed(1)}px,${(this.bob - c * 18 * k).toFixed(1)}px) rotate(${(lag * 1.4 + this.pitch.v * .35).toFixed(1)}deg)`);
       }
     }
+    // just standing about: breathing and a slow sway of the tail
+    calm() { return this.ground && !this.goal && !this.pose && !this.prep && !this.perch && !this.load && Math.abs(this.vx) < 4 && Math.abs(this.turn.v - this.face) < .02; }
     settled() { return this.asleep && this.lying.v > .97 && !this.flight && !this.goal && !this.pose && Math.abs(this.vx) < 1; }
     hold(label) {
       this.drop();
@@ -490,12 +495,12 @@
   try { localStorage.removeItem("helpers"); } catch { /* storage off */ }
   let booting = root.classList.contains("booting"), scrollV = 0;
   const crew = {
-    list: [], raf: 0, last: 0,
+    list: [], raf: 0, pause: 0, last: 0,
     can() { return helpersOn() && !still.matches && !document.hidden && !booting; },
     start() {
       if (this.raf || !this.can()) return;
       for (const c of this.list) c.el.classList.remove("dozing");
-      this.last = performance.now();
+      if (this.pause) { clearTimeout(this.pause); this.pause = 0; } else this.last = performance.now();
       this.raf = requestAnimationFrame(t => this.tick(t));
     },
     tick(now) {
@@ -513,7 +518,9 @@
       }
       // both curled up asleep and still: hand the breathing to CSS and let the page rest
       if (this.list.every(c => c.settled())) { for (const c of this.list) c.el.classList.add("dozing"); return; }
-      this.raf = requestAnimationFrame(t => this.tick(t));
+      // both only standing about: 20 pictures a second are plenty (whatever makes them move calls start, and they are off)
+      if (this.list.every(c => c.calm())) this.pause = setTimeout(() => { if (this.pause) this.start(); }, 34);
+      else this.raf = requestAnimationFrame(t => this.tick(t));
     },
   };
   const fox = new Critter("fox", layer), beaver = new Critter("beaver", layer);
@@ -574,7 +581,7 @@
     const now = performance.now(), dt = Math.max(8, now - lastST);
     scrollV += ((scrollY - lastSY) / dt * 1000 - scrollV) * .3;
     lastSY = scrollY; lastST = now;
-    poke(); crew.start();
+    poke();
   }, { passive: true });
   addEventListener("pointermove", () => { lastInput = performance.now(); }, { passive: true });
   addEventListener("pointerdown", poke, { passive: true });
@@ -762,8 +769,8 @@
   // bound up onto it and press it with a paw; `contact` runs the moment the paw comes down
   async function tap(c, target, rel, contact, how) {
     if (!await c.go(spot(target, rel), how)) return false;
-    const done = c.act("tap", 380);
-    await wait(still.matches ? 0 : 150);
+    const done = c.act("tap", how?.quick ? 230 : 380);
+    await wait(still.matches ? 0 : how?.quick ? 55 : 150);
     ripple(c.x, floorTop() - c.y);
     bump(element(target));
     contact?.();
@@ -819,24 +826,27 @@
   }
   // A tap the visitor makes that waits for a paw (a star, a job card, a step on the Tracker): the board asks, holding
   // the change, and sets nothing if no helper comes (they are off, still, or the thing is off screen), so it happens at
-  // once. Otherwise the helper drops whatever it is doing, bounds over in one quick leap (shorter the closer it is) and
-  // presses it, and `ask.show` makes the change under its paw; then `after` runs. The board never waits longer than
-  // `wait`.
+  // once. Otherwise the helper drops whatever it is doing, dashes over in one quick leap (shorter the closer it is) and
+  // presses it, and `ask.show` makes the change under its paw; then `after` runs. The visitor is waiting, so all of it
+  // takes about a third of a second (the tap still feels answered at once), and the board never waits longer than `wait`.
   function press(c, ask, target, rel, after) {
-    ask.wait = 1300;
+    ask.wait = 650;
     c.do(async () => {
       const at = spot(target, rel)(), far = at ? Math.hypot(at.x - c.x, at.y - c.y) : 0;
-      const how = { reach: 4000, quick: clamp(.34 + far / 2600, .34, .6) };
+      const how = { reach: 4000, quick: clamp(.13 + far / 5200, .15, .26) };
       if (!await tap(c, target, rel, () => ask.show(element(target)), how)) return ask.show();
       await after?.();
     }, true);
   }
   const ready = el => helpersOn() && !booting && !still.matches && visible(el);
+  // On a slow computer (".lite", ui/sky.js) nothing waits for them: the change comes first and they come after it (react).
+  const slow = () => root.classList.contains("lite");
 
   // A star (the board's "jobstar"): the beaver presses it, the star turns on (or off) under its paw, and a job starred
   // is hauled up to Starred. The list may be redrawn meanwhile, so the star is found again by its job key.
   let starAsked = 0;
   document.addEventListener("jobstar", e => {
+    if (slow()) return;
     const ask = e.detail, key = ask.key;
     starAsked = performance.now();
     if (ask.cancel || !ready(ask.button)) return;   // a second tap before the paw came down: the trip ends in a pat
@@ -851,6 +861,7 @@
   // paw, and the fox hops onto the posting's title.
   let openAsked = 0;
   document.addEventListener("jobopen", e => {
+    if (slow()) return;
     const ask = e.detail, href = ask.link.getAttribute("href"), r0 = visible(ask.link);
     openAsked = performance.now();
     if (!ready(ask.link)) return;
@@ -867,6 +878,7 @@
   // with the tabs scrolled away, after the card to its new place; if the card stayed put, it gives a little cheer.
   let moveAsked = 0;
   document.addEventListener("jobmove", e => {
+    if (slow()) return;
     const ask = e.detail;
     moveAsked = performance.now();
     if (!ready(ask.button)) return;
@@ -942,13 +954,13 @@
       if (made) mo.observe(made, { childList: true, characterData: true, subtree: true });
       setTimeout(resolve, 5000);     // never hold the page back for long
     });
-    const left = (still.matches ? 200 : 650) - (performance.now() - t0);   // long enough not to flash
+    const left = (still.matches ? 200 : 480) - (performance.now() - t0);   // long enough not to flash
     if (left > 0) await wait(left);
     clearInterval(tick);
     const jobs = +((made?.textContent.match(/\d[\d,]*/) || ["0"])[0].replace(/,/g, ""));
     msg.textContent = "Ready";
     if (jobs) {                                // count up to the real number of open jobs
-      const t1 = performance.now(), span = still.matches ? 1 : 340;
+      const t1 = performance.now(), span = still.matches ? 1 : 280;
       await new Promise(done => {
         const step = now => {
           const k = Math.min(1, (now - t1) / span);
@@ -958,7 +970,7 @@
         requestAnimationFrame(step);
       });
     }
-    await wait(still.matches ? 60 : 90);
+    await wait(60);
 
     root.classList.add("revealing");
     scene.classList.add("leaving");

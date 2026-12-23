@@ -124,7 +124,8 @@ Alberta Health Services is paused (`"enabled": false`): its site answers Job Fin
 because the collector says honestly that it is a program, not a browser. Its reader is ready if that changes.
 
 The site has no passkey (since 2026-12-15): the jobs are public postings, published as `board.json`, with their
-posting text in `text/00.json` to `text/31.json` (fetched after the list shows, so the board opens quickly).
+posting text in `text/` (the page fetches the small file with a job's text when that job is opened) and word lists for the
+search in `search/` (`pipeline/site_data.py`; why: "Keeping the site fast" in `docs/HANDOFF.md`).
 `list.html#/job/...` links still open their job.
 
 One-time setup, in the repository's **Settings**:

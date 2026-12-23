@@ -1,26 +1,32 @@
 /* The glass look (switched on by ui/look.js). Loaded after board.css. A living sky and lake are the ground of the whole
-   page and every working surface is frosted glass held over it, so the sky, sun and water tint what sits on top. */
+   page and every working surface is glass held over it, so the sky, sun and water tint what sits on top.
+   Kept smooth by three rules (measured: they are what made slow computers stutter):
+   1. One live blur only, behind the header, where the page slides under it. A blur is worked out again for every
+      picture in which anything behind it moved. Every other surface is denser glass over a sky that is soft already.
+   2. What moves for ever moves by transform or opacity alone: the graphics chip does that without repainting.
+   3. .lite (a computer too slow even so, see "pace" in ui/sky.js) stops the sky and swaps the header's blur for denser glass. */
 
 :root {
-  --glass: light-dark(rgb(255 255 255 / .58), rgb(14 34 38 / .52));
-  --glass-strong: light-dark(rgb(255 255 255 / .8), rgb(13 30 34 / .74));
+  --glass: light-dark(rgb(255 255 255 / .7), rgb(14 34 38 / .7));
+  --glass-strong: light-dark(rgb(252 254 253 / .92), rgb(13 31 36 / .91));   /* long text: clouds and glitter must not cross the words */
+  --glass-solid: linear-gradient(light-dark(#f5f8f6, #11282d), light-dark(#dcebe7, #0b2024));   /* dialogs */
   --glass-soft: light-dark(rgb(255 255 255 / .38), rgb(255 255 255 / .05));
   --glass-rim: light-dark(rgb(255 255 255 / .75), rgb(255 255 255 / .11));
   --glass-shine: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .1));
   --glass-line: light-dark(rgb(21 47 48 / .1), rgb(255 255 255 / .09));
-  --frost: blur(22px) saturate(170%);
   --lift: 0 1px 1px rgb(6 40 36 / .05), 0 18px 44px -14px light-dark(rgb(6 48 42 / .28), rgb(0 0 0 / .55));
   --muted: light-dark(#43595a, #b9cbc8);
   --line: var(--glass-line);
   --sel: light-dark(rgb(214 240 229 / .75), rgb(131 221 192 / .13));
   --warm: light-dark(rgb(255 236 218 / .85), rgb(255 167 122 / .14));
+  --breath: radial-gradient(closest-side, light-dark(rgb(198 224 220 / .94), rgb(20 44 72 / .82)) 52%,
+    light-dark(rgb(198 224 220 / .52), rgb(20 44 72 / .45)) 77%, light-dark(rgb(198 224 220 / .14), rgb(20 44 72 / .12)) 92%, transparent);
   --sky-top: light-dark(#9fcbc5, #0a1a2b);
   --sky-low: light-dark(#c6e0dc, #183957);
 }
 
-/* The sky and lake, fixed behind everything. The sky (ui/sky.js) is drawn and alive: sun, clouds and sunbeams by day,
-   aurora, stars and shooting stars by night, the sun or moon glittering on the water. The root paints the same colours
-   underneath, so the page looks right before the script runs and where it cannot. */
+/* The sky and lake, fixed behind everything. These colours are painted once; what lives in front of them (sun, clouds
+   and sunbeams by day, aurora, stars and shooting stars by night, the glitter on the water) is put there by ui/sky.js. */
 :root {
   --horizon: clamp(400px, 58vh, 620px);
   --lake: light-dark(#4c928a, #22423f);
@@ -35,32 +41,59 @@ body::before {
   content: ""; position: fixed; z-index: -3; left: 0; right: 0; top: 0; height: 100lvh; pointer-events: none;
   background:
     linear-gradient(var(--lake), var(--lake-deep) 70vh) 0 calc(var(--horizon) + 150px) / 100% 100vh no-repeat,
-    linear-gradient(light-dark(#ffd59a, #e9b48e), light-dark(#7fb6ac, #35514d)) 0 var(--horizon) / 100% 152px no-repeat,
-    linear-gradient(var(--sky-top), var(--sky-low) 45%, light-dark(#ffe2b4, #5d7f95)) 0 0 / 100% var(--horizon) no-repeat,
+    linear-gradient(light-dark(#ffd59a, #e9b48e), light-dark(#a9d2c6, #3c5c63) 6%, var(--lake)) 0 var(--horizon) / 100% 151px no-repeat,
+    linear-gradient(var(--sky-top), var(--sky-low) 45%, light-dark(#ffe2b4, #5d7f95)) 0 0 / 100% calc(var(--horizon) + 1px) no-repeat,
     var(--lake-deep);
 }
-canvas.sky { position: fixed; z-index: -2; top: 0; left: 0; width: 100%; height: calc(var(--horizon) + 150px); pointer-events: none; }
-/* fine frost grain over the whole scene, so the glass reads as etched rather than plastic */
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-  z-index: -1; opacity: .3; mix-blend-mode: overlay;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-:root.dark body::after { opacity: .2; }
-/* phones: no full-screen blend layer to recomposite while scrolling */
-@media (hover: none), (pointer: coarse) { body::after { display: none; } }
+.sky { position: fixed; z-index: -2; top: 0; left: 0; right: 0; height: calc(var(--horizon) + 150px); overflow: hidden;
+  contain: strict; pointer-events: none; }
+.sky-air { position: absolute; inset: 0 0 150px; overflow: hidden; }
+.sky-lake { position: absolute; inset: auto 0 0; height: 150px; overflow: hidden; }
+.sky canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.sky i { position: absolute; left: 0; top: 0; display: block; }
+/* The sky's motion. Transform and opacity only; ui/sky.js gives each piece its own length and starting point. */
+.sky-wisp { will-change: transform; animation: sky-drift 200s linear infinite; }
+.sky-wisp svg { display: block; fill: light-dark(rgb(255 251 238 / .7), rgb(255 249 230 / .08)); }
+@keyframes sky-drift { from { transform: translate3d(-310px, 0, 0); } to { transform: translate3d(calc(100vw + 10px), 0, 0); } }
+.sky-orb, .sky-turning, .sky-path { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: transform 1.4s cubic-bezier(.3, .7, .2, 1); }
+.sky-path { height: 100%; }
+.sky-turning .sky-beams { will-change: transform; animation: sky-turn 350s linear infinite; }
+@keyframes sky-turn { to { transform: rotate(1turn); } }
+.sky-disc { width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1); border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, light-dark(#ffd08c, #fffdf2) 5%, light-dark(#ffb25a, #f6eccb) 72%);
+  box-shadow: 0 0 0 calc(var(--r) * .35) light-dark(rgb(255 186 101 / .2), rgb(214 232 255 / .2)); }
+.sky-halo { width: calc(var(--r) * 5.2); height: calc(var(--r) * 5.2);
+  margin: calc(var(--r) * -2.6); will-change: transform; animation: sky-breathe 3.4s linear infinite alternate;
+  background: radial-gradient(closest-side, light-dark(rgb(255 186 101 / .24), rgb(214 232 255 / .24)) 67%,
+    light-dark(rgb(255 186 101 / .1), rgb(214 232 255 / .1)) 67.7% 99%, transparent); }
+/* what goes to and fro follows a sine, in four equal stretches (so that ui/sky.js can count its beats) */
+@keyframes sky-breathe { 0% { transform: scale(.955); } 25% { transform: scale(.968); } 50% { transform: scale(1); } 75% { transform: scale(1.032); } 100% { transform: scale(1.045); } }
+.sky-star { border-radius: 50%; background: #fff6d9; box-shadow: 0 0 5px rgb(255 246 217 / .5); opacity: .8; will-change: opacity;
+  animation: sky-twinkle 3s linear infinite alternate; }
+@keyframes sky-twinkle { 0% { opacity: .16; } 25% { opacity: .28; } 50% { opacity: .58; } 75% { opacity: .88; } 100% { opacity: 1; } }
+.sky-strays { will-change: transform; animation: sky-sway 5s linear infinite alternate; }
+.sky-glint { opacity: .55; will-change: opacity, transform;
+  animation: sky-glitter 2s linear infinite alternate, sky-sway 5s linear infinite alternate; }
+@keyframes sky-glitter { 0% { opacity: .06; } 25% { opacity: .2; } 50% { opacity: .53; } 75% { opacity: .86; } 100% { opacity: 1; } }
+@keyframes sky-sway { 0% { transform: translate3d(-6px, 0, 0); } 25% { transform: translate3d(-4.2px, 0, 0); } 50% { transform: none; } 75% { transform: translate3d(4.2px, 0, 0); } 100% { transform: translate3d(6px, 0, 0); } }
+.sky .sky-shoot { height: 1.6px; border-radius: 1px; transform-origin: 0 50%; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 252 235 / .95)); }
+/* a still sky is the same sky, stopped: each piece stays where it was on its way */
+.lite .sky *, .lite .pulse-dot::after { animation-play-state: paused; will-change: auto; }
+@media (prefers-reduced-motion: reduce) { .sky * { animation-play-state: paused !important; transition: none !important; will-change: auto; } }
 
 /* Glass recipe */
 .top, .controls, .row, .pane, .none, dialog, #calendar, .tk-welcome, .tk-card, .tk-cal-box, .tk-empty, .tk-tabs button {
   background: var(--glass);
-  -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
   border: 1px solid var(--glass-rim);
   box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift);
 }
-/* Surfaces that come in dozens (job cards, tracker cards, stage tabs) are denser glass with a soft sheen instead of a
-   live blur: a blur behind each of them had to be redrawn on every scroll step, which is what made phones stutter. */
+/* the one live blur: the page slides under the header */
+.top { background: light-dark(rgb(255 255 255 / .66), rgb(12 32 38 / .66));
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+.lite .top { background: light-dark(rgb(235 246 243 / .97), rgb(14 36 44 / .97)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Surfaces that come in dozens (job cards, tracker cards, stage tabs) are denser glass with a soft sheen */
 .row, .tk-card, .tk-tabs button, .none {
-  -webkit-backdrop-filter: none; backdrop-filter: none;
   background: linear-gradient(170deg, light-dark(rgb(255 255 255 / .84), rgb(30 62 64 / .74)),
     light-dark(rgb(244 250 248 / .78), rgb(14 36 40 / .72)));
 }
@@ -86,8 +119,7 @@ nav a[aria-current]::after { bottom: 8px; left: 50%; width: 5px; height: 5px; bo
 .intro { padding: 58px 0 92px; position: relative; }
 /* a breath of sky behind the headline keeps it legible over the drawn range */
 .intro::before { content: ""; position: absolute; z-index: -1; inset: -20px auto 20px -10%; width: min(860px, 80%);
-  background: radial-gradient(closest-side, light-dark(rgb(198 224 220 / .94), rgb(20 44 72 / .82)) 55%, transparent);
-  filter: blur(6px); }
+  background: var(--breath); }
 /* sized by the window's width and, on short windows (a laptop split in half, a phone on its side), by its height too */
 h1 { font-size: clamp(42px, min(5.4vw, 10.5vh), 86px); line-height: 1.02; text-wrap: balance; }
 h1 em { color: light-dark(#075847, #9ff0d1); }
@@ -101,8 +133,7 @@ h1 em { color: light-dark(#075847, #9ff0d1); }
 .region option, .sort option { background: light-dark(#fff, #16282a); }
 
 /* Buttons: primary is a polished gem of the accent, secondary is clear glass */
-.btn, .more { background: var(--glass-soft); border-color: var(--glass-rim);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn, .more { background: var(--glass-soft); border-color: var(--glass-rim); }
 .btn.primary {
   background: linear-gradient(180deg, light-dark(#0f7a63, #a4ecd3), light-dark(#075845, #74d2b3));
   border-color: light-dark(#06503f, #b8f4de);
@@ -128,7 +159,7 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 
 /* Results */
 #count { color: light-dark(#0b2624, #f4faf7); }
-.sort { background: var(--glass); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+.sort { background: var(--glass);
   border: 1px solid var(--glass-rim); border-radius: 999px; padding: 0 14px; box-shadow: inset 0 1px 0 var(--glass-shine); }
 .sort [data-icon=sort] { left: 14px; }
 .sort [data-icon=down] { right: 14px; }
@@ -155,26 +186,31 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 .cl.soon { border: 1px solid light-dark(rgb(162 67 28 / .18), rgb(255 191 152 / .2)); }
 
 /* Reading pane: densest glass, for long text */
-.pane { background: var(--glass-strong); top: 92px; max-height: calc(100dvh - 108px);
-  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+.pane { background: var(--glass-strong); top: 92px; max-height: calc(100dvh - 108px); }
 .post .star, .copy { border-color: var(--glass-rim); background: var(--glass-soft); }
 .notice, #types label, .tk-editor { background: light-dark(rgb(255 255 255 / .55), rgb(255 255 255 / .04));
   border: 1px solid var(--glass-line); }
 .text { color: light-dark(#28403f, #d3e1de); }
 
 /* Dialogs */
-dialog { background: var(--glass-strong); -webkit-backdrop-filter: blur(34px) saturate(170%); backdrop-filter: blur(34px) saturate(170%); border-radius: 22px; }
-dialog::backdrop { background: light-dark(rgb(16 52 50 / .28), rgb(2 10 14 / .55)); backdrop-filter: blur(8px) saturate(120%); }
+dialog, #calendar { background: var(--glass-solid); }
+dialog { border-radius: 22px; }
+dialog::backdrop { background: light-dark(rgb(10 42 42 / .6), rgb(2 10 14 / .74)); }
+/* it comes forward as it opens, by transform and opacity alone */
+dialog[open] { animation: dialog-in .24s cubic-bezier(.2, .8, .2, 1); }
+dialog[open]::backdrop { animation: dialog-dim .24s ease-out; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(.975); } }
+@keyframes dialog-dim { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { dialog[open], dialog[open]::backdrop { animation: none; } }
 details { border-color: var(--glass-line); }
 
 /* Tracker */
 .tk-card, .tk-cal-box, .tk-welcome { background: var(--glass-strong); }
 #tracker { position: relative; padding-top: 34px; }
 #tracker::before { content: ""; position: absolute; z-index: -1; inset: 0 auto auto -10%; width: min(860px, 80%); height: 200px;
-  background: radial-gradient(closest-side, light-dark(rgb(198 224 220 / .94), rgb(20 44 72 / .82)) 55%, transparent); filter: blur(6px); }
-#trackerStatus { background: var(--glass-strong); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost);
+  background: var(--breath); }
+#trackerStatus { background: var(--glass-strong);
   border: 1px solid var(--glass-rim); border-radius: 12px; padding: 8px 14px; }
-.tk-tabs button[aria-pressed=true]:not(.stage-all) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 @media (max-width: 859px) {
   :root { --horizon: clamp(520px, 70vh, 680px); }
@@ -221,7 +257,7 @@ details { border-color: var(--glass-line); }
    the card moves under the headline and spans the full width. */
 .intro.with-pulse { display: grid; grid-template-columns: fit-content(58%) minmax(min(400px, 100%), 1fr);
   gap: 14px clamp(28px, 4vw, 64px); align-items: center; padding: clamp(16px, 3.4vh, 30px) 0 clamp(56px, 8vh, 72px); }
-.intro.with-pulse::before { width: min(620px, 50%); }
+.intro.with-pulse::before { width: min(740px, 58%); }
 .intro.with-pulse > h1, .intro.with-pulse > #made { grid-column: 1; }
 .intro.with-pulse > h1 { align-self: end; }
 .intro.with-pulse > #made { align-self: start; }
@@ -230,8 +266,7 @@ details { border-color: var(--glass-line); }
 .pulse {
   container-type: inline-size;             /* the figures below grow and shrink with the card, not the window */
   position: relative; overflow: hidden; display: grid; gap: 10px; padding: 12px 12px 12px; border-radius: 20px;
-  background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
-  border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift);
+  background: var(--glass); border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-shine), var(--lift);
   opacity: 0; translate: 0 18px; scale: .985;
   transition: opacity .7s cubic-bezier(.2, .8, .2, 1), translate .9s cubic-bezier(.2, .8, .2, 1), scale .9s cubic-bezier(.2, .8, .2, 1);
 }
@@ -260,8 +295,10 @@ details { border-color: var(--glass-line); }
   background: light-dark(rgb(21 47 48 / .06), rgb(255 255 255 / .06)); }
 .pulse-close:hover { color: var(--ink); }
 .pulse-pop .pulse-area select { width: 100%; max-width: none; }
-.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #29b07f; box-shadow: 0 0 0 0 #29b07f80; animation: live 2.4s infinite; }
-@keyframes live { 70% { box-shadow: 0 0 0 8px #29b07f00; } 100% { box-shadow: 0 0 0 0 #29b07f00; } }
+.pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #29b07f; }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #29b07f; opacity: 0; will-change: transform, opacity;
+  animation: live 2.4s ease-out infinite; }
+@keyframes live { from { transform: none; opacity: .5; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
 .pulse-area select { width: auto; max-width: 200px; min-height: 36px; padding: 5px 32px 5px 12px; border-radius: 11px; font-size: 13.5px;
   font-weight: 600; appearance: none; background: var(--glass-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2367807c' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 9px center / 15px no-repeat; }
 .pulse-area option { background: light-dark(#fff, #16282a); }
@@ -320,7 +357,7 @@ details { border-color: var(--glass-line); }
 .pc-scrub.on, .pc-dot.on { opacity: 1; }
 .pc-dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; opacity: 0; vector-effect: non-scaling-stroke; }
 .pc-end { fill: var(--accent); stroke: light-dark(#fff, #0d1e20); stroke-width: 2; vector-effect: non-scaling-stroke;
-  animation: beat 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  animation: beat 2.4s ease-in-out 3; transform-box: fill-box; transform-origin: center; }
 @keyframes beat { 50% { scale: 1.35; } }
 .pulse-tip { position: absolute; top: -6px; translate: -50% -100%; padding: 3px 8px; border-radius: 7px; white-space: nowrap;
   font-size: 11.5px; font-weight: 650; color: var(--card); background: var(--ink); pointer-events: none; }
@@ -328,7 +365,7 @@ details { border-color: var(--glass-line); }
 .pulse-foot { font-size: 11px; }
 .pulse-foot a { color: var(--muted); text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .pulse.in .pulse-card, .pulse-pop[open], .pulse-pop[open] .pulse-card, .pulse.in::after, .pc-end, .pulse-dot, .pulse-what.show { animation: none; transition: none; opacity: 1; translate: none; scale: none; }
+  .pulse, .pulse.in .pulse-card, .pulse-pop[open], .pulse-pop[open] .pulse-card, .pulse.in::after, .pc-end, .pulse-dot::after, .pulse-what.show { animation: none; transition: none; opacity: 1; translate: none; scale: none; }
 }
 @media (max-width: 859px) {
   .intro.with-pulse { grid-template-columns: minmax(0, 1fr); }
@@ -421,10 +458,10 @@ html.booting body > :not(script) { visibility: hidden; animation: unveil 0s 4s f
 .boot-glow { position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(transparent, light-dark(#4c928a, #22423f)); }
 .boot-title { position: relative; font: 500 clamp(30px, 4vw, 48px)/1.1 fraunces, Georgia, serif; letter-spacing: -.035em; }
 .boot-stage { position: relative; width: min(560px, 86vw); height: 130px; }
-.boot-line { position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; border-radius: 2px;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 30px); opacity: .55;
-  animation: belt .5s linear infinite; }
-@keyframes belt { to { background-position: -30px 0; } }
+.boot-line { position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; border-radius: 2px; overflow: hidden; opacity: .55; }
+.boot-line::before { content: ""; position: absolute; inset: 0 -30px 0 0;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 30px); animation: belt .5s linear infinite; }
+@keyframes belt { to { transform: translateX(-30px); } }
 .boot .critter { position: absolute; left: auto; top: auto; bottom: 10px; width: 84px; height: 63px; will-change: auto;
   filter: drop-shadow(0 6px 5px rgb(6 30 28 / .28)); }
 .boot .critter .cr-tail { animation: wag 2.8s ease-in-out infinite; }
@@ -465,5 +502,5 @@ html.booting body > :not(script) { visibility: hidden; animation: unveil 0s 4s f
 @media (prefers-reduced-motion: reduce) {
   .boot, .boot.leaving { transition: opacity .3s; clip-path: none; }
   .boot.leaving { opacity: 0; }
-  .boot-line, .boot-card, .revealing * { animation: none !important; }
+  .boot-line::before, .boot-card, .revealing * { animation: none !important; }
 }

@@ -255,6 +255,31 @@ out by `pipeline/abroad.py`. Still only a province, on purpose: "St-Jean, QC" an
 - Code: `pipeline/board.py` + `ui/board.*` (the board), `pipeline/sources/*` (one reader per site), `sources.json`
   (the list of sites), `scripts/build_site.py` (builds the site), `pipeline/trust.py` (scam/spam check).
 
+## Keeping the site fast (2026-12-23; the owner wants it smooth and premium)
+With 62,827 jobs every visitor was downloading and searching 275 MB of posting text, and a full-screen drawing plus a dozen
+blurs were redone up to 60 times a second. Measured on the same machine (no graphics chip, so close to a worst case):
+
+| | before | after |
+|---|---|---|
+| jobs on screen | 3.4 s | 0.5 s |
+| longest freeze while loading | 2.4 s | 0.1 s |
+| memory | 1,101 MB | 35 MB |
+| scrolling, pictures a second | 21 | 42 to 56 |
+| a tapped job opens in | 0.8 to 1.3 s | about 0.3 s |
+
+Keep it that way:
+- **Work that needs the posting text belongs in `pipeline/site_data.py`**, done once when the site is built (Job Lens's job
+  types and education, the search's word lists), never in the visitor's browser. The page only ever fetches the text of
+  the jobs being opened or starred.
+- **Nothing in `ui/board.js` may go over all jobs more than once for one action**, or sort them all again when the order has
+  not changed. Cards already on screen are kept and reused when the list is redrawn.
+- **One live blur (`backdrop-filter`) only, behind the header.** Every other surface is denser glass (top of `ui/glass.css`).
+- **What moves for ever moves by `transform` or `opacity` only.** The sky (`ui/sky.js`) is drawn once and moved by the
+  graphics chip; only the aurora is redrawn, small, 10 times a second.
+- A computer too slow even so gets a still sky, plain glass and no waiting for the helpers (`.lite`, "pace" in `ui/sky.js`).
+- The search finds words in posting text from their beginning ("engin" finds "engineer"; "ware" does not find "software");
+  titles, employers and places still match anywhere.
+
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site

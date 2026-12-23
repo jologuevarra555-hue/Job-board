@@ -209,13 +209,12 @@ h1 em { color: var(--accent); }
 .text li { margin: 5px 0; }
 .text li::marker { color: var(--accent); }
 /* the posting text while its part of the board is still arriving (board.js loadText) */
-.text-loading { display: grid; gap: 12px; padding: 6px 0 18px; }
+.text-loading { display: grid; gap: 12px; padding: 6px 0 18px; animation: text-coming .7s ease-in-out infinite alternate; }
 .text-loading i { display: block; height: 12px; border-radius: 6px; width: 100%;
-  background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--line) 40%, transparent) 50%, var(--line) 75%) 0 0 / 300% 100%;
-  animation: text-shimmer 1.3s linear infinite; }
+  background: var(--line); }
 .text-loading i:nth-of-type(2) { width: 92%; } .text-loading i:nth-of-type(3) { width: 96%; } .text-loading i:nth-of-type(4) { width: 64%; }
-@keyframes text-shimmer { to { background-position: -150% 0; } }
-@media (prefers-reduced-motion: reduce) { .text-loading i { animation: none; } }
+@keyframes text-coming { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .text-loading { animation: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .notice { padding: 16px; border-radius: 12px; background: var(--bg); }
 .check { color: var(--soon); background: var(--warm); margin-top: 16px; }
@@ -226,7 +225,7 @@ h1 em { color: var(--accent); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 dialog, #calendar { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 dialog { width: min(500px, 96vw); max-height: 94dvh; }
-dialog::backdrop { background: #071f2199; backdrop-filter: blur(5px); }
+dialog::backdrop { background: #071f21a6; }
 body:has(dialog[open]) { overflow: hidden; }
 #criteria { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(94dvh - 36px); }
 #criteria h2, fieldset { margin: 0; }
