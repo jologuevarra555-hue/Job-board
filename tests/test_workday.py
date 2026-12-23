@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 
 from pipeline.fetch import Fetched
+from pipeline import workday_place
+from pipeline.locations import resolve
 from pipeline.sources import workday
 from pipeline.sources.listed_jobs import ParseError
 
@@ -33,6 +35,28 @@ class Workday(unittest.TestCase):
         self.assertEqual(total, 3)
         self.assertEqual([r["job_id"] for r in rows], ["R1001", "R1002"])
         self.assertTrue(rows[0]["url"].endswith("/TD_Bank_Careers/job/Edmonton-AB/Personal-Banking-Associate_R1001"))
+
+    def test_a_list_with_the_place_where_others_have_the_number(self):
+        """Michael Kors and Thomson Reuters say "Burnaby" or "Frisco; Toronto" in that field; GoodLife says "Regular"."""
+        jobs = [{"title": "T", "externalPath": f"/job/x/T_R{i}", "bulletFields": [b]} for i, b in enumerate(("Burnaby", "Frisco; Toronto", "Regular", "R9"))]
+        rows, _ = workday.parse_list(json.dumps({"total": 4, "jobPostings": jobs}).encode(), str)
+        self.assertEqual([(r["location"], r["job_id"]) for r in rows], [("Burnaby", "R0"), ("Frisco; Toronto", "R1"), (None, "Regular"), (None, "R9")])
+
+    def test_the_town_in_a_jobs_address(self):
+        """Addresses of 2026-12-23. The page, once read, says the place in full; until then the board had no town for 340 jobs."""
+        at = lambda words: workday_place.place(f"https://x.wd3.myworkdayjobs.com/Careers/job/{words}/Analyst_R1")
+        for words, town in {"Toronto-40-King-St-W-Corp": "Toronto, ON", "Canada-Toronto-Ontario": "Toronto, ON", "Montral-Quebec-CAN": "Montréal, QC",
+                            "CAN-Ontario-Waterloo-500-King-Street-North": "Waterloo, ON", "ParaMed---Thunder-Bay-Ontario": "Thunder Bay, ON",
+                            "Qualicum-Beach-BC": "Qualicum Beach, BC", "Ontario---St-Catharines": "St. Catharines, ON", "Lvis": "Lévis, QC"}.items():
+            self.assertEqual(at(words), town, words)
+        for words in ("Mount-Laurel-New-Jersey", "Houston-1301-Fannin-Corp", "Vancouver-WA", "Quebec-Canada", "United-States-of-America-Frisco-Texas",
+                      "Richmond", "CAN-Quebec---Full-Time-Remote", "Dallas-Infomart-Office-DAI", "Ottawa-IL"):
+            self.assertIsNone(at(words), words)
+        self.assertIsNone(workday_place.place("https://x.wd3.myworkdayjobs.com/Careers"))
+        job = "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Toronto-40-King-St-W-Corp/Principal_R1"
+        self.assertEqual(resolve("accenture", "", "", job, "Principal")[0], {"ON": ["Toronto"]})
+        self.assertEqual(resolve("accenture", "3 Locations", "", job, "Principal"), ({"ON": ["Toronto"]}, True))      # and others, not named yet
+        self.assertEqual(resolve("accenture", "Halifax, NS", "", job, "Principal")[0], {"NS": ["Halifax"]})
 
     def test_shared_workday_address(self):
         s = {"host": "wd10.myworkdaysite.com", "tenant": "leduc", "site": "EXT"}

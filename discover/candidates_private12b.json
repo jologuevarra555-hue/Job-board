@@ -1,0 +1,347 @@
+{
+ "note": "The Private chat's twelfth list, part b of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "eBay Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ebayinc.com",
+   "start": [
+    "https://jobs.ebayinc.com/us/en"
+   ]
+  },
+  {
+   "name": "Etsy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "etsy.com",
+   "start": [
+    "https://careers.etsy.com/"
+   ]
+  },
+  {
+   "name": "Poshmark",
+   "kind": "private",
+   "province": "CA",
+   "domain": "poshmark.com",
+   "start": [
+    "https://poshmark.com/careers"
+   ]
+  },
+  {
+   "name": "Cozey",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cozey.ca",
+   "start": [
+    "https://www.cozey.ca/pages/careers"
+   ]
+  },
+  {
+   "name": "Silk & Snow",
+   "kind": "private",
+   "province": "CA",
+   "domain": "silkandsnow.com",
+   "start": [
+    "https://silkandsnow.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Frank And Oak",
+   "kind": "private",
+   "province": "CA",
+   "domain": "frankandoak.com",
+   "start": [
+    "https://ca.frankandoak.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Native Shoes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nativeshoes.com",
+   "start": [
+    "https://www.nativeshoes.com/pages/careers"
+   ]
+  },
+  {
+   "name": "On Running",
+   "kind": "private",
+   "province": "CA",
+   "domain": "on.com",
+   "start": [
+    "https://www.on.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Peloton",
+   "kind": "private",
+   "province": "CA",
+   "domain": "onepeloton.ca",
+   "start": [
+    "https://www.onepeloton.com/careers"
+   ]
+  },
+  {
+   "name": "Glossier",
+   "kind": "private",
+   "province": "CA",
+   "domain": "glossier.com",
+   "start": [
+    "https://www.glossier.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Revlon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "revlon.com",
+   "start": [
+    "https://www.revlon.com/careers"
+   ]
+  },
+  {
+   "name": "Rocky Mountain Soap",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockymountainsoap.com",
+   "start": [
+    "https://www.rockymountainsoap.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Mucho Burrito",
+   "kind": "private",
+   "province": "CA",
+   "domain": "muchoburrito.com",
+   "start": [
+    "https://muchoburrito.com/careers/"
+   ]
+  },
+  {
+   "name": "Shake Shack Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shakeshack.ca",
+   "start": [
+    "https://www.shakeshack.ca/careers"
+   ]
+  },
+  {
+   "name": "Burger King Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "burgerking.ca",
+   "start": [
+    "https://careers.burgerking.ca/"
+   ]
+  },
+  {
+   "name": "IHOP Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ihop.ca",
+   "start": [
+    "https://www.ihop.ca/careers"
+   ]
+  },
+  {
+   "name": "Osmow's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "osmows.com",
+   "start": [
+    "https://osmows.com/careers/"
+   ]
+  },
+  {
+   "name": "Chick-fil-A Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chick-fil-a.ca",
+   "start": [
+    "https://www.chick-fil-a.ca/careers"
+   ]
+  },
+  {
+   "name": "Robinhood",
+   "kind": "private",
+   "province": "CA",
+   "domain": "robinhood.com",
+   "start": [
+    "https://careers.robinhood.com/"
+   ]
+  },
+  {
+   "name": "Webflow",
+   "kind": "private",
+   "province": "CA",
+   "domain": "webflow.com",
+   "start": [
+    "https://webflow.com/careers"
+   ]
+  },
+  {
+   "name": "Vercel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vercel.com",
+   "start": [
+    "https://vercel.com/careers"
+   ]
+  },
+  {
+   "name": "Mozilla",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mozilla.org",
+   "start": [
+    "https://www.mozilla.org/en-US/careers/listings/"
+   ]
+  },
+  {
+   "name": "Automattic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "automattic.com",
+   "start": [
+    "https://automattic.com/work-with-us/"
+   ]
+  },
+  {
+   "name": "Yelp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yelp.com",
+   "start": [
+    "https://www.yelp.careers/us/en"
+   ]
+  },
+  {
+   "name": "OpenAI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "openai.com",
+   "start": [
+    "https://openai.com/careers/search/"
+   ]
+  },
+  {
+   "name": "Anthropic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "anthropic.com",
+   "start": [
+    "https://www.anthropic.com/careers/jobs"
+   ]
+  },
+  {
+   "name": "Svante",
+   "kind": "private",
+   "province": "CA",
+   "domain": "svanteinc.com",
+   "start": [
+    "https://www.svanteinc.com/careers/"
+   ]
+  },
+  {
+   "name": "Carbon Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "carbonengineering.com",
+   "start": [
+    "https://carbonengineering.com/careers/"
+   ]
+  },
+  {
+   "name": "NordSpace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nordspace.com",
+   "start": [
+    "https://www.nordspace.com/careers"
+   ]
+  },
+  {
+   "name": "Aspect Biosystems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aspectbiosystems.com",
+   "start": [
+    "https://www.aspectbiosystems.com/careers"
+   ]
+  },
+  {
+   "name": "BlueRock Therapeutics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bluerocktx.com",
+   "start": [
+    "https://www.bluerocktx.com/careers/"
+   ]
+  },
+  {
+   "name": "Notch Therapeutics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "notchtx.com",
+   "start": [
+    "https://notchtx.com/careers/"
+   ]
+  },
+  {
+   "name": "OmniaBio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "omniabio.com",
+   "start": [
+    "https://omniabio.com/careers/"
+   ]
+  },
+  {
+   "name": "Moderna Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "modernatx.com",
+   "start": [
+    "https://www.modernatx.com/en-US/careers"
+   ]
+  },
+  {
+   "name": "Vertex Pharmaceuticals Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vrtx.com",
+   "start": [
+    "https://www.vrtx.com/careers/"
+   ]
+  },
+  {
+   "name": "Northwestel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nwtel.ca",
+   "start": [
+    "https://www.nwtel.ca/careers"
+   ]
+  },
+  {
+   "name": "SaskTel International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sasktelinternational.com",
+   "start": [
+    "https://www.sasktelinternational.com/careers"
+   ]
+  },
+  {
+   "name": "Execulink Telecom",
+   "kind": "private",
+   "province": "CA",
+   "domain": "execulink.ca",
+   "start": [
+    "https://www.execulink.ca/careers/"
+   ]
+  }
+ ]
+}

@@ -49,6 +49,20 @@ class EasyApply(unittest.TestCase):
         with self.assertRaises(easyapply.ParseError):
             easyapply.parse_list("<html>Not found</html>", self.HOME)
 
+    def test_the_newer_layout(self):
+        """Jarlette's care homes (2026-12-23): the whole row is the link, and the arrow to the next page has no label."""
+        row = ('<a class="border_bottom job_row job_apply_link" href="https://easyapply.co/job/psw-13"><button><span>Apply</span></button>'
+               '<div><span class="font_18 vega-default-link">Personal Support Worker</span></div>'
+               '<p><i class="icon-map-marker"></i><span>Hamilton, ON</span></p><p>Status: Part Time</p></a>')
+        turn = '<li class="page-item{}"><a class="page-link page-link-turn" href="/{}?companyslug=alex">{}</a></li>'
+        page = "<html>easyapply" + row + '<ul class="pagination mt-4">{}{}</ul></html>'
+        rows, nxt = easyapply.parse_list(page.format(turn.format(" disabled", "", "&laquo;"), turn.format("", 2, "&raquo;")), self.HOME)
+        self.assertEqual([(r["url"], r["title"], r["location"]) for r in rows],
+                         [("https://easyapply.co/job/psw-13", "Personal Support Worker", "Hamilton, ON")])
+        self.assertEqual(nxt, "https://ywcahamilton.easyapply.co/2?companyslug=alex")
+        last = page.format(turn.format("", 1, "&laquo;"), turn.format(" disabled", "", "&raquo;"))
+        self.assertIsNone(easyapply.parse_list(last, self.HOME)[1])
+
     def test_an_employers_own_page_can_be_the_list(self):
         """YWCA Prince Albert's careers page links to each job; "/a/12/apply" and other sites are not job pages."""
         links = "".join(f'<p>One opening, click <a href="{u}">here</a></p>' for u in (

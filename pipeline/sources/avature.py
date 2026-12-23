@@ -47,7 +47,15 @@ def page_url(source, offset: int) -> str:
 
 def places_on_page(html: str) -> list:
     """Siemens: ["Toronto - Ontario - Canada", ...], or ["Canada"] under "Any Siemens location in"."""
-    return [_clean(li.get_text(" ")) for li in BeautifulSoup(html, "html.parser").select(".tf_locations .list--locations li")]
+    soup = BeautifulSoup(html, "html.parser")
+    named = [_clean(li.get_text(" ")) for li in soup.select(".tf_locations .list--locations li")]
+    if named:
+        return named
+    # Omterra (Siemens Energy until 2026): country, province and town one after another, the town with a number: "Montreal2"
+    said = [_clean(d.get_text(" ")) for d in soup.select(".article__content__view__field.posting-location")]
+    here = [[re.sub(r"\s*\d+$", "", v) for v in reversed(said[i + 1:i + 3]) if v != "Canada"] + ["Canada"]
+            for i, v in enumerate(said) if v == "Canada"]
+    return [" - ".join(p) for p in here] or said[:1]
 
 
 def place(text: str) -> "str | None":

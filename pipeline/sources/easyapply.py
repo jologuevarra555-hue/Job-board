@@ -44,7 +44,13 @@ def parse_list(html: str, page_url: str) -> tuple:
         tags = {(i.get("class") or [""])[-1]: _t(i.parent) for i in a.find_parent("h5").parent.select(".tag i")}
         rows.setdefault(url, {"url": url, "job_id": None, "title": _t(a), "location": tags.get("fa-map-marker") or None,
                               "employment_status": tags.get("fa-clock-o") or None})
-    nxt = soup.select_one('ul.pagination li:not(.disabled) a[aria-label="Next"][href]')
+    for a in soup.select("a.job_row.job_apply_link[href]"):        # the newer layout (Jarlette, 2026): the whole row is the link
+        title, pin = a.select_one(".vega-default-link"), a.select_one("i.icon-map-marker")
+        if title and JOB.match(a["href"].strip()):
+            rows.setdefault(a["href"].strip(), {"url": a["href"].strip(), "job_id": None, "title": _t(title),
+                                                "location": (_t(pin.parent) or None) if pin else None, "employment_status": None})
+    nxt = soup.select_one('ul.pagination li:not(.disabled) a[aria-label="Next"][href]') or next(
+        (a for a in soup.select("ul.pagination li:not(.disabled) a.page-link-turn[href]") if _t(a) == "»"), None)
     nxt = urljoin(page_url, nxt["href"]) if nxt else None
     if nxt and urlsplit(nxt).hostname != urlsplit(page_url).hostname:
         nxt = None

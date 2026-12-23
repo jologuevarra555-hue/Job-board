@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pipeline.normalize import once_each
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api, listed_jobs, own_pages
+from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api, listed_jobs, own_pages, pinpoint
 from pipeline.sources.listed_jobs import ParseError
 
 FIX = Path(__file__).parent / "fixtures"
@@ -252,3 +252,32 @@ class ListMadeShorterTest(unittest.TestCase):
             self.assertEqual(listed(self.save(tmp, 5, **changed)), 5)                            # counted anew, once
             self.assertEqual(listed(self.save(tmp, 20, **changed)), 20)
             self.assertEqual(listed(self.save(tmp, 5, **changed)), 20)                           # from then on compared again
+
+
+class OlderLettersTest(unittest.TestCase):
+    def test_a_site_that_is_not_in_utf8(self):
+        """UNI's pages (2026-12-23) are written in cp1252: without "encoding" every accent was lost."""
+        url, said = "https://example.com/emploi/1", "Chargé de prêts – été"
+        for body, expected in ((said.encode("cp1252"), said.encode("utf-8")), (b"%PDF-1.7 \xe9", b"%PDF-1.7 \xe9")):
+            page = Fetched(url, url, 200, "text/html", body, "sha", "2026-12-23T21:00:00+00:00")
+            self.assertEqual(own_pages.recoded(lambda u, **k: page, "cp1252")(url).body, expected)
+
+
+class PinpointAbroadTest(unittest.TestCase):
+    """Impark's feed (2026-12-23): jobs in Canada and the United States together, places by the employer's own codes."""
+    SRC = {"id": "impark", "feed": "https://careers.example.com/jobs.rss", "only_with": "CA\\$",
+           "place_codes": {"I5": "Winnipeg, MB"}}
+
+    @staticmethod
+    def item(n, place, pay):
+        text = f"<p>Location: {place}</p><p>Compensation: {pay} / hour</p><p>Park the cars.</p>"
+        return (f"<item><title>Attendant {n}</title><link>https://careers.example.com/jobs/{n}</link>"
+                f"<description>{text.replace('<', '&lt;').replace('>', '&gt;')}</description></item>")
+
+    def test_only_jobs_paid_in_canadian_dollars(self):
+        feed = "<rss><channel>" + self.item(1, "I5-346_251 DONALD ST", "CA$17.05") + self.item(2, "White Plains, NY", "$17.00") \
+            + self.item(3, "I10-D40_PATROL DEPT", "CA$18.79") + "</channel></rss>"
+        rows = pinpoint.parse_feed(feed.encode(), self.SRC)
+        self.assertEqual([(r["job_id"], r["location"]) for r in rows], [("1", "Winnipeg, MB"), ("3", None)])
+        everything = pinpoint.parse_feed(feed.encode(), {"feed": self.SRC["feed"]})
+        self.assertEqual([r["location"] for r in everything], [None] * 3)     # neither a code nor an American town is a town here

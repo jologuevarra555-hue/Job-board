@@ -1,0 +1,356 @@
+{
+ "note": "The Private chat's twelfth list, part a of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Samsara",
+   "kind": "private",
+   "province": "CA",
+   "domain": "samsara.com",
+   "start": [
+    "https://www.samsara.com/company/careers"
+   ]
+  },
+  {
+   "name": "Brex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brex.com",
+   "start": [
+    "https://www.brex.com/careers"
+   ]
+  },
+  {
+   "name": "Airtable",
+   "kind": "private",
+   "province": "CA",
+   "domain": "airtable.com",
+   "start": [
+    "https://www.airtable.com/careers"
+   ]
+  },
+  {
+   "name": "Grammarly (Superhuman)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grammarly.com",
+   "start": [
+    "https://www.grammarly.com/jobs"
+   ]
+  },
+  {
+   "name": "Discord",
+   "kind": "private",
+   "province": "CA",
+   "domain": "discord.com",
+   "start": [
+    "https://discord.com/careers"
+   ]
+  },
+  {
+   "name": "Zscaler",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zscaler.com",
+   "start": [
+    "https://www.zscaler.com/careers"
+   ]
+  },
+  {
+   "name": "PagerDuty",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pagerduty.com",
+   "start": [
+    "https://careers.pagerduty.com/"
+   ]
+  },
+  {
+   "name": "Gusto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gusto.com",
+   "start": [
+    "https://gusto.com/about/careers"
+   ]
+  },
+  {
+   "name": "Roblox",
+   "kind": "private",
+   "province": "CA",
+   "domain": "roblox.com",
+   "start": [
+    "https://careers.roblox.com/"
+   ]
+  },
+  {
+   "name": "Riot Games",
+   "kind": "private",
+   "province": "CA",
+   "domain": "riotgames.com",
+   "start": [
+    "https://www.riotgames.com/en/work-with-us"
+   ]
+  },
+  {
+   "name": "Zendesk",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zendesk.com",
+   "start": [
+    "https://www.zendesk.com/careers/"
+   ]
+  },
+  {
+   "name": "Notion",
+   "kind": "private",
+   "province": "CA",
+   "domain": "notion.so",
+   "start": [
+    "https://www.notion.com/careers"
+   ]
+  },
+  {
+   "name": "Plaid",
+   "kind": "private",
+   "province": "CA",
+   "domain": "plaid.com",
+   "start": [
+    "https://plaid.com/careers/"
+   ]
+  },
+  {
+   "name": "Ripple",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ripple.com",
+   "start": [
+    "https://ripple.com/careers/all-jobs/"
+   ]
+  },
+  {
+   "name": "Verkada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "verkada.com",
+   "start": [
+    "https://www.verkada.com/careers/"
+   ]
+  },
+  {
+   "name": "Rippling",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rippling.com",
+   "start": [
+    "https://www.rippling.com/careers"
+   ]
+  },
+  {
+   "name": "Deel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "deel.com",
+   "start": [
+    "https://www.deel.com/careers/"
+   ]
+  },
+  {
+   "name": "Workato",
+   "kind": "private",
+   "province": "CA",
+   "domain": "workato.com",
+   "start": [
+    "https://www.workato.com/careers"
+   ]
+  },
+  {
+   "name": "Fivetran",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fivetran.com",
+   "start": [
+    "https://www.fivetran.com/careers"
+   ]
+  },
+  {
+   "name": "Confluent",
+   "kind": "private",
+   "province": "CA",
+   "domain": "confluent.io",
+   "start": [
+    "https://careers.confluent.io/"
+   ]
+  },
+  {
+   "name": "Tailscale",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tailscale.com",
+   "start": [
+    "https://tailscale.com/careers"
+   ]
+  },
+  {
+   "name": "Jane App",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jane.app",
+   "start": [
+    "https://jane.app/careers"
+   ]
+  },
+  {
+   "name": "Float",
+   "kind": "private",
+   "province": "CA",
+   "domain": "floatfinancial.com",
+   "start": [
+    "https://floatfinancial.com/careers/"
+   ]
+  },
+  {
+   "name": "Clearco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clear.co",
+   "start": [
+    "https://clear.co/careers/"
+   ]
+  },
+  {
+   "name": "Rewind",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rewind.com",
+   "start": [
+    "https://rewind.com/careers/"
+   ]
+  },
+  {
+   "name": "Field Effect",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fieldeffect.com",
+   "start": [
+    "https://fieldeffect.com/careers"
+   ]
+  },
+  {
+   "name": "GoTo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goto.com",
+   "start": [
+    "https://www.goto.com/company/careers"
+   ]
+  },
+  {
+   "name": "Veeva Systems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "veeva.com",
+   "start": [
+    "https://careers.veeva.com/"
+   ]
+  },
+  {
+   "name": "Guidewire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "guidewire.com",
+   "start": [
+    "https://www.guidewire.com/about/careers"
+   ]
+  },
+  {
+   "name": "Elsevier Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "elsevier.com",
+   "start": [
+    "https://www.elsevier.com/about/careers"
+   ]
+  },
+  {
+   "name": "McGraw Hill Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mheducation.ca",
+   "start": [
+    "https://careers.mheducation.com/"
+   ]
+  },
+  {
+   "name": "Simon & Schuster Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "simonandschuster.ca",
+   "start": [
+    "https://about.simonandschuster.biz/careers/"
+   ]
+  },
+  {
+   "name": "Turo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "turo.com",
+   "start": [
+    "https://turo.com/us/en/careers"
+   ]
+  },
+  {
+   "name": "Zipcar Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zipcar.com",
+   "start": [
+    "https://www.zipcar.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Communauto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "communauto.com",
+   "start": [
+    "https://communauto.com/emplois/"
+   ]
+  },
+  {
+   "name": "Modo Co-operative",
+   "kind": "private",
+   "province": "CA",
+   "domain": "modo.coop",
+   "start": [
+    "https://www.modo.coop/careers"
+   ]
+  },
+  {
+   "name": "Clutch",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clutch.ca",
+   "start": [
+    "https://www.clutch.ca/careers"
+   ]
+  },
+  {
+   "name": "TRADER (AutoTrader.ca)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trader.ca",
+   "start": [
+    "https://www.trader.ca/careers/"
+   ]
+  },
+  {
+   "name": "Kijiji",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kijiji.ca",
+   "start": [
+    "https://careers.kijiji.ca/"
+   ]
+  }
+ ]
+}

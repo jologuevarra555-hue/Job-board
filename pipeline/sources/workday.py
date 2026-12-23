@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 from ..abroad import abroad, names_canada
 from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
 from ..htmltext import html_to_text
+from ..locations import resolve
 from . import listed_jobs
 from .listed_jobs import ParseError
 
@@ -104,9 +105,12 @@ def parse_list(body: bytes, page_url) -> tuple:
         path, title = _s(j.get("externalPath")), _s(j.get("title"))
         if not path or not title or not path.startswith("/"):
             continue
-        req = next((b for b in j.get("bulletFields") or [] if isinstance(b, str)), None)
-        rows.append({"url": page_url(path), "job_id": _s(req) or path.rsplit("_", 1)[-1], "path": path, "title": title,
-                     "location": _s(j.get("locationsText"))})
+        req = _s(next((b for b in j.get("bulletFields") or [] if isinstance(b, str)), None))
+        place = _s(j.get("locationsText"))
+        if not place and req and not re.search(r"\d", req) and resolve("", req, "")[0]:
+            place, req = req, None          # Michael Kors, Thomson Reuters: the place stands where others have the job's number
+        rows.append({"url": page_url(path), "job_id": req or path.rsplit("_", 1)[-1], "path": path, "title": title,
+                     "location": place})
     return rows, d.get("total")
 
 

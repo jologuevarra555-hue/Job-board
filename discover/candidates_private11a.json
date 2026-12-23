@@ -1,0 +1,464 @@
+{
+ "note": "The Private chat's eleventh list, part a of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Nature's Emporium",
+   "kind": "private",
+   "province": "CA",
+   "domain": "naturesemporium.com",
+   "start": [
+    "https://naturesemporium.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Anytime Fitness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "anytimefitness.com",
+   "start": [
+    "https://www.anytimefitness.com/careers/"
+   ]
+  },
+  {
+   "name": "Orangetheory Fitness Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "orangetheory.com",
+   "start": [
+    "https://www.orangetheory.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Fit4Less",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fit4less.ca",
+   "start": [
+    "https://www.fit4less.ca/careers"
+   ]
+  },
+  {
+   "name": "Grimm's Fine Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grimmsfinefoods.com",
+   "start": [
+    "https://www.grimmsfinefoods.com/careers"
+   ]
+  },
+  {
+   "name": "Sunrise Soya Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunrise-soya.com",
+   "start": [
+    "https://sunrise-soya.com/careers/"
+   ]
+  },
+  {
+   "name": "Happy Planet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "happyplanet.com",
+   "start": [
+    "https://happyplanet.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Left Coast Naturals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leftcoastnaturals.com",
+   "start": [
+    "https://www.leftcoastnaturals.com/careers"
+   ]
+  },
+  {
+   "name": "Farrow",
+   "kind": "private",
+   "province": "CA",
+   "domain": "farrow.com",
+   "start": [
+    "https://farrow.com/careers/"
+   ]
+  },
+  {
+   "name": "dnata Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dnata.com",
+   "start": [
+    "https://www.dnatacatering.ca/careers"
+   ]
+  },
+  {
+   "name": "Gate Gourmet Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gategroup.com",
+   "start": [
+    "https://careers.gategroup.com/"
+   ]
+  },
+  {
+   "name": "Skyservice",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skyservice.com",
+   "start": [
+    "https://www.skyservice.com/careers"
+   ]
+  },
+  {
+   "name": "VIH Aviation Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vih.com",
+   "start": [
+    "https://vih.com/careers/"
+   ]
+  },
+  {
+   "name": "Canucks Sports & Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canucks.com",
+   "start": [
+    "https://www.canucks.com/careers"
+   ]
+  },
+  {
+   "name": "Oilers Entertainment Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oilersentertainmentgroup.com",
+   "start": [
+    "https://www.oilersentertainmentgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Calgary Sports and Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "calgarysports.com",
+   "start": [
+    "https://www.calgarysports.com/careers"
+   ]
+  },
+  {
+   "name": "True North Sports + Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tnse.com",
+   "start": [
+    "https://www.tnse.com/careers/"
+   ]
+  },
+  {
+   "name": "Pursuit (Banff Jasper Collection)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "banffjaspercollection.com",
+   "start": [
+    "https://www.pursuitcollection.com/careers/"
+   ]
+  },
+  {
+   "name": "Rocky Mountaineer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockymountaineer.com",
+   "start": [
+    "https://www.rockymountaineer.com/careers"
+   ]
+  },
+  {
+   "name": "Appletree Medical Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "appletreemedicalgroup.com",
+   "start": [
+    "https://appletreemedicalgroup.com/careers/"
+   ]
+  },
+  {
+   "name": "MCI OneHealth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcionehealth.com",
+   "start": [
+    "https://www.mcionehealth.com/careers"
+   ]
+  },
+  {
+   "name": "We Care Home Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wecare.ca",
+   "start": [
+    "https://www.wecare.ca/careers"
+   ]
+  },
+  {
+   "name": "Eurofins Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eurofins.com",
+   "start": [
+    "https://careers.eurofins.com/"
+   ]
+  },
+  {
+   "name": "SGS Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sgs.com",
+   "start": [
+    "https://www.sgs.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Bureau Veritas Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bureauveritas.ca",
+   "start": [
+    "https://careers.bureauveritas.com/"
+   ]
+  },
+  {
+   "name": "AGAT Laboratories",
+   "kind": "private",
+   "province": "CA",
+   "domain": "agatlabs.com",
+   "start": [
+    "https://www.agatlabs.com/careers/"
+   ]
+  },
+  {
+   "name": "Intertek Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "intertek.com",
+   "start": [
+    "https://careers.intertek.com/"
+   ]
+  },
+  {
+   "name": "UL Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ul.com",
+   "start": [
+    "https://www.ul.com/careers"
+   ]
+  },
+  {
+   "name": "Element Materials",
+   "kind": "private",
+   "province": "CA",
+   "domain": "element.com",
+   "start": [
+    "https://www.element.com/careers"
+   ]
+  },
+  {
+   "name": "Convergint",
+   "kind": "private",
+   "province": "CA",
+   "domain": "convergint.com",
+   "start": [
+    "https://www.convergint.com/careers/"
+   ]
+  },
+  {
+   "name": "ABM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "abm.com",
+   "start": [
+    "https://www.abm.com/careers/"
+   ]
+  },
+  {
+   "name": "Horizon North",
+   "kind": "private",
+   "province": "CA",
+   "domain": "horizonnorth.ca",
+   "start": [
+    "https://www.horizonnorth.ca/careers"
+   ]
+  },
+  {
+   "name": "Comstock Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "comstockcanada.com",
+   "start": [
+    "https://www.comstockcanada.com/careers"
+   ]
+  },
+  {
+   "name": "Houle Electric",
+   "kind": "private",
+   "province": "CA",
+   "domain": "houle.ca",
+   "start": [
+    "https://www.houle.ca/careers/"
+   ]
+  },
+  {
+   "name": "Equans Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equans.ca",
+   "start": [
+    "https://www.equans.ca/careers"
+   ]
+  },
+  {
+   "name": "Hollyburn Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hollyburn.com",
+   "start": [
+    "https://www.hollyburn.com/careers/"
+   ]
+  },
+  {
+   "name": "Starlight Investments",
+   "kind": "private",
+   "province": "CA",
+   "domain": "starlightinvest.com",
+   "start": [
+    "https://www.starlightinvest.com/careers"
+   ]
+  },
+  {
+   "name": "Capco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "capco.com",
+   "start": [
+    "https://www.capco.com/careers"
+   ]
+  },
+  {
+   "name": "Ogilvy Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ogilvy.ca",
+   "start": [
+    "https://www.ogilvy.com/ca/careers"
+   ]
+  },
+  {
+   "name": "Hill+Knowlton (Burson) Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bursonglobal.com",
+   "start": [
+    "https://www.bursonglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Cineflix",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cineflix.com",
+   "start": [
+    "https://www.cineflix.com/careers/"
+   ]
+  },
+  {
+   "name": "Animal Logic Vancouver",
+   "kind": "private",
+   "province": "CA",
+   "domain": "animallogic.com",
+   "start": [
+    "https://animallogic.com/careers/"
+   ]
+  },
+  {
+   "name": "The Coalition",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thecoalitionstudio.com",
+   "start": [
+    "https://thecoalitionstudio.com/careers"
+   ]
+  },
+  {
+   "name": "Big Viking Games",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bigvikinggames.com",
+   "start": [
+    "https://bigvikinggames.com/careers/"
+   ]
+  },
+  {
+   "name": "Phoenix Labs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "phxlabs.ca",
+   "start": [
+    "https://phxlabs.ca/careers/"
+   ]
+  },
+  {
+   "name": "Hothead Games",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hotheadgames.com",
+   "start": [
+    "https://hotheadgames.com/careers/"
+   ]
+  },
+  {
+   "name": "Exco Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "excocorp.com",
+   "start": [
+    "https://www.excocorp.com/careers/"
+   ]
+  },
+  {
+   "name": "KUKA Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kuka.com",
+   "start": [
+    "https://www.kuka.com/en-us/company/careers"
+   ]
+  },
+  {
+   "name": "Asco Aerospace Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "asco.be",
+   "start": [
+    "https://www.asco.be/careers"
+   ]
+  },
+  {
+   "name": "NovAtel (Hexagon)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novatel.com",
+   "start": [
+    "https://novatel.com/about-us/careers"
+   ]
+  },
+  {
+   "name": "General Dynamics Land Systems Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gdlscanada.com",
+   "start": [
+    "https://www.gdlscanada.com/careers.html"
+   ]
+  }
+ ]
+}

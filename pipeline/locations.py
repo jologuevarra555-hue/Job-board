@@ -430,6 +430,9 @@ def resolve(source, location, description, url="", title=""):
                     break
         else:
             add(slug.replace("-", " "))
+            if not any(regions.values()) and ".myworkday" in url:       # "Toronto-40-King-St-W-Corp", "Montral-Quebec-CAN"
+                from .workday_place import place
+                add(place(url) or "")
     if local and (not any(regions.values()) or not location or multi or source == "toronto"):
         if local[:-3] not in regions.setdefault(hint, []):
             regions[hint].append(local[:-3])

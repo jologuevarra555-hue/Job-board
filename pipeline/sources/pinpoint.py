@@ -4,7 +4,9 @@ tests/test_nonprofit_readers.py).
 Pinpoint publishes the whole job list as a feed for job boards, <careers site>/en/jobs.rss: per job the title, the link, the
 day it was posted and the full posting ("content:encoded": Department, Employment Type and Location first, then the text).
 One address holds everything, so no job page is opened. robots.txt allows it. sources.json gives "url" (the careers site,
-where people look) and "feed" (the .rss address). No HTTP happens in the parse functions."""
+where people look) and "feed" (the .rss address). Impark hires in Canada and the United States and names its places by a code
+("I5-346_251 DONALD ST"): "only_with": "CA\\$" keeps the jobs whose text holds that (pay in Canadian dollars), and "place_codes":
+{"I5": "Winnipeg, MB"} says what a code stands for. No HTTP happens in the parse functions."""
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -33,6 +35,11 @@ def _place(*said):
     return next((s for s in said if s and resolve("", s, "")[0]), None)
 
 
+def _coded(label, codes):
+    """The town of a place that starts with one of the employer's own codes, written before a dash: "I5-346_251 DONALD ST"."""
+    return (codes or {}).get((label or "").split("-")[0].strip())
+
+
 def _day(value):
     try:
         return parsedate_to_datetime(value).date().isoformat()
@@ -56,9 +63,12 @@ def parse_feed(body: bytes, source) -> list:
         if not title or parts.scheme != "https" or parts.hostname != host:
             continue
         text = html_to_text(item.findtext(CONTENT) or item.findtext("description") or "").strip()
+        if source.get("only_with") and not re.search(source["only_with"], text):
+            continue
         found, _ = extract_fields(text)
         rows.append({"url": url, "job_id": parts.path.rstrip("/").split("/")[-1], "title": title, "text": text or None,
-                     "location": _place(_label(text, "Location"), _label(text, "Department")), "department": _label(text, "Department"),
+                     "location": _coded(_label(text, "Location"), source.get("place_codes"))
+                     or _place(_label(text, "Location"), _label(text, "Department")), "department": _label(text, "Department"),
                      "employment_status": _label(text, "Employment Type"), "salary_text": found["salary_text"],
                      "posted_date": _day(item.findtext("pubDate")), "closing_date": found["closing_date"],
                      "closing_text": found["closing_date_text"]})

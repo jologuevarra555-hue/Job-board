@@ -185,6 +185,20 @@ class Siemens(unittest.TestCase):
         self.assertEqual([v["countries"] for v in elsewhere.values()], [["Germany"]])
 
 
+class Omterra(unittest.TestCase):
+    """Siemens Energy's new site (2026-12-23): country, province and town in three fields, the town with a number behind it."""
+    def test_places(self):
+        def html(*said):
+            return "".join('<div class="article__content__view__field posting-location"><div class="article__content__view__field__value">'
+                           f'{v}</div></div>' for v in said)
+        self.assertEqual(avature.places_on_page(html("Canada", "Quebec", "Montreal2")), ["Montreal - Quebec - Canada"])
+        self.assertEqual(avature.places_on_page(html("Germany", "Bavaria", "Erlangen", "Canada", "Ontario", "Hamilton 14")),
+                         ["Hamilton - Ontario - Canada"])
+        self.assertEqual(avature.places_on_page(html("Canada")), ["Canada"])
+        self.assertEqual(avature.places_on_page(html("Germany", "Bavaria", "Erlangen")), ["Germany"])
+        self.assertEqual(avature.places_on_page("<p>Canada</p>"), [])
+
+
 class Paladin(unittest.TestCase):
     SOURCE = {"id": "paladin", "company": "Paladin Security", "url": "https://call.classet.ai/org/paladin-security-group"}
     BADGE = '<span data-slot="badge"><svg class="lucide lucide-{}"></svg>{}</span>'

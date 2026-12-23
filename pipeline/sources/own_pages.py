@@ -30,6 +30,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
    A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
+ * "encoding": how an older site writes its letters, when that is not UTF-8 ("cp1252": UNI, whose accents were lost otherwise).
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
 text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
 "pdf_titles": "file" skips the headings, for a page whose headings are departments (Pembroke).
@@ -265,6 +266,16 @@ def parse_job_page(html: str, url: str, source) -> dict:
             "closing_date_text": found.get("closing_date_text"), "text": text}
 
 
+def recoded(fetch_fn, encoding):
+    """The same fetch, with every web page turned into UTF-8 from the site's own older encoding."""
+    def fetch_page(url, **options):
+        got = fetch_fn(url, **options)
+        if got.body[:5] == b"%PDF-":
+            return got
+        return replace(got, body=got.body.decode(encoding, errors="replace").encode("utf-8"))
+    return fetch_page
+
+
 def _pdf_lines(got) -> str:
     try:
         text, _ = pdf_to_text(got.body)
@@ -277,6 +288,8 @@ def _pdf_lines(got) -> str:
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, delay=1.0, **kw):
     titles = {}
+    if source.get("encoding"):
+        fetch_fn = recoded(fetch_fn, source["encoding"])
 
     def listing(html, base):
         rows = parse_listing(html, base, source)
