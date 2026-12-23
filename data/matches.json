@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:16:15+00:00",
+  "generated_at": "2026-12-23T22:23:26+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 73726,
-    "matches": 42701,
-    "excluded": 31025
+    "normalized": 73784,
+    "matches": 42748,
+    "excluded": 31036
   },
   "matches": [
     {
@@ -26914,6 +26914,27 @@
       ]
     },
     {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Specialized-Lending-Associate--Asian-Market-_JR26120022-1",
+      "source_id": "manulife",
+      "title": "Specialized Lending Associate (Asian Market)",
+      "company": "Manulife",
+      "location": "CAN, British Columbia - Full Time Remote; CAN, Ontario - Full Time Remote",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-29",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Specialized-Lending-Associate--Asian-Market-_JR26120022-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Data---Insights-Analyst_JR26120570-1",
       "source_id": "manulife",
       "title": "Senior Data & Insights Analyst",
@@ -26930,27 +26951,6 @@
       "first_seen": "2026-12-21T23:14:04+00:00",
       "matched_terms": [
         "analyst",
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Specialized-Lending-Associate--Asian-Market-_JR26120022-1",
-      "source_id": "manulife",
-      "title": "Specialized Lending Associate (Asian Market)",
-      "company": "Manulife",
-      "location": "CAN, British Columbia - Full Time Remote; CAN, Ontario - Full Time Remote",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": "2026-12-29",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Specialized-Lending-Associate--Asian-Market-_JR26120022-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [
         "intelligence"
       ],
       "match_scope": "sections",
@@ -60956,48 +60956,6 @@
       "flags": []
     },
     {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario---Full-Time-Remote/District-VP--Sales---External-Wholesaler_JR26101730-1",
-      "source_id": "manulife",
-      "title": "District VP, Guaranteed Wealth Solutions Sales- External Wholesaler",
-      "company": "Manulife",
-      "location": "CAN, Ontario - Full Time Remote; Alberta, Full Time Remote",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario---Full-Time-Remote/District-VP--Sales---External-Wholesaler_JR26101730-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Platform-Engineer_JR26101229",
-      "source_id": "manulife",
-      "title": "Platform Engineer",
-      "company": "Manulife",
-      "location": "Waterloo, Ontario; Toronto, Ontario",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": "2027-01-04",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Platform-Engineer_JR26101229",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-AI-Engineer_JR26111643-1",
       "source_id": "manulife",
       "title": "Senior AI Engineer",
@@ -61052,6 +61010,48 @@
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Director-AI-and-Advanced-analytics_JR26120847",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario---Full-Time-Remote/District-VP--Sales---External-Wholesaler_JR26101730-1",
+      "source_id": "manulife",
+      "title": "District VP, Guaranteed Wealth Solutions Sales- External Wholesaler",
+      "company": "Manulife",
+      "location": "CAN, Ontario - Full Time Remote; Alberta, Full Time Remote",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario---Full-Time-Remote/District-VP--Sales---External-Wholesaler_JR26101730-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Platform-Engineer_JR26101229",
+      "source_id": "manulife",
+      "title": "Platform Engineer",
+      "company": "Manulife",
+      "location": "Waterloo, Ontario; Toronto, Ontario",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Platform-Engineer_JR26101229",
       "application_email": null,
       "first_seen": "2026-12-21T23:14:04+00:00",
       "matched_terms": [
@@ -65131,6 +65131,29 @@
       "flags": []
     },
     {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Head-of-Payments--Manulife-Bank_JR26120659-1",
+      "source_id": "manulife",
+      "title": "Head of Payments, Manulife Bank",
+      "company": "Manulife",
+      "location": "Toronto, Ontario; CAN, Quebec, Montreal, 900 Boulevard de Maisonneuve Ouest; Waterloo, Ontario; CAN, Nova Scotia, Halifax, 2727 Joseph Howe Drive",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Head-of-Payments--Manulife-Bank_JR26120659-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://cnx.wd1.myworkdayjobs.com/external_global/job/CAN-Glace-Bay-NS/Technician-II--Onsite-_R1788913",
       "source_id": "concentrix",
       "title": "Technician II (Onsite)",
@@ -68322,6 +68345,27 @@
       "flags": []
     },
     {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Director--Digital-Product-Management_JR26110641-1",
+      "source_id": "manulife",
+      "title": "Director, Digital Product Management",
+      "company": "Manulife",
+      "location": "Toronto, Ontario; Waterloo, Ontario",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-05",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Director--Digital-Product-Management_JR26110641-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Bilingual-Associate--New-Business---Individual_JR26090832-1",
       "source_id": "manulife",
       "title": "Bilingual Associate, New Business – Individual",
@@ -68441,27 +68485,6 @@
       "closing_status": "open_until_date",
       "closing_note": null,
       "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Alberta-Full-Time-Remote/Renewal---Sales-Associate--Group-Benefits_JR26120397-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [
-        "intelligence"
-      ],
-      "match_scope": "sections",
-      "flags": []
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Director--Digital-Product-Management_JR26110641-1",
-      "source_id": "manulife",
-      "title": "Director, Digital Product Management",
-      "company": "Manulife",
-      "location": "Toronto, Ontario; Waterloo, Ontario",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": "2027-01-05",
-      "closing_status": "open_until_date",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Director--Digital-Product-Management_JR26110641-1",
       "application_email": null,
       "first_seen": "2026-12-21T13:54:48+00:00",
       "matched_terms": [
@@ -72144,6 +72167,27 @@
       "first_seen": "2026-12-21T13:56:44+00:00",
       "matched_terms": [
         "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Release-Train-Engineer_JR26110334-1",
+      "source_id": "manulife",
+      "title": "Senior Release Train Engineer",
+      "company": "Manulife",
+      "location": "Waterloo, Ontario; Toronto, Ontario",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Release-Train-Engineer_JR26110334-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [
+        "intelligence"
       ],
       "match_scope": "sections",
       "flags": []
@@ -127544,6 +127588,101 @@
       "flags": []
     },
     {
+      "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Mississauga-Ontario-Canada/Trade-Compliance-Analyst_REQ-1000054302",
+      "source_id": "stanleyblackdecker",
+      "title": "Trade Compliance Analyst",
+      "company": "Stanley Black & Decker",
+      "location": "Mississauga, Ontario, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Mississauga-Ontario-Canada/Trade-Compliance-Analyst_REQ-1000054302",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:15:17+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Senior-Staff-Firmware-Engineer---Optical-Interconnect_2605909",
+      "source_id": "marvell",
+      "title": "Senior Staff Firmware Engineer - Optical Interconnect",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Senior-Staff-Firmware-Engineer---Optical-Interconnect_2605909",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:09:08+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Staff-Design-Verification-Engineer_2605864",
+      "source_id": "marvell",
+      "title": "Staff Design Verification Engineer",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada; CA-ON - Markham; CA-ON - Ontario - Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Staff-Design-Verification-Engineer_2605864",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:09:08+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-CAD-Engineer_2605798",
+      "source_id": "marvell",
+      "title": "Principal CAD Engineer",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-CAD-Engineer_2605798",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:09:08+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
       "job_key": "https://canadiansolar.wd5.myworkdayjobs.com/CanadianSolar/job/Kitchener-ON/Senior-Embedded-Linux-Engineer_10001193-1",
       "source_id": "canadiansolar",
       "title": "Senior Embedded Linux Engineer",
@@ -127752,6 +127891,1240 @@
       "match_scope": "sections",
       "flags": [
         "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Dveloppement-et-exploitation--DevOps--infonuagique-Azure-principal_R157362",
+      "source_id": "intact",
+      "title": "Développement et exploitation (DevOps) infonuagique Azure principal",
+      "company": "Intact Financial",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Dveloppement-et-exploitation--DevOps--infonuagique-Azure-principal_R157362",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Directeurtrice--Analytique-de-la-fraude-et-gestion-des-risques_JR26091915-1",
+      "source_id": "manulife",
+      "title": "Director, Fraud Analytics & Risk Management",
+      "company": "Manulife",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Directeurtrice--Analytique-de-la-fraude-et-gestion-des-risques_JR26091915-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia-Vancouver-1095-West-Pender-Street-Suite-1920/Sales-Enablement-Specialist--Guaranteed-Wealth-Solutions_JR26120577-1",
+      "source_id": "manulife",
+      "title": "Sales Enablement Specialist- Guaranteed Wealth Solutions",
+      "company": "Manulife",
+      "location": "CAN, British Columbia, Vancouver, 1095 West Pender Street, Suite 1920",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia-Vancouver-1095-West-Pender-Street-Suite-1920/Sales-Enablement-Specialist--Guaranteed-Wealth-Solutions_JR26120577-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Bank---Retail-Services-Administrator_JR26111559-1",
+      "source_id": "manulife",
+      "title": "Bank - Retail Services Administrator",
+      "company": "Manulife",
+      "location": "CAN, Ontario, Waterloo, 500 King Street North",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Bank---Retail-Services-Administrator_JR26111559-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Quebec-Montreal-900-Boulevard-de-Maisonneuve-Ouest/Senior-Financial-Analyst--Fund-Expenses-and-Reporting-Team_JR26091024-1",
+      "source_id": "manulife",
+      "title": "Senior Financial Analyst, Fund Expenses and Reporting Team",
+      "company": "Manulife",
+      "location": "CAN, Quebec, Montreal, 900 Boulevard de Maisonneuve Ouest",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Quebec-Montreal-900-Boulevard-de-Maisonneuve-Ouest/Senior-Financial-Analyst--Fund-Expenses-and-Reporting-Team_JR26091024-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Quebec-Montreal-900-Boulevard-de-Maisonneuve-Ouest/Business-Analyst---Tax-Operations_JR26111142",
+      "source_id": "manulife",
+      "title": "Business Analyst - Tax Operations",
+      "company": "Manulife",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Quebec-Montreal-900-Boulevard-de-Maisonneuve-Ouest/Business-Analyst---Tax-Operations_JR26111142",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/JR-Tax-Analyst---Tax-Operations_JR26111145-1",
+      "source_id": "manulife",
+      "title": "JR Tax Analyst - Tax Operations",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/JR-Tax-Analyst---Tax-Operations_JR26111145-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Sale-Development-Specialist--Internal-Wholesaler_JR26120823-1",
+      "source_id": "manulife",
+      "title": "Sale Development Specialist, Internal Wholesaler",
+      "company": "Manulife",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Sale-Development-Specialist--Internal-Wholesaler_JR26120823-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Manager--Operations--Fund-Oversight_JR26100274",
+      "source_id": "manulife",
+      "title": "Sr Financial Analyst, Investment Operations - Global Fund Oversight",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Manager--Operations--Fund-Oversight_JR26100274",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Digital-Desk-Specialist_JR26120803",
+      "source_id": "manulife",
+      "title": "Digital Desk Specialist",
+      "company": "Manulife",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Digital-Desk-Specialist_JR26120803",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Operations-Excellence-and-Solutions-Delivery-Analyst_JR26120807",
+      "source_id": "manulife",
+      "title": "Operations Excellence and Solutions Delivery Analyst",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Operations-Excellence-and-Solutions-Delivery-Analyst_JR26120807",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Director--Manulife-Bank-Information-Risk-Officer_JR26111444-2",
+      "source_id": "manulife",
+      "title": "Director, Manulife Bank Information Risk Officer",
+      "company": "Manulife",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Director--Manulife-Bank-Information-Risk-Officer_JR26111444-2",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:08:08+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Nepean-Ontario/Auto-Claims-Advisor---TD-Insurance-Auto-Centre--Ottawa-On-site-_R_1524165",
+      "source_id": "td",
+      "title": "Auto Claims Advisor – TD Insurance Auto Centre (Ottawa On-site)",
+      "company": "TD Bank",
+      "location": "Nepean, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Nepean-Ontario/Auto-Claims-Advisor---TD-Insurance-Auto-Centre--Ottawa-On-site-_R_1524165",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Kitchener-Ontario/Auto-Claims-Advisor---TD-Insurance-Auto-Centre--Kitchener--ON-On-site-_R_1521841-1",
+      "source_id": "td",
+      "title": "Auto Claims Advisor – TD Insurance Auto Centre (Kitchener, ON On-site)",
+      "company": "TD Bank",
+      "location": "Kitchener, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Kitchener-Ontario/Auto-Claims-Advisor---TD-Insurance-Auto-Centre--Kitchener--ON-On-site-_R_1521841-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Markham-Ontario/Mobile-Mortgage-Specialist_R_1524511",
+      "source_id": "td",
+      "title": "Mobile Mortgage Specialist",
+      "company": "TD Bank",
+      "location": "Markham, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Markham-Ontario/Mobile-Mortgage-Specialist_R_1524511",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Mobile-Mortgage-Specialist_R_1524448",
+      "source_id": "td",
+      "title": "Mobile Mortgage Specialist",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Mobile-Mortgage-Specialist_R_1524448",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Market-Risk-Analyst--5758-_R_1524299",
+      "source_id": "td",
+      "title": "Senior Market Risk Analyst (5758)",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Market-Risk-Analyst--5758-_R_1524299",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Charlesbourg-Qubec/Personal-Banking-Associate-Trainee--Full-time---Charlesbourg_R_1522733-1",
+      "source_id": "td",
+      "title": "Personal Banking Associate Trainee (Full time)- Charlesbourg",
+      "company": "TD Bank",
+      "location": "Charlesbourg, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Charlesbourg-Qubec/Personal-Banking-Associate-Trainee--Full-time---Charlesbourg_R_1522733-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Pointe-Claire-Qubec/Auto-Claims-Advisor--Bilingual--Fre-Eng-_R_1519743-1",
+      "source_id": "td",
+      "title": "Auto Claims Advisor- Bilingual (Fre./Eng.)",
+      "company": "TD Bank",
+      "location": "Pointe Claire, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Pointe-Claire-Qubec/Auto-Claims-Advisor--Bilingual--Fre-Eng-_R_1519743-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/North-York-Ontario/Mobile-Mortgage-Specialist_R_1524419-1",
+      "source_id": "td",
+      "title": "Mobile Mortgage Specialist",
+      "company": "TD Bank",
+      "location": "North York, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/North-York-Ontario/Mobile-Mortgage-Specialist_R_1524419-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Three-Hills-Alberta/Personal-Banker_R_1466489",
+      "source_id": "td",
+      "title": "Personal Banker",
+      "company": "TD Bank",
+      "location": "Three Hills, Alberta",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Three-Hills-Alberta/Personal-Banker_R_1466489",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Analyst--Treasury-Solutions---Corporate-Cash-Management_R_1524529",
+      "source_id": "td",
+      "title": "Analyst, Treasury Solutions - Corporate Cash Management",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Analyst--Treasury-Solutions---Corporate-Cash-Management_R_1524529",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Laval-Qubec/Senior-Personal-Banker-Investing---Laval--Notre-Dame--Full-time--375h-week-_R_1523375",
+      "source_id": "td",
+      "title": "Senior Personal Banker-Investing - Laval, Notre-Dame (Full-time, 37.5h/week)",
+      "company": "TD Bank",
+      "location": "Laval, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Laval-Qubec/Senior-Personal-Banker-Investing---Laval--Notre-Dame--Full-time--375h-week-_R_1523375",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Business-Systems-Analyst-Specialist_R_1523020",
+      "source_id": "td",
+      "title": "Business Systems Analyst Specialist",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Business-Systems-Analyst-Specialist_R_1523020",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Software-Engineer-II_R_1521794",
+      "source_id": "td",
+      "title": "Software Engineer II",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Software-Engineer-II_R_1521794",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Software-Engineer-III_R_1523019",
+      "source_id": "td",
+      "title": "Software Engineer III",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Software-Engineer-III_R_1523019",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Victoria-British-Columbia/Customer-Experience-Associate_R_1523162",
+      "source_id": "td",
+      "title": "Customer Experience Associate",
+      "company": "TD Bank",
+      "location": "Victoria, British Columbia",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Victoria-British-Columbia/Customer-Experience-Associate_R_1523162",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Victoria-British-Columbia/Customer-Experience-Associate_R_1523630",
+      "source_id": "td",
+      "title": "Customer Experience Associate",
+      "company": "TD Bank",
+      "location": "Victoria, British Columbia",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Victoria-British-Columbia/Customer-Experience-Associate_R_1523630",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Audit-Manager-II--US----IT-Audit_R_1524032",
+      "source_id": "td",
+      "title": "Audit Manager II (US) - IT Audit",
+      "company": "TD Bank",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Audit-Manager-II--US----IT-Audit_R_1524032",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Richmond-Hill-Ontario/Mobile-Mortgage-Specialist_R_1524342",
+      "source_id": "td",
+      "title": "Mobile Mortgage Specialist",
+      "company": "TD Bank",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Richmond-Hill-Ontario/Mobile-Mortgage-Specialist_R_1524342",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Position--Senior-Manager--Tokenized-Deposits-On-Chain-Orchestration---Integration-Layer-Delivery_R_1502011",
+      "source_id": "td",
+      "title": "Senior Manager, Tokenized Deposits On-Chain Orchestration / Integration Layer Delivery",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Position--Senior-Manager--Tokenized-Deposits-On-Chain-Orchestration---Integration-Layer-Delivery_R_1502011",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Okotoks-Alberta/Financial-Planner-Okotoks_R_1517932",
+      "source_id": "td",
+      "title": "Financial Planner-Okotoks",
+      "company": "TD Bank",
+      "location": "Okotoks, Alberta",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Okotoks-Alberta/Financial-Planner-Okotoks_R_1517932",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Manager--Engineering--AI-Security-_R_1523690-1",
+      "source_id": "td",
+      "title": "Senior Manager, Engineering (AI Security)",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Manager--Engineering--AI-Security-_R_1523690-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Information-Security-Specialist--Bug-Bounty-Specialist---Production-Threat-Hunter-_R_1523281",
+      "source_id": "td",
+      "title": "Information Security Specialist (Bug Bounty Specialist / Production Threat Hunter)",
+      "company": "TD Bank",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Information-Security-Specialist--Bug-Bounty-Specialist---Production-Threat-Hunter-_R_1523281",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Wilmington-Delaware/Collections-Strategy-Manager_R_1516136",
+      "source_id": "td",
+      "title": "Collections Strategy Manager",
+      "company": "TD Bank",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Wilmington-Delaware/Collections-Strategy-Manager_R_1516136",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Specialized-Finance-Analyst_R_1514280",
+      "source_id": "td",
+      "title": "Senior Specialized Finance Analyst – TDS Finance Controller and Chiefs Accountant",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Specialized-Finance-Analyst_R_1514280",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/1595-Telesat-Court-Corporate-Ottawa-Ontario/Contact-Center-Rep-II--Borrowing_R_1520038",
+      "source_id": "td",
+      "title": "Contact Center Rep II, Borrowing",
+      "company": "TD Bank",
+      "location": "1595 Telesat Court Corporate, Ottawa, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/1595-Telesat-Court-Corporate-Ottawa-Ontario/Contact-Center-Rep-II--Borrowing_R_1520038",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Business-Insights-Analyst-II_R_1508752",
+      "source_id": "td",
+      "title": "Business Insights Analyst II",
+      "company": "TD Bank",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Business-Insights-Analyst-II_R_1508752",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Timmins-Ontario/Associate-Planner---Timmins_R_1521651",
+      "source_id": "td",
+      "title": "Associate Planner - Timmins",
+      "company": "TD Bank",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Timmins-Ontario/Associate-Planner---Timmins_R_1521651",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Director---US-Non-Trading-Market-Risk-Management-TDS--US-_R_1520758",
+      "source_id": "td",
+      "title": "Director - U.S. Non-Trading Market Risk Management TDS (US)",
+      "company": "TD Bank",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/Director---US-Non-Trading-Market-Risk-Management-TDS--US-_R_1520758",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Financial-Planner---Cotes-des-Neiges_R_1509258",
+      "source_id": "td",
+      "title": "Financial Planner - Montréal",
+      "company": "TD Bank",
+      "location": "Montréal, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Financial-Planner---Cotes-des-Neiges_R_1509258",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Pointe-Claire-Qubec/Financial-Planner---Saint-Laurent--MTL_R_1519677",
+      "source_id": "td",
+      "title": "Financial Planner - Saint-Laurent, MTL",
+      "company": "TD Bank",
+      "location": "Pointe Claire, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Pointe-Claire-Qubec/Financial-Planner---Saint-Laurent--MTL_R_1519677",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Financial-Planner---Town-of-Mount-Royal_R_1517864-1",
+      "source_id": "td",
+      "title": "Financial Planner - Town of Mount Royal",
+      "company": "TD Bank",
+      "location": "Montréal, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Financial-Planner---Town-of-Mount-Royal_R_1517864-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Financial-Planner---Westmount_R_1519149",
+      "source_id": "td",
+      "title": "Financial Planner - Westmount",
+      "company": "TD Bank",
+      "location": "Montréal, Québec",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Financial-Planner---Westmount_R_1519149",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Red-Deer-Alberta/Financial-Planner--Red-Deer--Alberta_R_1519701",
+      "source_id": "td",
+      "title": "Financial Planner- Red Deer, Alberta",
+      "company": "TD Bank",
+      "location": "Red Deer, Alberta",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Red-Deer-Alberta/Financial-Planner--Red-Deer--Alberta_R_1519701",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/IT-Manager-Development--CIAM-_R_1514304",
+      "source_id": "td",
+      "title": "IT Manager Development (CIAM)",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/IT-Manager-Development--CIAM-_R_1514304",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Machine-Learning-Engineer-II_R_1518866",
+      "source_id": "td",
+      "title": "Machine Learning Engineer II",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Machine-Learning-Engineer-II_R_1518866",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Senior-Applied-Machine-Learning-Scientist--Generative-AI-Model-Validation-ATH--5480_R_1515161",
+      "source_id": "td",
+      "title": "Senior Applied Machine Learning Scientist, Generative AI Model Validation ATH# 5480",
+      "company": "TD Bank",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Montral-Qubec/Senior-Applied-Machine-Learning-Scientist--Generative-AI-Model-Validation-ATH--5480_R_1515161",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Wilmington-Delaware/Senior-Collections-Strategy-Manager_R_1520145",
+      "source_id": "td",
+      "title": "Senior Collections Strategy Manager",
+      "company": "TD Bank",
+      "location": "10 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Wilmington-Delaware/Senior-Collections-Strategy-Manager_R_1520145",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Information-Security--Application-Security-_R_1517531",
+      "source_id": "td",
+      "title": "Senior Information Security (Application Security)",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Senior-Information-Security--Application-Security-_R_1517531",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Applied-Machine-Learning-Scientist-I-ATH--5645--Tabular-Deep-Learning-Model-Validation-_R_1514923",
+      "source_id": "td",
+      "title": "Applied Machine Learning Scientist I ATH# 5645 (Tabular Deep Learning Model Validation)",
+      "company": "TD Bank",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/Toronto-Ontario/Applied-Machine-Learning-Scientist-I-ATH--5645--Tabular-Deep-Learning-Model-Validation-_R_1514923",
+      "application_email": null,
+      "first_seen": "2026-12-23T22:06:00+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
       ]
     },
     {
@@ -253877,8 +255250,8 @@
       "source_id": "marvell",
       "title": "Principal Emulation Engineer",
       "company": "Marvell Canada",
-      "location": "3 Locations",
-      "employment_status": null,
+      "location": "Ottawa, Canada; CA-ON - Markham; CA-ON - Ontario - Toronto",
+      "employment_status": "Full time",
       "listing_section": null,
       "salary_text": null,
       "closing_date": null,
@@ -253887,13 +255260,12 @@
       "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-Emulation-Engineer_2605863",
       "application_email": null,
       "first_seen": "2026-12-23T04:42:38+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
       "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
+        "closing_date_unknown"
       ]
     },
     {
@@ -254088,7 +255460,7 @@
       "title": "Signal Integrity Intern, MS – 2027 Co-Op",
       "company": "Marvell Canada",
       "location": "CA-ON - Toronto - TOR",
-      "employment_status": null,
+      "employment_status": "Full time",
       "listing_section": null,
       "salary_text": null,
       "closing_date": null,
@@ -254097,37 +255469,12 @@
       "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Toronto---TOR/Hardware-Validation-Intern--MS---2027-Co-Op_2603755",
       "application_email": null,
       "first_seen": "2026-12-23T04:42:38+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
       "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/Engineering-IP-Program-Manager---Sr-Principal_2604833",
-      "source_id": "marvell",
-      "title": "Engineering IP Program Manager, Sr. Principal",
-      "company": "Marvell Canada",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/Engineering-IP-Program-Manager---Sr-Principal_2604833",
-      "application_email": null,
-      "first_seen": "2026-12-23T04:42:38+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
+        "closing_date_unknown"
       ]
     },
     {
@@ -260755,30 +262102,6 @@
       "match_scope": "full_text",
       "flags": [
         "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://creationtech.wd1.myworkdayjobs.com/Creation/job/Vancouver-BC-CAN/Hand-Solderer--Afternoon-Shift--regular-indefinite-_JR6867",
-      "source_id": "creationtech",
-      "title": "Hand Solderer, Afternoon Shift (regular/indefinite)",
-      "company": "Creation Technologies",
-      "location": "Vancouver, BC, CAN",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://creationtech.wd1.myworkdayjobs.com/Creation/job/Vancouver-BC-CAN/Hand-Solderer--Afternoon-Shift--regular-indefinite-_JR6867",
-      "application_email": null,
-      "first_seen": "2026-12-23T04:12:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
       ]
     },
     {
@@ -309790,6 +311113,29 @@
       ]
     },
     {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Program-Manager--Digital-Customer-Success--Remote--CAN-_R31135",
+      "source_id": "crowdstrike",
+      "title": "Program Manager, Digital Customer Success (Remote)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Program-Manager--Digital-Customer-Success--Remote--CAN-_R31135",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
       "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote-NY/Principal-AI-Platform-Strategist--Cyber-Superintelligence-Lab_R31374",
       "source_id": "crowdstrike",
       "title": "Principal AI Platform Strategist, Cyber Superintelligence Lab",
@@ -309904,29 +311250,6 @@
         "community"
       ],
       "match_scope": "full_text",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Program-Manager--Digital-Customer-Success--Remote--CAN-_R31135",
-      "source_id": "crowdstrike",
-      "title": "Program Manager, Digital Customer Success (Remote)",
-      "company": "CrowdStrike",
-      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Program-Manager--Digital-Customer-Success--Remote--CAN-_R31135",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:18:02+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
       "flags": [
         "closing_date_unknown"
       ]
@@ -331593,52 +332916,6 @@
       ]
     },
     {
-      "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Manager--Reputation_JR104059",
-      "source_id": "edelman",
-      "title": "Account Manager, Reputation",
-      "company": "Edelman",
-      "location": "Toronto, Ontario, Canada; Montreal, Quebec, Canada",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Manager--Reputation_JR104059",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:48:34+00:00",
-      "matched_terms": [
-        "research"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Executive--Earned-Media--Technology_JR104028",
-      "source_id": "edelman",
-      "title": "Account Executive, Earned Media, Technology",
-      "company": "Edelman",
-      "location": "Toronto, Ontario, Canada",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Executive--Earned-Media--Technology_JR104028",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:48:34+00:00",
-      "matched_terms": [
-        "research"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Manager--Earned-Media--Technology_JR103962",
       "source_id": "edelman",
       "title": "Account Manager, Earned Media, Technology",
@@ -331678,29 +332955,6 @@
       "first_seen": "2026-12-23T01:48:34+00:00",
       "matched_terms": [
         "intelligence",
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/People-Operations-Specialist--Americas_JR103217",
-      "source_id": "edelman",
-      "title": "People Operations Specialist, Americas",
-      "company": "Edelman",
-      "location": "Toronto, Ontario, Canada",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/People-Operations-Specialist--Americas_JR103217",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:48:34+00:00",
-      "matched_terms": [
         "policy"
       ],
       "match_scope": "sections",
@@ -338943,175 +340197,6 @@
       ]
     },
     {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Investment-Operations-Associate_JR6731",
-      "source_id": "cifinancial",
-      "title": "Investment Operations Associate",
-      "company": "CI Financial",
-      "location": "Calgary, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Investment-Operations-Associate_JR6731",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Sales-Associate---Toronto--ON_JR6629",
-      "source_id": "cifinancial",
-      "title": "Sales Associate - Toronto, ON",
-      "company": "CI Financial",
-      "location": "Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Sales-Associate---Toronto--ON_JR6629",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Data-Platform-Administrator_JR6627",
-      "source_id": "cifinancial",
-      "title": "Senior Data Platform Administrator",
-      "company": "CI Financial",
-      "location": "Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Data-Platform-Administrator_JR6627",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Bilingual-Compliance-Officer--Registrations_JR6749",
-      "source_id": "cifinancial",
-      "title": "Bilingual Compliance Officer, Registrations",
-      "company": "CI Financial",
-      "location": "Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Bilingual-Compliance-Officer--Registrations_JR6749",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Business-Processing-Associate_JR6620",
-      "source_id": "cifinancial",
-      "title": "Business Processing Associate",
-      "company": "CI Financial",
-      "location": "Calgary, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Business-Processing-Associate_JR6620",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/CDA-ON--Head-Office---15-York/Senior-Business-Systems-Analyst_JR5477",
-      "source_id": "cifinancial",
-      "title": "Business System Analyst II",
-      "company": "CI Financial",
-      "location": "CDA ON Head Office - 15 York",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/CDA-ON--Head-Office---15-York/Senior-Business-Systems-Analyst_JR5477",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Observability-Engineer_JR5693",
-      "source_id": "cifinancial",
-      "title": "Senior Observability Engineer",
-      "company": "CI Financial",
-      "location": "Toronto, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Observability-Engineer_JR5693",
-      "application_email": null,
-      "first_seen": "2026-12-23T01:46:26+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Data-Governance-Specialist---DSPM_JR6137",
       "source_id": "cifinancial",
       "title": "Data Governance Specialist - DSPM",
@@ -339439,6 +340524,79 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/CDA-ON--Head-Office---15-York/Cloud-Platform-Engineer_JR4956",
+      "application_email": null,
+      "first_seen": "2026-12-23T01:46:26+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Business-Processing-Associate_JR6620",
+      "source_id": "cifinancial",
+      "title": "Business Processing Associate",
+      "company": "CI Financial",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Business-Processing-Associate_JR6620",
+      "application_email": null,
+      "first_seen": "2026-12-23T01:46:26+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/CDA-ON--Head-Office---15-York/Senior-Business-Systems-Analyst_JR5477",
+      "source_id": "cifinancial",
+      "title": "Business System Analyst II",
+      "company": "CI Financial",
+      "location": "CDA ON Head Office - 15 York",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/CDA-ON--Head-Office---15-York/Senior-Business-Systems-Analyst_JR5477",
+      "application_email": null,
+      "first_seen": "2026-12-23T01:46:26+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Observability-Engineer_JR5693",
+      "source_id": "cifinancial",
+      "title": "Senior Observability Engineer",
+      "company": "CI Financial",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Observability-Engineer_JR5693",
       "application_email": null,
       "first_seen": "2026-12-23T01:46:26+00:00",
       "matched_terms": [],
@@ -424151,6 +425309,30 @@
       ]
     },
     {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Customer-Service-Associate_R-316808",
+      "source_id": "dollartree",
+      "title": "Customer Service Associate",
+      "company": "Dollar Tree Canada",
+      "location": "ON-Renfrew",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Customer-Service-Associate_R-316808",
+      "application_email": null,
+      "first_seen": "2026-12-22T21:37:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Orleans/Customer-Service-Associate-I_R-014616",
       "source_id": "dollartree",
       "title": "Customer Service Associate",
@@ -425195,30 +426377,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/NS-Amherst/Customer-Service-Associate_R-287792",
-      "application_email": null,
-      "first_seen": "2026-12-22T21:37:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Customer-Service-Associate_R-316808",
-      "source_id": "dollartree",
-      "title": "Customer Service Associate",
-      "company": "Dollar Tree Canada",
-      "location": "ON-Renfrew",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Customer-Service-Associate_R-316808",
       "application_email": null,
       "first_seen": "2026-12-22T21:37:48+00:00",
       "matched_terms": [],
@@ -617042,6 +618200,29 @@
       ]
     },
     {
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Lethbridge-Alberta/District-Sales-Representative_R-58509",
+      "source_id": "gfs",
+      "title": "District Sales Representative",
+      "company": "Gordon Food Service Canada",
+      "location": "Lethbridge, Alberta",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Lethbridge-Alberta/District-Sales-Representative_R-58509",
+      "application_email": null,
+      "first_seen": "2026-12-22T19:42:07+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
       "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Winnipeg-Manitoba/District-Sales-Representative_R-59730",
       "source_id": "gfs",
       "title": "District Sales Representative",
@@ -617127,29 +618308,6 @@
       "first_seen": "2026-12-22T19:42:07+00:00",
       "matched_terms": [
         "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Lethbridge-Alberta/District-Sales-Representative_R-58509",
-      "source_id": "gfs",
-      "title": "District Sales Representative",
-      "company": "Gordon Food Service Canada",
-      "location": "Lethbridge, Alberta",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Lethbridge-Alberta/District-Sales-Representative_R-58509",
-      "application_email": null,
-      "first_seen": "2026-12-22T19:42:07+00:00",
-      "matched_terms": [
-        "policy"
       ],
       "match_scope": "sections",
       "flags": [
@@ -670999,6 +672157,54 @@
       ]
     },
     {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Intern--Derivates-Product-Sales_JR68559",
+      "source_id": "saputo",
+      "title": "Intern, Derivates Product Sales",
+      "company": "Saputo",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Intern--Derivates-Product-Sales_JR68559",
+      "application_email": null,
+      "first_seen": "2026-12-22T15:00:25+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Calgary-AB/Intern--Reliability-and-Maintenance_JR68394",
+      "source_id": "saputo",
+      "title": "Intern, Reliability and Maintenance",
+      "company": "Saputo",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Calgary-AB/Intern--Reliability-and-Maintenance_JR68394",
+      "application_email": null,
+      "first_seen": "2026-12-22T15:00:25+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Operator--Production_JR66762-1",
       "source_id": "saputo",
       "title": "Operator, Production",
@@ -671711,54 +672917,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Plessisville-QC/Technicien--laboratoire_JR63426",
-      "application_email": null,
-      "first_seen": "2026-12-22T15:00:25+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Intern--Derivates-Product-Sales_JR68559",
-      "source_id": "saputo",
-      "title": "Intern, Derivates Product Sales",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Intern--Derivates-Product-Sales_JR68559",
-      "application_email": null,
-      "first_seen": "2026-12-22T15:00:25+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Calgary-AB/Intern--Reliability-and-Maintenance_JR68394",
-      "source_id": "saputo",
-      "title": "Intern, Reliability and Maintenance",
-      "company": "Saputo",
-      "location": "Calgary, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Calgary-AB/Intern--Reliability-and-Maintenance_JR68394",
       "application_email": null,
       "first_seen": "2026-12-22T15:00:25+00:00",
       "matched_terms": [],
@@ -739827,6 +740985,388 @@
       ]
     },
     {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Advisor--Graphic-Design_JR68634",
+      "source_id": "saputo",
+      "title": "Advisor, Graphic Design",
+      "company": "Saputo",
+      "location": "Saint-Laurent, QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Advisor--Graphic-Design_JR68634",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Stagiaire--Transformation---Amlioration-Continue-_JR68473",
+      "source_id": "saputo",
+      "title": "Intern, Finance - Continuous Improvement",
+      "company": "Saputo",
+      "location": "Montréal, QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Stagiaire--Transformation---Amlioration-Continue-_JR68473",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Qubec-QC/Intern--Sales_JR68344-1",
+      "source_id": "saputo",
+      "title": "Intern, Sales",
+      "company": "Saputo",
+      "location": "Québec, QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Qubec-QC/Intern--Sales_JR68344-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Head-Office---Canadian-Division-35/Intern--Marketing_JR68288",
+      "source_id": "saputo",
+      "title": "Intern, Marketing",
+      "company": "Saputo",
+      "location": "Head Office - Canadian Division (35); Montréal, QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Head-Office---Canadian-Division-35/Intern--Marketing_JR68288",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Maintenance-Attendant_JR68616",
+      "source_id": "saputo",
+      "title": "Intern, Maintenance Attendant",
+      "company": "Saputo",
+      "location": "Tavistock, ON",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Maintenance-Attendant_JR68616",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/IT-Senior-Manager---Supply-Chain_JR68426-1",
+      "source_id": "saputo",
+      "title": "IT Senior Manager - Supply Chain",
+      "company": "Saputo",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/IT-Senior-Manager---Supply-Chain_JR68426-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Continuous-Improvement_JR68647",
+      "source_id": "saputo",
+      "title": "Intern, Continuous Improvement",
+      "company": "Saputo",
+      "location": "Tavistock, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Continuous-Improvement_JR68647",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Brandon-MB/Intern--Accounting-Coordinator_JR68392",
+      "source_id": "saputo",
+      "title": "Intern, Accounting Coordinator",
+      "company": "Saputo",
+      "location": "Brandon, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Brandon-MB/Intern--Accounting-Coordinator_JR68392",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Superviseur--production_JR68446",
+      "source_id": "saputo",
+      "title": "Superviseur, production",
+      "company": "Saputo",
+      "location": "St-Hyacinthe, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Superviseur--production_JR68446",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Intern--Food-and-Retail-Sales_JR68347",
+      "source_id": "saputo",
+      "title": "Intern, Food and Retail Sales - January 2027",
+      "company": "Saputo",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Intern--Food-and-Retail-Sales_JR68347",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Intern--Warehousing---Distribution_JR68289",
+      "source_id": "saputo",
+      "title": "Intern, Warehousing & Distribution",
+      "company": "Saputo",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Intern--Warehousing---Distribution_JR68289",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Supply-Chain-IT-Analyst_JR68379-1",
+      "source_id": "saputo",
+      "title": "Intern, Supply Chain IT Analyst",
+      "company": "Saputo",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Supply-Chain-IT-Analyst_JR68379-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Maintenance-Intern_JR68305",
+      "source_id": "saputo",
+      "title": "Intern, Maintenance",
+      "company": "Saputo",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Maintenance-Intern_JR68305",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Oprateur-spcialis--production-1_JR68441",
+      "source_id": "saputo",
+      "title": "Opérateur spécialisé, production-1",
+      "company": "Saputo",
+      "location": "St-Hyacinthe, QC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Oprateur-spcialis--production-1_JR68441",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--CRM-Implementation-Analyst_JR68378",
+      "source_id": "saputo",
+      "title": "Intern, CRM Implementation Analyst",
+      "company": "Saputo",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--CRM-Implementation-Analyst_JR68378",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Trade-Promotion-Management-Business-and-Data-Analyst_JR68377-1",
+      "source_id": "saputo",
+      "title": "Intern, Trade Promotion Management Business and Data Analyst",
+      "company": "Saputo",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Trade-Promotion-Management-Business-and-Data-Analyst_JR68377-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Skilled-Worker---Production-Temp_JR69059",
       "source_id": "saputo",
       "title": "Skilled Worker - Production Temp",
@@ -740215,30 +741755,6 @@
       ]
     },
     {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Clerk--Finance--Packaging-_JR67732",
-      "source_id": "saputo",
-      "title": "Clerk, Finance (Packaging)",
-      "company": "Saputo",
-      "location": "Tavistock, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Clerk--Finance--Packaging-_JR67732",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Marys-ON/Attendant--Production-I_JR68679-1",
       "source_id": "saputo",
       "title": "Attendant, Production I",
@@ -740323,6 +741839,30 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Relve-Downstream_JR68840",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:33:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Clerk--Finance--Packaging-_JR67732",
+      "source_id": "saputo",
+      "title": "Clerk, Finance (Packaging)",
+      "company": "Saputo",
+      "location": "Tavistock, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Clerk--Finance--Packaging-_JR67732",
       "application_email": null,
       "first_seen": "2026-12-22T13:33:06+00:00",
       "matched_terms": [],
@@ -740833,393 +742373,6 @@
       "match_scope": "none",
       "flags": [
         "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Advisor--Graphic-Design_JR68634",
-      "source_id": "saputo",
-      "title": "Advisor, Graphic Design",
-      "company": "Saputo",
-      "location": "Saint-Laurent, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Saint-Laurent-QC/Advisor--Graphic-Design_JR68634",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Stagiaire--Transformation---Amlioration-Continue-_JR68473",
-      "source_id": "saputo",
-      "title": "Intern, Finance - Continuous Improvement",
-      "company": "Saputo",
-      "location": "Montréal, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Stagiaire--Transformation---Amlioration-Continue-_JR68473",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Qubec-QC/Intern--Sales_JR68344-1",
-      "source_id": "saputo",
-      "title": "Intern, Sales",
-      "company": "Saputo",
-      "location": "Québec, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Qubec-QC/Intern--Sales_JR68344-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Head-Office---Canadian-Division-35/Intern--Marketing_JR68288",
-      "source_id": "saputo",
-      "title": "Intern, Marketing",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Head-Office---Canadian-Division-35/Intern--Marketing_JR68288",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Maintenance-Attendant_JR68616",
-      "source_id": "saputo",
-      "title": "Intern, Maintenance Attendant",
-      "company": "Saputo",
-      "location": "Tavistock, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Maintenance-Attendant_JR68616",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/IT-Senior-Manager---Supply-Chain_JR68426-1",
-      "source_id": "saputo",
-      "title": "IT Senior Manager - Supply Chain",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/IT-Senior-Manager---Supply-Chain_JR68426-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Continuous-Improvement_JR68647",
-      "source_id": "saputo",
-      "title": "Intern, Continuous Improvement",
-      "company": "Saputo",
-      "location": "Tavistock, ON",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Tavistock-ON/Intern--Continuous-Improvement_JR68647",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Brandon-MB/Intern--Accounting-Coordinator_JR68392",
-      "source_id": "saputo",
-      "title": "Intern, Accounting Coordinator",
-      "company": "Saputo",
-      "location": "Brandon, MB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Brandon-MB/Intern--Accounting-Coordinator_JR68392",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Superviseur--production_JR68446",
-      "source_id": "saputo",
-      "title": "Superviseur, production",
-      "company": "Saputo",
-      "location": "St-Hyacinthe, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Superviseur--production_JR68446",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Intern--Food-and-Retail-Sales_JR68347",
-      "source_id": "saputo",
-      "title": "Intern, Food and Retail Sales - January 2027",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Montral-QC/Intern--Food-and-Retail-Sales_JR68347",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Intern--Warehousing---Distribution_JR68289",
-      "source_id": "saputo",
-      "title": "Intern, Warehousing & Distribution",
-      "company": "Saputo",
-      "location": "Edmonton, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Intern--Warehousing---Distribution_JR68289",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Supply-Chain-IT-Analyst_JR68379-1",
-      "source_id": "saputo",
-      "title": "Intern, Supply Chain IT Analyst",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Supply-Chain-IT-Analyst_JR68379-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Maintenance-Intern_JR68305",
-      "source_id": "saputo",
-      "title": "Intern, Maintenance",
-      "company": "Saputo",
-      "location": "Edmonton, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Edmonton-AB/Maintenance-Intern_JR68305",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Oprateur-spcialis--production-1_JR68441",
-      "source_id": "saputo",
-      "title": "Opérateur spécialisé, production-1",
-      "company": "Saputo",
-      "location": "St-Hyacinthe, QC",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/St-Hyacinthe-QC/Oprateur-spcialis--production-1_JR68441",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--CRM-Implementation-Analyst_JR68378",
-      "source_id": "saputo",
-      "title": "Intern, CRM Implementation Analyst",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--CRM-Implementation-Analyst_JR68378",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Trade-Promotion-Management-Business-and-Data-Analyst_JR68377-1",
-      "source_id": "saputo",
-      "title": "Intern, Trade Promotion Management Business and Data Analyst",
-      "company": "Saputo",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://saputo.wd5.myworkdayjobs.com/Saputo_External_Careers/job/Georgetown-ON/Intern--Trade-Promotion-Management-Business-and-Data-Analyst_JR68377-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:33:06+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
         "employment_type_unknown",
         "closing_date_unknown",
         "no_document_text"
@@ -899376,29 +900529,6 @@
       ]
     },
     {
-      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Dveloppeur-euse--principal-e--en-dveloppement-de-courriels-dorsaux--Salesforce-Marketing-Cloud-_R156507",
-      "source_id": "intact",
-      "title": "Senior Back-End Email Developer (Salesforce Marketing Cloud)",
-      "company": "Intact Financial",
-      "location": "Montréal, Quebec, CAN; Toronto, 700 University Avenue",
-      "employment_status": "Full time",
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Dveloppeur-euse--principal-e--en-dveloppement-de-courriels-dorsaux--Salesforce-Marketing-Cloud-_R156507",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:20:58+00:00",
-      "matched_terms": [
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Calgary-Alberta-CAN/Senior-Claims-Adjuster--Property_R155822",
       "source_id": "intact",
       "title": "Senior Claims Adjuster, Property",
@@ -899899,31 +901029,6 @@
       ]
     },
     {
-      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Mississauga-Ontario-CAN/Security-Analyst-II---Privileged-Access---Secrets-Management-_R157245",
-      "source_id": "intact",
-      "title": "Security Analyst II - Privileged Access & Secrets Management",
-      "company": "Intact Financial",
-      "location": "4 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Mississauga-Ontario-CAN/Security-Analyst-II---Privileged-Access---Secrets-Management-_R157245",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:20:58+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Calgary-Alberta-CAN/Workforce-Planning-Governance--Specialist_R157226",
       "source_id": "intact",
       "title": "Workforce Planning Governance, Specialist",
@@ -900008,30 +901113,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Gestionnaire-de-projet-TI--Intact-Lab_R157125",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:20:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Dartmouth-Nova-Scotia-CAN/Claims-Assistant-I_R155863",
-      "source_id": "intact",
-      "title": "Claims Assistant I",
-      "company": "Intact Financial",
-      "location": "3 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Dartmouth-Nova-Scotia-CAN/Claims-Assistant-I_R155863",
       "application_email": null,
       "first_seen": "2026-12-21T23:20:58+00:00",
       "matched_terms": [],
@@ -900657,6 +901738,126 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/St-Johns-Newfoundland-and-Labrador-CAN/Associate--Sales---Customer-Service_R157087",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:20:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Marketing-Integration--Planning---Operational-Effectiveness-Specialist--12-month-contract-_R157095",
+      "source_id": "intact",
+      "title": "Marketing Integration, Planning & Operational Effectiveness Specialist (12-month contract)",
+      "company": "Intact Financial",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Marketing-Integration--Planning---Operational-Effectiveness-Specialist--12-month-contract-_R157095",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:20:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Toronto-Ontario-CAN/Senior-Enterprise-Architect_R155559",
+      "source_id": "intact",
+      "title": "Senior Enterprise Architect",
+      "company": "Intact Financial",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Toronto-Ontario-CAN/Senior-Enterprise-Architect_R155559",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:20:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Dveloppeur-euse--principal-e--en-dveloppement-de-courriels-dorsaux--Salesforce-Marketing-Cloud-_R156507",
+      "source_id": "intact",
+      "title": "Senior Back-End Email Developer (Salesforce Marketing Cloud)",
+      "company": "Intact Financial",
+      "location": "Montréal, Quebec, CAN; Toronto, 700 University Avenue",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Dveloppeur-euse--principal-e--en-dveloppement-de-courriels-dorsaux--Salesforce-Marketing-Cloud-_R156507",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:20:58+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Mississauga-Ontario-CAN/Security-Analyst-II---Privileged-Access---Secrets-Management-_R157245",
+      "source_id": "intact",
+      "title": "Security Analyst II - Privileged Access & Secrets Management",
+      "company": "Intact Financial",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Mississauga-Ontario-CAN/Security-Analyst-II---Privileged-Access---Secrets-Management-_R157245",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:20:58+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Dartmouth-Nova-Scotia-CAN/Claims-Assistant-I_R155863",
+      "source_id": "intact",
+      "title": "Claims Assistant I",
+      "company": "Intact Financial",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Dartmouth-Nova-Scotia-CAN/Claims-Assistant-I_R155863",
       "application_email": null,
       "first_seen": "2026-12-21T23:20:58+00:00",
       "matched_terms": [],
@@ -901495,54 +902696,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Mississauga-Ontario-CAN/Specialist--Specialty-Lines_R156787",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:20:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Marketing-Integration--Planning---Operational-Effectiveness-Specialist--12-month-contract-_R157095",
-      "source_id": "intact",
-      "title": "Marketing Integration, Planning & Operational Effectiveness Specialist (12-month contract)",
-      "company": "Intact Financial",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Montral-Quebec-CAN/Marketing-Integration--Planning---Operational-Effectiveness-Specialist--12-month-contract-_R157095",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:20:58+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Toronto-Ontario-CAN/Senior-Enterprise-Architect_R155559",
-      "source_id": "intact",
-      "title": "Senior Enterprise Architect",
-      "company": "Intact Financial",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://intactfc.wd3.myworkdayjobs.com/intactfc/job/Toronto-Ontario-CAN/Senior-Enterprise-Architect_R155559",
       "application_email": null,
       "first_seen": "2026-12-21T23:20:58+00:00",
       "matched_terms": [],
@@ -904103,175 +905256,6 @@
       ]
     },
     {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Contact-Center---Voice-Technology-Engineer--GTCS_JR26111535-1",
-      "source_id": "manulife",
-      "title": "Contact Center & Voice Technology Engineer, GTCS",
-      "company": "Manulife",
-      "location": "3 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Contact-Center---Voice-Technology-Engineer--GTCS_JR26111535-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Business-Process-Analyst_JR26110490-1",
-      "source_id": "manulife",
-      "title": "Business Process Analyst",
-      "company": "Manulife",
-      "location": "Waterloo, Ontario",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Business-Process-Analyst_JR26110490-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [
-        "analyst"
-      ],
-      "match_scope": "none",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Consultant--AI--Data-and-Emerging-Technology-Risk-Oversight_JR26111674-2",
-      "source_id": "manulife",
-      "title": "Senior Consultant, AI, Data and Emerging Technology Risk Oversight",
-      "company": "Manulife",
-      "location": "Toronto, Ontario",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Consultant--AI--Data-and-Emerging-Technology-Risk-Oversight_JR26111674-2",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Lead-Technical-Product-Owner--Salesforce_JR26090294-1",
-      "source_id": "manulife",
-      "title": "Lead Technical Product Owner, Salesforce",
-      "company": "Manulife",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Lead-Technical-Product-Owner--Salesforce_JR26090294-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/AVP--Risk-Assurance---Oversight---Global-Risk_JR26120315",
-      "source_id": "manulife",
-      "title": "AVP, Risk Assurance & Oversight - Global Risk",
-      "company": "Manulife",
-      "location": "Toronto, Ontario",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/AVP--Risk-Assurance---Oversight---Global-Risk_JR26120315",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Release-Train-Engineer_JR26101709-1",
-      "source_id": "manulife",
-      "title": "Senior Release Train Engineer",
-      "company": "Manulife",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Release-Train-Engineer_JR26101709-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Senior-Data-Scientist_JR26120272-1",
-      "source_id": "manulife",
-      "title": "Senior Data Scientist",
-      "company": "Manulife",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Senior-Data-Scientist_JR26120272-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Data-Scientist_JR26120273",
       "source_id": "manulife",
       "title": "Data Scientist",
@@ -904428,30 +905412,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Director--Strategic-Programs---Engagement_JR26111243-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T23:14:04+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Mulesoft-Software-Engineer_JR26090642-1",
-      "source_id": "manulife",
-      "title": "Senior Mulesoft Software Engineer",
-      "company": "Manulife",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Mulesoft-Software-Engineer_JR26090642-1",
       "application_email": null,
       "first_seen": "2026-12-21T23:14:04+00:00",
       "matched_terms": [],
@@ -904790,6 +905750,199 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/CIAM-Security-Developer_JR26091576-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Contact-Center---Voice-Technology-Engineer--GTCS_JR26111535-1",
+      "source_id": "manulife",
+      "title": "Contact Center & Voice Technology Engineer, GTCS",
+      "company": "Manulife",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Contact-Center---Voice-Technology-Engineer--GTCS_JR26111535-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Business-Process-Analyst_JR26110490-1",
+      "source_id": "manulife",
+      "title": "Business Process Analyst",
+      "company": "Manulife",
+      "location": "Waterloo, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Business-Process-Analyst_JR26110490-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Consultant--AI--Data-and-Emerging-Technology-Risk-Oversight_JR26111674-2",
+      "source_id": "manulife",
+      "title": "Senior Consultant, AI, Data and Emerging Technology Risk Oversight",
+      "company": "Manulife",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Consultant--AI--Data-and-Emerging-Technology-Risk-Oversight_JR26111674-2",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Lead-Technical-Product-Owner--Salesforce_JR26090294-1",
+      "source_id": "manulife",
+      "title": "Lead Technical Product Owner, Salesforce",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Lead-Technical-Product-Owner--Salesforce_JR26090294-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/AVP--Risk-Assurance---Oversight---Global-Risk_JR26120315",
+      "source_id": "manulife",
+      "title": "AVP, Risk Assurance & Oversight - Global Risk",
+      "company": "Manulife",
+      "location": "Toronto, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/AVP--Risk-Assurance---Oversight---Global-Risk_JR26120315",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Release-Train-Engineer_JR26101709-1",
+      "source_id": "manulife",
+      "title": "Senior Release Train Engineer",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Release-Train-Engineer_JR26101709-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Senior-Data-Scientist_JR26120272-1",
+      "source_id": "manulife",
+      "title": "Senior Data Scientist",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Boston-Massachusetts/Senior-Data-Scientist_JR26120272-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T23:14:04+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Mulesoft-Software-Engineer_JR26090642-1",
+      "source_id": "manulife",
+      "title": "Senior Mulesoft Software Engineer",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Mulesoft-Software-Engineer_JR26090642-1",
       "application_email": null,
       "first_seen": "2026-12-21T23:14:04+00:00",
       "matched_terms": [],
@@ -945725,30 +946878,6 @@
       ]
     },
     {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Release-Train-Engineer_JR26110334-1",
-      "source_id": "manulife",
-      "title": "Senior Release Train Engineer",
-      "company": "Manulife",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Senior-Release-Train-Engineer_JR26110334-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Senior-Platform-Engineer---S2P-and-AI_JR26120749",
       "source_id": "manulife",
       "title": "Senior Platform Engineer – S2P and AI",
@@ -946026,6 +947155,150 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Toronto-Ontario/Back-End-Software-Engineer_JR26071419",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Operational-Risk---Controls-Lead_JR26110238-1",
+      "source_id": "manulife",
+      "title": "Operational Risk & Controls Lead",
+      "company": "Manulife",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Operational-Risk---Controls-Lead_JR26110238-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/AVP--Developer-Experience---Shared-Technology-Services_JR26120571",
+      "source_id": "manulife",
+      "title": "AVP, Developer Experience & Shared Technology Services",
+      "company": "Manulife",
+      "location": "Waterloo, Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/AVP--Developer-Experience---Shared-Technology-Services_JR26120571",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Responsable-bilingue-de-service---AdminAdvantage_JR26110961-1",
+      "source_id": "manulife",
+      "title": "Bilingual Client Service Specialist – AdminAdvantage",
+      "company": "Manulife",
+      "location": "4 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Responsable-bilingue-de-service---AdminAdvantage_JR26110961-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Agent-principal-bilingue--Recouvrement_JR26120596-1",
+      "source_id": "manulife",
+      "title": "Senior Bilingual Collection Officer",
+      "company": "Manulife",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Agent-principal-bilingue--Recouvrement_JR26120596-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Toronto-200-Bloor-Street-East/Senior-DevOps-Architect_JR26111434-1",
+      "source_id": "manulife",
+      "title": "Senior DevOps Architect",
+      "company": "Manulife",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Toronto-200-Bloor-Street-East/Senior-DevOps-Architect_JR26111434-1",
+      "application_email": null,
+      "first_seen": "2026-12-21T13:54:48+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Service-Relationship-Specialist_JR26120592-2",
+      "source_id": "manulife",
+      "title": "Service Relationship Specialist",
+      "company": "Manulife",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Service-Relationship-Specialist_JR26120592-2",
       "application_email": null,
       "first_seen": "2026-12-21T13:54:48+00:00",
       "matched_terms": [],
@@ -946486,150 +947759,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Bilingual-Mortgage-Administrator_JR26111578-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Operational-Risk---Controls-Lead_JR26110238-1",
-      "source_id": "manulife",
-      "title": "Operational Risk & Controls Lead",
-      "company": "Manulife",
-      "location": "4 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Waterloo-500-King-Street-North/Operational-Risk---Controls-Lead_JR26110238-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/AVP--Developer-Experience---Shared-Technology-Services_JR26120571",
-      "source_id": "manulife",
-      "title": "AVP, Developer Experience & Shared Technology Services",
-      "company": "Manulife",
-      "location": "Waterloo, Ontario",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/AVP--Developer-Experience---Shared-Technology-Services_JR26120571",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Responsable-bilingue-de-service---AdminAdvantage_JR26110961-1",
-      "source_id": "manulife",
-      "title": "Bilingual Client Service Specialist – AdminAdvantage",
-      "company": "Manulife",
-      "location": "4 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Montreal-Quebec/Responsable-bilingue-de-service---AdminAdvantage_JR26110961-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Agent-principal-bilingue--Recouvrement_JR26120596-1",
-      "source_id": "manulife",
-      "title": "Senior Bilingual Collection Officer",
-      "company": "Manulife",
-      "location": "5 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/Waterloo-Ontario/Agent-principal-bilingue--Recouvrement_JR26120596-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Toronto-200-Bloor-Street-East/Senior-DevOps-Architect_JR26111434-1",
-      "source_id": "manulife",
-      "title": "Senior DevOps Architect",
-      "company": "Manulife",
-      "location": "3 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-Ontario-Toronto-200-Bloor-Street-East/Senior-DevOps-Architect_JR26111434-1",
-      "application_email": null,
-      "first_seen": "2026-12-21T13:54:48+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Service-Relationship-Specialist_JR26120592-2",
-      "source_id": "manulife",
-      "title": "Service Relationship Specialist",
-      "company": "Manulife",
-      "location": "2 Locations",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs/job/CAN-British-Columbia---Full-Time-Remote/Service-Relationship-Specialist_JR26120592-2",
       "application_email": null,
       "first_seen": "2026-12-21T13:54:48+00:00",
       "matched_terms": [],
@@ -1066708,6 +1067837,14 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://cw.wd1.myworkdayjobs.com/External/job/Client-Site---CAN---AB---Edmonton---10119-45-AVE/MAC-Technician_R346580",
+      "title": "Moves, Adds, and Changes Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://cw.wd1.myworkdayjobs.com/External/job/Client-Site---CAN---AB---Calgary---4503-Brisebois-Dr-NW/Property-Manager--CRE-_R345680",
       "title": "Property Manager (CRE)",
       "reasons": [
@@ -1066758,14 +1067895,6 @@
     {
       "job_key": "https://cw.wd1.myworkdayjobs.com/External/job/Client-Site---CAN---AB---Edmonton---10119-45-AVE/Building-Operator_R346579",
       "title": "Building Operator",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://cw.wd1.myworkdayjobs.com/External/job/Client-Site---CAN---AB---Edmonton---10119-45-AVE/MAC-Technician_R346580",
-      "title": "MAC Technician",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1066948,6 +1068077,14 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Ottawa-Ontario-ONT/Delivery-Driver-Apprentice_R-61032-1",
+      "title": "Delivery Driver Apprentice",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Milton-Ontario/Representative--Healthcare-Sales_R-61255",
       "title": "Representative, Healthcare Sales",
       "reasons": [
@@ -1067092,8 +1068229,32 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Ottawa-Ontario-ONT/Delivery-Driver-Apprentice_R-61032-1",
-      "title": "Delivery Driver Apprentice",
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Ajax-Ontario/Class-B-Refrigeration-Operator_R-56337",
+      "title": "Class B Refrigeration Operator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Grande-Prairie-Alberta/Supervisor--Transportation_R-57518",
+      "title": "Supervisor, Transportation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Dartmouth-Nova-Scotia/Class-1-delivery-driver_R-50644",
+      "title": "Class 1 Delivery Driver",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Windsor-Remote-Nova-Scotia-AMH/Local-Class-1-Delivery-Driver_R-53379",
+      "title": "Local Class 1 Delivery Driver",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1067198,14 +1068359,6 @@
     {
       "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Milton-Ontario/AZ-Local-Truck-Driver_R-60861-1",
       "title": "AZ Local Truck Driver",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Winnipeg-Manitoba/Transit-Driver_R-60459",
-      "title": "Transit Driver",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1067388,34 +1068541,11 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Ajax-Ontario/Class-B-Refrigeration-Operator_R-56337",
-      "title": "Class B Refrigeration Operator",
+      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Winnipeg-Manitoba/Transit-Driver_R-60459",
+      "title": "Transit Driver",
       "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Grande-Prairie-Alberta/Supervisor--Transportation_R-57518",
-      "title": "Supervisor, Transportation",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Dartmouth-Nova-Scotia/Class-1-delivery-driver_R-50644",
-      "title": "Class 1 Delivery Driver",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/job/Windsor-Remote-Nova-Scotia-AMH/Local-Class-1-Delivery-Driver_R-53379",
-      "title": "Local Class 1 Delivery Driver",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "no longer listed on the source page"
       ],
       "closing_status": "unknown"
     },
@@ -1096514,6 +1097644,14 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Administration-Associate_JR6802",
+      "title": "Administration Associate (6 months contract)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Financial-Planner_JR6838",
       "title": "Financial Planner",
       "reasons": [
@@ -1096604,6 +1097742,38 @@
     {
       "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Senior-Investment-Operations-Associate_JR6650",
       "title": "Senior Investment Operations Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Calgary-AB/Investment-Operations-Associate_JR6731",
+      "title": "Investment Operations Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Sales-Associate---Toronto--ON_JR6629",
+      "title": "Sales Associate - Toronto, ON",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Senior-Data-Platform-Administrator_JR6627",
+      "title": "Senior Data Platform Administrator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ci.wd3.myworkdayjobs.com/CI_FINANCIAL_EXTERNAL_CAREER-SITE/job/Toronto-ON/Bilingual-Compliance-Officer--Registrations_JR6749",
+      "title": "Bilingual Compliance Officer, Registrations",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1097338,6 +1098508,22 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Ottawa-Ontario-Canada/Field-Marketing-Coordinator-Intern---Ottawa---stagiaire-Coordonnateur-trice--Marketing-Terrain--FMC-_REQ-1000053926",
+      "title": "Field Marketing Coordinator Intern - Ottawa / stagiaire Coordonnateur(trice) Marketing Terrain (FMC)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Quebec-City--Quebec-Canada/Service-Technician_REQ-1000054831",
+      "title": "Service Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Mississauga-Ontario-Canada/Industrial-Construction-Specialist_REQ-1000054368",
       "title": "Industrial Construction Specialist",
       "reasons": [
@@ -1097402,14 +1098588,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Mississauga-Ontario-Canada/Channel-Marketing-Coordinator_REQ-1000053359",
-      "title": "Channel Marketing Coordinator",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Regina-Saskatchewan-Canada/Industrial-Construction-Specialist_REQ-1000054011",
       "title": "DEWALT Job Site Representative",
       "reasons": [
@@ -1097428,14 +1098606,6 @@
     {
       "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Edmonton-Alberta-Canada/Service-Center-Associate_REQ-1000053909",
       "title": "Service Center Associate",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Ottawa-Ontario-Canada/Field-Marketing-Coordinator-Intern---Ottawa---stagiaire-Coordonnateur-trice--Marketing-Terrain--FMC-_REQ-1000053926",
-      "title": "Field Marketing Coordinator Intern - Ottawa / stagiaire Coordonnateur(trice) Marketing Terrain (FMC)",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1097502,6 +1098672,15 @@
       "title": "Expéditeur/réceptionnaire/Shipper/Receiver",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site/job/Mississauga-Ontario-Canada/Channel-Marketing-Coordinator_REQ-1000053359",
+      "title": "Channel Marketing Coordinator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "no longer listed on the source page"
       ],
       "closing_status": "unknown"
     },
@@ -1119672,10 +1120851,27 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Manager--Reputation_JR104059",
+      "title": "Account Manager, Reputation",
+      "reasons": [
+        "no longer listed on the source page"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Account-Executive--Earned-Media--Technology_JR104028",
+      "title": "Account Executive, Earned Media, Technology",
+      "reasons": [
+        "no longer listed on the source page"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Senior-Project-Manager_JR103803",
       "title": "Senior Project Manager",
       "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "no longer listed on the source page"
       ],
       "closing_status": "unknown"
     },
@@ -1119683,7 +1120879,8 @@
       "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Junior-Project-Manager_JR103799",
       "title": "Junior Project Manager",
       "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "no longer listed on the source page"
       ],
       "closing_status": "unknown"
     },
@@ -1119691,7 +1120888,16 @@
       "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/Junior-Strategist--Social-and-Content_JR103743",
       "title": "Junior Strategist, Social and Content",
       "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "no longer listed on the source page"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-E200/job/Toronto-Ontario-Canada/People-Operations-Specialist--Americas_JR103217",
+      "title": "People Operations Specialist, Americas",
+      "reasons": [
+        "no longer listed on the source page"
       ],
       "closing_status": "unknown"
     },
@@ -1133051,6 +1134257,14 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/Engineering-IP-Program-Manager---Sr-Principal_2604833",
+      "title": "Engineering IP Program Manager, Sr. Principal",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://harriscomputer.wd3.myworkdayjobs.com/1/job/Michigan-United-States/Remote-Care-Management---Certified-Medical-Assistant_R0475590",
       "title": "Remote Care Management - Certified Medical Assistant",
       "reasons": [
@@ -1133317,6 +1134531,14 @@
     {
       "job_key": "https://creationtech.wd1.myworkdayjobs.com/Creation/job/Vancouver-BC-CAN/Hand-Solderer--Day-Shift--regular-indefinite-_JR6866",
       "title": "Hand Solderer, Day Shift (regular/indefinite)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://creationtech.wd1.myworkdayjobs.com/Creation/job/Vancouver-BC-CAN/Hand-Solderer--Afternoon-Shift--regular-indefinite-_JR6867",
+      "title": "Hand Solderer, Afternoon Shift (regular/indefinite)",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1253186,6 +1254408,22 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Sherbrooke/Conseiller-re--aux-ventes--35h-_CAA101312",
+      "title": "Conseiller(ère) aux ventes",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Brossard/Conseiller-re--en-voyages_CAA101300",
+      "title": "Conseiller(ère) en voyages - Junior",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Montral/Conseiller-re--marketing-automatis-et-CRM_CAA101295",
       "title": "Conseiller(ère) marketing automatisé et CRM",
       "reasons": [
@@ -1253251,22 +1254489,6 @@
     },
     {
       "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Qubec/Conseiller-re--en-voyages--Ste-Foy_CAA101291",
-      "title": "Conseiller(ère) en voyages",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Sherbrooke/Conseiller-re--aux-ventes--35h-_CAA101312",
-      "title": "Conseiller(ère) aux ventes (35h)",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://caaquebec.wd3.myworkdayjobs.com/CarrieresCAA-Quebec/job/Brossard/Conseiller-re--en-voyages_CAA101300",
       "title": "Conseiller(ère) en voyages",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
