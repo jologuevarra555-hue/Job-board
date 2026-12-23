@@ -511,6 +511,17 @@ class ListedTitles(unittest.TestCase):
             saved = json.loads((Path(d) / "raw/x/postings.json").read_text())["postings"]
             self.assertNotIn("\u200b", "".join(p["title"] for p in saved))
 
+    def test_a_copy_that_never_had_a_name_goes_when_its_link_is_gone(self):
+        """Habitat for Humanity Edmonton: a file no page or document named made every collection fail."""
+        source = {"id": "x", "company": "X", "url": "https://org.example/careers"}
+        row = lambda i, title: {"url": f"https://org.example/{i}.pdf", "job_id": None, "title": title, "text": "t" * 300}
+        with tempfile.TemporaryDirectory() as d:
+            titles = lambda: [(p["title"], p["listed_now"]) for p in json.loads((Path(d) / "raw/x/postings.json").read_text())["postings"]]
+            listed_jobs.save(source, d, [row(1, "Cook"), row(2, None), row(3, "Driver")])
+            self.assertIn((None, True), titles())                       # while it is listed, the failure is reported
+            listed_jobs.save(source, d, [row(1, "Cook")])
+            self.assertEqual(titles(), [("Cook", True), ("Driver", False)])
+
 
 class UkgCards(unittest.TestCase):
     def test_the_title_stands_on_the_card_when_the_link_says_learn_more(self):

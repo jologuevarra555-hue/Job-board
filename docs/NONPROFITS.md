@@ -9,7 +9,7 @@ working on that name).
 
 **Where it stands** (2026-12-23)
 - **566 organizations are on**, counted by matching the name lists with `sources.json` (it was 464 by the same count at the start of the day). What was added is under "Second session" below.
-- The board shows their jobs after the next "Collect jobs" runs; most are read once a week, new ones at the first run.
+- All 103 added that day were read by the collection of 18:08 UTC: 79 have 505 jobs open, every one with its text; 24 have nothing open.
 - Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries stay off the board, as the owner decided for the private employers on 2026-12-23
   (`docs/PRIVATE.md`). It was also added to seven non-profits that were already on: `ymcaquebec`, `rickhansen`, `secondharvest`, `issbc`, `salvationarmy`, `archway`, `interiorcommunity`.
 
@@ -17,13 +17,14 @@ working on that name).
 1. A fresh checkout of `main`, then `CLAUDE.md`, `AGENTS.md`, `docs/HANDOFF.md` (above all "Where jobs may come from") and this page, then `bash scripts/session-start.sh`.
 2. Tell the other chats that you are the non-profit chat now. Private employers: `docs/PRIVATE.md`; public: `docs/PUBLIC.md`. Leave their employers to them.
 3. Before adding a name, look for it in `sources.json` (name and domain), in `discover/candidates*.json` (a name may stand on one list only; a test checks this) and on this page.
-4. Look at the first jobs of the organizations switched on last: do they arrive, with a town and a text?
+4. Look at `data/normalized/rejected.json`: a record there makes the collection's "normalize" step fail.
 
 **Waiting for the owner's decision**
 - **Sites that show a robot check only now and then.** Some sites answer GitHub's machines with "One moment, please..." on one day and with the normal page an hour later; it depends on the machine. A robot check is a
   no, so new ones stay off: `hullservices`, `clhmidland`, `posabilities`, `laruedesfemmes` (the check was seen), and `bgcwinnipeg`, `cornerstonewomen`, `burnsidegorge`, `cactusmontreal`, `ywcaquebec` (blank pages in one trial, whole in the
   next). Their entries are nearly finished: 46 jobs. ANHBC (`anhbc`, on since 2026-12-22, 10 jobs) showed the check too in a trial, and other sites that are on probably do the same (20 gave no text at
   00:41 UTC on 2026-12-23, and all of them did at 09:01). The run's message now says what a page without text does say: look for "One moment" and "sgcaptcha" in the log of "Collect jobs" to learn which.
+  In the collection of 18:08 UTC no site showed the check, ANHBC neither.
 
 **Open work, in this order**
 1. **Prepared, but switched off:** see the notes in `sources.json` (`"note"`). Only `rainbowrailroad` is worth another try as it is (nothing was open).

@@ -119,7 +119,10 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         kept = []
         for url, prior in old.items():
             if url not in records and not left_out(source, prior.get("title")):
-                kept.append(dict(prior, listed_now=False) if final and trusted and not limit else prior)
+                gone = final and trusted and not limit
+                if gone and not prior.get("title"):      # a copy that never had a name can never be shown: it only fails the checks
+                    continue
+                kept.append(dict(prior, listed_now=False) if gone else prior)
         postings = list(records.values()) + kept
         write_json_atomic(out_file, {
             "source_id": source["id"], "company": source["company"], "listing_url": source["url"],
