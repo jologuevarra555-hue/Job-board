@@ -334,7 +334,8 @@ def trial(ids, pages=None) -> int:
 
 def canada_filters(source) -> list:
     """The names this employer's Workday site gives its "Canada" filter ("applied_facets" in sources.json); when it has none,
-    every filter that names Canada somewhere, and the names of all its filters."""
+    every filter that names Canada or a place here, and the names of all its filters."""
+    from pipeline.abroad import names_canada
     from pipeline.sources import workday
     found, near, names = [], [], []
 
@@ -343,7 +344,7 @@ def canada_filters(source) -> list:
             name = node.get("facetParameter") or name
             if node.get("facetParameter"):
                 names.append(name)
-            elif "canad" in str(node.get("descriptor")).lower():
+            elif node.get("descriptor") and ("canad" in str(node["descriptor"]).lower() or names_canada(str(node["descriptor"]))):
                 near.append((name, node.get("descriptor"), node.get("id"), node.get("count")))
             if node.get("descriptor") == "Canada" and node.get("id"):
                 found.append((name, node["id"], node.get("count")))
@@ -357,7 +358,7 @@ def canada_filters(source) -> list:
         walk(json.loads(got.body).get("facets"))
     except (FetchError, ValueError) as e:
         return [str(e)[:200]]
-    return found or [f"no filter called Canada; filters: {', '.join(names) or 'none'}", *near[:40]]
+    return found or [f"no filter called Canada; filters: {', '.join(names) or 'none'}", *near[:60]]
 
 
 def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:

@@ -78,13 +78,20 @@ class PlaceInTheAddress(unittest.TestCase):
                 ("St_-John%27s-Planner-NL-A1B-3Z9/5/", "Planner", "St. John's, NL"),
                 ("St_-John-apos-s-Planner-NL-A1B-3Z9/5/", "Planner", "St. John's, NL"),
                 ("Toronto-ON-Tax-Manager-ON-M5H-0A9/1/", "Tax Manager", "Toronto, ON"),
-                ("RICHMOND-HILL-Planner-ON-L4C-4Y5/2/", "Planner", "Richmond Hill, ON")):
+                ("RICHMOND-HILL-Planner-ON-L4C-4Y5/2/", "Planner", "Richmond Hill, ON"),
+                # Olymel's addresses drop or change the signs of the title
+                ("Boucherville-CaristeManoeuvre-Nuit-Qu%C3%A9b-J4B-8P4/6/", "Cariste/Manoeuvre - Nuit", "Boucherville, QC"),
+                ("Boucherville-Directeur_trice-comptabilit%C3%A9-Qu%C3%A9b-J4B-5Y1/7/", "Directeur.trice comptabilité", "Boucherville, QC"),
+                ("St-Hyacinthe-Agent-d'approvisionnement-Qu%C3%A9b-J2S-4B6/8/", "Agent d'approvisionnement", "St Hyacinthe, QC"),
+                ("Burlington%2C-CA-Senior-Brand-Manager%2C-Oncology-Cana/9/", "Senior Brand Manager, Oncology", "Burlington, Canada")):
             self.assertEqual(sf_rmk._place_in_address(self.SITE + slug, title), place)
 
     def test_never_guessed(self):
         for slug, title in (("Mercedes-Seasonal-Stock-Associate-TX-78570/1434165600/", "Seasonal Stock Associate"),
                             ("Surrey-Database-Engineer-Brit-V3T-0K7/3/", "Something else"),
-                            ("Database-Engineer-Brit-V3T-0K7/3/", "Database Engineer"), ("Planner/4/", "Planner")):
+                            ("Database-Engineer-Brit-V3T-0K7/3/", "Database Engineer"),
+                            ("Fremont%2C-CA-PTPE-Engineer%2C-Onsite%2C-Fremont-CA-Unit/1/", "PTPE Engineer, Onsite, Fremont CA"),      # California
+                            ("Planner/4/", "Planner")):
             self.assertIsNone(sf_rmk._place_in_address(self.SITE + slug, title))
 
 

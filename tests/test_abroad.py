@@ -48,6 +48,19 @@ class PlaceTest(unittest.TestCase):
                     self.assertFalse(abroad(p), p)
 
 
+class CountryFirstTest(unittest.TestCase):
+    """Merck, Cenovus and CIBC write the country first or as three letters: 269 jobs abroad were on the board on 2026-12-22."""
+    def test_abroad(self):
+        for place in ("USA - New Jersey - Rahway", "IND - Maharashtra - Mumbai (WeWork)", "US-OH-Lima; US-OH-Columbus", "London, GBR",
+                      "Las Vegas", "Dahisar, Mumbai", "United Kingdom - London", "Antwerp, Antwerp, BE, 2600"):
+            self.assertTrue(abroad(place), place)
+
+    def test_still_here(self):
+        for place in ("CAN - Quebec - Kirkland", "CA-AB-Calgary", "CTG - Innisfill", "LTC - Arbour Heights", "Scotland, ON", "USA - Ohio - Lima; Calgary, AB",
+                      "Jordan, ON", "MUHC-GLEN", "Vancouver", "London", "Sydney"):
+            self.assertFalse(abroad(place), place)
+
+
 class BoardTest(unittest.TestCase):
     def test_left_out_of_the_job_list_but_kept_in_the_raw_file(self):
         def posting(n, place):

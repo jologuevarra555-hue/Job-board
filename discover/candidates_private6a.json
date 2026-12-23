@@ -1,0 +1,941 @@
+{
+ "note": "Chat 4's sixth list, part a of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "123Dentist",
+   "kind": "private",
+   "province": "CA",
+   "domain": "123dentist.com",
+   "start": [
+    "https://www.123dentist.com/careers"
+   ]
+  },
+  {
+   "name": "ABC Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "abctechnologies.com",
+   "start": [
+    "https://www.abctechnologies.com/careers"
+   ]
+  },
+  {
+   "name": "Acera Insurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "acera.ca",
+   "start": [
+    "https://www.acera.ca/careers"
+   ]
+  },
+  {
+   "name": "Active Green + Ross",
+   "kind": "private",
+   "province": "CA",
+   "domain": "activegreenross.com",
+   "start": [
+    "https://www.activegreenross.com/careers"
+   ]
+  },
+  {
+   "name": "ADF Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adfgroup.com",
+   "start": [
+    "https://www.adfgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Aird & Berlis",
+   "kind": "private",
+   "province": "CA",
+   "domain": "airdberlis.com",
+   "start": [
+    "https://www.airdberlis.com/careers"
+   ]
+  },
+  {
+   "name": "Aisin Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aisin.com",
+   "start": [
+    "https://www.aisin.com/careers"
+   ]
+  },
+  {
+   "name": "All Weather Windows",
+   "kind": "private",
+   "province": "CA",
+   "domain": "allweatherwindows.com",
+   "start": [
+    "https://www.allweatherwindows.com/careers"
+   ]
+  },
+  {
+   "name": "Altima Dental",
+   "kind": "private",
+   "province": "CA",
+   "domain": "altimadental.ca",
+   "start": [
+    "https://www.altimadental.ca/careers"
+   ]
+  },
+  {
+   "name": "Amcor",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amcor.com",
+   "start": [
+    "https://www.amcor.com/careers"
+   ]
+  },
+  {
+   "name": "Amica Senior Lifestyles",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amica.ca",
+   "start": [
+    "https://www.amica.ca/careers"
+   ]
+  },
+  {
+   "name": "Anthem Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "anthemproperties.com",
+   "start": [
+    "https://www.anthemproperties.com/careers"
+   ]
+  },
+  {
+   "name": "Artopex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "artopex.com",
+   "start": [
+    "https://www.artopex.com/careers"
+   ]
+  },
+  {
+   "name": "Ash Grove",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ashgrove.com",
+   "start": [
+    "https://www.ashgrove.com/careers"
+   ]
+  },
+  {
+   "name": "Atlantic Packaging",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atlantic.ca",
+   "start": [
+    "https://www.atlantic.ca/careers"
+   ]
+  },
+  {
+   "name": "Atlific Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atlific.com",
+   "start": [
+    "https://www.atlific.com/careers"
+   ]
+  },
+  {
+   "name": "Ausenco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ausenco.com",
+   "start": [
+    "https://www.ausenco.com/careers"
+   ]
+  },
+  {
+   "name": "Avcorp",
+   "kind": "private",
+   "province": "CA",
+   "domain": "avcorp.com",
+   "start": [
+    "https://www.avcorp.com/careers"
+   ]
+  },
+  {
+   "name": "B2Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "b2gold.com",
+   "start": [
+    "https://www.b2gold.com/careers"
+   ]
+  },
+  {
+   "name": "Ball Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ball.com",
+   "start": [
+    "https://www.ball.com/careers"
+   ]
+  },
+  {
+   "name": "Ballard Power Systems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ballard.com",
+   "start": [
+    "https://www.ballard.com/careers"
+   ]
+  },
+  {
+   "name": "Bantrel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bantrel.com",
+   "start": [
+    "https://www.bantrel.com/careers"
+   ]
+  },
+  {
+   "name": "Beedie",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beedie.ca",
+   "start": [
+    "https://www.beedie.ca/careers"
+   ]
+  },
+  {
+   "name": "Bell Media",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bellmedia.ca",
+   "start": [
+    "https://www.bellmedia.ca/careers"
+   ]
+  },
+  {
+   "name": "Berry Global",
+   "kind": "private",
+   "province": "CA",
+   "domain": "berryglobal.com",
+   "start": [
+    "https://www.berryglobal.com/careers"
+   ]
+  },
+  {
+   "name": "BGC Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bgcengineering.ca",
+   "start": [
+    "https://www.bgcengineering.ca/careers"
+   ]
+  },
+  {
+   "name": "Big White Ski Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bigwhite.com",
+   "start": [
+    "https://www.bigwhite.com/careers"
+   ]
+  },
+  {
+   "name": "Birchwood Automotive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "birchwood.ca",
+   "start": [
+    "https://www.birchwood.ca/careers"
+   ]
+  },
+  {
+   "name": "Black & Veatch",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bv.com",
+   "start": [
+    "https://www.bv.com/careers"
+   ]
+  },
+  {
+   "name": "Black Cat Wear Parts",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blackcatblades.com",
+   "start": [
+    "https://www.blackcatblades.com/careers"
+   ]
+  },
+  {
+   "name": "Black Press Media",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blackpress.ca",
+   "start": [
+    "https://www.blackpress.ca/careers"
+   ]
+  },
+  {
+   "name": "Blaney McMurtry",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blaney.com",
+   "start": [
+    "https://www.blaney.com/careers"
+   ]
+  },
+  {
+   "name": "Bloomberg",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bloomberg.com",
+   "start": [
+    "https://www.bloomberg.com/careers"
+   ]
+  },
+  {
+   "name": "BNY",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bny.com",
+   "start": [
+    "https://www.bny.com/careers"
+   ]
+  },
+  {
+   "name": "Boart Longyear",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boartlongyear.com",
+   "start": [
+    "https://www.boartlongyear.com/careers"
+   ]
+  },
+  {
+   "name": "Booster Juice",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boosterjuice.com",
+   "start": [
+    "https://www.boosterjuice.com/careers"
+   ]
+  },
+  {
+   "name": "Bosa Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bosaproperties.com",
+   "start": [
+    "https://www.bosaproperties.com/careers"
+   ]
+  },
+  {
+   "name": "Bosch Rexroth Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boschrexroth.com",
+   "start": [
+    "https://www.boschrexroth.com/careers"
+   ]
+  },
+  {
+   "name": "Boyd Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boydgroup.com",
+   "start": [
+    "https://www.boydgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Bristow",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bristowgroup.com",
+   "start": [
+    "https://www.bristowgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Broadridge",
+   "kind": "private",
+   "province": "CA",
+   "domain": "broadridge.com",
+   "start": [
+    "https://www.broadridge.com/careers"
+   ]
+  },
+  {
+   "name": "Broccolini",
+   "kind": "private",
+   "province": "CA",
+   "domain": "broccolini.com",
+   "start": [
+    "https://www.broccolini.com/careers"
+   ]
+  },
+  {
+   "name": "Burgundy Asset Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "burgundyasset.com",
+   "start": [
+    "https://www.burgundyasset.com/careers"
+   ]
+  },
+  {
+   "name": "Burnet Duckworth & Palmer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bdplaw.com",
+   "start": [
+    "https://www.bdplaw.com/careers"
+   ]
+  },
+  {
+   "name": "Buttcon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "buttcon.com",
+   "start": [
+    "https://www.buttcon.com/careers"
+   ]
+  },
+  {
+   "name": "Calaway Park",
+   "kind": "private",
+   "province": "CA",
+   "domain": "calawaypark.com",
+   "start": [
+    "https://www.calawaypark.com/careers"
+   ]
+  },
+  {
+   "name": "Canada's Wonderland",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadaswonderland.com",
+   "start": [
+    "https://www.canadaswonderland.com/careers"
+   ]
+  },
+  {
+   "name": "Canadian Helicopters",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canadianhelicopters.com",
+   "start": [
+    "https://www.canadianhelicopters.com/careers"
+   ]
+  },
+  {
+   "name": "Cargojet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cargojet.com",
+   "start": [
+    "https://www.cargojet.com/careers"
+   ]
+  },
+  {
+   "name": "CARSTAR",
+   "kind": "private",
+   "province": "CA",
+   "domain": "carstar.ca",
+   "start": [
+    "https://www.carstar.ca/careers"
+   ]
+  },
+  {
+   "name": "Cascade Aerospace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cascadeaerospace.com",
+   "start": [
+    "https://www.cascadeaerospace.com/careers"
+   ]
+  },
+  {
+   "name": "Cassels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cassels.com",
+   "start": [
+    "https://www.cassels.com/careers"
+   ]
+  },
+  {
+   "name": "Cementation Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cementation.com",
+   "start": [
+    "https://www.cementation.com/careers"
+   ]
+  },
+  {
+   "name": "CertainTeed Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "certainteed.ca",
+   "start": [
+    "https://www.certainteed.ca/careers"
+   ]
+  },
+  {
+   "name": "CGC USG",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cgcinc.com",
+   "start": [
+    "https://www.cgcinc.com/careers"
+   ]
+  },
+  {
+   "name": "Chandos",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chandos.com",
+   "start": [
+    "https://www.chandos.com/careers"
+   ]
+  },
+  {
+   "name": "CHC Helicopter",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chcheli.com",
+   "start": [
+    "https://www.chcheli.com/careers"
+   ]
+  },
+  {
+   "name": "Choice Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "choicereit.ca",
+   "start": [
+    "https://www.choicereit.ca/careers"
+   ]
+  },
+  {
+   "name": "CIBC Mellon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cibcmellon.com",
+   "start": [
+    "https://www.cibcmellon.com/careers"
+   ]
+  },
+  {
+   "name": "Cinémas Guzzo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cinemasguzzo.com",
+   "start": [
+    "https://www.cinemasguzzo.com/careers"
+   ]
+  },
+  {
+   "name": "ClaimsPro SCM",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scm.ca",
+   "start": [
+    "https://www.scm.ca/careers"
+   ]
+  },
+  {
+   "name": "Clark Builders",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clarkbuilders.com",
+   "start": [
+    "https://www.clarkbuilders.com/careers"
+   ]
+  },
+  {
+   "name": "Club Med",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clubmed.ca",
+   "start": [
+    "https://www.clubmed.ca/careers"
+   ]
+  },
+  {
+   "name": "Clyde & Co Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clydeco.com",
+   "start": [
+    "https://www.clydeco.com/careers"
+   ]
+  },
+  {
+   "name": "Coach Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coachcanada.com",
+   "start": [
+    "https://www.coachcanada.com/careers"
+   ]
+  },
+  {
+   "name": "Collins Aerospace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "collinsaerospace.com",
+   "start": [
+    "https://www.collinsaerospace.com/careers"
+   ]
+  },
+  {
+   "name": "Computershare",
+   "kind": "private",
+   "province": "CA",
+   "domain": "computershare.com",
+   "start": [
+    "https://www.computershare.com/careers"
+   ]
+  },
+  {
+   "name": "Concert Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "concertproperties.com",
+   "start": [
+    "https://www.concertproperties.com/careers"
+   ]
+  },
+  {
+   "name": "Conifex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conifex.com",
+   "start": [
+    "https://www.conifex.com/careers"
+   ]
+  },
+  {
+   "name": "Connor Clark & Lunn",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cclgroup.com",
+   "start": [
+    "https://www.cclgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Cossette",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cossette.com",
+   "start": [
+    "https://www.cossette.com/careers"
+   ]
+  },
+  {
+   "name": "Cox & Palmer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coxandpalmerlaw.com",
+   "start": [
+    "https://www.coxandpalmerlaw.com/careers"
+   ]
+  },
+  {
+   "name": "Crawford & Company Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crawco.ca",
+   "start": [
+    "https://www.crawco.ca/careers"
+   ]
+  },
+  {
+   "name": "Crombie REIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crombie.ca",
+   "start": [
+    "https://www.crombie.ca/careers"
+   ]
+  },
+  {
+   "name": "Crowe Soberman",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crowesoberman.com",
+   "start": [
+    "https://www.crowesoberman.com/careers"
+   ]
+  },
+  {
+   "name": "Crown Holdings",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crowncork.com",
+   "start": [
+    "https://www.crowncork.com/careers"
+   ]
+  },
+  {
+   "name": "Dairy Queen Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dairyqueen.com",
+   "start": [
+    "https://www.dairyqueen.com/careers"
+   ]
+  },
+  {
+   "name": "Daniels Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "danielshomes.ca",
+   "start": [
+    "https://www.danielshomes.ca/careers"
+   ]
+  },
+  {
+   "name": "DAVIDsTEA",
+   "kind": "private",
+   "province": "CA",
+   "domain": "davidstea.com",
+   "start": [
+    "https://www.davidstea.com/careers"
+   ]
+  },
+  {
+   "name": "Davies Ward Phillips",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dwpv.com",
+   "start": [
+    "https://www.dwpv.com/careers"
+   ]
+  },
+  {
+   "name": "De Beers Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "debeersgroup.com",
+   "start": [
+    "https://www.debeersgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Decor-Rest",
+   "kind": "private",
+   "province": "CA",
+   "domain": "decor-rest.com",
+   "start": [
+    "https://www.decor-rest.com/careers"
+   ]
+  },
+  {
+   "name": "Dentsu",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dentsu.com",
+   "start": [
+    "https://www.dentsu.com/careers"
+   ]
+  },
+  {
+   "name": "Dexter Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dexter.ca",
+   "start": [
+    "https://www.dexter.ca/careers"
+   ]
+  },
+  {
+   "name": "Diamond Schmitt",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dsai.ca",
+   "start": [
+    "https://www.dsai.ca/careers"
+   ]
+  },
+  {
+   "name": "DLA Piper Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dlapiper.com",
+   "start": [
+    "https://www.dlapiper.com/careers"
+   ]
+  },
+  {
+   "name": "Dumas Contracting",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dumasmining.com",
+   "start": [
+    "https://www.dumasmining.com/careers"
+   ]
+  },
+  {
+   "name": "Dundee Precious Metals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dundeeprecious.com",
+   "start": [
+    "https://www.dundeeprecious.com/careers"
+   ]
+  },
+  {
+   "name": "Dye & Durham",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dyedurham.com",
+   "start": [
+    "https://www.dyedurham.com/careers"
+   ]
+  },
+  {
+   "name": "Dyno Nobel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dynonobel.com",
+   "start": [
+    "https://www.dynonobel.com/careers"
+   ]
+  },
+  {
+   "name": "E.S. Fox",
+   "kind": "private",
+   "province": "CA",
+   "domain": "esfox.com",
+   "start": [
+    "https://www.esfox.com/careers"
+   ]
+  },
+  {
+   "name": "EBC",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ebcinc.com",
+   "start": [
+    "https://www.ebcinc.com/careers"
+   ]
+  },
+  {
+   "name": "Edelman",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edelman.com",
+   "start": [
+    "https://www.edelman.com/careers"
+   ]
+  },
+  {
+   "name": "Entuitive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "entuitive.com",
+   "start": [
+    "https://www.entuitive.com/careers"
+   ]
+  },
+  {
+   "name": "Environics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "environics.ca",
+   "start": [
+    "https://www.environics.ca/careers"
+   ]
+  },
+  {
+   "name": "Everlink",
+   "kind": "private",
+   "province": "CA",
+   "domain": "everlink.ca",
+   "start": [
+    "https://www.everlink.ca/careers"
+   ]
+  },
+  {
+   "name": "FactSet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "factset.com",
+   "start": [
+    "https://www.factset.com/careers"
+   ]
+  },
+  {
+   "name": "Fairmont Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fairmont.com",
+   "start": [
+    "https://www.fairmont.com/careers"
+   ]
+  },
+  {
+   "name": "Fairstone",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fairstone.ca",
+   "start": [
+    "https://www.fairstone.ca/careers"
+   ]
+  },
+  {
+   "name": "Farris",
+   "kind": "private",
+   "province": "CA",
+   "domain": "farris.com",
+   "start": [
+    "https://www.farris.com/careers"
+   ]
+  },
+  {
+   "name": "Festo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "festo.com",
+   "start": [
+    "https://www.festo.com/careers"
+   ]
+  },
+  {
+   "name": "Fiera Capital",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fieracapital.com",
+   "start": [
+    "https://www.fieracapital.com/careers"
+   ]
+  },
+  {
+   "name": "FIS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fisglobal.com",
+   "start": [
+    "https://www.fisglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Fix Auto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fixauto.com",
+   "start": [
+    "https://www.fixauto.com/careers"
+   ]
+  }
+ ]
+}

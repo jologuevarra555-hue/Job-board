@@ -105,7 +105,7 @@ class GM(unittest.TestCase):
               "place_selector": ".job-meta li:nth-of-type(2)", "job_id_pattern": "/jobs/([^/]+)/"}
     PLACES = {1: ("Oshawa, Ontario", [("Oshawa", "Ontario", "Canada")]), 2: ("Toledo, Ohio", [("Toledo", "Ohio", "United States of America")]),
               3: ("Arlington, Texas plus 1 location", [("Arlington", "Texas", "United States of America"), ("Markham", "Ontario", "Canada")]),
-              4: ("São Caetano do Sul, São Paulo", [("São Caetano do Sul", "São Paulo", "Brazil")])}
+              4: ("Gravataí, Rio Grande do Sul", [("Gravataí", "Rio Grande do Sul", "Brazil")])}
 
     def fetch(self, url, **k):
         self.asked.append(url)

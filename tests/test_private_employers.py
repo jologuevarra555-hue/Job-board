@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pipeline.normalize import once_each
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api
+from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api, own_pages
 from pipeline.sources.listed_jobs import ParseError
 
 FIX = Path(__file__).parent / "fixtures"
@@ -209,6 +209,25 @@ class SharedSiteTest(unittest.TestCase):
     def test_the_first_employer_keeps_it_when_neither_address_is_nearer(self):
         jobs = [self.job("a", "/job/1"), self.job("b", "/job/1")]
         self.assertEqual(once_each(jobs, [{"id": "a", "url": "https://a.ca"}, {"id": "b", "url": "https://b.ca"}]), jobs[:1])
+
+
+class TownInTheListTest(unittest.TestCase):
+    """White Spot and Pan American Silver name the town only in the careers page's row, Baker Tilly only in an attribute."""
+    LIST = """<div class="post"><div><h4>Line Cook</h4><h5>Abbotsford</h5></div><a href="/position/line-cook-61">Apply Now</a></div>
+              <div class="post"><div><h4>Server</h4><h5>Burnaby</h5></div><a href="/position/server-6">Apply Now</a></div>
+              <a href="/position/office">Office</a>"""
+
+    def test_the_row_around_the_link(self):
+        rows = own_pages.parse_listing(self.LIST, "https://www.whitespot.ca/careers/open-positions",
+                                       {"job_path": "^/position/[a-z0-9-]+$", "row_selector": ".post", "row_location": "h5"})
+        self.assertEqual([(r["url"].split("/")[-1], r.get("location")) for r in rows],
+                         [("line-cook-61", "Abbotsford"), ("server-6", "Burnaby"), ("office", None)])
+
+    def test_an_attribute_of_the_job_page(self):
+        html = ('<main><h1>Tax Manager</h1><div><span title="Sudbury, Timmins, Ontario"><span>Sudbury</span><span>Timmins</span></span></div><p>'
+                + "We look for a tax manager. " * 20 + "</p></main>")
+        entry = {"job_path": "^/o/", "location_selector": "h1 + div span[title]", "location_attribute": "title"}
+        self.assertEqual(own_pages.parse_job_page(html, "https://www.bakertilly.ca/o/tax", entry)["location"], "Sudbury, Timmins, Ontario")
 
 
 if __name__ == "__main__":

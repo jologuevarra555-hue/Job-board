@@ -12,7 +12,8 @@ sources.json gives "url" (the site's base address, for example https://jobs.toro
 (optional) fills the site's own location box: "Canada" for Scotiabank and Imperial, which also list jobs abroad.
 "date_order": "mdy" (optional) reads closing dates written as numbers, month first (Saskatoon). "sitemap_url": for a
 job site shared by several companies (Graham, https://<host>/Graham): the site's own sitemap, of which only the addresses
-under "url" are read. "canadian_addresses": true, with "canada_only": of a long worldwide sitemap (Wipro) only the jobs whose
+under "url" are read. "country_in_address": true, for a site whose search for Canada also gives jobs abroad and whose
+addresses end with the start of the country ("-Cana/1468683433/", Boehringer Ingelheim). "canadian_addresses": true, with "canada_only": of a long worldwide sitemap (Wipro) only the jobs whose
 address ends with a province, "CAN" or a Canadian postal code are opened. "canada_only": true, with
 "list": "sitemap" (Teck, Nutrien: jobs in several countries, and the sitemap does not say where): the job page's own
 "Location:" line decides, and an address ending in a US ZIP code is not opened at all. CN lists each job in English and in
@@ -204,17 +205,30 @@ def _written_place(text: str):
     return m.group(1) if m else None
 
 
+# some sites end the address with the first four letters of the country: ".../job/Burlington%2C-CA-Brand-Manager-Cana/1468683433/"
+# (Boehringer Ingelheim; "Fremont%2C-CA-...-Unit" is in California)
+IN_CANADA = re.compile(r"/job/([^/]+)-(Cana)/\d+/?$")
+
+
 def _place_in_address(url: str, title: str):
     """These sites build a job's address as town, title, province, postal code: ".../job/Saanichton-Member-Services-
     Representative-Brit-V8M-2H8/1459783700/" -> "Saanichton, BC". For employers that show the town nowhere else (Coast
     Capital). Only with a Canadian postal code at the end and the page's own title after the town; else None."""
-    m = re.search(r"/job/([^/]+)-([ABCEGHJ-NPRSTVY])\d[A-Z]-\d[A-Z]\d/\d+/?$", unquote(url or ""))
+    m = re.search(r"/job/([^/]+)-([ABCEGHJ-NPRSTVY])\d[A-Z]-\d[A-Z]\d/\d+/?$", unquote(url or "")) or \
+        IN_CANADA.search(unquote(url or ""))
     words = lambda s: re.sub(r"[^\w]+", "-", s or "").strip("-").lower()
     at = f"-{words(title)}-"
     slug = re.sub(r"[^\w']+", "-", m.group(1)) if m else ""
     cut = f"{slug.lower()}-".find(at) if words(title) else -1
+    if cut < 1 and slug:                                # Olymel writes signs its own way: "Directeur.trice" -> "Directeur_trice", "Cariste/Manoeuvre" -> "CaristeManoeuvre"
+        plain = [(i, c.lower()) for i, c in enumerate(slug) if c.isalnum()]
+        name = "".join(c.lower() for c in title or "" if c.isalnum())
+        n = "".join(c for _, c in plain).find(name) if name else -1
+        cut = plain[n][0] - 1 if n > 0 and slug[plain[n][0] - 1] == "-" else -1
     if cut < 1:
         return None
+    if m.re is IN_CANADA:
+        return re.sub(r",? CA$", "", re.sub(r"[-,\s]+", " ", unquote(m.group(1)))[:cut]).strip() + ", Canada"
     province = POSTAL_PROVINCE[m.group(2)]
     town = re.sub(rf" {province}$", "", slug[:cut].replace("-", " "))        # Deloitte: "Toronto-ON-<title>-ON-M5H-0A9"
     town = re.sub(r"\b(John)(?: apos)? s$", r"\1's", town.replace("_", "."))         # "St_-John-apos-s"
@@ -405,4 +419,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         complete = False
     if source.get("location_search") == "Canada":       # Under Armour's search for Canada also shows a shop in Mercedes, Texas
         rows = [r for r in rows if not US_ZIP.search(r["url"])]
+    if source.get("country_in_address"):                # Boehringer's search for Canada gives 44 jobs, 39 of them in California, Buenos Aires...
+        rows = [r for r in rows if IN_CANADA.search(unquote(r["url"]))]
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

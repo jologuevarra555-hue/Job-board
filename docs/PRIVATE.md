@@ -124,6 +124,14 @@ without a note waits for its trial.
   Deutsche Bank, Epson, Freedom Mobile (Quebecor's site), Garmin, Gameloft, FLSmidth, Ivanhoe Cambridge, ICICI, Humania, Jollibee, Jubilant HollisterStier, Mastermind Toys, Mitsubishi Electric,
   LG, Konica Minolta, Moose Knuckles, Nurse Next Door, OK Tire, MTY, Moxies, LVMH, Ralph Lauren, Randstad, SAIL, Red Lobster, Sandoz, Second Cup, Snap, Thoughtworks, Tiffany, TikTok, UBS,
   Wells Fargo, Voith, Yum, Square Enix. Canadian Western Bank is now part of National Bank.
+- **Fifth list, no jobs in Canada or no list we can use (2026-12-22):** Edgewell, Pirelli, ISS, Stericycle, Smucker, Urban Barn (empty list). Globant's robots.txt forbids its search.
+  Ribbon's Workday answers HTTP 422. CMA CGM's SuccessFactors page has another layout.
+- **Workday answers "too many requests" (429) to GitHub's computers:** a trial that ends so says nothing about the employer; try again, three or four per run, one per server (wd1, wd3, wd5...).
+  Sites without a "Canada" filter need one filter per town (`applied_facets`: Tempur Sealy); the trial prints the towns.
+- **Places written country first** ("USA - New Jersey - Rahway", "US-OH-Lima", "London, GBR", "Las Vegas"): since 2026-12-22 `pipeline/abroad.py` knows them. Before, 269 jobs abroad were
+  shown (Merck 240, Cenovus 15, CIBC and Nike 6 each).
+- **Sixth list** (`discover/candidates_private6a.json` to `6c.json`, 311 names): resorts, media, car dealers and parts, mining suppliers, law and accounting firms, builders, investment and
+  building-product companies nobody had looked up before. Run with Find job sites, `only` = `list:private6a`.
 - **General applications** ("General application form", "talent community") are left out at JOEY, RioCan, Superior Propane, JLL, Sun Life, West Fraser, FCL, Deloitte and McElhanney
   (`skip_titles`). Named jobs marked "future opportunities" (TD has 69) stay.
 - **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry

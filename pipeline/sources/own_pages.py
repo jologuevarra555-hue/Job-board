@@ -11,6 +11,10 @@ hiring system or standard job data behind it. One reader for all of them; what d
    without it: the page's <title>, up to the " | " before the organization's name.
  * "location_selector" (CSS): where the page shows the job's town, for an organization with work in several (PHS: Vancouver
    and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
+ * "location_attribute": the attribute of that part which names the town, when its words do not (Baker Tilly: title="Sudbury,
+   North Bay, Timmins, Ontario").
+ * "row_selector" and "row_location" (CSS): the careers page's row around a job's link, and the part of that row with the
+   town, for job pages that do not name it (Pan American Silver, White Spot).
  * "title_prefix": a pattern cut from the start of titles ("Careers: ").
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
  * "job_query": a pattern for the part after "?" of a job's address, for a site whose job pages all have the same path
@@ -177,6 +181,8 @@ def parse_listing(html: str, base_url: str, source) -> list:
             continue
         row = rows.setdefault(url, {"url": url, "job_id": None, "title": "", "category": None, "employment_status": None,
                                     "department": None, "closing_text": None, "closing_date": None})
+        if source.get("row_selector") and (around := a.css.closest(source["row_selector"])):
+            row["location"] = _text(around.select_one(source["row_location"])) or None
         if pdf:
             row["said"] = f"{row.get('said', '')} {said}".strip()
             headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a, source.get("heading_selector")))
@@ -209,7 +215,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     title = _text(soup.select_one(source.get("title_selector") or "h1")) or \
         re.split(rf" [|–] | - (?={re.escape(source.get('company') or '?')}$)", _text(soup.title))[0]
-    place = _text(soup.select_one(source["location_selector"])) if source.get("location_selector") else None
+    shown = soup.select_one(source["location_selector"]) if source.get("location_selector") else None
+    place = (shown.get(source["location_attribute"]) or "").strip() if shown and source.get("location_attribute") else _text(shown)
     if source.get("title_prefix"):
         title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
     title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)

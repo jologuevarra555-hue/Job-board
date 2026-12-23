@@ -1,0 +1,932 @@
+{
+ "note": "Chat 4's sixth list, part c of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "OpenRoad Auto Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "openroadautogroup.com",
+   "start": [
+    "https://www.openroadautogroup.com/careers"
+   ]
+  },
+  {
+   "name": "Orica",
+   "kind": "private",
+   "province": "CA",
+   "domain": "orica.com",
+   "start": [
+    "https://www.orica.com/careers"
+   ]
+  },
+  {
+   "name": "Paccar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paccar.com",
+   "start": [
+    "https://www.paccar.com/careers"
+   ]
+  },
+  {
+   "name": "Pacific Western Transportation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pwt.ca",
+   "start": [
+    "https://www.pwt.ca/careers"
+   ]
+  },
+  {
+   "name": "Palliser",
+   "kind": "private",
+   "province": "CA",
+   "domain": "palliser.com",
+   "start": [
+    "https://www.palliser.com/careers"
+   ]
+  },
+  {
+   "name": "Paper Excellence",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paperexcellence.com",
+   "start": [
+    "https://www.paperexcellence.com/careers"
+   ]
+  },
+  {
+   "name": "Parker Hannifin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parker.com",
+   "start": [
+    "https://www.parker.com/careers"
+   ]
+  },
+  {
+   "name": "Pattison Outdoor",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pattisonoutdoor.com",
+   "start": [
+    "https://www.pattisonoutdoor.com/careers"
+   ]
+  },
+  {
+   "name": "Peace Hills Insurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "peacehillsinsurance.com",
+   "start": [
+    "https://www.peacehillsinsurance.com/careers"
+   ]
+  },
+  {
+   "name": "Pearson Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pearson.com",
+   "start": [
+    "https://www.pearson.com/careers"
+   ]
+  },
+  {
+   "name": "Penguin Random House Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "penguinrandomhouse.ca",
+   "start": [
+    "https://www.penguinrandomhouse.ca/careers"
+   ]
+  },
+  {
+   "name": "Perkins&Will",
+   "kind": "private",
+   "province": "CA",
+   "domain": "perkinswill.com",
+   "start": [
+    "https://www.perkinswill.com/careers"
+   ]
+  },
+  {
+   "name": "Pfaff Automotive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pfaffauto.com",
+   "start": [
+    "https://www.pfaffauto.com/careers"
+   ]
+  },
+  {
+   "name": "Polygon Homes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "polyhomes.com",
+   "start": [
+    "https://www.polyhomes.com/careers"
+   ]
+  },
+  {
+   "name": "Pomeroy Lodging",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pomeroylodging.com",
+   "start": [
+    "https://www.pomeroylodging.com/careers"
+   ]
+  },
+  {
+   "name": "Portage Mutual",
+   "kind": "private",
+   "province": "CA",
+   "domain": "portagemutual.com",
+   "start": [
+    "https://www.portagemutual.com/careers"
+   ]
+  },
+  {
+   "name": "Power Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "powercorporation.com",
+   "start": [
+    "https://www.powercorporation.com/careers"
+   ]
+  },
+  {
+   "name": "PPG",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ppg.com",
+   "start": [
+    "https://www.ppg.com/careers"
+   ]
+  },
+  {
+   "name": "Prevost",
+   "kind": "private",
+   "province": "CA",
+   "domain": "prevostcar.com",
+   "start": [
+    "https://www.prevostcar.com/careers"
+   ]
+  },
+  {
+   "name": "Procon Mining",
+   "kind": "private",
+   "province": "CA",
+   "domain": "procongroup.net",
+   "start": [
+    "https://www.procongroup.net/careers"
+   ]
+  },
+  {
+   "name": "Protiviti",
+   "kind": "private",
+   "province": "CA",
+   "domain": "protiviti.com",
+   "start": [
+    "https://www.protiviti.com/careers"
+   ]
+  },
+  {
+   "name": "Publicis Groupe",
+   "kind": "private",
+   "province": "CA",
+   "domain": "publicisgroupe.com",
+   "start": [
+    "https://www.publicisgroupe.com/careers"
+   ]
+  },
+  {
+   "name": "Publicis Sapient",
+   "kind": "private",
+   "province": "CA",
+   "domain": "publicissapient.com",
+   "start": [
+    "https://www.publicissapient.com/careers"
+   ]
+  },
+  {
+   "name": "Qualico",
+   "kind": "private",
+   "province": "CA",
+   "domain": "qualico.com",
+   "start": [
+    "https://www.qualico.com/careers"
+   ]
+  },
+  {
+   "name": "Quanta Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "quantaservices.com",
+   "start": [
+    "https://www.quantaservices.com/careers"
+   ]
+  },
+  {
+   "name": "Rancho Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ranchovan.com",
+   "start": [
+    "https://www.ranchovan.com/careers"
+   ]
+  },
+  {
+   "name": "Raymond Chabot Grant Thornton",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rcgt.com",
+   "start": [
+    "https://www.rcgt.com/careers"
+   ]
+  },
+  {
+   "name": "Rayonier Advanced Materials",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ryam.com",
+   "start": [
+    "https://www.ryam.com/careers"
+   ]
+  },
+  {
+   "name": "Redpath Mining",
+   "kind": "private",
+   "province": "CA",
+   "domain": "redpathmining.com",
+   "start": [
+    "https://www.redpathmining.com/careers"
+   ]
+  },
+  {
+   "name": "Redpath Sugar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "redpathsugar.com",
+   "start": [
+    "https://www.redpathsugar.com/careers"
+   ]
+  },
+  {
+   "name": "RELX LexisNexis Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lexisnexis.ca",
+   "start": [
+    "https://www.lexisnexis.ca/careers"
+   ]
+  },
+  {
+   "name": "Rheinmetall Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rheinmetall.ca",
+   "start": [
+    "https://www.rheinmetall.ca/careers"
+   ]
+  },
+  {
+   "name": "Richter",
+   "kind": "private",
+   "province": "CA",
+   "domain": "richter.ca",
+   "start": [
+    "https://www.richter.ca/careers"
+   ]
+  },
+  {
+   "name": "Ripley's Aquarium of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ripleyaquariums.com",
+   "start": [
+    "https://www.ripleyaquariums.com/careers"
+   ]
+  },
+  {
+   "name": "RJC Engineers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rjc.ca",
+   "start": [
+    "https://www.rjc.ca/careers"
+   ]
+  },
+  {
+   "name": "Robic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "robic.com",
+   "start": [
+    "https://www.robic.com/careers"
+   ]
+  },
+  {
+   "name": "Rockwool",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockwool.com",
+   "start": [
+    "https://www.rockwool.com/careers"
+   ]
+  },
+  {
+   "name": "Rokstad Power",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rokstadpower.com",
+   "start": [
+    "https://www.rokstadpower.com/careers"
+   ]
+  },
+  {
+   "name": "Royal Building Products",
+   "kind": "private",
+   "province": "CA",
+   "domain": "royalbuildingproducts.com",
+   "start": [
+    "https://www.royalbuildingproducts.com/careers"
+   ]
+  },
+  {
+   "name": "Sanmina",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sanmina.com",
+   "start": [
+    "https://www.sanmina.com/careers"
+   ]
+  },
+  {
+   "name": "Schaeffler Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "schaeffler.ca",
+   "start": [
+    "https://www.schaeffler.ca/careers"
+   ]
+  },
+  {
+   "name": "Scholastic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scholastic.ca",
+   "start": [
+    "https://www.scholastic.ca/careers"
+   ]
+  },
+  {
+   "name": "SCI Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sci.ca",
+   "start": [
+    "https://www.sci.ca/careers"
+   ]
+  },
+  {
+   "name": "Sealed Air",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sealedair.com",
+   "start": [
+    "https://www.sealedair.com/careers"
+   ]
+  },
+  {
+   "name": "Sedgwick Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sedgwick.com",
+   "start": [
+    "https://www.sedgwick.com/careers"
+   ]
+  },
+  {
+   "name": "SEW-Eurodrive Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sew-eurodrive.ca",
+   "start": [
+    "https://www.sew-eurodrive.ca/careers"
+   ]
+  },
+  {
+   "name": "Shermag",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shermag.com",
+   "start": [
+    "https://www.shermag.com/careers"
+   ]
+  },
+  {
+   "name": "Sia Partners",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sia-partners.com",
+   "start": [
+    "https://www.sia-partners.com/careers"
+   ]
+  },
+  {
+   "name": "SilverStar Mountain Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skisilverstar.com",
+   "start": [
+    "https://www.skisilverstar.com/careers"
+   ]
+  },
+  {
+   "name": "SKF Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skf.com",
+   "start": [
+    "https://www.skf.com/careers"
+   ]
+  },
+  {
+   "name": "Smart & Biggar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smartbiggar.ca",
+   "start": [
+    "https://www.smartbiggar.ca/careers"
+   ]
+  },
+  {
+   "name": "Smurfit Westrock",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smurfitwestrock.com",
+   "start": [
+    "https://www.smurfitwestrock.com/careers"
+   ]
+  },
+  {
+   "name": "Snap-on Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "snapon.com",
+   "start": [
+    "https://www.snapon.com/careers"
+   ]
+  },
+  {
+   "name": "Speedy Auto Service",
+   "kind": "private",
+   "province": "CA",
+   "domain": "speedy.com",
+   "start": [
+    "https://www.speedy.com/careers"
+   ]
+  },
+  {
+   "name": "SRK Consulting",
+   "kind": "private",
+   "province": "CA",
+   "domain": "srk.com",
+   "start": [
+    "https://www.srk.com/careers"
+   ]
+  },
+  {
+   "name": "SS&C",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ssctech.com",
+   "start": [
+    "https://www.ssctech.com/careers"
+   ]
+  },
+  {
+   "name": "SSAB",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ssab.com",
+   "start": [
+    "https://www.ssab.com/careers"
+   ]
+  },
+  {
+   "name": "SSR Mining",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ssrmining.com",
+   "start": [
+    "https://www.ssrmining.com/careers"
+   ]
+  },
+  {
+   "name": "St Marys Cement",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stmaryscement.com",
+   "start": [
+    "https://www.stmaryscement.com/careers"
+   ]
+  },
+  {
+   "name": "Steelcase",
+   "kind": "private",
+   "province": "CA",
+   "domain": "steelcase.com",
+   "start": [
+    "https://www.steelcase.com/careers"
+   ]
+  },
+  {
+   "name": "Steele Auto Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "steeleauto.com",
+   "start": [
+    "https://www.steeleauto.com/careers"
+   ]
+  },
+  {
+   "name": "Stewart McKelvey",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stewartmckelvey.com",
+   "start": [
+    "https://www.stewartmckelvey.com/careers"
+   ]
+  },
+  {
+   "name": "Stingray",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stingray.com",
+   "start": [
+    "https://www.stingray.com/careers"
+   ]
+  },
+  {
+   "name": "Stuart Olson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stuartolson.com",
+   "start": [
+    "https://www.stuartolson.com/careers"
+   ]
+  },
+  {
+   "name": "Student Transportation of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ridestbus.com",
+   "start": [
+    "https://www.ridestbus.com/careers"
+   ]
+  },
+  {
+   "name": "Sulzer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sulzer.com",
+   "start": [
+    "https://www.sulzer.com/careers"
+   ]
+  },
+  {
+   "name": "Sun Peaks Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunpeaksresort.com",
+   "start": [
+    "https://www.sunpeaksresort.com/careers"
+   ]
+  },
+  {
+   "name": "Supreme Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "supremegroup.com",
+   "start": [
+    "https://www.supremegroup.com/careers"
+   ]
+  },
+  {
+   "name": "Swagelok",
+   "kind": "private",
+   "province": "CA",
+   "domain": "swagelok.com",
+   "start": [
+    "https://www.swagelok.com/careers"
+   ]
+  },
+  {
+   "name": "Technica Mining",
+   "kind": "private",
+   "province": "CA",
+   "domain": "technicamining.com",
+   "start": [
+    "https://www.technicamining.com/careers"
+   ]
+  },
+  {
+   "name": "Teknion",
+   "kind": "private",
+   "province": "CA",
+   "domain": "teknion.com",
+   "start": [
+    "https://www.teknion.com/careers"
+   ]
+  },
+  {
+   "name": "Tenaris",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tenaris.com",
+   "start": [
+    "https://www.tenaris.com/careers"
+   ]
+  },
+  {
+   "name": "Thurber Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thurber.ca",
+   "start": [
+    "https://www.thurber.ca/careers"
+   ]
+  },
+  {
+   "name": "Thyssen Mining",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thyssenmining.com",
+   "start": [
+    "https://www.thyssenmining.com/careers"
+   ]
+  },
+  {
+   "name": "Ticketmaster",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ticketmaster.ca",
+   "start": [
+    "https://www.ticketmaster.ca/careers"
+   ]
+  },
+  {
+   "name": "Timken",
+   "kind": "private",
+   "province": "CA",
+   "domain": "timken.com",
+   "start": [
+    "https://www.timken.com/careers"
+   ]
+  },
+  {
+   "name": "Tirecraft",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tirecraft.com",
+   "start": [
+    "https://www.tirecraft.com/careers"
+   ]
+  },
+  {
+   "name": "Torex Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "torexgold.com",
+   "start": [
+    "https://www.torexgold.com/careers"
+   ]
+  },
+  {
+   "name": "Toshiba Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toshiba.ca",
+   "start": [
+    "https://www.toshiba.ca/careers"
+   ]
+  },
+  {
+   "name": "Toyo Tires Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toyotires.ca",
+   "start": [
+    "https://www.toyotires.ca/careers"
+   ]
+  },
+  {
+   "name": "Toyotetsu Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toyotetsu.ca",
+   "start": [
+    "https://www.toyotetsu.ca/careers"
+   ]
+  },
+  {
+   "name": "Trisura",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trisura.com",
+   "start": [
+    "https://www.trisura.com/careers"
+   ]
+  },
+  {
+   "name": "Uni-Select",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uniselect.com",
+   "start": [
+    "https://www.uniselect.com/careers"
+   ]
+  },
+  {
+   "name": "Valard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "valard.com",
+   "start": [
+    "https://www.valard.com/careers"
+   ]
+  },
+  {
+   "name": "VetStrategy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vetstrategy.com",
+   "start": [
+    "https://www.vetstrategy.com/careers"
+   ]
+  },
+  {
+   "name": "Walters Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "waltersgroupinc.com",
+   "start": [
+    "https://www.waltersgroupinc.com/careers"
+   ]
+  },
+  {
+   "name": "Weir Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "global.weir",
+   "start": [
+    "https://www.global.weir/careers"
+   ]
+  },
+  {
+   "name": "WeirFoulds",
+   "kind": "private",
+   "province": "CA",
+   "domain": "weirfoulds.com",
+   "start": [
+    "https://www.weirfoulds.com/careers"
+   ]
+  },
+  {
+   "name": "Welch LLP",
+   "kind": "private",
+   "province": "CA",
+   "domain": "welchllp.com",
+   "start": [
+    "https://www.welchllp.com/careers"
+   ]
+  },
+  {
+   "name": "Wesgroup",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wesgroup.ca",
+   "start": [
+    "https://www.wesgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Westbank",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westbankcorp.com",
+   "start": [
+    "https://www.westbankcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Western Forest Products",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westernforest.com",
+   "start": [
+    "https://www.westernforest.com/careers"
+   ]
+  },
+  {
+   "name": "Westland Insurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westlandinsurance.ca",
+   "start": [
+    "https://www.westlandinsurance.ca/careers"
+   ]
+  },
+  {
+   "name": "Westmont Hospitality",
+   "kind": "private",
+   "province": "CA",
+   "domain": "whg.com",
+   "start": [
+    "https://www.whg.com/careers"
+   ]
+  },
+  {
+   "name": "Westport Fuel Systems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westport.com",
+   "start": [
+    "https://www.westport.com/careers"
+   ]
+  },
+  {
+   "name": "Wolters Kluwer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wolterskluwer.com",
+   "start": [
+    "https://www.wolterskluwer.com/careers"
+   ]
+  },
+  {
+   "name": "Wood",
+   "kind": "private",
+   "province": "CA",
+   "domain": "woodplc.com",
+   "start": [
+    "https://www.woodplc.com/careers"
+   ]
+  },
+  {
+   "name": "Woodbridge Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "woodbridgegroup.com",
+   "start": [
+    "https://www.woodbridgegroup.com/careers"
+   ]
+  },
+  {
+   "name": "WPP",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wpp.com",
+   "start": [
+    "https://www.wpp.com/careers"
+   ]
+  },
+  {
+   "name": "Würth Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wurth.ca",
+   "start": [
+    "https://www.wurth.ca/careers"
+   ]
+  },
+  {
+   "name": "Yamaha Motor Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yamaha-motor.ca",
+   "start": [
+    "https://www.yamaha-motor.ca/careers"
+   ]
+  },
+  {
+   "name": "Yokohama Tire Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yokohama.ca",
+   "start": [
+    "https://www.yokohama.ca/careers"
+   ]
+  },
+  {
+   "name": "Zanchin Automotive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zanchinauto.com",
+   "start": [
+    "https://www.zanchinauto.com/careers"
+   ]
+  }
+ ]
+}

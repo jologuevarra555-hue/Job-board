@@ -1,0 +1,941 @@
+{
+ "note": "Chat 4's sixth list, part b of a-c: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-22. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Flatiron",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flatironcorp.com",
+   "start": [
+    "https://www.flatironcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Flowserve",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flowserve.com",
+   "start": [
+    "https://www.flowserve.com/careers"
+   ]
+  },
+  {
+   "name": "Fogler Rubinoff",
+   "kind": "private",
+   "province": "CA",
+   "domain": "foglers.com",
+   "start": [
+    "https://www.foglers.com/careers"
+   ]
+  },
+  {
+   "name": "Freightliner Daimler Truck",
+   "kind": "private",
+   "province": "CA",
+   "domain": "daimlertruck.com",
+   "start": [
+    "https://www.daimlertruck.com/careers"
+   ]
+  },
+  {
+   "name": "Freshii",
+   "kind": "private",
+   "province": "CA",
+   "domain": "freshii.com",
+   "start": [
+    "https://www.freshii.com/careers"
+   ]
+  },
+  {
+   "name": "GameStop Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gamestop.ca",
+   "start": [
+    "https://www.gamestop.ca/careers"
+   ]
+  },
+  {
+   "name": "Ganong Bros",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ganong.com",
+   "start": [
+    "https://www.ganong.com/careers"
+   ]
+  },
+  {
+   "name": "Gates",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gates.com",
+   "start": [
+    "https://www.gates.com/careers"
+   ]
+  },
+  {
+   "name": "Gentek",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gentek.ca",
+   "start": [
+    "https://www.gentek.ca/careers"
+   ]
+  },
+  {
+   "name": "GHGSat",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ghgsat.com",
+   "start": [
+    "https://www.ghgsat.com/careers"
+   ]
+  },
+  {
+   "name": "Girardin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "girardinbluebird.com",
+   "start": [
+    "https://www.girardinbluebird.com/careers"
+   ]
+  },
+  {
+   "name": "Glacier Media",
+   "kind": "private",
+   "province": "CA",
+   "domain": "glaciermedia.ca",
+   "start": [
+    "https://www.glaciermedia.ca/careers"
+   ]
+  },
+  {
+   "name": "Global Furniture Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "globalfurnituregroup.com",
+   "start": [
+    "https://www.globalfurnituregroup.com/careers"
+   ]
+  },
+  {
+   "name": "Go Auto",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goauto.ca",
+   "start": [
+    "https://www.goauto.ca/careers"
+   ]
+  },
+  {
+   "name": "Goodmans",
+   "kind": "private",
+   "province": "CA",
+   "domain": "goodmans.ca",
+   "start": [
+    "https://www.goodmans.ca/careers"
+   ]
+  },
+  {
+   "name": "Great Gulf",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greatgulf.com",
+   "start": [
+    "https://www.greatgulf.com/careers"
+   ]
+  },
+  {
+   "name": "Great Wolf Lodge",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greatwolf.com",
+   "start": [
+    "https://www.greatwolf.com/careers"
+   ]
+  },
+  {
+   "name": "Greif",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greif.com",
+   "start": [
+    "https://www.greif.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Germain Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "germainhotels.com",
+   "start": [
+    "https://www.germainhotels.com/careers"
+   ]
+  },
+  {
+   "name": "GXO Logistics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gxo.com",
+   "start": [
+    "https://www.gxo.com/careers"
+   ]
+  },
+  {
+   "name": "Hakim Optical",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hakimoptical.ca",
+   "start": [
+    "https://www.hakimoptical.ca/careers"
+   ]
+  },
+  {
+   "name": "Hallmark Cards Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hallmark.ca",
+   "start": [
+    "https://www.hallmark.ca/careers"
+   ]
+  },
+  {
+   "name": "Hankook Tire Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hankooktire.com",
+   "start": [
+    "https://www.hankooktire.com/careers"
+   ]
+  },
+  {
+   "name": "HarperCollins Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harpercollins.ca",
+   "start": [
+    "https://www.harpercollins.ca/careers"
+   ]
+  },
+  {
+   "name": "Havas",
+   "kind": "private",
+   "province": "CA",
+   "domain": "havas.com",
+   "start": [
+    "https://www.havas.com/careers"
+   ]
+  },
+  {
+   "name": "Haworth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "haworth.com",
+   "start": [
+    "https://www.haworth.com/careers"
+   ]
+  },
+  {
+   "name": "HDR",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hdrinc.com",
+   "start": [
+    "https://www.hdrinc.com/careers"
+   ]
+  },
+  {
+   "name": "Heartland Farm Mutual",
+   "kind": "private",
+   "province": "CA",
+   "domain": "heartlandfarmmutual.com",
+   "start": [
+    "https://www.heartlandfarmmutual.com/careers"
+   ]
+  },
+  {
+   "name": "Helijet",
+   "kind": "private",
+   "province": "CA",
+   "domain": "helijet.com",
+   "start": [
+    "https://www.helijet.com/careers"
+   ]
+  },
+  {
+   "name": "Herman Miller",
+   "kind": "private",
+   "province": "CA",
+   "domain": "millerknoll.com",
+   "start": [
+    "https://www.millerknoll.com/careers"
+   ]
+  },
+  {
+   "name": "Hino Motors Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hinocanada.com",
+   "start": [
+    "https://www.hinocanada.com/careers"
+   ]
+  },
+  {
+   "name": "Hopewell",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hopewell.com",
+   "start": [
+    "https://www.hopewell.com/careers"
+   ]
+  },
+  {
+   "name": "IG Wealth Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ig.ca",
+   "start": [
+    "https://www.ig.ca/careers"
+   ]
+  },
+  {
+   "name": "InnVest Hotels",
+   "kind": "private",
+   "province": "CA",
+   "domain": "innvesthotels.com",
+   "start": [
+    "https://www.innvesthotels.com/careers"
+   ]
+  },
+  {
+   "name": "Integra Tire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "integratire.com",
+   "start": [
+    "https://www.integratire.com/careers"
+   ]
+  },
+  {
+   "name": "IPEX",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ipexna.com",
+   "start": [
+    "https://www.ipexna.com/careers"
+   ]
+  },
+  {
+   "name": "ISL Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "islengineering.com",
+   "start": [
+    "https://www.islengineering.com/careers"
+   ]
+  },
+  {
+   "name": "Jabil",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jabil.com",
+   "start": [
+    "https://www.jabil.com/careers"
+   ]
+  },
+  {
+   "name": "Kantar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kantar.com",
+   "start": [
+    "https://www.kantar.com/careers"
+   ]
+  },
+  {
+   "name": "Kaycan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kaycan.com",
+   "start": [
+    "https://www.kaycan.com/careers"
+   ]
+  },
+  {
+   "name": "Kearney",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kearney.com",
+   "start": [
+    "https://www.kearney.com/careers"
+   ]
+  },
+  {
+   "name": "Kenaidan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kenaidan.com",
+   "start": [
+    "https://www.kenaidan.com/careers"
+   ]
+  },
+  {
+   "name": "Kepler Communications",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kepler.space",
+   "start": [
+    "https://www.kepler.space/careers"
+   ]
+  },
+  {
+   "name": "KF Aerospace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kfaero.ca",
+   "start": [
+    "https://www.kfaero.ca/careers"
+   ]
+  },
+  {
+   "name": "Knight Automotive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "knightautogroup.ca",
+   "start": [
+    "https://www.knightautogroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Kobo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kobo.com",
+   "start": [
+    "https://www.kobo.com/careers"
+   ]
+  },
+  {
+   "name": "Kohler",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kohler.com",
+   "start": [
+    "https://www.kohler.com/careers"
+   ]
+  },
+  {
+   "name": "Krueger",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ki.com",
+   "start": [
+    "https://www.ki.com/careers"
+   ]
+  },
+  {
+   "name": "Kruger Products",
+   "kind": "private",
+   "province": "CA",
+   "domain": "krugerproducts.ca",
+   "start": [
+    "https://www.krugerproducts.ca/careers"
+   ]
+  },
+  {
+   "name": "Kubota Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kubota.ca",
+   "start": [
+    "https://www.kubota.ca/careers"
+   ]
+  },
+  {
+   "name": "La Presse",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lapresse.ca",
+   "start": [
+    "https://www.lapresse.ca/careers"
+   ]
+  },
+  {
+   "name": "La Ronde",
+   "kind": "private",
+   "province": "CA",
+   "domain": "laronde.com",
+   "start": [
+    "https://www.laronde.com/careers"
+   ]
+  },
+  {
+   "name": "Lake Louise Ski Resort",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skilouise.com",
+   "start": [
+    "https://www.skilouise.com/careers"
+   ]
+  },
+  {
+   "name": "Landmark Cinemas",
+   "kind": "private",
+   "province": "CA",
+   "domain": "landmarkcinemas.com",
+   "start": [
+    "https://www.landmarkcinemas.com/careers"
+   ]
+  },
+  {
+   "name": "Laura Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "laura.ca",
+   "start": [
+    "https://www.laura.ca/careers"
+   ]
+  },
+  {
+   "name": "Laura Secord",
+   "kind": "private",
+   "province": "CA",
+   "domain": "laurasecord.ca",
+   "start": [
+    "https://www.laurasecord.ca/careers"
+   ]
+  },
+  {
+   "name": "Lavery",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lavery.ca",
+   "start": [
+    "https://www.lavery.ca/careers"
+   ]
+  },
+  {
+   "name": "Lawson Lundell",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lawsonlundell.com",
+   "start": [
+    "https://www.lawsonlundell.com/careers"
+   ]
+  },
+  {
+   "name": "Leger",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leger360.com",
+   "start": [
+    "https://www.leger360.com/careers"
+   ]
+  },
+  {
+   "name": "Leith Wheeler",
+   "kind": "private",
+   "province": "CA",
+   "domain": "leithwheeler.com",
+   "start": [
+    "https://www.leithwheeler.com/careers"
+   ]
+  },
+  {
+   "name": "Lerners",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lerners.ca",
+   "start": [
+    "https://www.lerners.ca/careers"
+   ]
+  },
+  {
+   "name": "Letko Brosseau",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lba.ca",
+   "start": [
+    "https://www.lba.ca/careers"
+   ]
+  },
+  {
+   "name": "Lindsay Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lindsayconstruction.ca",
+   "start": [
+    "https://www.lindsayconstruction.ca/careers"
+   ]
+  },
+  {
+   "name": "Lion Electric",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thelionelectric.com",
+   "start": [
+    "https://www.thelionelectric.com/careers"
+   ]
+  },
+  {
+   "name": "Lockton Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lockton.com",
+   "start": [
+    "https://www.lockton.com/careers"
+   ]
+  },
+  {
+   "name": "Louisiana-Pacific",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lpcorp.com",
+   "start": [
+    "https://www.lpcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Magil Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "magil.com",
+   "start": [
+    "https://www.magil.com/careers"
+   ]
+  },
+  {
+   "name": "Mainstreet Equity",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mainst.biz",
+   "start": [
+    "https://www.mainst.biz/careers"
+   ]
+  },
+  {
+   "name": "Major Drilling",
+   "kind": "private",
+   "province": "CA",
+   "domain": "majordrilling.com",
+   "start": [
+    "https://www.majordrilling.com/careers"
+   ]
+  },
+  {
+   "name": "Maple Reinders",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maple.ca",
+   "start": [
+    "https://www.maple.ca/careers"
+   ]
+  },
+  {
+   "name": "Marid Industries",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marid.ca",
+   "start": [
+    "https://www.marid.ca/careers"
+   ]
+  },
+  {
+   "name": "Mary Brown's Chicken",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marybrowns.com",
+   "start": [
+    "https://www.marybrowns.com/careers"
+   ]
+  },
+  {
+   "name": "Masonite",
+   "kind": "private",
+   "province": "CA",
+   "domain": "masonite.com",
+   "start": [
+    "https://www.masonite.com/careers"
+   ]
+  },
+  {
+   "name": "Mawer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mawer.com",
+   "start": [
+    "https://www.mawer.com/careers"
+   ]
+  },
+  {
+   "name": "Mazars Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "forvismazars.com",
+   "start": [
+    "https://www.forvismazars.com/careers"
+   ]
+  },
+  {
+   "name": "MCAP",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcap.com",
+   "start": [
+    "https://www.mcap.com/careers"
+   ]
+  },
+  {
+   "name": "McInnes Cooper",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcinnescooper.com",
+   "start": [
+    "https://www.mcinnescooper.com/careers"
+   ]
+  },
+  {
+   "name": "McMillan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcmillan.ca",
+   "start": [
+    "https://www.mcmillan.ca/careers"
+   ]
+  },
+  {
+   "name": "Mecachrome",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mecachrome.com",
+   "start": [
+    "https://www.mecachrome.com/careers"
+   ]
+  },
+  {
+   "name": "Medisys Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "medisys.ca",
+   "start": [
+    "https://www.medisys.ca/careers"
+   ]
+  },
+  {
+   "name": "Menkes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "menkes.com",
+   "start": [
+    "https://www.menkes.com/careers"
+   ]
+  },
+  {
+   "name": "Messer Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "messer-ca.com",
+   "start": [
+    "https://www.messer-ca.com/careers"
+   ]
+  },
+  {
+   "name": "Michels Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "michels.us",
+   "start": [
+    "https://www.michels.us/careers"
+   ]
+  },
+  {
+   "name": "Millar Western",
+   "kind": "private",
+   "province": "CA",
+   "domain": "millarwestern.com",
+   "start": [
+    "https://www.millarwestern.com/careers"
+   ]
+  },
+  {
+   "name": "MLT Aikins",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mltaikins.com",
+   "start": [
+    "https://www.mltaikins.com/careers"
+   ]
+  },
+  {
+   "name": "Moment Factory",
+   "kind": "private",
+   "province": "CA",
+   "domain": "momentfactory.com",
+   "start": [
+    "https://www.momentfactory.com/careers"
+   ]
+  },
+  {
+   "name": "Mondou",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mondou.com",
+   "start": [
+    "https://www.mondou.com/careers"
+   ]
+  },
+  {
+   "name": "Morguard",
+   "kind": "private",
+   "province": "CA",
+   "domain": "morguard.com",
+   "start": [
+    "https://www.morguard.com/careers"
+   ]
+  },
+  {
+   "name": "Morrison Hershfield",
+   "kind": "private",
+   "province": "CA",
+   "domain": "morrisonhershfield.com",
+   "start": [
+    "https://www.morrisonhershfield.com/careers"
+   ]
+  },
+  {
+   "name": "Mosaic Forest Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mosaicforests.com",
+   "start": [
+    "https://www.mosaicforests.com/careers"
+   ]
+  },
+  {
+   "name": "MSCI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "msci.com",
+   "start": [
+    "https://www.msci.com/careers"
+   ]
+  },
+  {
+   "name": "MTU Maintenance Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mtu.de",
+   "start": [
+    "https://www.mtu.de/careers"
+   ]
+  },
+  {
+   "name": "Multimatic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "multimatic.com",
+   "start": [
+    "https://www.multimatic.com/careers"
+   ]
+  },
+  {
+   "name": "Murray Auto Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "murraychev.com",
+   "start": [
+    "https://www.murraychev.com/careers"
+   ]
+  },
+  {
+   "name": "NAPA Auto Parts Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "napacanada.com",
+   "start": [
+    "https://www.napacanada.com/careers"
+   ]
+  },
+  {
+   "name": "Navacord",
+   "kind": "private",
+   "province": "CA",
+   "domain": "navacord.com",
+   "start": [
+    "https://www.navacord.com/careers"
+   ]
+  },
+  {
+   "name": "Navistar Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "international.com",
+   "start": [
+    "https://www.international.com/careers"
+   ]
+  },
+  {
+   "name": "New Flyer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "newflyer.com",
+   "start": [
+    "https://www.newflyer.com/careers"
+   ]
+  },
+  {
+   "name": "Nova Bus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novabus.com",
+   "start": [
+    "https://www.novabus.com/careers"
+   ]
+  },
+  {
+   "name": "Novatech",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupenovatech.com",
+   "start": [
+    "https://www.groupenovatech.com/careers"
+   ]
+  },
+  {
+   "name": "O-I Glass",
+   "kind": "private",
+   "province": "CA",
+   "domain": "o-i.com",
+   "start": [
+    "https://www.o-i.com/careers"
+   ]
+  },
+  {
+   "name": "Omnicom",
+   "kind": "private",
+   "province": "CA",
+   "domain": "omnicomgroup.com",
+   "start": [
+    "https://www.omnicomgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Onex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "onex.com",
+   "start": [
+    "https://www.onex.com/careers"
+   ]
+  },
+  {
+   "name": "Onni Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "onni.com",
+   "start": [
+    "https://www.onni.com/careers"
+   ]
+  }
+ ]
+}

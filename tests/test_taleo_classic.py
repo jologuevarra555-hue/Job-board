@@ -72,6 +72,12 @@ class TaleoClassic(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             got = t.fetch_source(SRC, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
             self.assertEqual((got.status, len(got.postings), got.postings[0]["title"]), ("ok", 1, "Clinical Coding Specialist"))
+            again = t.fetch_source(SRC, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)     # the page is not read again
+            self.assertEqual(again.postings[0]["title"], "Clinical Coding Specialist")       # Bayshore: it became "Job 26000583"
+            saved = Path(tmp, "raw", SRC["id"], "postings.json")
+            saved.write_text(saved.read_text(encoding="utf-8").replace("Clinical Coding Specialist", "Job 127822"), encoding="utf-8")
+            mended = t.fetch_source(SRC, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            self.assertEqual(mended.postings[0]["title"], "Clinical Coding Specialist")      # titles lost before are read again at once
             refused = t.fetch_source(SRC, tmp, fetch_fn=fetch, robots_fn=lambda u: False, sleep=lambda s: None)
             self.assertEqual(refused.status, "blocked_by_robots")
 

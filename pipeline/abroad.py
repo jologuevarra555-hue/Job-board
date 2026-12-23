@@ -23,11 +23,23 @@ Korea Republic_of_Korea Singapore Malaysia Thailand Vietnam Viet_Nam Indonesia P
 Chile Colombia Peru Ecuador Uruguay Paraguay Bolivia Venezuela Costa_Rica Panama Guatemala Honduras El_Salvador Nicaragua
 Dominican_Republic Jamaica Bahamas Barbados Trinidad_and_Tobago Bermuda Cayman_Islands Kazakhstan Uzbekistan""".split()
 FOREIGN = {key(n) for n in (*US_STATES, *COUNTRIES)}
+# the country first: "USA - New Jersey - Rahway", "IND - Maharashtra - Mumbai" (Merck), "US-WI-Superior" (Cenovus)
+FIRST = {key(n) for n in COUNTRIES} - {key("US")}
+CODES3 = set("USA GBR DEU FRA ESP ITA PRT IRL NLD BEL LUX CHE AUT POL CZE SVK HUN ROU BGR GRC TUR DNK SWE NOR FIN EST LVA LTU UKR SRB HRV "
+             "SVN RUS ISR EGY MAR TUN DZA NGA KEN ZAF SAU ARE QAT KWT JOR LBN IND PAK BGD LKA CHN HKG TWN JPN KOR SGP MYS THA VNM IDN PHL AUS "
+             "NZL BRA ARG CHL COL PER ECU URY VEN CRI PAN GTM DOM MEX PRI".split())
+US_FIRST = re.compile(r"US-[A-Z]{2}-\S")
+# well-known cities abroad that share their name with no town in Canada, for a place that says only the city ("Las Vegas", "Dahisar, Mumbai")
+CITIES_ABROAD = {key(c) for c in """New_York New_York_City Los_Angeles Las_Vegas Santa_Monica San_Francisco San_Diego San_Jose Palo_Alto Mountain_View Chicago
+Philadelphia Pittsburgh Seattle Minneapolis Detroit Salt_Lake_City Kansas_City Charlotte Mexico_City Guadalajara Monterrey São_Paulo Rio_de_Janeiro Buenos_Aires Bogotá
+Mumbai Bangalore Bengaluru Pune Hyderabad Chennai Gurgaon Gurugram Noida Tokyo Osaka Seoul Shanghai Beijing Shenzhen Guangzhou Taipei Bangkok Jakarta
+Manila Kuala_Lumpur Hanoi Ho_Chi_Minh_City Munich München Hamburg Frankfurt Düsseldorf Stuttgart Amsterdam Rotterdam Vienna Madrid Barcelona Prague
+Budapest Krakow Bucharest Istanbul Dubai Abu_Dhabi Riyadh Doha Tel_Aviv Johannesburg Cape_Town Nairobi Auckland""".split()} - {key(c) for c in CITIES}
 # two-letter US states, only in capitals and after a comma ("VAUGHAN DC" is a distribution centre); "CA" is left out (sites write it for Canada too)
 STATE_CODES = set("AL AK AZ AR CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA "
                   "RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
 COUNTRY_CODES = set("US USA GB UK FR DE ES IT CH AT PL CZ HU RO SE NO FI DK IE PT GR TR IN CN HK TW JP KR SG MY TH VN PH AU NZ BR "
-                    "AR CL CO MX ZA AE SA IL".split())
+                    "AR CL CO MX ZA AE SA IL BE LU EG HR RS UA KE NG QA KW".split())
 BIG = {key(c) for c in ("Toronto", "Montréal", "Ottawa", "Calgary", "Edmonton", "Winnipeg", "Mississauga", "Québec")}
 OPEN_ENDED = re.compile(r"\+\s*\d+\s*more|\b(?:\d+|multiple|various|several)\s+(?:possible\s+)?(?:locations?|lieux|sites?)\b", re.I)
 POSTAL = re.compile(r"\b[ABCEGHJ-NPRSTVXY]\d[A-Z] ?\d[A-Z]\d\b")
@@ -46,7 +58,9 @@ def _one(place: str) -> "bool | None":
     if any(province(p) or key(p) in BIG or re.search(r"\s(?:%s)$" % "|".join(PROVINCES), p) for p in parts):
         return False
     last = parts[-1]
-    if key(last) in FOREIGN:
+    if key(last) in FOREIGN or key(last) in CITIES_ABROAD or US_FIRST.match(place.strip()):
+        return True
+    if len(parts) > 1 and (key(parts[0]) in FIRST or parts[0] in CODES3 or last in CODES3):
         return True
     if len(parts) > 1 and (last in STATE_CODES or last in COUNTRY_CODES):
         return True

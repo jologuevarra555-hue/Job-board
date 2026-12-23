@@ -95,7 +95,9 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         if r.get("text") or read is None:
             return None
         age = _age_hours(p.get("document_checked_at") or p.get("document_fetched_at"), now)
-        changed = (p.get("listing_row") or {}).get("closing_text") != r.get("closing_text")
+        # a saved "Job 26000583" is no title: Bayshore's list has only numbers, and until 2026-12-23 they replaced the real titles
+        changed = (p.get("listing_row") or {}).get("closing_text") != r.get("closing_text") or (
+            bool(r.get("title_from_address")) and p.get("title") == f"Job {r.get('job_id')}")
         if p.get("document_text") and not p.get("retrieval_error") and age is not None and age < refresh and not changed:
             return None
         return (0 if not p else 1 if p.get("retrieval_error") or changed else 2, -(age or 0))

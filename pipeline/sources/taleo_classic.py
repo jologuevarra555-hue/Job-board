@@ -47,7 +47,7 @@ def parse_list(text: str, source) -> list:
         if f"/careersection/{source['section']}/".lower() not in parts.path.lower() or job in seen:
             continue
         seen.add(job)
-        rows.append({"url": job_url(source, job), "job_id": job, "title": f"Job {job}"})
+        rows.append({"url": job_url(source, job), "job_id": job, "title": f"Job {job}", "title_from_address": True})
     if not rows and "<urlset" not in text:
         raise ParseError("the list of job pages (sitemap) was not found: the site may have changed")
     return rows
