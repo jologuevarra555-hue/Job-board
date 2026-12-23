@@ -44,8 +44,8 @@ The owner sorts every employer into one of three categories. Use these names whe
    - Until the owner answers: do not change it, and do not start extra collections by hand. `README.md` describes the backup too.
 
 **Public chat**
-1. **The readers `abmunis`, `municipal_network` and `university_affairs`** and the towns and universities that use them are yours now. These are
-   shared boards that the owner has not ruled out; do not add another board without asking.
+1. **The readers `abmunis`, `municipal_network` and `university_affairs`** and the towns and universities that use them are yours now. The owner
+   decided on 2026-12-23 to keep these shared boards; do not add another board without asking.
 2. **Leave as they are, unless the site changes:** Maple Ridge's own pages (a "noindex" tag; its jobs come from the municipal board), York Region,
    Newmarket and Whitehorse (their list is forbidden by robots.txt), Toronto Police (403), Laval's open data (an old archive).
 3. **CFSEU and City of Grande Prairie** may lose jobs or details if the owner switches the backup reader off (Private chat, point 2).
@@ -73,8 +73,9 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 - Only the owner changes this rule ("for now", they said). Do not switch the `job_bank` reader back on or go around it.
 - What enforces it: `NOT_SHOWN_FROM` in `pipeline/board.py` keeps jobs from these sites off the board, saved ones included, and
   `tests/test_job_bank.py` fails when `sources.json` switches such a site on.
-- Not decided by this rule, unchanged until the owner says otherwise: GC Jobs (the federal government's own site), and University
-  Affairs, Alberta Municipalities and the Municipal Information Network, which are read only for named universities and towns.
+- **These stay (owner's decision, 2026-12-23):** University Affairs, Alberta Municipalities and the Municipal Information Network, read
+  only for universities and towns picked by name. GC Jobs stays too: it is the federal government's own site. Do not add another
+  job board without asking the owner.
 
 ## Start here, new chat (2026-12-22)
 - **Read "Where jobs may come from" just above first.** It says which sites may be used at all.
