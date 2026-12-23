@@ -247,6 +247,7 @@ def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
     if not title and desc is not None:       # Saskatoon's pages have no heading, only the page's own og:title
         og = soup.select_one('meta[property="og:title"]')
         title = " ".join((og.get("content") or "").split()) if og else None
+    title = re.sub(r"^Job Title\s*:\s*(?=\S)", "", title or "")                 # Herc Rentals writes the label into the heading
     if desc is None or not title:
         raise ParseError("job details not found in the page: the site layout may have changed")
     text = "\n".join(t for t in dict.fromkeys(html_to_text(str(b)) for b in blocks) if t)

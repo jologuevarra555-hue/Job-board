@@ -5857,7 +5857,7 @@
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's third list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: Workday turned the last trials away (HTTP 429); its filter shows 4 jobs in Canada. Try again."
     },
     {
       "id": "northerntrust",
@@ -12103,7 +12103,7 @@
       "tenant": "lifeworks",
       "site": "External",
       "applied_facets": {
-        "locationCountry": [
+        "Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
@@ -13052,8 +13052,9 @@
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada.",
-      "location_search": "Canada",
-      "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad."
+      "list": "sitemap",
+      "canada_only": true,
+      "place_without_label": true
     },
     {
       "id": "sonova",
@@ -13150,9 +13151,8 @@
       "url": "https://jobs.jobvite.com/visiongroup",
       "official_domain": "lasikmd.com",
       "found_on": "https://www.lasikmd.com/careers",
-      "enabled": false,
+      "enabled": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada.",
       "list_path": "/search"
     },
     {
@@ -13294,6 +13294,36 @@
       "job_pattern": "-[0-9]{4,}/?$",
       "official_domain": "norr.com",
       "found_on": "https://norr.com/careers/",
+      "enabled": false,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada.",
+      "sitemap_url": "https://norr.com/norr_career-sitemap.xml"
+    },
+    {
+      "id": "calian",
+      "company": "Calian",
+      "adapter": "schema_jobs",
+      "url": "https://careers.calian.com/careers/",
+      "sitemap_url": "https://careers.calian.com/career-sitemap.xml",
+      "job_path": "/careers/",
+      "job_pattern": "^https://careers\\.calian\\.com/careers/[^/]+/?$",
+      "max_pages_per_run": 300,
+      "official_domain": "calian.com",
+      "found_on": "https://careers.calian.com/",
+      "enabled": false,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "enterprisemobility",
+      "company": "Enterprise Mobility (Enterprise, National, Alamo)",
+      "adapter": "schema_jobs",
+      "url": "https://www.enterprisemobility.ca/en/careers.html",
+      "sitemap_url": "https://www.enterprisemobility.ca/content/careers-web/careers-ca/en_us/careers/job/sitemap.xml",
+      "job_path": "/careers/job.html/",
+      "max_pages_per_run": 300,
+      "official_domain": "enterprisemobility.ca",
+      "found_on": "https://www.enterprisemobility.ca/en/careers.html",
       "enabled": false,
       "refresh_hours": 168,
       "note": "Prepared 2026-12-23 (chat 4's eighth list); switched on after a trial that shows its jobs in Canada."

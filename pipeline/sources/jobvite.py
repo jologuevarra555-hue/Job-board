@@ -7,11 +7,11 @@
 EPCOR also hires in the United States, and this board is for Canada: a job whose list place names a US state is left
 out without opening its page; a job with several places ("2 Locations") is opened first and kept only when one of its
 places is in Canada. A closing date is read from the posting text when the employer writes one. sources.json "url" is
-the job list. robots.txt is honoured. No HTTP happens in the parse functions."""
+the job list; "list_path": "/search" for a board whose list stands there, in the newer layout (LASIK MD). robots.txt is honoured. No HTTP happens in the parse functions."""
 import json
 import re
 import time
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -75,6 +75,13 @@ def parse_list(html: str, source) -> list:
     return rows
 
 
+def next_page(html: str, source) -> "str | None":
+    """The address behind "Next" under a list of more than 50 jobs (LASIK MD), on the same board."""
+    a = BeautifulSoup(html, "html.parser").select_one("a.jv-pagination-next[href]")
+    url = urljoin(board(source) + "/", a["href"]) if a else ""
+    return url if url.startswith(board(source) + "/") else None
+
+
 def parse_job(html: str) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     posting = {}
@@ -114,6 +121,14 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     try:
         got = get(board(source) + source.get("list_path", "/jobs"), expect="html")
         rows = parse_list(got.body.decode("utf-8", errors="replace"), source)
+        page, known = got, {r["url"] for r in rows}
+        while more := next_page(page.body.decode("utf-8", errors="replace"), source):
+            page = get(more, expect="html")
+            new = [r for r in parse_list(page.body.decode("utf-8", errors="replace"), source) if r["url"] not in known]
+            if not new or len(rows) > MAX_JOBS:
+                break
+            rows += new
+            known.update(r["url"] for r in new)
     except FetchError as e:
         kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")

@@ -174,6 +174,24 @@ class NewerJobviteList(unittest.TestCase):
         self.assertEqual(jobvite.parse_list(page, {"url": "https://jobs.jobvite.com/visiongroup"}),
                          [{"url": "https://jobs.jobvite.com/visiongroup/job/o8j6AfwR", "job_id": "o8j6AfwR", "title": "Assistant Center Director",
                            "location": "Laval, Québec"}])
+        src = {"url": "https://jobs.jobvite.com/visiongroup", "list_path": "/search"}
+        self.assertEqual(jobvite.next_page('<a class="jv-pagination-next" href="/visiongroup/search/?p=1">Next</a>', src),
+                         "https://jobs.jobvite.com/visiongroup/search/?p=1")
+        self.assertIsNone(jobvite.next_page('<a class="jv-pagination-next" href="https://example.com/">Next</a>', src))
+        self.assertIsNone(jobvite.next_page(page, src))
+
+    def test_every_page_of_the_list(self):
+        from pipeline.sources import jobvite
+        src = {"id": "x", "company": "X", "adapter": "jobvite", "url": "https://jobs.jobvite.com/x", "list_path": "/search"}
+        row = lambda n: f'<a href="/x/job/a{n}"><h3 class="jv-job-list-name">Clerk {n}</h3><div class="jv-job-list-location">Laval, Quebec</div></a>'   # noqa: E731
+        pages = {"https://jobs.jobvite.com/x/search": row(1) + '<a class="jv-pagination-next" href="/x/search/?p=1">Next</a>',
+                 "https://jobs.jobvite.com/x/search/?p=1": row(2)}
+
+        def fetch(url, **kw):
+            return SimpleNamespace(body=pages.get(url, '<div class="jv-job-detail-description"><p>Work</p></div>').encode(), final_url=url, sha256="0")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = jobvite.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual([p["title"] for p in r.postings], ["Clerk 1", "Clerk 2"])
 
 
 class SamplesOfAForm(unittest.TestCase):
