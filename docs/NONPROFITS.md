@@ -8,8 +8,8 @@ The owner wants **more official job sites of Canadian non-profits and charities*
 working on that name).
 
 **Where it stands** (2026-12-23)
-- **566 organizations are on**, counted by matching the name lists with `sources.json` (it was 464 by the same count at the start of the day). What was added is under "Second session" below.
-- All 103 added that day were read by the collection of 18:08 UTC: 79 have 505 jobs open, every one with its text; 24 have nothing open.
+- **575 organizations are on**: 566 counted by matching the name lists with `sources.json` (464 by the same count at the start of the day), and nine more in the evening (robot check now and then, see below). What was added is under "Second session" below.
+- The first 103 added that day were read by the collection of 18:08 UTC: 79 have 505 jobs open, every one with its text; 24 have nothing open.
 - Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries stay off the board, as the owner decided for the private employers on 2026-12-23
   (`docs/PRIVATE.md`). It was also added to seven non-profits that were already on: `ymcaquebec`, `rickhansen`, `secondharvest`, `issbc`, `salvationarmy`, `archway`, `interiorcommunity`.
 
@@ -19,12 +19,15 @@ working on that name).
 3. Before adding a name, look for it in `sources.json` (name and domain), in `discover/candidates*.json` (a name may stand on one list only; a test checks this) and on this page.
 4. Look at `data/normalized/rejected.json`: a record there makes the collection's "normalize" step fail.
 
-**Waiting for the owner's decision**
-- **Sites that show a robot check only now and then.** Some sites answer GitHub's machines with "One moment, please..." on one day and with the normal page an hour later; it depends on the machine. A robot check is a
-  no, so new ones stay off: `hullservices`, `clhmidland`, `posabilities`, `laruedesfemmes` (the check was seen), and `bgcwinnipeg`, `cornerstonewomen`, `burnsidegorge`, `cactusmontreal`, `ywcaquebec` (blank pages in one trial, whole in the
-  next). Their entries are nearly finished: 46 jobs. ANHBC (`anhbc`, on since 2026-12-22, 10 jobs) showed the check too in a trial, and other sites that are on probably do the same (20 gave no text at
-  00:41 UTC on 2026-12-23, and all of them did at 09:01). The run's message now says what a page without text does say: look for "One moment" and "sgcaptcha" in the log of "Collect jobs" to learn which.
-  In the collection of 18:08 UTC no site showed the check, ANHBC neither.
+**Decided by the owner on 2026-12-23: sites that show a robot check only now and then**
+- Some sites answer GitHub's machines with "One moment, please..." on one visit and with the normal page on the next. Asked whether to skip or show them, the owner chose to show them: collect as much as we can for now; once
+  the collecting is done, the owner will write to the employers and job sites and ask whether they want to stay on the board.
+- How chat 3 does it: these sites are switched on and read like any other, on the visits where the page opens. When the check comes up, that visit reads nothing and the saved jobs stay. The check is not solved, the reader does
+  not pose as something else, and there are no extra tries to get past it (chat 3's own limit, told to the owner; `docs/HANDOFF.md` has the owner's earlier "Don't bypass robot checks").
+- They are `bgcwinnipeg`, `cornerstonewomen`, `burnsidegorge`, `cactusmontreal`, `ywcaquebec`, `anhbc`, `hullservices`, `clhmidland`, `posabilities` and
+  `laruedesfemmes`. All their texts were read before they were switched on; two postings of CLH that only build a pool are left out.
+- The run's message says what a page without text does say: look for "One moment" and "sgcaptcha" in the log of "Collect jobs". In the collection of 18:08 UTC no site showed the check.
+- Not changed by this: only employers' own job sites, never Job Bank, LinkedIn or Indeed; no postings that describe the people of one home.
 
 **Open work, in this order**
 1. **Prepared, but switched off:** see the notes in `sources.json` (`"note"`). Only `rainbowrailroad` is worth another try as it is (nothing was open).
@@ -57,6 +60,7 @@ working on that name).
 
 **Good to know**
 - **A refusal is a no:** robots.txt, a robot check ("One moment, please..."), 403, 429 and pages marked "noindex" are respected, and not gone around with another tool. Never guess an address.
+  The one exception is the owner's: sites that show the check only now and then are read when they open (see above).
 - **A save can be held** when another chat changed the same file after you started ("Concurrent changes"). Merge the newest `main`, keep both sides, run the tests and save again. Shared readers are where this happens.
 - After your save is merged, begin again from the newest `main`: it holds your work as one new commit, and an old checkout would see its own lines twice.
 - `retrieved_at` in `data/raw/<id>/postings.json` only moves when the jobs changed. An old date does not mean that the site was not read; the log of "Collect jobs" says that.
@@ -319,7 +323,7 @@ working on that name).
     YW Calgary, Union Gospel Mission, Atira, PCRS, YMCA of Greater Toronto.
   - robots.txt says no: YMCA Calgary (Avanti).
   - The site refuses or shows a robot check: Canadian Red Cross, March of Dimes, Scouts Canada, Imagine Canada, Covenant House
-    Toronto, LOFT, Lookout, DIVERSEcity, Hull Services, Vecova, posAbilities, Science World, YWCA Edmonton, Easter Seals, MADD,
+    Toronto, LOFT, Lookout, DIVERSEcity, Vecova, Science World, YWCA Edmonton, Easter Seals, MADD,
     CMHA Toronto.
 - **Only on Indeed or by e-mail, so no official list to read:** Chrysalis, Skills Society (partly), St. John Ambulance Alberta.
 - **No jobs open when looked at:** MS Canada, BGC Canada.

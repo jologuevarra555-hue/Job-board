@@ -20829,7 +20829,8 @@
       "found_on": "https://anhbc.org/join-the-movement/careers/",
       "enabled": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "Its site shows a robot check on some visits. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally, and the check itself is not solved or gone around."
     },
     {
       "id": "uniti",
@@ -27582,15 +27583,15 @@
       "company": "CLH Developmental Support Services",
       "adapter": "own_pages",
       "url": "https://www.clhmidland.on.ca/join-our-team/careers",
-      "job_path": "^/job-posting/[a-z0-9-]+/?$",
+      "job_path": "^/job-posting/(?!(?:direct-support-professional|resource-consultant-2)/?$)[a-z0-9-]+/?$",
       "text_selector": ".elementor-widget-theme-post-content",
       "official_domain": "clhmidland.on.ca",
       "found_on": "https://www.clhmidland.on.ca/join-our-team/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Midland, ON",
       "refresh_hours": 168,
-      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
+      "note": "Its site shows a robot check on some visits. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally, and the check itself is not solved or gone around. Left out: two postings that say they \"build a pool of qualified candidates\" and are no current vacancy."
     },
     {
       "id": "waterfirst",
@@ -27616,11 +27617,11 @@
       "text_selector": ".wpb_row.vc_inner",
       "official_domain": "cactusmontreal.org",
       "found_on": "https://cactusmontreal.org/tout-sur-cactus/emplois/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168,
-      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally."
     },
     {
       "id": "laruedesfemmes",
@@ -27632,12 +27633,59 @@
       "title_suffix": "\\s*[|–-]\\s*La rue des femmes",
       "official_domain": "laruedesfemmes.org",
       "found_on": "https://laruedesfemmes.org/nos-emplois/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montréal, QC",
       "refresh_hours": 168,
       "text_selector": ".wysiwyg",
-      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
+      "note": "Its site shows a robot check on some visits. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally, and the check itself is not solved or gone around."
+    },
+    {
+      "id": "broadmeadcare",
+      "company": "Broadmead Care",
+      "adapter": "schema_jobs",
+      "url": "https://www.broadmeadcare.com/get-involved/work-with-us/",
+      "job_path": "/job/",
+      "official_domain": "broadmeadcare.com",
+      "found_on": "https://www.broadmeadcare.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168,
+      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around."
+    },
+    {
+      "id": "genomebc",
+      "company": "Genome BC",
+      "adapter": "pdf_list",
+      "url": "https://www.genomebc.ca/about/working-at-genome-bc/",
+      "title_selector": "h4",
+      "official_domain": "genomebc.ca",
+      "found_on": "https://www.genomebc.ca/about/working-at-genome-bc/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168,
+      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around."
+    },
+    {
+      "id": "sourcesbc",
+      "company": "Sources Community Resource Centres",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/sources",
+      "job_path": "^/jobs/sources/\\d+/?$",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "sourcesbc.ca/current-opportunities shows its list from Collage (its page loads collageEmbed(\"sources\")), checked 2026-12-23.",
+      "official_domain": "sourcesbc.ca",
+      "found_on": "https://www.sourcesbc.ca/current-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Surrey, BC",
+      "refresh_hours": 168,
+      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around."
     },
     {
       "id": "hullservices",
@@ -27648,11 +27696,11 @@
       "text_selector": ".entry",
       "official_domain": "hullservices.ca",
       "found_on": "https://hullservices.ca/join-our-team/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
-      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
+      "note": "Its site shows a robot check on some visits. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally, and the check itself is not solved or gone around."
     },
     {
       "id": "ywcaquebec",
@@ -27665,11 +27713,11 @@
       "day_first": true,
       "official_domain": "ywcaquebec.qc.ca",
       "found_on": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Québec, QC",
       "refresh_hours": 168,
-      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally."
     },
     {
       "id": "bgcbc",
@@ -27709,11 +27757,11 @@
       "skip_titles": "home share|shared living",
       "official_domain": "posabilities.ca",
       "found_on": "https://posabilities.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Burnaby, BC",
       "refresh_hours": 168,
-      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
+      "note": "Its site shows a robot check on some visits. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally, and the check itself is not solved or gone around."
     },
     {
       "id": "reginafoodbank",
@@ -27815,11 +27863,11 @@
       "doc_path": "^/uploads/public/employment-resources/",
       "official_domain": "bgcwinnipeg.ca",
       "found_on": "https://www.bgcwinnipeg.ca/get-involved/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168,
-      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally."
     },
     {
       "id": "cornerstonewomen",
@@ -27831,11 +27879,11 @@
       "skip_links": "formal-statement",
       "official_domain": "cornerstonewomen.ca",
       "found_on": "https://cornerstonewomen.ca/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168,
-      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally."
     },
     {
       "id": "burnsidegorge",
@@ -27845,11 +27893,11 @@
       "list_selector": ".entry-content",
       "official_domain": "burnsidegorge.ca",
       "found_on": "https://burnsidegorge.ca/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
-      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally."
     },
     {
       "id": "thekettle",
