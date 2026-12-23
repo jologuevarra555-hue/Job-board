@@ -22,6 +22,9 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 **Open work, in this order**
 0. **From chat 2, closed on 2026-12-23** (details: "What chat 2 left, by category" in `docs/HANDOFF.md`): **Loblaw** is this chat's now (it fills in by itself; check it after about three more collections);
    Shoppers Drug Mart is on nobody's list yet. The **backup reader** (`pipeline/scrapling_fetch.py`) tries again after a refusal, posing as Chrome: change it only when the owner has said yes.
+   **From chat 1, closed the same day** ("Chat 1's open work, passed on by category" in `docs/HANDOFF.md`): its private employers are this chat's now. Finning (15 of 30 jobs with text) and CAE (30 of 77) are filled in by
+   the hourly Workday catch-up: check them. CGI (Njoyn) was never looked at again: `njoyn.py` may fit, robots.txt first. Emera/Nova Scotia Power: no open job list found. Leave Servus Credit Union (UKG) and
+   Home Hardware (robot check) alone. iCIMS did not answer on 2026-12-22; the Public chat has that group, so agree with it before anyone builds a reader (the non-profit chat needs one too).
 1. **Circle K: 10 jobs are left out, and they turn every "Collect jobs" run red.** Their addresses contain a non-breaking space
    (`.../R586414/Gérant-e-de-magasin<space>6000653-ACT`), so `pipeline/validate.py` says "posting_url is not a web address". Writing that space as `%C2%A0` when the
    `phenom` reader takes the address should do it. Not tried yet.
@@ -72,7 +75,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 - **Already on the board, do not add again:** BMO, Walmart Canada, RBC, TD, CIBC, Scotiabank, National Bank, Desjardins, ATB,
   Canadian Tire, Rogers, Bell, TELUS, Air Canada, WestJet, CN, Purolator, Deloitte, Manulife, Sun Life, Canada Life, Intact,
   Enbridge, TC Energy, Cenovus, Suncor, Imperial, CNRL, Teck, Nutrien, PCL and others: look in `sources.json` first.
-- **Chat 1's third list stays with chat 1**, its private companies too: Shell, Finning, Stantec, Ledcor, Tourmaline, ARC,
+- **Chat 1's third list is this chat's since chat 1 closed (2026-12-23)**; on already or refused, see `sources.json` and `docs/HANDOFF.md` before trying one: Shell, Finning, Stantec, Ledcor, Tourmaline, ARC,
   Cameco, Federated Co-operatives, The Co-operators, Definity, Wawanesa, CGI, WSP, AtkinsRéalis, Bombardier, CAE,
   Maple Leaf Foods, Porter Airlines, Emera.
 - **From chat 2's old list, given to chat 4 on 2026-12-22:** Costco, Sobeys, Lululemon, Shopify, KPMG, ATCO, CPKC, Home Hardware.
