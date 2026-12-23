@@ -134,5 +134,15 @@ without a note waits for its trial.
   building-product companies nobody had looked up before. Run with Find job sites, `only` = `list:private6a`.
 - **General applications** ("General application form", "talent community") are left out at JOEY, RioCan, Superior Propane, JLL, Sun Life, West Fraser, FCL, Deloitte and McElhanney
   (`skip_titles`). Named jobs marked "future opportunities" (TD has 69) stay.
+- **Merck is off** (2026-12-23): its Workday site has no filter for Canada; the 283 jobs read were all abroad.
+- **A better filter makes a list shorter:** when it falls to less than half, `listed_jobs.py` keeps the old jobs for safety (Boehringer: 39 jobs abroad stayed). Put `"list_changed"`
+  with the day and time in the entry, then the number counted before is not compared.
+- **Teamtailor sites** (Browns Shoes, Sollio): reader `teamtailor`; the whole list with its texts is one feed, `<careers site>/jobs.rss`.
+- **Happydance sites** (GM, ecobee at Generac, Dropbox, Equifax): reader `paged_jobs`. Some write the job data's type as `application/ld&#x2B;json`; `schema_jobs.py` now knows it.
+- **Sample pages read on 2026-12-23** (`discover/dump_private11.txt`): Brother (page out of order), Freedom Mobile (12 jobs on Quebecor's site, to be added), Leclerc (needs a reader:
+  job data in the page's own marks), OK Tire (11 head-office and shop jobs on its blog), Nintendo (1 job in Canada, drawn by a script), BNP Paribas (a few jobs, no list page), LG, Moxies and Red Lobster (no jobs in the page).
+- **Sixth list, looked up 2026-12-23:** 98 entries prepared (off until their trial). **UKG only:** All Weather Windows, Atlantic Packaging, Aird & Berlis, ADF Group, Big White, Cargojet, Germain Hotels,
+  Hallmark, InnVest, Hopewell, Lerners, Mawer, Messer, Mosaic Forest, Pacific Western, Perkins&Will, Richter, RJC, Steele Auto, Thyssen Mining. **iCIMS:** Canada's Wonderland, Flatiron, MSCI, Power Corporation,
+  Quanta, Snap-on, Publicis Sapient. **Other systems without a reader:** Great Wolf Lodge and Timken (paradox), B2Gold, E.S. Fox and IG Wealth (older SuccessFactors), Smurfit Westrock (Avature), Swagelok, HDR, Lockton, MCAP.
 - **Still to look at:** KPMG (careers.kpmg.ca does not answer), Home Hardware (its list is drawn by a script); then the names in `candidates_private.json` without an entry
   (sample pages: `discover/dump_private.txt`).

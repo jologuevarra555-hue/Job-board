@@ -20,6 +20,8 @@ The rules are the ones html_pages.py uses for the other careers sites:
    "max_pages_per_run"), oldest-needed first, so a large site fills in over a few runs instead of making one run too long.
    A job waiting for its page shows what the list says until then.
  * A failed job page keeps the previously saved text; the failure is recorded, never treated as "the job closed".
+ * Optional sources.json "list_changed": the day and time ("2026-12-23T02:00") an entry's list was made shorter on purpose, by a
+   better filter for Canada. The first count after it is not compared with the one before, else the old jobs would stay for ever.
  * Optional sources.json "skip_titles": a pattern (upper or lower case alike) for jobs that are never opened or saved, such as
    postings that describe the one person with a disability who would be supported."""
 import hashlib
@@ -85,6 +87,10 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
     max_pages = int(source.get("max_pages_per_run", 10_000))
     now = utcnow()
     before = existing.get("listing_count") or 0
+    changed = str(source.get("list_changed") or "")
+    recounted = str(existing.get("recounted_at") or "") >= changed       # the shorter list was already counted once
+    if not recounted:
+        before = 0
     trusted = complete and not (before >= 10 and len(rows) < before / 2)
     errors_type = (FetchError, ParseError) + tuple(parse_errors)
 
@@ -118,7 +124,9 @@ def save(source, out_root, rows, *, read=None, listing_sha=None, complete=True, 
         write_json_atomic(out_file, {
             "source_id": source["id"], "company": source["company"], "listing_url": source["url"],
             "retrieved_at": now, "listing_sha256": listing_sha if final else existing.get("listing_sha256"),
-            "listing_count": len(rows) if final and trusted and not limit else before, "postings": postings,
+            "listing_count": len(rows) if final and trusted and not limit else existing.get("listing_count") or 0,
+            **({"recounted_at": existing.get("recounted_at") if recounted or not (final and trusted) or limit else now} if changed else {}),
+            "postings": postings,
         })
         return postings
 

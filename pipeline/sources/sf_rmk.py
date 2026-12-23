@@ -420,5 +420,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if source.get("location_search") == "Canada":       # Under Armour's search for Canada also shows a shop in Mercedes, Texas
         rows = [r for r in rows if not US_ZIP.search(r["url"])]
     if source.get("country_in_address"):                # Boehringer's search for Canada gives 44 jobs, 39 of them in California, Buenos Aires...
-        rows = [r for r in rows if IN_CANADA.search(unquote(r["url"]))]
+        rows = [dict(r, location=r.get("location") or _place_in_address(r["url"], r["title"])) for r in rows
+                if IN_CANADA.search(unquote(r["url"]))]
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

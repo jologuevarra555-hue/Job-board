@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pipeline.normalize import once_each
 from pipeline.fetch import FetchError, Fetched
-from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api, own_pages
+from pipeline.sources import amazon_jobs, apple_jobs, camh_oracle, job_board_api, listed_jobs, own_pages
 from pipeline.sources.listed_jobs import ParseError
 
 FIX = Path(__file__).parent / "fixtures"
@@ -232,3 +232,23 @@ class TownInTheListTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ListMadeShorterTest(unittest.TestCase):
+    """Boehringer's search for Canada gave 44 jobs, 39 of them abroad. With a better filter 5 are left: "less than half" would keep the
+    39 for ever, so the entry says when its list was changed."""
+    ENTRY = {"id": "example", "company": "Example", "url": "https://example.com/jobs"}
+
+    def save(self, folder, n, **more):
+        rows = [{"url": f"https://example.com/jobs/{i}", "job_id": str(i), "title": f"Nurse {i}", "text": "Care. " * 40} for i in range(n)]
+        return listed_jobs.save({**self.ENTRY, **more}, folder, rows).postings
+
+    def test_the_old_jobs_go(self):
+        listed = lambda postings: sum(p["listed_now"] for p in postings)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(listed(self.save(tmp, 20)), 20)
+            self.assertEqual(listed(self.save(tmp, 5)), 20)                                      # not trusted
+            changed = {"list_changed": "2026-12-22T00:00"}
+            self.assertEqual(listed(self.save(tmp, 5, **changed)), 5)                            # counted anew, once
+            self.assertEqual(listed(self.save(tmp, 20, **changed)), 20)
+            self.assertEqual(listed(self.save(tmp, 5, **changed)), 20)                           # from then on compared again
