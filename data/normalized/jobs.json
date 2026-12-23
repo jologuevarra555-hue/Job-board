@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:55:04+00:00",
+  "generated_at": "2026-12-23T17:02:23+00:00",
   "extractor_version": 2,
   "jobs": [
     {
@@ -324738,6 +324738,44 @@
       "gaps": [
         "salary_text",
         "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=BCSC&cws=38&rid=601",
+      "source_id": "bcsc",
+      "source_job_id": "601",
+      "title": "Legal Counsel / Senior Legal Counsel or Policy Advisor / Senior Policy Advisor or Fintech Focused Role",
+      "company": "BC Securities Commission",
+      "location": "Vancouver, BC",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": "Permanent - Full Time",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_date_text": "1/8/27",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=BCSC&cws=38&rid=601",
+      "source_url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=BCSC&cws=38",
+      "text_hash": "4367b3966137f2e3a2b7067f306bd8d0055ad5cb9abdeb67a871942e91545072",
+      "first_seen": "2026-12-23T16:56:37+00:00",
+      "last_seen": "2026-12-23T16:56:37+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:56:37+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
         "application_email"
       ],
       "warnings": []
@@ -1530016,6 +1530054,44 @@
       "warnings": []
     },
     {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Saskatoon/Assistant-Manager-I_R-379281",
+      "source_id": "dollartree",
+      "source_job_id": "R-379281",
+      "title": "Assistant Manager I",
+      "company": "Dollar Tree Canada",
+      "location": "SK-Saskatoon",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": "Part time",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_date_text": "Posting ends 2027-01-11",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Saskatoon/Assistant-Manager-I_R-379281",
+      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
+      "text_hash": "447f0e1683fff642ab635b6cb6047d9f7d5400b4df2db110b2e62de507e1a369",
+      "first_seen": "2026-12-23T16:52:30+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Customer-Service-Associate_R-379432",
       "source_id": "dollartree",
       "source_job_id": "R-379432",
@@ -1530024,36 +1530100,34 @@
       "location": "SK-Regina",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Part time",
       "division": null,
       "unit": null,
       "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
+      "closing_date": "2026-12-31",
+      "closing_date_text": "Posting ends 2026-12-31",
       "application_email": null,
       "application_url": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Customer-Service-Associate_R-379432",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
+      "text_hash": "96c91c7a8bab8f25f26ca046cc76f8d6f7994890267b0d5ca4d7a60342a4f01c",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
-        "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: https://dollartree.wd5.myworkdayjobs.com/wday/cxs/dollartree/dollartreeca/job/SK-Regina/Customer-Service-Associate_R-379432: HTTP 429; Scrapling backup has used its time for this run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Port-Alberni/Store-Manager_R-379390",
@@ -1530076,7 +1530150,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "563606e71f24c45660e58662b48377c3a4940770b291dd857119419f2546df3f",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530101,7 +1530175,7 @@
       "location": "AB-Okotoks",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Full time",
       "division": null,
       "unit": null,
       "salary_text": null,
@@ -1530111,26 +1530185,23 @@
       "application_url": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/AB-Okotoks/Assistant-Manager-II_R-379258",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
+      "text_hash": "63c907d7568052b3c92f099c8663c4a14488e7637f483068ebb6b382241bd8ad",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
         "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Thunder-Bay/Assistant-Manager-I-1_R-379126",
@@ -1530153,7 +1530224,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "aacb104b4389c5c78049cf9cfe4a0a5496edddd2f39f03e8c9872f7621f8da28",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530190,9 +1530261,9 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": null,
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530206,7 +1530277,7 @@
       ],
       "warnings": [
         "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
+        "retrieval_error: the Workday job details is not readable data (Expecting value: line 1 column 1 (char 0)): Workday's format may have changed"
       ]
     },
     {
@@ -1530230,7 +1530301,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "00009b81ecab80f08e7bcf0e9b79e8dcc98bad7f728e848324880c59c04ea9b7",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530268,7 +1530339,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "00a9508024622f3d67482795801cce419dbb0fea3cbe34ee82d80d3993bd6f06",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530306,7 +1530377,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "90154cfe53af5e9ea480f69e078fcb5bb17c610786f6628fee57fde393bb78e3",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530344,7 +1530415,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "efc4a8d89b23ad46efdb824591270fa3cd08b2ff44aac4f49f2147e427eb69cf",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530382,7 +1530453,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "33ef104d62b7f0f7475bc32f597a93f24652bfbc7fa2b8fee78a3435b01c0f04",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530419,7 +1530490,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "f76650205702de516ce6d0c89e9089e95677b98cd0e78b0937f662c384afa691",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530456,7 +1530527,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "aaa950cf5a839eb5a679afca8dfc46cc4395fa0992e6a3369327906a20cd790d",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530481,7 +1530552,7 @@
       "location": "ON-Renfrew",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Part time",
       "division": null,
       "unit": null,
       "salary_text": null,
@@ -1530491,26 +1530562,23 @@
       "application_url": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Assistant-Manager-I_R-376492",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
+      "text_hash": "0336d9b66fd3d3b1df6eef69294d49806bce524e31151cb4d16b71f6764313c9",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
         "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Assistant-Manager-I_R-376488-1",
@@ -1530533,7 +1530601,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "54e5d69f3ad49eb07fce240d9ff5b9f59f3379f54c05b789bd185904434c4006",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530570,7 +1530638,7 @@
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": "8e5dc830a9413ae543c62a88870f154593b095706bb5b85588b40efbd655ebe1",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:41:18+00:00",
       "extracted_by": {
@@ -1530595,36 +1530663,34 @@
       "location": "MB-Winnipeg",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Part time",
       "division": null,
       "unit": null,
       "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
+      "closing_date": "2026-12-28",
+      "closing_date_text": "Posting ends 2026-12-28",
       "application_email": null,
       "application_url": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/MB-Winnipeg/Assistant-Manager-I_R-375459-1",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
+      "text_hash": "2733de3277ac35c5ea2f53775c8d3962b3c3a0a18a1939c361827cf38332c987",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
-        "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Wasaga-Beach/Merchandising-Assistant-Manager_R-376264",
@@ -1530635,7 +1530701,7 @@
       "location": "ON-Wasaga Beach",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Full time",
       "division": null,
       "unit": null,
       "salary_text": null,
@@ -1530645,26 +1530711,23 @@
       "application_url": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Wasaga-Beach/Merchandising-Assistant-Manager_R-376264",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
+      "text_hash": "971441cbc7a00d5549d47f047b3f778e1527c3705f8f63c35fbce4a2ad0a8dbb",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
         "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-North-York/Customer-Service-Associate-I_R-001480",
@@ -1530675,7 +1530738,7 @@
       "location": "ON-North York",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Part time",
       "division": null,
       "unit": null,
       "salary_text": null,
@@ -1530685,26 +1530748,23 @@
       "application_url": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-North-York/Customer-Service-Associate-I_R-001480",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
+      "text_hash": "a96e74068edd00f1a6d9484db8281bf5a75942e2f140671d0aef9e797e5ba26b",
       "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
         "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Kelowna/Assistant-Manager-II_R-371127-1",
@@ -1530715,6 +1530775,118 @@
       "location": "BC-Kelowna",
       "location_basis": "structured",
       "listing_section": null,
+      "employment_status": "Full time",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2026-12-26",
+      "closing_date_text": "Posting ends 2026-12-26",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Kelowna/Assistant-Manager-II_R-371127-1",
+      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
+      "text_hash": "70249481dda05566467d5245b5c7e0fef2398c0f6014f03fb347abb1ccde2c36",
+      "first_seen": "2026-12-22T13:34:50+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
+      "source_id": "dollartree",
+      "source_job_id": "R-375305",
+      "title": "Customer Service Associate",
+      "company": "Dollar Tree Canada",
+      "location": "ON-Strathroy",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": "Part time",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
+      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
+      "text_hash": "31f1a1c76edf9df5c8b12fd75a28a430907f3cc9638037400f7f1e5c06a35463",
+      "first_seen": "2026-12-22T13:34:50+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
+      "source_id": "dollartree",
+      "source_job_id": "R-375195",
+      "title": "District Manager",
+      "company": "Dollar Tree Canada",
+      "location": "BC-Vancouver",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": "Full time",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
+      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
+      "text_hash": "fb0ec09f775b673107920be842668ba22b45e3e479af0daf22b42d927b62ad84",
+      "first_seen": "2026-12-22T20:33:25+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Castlegar/Assistant-Manager-I_R-366018",
+      "source_id": "dollartree",
+      "source_job_id": "R-366018",
+      "title": "Assistant Manager I",
+      "company": "Dollar Tree Canada",
+      "location": "BC-Castlegar",
+      "location_basis": "structured",
+      "listing_section": null,
       "employment_status": null,
       "division": null,
       "unit": null,
@@ -1530723,13 +1530895,13 @@
       "closing_date_text": null,
       "application_email": null,
       "application_url": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Kelowna/Assistant-Manager-II_R-371127-1",
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Castlegar/Assistant-Manager-I_R-366018",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "first_seen": "2026-12-22T20:33:25+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530743,14 +1530915,14 @@
       ],
       "warnings": [
         "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
+        "retrieval_error: the Workday job details is not readable data (Expecting value: line 1 column 1 (char 0)): Workday's format may have changed"
       ]
     },
     {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Assistant-Manager-II_R-373369",
       "source_id": "dollartree",
-      "source_job_id": "R-375305",
-      "title": "Customer Service Associate",
+      "source_job_id": "R-373369",
+      "title": "Assistant Manager II",
       "company": "Dollar Tree Canada",
       "location": "ON-Strathroy",
       "location_basis": "structured",
@@ -1530763,13 +1530935,13 @@
       "closing_date_text": null,
       "application_email": null,
       "application_url": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
+      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Assistant-Manager-II_R-373369",
       "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
       "text_hash": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "last_seen": "2026-12-23T09:26:23+00:00",
+      "first_seen": "2026-12-22T20:33:25+00:00",
+      "last_seen": "2026-12-23T16:52:30+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530783,7 +1530955,7 @@
       ],
       "warnings": [
         "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
+        "retrieval_error: the Workday job details is not readable data (Expecting value: line 1 column 1 (char 0)): Workday's format may have changed"
       ]
     },
     {
@@ -1530809,7 +1530981,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530849,7 +1531021,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530889,7 +1531061,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530929,7 +1531101,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1530969,7 +1531141,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531009,7 +1531181,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531049,7 +1531221,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531089,7 +1531261,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531129,7 +1531301,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531169,7 +1531341,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531209,7 +1531381,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531249,7 +1531421,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531289,7 +1531461,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531329,7 +1531501,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531369,7 +1531541,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531409,7 +1531581,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531449,7 +1531621,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531489,7 +1531661,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531529,7 +1531701,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531569,7 +1531741,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531609,7 +1531781,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531649,7 +1531821,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531689,7 +1531861,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531729,7 +1531901,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531769,7 +1531941,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531809,7 +1531981,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531849,7 +1532021,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531889,7 +1532061,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531929,7 +1532101,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1531969,7 +1532141,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532009,7 +1532181,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532049,7 +1532221,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532089,7 +1532261,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532129,7 +1532301,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532169,7 +1532341,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532209,7 +1532381,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532249,7 +1532421,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532289,7 +1532461,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532329,7 +1532501,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532369,7 +1532541,7 @@
       "first_seen": "2026-12-22T13:34:50+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1532964,7 +1533136,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533004,7 +1533176,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533044,7 +1533216,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533084,7 +1533256,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533124,7 +1533296,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533164,7 +1533336,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533204,7 +1533376,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533244,7 +1533416,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533284,7 +1533456,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533324,7 +1533496,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533364,7 +1533536,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533404,7 +1533576,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533444,7 +1533616,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533484,7 +1533656,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533524,7 +1533696,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533564,7 +1533736,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533604,7 +1533776,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533644,7 +1533816,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533684,7 +1533856,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533724,7 +1533896,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533764,7 +1533936,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533804,7 +1533976,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533844,7 +1534016,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533884,7 +1534056,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533924,7 +1534096,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1533964,7 +1534136,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534004,7 +1534176,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534044,7 +1534216,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534084,7 +1534256,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534124,7 +1534296,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534164,7 +1534336,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534204,7 +1534376,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534244,7 +1534416,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534284,7 +1534456,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534324,7 +1534496,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534364,7 +1534536,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534404,7 +1534576,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534444,7 +1534616,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534484,7 +1534656,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534524,7 +1534696,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534564,7 +1534736,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534604,7 +1534776,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534644,7 +1534816,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534684,7 +1534856,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534724,7 +1534896,7 @@
       "first_seen": "2026-12-22T21:37:48+00:00",
       "last_seen": "2026-12-23T09:26:23+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534739,126 +1534911,6 @@
       "warnings": [
         "no_document_text",
         "retrieval_error: posting text not read yet"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
-      "source_id": "dollartree",
-      "source_job_id": "R-375195",
-      "title": "District Manager",
-      "company": "Dollar Tree Canada",
-      "location": "BC-Vancouver",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
-      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
-      "first_seen": "2026-12-22T20:33:25+00:00",
-      "last_seen": "2026-12-23T08:50:02+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: https://dollartree.wd5.myworkdayjobs.com/wday/cxs/dollartree/dollartreeca/job/BC-Vancouver/District-Manager_R-375195: HTTP 429; Scrapling backup could not read it either (download: HTTP 429)"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Castlegar/Assistant-Manager-I_R-366018",
-      "source_id": "dollartree",
-      "source_job_id": "R-366018",
-      "title": "Assistant Manager I",
-      "company": "Dollar Tree Canada",
-      "location": "BC-Castlegar",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Castlegar/Assistant-Manager-I_R-366018",
-      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
-      "first_seen": "2026-12-22T20:33:25+00:00",
-      "last_seen": "2026-12-23T08:50:02+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Assistant-Manager-II_R-373369",
-      "source_id": "dollartree",
-      "source_job_id": "R-373369",
-      "title": "Assistant Manager II",
-      "company": "Dollar Tree Canada",
-      "location": "ON-Strathroy",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Assistant-Manager-II_R-373369",
-      "source_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca",
-      "text_hash": null,
-      "first_seen": "2026-12-22T20:33:25+00:00",
-      "last_seen": "2026-12-23T08:50:02+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
       ]
     },
     {
@@ -1534884,7 +1534936,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534924,7 +1534976,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1534964,7 +1535016,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535004,7 +1535056,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535044,7 +1535096,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535084,7 +1535136,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535124,7 +1535176,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535164,7 +1535216,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535204,7 +1535256,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535244,7 +1535296,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535284,7 +1535336,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535324,7 +1535376,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535364,7 +1535416,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535404,7 +1535456,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535444,7 +1535496,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535484,7 +1535536,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535524,7 +1535576,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535564,7 +1535616,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535604,7 +1535656,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535644,7 +1535696,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535684,7 +1535736,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535724,7 +1535776,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535764,7 +1535816,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535804,7 +1535856,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535844,7 +1535896,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535884,7 +1535936,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535924,7 +1535976,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1535964,7 +1536016,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536004,7 +1536056,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536044,7 +1536096,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536084,7 +1536136,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536124,7 +1536176,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536164,7 +1536216,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536204,7 +1536256,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536244,7 +1536296,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536284,7 +1536336,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536324,7 +1536376,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536364,7 +1536416,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536404,7 +1536456,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536444,7 +1536496,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536484,7 +1536536,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536524,7 +1536576,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536564,7 +1536616,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536604,7 +1536656,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536644,7 +1536696,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536684,7 +1536736,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536724,7 +1536776,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536764,7 +1536816,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536804,7 +1536856,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536844,7 +1536896,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536884,7 +1536936,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536924,7 +1536976,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1536964,7 +1537016,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537004,7 +1537056,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537044,7 +1537096,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537084,7 +1537136,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537124,7 +1537176,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537164,7 +1537216,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537204,7 +1537256,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537244,7 +1537296,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537284,7 +1537336,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537324,7 +1537376,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537364,7 +1537416,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537404,7 +1537456,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537444,7 +1537496,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537484,7 +1537536,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537524,7 +1537576,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537564,7 +1537616,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537604,7 +1537656,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537644,7 +1537696,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537684,7 +1537736,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537724,7 +1537776,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537764,7 +1537816,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537804,7 +1537856,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537844,7 +1537896,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537884,7 +1537936,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1537924,7 +1537976,7 @@
       "first_seen": "2026-12-22T20:33:25+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1538519,7 +1538571,7 @@
       "first_seen": "2026-12-23T08:50:02+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1538559,7 +1538611,7 @@
       "first_seen": "2026-12-23T08:50:02+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1538599,7 +1538651,7 @@
       "first_seen": "2026-12-23T08:50:02+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1538639,7 +1538691,7 @@
       "first_seen": "2026-12-23T08:50:02+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1538679,7 +1538731,7 @@
       "first_seen": "2026-12-23T08:50:02+00:00",
       "last_seen": "2026-12-23T08:50:02+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1539089,7 +1539141,7 @@
       "first_seen": "2026-12-22T15:03:38+00:00",
       "last_seen": "2026-12-22T15:03:38+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1539277,7 +1539329,7 @@
       "first_seen": "2026-12-22T15:03:38+00:00",
       "last_seen": "2026-12-22T15:03:38+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1539317,7 +1539369,7 @@
       "first_seen": "2026-12-22T15:03:38+00:00",
       "last_seen": "2026-12-22T15:03:38+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1539357,7 +1539409,7 @@
       "first_seen": "2026-12-22T15:03:38+00:00",
       "last_seen": "2026-12-22T15:03:38+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1539397,7 +1539449,7 @@
       "first_seen": "2026-12-22T15:03:38+00:00",
       "last_seen": "2026-12-22T15:03:38+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1539437,7 +1539489,7 @@
       "first_seen": "2026-12-22T15:03:38+00:00",
       "last_seen": "2026-12-22T15:03:38+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T09:26:23+00:00",
+      "retrieved_at": "2026-12-23T16:52:30+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1568651,7 +1568703,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "2994d377cf8e3aacfdff3d1359843c593e620bb3388740e68cef2c7c41df7fe2",
       "first_seen": "2026-12-23T00:49:07+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1568688,7 +1568740,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "d570c520fb0466948433ee6aac987810d8cf7f17cf446e77b2902739d132ae7e",
       "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T15:07:08+00:00",
       "extracted_by": {
@@ -1568725,7 +1568777,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "d7b3e6bb000d6317847e48a081cc8d8095d5ce67f10be35f699f0bf66010a97f",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:42:01+00:00",
       "extracted_by": {
@@ -1568762,7 +1568814,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "648f60b11c7b68c92e70ce641341d43ee08fe34b2ce5bde9fa966691605eb15c",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:42:01+00:00",
       "extracted_by": {
@@ -1568799,7 +1568851,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "d61d7b1ce4d931d825b48bee119f479db7f68b7fa5b1383fa5d0f9b701b51c71",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:42:01+00:00",
       "extracted_by": {
@@ -1568836,7 +1568888,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "c994cc9eb38d86860fa1229630557d83f3f41c6ccbbaf138d0f9ce1221b68cd7",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:42:01+00:00",
       "extracted_by": {
@@ -1568873,7 +1568925,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "91439b8d2768b91ae630af58c15cbe93ffc219bfdb12a568ec304b9535ccc60c",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:42:01+00:00",
       "extracted_by": {
@@ -1568910,7 +1568962,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "f8c5f16972f15144d4e17d8cfbc56a74fa686b472ab7adcc61148565c32a76bf",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:42:01+00:00",
       "extracted_by": {
@@ -1568947,7 +1568999,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "6f4320f36710668593a8c17ed36f05458bc32e0bfb0cab7b6485ae03e7af2d1e",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1568984,7 +1569036,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "3376a1970f35fa8e3861f0ef29ef4bc865db958d2182f22ac72b54c9d32b8867",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T00:49:07+00:00",
       "extracted_by": {
@@ -1569021,7 +1569073,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "e32f3c2f09741e410853bab5a73abb1dc35cf550a13bb8929c15aeddffc3e31c",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T00:49:07+00:00",
       "extracted_by": {
@@ -1569058,7 +1569110,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "3fd230047c14d52eaa8b43a8837c1b4a305fc156142a19de9a7d9ba0ccf76b43",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569095,7 +1569147,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "26cf6bd545a754bcf2851042583cf6a55c92307b7eb70568ba4efe363afe0280",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569132,7 +1569184,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "db4139a6dbba5c0c8e8c545031382ff2ec01b5e1d517dfc6649ea9bb2eee33df",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569169,7 +1569221,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "03ed9c62efd303ebcf6033069b934e46efc064eeda9f6642ad73ffe8a8585afb",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569206,7 +1569258,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "cf443a160b397a2db24c7dd110e5013b1264777db4e0ce335c97a5a73312a535",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569243,7 +1569295,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "74c1c0c1a338aa4c5efb59f05450c81e430c7169c425b8147e0002c4dad90cbd",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569280,7 +1569332,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "6d43540246b81431554bf3f97c695ad75053cc16ab27518ea0d2cbb54ccb24b5",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T08:53:42+00:00",
       "extracted_by": {
@@ -1569317,7 +1569369,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "de334a42af21379b9fee5499865a9120e3c60f7b5b03a2ca1f663c58572837d5",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T01:46:42+00:00",
       "extracted_by": {
@@ -1569354,7 +1569406,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "cff2c05c17b5f7a95241166230fd4437ec0a6c34bde295469fe3d0ca3f29d2b9",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T08:53:42+00:00",
       "extracted_by": {
@@ -1569391,7 +1569443,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "b0f6f8c712a16ba609fc812db1445f775613f6a8a15d95802458c81c702610ec",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T08:53:42+00:00",
       "extracted_by": {
@@ -1569428,7 +1569480,7 @@
       "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
       "text_hash": "201178d8041d9067c9bd1d30cb0efe6479c19b4c95ae126fce93290a29527df2",
       "first_seen": "2026-12-22T13:33:58+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-23T08:53:42+00:00",
       "extracted_by": {
@@ -1569443,6 +1569495,453 @@
         "application_email"
       ],
       "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Commercial-Property-Claims-Adjuster_R-172081",
+      "source_id": "aviva",
+      "source_job_id": "R-172081",
+      "title": "Commercial Property Claims Adjuster",
+      "company": "Aviva Canada",
+      "location": "Markham; Canada - Oakville ON 1335 North Service Road East; Calgary",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Commercial-Property-Claims-Adjuster_R-172081",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "01d35ba66bc9f75bd11d70c3d9cea9bfff0a685b8648c0e9c03e302d72e39524",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Analyst--Claims-Analytics_R-176606-1",
+      "source_id": "aviva",
+      "source_job_id": "R-176606",
+      "title": "Senior Analyst, Claims Analytics",
+      "company": "Aviva Canada",
+      "location": "Markham",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Analyst--Claims-Analytics_R-176606-1",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "1ff3be483b0d0668a492b6251ced751e90f4ed67616e8e1b38d103806af9e913",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Ottawa-ON-2100-112-Kent-Street/Commercial-Underwriter_R-175028",
+      "source_id": "aviva",
+      "source_job_id": "R-175028",
+      "title": "Commercial Underwriter",
+      "company": "Aviva Canada",
+      "location": "Canada - Ottawa ON 2100-112 Kent Street; Canada - London ON 255 Queens Ave; Canada - Toronto ON 100 King St W; Canada - Oakville ON 1335 North Service Road East; Canada - Markham ON 10 Aviva Way",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Ottawa-ON-2100-112-Kent-Street/Commercial-Underwriter_R-175028",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "dd714755215a9745a4e028753de9369aad82306a292ec7847ddab8d6c0b0bb32",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Toronto/VP--Property-and-Exposure-Management_R-175905",
+      "source_id": "aviva",
+      "source_job_id": "R-175905",
+      "title": "Vice President, Property and Exposure Management",
+      "company": "Aviva Canada",
+      "location": "Toronto",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Toronto/VP--Property-and-Exposure-Management_R-175905",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "522b8b414c785f19fb8b26be76134420eb8cdd51914e92868225487c9f189aee",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Advisor_R-176542",
+      "source_id": "aviva",
+      "source_job_id": "R-176542",
+      "title": "Sales Insurance Advisor",
+      "company": "Aviva Canada",
+      "location": "Markham",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Advisor_R-176542",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "f9718bf6a3c6dbcca9e6c65cfa668c0967413ecd7e7457e671a3f998872f09cf",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Actuarial-Analyst--Claims-Analytics_R-171057",
+      "source_id": "aviva",
+      "source_job_id": "R-171057",
+      "title": "Senior Actuarial Analyst",
+      "company": "Aviva Canada",
+      "location": "Markham",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Actuarial-Analyst--Claims-Analytics_R-171057",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "95ec67dd50cc3b34945f18d666e914e1aef8c602601e715927ad36fefd60a326",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Montreal-QC-630-boul-Ren-Lvesque-Ouest/Partenaire-principal-en-acquisition-de-talents---Senior-Talent-Acquisition-Partner_R-176506",
+      "source_id": "aviva",
+      "source_job_id": "R-176506",
+      "title": "Partenaire principal en acquisition de talents / Senior Talent Acquisition Partner",
+      "company": "Aviva Canada",
+      "location": "Canada - Montreal QC 630 boul René Lévesque Ouest; Canada - Montreal QC 555 Chabanel Ouest",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Montreal-QC-630-boul-Ren-Lvesque-Ouest/Partenaire-principal-en-acquisition-de-talents---Senior-Talent-Acquisition-Partner_R-176506",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "3c0b9431c8cd6d99d7332c7dc6ce36cdcd98f41f2966df24eb2e98f8dc4f05b4",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Intermediate---Senior-Underwriter--High-Net-Worth_R-171941",
+      "source_id": "aviva",
+      "source_job_id": "R-171941",
+      "title": "Intermediate / Senior Underwriter, High Net Worth",
+      "company": "Aviva Canada",
+      "location": "Markham; Canada - Toronto ON 100 King St W; Canada - Oakville ON 1335 North Service Road East; Canada - Calgary AB 112-4th Ave SW",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Intermediate---Senior-Underwriter--High-Net-Worth_R-171941",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "ee13d41622dc6e84da8efbd70edfcc75864830f44c7f79f0eec3f28bfe57c63f",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Program-Manager---Guidewire_R-176340",
+      "source_id": "aviva",
+      "source_job_id": "R-176340",
+      "title": "Program Manager - Guidewire",
+      "company": "Aviva Canada",
+      "location": "Markham",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Program-Manager---Guidewire_R-176340",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "e1035f8fa9cd07e9439c9cfa3f634aa2581b660b57cc866d9cd0121610dd69fa",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Manager--Business-Performance---Insights_R-176182",
+      "source_id": "aviva",
+      "source_job_id": "R-176182",
+      "title": "Senior Manager, Business Performance & Insights",
+      "company": "Aviva Canada",
+      "location": "Markham; Toronto",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Manager--Business-Performance---Insights_R-176182",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "1708c09310f9057815239550fc3788fbd7cb7561f2bf1a4e1181643423dfc831",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--PI-Change--Enablement-and-Organizational-Effectiveness_R-172637-1",
+      "source_id": "aviva",
+      "source_job_id": "R-172637",
+      "title": "Vice President, PI Change, Enablement and Operational Effectiveness",
+      "company": "Aviva Canada",
+      "location": "Markham; Toronto",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--PI-Change--Enablement-and-Organizational-Effectiveness_R-172637-1",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": "b78fe9b40e3077d4502ec067cfcd88ae9777bcc34c822e74e12b1cc54e93d563",
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--Partnerships---Personal-Insurance_R-176282",
+      "source_id": "aviva",
+      "source_job_id": "R-176282",
+      "title": "Vice President, Partnerships - Personal Insurance",
+      "company": "Aviva Canada",
+      "location": "2 Locations",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": null,
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--Partnerships---Personal-Insurance_R-176282",
+      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
+      "text_hash": null,
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "employment_status",
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: the Workday job details is not readable data (Expecting value: line 1 column 1 (char 0)): Workday's format may have changed"
+      ]
     },
     {
       "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Specialist_R-174790-1",
@@ -1569482,453 +1569981,6 @@
       "warnings": []
     },
     {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Commercial-Property-Claims-Adjuster_R-172081",
-      "source_id": "aviva",
-      "source_job_id": "R-172081",
-      "title": "Commercial Property Claims Adjuster",
-      "company": "Aviva Canada",
-      "location": "Markham; Canada - Oakville ON 1335 North Service Road East; Calgary",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Commercial-Property-Claims-Adjuster_R-172081",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "01d35ba66bc9f75bd11d70c3d9cea9bfff0a685b8648c0e9c03e302d72e39524",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Analyst--Claims-Analytics_R-176606-1",
-      "source_id": "aviva",
-      "source_job_id": "R-176606",
-      "title": "Senior Analyst, Claims Analytics",
-      "company": "Aviva Canada",
-      "location": "Markham",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Analyst--Claims-Analytics_R-176606-1",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "1ff3be483b0d0668a492b6251ced751e90f4ed67616e8e1b38d103806af9e913",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Ottawa-ON-2100-112-Kent-Street/Commercial-Underwriter_R-175028",
-      "source_id": "aviva",
-      "source_job_id": "R-175028",
-      "title": "Commercial Underwriter",
-      "company": "Aviva Canada",
-      "location": "Canada - Ottawa ON 2100-112 Kent Street; Canada - London ON 255 Queens Ave; Canada - Toronto ON 100 King St W; Canada - Oakville ON 1335 North Service Road East; Canada - Markham ON 10 Aviva Way",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Ottawa-ON-2100-112-Kent-Street/Commercial-Underwriter_R-175028",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "dd714755215a9745a4e028753de9369aad82306a292ec7847ddab8d6c0b0bb32",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Toronto/VP--Property-and-Exposure-Management_R-175905",
-      "source_id": "aviva",
-      "source_job_id": "R-175905",
-      "title": "Vice President, Property and Exposure Management",
-      "company": "Aviva Canada",
-      "location": "Toronto",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Toronto/VP--Property-and-Exposure-Management_R-175905",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "522b8b414c785f19fb8b26be76134420eb8cdd51914e92868225487c9f189aee",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Advisor_R-176542",
-      "source_id": "aviva",
-      "source_job_id": "R-176542",
-      "title": "Sales Insurance Advisor",
-      "company": "Aviva Canada",
-      "location": "Markham",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Advisor_R-176542",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "f9718bf6a3c6dbcca9e6c65cfa668c0967413ecd7e7457e671a3f998872f09cf",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Actuarial-Analyst--Claims-Analytics_R-171057",
-      "source_id": "aviva",
-      "source_job_id": "R-171057",
-      "title": "Senior Actuarial Analyst",
-      "company": "Aviva Canada",
-      "location": "Markham",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Actuarial-Analyst--Claims-Analytics_R-171057",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "95ec67dd50cc3b34945f18d666e914e1aef8c602601e715927ad36fefd60a326",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Montreal-QC-630-boul-Ren-Lvesque-Ouest/Partenaire-principal-en-acquisition-de-talents---Senior-Talent-Acquisition-Partner_R-176506",
-      "source_id": "aviva",
-      "source_job_id": "R-176506",
-      "title": "Partenaire principal en acquisition de talents / Senior Talent Acquisition Partner",
-      "company": "Aviva Canada",
-      "location": "Canada - Montreal QC 630 boul René Lévesque Ouest; Canada - Montreal QC 555 Chabanel Ouest",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Montreal-QC-630-boul-Ren-Lvesque-Ouest/Partenaire-principal-en-acquisition-de-talents---Senior-Talent-Acquisition-Partner_R-176506",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "3c0b9431c8cd6d99d7332c7dc6ce36cdcd98f41f2966df24eb2e98f8dc4f05b4",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Intermediate---Senior-Underwriter--High-Net-Worth_R-171941",
-      "source_id": "aviva",
-      "source_job_id": "R-171941",
-      "title": "Intermediate / Senior Underwriter, High Net Worth",
-      "company": "Aviva Canada",
-      "location": "Markham; Canada - Toronto ON 100 King St W; Canada - Oakville ON 1335 North Service Road East; Canada - Calgary AB 112-4th Ave SW",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Intermediate---Senior-Underwriter--High-Net-Worth_R-171941",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "ee13d41622dc6e84da8efbd70edfcc75864830f44c7f79f0eec3f28bfe57c63f",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Program-Manager---Guidewire_R-176340",
-      "source_id": "aviva",
-      "source_job_id": "R-176340",
-      "title": "Program Manager - Guidewire",
-      "company": "Aviva Canada",
-      "location": "Markham",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Program-Manager---Guidewire_R-176340",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "e1035f8fa9cd07e9439c9cfa3f634aa2581b660b57cc866d9cd0121610dd69fa",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Manager--Business-Performance---Insights_R-176182",
-      "source_id": "aviva",
-      "source_job_id": "R-176182",
-      "title": "Senior Manager, Business Performance & Insights",
-      "company": "Aviva Canada",
-      "location": "Markham; Toronto",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Senior-Manager--Business-Performance---Insights_R-176182",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "1708c09310f9057815239550fc3788fbd7cb7561f2bf1a4e1181643423dfc831",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--PI-Change--Enablement-and-Organizational-Effectiveness_R-172637-1",
-      "source_id": "aviva",
-      "source_job_id": "R-172637",
-      "title": "Vice President, PI Change, Enablement and Operational Effectiveness",
-      "company": "Aviva Canada",
-      "location": "Markham; Toronto",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--PI-Change--Enablement-and-Organizational-Effectiveness_R-172637-1",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": "b78fe9b40e3077d4502ec067cfcd88ae9777bcc34c822e74e12b1cc54e93d563",
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": []
-    },
-    {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--Partnerships---Personal-Insurance_R-176282",
-      "source_id": "aviva",
-      "source_job_id": "R-176282",
-      "title": "Vice President, Partnerships - Personal Insurance",
-      "company": "Aviva Canada",
-      "location": "2 Locations",
-      "location_basis": "structured",
-      "listing_section": null,
-      "employment_status": null,
-      "division": null,
-      "unit": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
-      "application_email": null,
-      "application_url": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Vice-President--Partnerships---Personal-Insurance_R-176282",
-      "source_url": "https://aviva.wd1.myworkdayjobs.com/External",
-      "text_hash": null,
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "last_seen": "2026-12-23T08:53:42+00:00",
-      "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
-      "extracted_by": {
-        "source_job_id": "structured",
-        "location": "structured"
-      },
-      "extractor_version": 2,
-      "gaps": [
-        "employment_status",
-        "salary_text",
-        "closing_date",
-        "application_email"
-      ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: posting text not read yet"
-      ]
-    },
-    {
       "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Canada---Montreal-QC-630-boul-Ren-Lvesque-Ouest/Spcialiste-en-rclamations-responsabilit-civile_R-175987",
       "source_id": "aviva",
       "source_job_id": "R-175987",
@@ -1569951,7 +1570003,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1569991,7 +1570043,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570031,7 +1570083,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570071,7 +1570123,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570111,7 +1570163,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570151,7 +1570203,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570265,7 +1570317,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570305,7 +1570357,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570345,7 +1570397,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570385,7 +1570437,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570425,7 +1570477,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570465,7 +1570517,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570505,7 +1570557,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570545,7 +1570597,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570585,7 +1570637,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570625,7 +1570677,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570665,7 +1570717,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570705,7 +1570757,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570745,7 +1570797,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570785,7 +1570837,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570825,7 +1570877,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570865,7 +1570917,7 @@
       "first_seen": "2026-12-22T13:33:58+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570905,7 +1570957,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570945,7 +1570997,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1570985,7 +1571037,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571025,7 +1571077,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571065,7 +1571117,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571105,7 +1571157,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571145,7 +1571197,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571185,7 +1571237,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571225,7 +1571277,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571265,7 +1571317,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571305,7 +1571357,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571345,7 +1571397,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571385,7 +1571437,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571425,7 +1571477,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571465,7 +1571517,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571505,7 +1571557,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571545,7 +1571597,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571585,7 +1571637,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571625,7 +1571677,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571665,7 +1571717,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1571964,7 +1572016,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-23T08:53:42+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1572189,7 +1572241,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-22T21:42:01+00:00",
       "listed_now": false,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -1572229,7 +1572281,7 @@
       "first_seen": "2026-12-22T15:07:08+00:00",
       "last_seen": "2026-12-22T15:07:08+00:00",
       "listed_now": false,
-      "retrieved_at": "2026-12-23T08:53:42+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231000,6 +2231052,44 @@
       ]
     },
     {
+      "job_key": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Regina-Saskatchewan/Senior-Business-Intelligence-Analyst--Credit-Portfolio-Monitoring-_R-1009085",
+      "source_id": "fcc",
+      "source_job_id": "R-1009085",
+      "title": "Senior Business Intelligence Analyst (Credit Portfolio Monitoring)",
+      "company": "Farm Credit Canada",
+      "location": "Regina, Saskatchewan; Calgary, Alberta; Kanata, Ontario",
+      "location_basis": "structured",
+      "listing_section": null,
+      "employment_status": "Full time",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_date_text": "Posting ends 2027-01-15",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Regina-Saskatchewan/Senior-Business-Intelligence-Analyst--Credit-Portfolio-Monitoring-_R-1009085",
+      "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
+      "text_hash": "b578546bd5d253b5f36e6160824c18db809d87a1399a7628565a877ab18dcc81",
+      "first_seen": "2026-12-23T16:54:36+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": []
+    },
+    {
       "job_key": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Winnipeg-Manitoba/Senior-Relationship-Manager--Commercial-Financing_R-1009063",
       "source_id": "fcc",
       "source_job_id": "R-1009063",
@@ -2231020,7 +2231110,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "a9d9e11c2d0cae26f909758b2abc4df4ccf0f932ad196f6b075841f85a6305c4",
       "first_seen": "2026-12-22T21:17:44+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231058,7 +2231148,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "c1a9565773eac4e53001cf326fa043a8d92ea27615feb4f9d08fadb8ab4c6b15",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231096,7 +2231186,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "9f6cc5829b9ab7bb0cd7b9a7542653e54dbeb2c48f8904ffb67cb00ffcb4ac13",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231134,7 +2231224,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "1a96934e4be4ad3b51648256bae25ab05135172cfa707c731e06f8399a2c92b5",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231172,7 +2231262,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "f8c52e981702f37c33a2492fcaacc51bd303d543fdbe7beefd9ec13219e1f9f1",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231210,7 +2231300,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "1c30eefdd0dd206b237089bba8117abab9f3d9abd63822ba31034c7aa71af7b9",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231248,7 +2231338,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "18aafb7c174650e64b321fc09afd91a41370907480f059a33306bef23a872e1c",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231286,7 +2231376,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "ad2e97ee7f098ffb9f371cf6c1e76b88af088c6077e2cd17b1b5acd54062f17e",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231324,7 +2231414,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "f24c7aa40e957eb38c884b11d42230ff7601100d3b2431acd117b58838af46c9",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231362,7 +2231452,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "59333c6575f8b2f6f14aaa5a83491e2e801ffdf56578e26791433715ff75e366",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231400,7 +2231490,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "475597cb68736b2877ebe8932cf2ea71b87a784a356f89855bd97b7bd324ce57",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231438,7 +2231528,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "7f625d9784137c5555fea07732ba7140c1b915d3a2d35c44500d127c4f0c930f",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231476,7 +2231566,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "eb858c4809ca15ddead2a23ef98672bf8358f71a37a4fb31c08ca7d9e235695c",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231514,7 +2231604,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "327a1fee52e5d9854c0f8df53a7f5290e9fad0fc0728fbdb5713bd0cd268a818",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231552,7 +2231642,7 @@
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
       "text_hash": "90143e7ef3205b6438da2adb55c20a72d340df8b36bccc8e0416b290fd59b1aa",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
       "retrieved_at": "2026-12-22T21:17:44+00:00",
       "extracted_by": {
@@ -2231578,36 +2231668,34 @@
       "location": "Listowel, Ontario",
       "location_basis": "structured",
       "listing_section": null,
-      "employment_status": null,
+      "employment_status": "Full time",
       "division": null,
       "unit": null,
       "salary_text": null,
-      "closing_date": null,
-      "closing_date_text": null,
+      "closing_date": "2027-01-04",
+      "closing_date_text": "Posting ends 2027-01-04",
       "application_email": null,
       "application_url": null,
       "posting_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Listowel-Ontario/Senior-Relationship-Manager_R-1009062",
       "source_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres",
-      "text_hash": null,
+      "text_hash": "38d0062e2d40293d6cfc54f9a524f98c3152faf6aa575bd962821b4212228056",
       "first_seen": "2026-12-22T13:54:06+00:00",
-      "last_seen": "2026-12-22T21:17:44+00:00",
+      "last_seen": "2026-12-23T16:54:36+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
         "location": "structured"
       },
       "extractor_version": 2,
       "gaps": [
-        "employment_status",
         "salary_text",
-        "closing_date",
         "application_email"
       ],
-      "warnings": [
-        "no_document_text",
-        "retrieval_error: not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run"
-      ]
+      "warnings": []
     },
     {
       "job_key": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Clinton-Ontario/Senior-Relationship-Manager--Agriculture-Commercial-Financing_R-1009056",
@@ -2231632,7 +2231720,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231672,7 +2231760,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231712,7 +2231800,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231752,7 +2231840,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231792,7 +2231880,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231832,7 +2231920,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231872,7 +2231960,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231912,7 +2232000,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231952,7 +2232040,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2231992,7 +2232080,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2232032,7 +2232120,7 @@
       "first_seen": "2026-12-22T13:54:06+00:00",
       "last_seen": "2026-12-22T21:17:44+00:00",
       "listed_now": true,
-      "retrieved_at": "2026-12-22T21:17:44+00:00",
+      "retrieved_at": "2026-12-23T16:54:36+00:00",
       "extracted_by": {
         "source_job_id": "structured",
         "location": "structured"
@@ -2549738,6 +2549826,452 @@
         "application_email"
       ],
       "warnings": []
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00773",
+      "source_id": "victoriaville",
+      "source_job_id": "2026-93",
+      "title": "Conseiller ou Conseillère en mobilité",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "location_basis": "structured",
+      "listing_section": "Urbanisme et aménagement du territoire",
+      "employment_status": "Temps plein - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "source_url": "https://recrutement.victoriaville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "last_seen": "2026-12-23T16:57:58+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:57:58+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00764",
+      "source_id": "victoriaville",
+      "source_job_id": "2026-83",
+      "title": "Conseiller ou Conseillère au développement des communautés",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "location_basis": "structured",
+      "listing_section": "Loisir, culture et développement des communautés",
+      "employment_status": "Temps plein - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "source_url": "https://recrutement.victoriaville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "last_seen": "2026-12-23T16:57:58+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:57:58+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00755",
+      "source_id": "victoriaville",
+      "source_job_id": "2026-84",
+      "title": "Brigadier scolaire ou Brigadière scolaire",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "location_basis": "structured",
+      "listing_section": "Brigade scolaire",
+      "employment_status": "Temps partiel - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "source_url": "https://recrutement.victoriaville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "last_seen": "2026-12-23T16:57:58+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:57:58+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00748",
+      "source_id": "victoriaville",
+      "source_job_id": "2026-74",
+      "title": "Technicien ou Technicienne en documentation",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "location_basis": "structured",
+      "listing_section": "Bibliothèques municipales",
+      "employment_status": "Temps plein - Permanent",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "source_url": "https://recrutement.victoriaville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "last_seen": "2026-12-23T16:57:58+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:57:58+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00744",
+      "source_id": "victoriaville",
+      "source_job_id": "2026-43",
+      "title": "Préventionniste",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "location_basis": "structured",
+      "listing_section": "Sécurité incendie",
+      "employment_status": "Temps plein - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_date_text": null,
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "source_url": "https://recrutement.victoriaville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "last_seen": "2026-12-23T16:57:58+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:57:58+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "location": "structured"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "closing_date",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00826",
+      "source_id": "blainville",
+      "source_job_id": "NS1226-E022",
+      "title": "Coordonnateur (trice) adjoint (e) - Camps de jour (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "location_basis": "source_config",
+      "listing_section": "Emploi étudiant et stages",
+      "employment_status": "Temps partiel - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_date_text": "06/01/2027",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "source_url": "https://emplois.blainville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "last_seen": "2026-12-23T16:58:06+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:58:06+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00828",
+      "source_id": "blainville",
+      "source_job_id": "NS1226-E024",
+      "title": "Coordonnateur (trice) adjoint (e) - Accompagnement handicapés (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "location_basis": "source_config",
+      "listing_section": "Emploi étudiant et stages",
+      "employment_status": "Temps partiel - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_date_text": "06/01/2027",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "source_url": "https://emplois.blainville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "last_seen": "2026-12-23T16:58:06+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:58:06+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00827",
+      "source_id": "blainville",
+      "source_job_id": "NS1226-E023",
+      "title": "Coordonnateur (trice) - Accompagnement handicapées (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "location_basis": "source_config",
+      "listing_section": "Emploi étudiant et stages",
+      "employment_status": "Temps partiel - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_date_text": "06/01/2027",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "source_url": "https://emplois.blainville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "last_seen": "2026-12-23T16:58:06+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:58:06+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00824",
+      "source_id": "blainville",
+      "source_job_id": "NS1226-E021",
+      "title": "Coordonnateur (trice) - Camps de jour (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "location_basis": "source_config",
+      "listing_section": "Emploi étudiant et stages",
+      "employment_status": "Temps partiel - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_date_text": "06/01/2027",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "source_url": "https://emplois.blainville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "last_seen": "2026-12-23T16:58:06+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:58:06+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00823",
+      "source_id": "blainville",
+      "source_job_id": "BRI1226-E002",
+      "title": "Brigadier (e) (poste temporaire)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "location_basis": "source_config",
+      "listing_section": "Brigadiers",
+      "employment_status": "Temps partiel - Temporaire",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_date_text": "03/01/2027",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "source_url": "https://emplois.blainville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "last_seen": "2026-12-23T16:58:06+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:58:06+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00822",
+      "source_id": "blainville",
+      "source_job_id": "CA1126-E017",
+      "title": "Chef (fe) de division - Comptabilité (poste permanent)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "location_basis": "source_config",
+      "listing_section": "Finances",
+      "employment_status": "Temps plein - Permanent",
+      "division": null,
+      "unit": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_date_text": "03/01/2027",
+      "application_email": null,
+      "application_url": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "source_url": "https://emplois.blainville.ca/default",
+      "text_hash": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "last_seen": "2026-12-23T16:58:06+00:00",
+      "listed_now": true,
+      "retrieved_at": "2026-12-23T16:58:06+00:00",
+      "extracted_by": {
+        "source_job_id": "structured",
+        "employment_status": "structured",
+        "closing_date": "structured",
+        "closing_date_text": "structured",
+        "location": "source_config"
+      },
+      "extractor_version": 2,
+      "gaps": [
+        "salary_text",
+        "application_email"
+      ],
+      "warnings": [
+        "no_document_text",
+        "retrieval_error: posting text not read yet"
+      ]
     },
     {
       "job_key": "https://engagedhr.teamtailor.com/jobs/8891431-manager-agri-food-projects-and-partnerships?promotion=2345424-trackable-share-link-engaged-website",

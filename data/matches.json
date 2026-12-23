@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:55:30+00:00",
+  "generated_at": "2026-12-23T17:02:45+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 67712,
-    "matches": 39694,
-    "excluded": 28018
+    "normalized": 67726,
+    "matches": 39698,
+    "excluded": 28028
   },
   "matches": [
     {
@@ -49325,6 +49325,50 @@
       "flags": []
     },
     {
+      "job_key": "https://emplois.blainville.ca/default#00823",
+      "source_id": "blainville",
+      "title": "Brigadier (e) (poste temporaire)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "employment_status": "Temps partiel - Temporaire",
+      "listing_section": "Brigadiers",
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00822",
+      "source_id": "blainville",
+      "title": "Chef (fe) de division - Comptabilité (poste permanent)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "employment_status": "Temps plein - Permanent",
+      "listing_section": "Finances",
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://www.ere.gnb.ca/competition.aspx#18084",
       "source_id": "newbrunswick",
       "title": "Plant Manager",
@@ -56588,6 +56632,27 @@
       "posting_url": "https://bb.wd3.myworkdayjobs.com/BlackBerry/job/Ottawa-Ontario/QNX-Technical-Open-Source-Development-Manager_20260207-1",
       "application_email": null,
       "first_seen": "2026-12-22T14:00:09+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Listowel-Ontario/Senior-Relationship-Manager_R-1009062",
+      "source_id": "fcc",
+      "title": "Senior Relationship Manager, Agriculture Commercial Financing",
+      "company": "Farm Credit Canada",
+      "location": "Listowel, Ontario",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Listowel-Ontario/Senior-Relationship-Manager_R-1009062",
+      "application_email": null,
+      "first_seen": "2026-12-22T13:54:06+00:00",
       "matched_terms": [
         "community"
       ],
@@ -67938,6 +68003,94 @@
       "flags": []
     },
     {
+      "job_key": "https://emplois.blainville.ca/default#00826",
+      "source_id": "blainville",
+      "title": "Coordonnateur (trice) adjoint (e) - Camps de jour (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "employment_status": "Temps partiel - Temporaire",
+      "listing_section": "Emploi étudiant et stages",
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00828",
+      "source_id": "blainville",
+      "title": "Coordonnateur (trice) adjoint (e) - Accompagnement handicapés (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "employment_status": "Temps partiel - Temporaire",
+      "listing_section": "Emploi étudiant et stages",
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00827",
+      "source_id": "blainville",
+      "title": "Coordonnateur (trice) - Accompagnement handicapées (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "employment_status": "Temps partiel - Temporaire",
+      "listing_section": "Emploi étudiant et stages",
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://emplois.blainville.ca/default#00824",
+      "source_id": "blainville",
+      "title": "Coordonnateur (trice) - Camps de jour (poste étudiant)",
+      "company": "Ville de Blainville",
+      "location": "Blainville, QC",
+      "employment_status": "Temps partiel - Temporaire",
+      "listing_section": "Emploi étudiant et stages",
+      "salary_text": null,
+      "closing_date": "2027-01-06",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emplois.blainville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:58:06+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "no_document_text"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/metis/CANDIDATEPORTAL/jobs/2945",
       "source_id": "metisnationontario",
       "title": "110 - Events Advisor",
@@ -73951,6 +74104,29 @@
       "first_seen": "2026-10-28T06:39:27+00:00",
       "matched_terms": [
         "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=BCSC&cws=38&rid=601",
+      "source_id": "bcsc",
+      "title": "Legal Counsel / Senior Legal Counsel or Policy Advisor / Senior Policy Advisor or Fintech Focused Role",
+      "company": "BC Securities Commission",
+      "location": "Vancouver, BC",
+      "employment_status": "Permanent - Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/viewRequisition?org=BCSC&cws=38&rid=601",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:56:37+00:00",
+      "matched_terms": [
+        "intelligence",
+        "investigation",
+        "policy"
       ],
       "match_scope": "sections",
       "flags": []
@@ -90737,6 +90913,29 @@
         "research",
         "policy",
         "community"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Regina-Saskatchewan/Senior-Business-Intelligence-Analyst--Credit-Portfolio-Monitoring-_R-1009085",
+      "source_id": "fcc",
+      "title": "Senior Business Intelligence Analyst (Credit Portfolio Monitoring)",
+      "company": "Farm Credit Canada",
+      "location": "Regina, Saskatchewan; Calgary, Alberta; Kanata, Ontario",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-15",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Regina-Saskatchewan/Senior-Business-Intelligence-Analyst--Credit-Portfolio-Monitoring-_R-1009085",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:54:36+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "intelligence"
       ],
       "match_scope": "sections",
       "flags": []
@@ -122866,6 +123065,121 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00773",
+      "source_id": "victoriaville",
+      "title": "Conseiller ou Conseillère en mobilité",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "employment_status": "Temps plein - Temporaire",
+      "listing_section": "Urbanisme et aménagement du territoire",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00764",
+      "source_id": "victoriaville",
+      "title": "Conseiller ou Conseillère au développement des communautés",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "employment_status": "Temps plein - Temporaire",
+      "listing_section": "Loisir, culture et développement des communautés",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00755",
+      "source_id": "victoriaville",
+      "title": "Brigadier scolaire ou Brigadière scolaire",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "employment_status": "Temps partiel - Temporaire",
+      "listing_section": "Brigade scolaire",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00748",
+      "source_id": "victoriaville",
+      "title": "Technicien ou Technicienne en documentation",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "employment_status": "Temps plein - Permanent",
+      "listing_section": "Bibliothèques municipales",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://recrutement.victoriaville.ca/default#00744",
+      "source_id": "victoriaville",
+      "title": "Préventionniste",
+      "company": "Ville de Victoriaville",
+      "location": "Victoriaville, QC",
+      "employment_status": "Temps plein - Temporaire",
+      "listing_section": "Sécurité incendie",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://recrutement.victoriaville.ca/default",
+      "application_email": null,
+      "first_seen": "2026-12-23T16:57:58+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/metis/CANDIDATEPORTAL/jobs/2964",
@@ -475095,30 +475409,6 @@
       ]
     },
     {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
-      "source_id": "dollartree",
-      "title": "District Manager",
-      "company": "Dollar Tree Canada",
-      "location": "BC-Vancouver",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
-      "application_email": null,
-      "first_seen": "2026-12-22T20:33:25+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Castlegar/Assistant-Manager-I_R-366018",
       "source_id": "dollartree",
       "title": "Assistant Manager I",
@@ -588007,31 +588297,6 @@
       ]
     },
     {
-      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Specialist_R-174790-1",
-      "source_id": "aviva",
-      "title": "Sales Insurance Specialist",
-      "company": "Aviva Canada",
-      "location": "Markham",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Specialist_R-174790-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T15:07:08+00:00",
-      "matched_terms": [
-        "intelligence",
-        "community"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
       "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Commercial-Property-Claims-Adjuster_R-172081",
       "source_id": "aviva",
       "title": "Commercial Property Claims Adjuster",
@@ -588332,6 +588597,31 @@
         "employment_type_unknown",
         "closing_date_unknown",
         "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Specialist_R-174790-1",
+      "source_id": "aviva",
+      "title": "Sales Insurance Specialist",
+      "company": "Aviva Canada",
+      "location": "Markham",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://aviva.wd1.myworkdayjobs.com/External/job/Markham/Sales-Insurance-Specialist_R-174790-1",
+      "application_email": null,
+      "first_seen": "2026-12-22T15:07:08+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
       ]
     },
     {
@@ -604595,30 +604885,6 @@
       "match_scope": "sections",
       "flags": [
         "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Listowel-Ontario/Senior-Relationship-Manager_R-1009062",
-      "source_id": "fcc",
-      "title": "Senior Relationship Manager, Agriculture Commercial Financing",
-      "company": "Farm Credit Canada",
-      "location": "Listowel, Ontario",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://fccfac.wd3.myworkdayjobs.com/careers-carrieres/job/Listowel-Ontario/Senior-Relationship-Manager_R-1009062",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:54:06+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
       ]
     },
     {
@@ -654019,54 +654285,6 @@
       ]
     },
     {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Customer-Service-Associate_R-379432",
-      "source_id": "dollartree",
-      "title": "Customer Service Associate",
-      "company": "Dollar Tree Canada",
-      "location": "SK-Regina",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Customer-Service-Associate_R-379432",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/AB-Okotoks/Assistant-Manager-II_R-379258",
-      "source_id": "dollartree",
-      "title": "Assistant Manager II",
-      "company": "Dollar Tree Canada",
-      "location": "AB-Okotoks",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/AB-Okotoks/Assistant-Manager-II_R-379258",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Seasonal-Part-Time-Assistant-Manager_R-378991",
       "source_id": "dollartree",
       "title": "Seasonal Part-Time Assistant Manager",
@@ -654079,150 +654297,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Seasonal-Part-Time-Assistant-Manager_R-378991",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Assistant-Manager-I_R-376492",
-      "source_id": "dollartree",
-      "title": "Assistant Manager I",
-      "company": "Dollar Tree Canada",
-      "location": "ON-Renfrew",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Assistant-Manager-I_R-376492",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/MB-Winnipeg/Assistant-Manager-I_R-375459-1",
-      "source_id": "dollartree",
-      "title": "Assistant Manager I",
-      "company": "Dollar Tree Canada",
-      "location": "MB-Winnipeg",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/MB-Winnipeg/Assistant-Manager-I_R-375459-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Wasaga-Beach/Merchandising-Assistant-Manager_R-376264",
-      "source_id": "dollartree",
-      "title": "Merchandising Assistant Manager",
-      "company": "Dollar Tree Canada",
-      "location": "ON-Wasaga Beach",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Wasaga-Beach/Merchandising-Assistant-Manager_R-376264",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-North-York/Customer-Service-Associate-I_R-001480",
-      "source_id": "dollartree",
-      "title": "Customer Service Associate",
-      "company": "Dollar Tree Canada",
-      "location": "ON-North York",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-North-York/Customer-Service-Associate-I_R-001480",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Kelowna/Assistant-Manager-II_R-371127-1",
-      "source_id": "dollartree",
-      "title": "Assistant Manager II",
-      "company": "Dollar Tree Canada",
-      "location": "BC-Kelowna",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Kelowna/Assistant-Manager-II_R-371127-1",
-      "application_email": null,
-      "first_seen": "2026-12-22T13:34:50+00:00",
-      "matched_terms": [],
-      "match_scope": "none",
-      "flags": [
-        "keywords_unchecked_no_text",
-        "employment_type_unknown",
-        "closing_date_unknown",
-        "no_document_text"
-      ]
-    },
-    {
-      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
-      "source_id": "dollartree",
-      "title": "Customer Service Associate",
-      "company": "Dollar Tree Canada",
-      "location": "ON-Strathroy",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
       "application_email": null,
       "first_seen": "2026-12-22T13:34:50+00:00",
       "matched_terms": [],
@@ -1072249,8 +1072323,32 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Saskatoon/Assistant-Manager-I_R-379281",
+      "title": "Assistant Manager I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/SK-Regina/Customer-Service-Associate_R-379432",
+      "title": "Customer Service Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Port-Alberni/Store-Manager_R-379390",
       "title": "Store Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/AB-Okotoks/Assistant-Manager-II_R-379258",
+      "title": "Assistant Manager II",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1072321,6 +1072419,14 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Assistant-Manager-I_R-376492",
+      "title": "Assistant Manager I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Assistant-Manager-I_R-376488-1",
       "title": "Assistant Manager I",
       "reasons": [
@@ -1072331,6 +1072437,54 @@
     {
       "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Renfrew/Merchandising-Assistant-Manager_R-376480",
       "title": "Merchandising Assistant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/MB-Winnipeg/Assistant-Manager-I_R-375459-1",
+      "title": "Assistant Manager I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Wasaga-Beach/Merchandising-Assistant-Manager_R-376264",
+      "title": "Merchandising Assistant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-North-York/Customer-Service-Associate-I_R-001480",
+      "title": "Customer Service Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Kelowna/Assistant-Manager-II_R-371127-1",
+      "title": "Assistant Manager II",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/ON-Strathroy/Customer-Service-Associate_R-375305",
+      "title": "Customer Service Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://dollartree.wd5.myworkdayjobs.com/dollartreeca/job/BC-Vancouver/District-Manager_R-375195",
+      "title": "District Manager",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
