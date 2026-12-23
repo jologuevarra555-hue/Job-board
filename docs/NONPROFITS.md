@@ -3,39 +3,40 @@
 Chat 3 collects category 3 of the owner's plan (see "The three categories" in `docs/HANDOFF.md`). Its state is kept on this
 page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who both edit HANDOFF.md.
 
-## Start here (handoff for a new session, 2026-12-23, Version 230)
-The owner wants **more official job sites of Canadian non-profits and charities** and continues in a fresh session. This part is enough to begin; the rest of the page is for
-looking things up (search it for a name before working on that name).
+## Start here (handoff for a new session, 2026-12-23, evening)
+The owner wants **more official job sites of Canadian non-profits and charities**. This part is enough to begin; the rest of the page is for looking things up (search it for a name before
+working on that name).
 
-**Where it stands** (data of 2026-12-23, 10:12 UTC)
-- **467 organizations are on**, counted by matching the name lists with `sources.json` (the hand-kept total further down says 470). 428 of them have jobs open: 3,472 jobs.
-- In the collection of 09:01 UTC every one was read except two: Special Olympics Canada (HTTP 403) and CAA-Québec (Workday, HTTP 429). 39 have nothing open, which is normal.
-- The last things chat 3 did are live and checked: House of Friendship (3 jobs), CAA Saskatchewan (4), Outward Bound Canada (2), and the 14 jobs that exist in French only (Leon's 7,
-  L'Arche 4, The Brick 2, Tennis Canada 1).
-- Nothing of chat 3 is waiting to be saved.
+**Where it stands** (2026-12-23)
+- **566 organizations are on**, counted by matching the name lists with `sources.json` (it was 464 by the same count at the start of the day). What was added is under "Second session" below.
+- The board shows their jobs after the next "Collect jobs" runs; most are read once a week, new ones at the first run.
+- Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries stay off the board, as the owner decided for the private employers on 2026-12-23
+  (`docs/PRIVATE.md`). It was also added to seven non-profits that were already on: `ymcaquebec`, `rickhansen`, `secondharvest`, `issbc`, `salvationarmy`, `archway`, `interiorcommunity`.
 
 **First steps**
 1. A fresh checkout of `main`, then `CLAUDE.md`, `AGENTS.md`, `docs/HANDOFF.md` (above all "Where jobs may come from") and this page, then `bash scripts/session-start.sh`.
 2. Tell the other chats that you are the non-profit chat now. Private employers: `docs/PRIVATE.md`; public: `docs/PUBLIC.md`. Leave their employers to them.
 3. Before adding a name, look for it in `sources.json` (name and domain), in `discover/candidates*.json` (a name may stand on one list only; a test checks this) and on this page.
+4. Look at the first jobs of the organizations switched on last: do they arrive, with a town and a text?
+
+**Waiting for the owner's decision**
+- **Sites that show a robot check only now and then.** Some sites answer GitHub's machines with "One moment, please..." on one day and with the normal page an hour later; it depends on the machine. A robot check is a
+  no, so new ones stay off: `hullservices`, `clhmidland`, `posabilities`, `laruedesfemmes` (the check was seen), and `bgcwinnipeg`, `cornerstonewomen`, `burnsidegorge`, `cactusmontreal`, `ywcaquebec` (blank pages in one trial, whole in the
+  next). Their entries are nearly finished: 46 jobs. ANHBC (`anhbc`, on since 2026-12-22, 10 jobs) showed the check too in a trial, and other sites that are on probably do the same (20 gave no text at
+  00:41 UTC on 2026-12-23, and all of them did at 09:01). The run's message now says what a page without text does say: look for "One moment" and "sgcaptcha" in the log of "Collect jobs" to learn which.
 
 **Open work, in this order**
-1. **Prepared, but switched off** (these are all of them):
-   - *Close to ready:* `creativeoptions` (Creative Options Regina, ADP: the trial read its one job, "Support Personnel". It supports people with disabilities, so read the text first).
-     `protectchildren` (Canadian Centre for Child Protection: 2 jobs read; the titles begin with "Careers:", which has to go). `collingwoodnh` (3 jobs read; the titles end in
-     "Internal/External Job Posting #...", which has to go).
-   - *Texts very short:* `metacentre` (about 550 characters, and it supports people with disabilities) and `lfsfamily` (about 300). Probably leave them off.
-   - *Text not found by the reader:* `liver` (Canadian Liver Foundation), `symewoolner`.
-   - *Try again another day:* `bbbscanada` (its site did not answer in time, twice), `winnipegsymphony` (its robots.txt answered with an error), `unitedwaycanada` and `bcnu` (nothing open), `mcconnell`
-     (BambooHR gives no list).
-   - *Leave off:* `workingwomen` and `ncsa` (the host of their files refuses, HTTP 403), `cmhayork` (moved to UKG), `youthdale` (its UKG links lead to pages without a job).
-2. **Special Olympics Canada** worked on 2026-12-22 and answered 403 in both collections of 2026-12-23. Its 2 saved jobs stay on the board meanwhile. If it keeps refusing, switch it off: a refusal is a no.
-3. **Hiring systems that can be read now, not tried for these yet:** Food Banks Canada (Teamtailor links on its own page; the `teamtailor` reader is new since Build 214), Catholic Children's Aid Society of
-   Toronto (Oracle, `camh_oracle`), Aga Khan Foundation Canada (`brassring`).
-4. **Hiring systems without a reader:** iCIMS (Alberta Motor Association, Pacific National Exhibition, Carefor; the private chat has sample pages in `discover/dump_private4.txt`, so ask it first), Paycor (United Way
-   Greater Toronto), hrmdirect.com (Workplace Safety and Prevention Services), TalentNest (PACE), sigma-rh (Elementary Teachers' Federation of Ontario). A reader is worth writing when it opens several employers.
-5. **Look again:** the organizations below under "No jobs open that day" and "Nothing open". They were only looked at on 2026-12-22.
-6. **New names are nearly used up:** of 245 well-known names tried last, 208 were on a list already. The 13 non-profit lists hold 1,272 names, so a second look at old ones gives more than new names.
+1. **Prepared, but switched off:** see the notes in `sources.json` (`"note"`). Only `rainbowrailroad` is worth another try as it is (nothing was open).
+   Staying off: `metacentre`, `lfsfamily`, `winnipegsymphony`, `unitedwaycanada`, `bcnu`, `mcconnell`, `workingwomen`, `ncsa`, `cmhayork`, `youthdale`, `specialolympics` (403 again and again: a refusal is a no),
+   `spectrumsociety` (postings describe the people supported), `habitatgo` (scans), `habitatnb` (the host of its files refuses), `cmhacalgary` (no job pages found), `npower`, `valoris`, `ecomm911` ("noindex"), `ewb` (mostly volunteer placements abroad),
+   `worldrenew`, `righttoplay` (jobs abroad), `reginafoodbank` (its one posting is over).
+2. **Look again** at the organizations with nothing open: the list is under "Second session" below. They need no lookup, only a look at the page that is named in `discover/dump_urls_chat3ap.txt` to `3as.txt`.
+3. **Hiring systems without a reader:** HiBob (Neighbours Community Homes, 9 jobs, its page needs a browser), Paycor (United Way Greater Toronto), hrmdirect.com (Workplace Safety and Prevention Services), TalentNest
+   (PACE), sigma-rh (Elementary Teachers' Federation of Ontario, Centraide Montréal). Each opens one or two employers, so a reader is not worth it yet. iCIMS (Alberta Motor Association, Pacific National Exhibition, Carefor): its
+   host names do not resolve from GitHub's machines; the Public chat has it.
+4. **New names are nearly used up:** a second look at old ones gives more. The second session looked up 680 names again and added 103 organizations, nearly all of them that way.
+5. **Passed on by chat 1:** Canadian Blood Services (`bloodservices`, on and complete; ours if something breaks). Good Samaritan Society: tried again on 2026-12-23, its
+   certificate is still incomplete, so a safe connection is refused.
 
 **How to add an organization**
 1. *Which hiring system?* Put the names in a new `discover/candidates_nonprofits9.json` (copy the layout of `candidates_nonprofits8.json`), save, and start **Find job sites**:
@@ -50,7 +51,7 @@ looking things up (search it for a name before working on that name).
 4. *Read the texts* of every organization that supports people with disabilities or in their homes. A posting that describes the one person (or the people of one home) who would be supported does not go on the board. The
    trial marks some with "READ FIRST", but not all. Leave them out with `skip_titles`. Volunteer roles and "general application" entries are left out the same way.
 5. *Good trial:* `"enabled": true`. Not good: leave it off and write the reason here.
-6. *No reader fits:* put page addresses in `discover/dump_urls_chat3aj.txt` and run `only` = `dump:dump_urls_chat3aj`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+6. *No reader fits:* put page addresses in `discover/dump_urls_chat3au.txt` and run `only` = `dump:dump_urls_chat3au`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 7. *Before saving:* `python3 scripts/run_tests.py` (two to three minutes).
 
 **Good to know**
@@ -64,6 +65,44 @@ looking things up (search it for a name before working on that name).
 - **Old branches:** `chat/1222-051927-22131-2800`, `chat/1222-053249-22744-11582` and `chat/1222-123720-3386-24334` were chat 3's; everything in them is on `main`. The owner agreed on 2026-12-22 to delete these three,
   but a chat session is not allowed to; the owner can do it on GitHub's branches page. The other old `chat/...` branches are not chat 3's: leave them.
 
+## Second session, 2026-12-23
+- **How:** 680 names of the older lists that had not led to a job site were looked up again with the better lookup (below), their pages were read (`discover/dump_urls_chat3aj.txt` to `3at.txt`), and every entry had
+  a trial before it was switched on. All texts of organizations that support people with disabilities, or people in homes, were read first.
+- **103 more on:**
+  - ADP: Creative Options Regina, Alberta Children's Hospital Foundation, United Way British Columbia, Hope's Home, New Directions, SACLA, Developmental Disabilities Association, Access Alliance, Public Services Health
+    and Safety Association, United Way of Calgary, Youth Without Shelter, United for Literacy.
+  - BambooHR: North York Community House, HomeSpace, EPRA, Kinsight, Nature Trust of BC, Kingston CHC, MEDA, MOSAIC, One Kids Place, Vanier, Genome Canada, CMHA Durham, Neighbour to Neighbour Centre, MAF Canada, Return-It,
+    Michael Smith Health Research BC, Ottawa Hospital Foundation, Canadian Climate Institute, CIRA, Clements Centre, Credit Counselling Society.
+  - applytojobs.ca (`schema_jobs`): Tarion, Lung Health Foundation, University Hospital Foundation, Amnesty International, Community Living Algoma, BGC Ottawa, Indspire, Pacific Salmon Foundation, Toronto Symphony, Golf
+    Canada, Pride Toronto, McMan Calgary, Environmental Defence, Canada Green Building Council, Shelter Nova Scotia, YWCA Canada, Red Door, Ontario Nature, Platform Calgary, FH Canada, Métis National Council, Right To Food.
+  - EasyApply: CMHA Kelowna, Saskatoon YMCA, BGC Kawarthas, YMCA of Greater Halifax/Dartmouth, First United, Siloam Mission, YMCA of Newfoundland and Labrador. Dayforce: CARE, Achev, YMCA of Simcoe/Muskoka, Métis Nation of
+    Ontario, Make-A-Wish. JazzHR: Dixon Hall, YWCA Toronto, The Family Centre. Workday: FCM, DASCH. Oracle: Catholic CAS of Toronto (empty). Zoho: Community Foundations of Canada. Sandy Hill CHC (`job_board_api`),
+    Vancouver Foundation (Breezy, empty), FACS Niagara (Betterteam, `schema_jobs`), Food Banks Canada (its recruiter's Teamtailor site, only the links on its own page).
+  - Their own pages: Big Brothers Big Sisters of Canada, Collingwood Neighbourhood House, Canadian Centre for Child Protection, Syme Woolner, Canadian Liver Foundation, SARCAN, New Dawn, Ma Mawi Wi Chi Itata, BGC South Coast
+    BC, Ongwanada, The Kettle, Fondation CHU Sainte-Justine, London InterCommunity Health Centre (HRWize). On one page: Moisson Montréal, Immigrant Centre Manitoba, Edmonton Fringe, Genome Alberta, CultureLink, National
+    Ballet. PDF: Punjabi Community Health Services, Soulpepper, Fred Victor, YMCA of Greater Moncton, Water First, North Shore Neighbourhood House.
+- **Postings left out** (`skip_titles` or `job_path`), because they describe the people of one home: SACLA's house postings ("CSW ..."), New Directions' "Direct Support Worker (Casual)", McMan Calgary's foster parents and
+  youth development coordinators, Ma Mawi's Luke's Place, Little Sisters and live-in mentor. Kinsight's volunteers, The Family Centre's unpaid practicums and MOSAIC's internal postings are left out too.
+- **Switched off:** Special Olympics Canada (403 again and again).
+- **Corrected here:** applytojobs.ca may be read (its robots.txt is open and its pages carry no "noindex"); the old note said the opposite. CARE, Make-A-Wish, United Way BC, MOSAIC, Developmental Disabilities Association,
+  Siloam, New Directions, YMCA Simcoe/Muskoka, Calgary United Way and Fred Victor were listed as refusing: on 2026-12-23 they answered the same plain reader normally, and nothing was gone around.
+- **Deadlines:** a date that follows "Closing date: open until filled" (first interviews, the end of a contract) is no longer taken for the deadline (`pipeline/extract.py`). It had hidden an open job
+  of the City of Terrace.
+- **The PDF reader after the Public chat's change (Build 236):** eight sites were read again; seven gave as many jobs as before (78), the eighth is ANHBC with its robot check. The change is fine.
+- **The lookup** (`scripts/find_sites.py`) now also reads a site's own sitemap for a careers page, and `texts:<id>,<id>` puts the whole texts of up to 40 job pages in the log.
+- **Nothing open on 2026-12-23, look again:** Ontario Genomics, SaskAbilities, Habitat Manitoba, Remai Modern, Winnipeg Folk Festival, Canada Media Fund, Hockey Alberta, Big Brothers of Greater Vancouver, Deltassist, CBIE,
+  Canadian Sport Institute Pacific, Yorktown, Centre for Newcomers, Muslim Welfare Canada, AFS, BGC Canada, YMCA Canada, Ovarian Cancer Canada, Canadian Paralympic Committee, YWCA NWT, Little Brothers, MS Canada, Trans Canada
+  Trail, Halton CAS, Calgary Philharmonic, Manitoba Theatre for Young People, YWCA Moncton, BGC Moncton, Stollery Children's Hospital Foundation, FSC, Calgary Foundation, Engineers Canada, Children's Hospital Foundation of
+  Manitoba, IRPP, JA Canada, Katimavik, Kinvia, McMichael, Opportunities for Employment, St. Boniface Hospital Foundation, Toronto Foundation, VIFF, Werklund, WWF, Alzheimer Calgary, Greater Vancouver Board of Trade, Jessie's,
+  Luminato, SOS Children's Villages, Yukon Conservation Society, Zebra Centre, BBBS Calgary, Between Friends (Employment Hero).
+- **Not usable:** only on Indeed, Jobboom, Jobillico, LinkedIn or SaskJobs (Montreal SPCA, Vecova, Skills Society, Volunteer Canada, Maison du Père, Welcome Hall Mission, Harvest Manitoba, Homes First, War Child, CUPS, Fondation
+  du CHUM, Saskatoon Food Bank); other employers' jobs (Lifesaving Society BC, Saskatchewan Medical Association, Easter Seals Canada, SHN Foundation, MOA); abroad (Movember); general applications only (Inclusion Chilliwack,
+  Cosmopolitan Industries); Community Living Thunder Bay (one posting of 2024); MCC (Salesforce); T-CARE (PDFs of 2015).
+- **Refused:** Community Living Upper Ottawa Valley ("noindex"), ADRA (robots.txt), Samaritan's Purse (403), Broadmead Care, C.D. Howe, Genome BC, HSC Foundation, Moisson Québec, Sources BC (robot check). `yukontransitionhome.ca`
+  is now a parked domain: never use it.
+- **Systems that may not or cannot be read:** UKG (Science World, YMCA of the National Capital Region, Mount Carmel Clinic), UKG Ready (Enviros, Kelowna's Gospel Mission), Rise People (Aunt Leah's, Britannia Mine Museum, UBCM and
+  those named below), Rippling (FoodShare, Teach For Canada), StartDate ("noindex": Victoria Cool Aid, Canuck Place, Tamir), Aga Khan Foundation's BrassRing (needs a session).
+
 ## How chat 3 works
 - The first list of organizations is in `discover/candidates.json`: every entry with `"kind": "nonprofit"` (from "Boyle Street
   Community Services" on). The second list is chat 3's own file, `discover/candidates_nonprofits.json`; add new ones there.
@@ -74,11 +113,11 @@ looking things up (search it for a name before working on that name).
 - Postings that describe the one person who would be supported (disability, home, hours of visits) are left out with
   `skip_titles` or `job_pattern`: Robin Hood, Parkland CLASS, St.Amant homeshare. Read the texts of every disability organization
   for this before switching it on.
-- Left to chat 1 because they are already on its list: Good Samaritan Society, Canadian Blood Services.
+- Good Samaritan Society and Canadian Blood Services came from chat 1 on 2026-12-23.
 
 ## State (2026-12-22)
 - Already on the board before chat 3 started: Bissell Centre.
-- **Total: 470 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5 + 1 + 3, listed below by trial). An empty list is normal for a
+- **Total on 2026-12-22: 470 organizations switched on by chat 3** (54 + 49 + 20 + 8 + 1 + 31 + 34 + 68 + 11 + 4 + 5 + 15 + 38 + 37 + 4 + 3 + 3 + 8 + 2 + 23 + 9 + 20 + 12 + 2 + 5 + 1 + 3, listed below by trial). An empty list is normal for a
   small organization; its jobs appear when it posts some.
 - **Switched on, 42 organizations** after a trial showed their real jobs with full text:
   - ADP: Boyle Street, Robin Hood, Edmonton Humane Society, BGC Big Brothers Big Sisters Edmonton, Canadian Cancer Society, CNIB,
@@ -149,8 +188,7 @@ looking things up (search it for a name before working on that name).
   Great Lakes, Kerry's Place, Muscular Dystrophy Canada (own pages); Toronto Wildlife Centre, Vancouver Aboriginal Friendship Centre (one page).
   - **A first lookup can land on the wrong page:** Dixon Hall's and TNG's "employment services" help other people find work. Look for
     "careers" or "join our team" on the site itself before writing an organization off.
-  - Not readable: UKG (Doctors of BC, Métis Nation British Columbia, Coast Mental Health, Prospect); applytojobs.ca, robots.txt says no
-    (Amnesty International Canada); Rippling (Closer to Home); HTTP 403 (Law Society of Ontario, CPA Ontario, Professional Engineers
+  - Not readable: UKG (Doctors of BC, Métis Nation British Columbia, Coast Mental Health, Prospect); Rippling (Closer to Home); HTTP 403 (Law Society of Ontario, CPA Ontario, Professional Engineers
     Ontario, CanLearn). Paycor has no reader yet (United Way Greater Toronto). Only on Indeed or Jobillico: Canadian Nurses Association, Homes First,
     Phare Enfants et Familles. The SHN Foundation's jobs are in the hospital's own Workday list (public, chat 5).
   - No jobs open that day: WWF-Canada, Luminato, VIFF, C.D. Howe Institute, Rainbow Railroad, Zebra Centre, HSC Foundation, St. Boniface
@@ -160,7 +198,7 @@ looking things up (search it for a name before working on that name).
   Educational Services, BGC London (PDF); Our Place Society, National Music Centre, Vibrant Community Health, Interior Community Services
   (own pages, the last one on Collage); Distress Centre Calgary (ADP), ECO Canada (EasyApply), WUSC (BambooHR).
   - Only on Indeed: Accessible Housing, URSA, Safehaven, Unionville Home Society, Reconnect, Anova, Rideauwood, Community Living Cambridge.
-  - Not readable: applytojobs.ca (Pacific Salmon Foundation, FH Canada, Toronto Symphony), Rise (More Than a Roof), Avanti (CAS London).
+  - Not readable: Rise (More Than a Roof), Avanti (CAS London).
   - Not readable: Curos (Silvera) and StartDate (Victoria Cool Aid): their pages say "noindex". No reader yet: Teamtailor links on the own page (Food Banks Canada).
   - No jobs open that day: Calgary Foundation, SOS Children's Villages, JA Canada, Katimavik, Saskatoon Food Bank, Opportunities for
     Employment, SARCAN, Engineers Canada, Jessie's Centre, Werklund Centre. Look again.
@@ -208,7 +246,7 @@ looking things up (search it for a name before working on that name).
   their own careers pages: Barreau du Québec, IBC, Product Care, Scale AI, Génome Québec, Vineland, Ocean Supercluster, CME, CCMM, ACTRA, SNOLAB,
   Accelerator Centre. On after a second trial: College of Registered Nurses of Alberta,
   Canadian Bankers Association. Taken out:
-  Canadian Pharmacists Association (its site answers 403). Not readable: UKG (CPA Alberta), applytojobs.ca (Platform Calgary), hrmdirect.com (Workplace Safety and Prevention
+  Canadian Pharmacists Association (its site answers 403). Not readable: UKG (CPA Alberta), hrmdirect.com (Workplace Safety and Prevention
   Services: no reader yet), Workable without a board name (Futurpreneur). Other employers' jobs: Ontario College of Teachers, CMC Microsystems.
 - **Sixth lists, 2026-12-22** (`candidates_nonprofits6a.json`, `6b`): 134 unions, professional bodies, automobile clubs, independent schools, sport and
   policy bodies. All are non-profit organizations; credit unions and co-ops stay private (docs/HANDOFF.md). 22 on after their trial (CAA Club Group, Medavie,
@@ -221,7 +259,7 @@ looking things up (search it for a name before working on that name).
   Postings kept on Google Drive or Adobe (Brentwood College School, Canada Basketball) are not read.
   Left off: UKG boards (Ontario Nurses' Association, College of Physicians and Surgeons of Ontario, BC College of Nurses and Midwives, Law Society
   of Alberta, Saskatchewan Blue Cross), iCIMS (Pacific National Exhibition), Zoho (CAA Saskatchewan), Rise People (St. Michaels University School),
-  applytojobs.ca (Golf Canada), Rippling (Teach For Canada), other boards (CAA Atlantic, CAA North and East Ontario, Crescent School, Volunteer
+  Rippling (Teach For Canada), other boards (CAA Atlantic, CAA North and East Ontario, Crescent School, Volunteer
   Canada), other employers' jobs (Invest Ottawa, Alberta Teachers' Association).
 - **Second lookup of 215 names, 2026-12-22:** Canadian Centre for Architecture on (SmartRecruiters' public pages, as in PRIVATE.md); Kiwassa (ADP),
   KCR Community Resources and Threshold Housing (BambooHR) on after their trial. On after their trial too:
@@ -238,7 +276,7 @@ looking things up (search it for a name before working on that name).
   involved" and "Contact" when the home page has no careers link. Earlier misses are worth a second lookup.
 - **Community Living Essex County:** its "PTI SW - Kingsville" postings tell the care needs of the people at one house. They are
   left out by title (`skip_titles`); the other jobs are read. The trial's "READ FIRST" check now knows this wording.
-- **Left out on purpose:** SACLA (Lethbridge) and Spectrum Society (Vancouver): their postings describe the people who live in one home.
+- **Left out on purpose:** Spectrum Society (Vancouver): its postings describe the people who live in one home. SACLA (Lethbridge) is on since 2026-12-23 without its house postings.
 - **In `sources.json`, still switched off:** see "Open work" under "Start here" at the top.
 - **SCOPE Society is on**, without its respite postings (`skip_titles`): the one of 2026-10-29 describes the person who would stay
   in the worker's home. `skip_titles` works for every reader and at once (`pipeline/left_out.py`, 2026-12-22): the
@@ -278,17 +316,15 @@ looking things up (search it for a name before working on that name).
 - **Not readable, do not retry:**
   - UKG boards: Mustard Seed, Goodwill Alberta, United Way Alberta Capital Region, YMCA of Northern Alberta, Alpha House,
     YW Calgary, Union Gospel Mission, Atira, PCRS, YMCA of Greater Toronto.
-  - robots.txt says no: YMCA Calgary (Avanti), YWCA Canada (applytojobs.ca).
+  - robots.txt says no: YMCA Calgary (Avanti).
   - The site refuses or shows a robot check: Canadian Red Cross, March of Dimes, Scouts Canada, Imagine Canada, Covenant House
-    Toronto, LOFT, Lookout, DIVERSEcity, Hull Services, Vecova, Calgary United Way, YMCA Canada, CARE, Make-A-Wish, United Way BC,
-    MOSAIC, posAbilities, Developmental Disabilities Association, Science World, SaskAbilities, Siloam Mission, New Directions,
-    YMCA Simcoe/Muskoka, Centraide Montréal, YWCA Edmonton, Easter Seals, MADD, CMHA Toronto, Fred Victor.
+    Toronto, LOFT, Lookout, DIVERSEcity, Hull Services, Vecova, posAbilities, Science World, YWCA Edmonton, Easter Seals, MADD,
+    CMHA Toronto.
 - **Only on Indeed or by e-mail, so no official list to read:** Chrysalis, Skills Society (partly), St. John Ambulance Alberta.
 - **No jobs open when looked at:** MS Canada, BGC Canada.
 - **Never guess an address:** Calgary Humane Society's page links to single EasyApply jobs only, so its list address is not known.
 - **More that are not readable:** UKG: WIN House, Calgary Stampede, Excel Society, Vancouver Aquarium, Community Living Society, Strive
-  Living, Karis, SickKids Foundation, CMHA Waterloo Wellington, Wing Kei. applytojobs.ca (robots.txt says no): Engineers Without Borders,
-  Shelter Nova Scotia, McMan Calgary, Lung Health Foundation. Refused: BC Children's Hospital Foundation, Fraserside, Pathways to
+  Living, Karis, SickKids Foundation, CMHA Waterloo Wellington, Wing Kei. Refused: BC Children's Hospital Foundation, Fraserside, Pathways to
   Education, Tims Camps, MaRS, Vector Institute, Skylark, Ottawa Food Bank, Ottawa Salus, Acclaim Health, Stratford Festival,
   FoodShare (Rippling, 403). SmartRecruiters' data (David Suzuki Foundation): robots.txt says no.
 - **Jobs only on Indeed or Jobboom:** Elves Society, Welcome Hall Mission, Maison du Père.

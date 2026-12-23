@@ -19985,6 +19985,25 @@
       "also_official_note": "breakfastclubcanada.org's careers page links to this board on login.hrwize.com (HRWize, a Canadian HR system), checked 2026-12-22."
     },
     {
+      "id": "lihc",
+      "company": "London InterCommunity Health Centre",
+      "adapter": "own_pages",
+      "url": "https://login.hrwize.com/hr/recruitment/jobs/bdb1074a4dbfa217e9d146d3e71bd6c2",
+      "job_path": "^/hr/recruitment/job/bdb1074a4dbfa217e9d146d3e71bd6c2/\\d+$",
+      "title_selector": "title",
+      "text_selector": "div.left.desc1, div.right",
+      "also_official": [
+        "login.hrwize.com"
+      ],
+      "also_official_note": "lihc.on.ca's careers page links to this board on login.hrwize.com, seen 2026-12-23.",
+      "official_domain": "lihc.on.ca",
+      "found_on": "https://lihc.on.ca/employment/",
+      "skip_talent_pools": true,
+      "home": "London ON",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
       "id": "chats",
       "company": "CHATS",
       "adapter": "adp_wfn",
@@ -26034,6 +26053,24 @@
       "also_official_note": "Food Banks Canada's own careers page links to each of its jobs on the site of its recruiter, Engaged HR (checked 2026-12-23). Only those links are read, never the recruiter's whole list, which holds other employers' jobs."
     },
     {
+      "id": "facsniagara",
+      "company": "Family and Children's Services Niagara",
+      "adapter": "schema_jobs",
+      "url": "https://facsniagara.betterteam.com/",
+      "job_path": "/",
+      "job_pattern": "/[a-z0-9-]+-\\d+$",
+      "also_official": [
+        "facsniagara.betterteam.com"
+      ],
+      "also_official_note": "facsniagara.on.ca's careers page links to this list, seen 2026-12-23.",
+      "official_domain": "facsniagara.on.ca",
+      "found_on": "https://www.facsniagara.on.ca/join-our-team/careers/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "St. Catharines, ON",
+      "refresh_hours": 168
+    },
+    {
       "id": "achfoundation",
       "company": "Alberta Children's Hospital Foundation",
       "adapter": "adp_wfn",
@@ -26059,6 +26096,37 @@
       "enabled": true,
       "skip_talent_pools": true,
       "home": "BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "righttofood",
+      "company": "Right To Food",
+      "adapter": "schema_jobs",
+      "url": "https://righttofood.applytojobs.ca/",
+      "job_path": "/",
+      "job_pattern": "/\\d{4,}$",
+      "also_official": [
+        "righttofood.applytojobs.ca"
+      ],
+      "also_official_note": "righttofood.ca links to this list, seen 2026-12-23.",
+      "official_domain": "righttofood.ca",
+      "found_on": "https://righttofood.ca/contact-us/work-with-us/",
+      "skip_talent_pools": true,
+      "home": "ON",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "unitedforliteracy",
+      "company": "United for Literacy",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9136cf47-7ddb-4acc-a762-1322345649e3&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "9136cf47-7ddb-4acc-a762-1322345649e3",
+      "ccId": "19000101_000001",
+      "official_domain": "unitedforliteracy.ca",
+      "found_on": "https://www.unitedforliteracy.ca/about-us/",
+      "enabled": true,
+      "skip_talent_pools": true,
       "refresh_hours": 168
     },
     {
@@ -27127,7 +27195,7 @@
       "url": "https://fa-epeq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2002/jobs",
       "official_domain": "torontoccas.org",
       "found_on": "https://torontoccas.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "host": "fa-epeq-saasfaprod1.fa.ocs.oraclecloud.com",
@@ -27214,7 +27282,8 @@
       "found_on": "https://www.rainbowrailroad.org/work-with-us",
       "enabled": false,
       "skip_talent_pools": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its page on Collage came back without a text; nothing was open there on 2026-12-22. Look again."
     },
     {
       "id": "vancouverfoundation",
@@ -27228,7 +27297,7 @@
       "also_official_note": "vancouverfoundation.ca's careers page shows its list from vancouver-foundation.breezy.hr (Breezy), checked 2026-12-23.",
       "official_domain": "vancouverfoundation.ca",
       "found_on": "https://www.vancouverfoundation.ca/about-us/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
@@ -27261,6 +27330,26 @@
       "refresh_hours": 168
     },
     {
+      "id": "nationalballet",
+      "company": "National Ballet of Canada",
+      "adapter": "one_page",
+      "url": "https://national.ballet.ca/about-us/join-our-team/",
+      "job_selector": "li.accordion-list-item",
+      "title_selector": ".accordion-trigger",
+      "skip_titles": "apprentice|national ballet com|audition",
+      "skip_titles_note": "Dancers' auditions and a training programme.",
+      "official_domain": "national.ballet.ca",
+      "found_on": "https://national.ballet.ca/about-us/join-our-team/",
+      "also_official": [
+        "employment-application-form-b04acf.zapier.app"
+      ],
+      "also_official_note": "The National Ballet's own careers page leads to its application form there, seen 2026-12-23.",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
       "id": "icmanitoba",
       "company": "Immigrant Centre Manitoba",
       "adapter": "one_page",
@@ -27268,7 +27357,7 @@
       "heading_selector": ".entry-content > h2.wp-block-heading",
       "official_domain": "icmanitoba.com",
       "found_on": "https://www.icmanitoba.com/get-involved/join-the-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168
@@ -27282,7 +27371,7 @@
       "title_selector": "h3",
       "official_domain": "fringetheatre.ca",
       "found_on": "https://www.fringetheatre.ca/work/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168
@@ -27296,7 +27385,7 @@
       "title_selector": ".elementor-tab-title",
       "official_domain": "genomealberta.ca",
       "found_on": "https://genomealberta.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
@@ -27310,7 +27399,7 @@
       "title_selector": ".elementor-tab-title",
       "official_domain": "culturelink.ca",
       "found_on": "https://www.culturelink.ca/about-us/careers-placements/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -27330,7 +27419,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: no job pages were found on its page. Look again."
     },
     {
       "id": "righttoplay",
@@ -27347,6 +27437,40 @@
       "note": "2026-12-23: only the Canadian row of its list is read, but its page holds a table of 569 characters, not the posting."
     },
     {
+      "id": "mamawi",
+      "company": "Ma Mawi Wi Chi Itata Centre",
+      "adapter": "own_pages",
+      "url": "https://www.mamawi.com/",
+      "job_path": "^/(?!.*(?:lukes-place|little-sisters|live-in-mentor))(?:\\d\\d-\\d\\d-\\d\\d-)?[a-z0-9-]+/?$",
+      "job_path_note": "Luke's Place, Little Sisters and the live-in mentor are left out: their postings describe the young people who live in one home.",
+      "list_selector": "ul.fusion-grid-1 li:has(a:-soup-contains(\"View Opportunity\"))",
+      "title_prefix": "^\\d\\d-\\d\\d\\d?-(?:\\d\\d|OUF)\\s*",
+      "official_domain": "mamawi.com",
+      "found_on": "https://www.mamawi.com/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "fondationstejustine",
+      "company": "Fondation CHU Sainte-Justine",
+      "adapter": "own_pages",
+      "url": "https://jobs.glowinthecloud.com/fondation-chu-sainte-justine?l=fr",
+      "job_path": "^/fondation-chu-sainte-justine/\\d+$",
+      "official_domain": "fondationstejustine.org",
+      "found_on": "https://www.fondationstejustine.org/a-propos/oeuvrer-fondation/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "Montréal, QC",
+      "refresh_hours": 168,
+      "job_query": "^l=fr$",
+      "also_official": [
+        "jobs.glowinthecloud.com"
+      ],
+      "also_official_note": "The foundation's own careers page leads to its list on jobs.glowinthecloud.com, seen 2026-12-23."
+    },
+    {
       "id": "spectrumsociety",
       "company": "Spectrum Society for Community Living",
       "adapter": "own_pages",
@@ -27357,7 +27481,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: four of its five postings describe the people who would be supported (their health, habits, home), so it is left off on purpose, as on 2026-12-22."
     },
     {
       "id": "newdawn",
@@ -27368,7 +27493,7 @@
       "list_selector": "table.job-posting-details",
       "official_domain": "newdawn.ca",
       "found_on": "https://newdawn.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Sydney, NS",
       "refresh_hours": 168,
@@ -27380,22 +27505,26 @@
       "adapter": "own_pages",
       "url": "https://www.clhmidland.on.ca/join-our-team/careers",
       "job_path": "^/job-posting/[a-z0-9-]+/?$",
+      "text_selector": ".elementor-widget-theme-post-content",
       "official_domain": "clhmidland.on.ca",
       "found_on": "https://www.clhmidland.on.ca/join-our-team/careers",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Midland, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
     },
     {
       "id": "waterfirst",
       "company": "Water First Education & Training",
-      "adapter": "own_pages",
+      "adapter": "pdf_list",
       "url": "https://waterfirst.ngo/about-us/careers/",
-      "job_path": "^/[a-z0-9-]*job-posting[a-z0-9-]*/?$",
+      "doc_path": "job-posting",
+      "job_selector": "a[href*=\"job-posting\"]",
+      "title_selector": ".elementor-icon-box-title",
       "official_domain": "waterfirst.ngo",
       "found_on": "https://waterfirst.ngo/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Creemore, ON",
       "refresh_hours": 168
@@ -27406,12 +27535,31 @@
       "adapter": "own_pages",
       "url": "https://cactusmontreal.org/tout-sur-cactus/emplois/",
       "job_path": "^/offre-demploi/[^/]+/?$",
+      "text_selector": ".wpb_row.vc_inner",
       "official_domain": "cactusmontreal.org",
       "found_on": "https://cactusmontreal.org/tout-sur-cactus/emplois/",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Montréal, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+    },
+    {
+      "id": "laruedesfemmes",
+      "company": "La rue des Femmes",
+      "adapter": "own_pages",
+      "url": "https://laruedesfemmes.org/nos-emplois/",
+      "job_path": "^/offre-emploi/(?!.*conseil-dadministration)[a-z0-9-]+/?$",
+      "title_selector": "title",
+      "title_suffix": "\\s*[|–-]\\s*La rue des femmes",
+      "official_domain": "laruedesfemmes.org",
+      "found_on": "https://laruedesfemmes.org/nos-emplois/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Montréal, QC",
+      "refresh_hours": 168,
+      "text_selector": ".wysiwyg",
+      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
     },
     {
       "id": "hullservices",
@@ -27419,12 +27567,14 @@
       "adapter": "own_pages",
       "url": "https://hullservices.ca/join-our-team/employment-opportunities/",
       "job_path": "^/current-opening/[a-z0-9-]+/?$",
+      "text_selector": ".entry",
       "official_domain": "hullservices.ca",
       "found_on": "https://hullservices.ca/join-our-team/employment-opportunities/",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
     },
     {
       "id": "ywcaquebec",
@@ -27432,12 +27582,16 @@
       "adapter": "own_pages",
       "url": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/",
       "job_path": "^/emploi-ou-benevolat/[a-z0-9-]+/?$",
+      "text_selector": ".elementor-location-single",
+      "skip_titles": "bénévol",
+      "day_first": true,
       "official_domain": "ywcaquebec.qc.ca",
       "found_on": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Québec, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
     },
     {
       "id": "bgcbc",
@@ -27445,9 +27599,10 @@
       "adapter": "own_pages",
       "url": "https://bgcbc.ca/work/",
       "job_path": "^/jobs/[a-z0-9-]+/?$",
+      "text_selector": ".elementor-location-single",
       "official_domain": "bgcbc.ca",
       "found_on": "https://bgcbc.ca/work/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
@@ -27458,9 +27613,10 @@
       "adapter": "own_pages",
       "url": "https://www.ongwanada.com/about-ongwanada/careers/",
       "job_path": "^/about-ongwanada/careers/[a-z0-9-]+/?$",
+      "text_selector": ".et_pb_text_inner",
       "official_domain": "ongwanada.com",
       "found_on": "https://www.ongwanada.com/about-ongwanada/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Kingston, ON",
       "refresh_hours": 168
@@ -27471,13 +27627,15 @@
       "adapter": "own_pages",
       "url": "https://posabilities.ca/about/careers/",
       "job_path": "^/job_posting/[a-z0-9-]+/?$",
+      "pdf_on_page": true,
       "skip_titles": "home share|shared living",
       "official_domain": "posabilities.ca",
       "found_on": "https://posabilities.ca/about/careers/",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Burnaby, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its site shows a robot check (\"One moment, please...\") to some of GitHub's machines and the page to others. A robot check is a no, so it stays off unless the owner decides otherwise."
     },
     {
       "id": "reginafoodbank",
@@ -27494,15 +27652,55 @@
       "note": "2026-12-23: its one posting closed on 2026-12-04; look again."
     },
     {
+      "id": "habitatnb",
+      "company": "Habitat for Humanity New Brunswick",
+      "adapter": "pdf_list",
+      "url": "https://www.habitatnb.ca/careers",
+      "title_selector": "h6",
+      "official_domain": "habitatnb.ca",
+      "found_on": "https://www.habitatnb.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Fredericton, NB",
+      "refresh_hours": 168,
+      "note": "2026-12-23: its postings lie on irp.cdn-website.com, whose robots.txt cannot be read (403): a refusal is a no."
+    },
+    {
+      "id": "ymcamoncton",
+      "company": "YMCA of Greater Moncton",
+      "adapter": "pdf_list",
+      "url": "https://moncton.ymca.ca/careers/",
+      "skip_links": "application-form",
+      "official_domain": "moncton.ymca.ca",
+      "found_on": "https://moncton.ymca.ca/careers/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "Moncton, NB",
+      "refresh_hours": 168
+    },
+    {
       "id": "pchs",
       "company": "Punjabi Community Health Services",
       "adapter": "pdf_list",
       "url": "https://www.pchs4u.com/careers.php",
       "official_domain": "pchs4u.com",
       "found_on": "https://www.pchs4u.com/careers.php",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Brampton, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nsnh",
+      "company": "North Shore Neighbourhood House",
+      "adapter": "pdf_list",
+      "url": "https://www.nsnh.bc.ca/about-us/",
+      "doc_path": "/Job-Posting",
+      "official_domain": "nsnh.bc.ca",
+      "found_on": "https://www.nsnh.bc.ca/about-us/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "North Vancouver, BC",
       "refresh_hours": 168
     },
     {
@@ -27513,7 +27711,7 @@
       "list_selector": "main .c01-text",
       "official_domain": "soulpepper.ca",
       "found_on": "https://soulpepper.ca/work-with-us/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168
@@ -27528,7 +27726,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: both of its postings are pictures of text (scans), which the reader does not guess at."
     },
     {
       "id": "bgcwinnipeg",
@@ -27541,7 +27740,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
     },
     {
       "id": "cornerstonewomen",
@@ -27556,7 +27756,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
     },
     {
       "id": "burnsidegorge",
@@ -27569,6 +27770,20 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
+      "refresh_hours": 168,
+      "note": "2026-12-23: its pages came back blank in one trial and whole in another, as on sites that show a robot check to some of GitHub's machines. Off until that is clear, or the owner decides."
+    },
+    {
+      "id": "thekettle",
+      "company": "The Kettle Society",
+      "adapter": "own_pages",
+      "url": "https://www.thekettle.ca/join-our-team",
+      "job_path": "^/20\\d\\dex\\d+[a-z0-9-]*/?$",
+      "official_domain": "thekettle.ca",
+      "found_on": "https://www.thekettle.ca/join-our-team",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
       "refresh_hours": 168
     },
     {
@@ -27579,7 +27794,7 @@
       "list_selector": ".join-team-job-postings",
       "official_domain": "fredvictor.org",
       "found_on": "https://www.fredvictor.org/about-us/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168

@@ -27,7 +27,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
  * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
- * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place).
+ * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
    A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
@@ -84,6 +84,13 @@ class ParseError(Exception):
 
 def _text(el) -> str:
     return " ".join(INVISIBLE.sub("", el.get_text(" ")).split()) if el else ""
+
+
+def says(soup) -> str:
+    """What a page without any text does say, for the run's message: "One moment, please..." is a robot check, and that is a no."""
+    title, sent = _text(soup.title) if soup.title else "", soup.select_one('meta[http-equiv="refresh" i][content]')
+    return (f'its title: "{title[:80]}", its text: "{_text(soup.body or soup)[:120]}"'
+            + (f', it sends visitors on to "{sent["content"][:80]}"' if sent else ""))
 
 
 def _said(text, *names):
@@ -193,7 +200,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         if said and not (VAGUE_PDF if pdf else VAGUE).fullmatch(said) and len(said) > len(row["title"]):
             row["title"] = said
     if not rows and len(_text(soup)) < 200:
-        raise ParseError("the careers page has no text: the site may have changed")
+        raise ParseError(f'the careers page has no text ({says(soup)}): a robot check, or the site changed')
     for r in rows.values():                      # a link that says only "Learn more": the address names the job
         if r["url"] not in headings:
             r["title"] = r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize()
@@ -241,7 +248,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
     named = named[0].strip() if named else None
     found, _ = extract_fields(text)
     if source.get("day_first") and not found.get("closing_date") and (
-            m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline") or "")):
+            m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline", "Date limite pour postuler",
+                                                              "Date limite de candidature") or "")):
         try:
             found.update(closing_date=date(int(m[3]), int(m[2]), int(m[1])).isoformat(), closing_date_text=m[0])
         except ValueError:                                # not a day of the calendar: say nothing

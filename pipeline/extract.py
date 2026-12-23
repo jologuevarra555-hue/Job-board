@@ -101,6 +101,9 @@ CLOSE_LABELS = ("COMP END DATE", "CLOSING DATE")
 CLOSE_WORDS = re.compile(r"(closing\s+date|posting\s+closes?|closes?(?:\s+on)?|deadline|no\s+later\s+than|"
                          r"received\s+by|submit[^\n]{0,100}?\bby\b)", re.I)
 OPEN_RE = re.compile(r"(open\s+until\s+filled|until\s+filled|continuous(?:ly)?\s+(?:posting|recruitment))", re.I)
+# right after "Closing date:", so that a later date (the first interviews, the end of a contract) is not taken for the deadline
+FILLED = re.compile(r"[\s:*\-–—.|]*((?:(?:remains?\s+)?open\s+)?until\s+(?:(?:the\s+)?(?:position|role|vacancy|posting)\s+(?:is|has\s+been)\s+)?"
+                    r"(?:filled|a\s+suitable\s+candidate(?:\s+is\s+found)?))", re.I)
 
 
 def extract_closing(text: str, labels: dict):
@@ -108,6 +111,8 @@ def extract_closing(text: str, labels: dict):
     for key in CLOSE_LABELS:
         v = labels.get(key)
         if v:
+            if filled := FILLED.match(v):
+                return None, _collapse(filled.group(1)).capitalize(), "label"
             iso, raw = find_date(v)
             if iso:
                 return iso, raw, "label"
@@ -116,7 +121,10 @@ def extract_closing(text: str, labels: dict):
             return None, raw or v[:60], "label"
     year_less = None
     for m in CLOSE_WORDS.finditer(text):
-        iso, raw = find_date(text[m.end(): m.end() + 140])
+        after = text[m.end(): m.end() + 140]
+        if filled := FILLED.match(after):
+            return None, _collapse(filled.group(1)).capitalize(), "prose"
+        iso, raw = find_date(after)
         if iso:
             return iso, raw, "prose"
         year_less = year_less or raw

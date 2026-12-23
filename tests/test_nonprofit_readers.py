@@ -127,6 +127,8 @@ class OwnPages(unittest.TestCase):
         page = "<main><h1>Aide</h1><p>" + "The aide supports people at home and in town. " * 6 + "</p><h4>Closing Date</h4><h4>{} 4:30 pm</h4></main>"
         said = lambda day, **more: own_pages.parse_job_page(page.format(day), self.HOME, dict(self.SRC, **more))["closing_date"]
         self.assertEqual([said("29/12/2026"), said("05/01/2027", day_first=True), said("31/02/2027", day_first=True)], [None, "2027-01-05", None])
+        french = f"<h1>Intervenante</h1><main><p>Date limite pour postuler : 31/01/2027</p><p>{'Un travail. ' * 40}</p></main>"
+        self.assertEqual(own_pages.parse_job_page(french, "https://a.example/emploi/x/", {"company": "A", "day_first": True})["closing_date"], "2027-01-31")
 
     def test_pay_beside_drawn_dots(self):
         dot = '<span class="ATS-bullet-point"></span>'
@@ -454,6 +456,12 @@ class PdfList(unittest.TestCase):
             with self.assertRaises(pdf_list.ParseError):
                 pdf_list.document_text(body)
 
+    def test_a_card_that_is_one_big_link(self):
+        page = ('<main><div><p class="t">Director</p></div><a class="card" href="/2026-manager-job-posting/"><p class="t">Senior Manager</p>'
+                '<p>Hybrid / Remote</p><p>Creemore, Ontario</p></a></main>')
+        rows = pdf_list.parse_listing(page, self.URL, dict(self.SRC, doc_path="job-posting", job_selector="a.card", title_selector=".t"))
+        self.assertEqual([(r["title"], r["url"]) for r in rows], [("Senior Manager", "https://fry.example/2026-manager-job-posting/")])
+
     def test_no_documents_is_an_empty_list_only_when_the_page_says_so(self):
         page = {self.URL: "<main><p>There are no openings right now.</p></main>"}
         self.assertEqual(self.go(self.SRC, page)[0].status, "parse_failed")
@@ -464,6 +472,30 @@ class PdfList(unittest.TestCase):
         page = {self.URL: '<main><a href="/a.pdf">Cook</a></main>'}
         _, jobs = self.go(self.SRC, page, robots=lambda u: not u.endswith(".pdf"))
         self.assertIn("robots.txt", jobs["Cook"]["retrieval_error"])
+
+
+class PagesWithoutText(unittest.TestCase):
+    """A robot check in place of the careers page: the run says what the page says, and no saved job is touched."""
+    CHECK = ("<html><head><title>One moment, please...</title></head><body><h1>Please wait while your request is being verified..."
+             "</h1></body></html>")
+
+    def run_reader(self, reader, **source):
+        src = {"id": "test", "company": "Test Society", "url": "https://x.org/careers/", **source}
+        page = Fetched(src["url"], src["url"], 200, "text/html", self.CHECK.encode(), "sha", "2026-12-23T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            return reader.fetch_source(src, Path(tmp), fetch_fn=lambda *a, **k: page, robots_fn=lambda *a, **k: True, sleep=lambda s: None)
+
+    def test_the_message_names_what_the_page_says(self):
+        for reader, source in ((own_pages, {"job_path": "^/jobs/"}), (pdf_list, {})):
+            r = self.run_reader(reader, **source)
+            self.assertEqual(r.status, "parse_failed", reader.__name__)
+            self.assertIn("One moment, please...", r.message)
+            self.assertIn("robot check", r.message)
+            self.assertNotIn("layout", r.message)
+
+    def test_a_page_that_only_sends_visitors_on(self):
+        page = BeautifulSoup('<meta http-equiv="refresh" content="0;/check?r=%2Fcareers"><p></p>', "html.parser")
+        self.assertIn('sends visitors on to "0;/check?r=%2Fcareers"', own_pages.says(page))
 
 
 class ListedTitles(unittest.TestCase):

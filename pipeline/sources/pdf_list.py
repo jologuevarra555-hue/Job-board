@@ -9,7 +9,8 @@ reader for all of them; what differs is said in sources.json:
  * "skip_links": a pattern for documents that are not jobs, found in their address or link text ("annual report").
  * "title_selector" (CSS, default: any heading): where the title stands when the link says only "Click here": the nearest
    such element above the link. When the link names the job, the link's own words are the title.
- * "job_selector" (CSS): for a page of cards, where the title may stand below the link: each card is read by itself.
+ * "job_selector" (CSS): for a page of cards, where the title may stand below the link: each card is read by itself. A card
+   can also be one big link with the title, town and hours in it (Water First).
  * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
    (a pattern) that the start of the document names (YMCA of Central East Ontario).
  * "pages", "skip_titles", "empty_text": as in one_page.py and listed_jobs.py.
@@ -34,7 +35,7 @@ from ..locations import REGIONAL, resolve
 from ..urls import absolute, page_base, same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .own_pages import _place, _said, _text
+from .own_pages import _place, _said, _text, says
 from .vpd_civilian import ExtractError, pdf_to_text
 
 DOCUMENT = r"\.(?:pdf|docx?)$"
@@ -158,7 +159,7 @@ def parse_listing(html: str, url: str, source) -> list:
     if source.get("job_selector"):
         for card in soup.select(source["job_selector"]):
             title = next((t for t in map(_text, card.select(heads)) if t and not VAGUE.fullmatch(t)), "")
-            for el in card.find_all("a", href=True):
+            for el in [card] if card.name == "a" and card.get("href") else card.find_all("a", href=True):
                 link = absolute(base, el["href"].strip()).partition("#")[0]
                 if link.startswith("https://") and is_document(link) and not skip.search(unquote(link)):
                     link = quote(link, safe="%/:?&=~+,;@!$'()*")
@@ -229,7 +230,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             found = parse_listing(page, got.final_url or url, source)
             rows.update({r["url"]: r for r in found if r["url"] not in rows})
             if not found and not (source.get("empty_text") and re.search(source["empty_text"], page, re.I)):
-                unread.append(f"no job document was found on {url}: the site layout may have changed")
+                soup = BeautifulSoup(page, "html.parser")
+                unread.append(f"no job document was found on {url}: the site layout may have changed" if len(_text(soup)) >= 200 else
+                              f"the careers page {url} has no text ({says(soup)}): a robot check, or the site changed")
     except FetchError as e:
         kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")

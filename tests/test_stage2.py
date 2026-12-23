@@ -70,6 +70,16 @@ class Fields(unittest.TestCase):
         for k in ("source_job_id", "salary_text", "closing_date", "closing_date_text", "employment_status"):
             self.assertIsNone(f[k], k)
 
+    def test_a_date_after_until_filled_is_not_the_deadline(self):
+        for text, said in (("Closing Date: Until Filled\nVacancy Date: Immediately - August 18, 2027", "Until filled"),
+                           ("Deadline: Open until filled. Interviews start on November 23, 2026.", "Open until filled"),
+                           ("Closing date: Open until a suitable candidate is found\nPosition end date: August 31, 2027",
+                            "Open until a suitable candidate is found")):
+            f, _ = extract_fields(text)
+            self.assertEqual((f["closing_date"], f["closing_date_text"]), (None, said))
+        f, _ = extract_fields("Closing Date: January 5, 2027\nOpen until filled")
+        self.assertEqual(f["closing_date"], "2027-01-05")
+
     def test_closing_date_variants(self):
         sub = "Applicants should submit a resume via email to hr@example.ca by 4:30 p.m. on "
         self.assertEqual(extract_fields(sub + "Friday, October 31, 2026.")[0]["closing_date"], "2026-10-31")
