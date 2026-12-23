@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:34:51+00:00",
+  "generated_at": "2026-12-23T21:42:01+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 71842,
-    "matches": 41808,
-    "excluded": 30034
+    "normalized": 71841,
+    "matches": 41806,
+    "excluded": 30035
   },
   "matches": [
     {
@@ -86437,6 +86437,29 @@
       "flags": []
     },
     {
+      "job_key": "https://jobs.dayforcehcm.com/en-US/wetaskiwin/CANDIDATEPORTAL/jobs/1428",
+      "source_id": "wetaskiwin",
+      "title": "Engineering Project Manager- Full Time Permanent",
+      "company": "City of Wetaskiwin",
+      "location": "Wetaskiwin, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "$92,577.17 - $113,858.24 (Salary)",
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jobs.dayforcehcm.com/en-US/wetaskiwin/CANDIDATEPORTAL/jobs/1428",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:36:08+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.dayforcehcm.com/en-US/wolfmidstream/CANDIDATEPORTAL/jobs/1546",
       "source_id": "wolfmidstream",
       "title": "Internship - Operations Engineering - Carbon",
@@ -160230,29 +160253,6 @@
       "match_scope": "sections",
       "flags": [
         "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.lever.co/larian/a1dbd149-9ea5-4356-9e7d-6db5e0623518",
-      "source_id": "larian",
-      "title": "IT Infrastructure Support Lead",
-      "company": "Larian Studios",
-      "location": "Guildford",
-      "employment_status": "Full -time",
-      "listing_section": "Operations",
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.lever.co/larian/a1dbd149-9ea5-4356-9e7d-6db5e0623518",
-      "application_email": null,
-      "first_seen": "2026-12-23T21:09:36+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
         "closing_date_unknown"
       ]
     },
@@ -283359,54 +283359,6 @@
       "closing_status": "unknown",
       "closing_note": null,
       "posting_url": "https://jobs.dayforcehcm.com/en-US/rmsijtac/CANDIDATEPORTAL/jobs/2985",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:31:28+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/rmsijtac/CANDIDATEPORTAL/jobs/2980",
-      "source_id": "marmotbasin",
-      "title": "Volunteer Opportunity – Parking Ambassador Req# 367",
-      "company": "Marmot Basin",
-      "location": "Jasper, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.dayforcehcm.com/en-US/rmsijtac/CANDIDATEPORTAL/jobs/2980",
-      "application_email": null,
-      "first_seen": "2026-12-23T02:31:28+00:00",
-      "matched_terms": [
-        "policy"
-      ],
-      "match_scope": "sections",
-      "flags": [
-        "employment_type_unknown",
-        "closing_date_unknown"
-      ]
-    },
-    {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/rmsijtac/CANDIDATEPORTAL/jobs/2955",
-      "source_id": "marmotbasin",
-      "title": "Volunteer Opportunity - Snow Host Req# 366",
-      "company": "Marmot Basin",
-      "location": "Jasper, AB",
-      "employment_status": null,
-      "listing_section": null,
-      "salary_text": null,
-      "closing_date": null,
-      "closing_status": "unknown",
-      "closing_note": null,
-      "posting_url": "https://jobs.dayforcehcm.com/en-US/rmsijtac/CANDIDATEPORTAL/jobs/2955",
       "application_email": null,
       "first_seen": "2026-12-23T02:31:28+00:00",
       "matched_terms": [
@@ -1181780,14 +1181732,6 @@
       "closing_status": "open_until_date"
     },
     {
-      "job_key": "https://jobs.dayforcehcm.com/en-US/affinity/CANDIDATEPORTAL/jobs/7390",
-      "title": "Board Member",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://agecare.wd10.myworkdayjobs.com/AgeCare_Careers_External/job/Calgary-Alberta-Canada/Therapy-Aide---AgeCare-McKenzie-Towne_R26_08511-1",
       "title": "Therapy Aide - AgeCare McKenzie Towne",
       "reasons": [
@@ -1182732,30 +1182676,6 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.lever.co/larian/d6ce1adb-a538-4587-b548-6f0c4ef2d333",
-      "title": "Copy Editor",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.lever.co/larian/0f2e13b0-9ed0-42ba-a8ff-b535234e871d",
-      "title": "DevOps Build Engineer",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.lever.co/larian/ced85bfe-950b-44bb-8b08-e0c678669d53",
-      "title": "Engine Programmer",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.lever.co/larian/a6fcb51e-72d8-46f1-973f-96f976d62ac2",
       "title": "Engine Programmer | Programmeur moteur",
       "reasons": [
@@ -1182766,14 +1182686,6 @@
     {
       "job_key": "https://jobs.lever.co/larian/ab6d6003-d5cd-454f-97ee-05e8ef34922d",
       "title": "Game Engine QA | Contrôle qualité — Moteur de jeu",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.lever.co/larian/6b6eb172-a4cb-431f-8af9-23236f8e51c9",
-      "title": "Gameplay programmer",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1182796,24 +1182708,8 @@
       "closing_status": "unknown"
     },
     {
-      "job_key": "https://jobs.lever.co/larian/fb34c40e-c03c-459d-af2c-02c45581b737",
-      "title": "Lead Sound Designer",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
       "job_key": "https://jobs.lever.co/larian/9952f23f-69f6-4461-87a8-186f9c8c4250",
       "title": "Lead Tools Programmer | Responsable Programmeur outils",
-      "reasons": [
-        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
-      ],
-      "closing_status": "unknown"
-    },
-    {
-      "job_key": "https://jobs.lever.co/larian/2379cc51-2eb7-4e8c-9dcc-052cb7a8c868",
-      "title": "Level Designer",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -1230722,6 +1230618,70 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/2027-02-temporary-full-time-financial-controller/",
+      "title": "2027-02 Financial Controller – Temporary Full Time",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/2027-01-regular-full-time-executive-assistant/",
+      "title": "2027-01 Executive Assistant – Regular Full Time",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/activity-worker-open-until-filled/",
+      "title": "Activity Worker Open Until Filled",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/registered-nurse-open-until-filled/",
+      "title": "Registered Nurse Open Until Filled",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/auxiliary-cook/",
+      "title": "Auxiliary Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/licensed-practical-nurse-open-until-filled-2/",
+      "title": "Licensed Practical Nurse Open Until Filled",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.broadmeadcare.com/job/2023-133134146-food-service-worker-regular-part-time/",
+      "title": "Food Service Worker Open until filled",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.genomebc.ca/wp-content/uploads/2026/09/Genome-BC-Communications-Manager_Nov-19-2026_FINAL.pdf",
+      "title": "Communications Manager, Content and Events",
+      "reasons": [
+        "closed: closing date 2026-12-20 has passed"
+      ],
+      "closing_status": "expired"
     },
     {
       "job_key": "https://hullservices.ca/current-opening/yrp-relief-child-and-youth-care-counsellors1216/",
