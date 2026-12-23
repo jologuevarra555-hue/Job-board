@@ -13,8 +13,8 @@ The owner sorts every employer into one of three categories. Use these names whe
 | 3 | **Non-profit and charitable organizations** | charities, community agencies, foundations, such as Bissell Centre |
 
 - **Who does what:** chat 3 (new on 2026-12-22) looks for category 3 and keeps its list and state in `docs/NONPROFITS.md`.
-  Chats 1 and 2 keep their own lists below, which are categories 1 and 2. If you meet a non-profit that is not on your list,
-  leave it to chat 3; chat 3 leaves government and businesses to chats 1 and 2.
+  Chat 1 keeps its own list below. **Chat 2 is closed (2026-12-23):** what it left is in the next section, by category. If you meet
+  an employer of another category, leave it to that category's chat.
 - **Non-profits (chat 3's work):** a new chat begins with "Start here" at the top of `docs/NONPROFITS.md`.
 - **Private organizations (chat 4's work):** a new chat begins with "Start here" at the top of `docs/PRIVATE.md`.
 - **All three categories:** Canadian jobs only, from the employer's own official job site.
@@ -22,6 +22,41 @@ The owner sorts every employer into one of three categories. Use these names whe
   Chat 3 treats the same way, not asked yet: police, school boards, public colleges and health authorities as public; credit
   unions and co-ops as private.
 - The categories are a plan for the chats. They are not in `sources.json` and the board has no filter for them (not asked for yet).
+
+## What chat 2 left, by category (2026-12-23, the owner closed chat 2)
+**Private chat**
+1. **Loblaw** (`loblaw`, reader `schema_jobs`; details under "Chat 2: state" below). It fills in by itself, 400 job pages a collection: 1,600
+   saved on 2026-12-23 at 09:38 UTC (1,571 open), 1,082 pages to go, so about three more collections. Then check that the count is near the
+   site's own and that nearly all have pay and a store name. Shoppers Drug Mart is not on Loblaw's site and is on nobody's list yet.
+2. **The backup reader goes against the owner's rule. WAITS FOR THE OWNER'S YES: asked on 2026-12-22 and 23, not answered yet.**
+   - *What it does:* `pipeline/scrapling_fetch.py` (called by `fetch.py`, `sources/workday.py`, `cfseu_wordpress.py`, `gc_jobs.py` and
+     `grandeprairie_listing.py`) asks again after a refusal (401, 403, 429 ...) posing as Chrome (`impersonate="chrome"`), then in a browser set
+     to solve robot checks (`solve_cloudflare=True`). robots.txt is checked first. The owner told chat 2: "Don't bypass robot checks,
+     "forbidden" pages or robots.txt."
+   - *How much depends on it:* only Workday pages that had answered 429 ("too many requests") were read through it: 352, 245 and 55 pages in runs
+     51147475872, 51161563226 and 51292842077. In the last one Workday still refused 70 employers (most of them private) after the backup's
+     15 minutes were used up. Their saved jobs were kept, and the hourly Workday catch-up goes on with them.
+   - *What chat 2 recommends:* no second try after 401, 403 or 429, no posing as Chrome, no solving of robot checks; when Workday says 429, wait
+     longer or leave the page for the next run. A browser only to show a page that needs scripts can stay.
+   - *What it costs:* some Workday jobs appear later. Public employers it can touch: CFSEU (2 jobs) and City of Grande Prairie, when their sites
+     show a robot check. Tell the Public chat before changing it.
+   - Until the owner answers: do not change it, and do not start extra collections by hand. `README.md` describes the backup too.
+
+**Public chat**
+1. **The readers `abmunis`, `municipal_network` and `university_affairs`** and the towns and universities that use them are yours now. These are
+   shared boards that the owner has not ruled out; do not add another board without asking.
+2. **Leave as they are, unless the site changes:** Maple Ridge's own pages (a "noindex" tag; its jobs come from the municipal board), York Region,
+   Newmarket and Whitehorse (their list is forbidden by robots.txt), Toronto Police (403), Laval's open data (an old archive).
+3. **CFSEU and City of Grande Prairie** may lose jobs or details if the owner switches the backup reader off (Private chat, point 2).
+
+**Nonprofit chat**
+1. **Special Olympics Canada** (`specialolympics`) now answers "forbidden" (403), last on 2026-12-23. Do not go around it: look for another official
+   page of theirs, or switch it off. Its 2 saved jobs may be out of date.
+2. **CAA-Québec** (`caaquebec`, Workday) was refused with 429 on 2026-12-23; the hourly catch-up tries again by itself.
+
+**The owner:** ten old copies of chat 2 on the dashboard (Code review) are all in `main` and can be rejected: `chat/1221-214946-8997-12641` and
+`chat/1222-` `043633-3341-8793`, `050734-771-19148`, `122906-27751-4767`, `123841-28407-6334`, `124128-31944-19617`, `124447-22283-17711`,
+`134041-21091-28697`, `141324-29279-7384`, `184848-1668-19146`.
 
 ## Where jobs may come from (owner's rule, 2026-12-22; every chat)
 The owner wants the board to feel legitimate: real, well-known employers, and nothing that looks like a scam.
@@ -42,10 +77,9 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 
 ## Start here, new chat (2026-12-22)
 - **Read "Where jobs may come from" just above first.** It says which sites may be used at all.
-- **Three chats share the work** (chat 3: non-profits, see `docs/NONPROFITS.md`). Chat 1 took the "New reader for one hiring system" list (see "Next sites"); chat 2 took
-  "Careers page found, hiring system not recognised" and "Not found from the home page". A chat that takes over one of
-  them keeps to that list and leaves the other's open trials alone (ask the owner which one you are).
-- **Chat 2's state, running tests and next steps** are in their own section just below ("Chat 2: state on 2026-12-22").
+- **One chat per category:** Private (`docs/PRIVATE.md`), Public (`docs/PUBLIC.md`), Nonprofit (`docs/NONPROFITS.md`). Chat 1 took the "New reader for
+  one hiring system" list (see "Next sites"). Chat 2 is closed: "What chat 2 left, by category" above says who has what now, and
+  "Chat 2: state on 2026-12-22" below keeps the details.
 - **The board:** 1078 employers switched on (61 more prepared, still off), about 37,600 jobs (2026-12-22, 21:00 UTC). Every employer in sources.json has saved jobs except
   the Legislative Assembly of Alberta and AGLC (0 jobs: maybe no openings; not checked yet).
 - **Chat 1's area, done 2026-12-21:** PeopleSoft (Winnipeg, Surrey, Metro Vancouver, CBE, EPSB business staff, Western,
@@ -190,8 +224,6 @@ dates are real, so a page is read once and again only when it changed; `max_page
 collections. The job data has no pay and no store name: `salary_pattern` and `department_selector` take them from the page.
 Filling in at 400 a collection: 800 saved on 2026-12-22 at 20:59 UTC, all but 4 with text, 735 with pay. The few in the United States are left
 out by `pipeline/abroad.py`. Still only a province, on purpose: "St-Jean, QC" and "St-Augustin, QC" (more than one town), and typing mistakes.
-
-**Held branch:** `chat/1221-214946-8997-12641` is chat 2's own old copy, already in Build 78: the owner can reject it on the dashboard.
 
 ## Moved to a public repository (2026-12-15)
 - This repository, `job-board`, is a fresh public copy of the private `Job-finder` (made public for unlimited free
@@ -396,6 +428,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
    3 hours. Do not build it unless they ask again.
 4. **Job Bank:** decided 2026-12-22: no. An earlier yes the same day was taken back; see "Where jobs may come from" at the top.
 5. The owner said they want to think about a better overall plan before more is built.
+6. **The backup reader that gets around refusals** (Scrapling): switch that part off? See "What chat 2 left, by category", Private chat, point 2.
 
 ## Housekeeping
 - Three old branches are duplicates of work already in Version 13 and could not be deleted from the chat:
