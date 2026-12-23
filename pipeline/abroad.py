@@ -40,6 +40,13 @@ STATE_CODES = set("AL AK AZ AR CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA M
                   "RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
 COUNTRY_CODES = set("US USA GB UK FR DE ES IT CH AT PL CZ HU RO SE NO FI DK IE PT GR TR IN CN HK TW JP KR SG MY TH VN PH AU NZ BR "
                     "AR CL CO MX ZA AE SA IL BE LU EG HR RS UA KE NG QA KW".split())
+# ", CA" is Canada for some employers ("Montreal, CA") and California for others: these towns are only in California
+CALIFORNIA = {key(c) for c in """San_Diego San_Francisco South_San_Francisco San_Jose Los_Angeles Fremont Cypress Irvine Palo_Alto Mountain_View Sunnyvale Santa_Clara
+Santa_Monica Santa_Barbara Santa_Ana Sacramento Oakland Berkeley Long_Beach Anaheim Fresno Bakersfield Riverside Carlsbad Pleasanton Redwood_City San_Mateo
+Menlo_Park Cupertino Burbank Glendale Pasadena Torrance El_Segundo Culver_City Costa_Mesa Newport_Beach Huntington_Beach Hayward Milpitas Livermore Temecula
+Stockton Modesto Folsom Roseville Rancho_Cordova Thousand_Oaks Oxnard Camarillo Brea Fullerton Tustin Chula_Vista Emeryville Walnut_Creek San_Ramon
+Foster_City Petaluma Napa""".split()} - {key(c) for c in CITIES}
+ISO_REGION = re.compile(r"([A-Z]{2})-[A-Z0-9]{1,3}")          # "BENGALURU, IN-KA", "Cologne, DE-NW" (Dayforce)
 BIG = {key(c) for c in ("Toronto", "Montréal", "Ottawa", "Calgary", "Edmonton", "Winnipeg", "Mississauga", "Québec")}
 OPEN_ENDED = re.compile(r"\+\s*\d+\s*more|\b(?:\d+|multiple|various|several)\s+(?:possible\s+)?(?:locations?|lieux|sites?)\b", re.I)
 POSTAL = re.compile(r"\b[ABCEGHJ-NPRSTVXY]\d[A-Z] ?\d[A-Z]\d\b")
@@ -62,7 +69,9 @@ def _one(place: str) -> "bool | None":
         return True
     if len(parts) > 1 and (key(parts[0]) in FIRST or parts[0] in CODES3 or last in CODES3):
         return True
-    if len(parts) > 1 and (last in STATE_CODES or last in COUNTRY_CODES):
+    if len(parts) > 1 and (last in STATE_CODES or last in COUNTRY_CODES or last == "CA" and key(parts[-2]) in CALIFORNIA):
+        return True
+    if len(parts) > 1 and (region := ISO_REGION.fullmatch(last)) and region[1] in COUNTRY_CODES:
         return True
     return False if key(last) in CITIES else None
 
