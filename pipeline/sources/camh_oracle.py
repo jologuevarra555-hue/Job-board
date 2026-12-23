@@ -113,6 +113,9 @@ def parse_detail(body: bytes) -> dict:
         "category": _s(d.get("Category")),
         "employment_status": status,
         "location": _place(d.get("PrimaryLocation")),
+        "work_town": "; ".join(dict.fromkeys(", ".join(filter(None, (_s(w.get("TownOrCity")), _s(w.get("Region2")))))
+                                             for w in d.get("workLocation") or [] if isinstance(w, dict) and w.get("Country") == "CA"
+                                             and _s(w.get("TownOrCity")))) or None,
         "posted_date": (_s(d.get("ExternalPostedStartDate")) or "")[:10] or None,
         "closing_date": end,
         "closing_date_text": f"Posting ends {end}" if end else None,
@@ -161,7 +164,10 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     def read(row):
         job = parse_detail(get(detail_url(host, site, row["job_id"])).body)
         if row.get("location_is_from_list"):
-            job["location"] = row["location"]      # the job's own page names its main place first, which may be abroad
+            job["location"] = (job.pop("work_town", None) if row["location"] == "Canada" else None) or row["location"]
+            # ^ the list, because the job's own page names its main place first, which may be abroad; when the list only says
+            #   "Canada" (Nokia), the town of the Canadian office the job page names
+        job.pop("work_town", None)
         return job
 
     return listed_jobs.save(source, out_root, rows, read=read, listing_sha=sha, complete=complete, limit=limit)

@@ -128,6 +128,42 @@ class Rosewood(unittest.TestCase):
         self.assertEqual(avature.parse_job(field.format("Province/City", "Vancouver, B.C.") + field.format("Department", "Kitchen"), "43")["location"], "Vancouver, B.C.")
 
 
+class StHubert(unittest.TestCase):
+    """The start page of its careers site holds every job as page data (2026-12-23)."""
+    @staticmethod
+    def page(*jobs):
+        import html
+        data = {"jobs": [1, [[0, {"path": [0, f"/fr/carrieres/{t.lower()}-{n}-fr"], "context": [0, {
+            "title": [0, t], "businessProcessId": [0, str(n)], "city": [0, "Kirkland"], "province": [0, "QC"], "horaire": [0, "Temps plein"],
+            "category": [0, "n/a"], "postingDate": [0, "Mon, 30 Mar 2026 17:00:11 UTC"], "description": [0, "<p>Servir &amp; sourire</p>"]}]}] for t, n in jobs]]}
+        return f'<astro-island props="{{}}"></astro-island><astro-island props="{html.escape(json.dumps(data))}"></astro-island>'
+
+    def test_jobs_of_both_languages_once(self):
+        from pipeline.sources import st_hubert
+        src = {"id": "x", "company": "X", "adapter": "st_hubert", "url": "https://fr.example.com/fr/", "english_url": "https://en.example.com/en/"}
+        pages = {src["url"]: self.page(("Plongeur", 1), ("Livreur", 2), ("Livreur", 2)), src["english_url"]: self.page(("Dishwasher", 1))}
+
+        def fetch(url, **kw):
+            return SimpleNamespace(body=pages[url].encode(), final_url=url, sha256="0", fetched_at="2026-12-23T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = st_hubert.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            pages[src["url"]] = "<html></html>"
+            self.assertEqual(st_hubert.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None).status, "parse_failed")
+        self.assertEqual([p["title"] for p in r.postings], ["Dishwasher", "Livreur"])
+        self.assertEqual((r.postings[1]["structured"]["location"], r.postings[1]["structured"]["posted_date"], r.postings[1]["structured"].get("category"),
+                          r.postings[1]["document_text"], r.postings[1]["posting_url"]),
+                         ("Kirkland, QC", "2026-03-30", None, "Hours: Temps plein\nServir & sourire", "https://fr.example.com/fr/carrieres/livreur-2-fr"))
+
+
+class OracleTown(unittest.TestCase):
+    """Nokia's list only says "Canada"; its job page names the office."""
+    def test_town_of_the_canadian_office(self):
+        from pipeline.sources import camh_oracle
+        job = {"Title": "Engineer", "PrimaryLocation": "Canada", "ExternalDescriptionStr": "<p>Work</p>",
+               "workLocation": [{"TownOrCity": "Ottawa", "Region2": "Ontario", "Country": "CA"}, {"TownOrCity": "Dallas", "Region2": "TX", "Country": "US"}]}
+        self.assertEqual(camh_oracle.parse_detail(json.dumps({"items": [job]}).encode())["work_town"], "Ottawa, Ontario")
+
+
 class SamplesOfAForm(unittest.TestCase):
     def test_the_form_carries_the_visitors_number_of_the_page_before(self):
         sent = []
