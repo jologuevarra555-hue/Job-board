@@ -9304,7 +9304,7 @@
       "tenant": "broadridge",
       "site": "Careers",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
@@ -9879,7 +9879,7 @@
       "url": "https://weir.wd3.myworkdayjobs.com/Weir_External_Careers",
       "official_domain": "global.weir",
       "found_on": "https://www.global.weir/careers/",
-      "enabled": false,
+      "enabled": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "crawl_delay": 5,
@@ -9893,8 +9893,7 @@
       },
       "applied_facets_note": "Canada only: it lists jobs in several countries.",
       "max_pages_per_run": 15,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's sixth list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "pfaff",
@@ -11241,12 +11240,11 @@
       "url": "https://careers.celestica.com",
       "official_domain": "celestica.com",
       "found_on": "https://careers.celestica.com/",
-      "enabled": false,
+      "enabled": true,
       "location_search": "Canada",
       "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
       "max_pages_per_run": 300,
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "refresh_hours": 168
     },
     {
       "id": "signatureaviation",
@@ -11522,7 +11520,7 @@
       "row_selector": ".open-positions__group__post",
       "row_location": "p",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-23: many of its job pages hold only an application form, no description. Left alone."
     },
     {
       "id": "michaelhill",
@@ -11594,7 +11592,7 @@
       "url": "https://careers.rosewoodhotelgroup.com/en_US/rosewoodhotels/SearchJobs/Vancouver",
       "official_domain": "rosewoodhotels.com",
       "found_on": "https://www.rosewoodhotels.com/en/default",
-      "enabled": false,
+      "enabled": true,
       "canada_only": true,
       "per_page": 10,
       "page_names": [
@@ -11607,7 +11605,6 @@
       ],
       "also_official_note": "rosewoodhotels.com's careers page leads to careers.rosewoodhotelgroup.com, its own hiring site (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada.",
       "countries_note": "The list is the site's own search for Vancouver, its only hotel in Canada; only jobs marked Canada are shown."
     },
     {
@@ -11656,12 +11653,11 @@
         "jobs.legaultgroup.com"
       ],
       "also_official_note": "carrieres.mondou.com, Mondou's careers site, leads to jobs.legaultgroup.com, the hiring site of its owner Groupe Legault (checked 2026-12-23).",
-      "enabled": false,
+      "enabled": true,
       "job_path": "^/offre-de-emploi/emploi-.+_\\d+\\.aspx$",
       "text_selector": "#contenu-ficheoffre",
-      "place_pattern": "^.*\\b[A-Z]\\d[A-Z] ?\\d[A-Z]\\d\\b.*$",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "place_pattern": "^.*\\b[A-Z]\\d[A-Z][ -]?\\d[A-Z]\\d\\b.*$",
+      "refresh_hours": 168
     },
     {
       "id": "algomacentral",
@@ -11673,7 +11669,8 @@
       "enabled": false,
       "job_path": "^/job/[a-z0-9-]+/?$",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada.",
+      "text_selector": ".elementor-location-single"
     },
     {
       "id": "workleap",
@@ -11685,6 +11682,91 @@
       "canada_only": true,
       "official_domain": "workleap.com",
       "found_on": "https://workleap.com/careers",
+      "enabled": true,
+      "refresh_hours": 168
+    },
+    {
+      "id": "eastsidemarios",
+      "company": "East Side Mario's",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/eastsidemarioscareers/jobs",
+      "official_domain": "eastsidemarios.com",
+      "found_on": "https://www.eastsidemarios.com/en/careers.html",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "kelseys",
+      "company": "Kelseys",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/kelseyscareers/jobs",
+      "official_domain": "kelseys.ca",
+      "found_on": "https://www.kelseys.ca/en/careers.html",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "olivegarden",
+      "company": "Olive Garden Canada",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/OliveGardenCanada/jobs",
+      "official_domain": "olivegarden.ca",
+      "found_on": "https://www.olivegarden.ca/en/careers.html",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "biermarkt",
+      "company": "Bier Markt",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/biermarktcareers/jobs",
+      "official_domain": "thebiermarkt.com",
+      "found_on": "https://www.thebiermarkt.com/en/careers.html",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "burgerspriest",
+      "company": "The Burger's Priest",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/theburgerspriestcareers/jobs",
+      "official_domain": "theburgerspriest.com",
+      "found_on": "https://www.theburgerspriest.com/en/careers.html",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "landinggroup",
+      "company": "The Landing Group",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/thelandinggroupcareers/jobs",
+      "official_domain": "thelandinggroup.ca",
+      "found_on": "https://www.thelandinggroup.ca/en/careers.html",
+      "enabled": false,
+      "lane": "dayforce",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+    },
+    {
+      "id": "later",
+      "company": "Later",
+      "adapter": "job_board_api",
+      "url": "https://boards.greenhouse.io/later",
+      "platform": "greenhouse",
+      "board": "later",
+      "canada_only": true,
+      "official_domain": "later.com",
+      "found_on": "https://later.com/careers/open-roles/",
       "enabled": false,
       "refresh_hours": 168,
       "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."

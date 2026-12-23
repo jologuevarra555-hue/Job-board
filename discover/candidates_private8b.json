@@ -1,0 +1,797 @@
+{
+ "note": "Chat 4's eighth list, part b of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Big Rock Brewery",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bigrockbeer.com",
+   "start": [
+    "https://www.bigrockbeer.com/careers"
+   ]
+  },
+  {
+   "name": "Mark Anthony Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "markanthony.com",
+   "start": [
+    "https://www.markanthony.com/careers"
+   ]
+  },
+  {
+   "name": "Corby",
+   "kind": "private",
+   "province": "CA",
+   "domain": "corby.ca",
+   "start": [
+    "https://www.corby.ca/careers"
+   ]
+  },
+  {
+   "name": "Mowi Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mowi.com",
+   "start": [
+    "https://www.mowi.com/careers"
+   ]
+  },
+  {
+   "name": "Cermaq Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cermaq.ca",
+   "start": [
+    "https://www.cermaq.ca/careers"
+   ]
+  },
+  {
+   "name": "Grieg Seafood",
+   "kind": "private",
+   "province": "CA",
+   "domain": "griegseafood.com",
+   "start": [
+    "https://www.griegseafood.com/careers"
+   ]
+  },
+  {
+   "name": "Ocean Choice International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oceanchoice.com",
+   "start": [
+    "https://www.oceanchoice.com/careers"
+   ]
+  },
+  {
+   "name": "Barry Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "barrygroupinc.com",
+   "start": [
+    "https://www.barrygroupinc.com/careers"
+   ]
+  },
+  {
+   "name": "Conagra Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conagra.ca",
+   "start": [
+    "https://www.conagra.ca/careers"
+   ]
+  },
+  {
+   "name": "Kellogg Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kelloggs.ca",
+   "start": [
+    "https://www.kelloggs.ca/careers"
+   ]
+  },
+  {
+   "name": "Flanagan Foodservice",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flanagan.ca",
+   "start": [
+    "https://www.flanagan.ca/careers"
+   ]
+  },
+  {
+   "name": "Hallmark Housekeeping",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hallmarkhousekeeping.com",
+   "start": [
+    "https://www.hallmarkhousekeeping.com/careers"
+   ]
+  },
+  {
+   "name": "Scandinavian Building Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scandinavian.ca",
+   "start": [
+    "https://www.scandinavian.ca/careers"
+   ]
+  },
+  {
+   "name": "KFC Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kfc.ca",
+   "start": [
+    "https://www.kfc.ca/careers"
+   ]
+  },
+  {
+   "name": "Taco Bell Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tacobell.ca",
+   "start": [
+    "https://www.tacobell.ca/careers"
+   ]
+  },
+  {
+   "name": "Pizza Hut Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pizzahut.ca",
+   "start": [
+    "https://www.pizzahut.ca/careers"
+   ]
+  },
+  {
+   "name": "Panago",
+   "kind": "private",
+   "province": "CA",
+   "domain": "panago.com",
+   "start": [
+    "https://www.panago.com/careers"
+   ]
+  },
+  {
+   "name": "Papa John's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "papajohns.ca",
+   "start": [
+    "https://www.papajohns.ca/careers"
+   ]
+  },
+  {
+   "name": "Little Caesars Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "littlecaesars.ca",
+   "start": [
+    "https://www.littlecaesars.ca/careers"
+   ]
+  },
+  {
+   "name": "Quesada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "quesada.ca",
+   "start": [
+    "https://www.quesada.ca/careers"
+   ]
+  },
+  {
+   "name": "Milestones",
+   "kind": "private",
+   "province": "CA",
+   "domain": "milestonesrestaurants.com",
+   "start": [
+    "https://www.milestonesrestaurants.com/careers"
+   ]
+  },
+  {
+   "name": "Jack Astor's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jackastors.com",
+   "start": [
+    "https://www.jackastors.com/careers"
+   ]
+  },
+  {
+   "name": "Cora",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chezcora.com",
+   "start": [
+    "https://www.chezcora.com/careers"
+   ]
+  },
+  {
+   "name": "Shark Club",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sharkclub.com",
+   "start": [
+    "https://www.sharkclub.com/careers"
+   ]
+  },
+  {
+   "name": "The Old Spaghetti Factory",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oldspaghettifactory.ca",
+   "start": [
+    "https://www.oldspaghettifactory.ca/careers"
+   ]
+  },
+  {
+   "name": "Firkin Pubs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "firkinpubs.com",
+   "start": [
+    "https://www.firkinpubs.com/careers"
+   ]
+  },
+  {
+   "name": "Craft Beer Market",
+   "kind": "private",
+   "province": "CA",
+   "domain": "craftbeermarket.ca",
+   "start": [
+    "https://www.craftbeermarket.ca/careers"
+   ]
+  },
+  {
+   "name": "Jugo Juice",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jugojuice.com",
+   "start": [
+    "https://www.jugojuice.com/careers"
+   ]
+  },
+  {
+   "name": "Balzac's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "balzacs.com",
+   "start": [
+    "https://www.balzacs.com/careers"
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bridgehead.ca",
+   "start": [
+    "https://www.bridgehead.ca/careers"
+   ]
+  },
+  {
+   "name": "JJ Bean",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jjbeancoffee.com",
+   "start": [
+    "https://www.jjbeancoffee.com/careers"
+   ]
+  },
+  {
+   "name": "Pilot Coffee",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pilotcoffeeroasters.com",
+   "start": [
+    "https://www.pilotcoffeeroasters.com/careers"
+   ]
+  },
+  {
+   "name": "Cobs Bread",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cobsbread.com",
+   "start": [
+    "https://www.cobsbread.com/careers"
+   ]
+  },
+  {
+   "name": "Wyndham",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wyndhamhotels.com",
+   "start": [
+    "https://www.wyndhamhotels.com/careers"
+   ]
+  },
+  {
+   "name": "Silver Hotel Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "silverhotelgroup.com",
+   "start": [
+    "https://www.silverhotelgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Pacific Reach",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pacreach.com",
+   "start": [
+    "https://www.pacreach.com/careers"
+   ]
+  },
+  {
+   "name": "Fogo Island Inn",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fogoislandinn.ca",
+   "start": [
+    "https://www.fogoislandinn.ca/careers"
+   ]
+  },
+  {
+   "name": "Banff Lodging Co",
+   "kind": "private",
+   "province": "CA",
+   "domain": "banfflodgingco.com",
+   "start": [
+    "https://www.banfflodgingco.com/careers"
+   ]
+  },
+  {
+   "name": "Mount Saint Louis",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mslm.on.ca",
+   "start": [
+    "https://www.mslm.on.ca/careers"
+   ]
+  },
+  {
+   "name": "Sommet Saint-Sauveur",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sommets.com",
+   "start": [
+    "https://www.sommets.com/careers"
+   ]
+  },
+  {
+   "name": "Mont-Sainte-Anne",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mont-sainte-anne.com",
+   "start": [
+    "https://www.mont-sainte-anne.com/careers"
+   ]
+  },
+  {
+   "name": "Le Massif",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lemassif.com",
+   "start": [
+    "https://www.lemassif.com/careers"
+   ]
+  },
+  {
+   "name": "CN Tower",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cntower.ca",
+   "start": [
+    "https://www.cntower.ca/careers"
+   ]
+  },
+  {
+   "name": "Hard Rock Ottawa",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hardrock.com",
+   "start": [
+    "https://www.hardrock.com/careers"
+   ]
+  },
+  {
+   "name": "Century Casinos",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cnty.com",
+   "start": [
+    "https://www.cnty.com/careers"
+   ]
+  },
+  {
+   "name": "Playtime Gaming",
+   "kind": "private",
+   "province": "CA",
+   "domain": "playtimegaming.com",
+   "start": [
+    "https://www.playtimegaming.com/careers"
+   ]
+  },
+  {
+   "name": "LA Fitness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lafitness.com",
+   "start": [
+    "https://www.lafitness.com/careers"
+   ]
+  },
+  {
+   "name": "World Gym",
+   "kind": "private",
+   "province": "CA",
+   "domain": "worldgym.com",
+   "start": [
+    "https://www.worldgym.com/careers"
+   ]
+  },
+  {
+   "name": "Altea Active",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alteaactive.com",
+   "start": [
+    "https://www.alteaactive.com/careers"
+   ]
+  },
+  {
+   "name": "Movati Athletic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "movatiathletic.com",
+   "start": [
+    "https://www.movatiathletic.com/careers"
+   ]
+  },
+  {
+   "name": "Nautilus Plus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nautilusplus.com",
+   "start": [
+    "https://www.nautilusplus.com/careers"
+   ]
+  },
+  {
+   "name": "Club16",
+   "kind": "private",
+   "province": "CA",
+   "domain": "club16trevorlinden.com",
+   "start": [
+    "https://www.club16trevorlinden.com/careers"
+   ]
+  },
+  {
+   "name": "Innovative Fitness",
+   "kind": "private",
+   "province": "CA",
+   "domain": "innovativefitness.com",
+   "start": [
+    "https://www.innovativefitness.com/careers"
+   ]
+  },
+  {
+   "name": "Advantage Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "advantageog.com",
+   "start": [
+    "https://www.advantageog.com/careers"
+   ]
+  },
+  {
+   "name": "Obsidian Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "obsidianenergy.com",
+   "start": [
+    "https://www.obsidianenergy.com/careers"
+   ]
+  },
+  {
+   "name": "Cardinal Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cardinalenergy.ca",
+   "start": [
+    "https://www.cardinalenergy.ca/careers"
+   ]
+  },
+  {
+   "name": "Plains Midstream",
+   "kind": "private",
+   "province": "CA",
+   "domain": "plains.com",
+   "start": [
+    "https://www.plains.com/careers"
+   ]
+  },
+  {
+   "name": "Secure Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "secure-energy.com",
+   "start": [
+    "https://www.secure-energy.com/careers"
+   ]
+  },
+  {
+   "name": "Pason Systems",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pason.com",
+   "start": [
+    "https://www.pason.com/careers"
+   ]
+  },
+  {
+   "name": "Element Technical Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "elementtechnical.ca",
+   "start": [
+    "https://www.elementtechnical.ca/careers"
+   ]
+  },
+  {
+   "name": "PTW Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ptwenergy.com",
+   "start": [
+    "https://www.ptwenergy.com/careers"
+   ]
+  },
+  {
+   "name": "Strike Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "strikegroup.ca",
+   "start": [
+    "https://www.strikegroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Eastern Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "easternconstruction.com",
+   "start": [
+    "https://www.easternconstruction.com/careers"
+   ]
+  },
+  {
+   "name": "Multiplex Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "multiplex.global",
+   "start": [
+    "https://www.multiplex.global/careers"
+   ]
+  },
+  {
+   "name": "Govan Brown",
+   "kind": "private",
+   "province": "CA",
+   "domain": "govanbrown.com",
+   "start": [
+    "https://www.govanbrown.com/careers"
+   ]
+  },
+  {
+   "name": "Marant Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marant.ca",
+   "start": [
+    "https://www.marant.ca/careers"
+   ]
+  },
+  {
+   "name": "Miller Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "millergroup.ca",
+   "start": [
+    "https://www.millergroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Coco Paving",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cocopaving.com",
+   "start": [
+    "https://www.cocopaving.com/careers"
+   ]
+  },
+  {
+   "name": "Jayman BUILT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jayman.com",
+   "start": [
+    "https://www.jayman.com/careers"
+   ]
+  },
+  {
+   "name": "Bosa Development",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bosadevelopment.com",
+   "start": [
+    "https://www.bosadevelopment.com/careers"
+   ]
+  },
+  {
+   "name": "Concord Pacific",
+   "kind": "private",
+   "province": "CA",
+   "domain": "concordpacific.com",
+   "start": [
+    "https://www.concordpacific.com/careers"
+   ]
+  },
+  {
+   "name": "Amacon",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amacon.com",
+   "start": [
+    "https://www.amacon.com/careers"
+   ]
+  },
+  {
+   "name": "Brookfield Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brookfieldproperties.com",
+   "start": [
+    "https://www.brookfieldproperties.com/careers"
+   ]
+  },
+  {
+   "name": "First Capital REIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fcr.ca",
+   "start": [
+    "https://www.fcr.ca/careers"
+   ]
+  },
+  {
+   "name": "Hazelview",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hazelview.com",
+   "start": [
+    "https://www.hazelview.com/careers"
+   ]
+  },
+  {
+   "name": "Realstar",
+   "kind": "private",
+   "province": "CA",
+   "domain": "realstar.ca",
+   "start": [
+    "https://www.realstar.ca/careers"
+   ]
+  },
+  {
+   "name": "Homestead",
+   "kind": "private",
+   "province": "CA",
+   "domain": "homestead.ca",
+   "start": [
+    "https://www.homestead.ca/careers"
+   ]
+  },
+  {
+   "name": "Skyline Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skylinegroupofcompanies.ca",
+   "start": [
+    "https://www.skylinegroupofcompanies.ca/careers"
+   ]
+  },
+  {
+   "name": "Greenwin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greenwin.ca",
+   "start": [
+    "https://www.greenwin.ca/careers"
+   ]
+  },
+  {
+   "name": "Akelius Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "akelius.ca",
+   "start": [
+    "https://www.akelius.ca/careers"
+   ]
+  },
+  {
+   "name": "Allied Properties",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alliedreit.com",
+   "start": [
+    "https://www.alliedreit.com/careers"
+   ]
+  },
+  {
+   "name": "Dream",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dream.ca",
+   "start": [
+    "https://www.dream.ca/careers"
+   ]
+  },
+  {
+   "name": "Plaza Retail REIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "plaza.ca",
+   "start": [
+    "https://www.plaza.ca/careers"
+   ]
+  },
+  {
+   "name": "Canderel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "canderel.com",
+   "start": [
+    "https://www.canderel.com/careers"
+   ]
+  },
+  {
+   "name": "Verve",
+   "kind": "private",
+   "province": "CA",
+   "domain": "verveseniorliving.com",
+   "start": [
+    "https://www.verveseniorliving.com/careers"
+   ]
+  },
+  {
+   "name": "Atria Retirement Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atriaretirement.ca",
+   "start": [
+    "https://www.atriaretirement.ca/careers"
+   ]
+  },
+  {
+   "name": "Aspira",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aspiralife.ca",
+   "start": [
+    "https://www.aspiralife.ca/careers"
+   ]
+  },
+  {
+   "name": "Shannex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shannex.com",
+   "start": [
+    "https://www.shannex.com/careers"
+   ]
+  }
+ ]
+}

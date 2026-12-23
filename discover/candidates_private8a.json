@@ -1,0 +1,797 @@
+{
+ "note": "Chat 4's eighth list, part a of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Pro Hockey Life",
+   "kind": "private",
+   "province": "CA",
+   "domain": "prohockeylife.com",
+   "start": [
+    "https://www.prohockeylife.com/careers"
+   ]
+  },
+  {
+   "name": "Cabela's Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cabelas.ca",
+   "start": [
+    "https://www.cabelas.ca/careers"
+   ]
+  },
+  {
+   "name": "Aldo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aldogroup.com",
+   "start": [
+    "https://www.aldogroup.com/careers"
+   ]
+  },
+  {
+   "name": "Naturalizer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "naturalizer.ca",
+   "start": [
+    "https://www.naturalizer.ca/careers"
+   ]
+  },
+  {
+   "name": "Zara",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zara.com",
+   "start": [
+    "https://www.zara.com/careers"
+   ]
+  },
+  {
+   "name": "Lids",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lids.ca",
+   "start": [
+    "https://www.lids.ca/careers"
+   ]
+  },
+  {
+   "name": "La Senza",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lasenza.ca",
+   "start": [
+    "https://www.lasenza.ca/careers"
+   ]
+  },
+  {
+   "name": "Knix",
+   "kind": "private",
+   "province": "CA",
+   "domain": "knix.ca",
+   "start": [
+    "https://www.knix.ca/careers"
+   ]
+  },
+  {
+   "name": "Mackage",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mackage.com",
+   "start": [
+    "https://www.mackage.com/careers"
+   ]
+  },
+  {
+   "name": "Nobis",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nobis.com",
+   "start": [
+    "https://www.nobis.com/careers"
+   ]
+  },
+  {
+   "name": "Rudsak",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rudsak.com",
+   "start": [
+    "https://www.rudsak.com/careers"
+   ]
+  },
+  {
+   "name": "Mejuri",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mejuri.com",
+   "start": [
+    "https://www.mejuri.com/careers"
+   ]
+  },
+  {
+   "name": "Ben Moss Jewellers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "benmoss.com",
+   "start": [
+    "https://www.benmoss.com/careers"
+   ]
+  },
+  {
+   "name": "Spence Diamonds",
+   "kind": "private",
+   "province": "CA",
+   "domain": "spencediamonds.com",
+   "start": [
+    "https://www.spencediamonds.com/careers"
+   ]
+  },
+  {
+   "name": "Charm Diamond Centres",
+   "kind": "private",
+   "province": "CA",
+   "domain": "charmdiamondcentres.com",
+   "start": [
+    "https://www.charmdiamondcentres.com/careers"
+   ]
+  },
+  {
+   "name": "Endy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "endy.com",
+   "start": [
+    "https://www.endy.com/careers"
+   ]
+  },
+  {
+   "name": "Stokes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stokesstores.com",
+   "start": [
+    "https://www.stokesstores.com/careers"
+   ]
+  },
+  {
+   "name": "Crate and Barrel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crateandbarrel.ca",
+   "start": [
+    "https://www.crateandbarrel.ca/careers"
+   ]
+  },
+  {
+   "name": "Williams-Sonoma",
+   "kind": "private",
+   "province": "CA",
+   "domain": "williams-sonomainc.com",
+   "start": [
+    "https://www.williams-sonomainc.com/careers"
+   ]
+  },
+  {
+   "name": "KMS Tools",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kmstools.com",
+   "start": [
+    "https://www.kmstools.com/careers"
+   ]
+  },
+  {
+   "name": "Busy Bee Tools",
+   "kind": "private",
+   "province": "CA",
+   "domain": "busybeetools.com",
+   "start": [
+    "https://www.busybeetools.com/careers"
+   ]
+  },
+  {
+   "name": "Kent Building Supplies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kent.ca",
+   "start": [
+    "https://www.kent.ca/careers"
+   ]
+  },
+  {
+   "name": "Castle Building Centres",
+   "kind": "private",
+   "province": "CA",
+   "domain": "castle.ca",
+   "start": [
+    "https://www.castle.ca/careers"
+   ]
+  },
+  {
+   "name": "Timber Mart",
+   "kind": "private",
+   "province": "CA",
+   "domain": "timbermart.ca",
+   "start": [
+    "https://www.timbermart.ca/careers"
+   ]
+  },
+  {
+   "name": "Windsor Plywood",
+   "kind": "private",
+   "province": "CA",
+   "domain": "windsorplywood.com",
+   "start": [
+    "https://www.windsorplywood.com/careers"
+   ]
+  },
+  {
+   "name": "Dulux Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dulux.ca",
+   "start": [
+    "https://www.dulux.ca/careers"
+   ]
+  },
+  {
+   "name": "Cloverdale Paint",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cloverdalepaint.com",
+   "start": [
+    "https://www.cloverdalepaint.com/careers"
+   ]
+  },
+  {
+   "name": "Sonepar Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sonepar.ca",
+   "start": [
+    "https://www.sonepar.ca/careers"
+   ]
+  },
+  {
+   "name": "E.B. Horsman",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ebhorsman.com",
+   "start": [
+    "https://www.ebhorsman.com/careers"
+   ]
+  },
+  {
+   "name": "Graybar Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "graybarcanada.com",
+   "start": [
+    "https://www.graybarcanada.com/careers"
+   ]
+  },
+  {
+   "name": "Vallen Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vallen.ca",
+   "start": [
+    "https://www.vallen.ca/careers"
+   ]
+  },
+  {
+   "name": "Blue Ant Media",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blueantmedia.com",
+   "start": [
+    "https://www.blueantmedia.com/careers"
+   ]
+  },
+  {
+   "name": "Pelmorex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pelmorex.com",
+   "start": [
+    "https://www.pelmorex.com/careers"
+   ]
+  },
+  {
+   "name": "Imax",
+   "kind": "private",
+   "province": "CA",
+   "domain": "imax.com",
+   "start": [
+    "https://www.imax.com/careers"
+   ]
+  },
+  {
+   "name": "Kabam",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kabam.com",
+   "start": [
+    "https://www.kabam.com/careers"
+   ]
+  },
+  {
+   "name": "Skybox Labs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "skyboxlabs.com",
+   "start": [
+    "https://www.skyboxlabs.com/careers"
+   ]
+  },
+  {
+   "name": "Blackbird Interactive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "blackbirdinteractive.com",
+   "start": [
+    "https://www.blackbirdinteractive.com/careers"
+   ]
+  },
+  {
+   "name": "East Side Games",
+   "kind": "private",
+   "province": "CA",
+   "domain": "eastsidegamestudio.com",
+   "start": [
+    "https://www.eastsidegamestudio.com/careers"
+   ]
+  },
+  {
+   "name": "Klei Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "klei.com",
+   "start": [
+    "https://www.klei.com/careers"
+   ]
+  },
+  {
+   "name": "Cinesite",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cinesite.com",
+   "start": [
+    "https://www.cinesite.com/careers"
+   ]
+  },
+  {
+   "name": "Rodeo FX",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rodeofx.com",
+   "start": [
+    "https://www.rodeofx.com/careers"
+   ]
+  },
+  {
+   "name": "Pixomondo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pixomondo.com",
+   "start": [
+    "https://www.pixomondo.com/careers"
+   ]
+  },
+  {
+   "name": "Scanline VFX",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scanlinevfx.com",
+   "start": [
+    "https://www.scanlinevfx.com/careers"
+   ]
+  },
+  {
+   "name": "Digital Domain",
+   "kind": "private",
+   "province": "CA",
+   "domain": "digitaldomain.com",
+   "start": [
+    "https://www.digitaldomain.com/careers"
+   ]
+  },
+  {
+   "name": "Bardel Entertainment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bardel.ca",
+   "start": [
+    "https://www.bardel.ca/careers"
+   ]
+  },
+  {
+   "name": "Guru Studio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gurustudio.com",
+   "start": [
+    "https://www.gurustudio.com/careers"
+   ]
+  },
+  {
+   "name": "Boat Rocker",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boatrocker.com",
+   "start": [
+    "https://www.boatrocker.com/careers"
+   ]
+  },
+  {
+   "name": "9 Story Media",
+   "kind": "private",
+   "province": "CA",
+   "domain": "9story.com",
+   "start": [
+    "https://www.9story.com/careers"
+   ]
+  },
+  {
+   "name": "Mercury Filmworks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mercuryfilmworks.com",
+   "start": [
+    "https://www.mercuryfilmworks.com/careers"
+   ]
+  },
+  {
+   "name": "Wildbrain",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wildbrain.com",
+   "start": [
+    "https://www.wildbrain.com/careers"
+   ]
+  },
+  {
+   "name": "Air France KLM Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "airfranceklm.com",
+   "start": [
+    "https://www.airfranceklm.com/careers"
+   ]
+  },
+  {
+   "name": "G4S Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "g4s.com",
+   "start": [
+    "https://www.g4s.com/careers"
+   ]
+  },
+  {
+   "name": "ADT Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adt.ca",
+   "start": [
+    "https://www.adt.ca/careers"
+   ]
+  },
+  {
+   "name": "Vivint Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vivint.ca",
+   "start": [
+    "https://www.vivint.ca/careers"
+   ]
+  },
+  {
+   "name": "Fuller Landau",
+   "kind": "private",
+   "province": "CA",
+   "domain": "flmontreal.com",
+   "start": [
+    "https://www.flmontreal.com/careers"
+   ]
+  },
+  {
+   "name": "Harris & Company",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harrisco.com",
+   "start": [
+    "https://www.harrisco.com/careers"
+   ]
+  },
+  {
+   "name": "Clark Wilson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cwilson.com",
+   "start": [
+    "https://www.cwilson.com/careers"
+   ]
+  },
+  {
+   "name": "Hicks Morley",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hicksmorley.com",
+   "start": [
+    "https://www.hicksmorley.com/careers"
+   ]
+  },
+  {
+   "name": "Littler Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "littler.com",
+   "start": [
+    "https://www.littler.com/careers"
+   ]
+  },
+  {
+   "name": "Siskinds",
+   "kind": "private",
+   "province": "CA",
+   "domain": "siskinds.com",
+   "start": [
+    "https://www.siskinds.com/careers"
+   ]
+  },
+  {
+   "name": "Harrison Pensa",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harrisonpensa.com",
+   "start": [
+    "https://www.harrisonpensa.com/careers"
+   ]
+  },
+  {
+   "name": "Roland Berger",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rolandberger.com",
+   "start": [
+    "https://www.rolandberger.com/careers"
+   ]
+  },
+  {
+   "name": "Mercer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mercer.com",
+   "start": [
+    "https://www.mercer.com/careers"
+   ]
+  },
+  {
+   "name": "BFL Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bflcanada.ca",
+   "start": [
+    "https://www.bflcanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Prolink",
+   "kind": "private",
+   "province": "CA",
+   "domain": "prolink.insure",
+   "start": [
+    "https://www.prolink.insure/careers"
+   ]
+  },
+  {
+   "name": "Liberty Mutual Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "libertymutualcanada.com",
+   "start": [
+    "https://www.libertymutualcanada.com/careers"
+   ]
+  },
+  {
+   "name": "Northbridge Insurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nbins.com",
+   "start": [
+    "https://www.nbins.com/careers"
+   ]
+  },
+  {
+   "name": "Red River Mutual",
+   "kind": "private",
+   "province": "CA",
+   "domain": "redrivermutual.com",
+   "start": [
+    "https://www.redrivermutual.com/careers"
+   ]
+  },
+  {
+   "name": "SGI Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sgicanada.ca",
+   "start": [
+    "https://www.sgicanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Commonwell Mutual",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thecommonwell.ca",
+   "start": [
+    "https://www.thecommonwell.ca/careers"
+   ]
+  },
+  {
+   "name": "AXA XL Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "axaxl.com",
+   "start": [
+    "https://www.axaxl.com/careers"
+   ]
+  },
+  {
+   "name": "RGA Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rgare.com",
+   "start": [
+    "https://www.rgare.com/careers"
+   ]
+  },
+  {
+   "name": "SCOR Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scor.com",
+   "start": [
+    "https://www.scor.com/careers"
+   ]
+  },
+  {
+   "name": "Assumption Life",
+   "kind": "private",
+   "province": "CA",
+   "domain": "assumption.ca",
+   "start": [
+    "https://www.assumption.ca/careers"
+   ]
+  },
+  {
+   "name": "YM Inc",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ymincyear.com",
+   "start": [
+    "https://www.ymincyear.com/careers"
+   ]
+  },
+  {
+   "name": "Grafton Apparel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "graftonapparel.com",
+   "start": [
+    "https://www.graftonapparel.com/careers"
+   ]
+  },
+  {
+   "name": "Primark",
+   "kind": "private",
+   "province": "CA",
+   "domain": "primark.com",
+   "start": [
+    "https://www.primark.com/careers"
+   ]
+  },
+  {
+   "name": "L'Occitane",
+   "kind": "private",
+   "province": "CA",
+   "domain": "loccitane.com",
+   "start": [
+    "https://www.loccitane.com/careers"
+   ]
+  },
+  {
+   "name": "The Body Shop Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thebodyshop.ca",
+   "start": [
+    "https://www.thebodyshop.ca/careers"
+   ]
+  },
+  {
+   "name": "Yves Rocher Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yvesrocher.ca",
+   "start": [
+    "https://www.yvesrocher.ca/careers"
+   ]
+  },
+  {
+   "name": "PharmaChoice",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pharmachoice.com",
+   "start": [
+    "https://www.pharmachoice.com/careers"
+   ]
+  },
+  {
+   "name": "Otsuka Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "otsukacanada.ca",
+   "start": [
+    "https://www.otsukacanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Paladin Labs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "paladin-labs.com",
+   "start": [
+    "https://www.paladin-labs.com/careers"
+   ]
+  },
+  {
+   "name": "Knight Therapeutics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "knighttx.com",
+   "start": [
+    "https://www.knighttx.com/careers"
+   ]
+  },
+  {
+   "name": "Jamp Pharma",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jamppharma.ca",
+   "start": [
+    "https://www.jamppharma.ca/careers"
+   ]
+  },
+  {
+   "name": "SunOpta",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunopta.com",
+   "start": [
+    "https://www.sunopta.com/careers"
+   ]
+  },
+  {
+   "name": "Moosehead",
+   "kind": "private",
+   "province": "CA",
+   "domain": "moosehead.ca",
+   "start": [
+    "https://www.moosehead.ca/careers"
+   ]
+  },
+  {
+   "name": "Steam Whistle",
+   "kind": "private",
+   "province": "CA",
+   "domain": "steamwhistle.ca",
+   "start": [
+    "https://www.steamwhistle.ca/careers"
+   ]
+  }
+ ]
+}

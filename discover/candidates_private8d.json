@@ -1,0 +1,779 @@
+{
+ "note": "Chat 4's eighth list, part d of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Wattpad",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wattpad.com",
+   "start": [
+    "https://www.wattpad.com/careers"
+   ]
+  },
+  {
+   "name": "Lumenalta",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lumenalta.com",
+   "start": [
+    "https://www.lumenalta.com/careers"
+   ]
+  },
+  {
+   "name": "Volaris",
+   "kind": "private",
+   "province": "CA",
+   "domain": "volarisgroup.com",
+   "start": [
+    "https://www.volarisgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Harris Computer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harriscomputer.com",
+   "start": [
+    "https://www.harriscomputer.com/careers"
+   ]
+  },
+  {
+   "name": "Jonas Software",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jonassoftware.com",
+   "start": [
+    "https://www.jonassoftware.com/careers"
+   ]
+  },
+  {
+   "name": "Points Plusgrade",
+   "kind": "private",
+   "province": "CA",
+   "domain": "plusgrade.com",
+   "start": [
+    "https://www.plusgrade.com/careers"
+   ]
+  },
+  {
+   "name": "Copperleaf",
+   "kind": "private",
+   "province": "CA",
+   "domain": "copperleaf.com",
+   "start": [
+    "https://www.copperleaf.com/careers"
+   ]
+  },
+  {
+   "name": "Procurify",
+   "kind": "private",
+   "province": "CA",
+   "domain": "procurify.com",
+   "start": [
+    "https://www.procurify.com/careers"
+   ]
+  },
+  {
+   "name": "Altus Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "altusgroup.com",
+   "start": [
+    "https://www.altusgroup.com/careers"
+   ]
+  },
+  {
+   "name": "ADP Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adp.ca",
+   "start": [
+    "https://www.adp.ca/careers"
+   ]
+  },
+  {
+   "name": "Payworks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "payworks.ca",
+   "start": [
+    "https://www.payworks.ca/careers"
+   ]
+  },
+  {
+   "name": "Tbaytel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tbaytel.net",
+   "start": [
+    "https://www.tbaytel.net/careers"
+   ]
+  },
+  {
+   "name": "Beanfield",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beanfield.com",
+   "start": [
+    "https://www.beanfield.com/careers"
+   ]
+  },
+  {
+   "name": "Distributel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "distributel.ca",
+   "start": [
+    "https://www.distributel.ca/careers"
+   ]
+  },
+  {
+   "name": "TekSavvy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "teksavvy.com",
+   "start": [
+    "https://www.teksavvy.com/careers"
+   ]
+  },
+  {
+   "name": "Zayo Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zayo.com",
+   "start": [
+    "https://www.zayo.com/careers"
+   ]
+  },
+  {
+   "name": "Cologix",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cologix.com",
+   "start": [
+    "https://www.cologix.com/careers"
+   ]
+  },
+  {
+   "name": "eStruxture",
+   "kind": "private",
+   "province": "CA",
+   "domain": "estruxture.com",
+   "start": [
+    "https://www.estruxture.com/careers"
+   ]
+  },
+  {
+   "name": "Equinix Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "equinix.com",
+   "start": [
+    "https://www.equinix.com/careers"
+   ]
+  },
+  {
+   "name": "Sony Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sony.ca",
+   "start": [
+    "https://www.sony.ca/careers"
+   ]
+  },
+  {
+   "name": "Lexmark Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lexmark.com",
+   "start": [
+    "https://www.lexmark.com/careers"
+   ]
+  },
+  {
+   "name": "Synopsys Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "synopsys.com",
+   "start": [
+    "https://www.synopsys.com/careers"
+   ]
+  },
+  {
+   "name": "Cadence Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cadence.com",
+   "start": [
+    "https://www.cadence.com/careers"
+   ]
+  },
+  {
+   "name": "Marvell Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "marvell.com",
+   "start": [
+    "https://www.marvell.com/careers"
+   ]
+  },
+  {
+   "name": "Micron Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "micron.com",
+   "start": [
+    "https://www.micron.com/careers"
+   ]
+  },
+  {
+   "name": "Alphawave",
+   "kind": "private",
+   "province": "CA",
+   "domain": "awavesemi.com",
+   "start": [
+    "https://www.awavesemi.com/careers"
+   ]
+  },
+  {
+   "name": "Tenstorrent",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tenstorrent.com",
+   "start": [
+    "https://www.tenstorrent.com/careers"
+   ]
+  },
+  {
+   "name": "Sanctuary AI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sanctuary.ai",
+   "start": [
+    "https://www.sanctuary.ai/careers"
+   ]
+  },
+  {
+   "name": "Xanadu",
+   "kind": "private",
+   "province": "CA",
+   "domain": "xanadu.ai",
+   "start": [
+    "https://www.xanadu.ai/careers"
+   ]
+  },
+  {
+   "name": "D-Wave",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dwavesys.com",
+   "start": [
+    "https://www.dwavesys.com/careers"
+   ]
+  },
+  {
+   "name": "Photonic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "photonic.com",
+   "start": [
+    "https://www.photonic.com/careers"
+   ]
+  },
+  {
+   "name": "Calian",
+   "kind": "private",
+   "province": "CA",
+   "domain": "calian.com",
+   "start": [
+    "https://www.calian.com/careers"
+   ]
+  },
+  {
+   "name": "Sophos Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sophos.com",
+   "start": [
+    "https://www.sophos.com/careers"
+   ]
+  },
+  {
+   "name": "GitHub Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "github.com",
+   "start": [
+    "https://www.github.com/careers"
+   ]
+  },
+  {
+   "name": "Red Hat Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "redhat.com",
+   "start": [
+    "https://www.redhat.com/careers"
+   ]
+  },
+  {
+   "name": "NetApp Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "netapp.com",
+   "start": [
+    "https://www.netapp.com/careers"
+   ]
+  },
+  {
+   "name": "Pure Storage Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "purestorage.com",
+   "start": [
+    "https://www.purestorage.com/careers"
+   ]
+  },
+  {
+   "name": "Insight Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "insight.com",
+   "start": [
+    "https://www.insight.com/careers"
+   ]
+  },
+  {
+   "name": "Tech Mahindra Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "techmahindra.com",
+   "start": [
+    "https://www.techmahindra.com/careers"
+   ]
+  },
+  {
+   "name": "Sid Lee",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sidlee.com",
+   "start": [
+    "https://www.sidlee.com/careers"
+   ]
+  },
+  {
+   "name": "Nielsen Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nielsen.com",
+   "start": [
+    "https://www.nielsen.com/careers"
+   ]
+  },
+  {
+   "name": "Numeris",
+   "kind": "private",
+   "province": "CA",
+   "domain": "numeris.ca",
+   "start": [
+    "https://www.numeris.ca/careers"
+   ]
+  },
+  {
+   "name": "Bechtel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bechtel.com",
+   "start": [
+    "https://www.bechtel.com/careers"
+   ]
+  },
+  {
+   "name": "Burns & McDonnell Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "burnsmcd.com",
+   "start": [
+    "https://www.burnsmcd.com/careers"
+   ]
+  },
+  {
+   "name": "R.J. Burnside",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rjburnside.com",
+   "start": [
+    "https://www.rjburnside.com/careers"
+   ]
+  },
+  {
+   "name": "KWL",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kwl.ca",
+   "start": [
+    "https://www.kwl.ca/careers"
+   ]
+  },
+  {
+   "name": "Knight Piesold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "knightpiesold.com",
+   "start": [
+    "https://www.knightpiesold.com/careers"
+   ]
+  },
+  {
+   "name": "Matrix Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "matrix-solutions.com",
+   "start": [
+    "https://www.matrix-solutions.com/careers"
+   ]
+  },
+  {
+   "name": "Pinchin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pinchin.com",
+   "start": [
+    "https://www.pinchin.com/careers"
+   ]
+  },
+  {
+   "name": "Terracon Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "terracon.com",
+   "start": [
+    "https://www.terracon.com/careers"
+   ]
+  },
+  {
+   "name": "HH Angus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hhangus.com",
+   "start": [
+    "https://www.hhangus.com/careers"
+   ]
+  },
+  {
+   "name": "Smith + Andersen",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smithandandersen.com",
+   "start": [
+    "https://www.smithandandersen.com/careers"
+   ]
+  },
+  {
+   "name": "Introba",
+   "kind": "private",
+   "province": "CA",
+   "domain": "introba.com",
+   "start": [
+    "https://www.introba.com/careers"
+   ]
+  },
+  {
+   "name": "Mulvey & Banani",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mbii.com",
+   "start": [
+    "https://www.mbii.com/careers"
+   ]
+  },
+  {
+   "name": "DIALOG",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dialogdesign.ca",
+   "start": [
+    "https://www.dialogdesign.ca/careers"
+   ]
+  },
+  {
+   "name": "HOK",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hok.com",
+   "start": [
+    "https://www.hok.com/careers"
+   ]
+  },
+  {
+   "name": "Zeidler",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zeidler.com",
+   "start": [
+    "https://www.zeidler.com/careers"
+   ]
+  },
+  {
+   "name": "Kasian",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kasian.com",
+   "start": [
+    "https://www.kasian.com/careers"
+   ]
+  },
+  {
+   "name": "NORR",
+   "kind": "private",
+   "province": "CA",
+   "domain": "norr.com",
+   "start": [
+    "https://www.norr.com/careers"
+   ]
+  },
+  {
+   "name": "B+H Architects",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bharchitects.com",
+   "start": [
+    "https://www.bharchitects.com/careers"
+   ]
+  },
+  {
+   "name": "Lemay",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lemay.com",
+   "start": [
+    "https://www.lemay.com/careers"
+   ]
+  },
+  {
+   "name": "Provencher Roy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "provencherroy.ca",
+   "start": [
+    "https://www.provencherroy.ca/careers"
+   ]
+  },
+  {
+   "name": "Gensler Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gensler.com",
+   "start": [
+    "https://www.gensler.com/careers"
+   ]
+  },
+  {
+   "name": "Egis Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "egis-group.com",
+   "start": [
+    "https://www.egis-group.com/careers"
+   ]
+  },
+  {
+   "name": "Systra Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "systra.com",
+   "start": [
+    "https://www.systra.com/careers"
+   ]
+  },
+  {
+   "name": "Midland Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "midlandtransport.com",
+   "start": [
+    "https://www.midlandtransport.com/careers"
+   ]
+  },
+  {
+   "name": "Armour Transportation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "armour.ca",
+   "start": [
+    "https://www.armour.ca/careers"
+   ]
+  },
+  {
+   "name": "SGT Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sgt.ca",
+   "start": [
+    "https://www.sgt.ca/careers"
+   ]
+  },
+  {
+   "name": "XTL",
+   "kind": "private",
+   "province": "CA",
+   "domain": "xtl.com",
+   "start": [
+    "https://www.xtl.com/careers"
+   ]
+  },
+  {
+   "name": "Erb Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "erbgroup.com",
+   "start": [
+    "https://www.erbgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Titan Transport",
+   "kind": "private",
+   "province": "CA",
+   "domain": "titantransline.com",
+   "start": [
+    "https://www.titantransline.com/careers"
+   ]
+  },
+  {
+   "name": "Arrow Transportation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arrow.ca",
+   "start": [
+    "https://www.arrow.ca/careers"
+   ]
+  },
+  {
+   "name": "DB Schenker Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dbschenker.com",
+   "start": [
+    "https://www.dbschenker.com/careers"
+   ]
+  },
+  {
+   "name": "Metro Supply Chain",
+   "kind": "private",
+   "province": "CA",
+   "domain": "metroscg.com",
+   "start": [
+    "https://www.metroscg.com/careers"
+   ]
+  },
+  {
+   "name": "Congebec",
+   "kind": "private",
+   "province": "CA",
+   "domain": "congebec.com",
+   "start": [
+    "https://www.congebec.com/careers"
+   ]
+  },
+  {
+   "name": "Lineage Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "onelineage.com",
+   "start": [
+    "https://www.onelineage.com/careers"
+   ]
+  },
+  {
+   "name": "Conestoga Cold Storage",
+   "kind": "private",
+   "province": "CA",
+   "domain": "coldstorage.com",
+   "start": [
+    "https://www.coldstorage.com/careers"
+   ]
+  },
+  {
+   "name": "Genesee Wyoming Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gwrr.com",
+   "start": [
+    "https://www.gwrr.com/careers"
+   ]
+  },
+  {
+   "name": "Fednav",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fednav.com",
+   "start": [
+    "https://www.fednav.com/careers"
+   ]
+  },
+  {
+   "name": "Desgagnes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "desgagnes.com",
+   "start": [
+    "https://www.desgagnes.com/careers"
+   ]
+  },
+  {
+   "name": "Oceanex",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oceanex.com",
+   "start": [
+    "https://www.oceanex.com/careers"
+   ]
+  },
+  {
+   "name": "GCT Global Container",
+   "kind": "private",
+   "province": "CA",
+   "domain": "globalterminals.com",
+   "start": [
+    "https://www.globalterminals.com/careers"
+   ]
+  },
+  {
+   "name": "Logistec",
+   "kind": "private",
+   "province": "CA",
+   "domain": "logistec.com",
+   "start": [
+    "https://www.logistec.com/careers"
+   ]
+  },
+  {
+   "name": "QSL",
+   "kind": "private",
+   "province": "CA",
+   "domain": "qsl.com",
+   "start": [
+    "https://www.qsl.com/careers"
+   ]
+  },
+  {
+   "name": "Student Transportation Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ridesta.com",
+   "start": [
+    "https://www.ridesta.com/careers"
+   ]
+  },
+  {
+   "name": "Autobus Galland",
+   "kind": "private",
+   "province": "CA",
+   "domain": "galland-bus.com",
+   "start": [
+    "https://www.galland-bus.com/careers"
+   ]
+  }
+ ]
+}

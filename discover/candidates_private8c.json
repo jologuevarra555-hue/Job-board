@@ -1,0 +1,797 @@
+{
+ "note": "Chat 4's eighth list, part c of a-d: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Optima Living",
+   "kind": "private",
+   "province": "CA",
+   "domain": "optimaliving.ca",
+   "start": [
+    "https://www.optimaliving.ca/careers"
+   ]
+  },
+  {
+   "name": "Park Place Seniors",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parkplaceseniorsliving.com",
+   "start": [
+    "https://www.parkplaceseniorsliving.com/careers"
+   ]
+  },
+  {
+   "name": "Baybridge",
+   "kind": "private",
+   "province": "CA",
+   "domain": "baybridgeseniorliving.com",
+   "start": [
+    "https://www.baybridgeseniorliving.com/careers"
+   ]
+  },
+  {
+   "name": "Origin Active Lifestyle",
+   "kind": "private",
+   "province": "CA",
+   "domain": "originway.ca",
+   "start": [
+    "https://www.originway.ca/careers"
+   ]
+  },
+  {
+   "name": "Groupe Maurice",
+   "kind": "private",
+   "province": "CA",
+   "domain": "legroupemaurice.com",
+   "start": [
+    "https://www.legroupemaurice.com/careers"
+   ]
+  },
+  {
+   "name": "Cogir",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cogir.net",
+   "start": [
+    "https://www.cogir.net/careers"
+   ]
+  },
+  {
+   "name": "Residences Soleil",
+   "kind": "private",
+   "province": "CA",
+   "domain": "residencessoleil.ca",
+   "start": [
+    "https://www.residencessoleil.ca/careers"
+   ]
+  },
+  {
+   "name": "Home Instead Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "homeinstead.ca",
+   "start": [
+    "https://www.homeinstead.ca/careers"
+   ]
+  },
+  {
+   "name": "Right at Home Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rightathomecanada.com",
+   "start": [
+    "https://www.rightathomecanada.com/careers"
+   ]
+  },
+  {
+   "name": "Pt Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pthealth.ca",
+   "start": [
+    "https://www.pthealth.ca/careers"
+   ]
+  },
+  {
+   "name": "Cleveland Clinic Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clevelandclinic.ca",
+   "start": [
+    "https://www.clevelandclinic.ca/careers"
+   ]
+  },
+  {
+   "name": "Medcan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "medcan.com",
+   "start": [
+    "https://www.medcan.com/careers"
+   ]
+  },
+  {
+   "name": "Telus Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "telushealth.com",
+   "start": [
+    "https://www.telushealth.com/careers"
+   ]
+  },
+  {
+   "name": "MCI Medical",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcithedoctorsoffice.com",
+   "start": [
+    "https://www.mcithedoctorsoffice.com/careers"
+   ]
+  },
+  {
+   "name": "WELL Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "well.company",
+   "start": [
+    "https://www.well.company/careers"
+   ]
+  },
+  {
+   "name": "Maple",
+   "kind": "private",
+   "province": "CA",
+   "domain": "getmaple.ca",
+   "start": [
+    "https://www.getmaple.ca/careers"
+   ]
+  },
+  {
+   "name": "Felix Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "felix.ca",
+   "start": [
+    "https://www.felix.ca/careers"
+   ]
+  },
+  {
+   "name": "Homewood Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "homewoodhealth.com",
+   "start": [
+    "https://www.homewoodhealth.com/careers"
+   ]
+  },
+  {
+   "name": "Edgewood Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edgewoodhealthnetwork.com",
+   "start": [
+    "https://www.edgewoodhealthnetwork.com/careers"
+   ]
+  },
+  {
+   "name": "P3 Veterinary",
+   "kind": "private",
+   "province": "CA",
+   "domain": "p3vetpartners.ca",
+   "start": [
+    "https://www.p3vetpartners.ca/careers"
+   ]
+  },
+  {
+   "name": "IRIS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "iris.ca",
+   "start": [
+    "https://www.iris.ca/careers"
+   ]
+  },
+  {
+   "name": "LensCrafters",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lenscrafters.ca",
+   "start": [
+    "https://www.lenscrafters.ca/careers"
+   ]
+  },
+  {
+   "name": "Clearly",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clearly.ca",
+   "start": [
+    "https://www.clearly.ca/careers"
+   ]
+  },
+  {
+   "name": "Lasik MD",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lasikmd.com",
+   "start": [
+    "https://www.lasikmd.com/careers"
+   ]
+  },
+  {
+   "name": "Miracle-Ear Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "miracle-ear.ca",
+   "start": [
+    "https://www.miracle-ear.ca/careers"
+   ]
+  },
+  {
+   "name": "Helix Hearing Care",
+   "kind": "private",
+   "province": "CA",
+   "domain": "helixhca.com",
+   "start": [
+    "https://www.helixhca.com/careers"
+   ]
+  },
+  {
+   "name": "Connect Hearing",
+   "kind": "private",
+   "province": "CA",
+   "domain": "connecthearing.ca",
+   "start": [
+    "https://www.connecthearing.ca/careers"
+   ]
+  },
+  {
+   "name": "Edwards Lifesciences",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edwards.com",
+   "start": [
+    "https://www.edwards.com/careers"
+   ]
+  },
+  {
+   "name": "Henry Schein Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "henryschein.ca",
+   "start": [
+    "https://www.henryschein.ca/careers"
+   ]
+  },
+  {
+   "name": "Patterson Dental Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pattersondental.ca",
+   "start": [
+    "https://www.pattersondental.ca/careers"
+   ]
+  },
+  {
+   "name": "Steris Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "steris.com",
+   "start": [
+    "https://www.steris.com/careers"
+   ]
+  },
+  {
+   "name": "Stemcell Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "stemcell.com",
+   "start": [
+    "https://www.stemcell.com/careers"
+   ]
+  },
+  {
+   "name": "AbCellera",
+   "kind": "private",
+   "province": "CA",
+   "domain": "abcellera.com",
+   "start": [
+    "https://www.abcellera.com/careers"
+   ]
+  },
+  {
+   "name": "Zymeworks",
+   "kind": "private",
+   "province": "CA",
+   "domain": "zymeworks.com",
+   "start": [
+    "https://www.zymeworks.com/careers"
+   ]
+  },
+  {
+   "name": "Aurinia",
+   "kind": "private",
+   "province": "CA",
+   "domain": "auriniapharma.com",
+   "start": [
+    "https://www.auriniapharma.com/careers"
+   ]
+  },
+  {
+   "name": "Cytiva",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cytiva.com",
+   "start": [
+    "https://www.cytiva.com/careers"
+   ]
+  },
+  {
+   "name": "Resilience",
+   "kind": "private",
+   "province": "CA",
+   "domain": "resilience.com",
+   "start": [
+    "https://www.resilience.com/careers"
+   ]
+  },
+  {
+   "name": "BioVectra",
+   "kind": "private",
+   "province": "CA",
+   "domain": "biovectra.com",
+   "start": [
+    "https://www.biovectra.com/careers"
+   ]
+  },
+  {
+   "name": "Emergent BioSolutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "emergentbiosolutions.com",
+   "start": [
+    "https://www.emergentbiosolutions.com/careers"
+   ]
+  },
+  {
+   "name": "Catalent",
+   "kind": "private",
+   "province": "CA",
+   "domain": "catalent.com",
+   "start": [
+    "https://www.catalent.com/careers"
+   ]
+  },
+  {
+   "name": "Lonza",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lonza.com",
+   "start": [
+    "https://www.lonza.com/careers"
+   ]
+  },
+  {
+   "name": "Adient Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "adient.com",
+   "start": [
+    "https://www.adient.com/careers"
+   ]
+  },
+  {
+   "name": "Nemak Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nemak.com",
+   "start": [
+    "https://www.nemak.com/careers"
+   ]
+  },
+  {
+   "name": "Toyota Boshoku",
+   "kind": "private",
+   "province": "CA",
+   "domain": "toyota-boshoku.com",
+   "start": [
+    "https://www.toyota-boshoku.com/careers"
+   ]
+  },
+  {
+   "name": "TRQSS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "trqss.com",
+   "start": [
+    "https://www.trqss.com/careers"
+   ]
+  },
+  {
+   "name": "Hitachi Astemo",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hitachiastemo.com",
+   "start": [
+    "https://www.hitachiastemo.com/careers"
+   ]
+  },
+  {
+   "name": "F&P Mfg",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fandpmfg.com",
+   "start": [
+    "https://www.fandpmfg.com/careers"
+   ]
+  },
+  {
+   "name": "Valiant TMS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "valianttms.com",
+   "start": [
+    "https://www.valianttms.com/careers"
+   ]
+  },
+  {
+   "name": "Wescast",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wescast.com",
+   "start": [
+    "https://www.wescast.com/careers"
+   ]
+  },
+  {
+   "name": "Audi Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "audi.ca",
+   "start": [
+    "https://www.audi.ca/careers"
+   ]
+  },
+  {
+   "name": "Jaguar Land Rover Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "landrover.ca",
+   "start": [
+    "https://www.landrover.ca/careers"
+   ]
+  },
+  {
+   "name": "Lithia",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lithia.com",
+   "start": [
+    "https://www.lithia.com/careers"
+   ]
+  },
+  {
+   "name": "Performance Auto Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "performance.ca",
+   "start": [
+    "https://www.performance.ca/careers"
+   ]
+  },
+  {
+   "name": "Kaizen Automotive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kaizenauto.com",
+   "start": [
+    "https://www.kaizenauto.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Gabriel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupegabriel.com",
+   "start": [
+    "https://www.groupegabriel.com/careers"
+   ]
+  },
+  {
+   "name": "HGregoire",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hgregoire.com",
+   "start": [
+    "https://www.hgregoire.com/careers"
+   ]
+  },
+  {
+   "name": "Park Avenue",
+   "kind": "private",
+   "province": "CA",
+   "domain": "parkavenue.ca",
+   "start": [
+    "https://www.parkavenue.ca/careers"
+   ]
+  },
+  {
+   "name": "O'Regan's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oregans.com",
+   "start": [
+    "https://www.oregans.com/careers"
+   ]
+  },
+  {
+   "name": "CSN Collision",
+   "kind": "private",
+   "province": "CA",
+   "domain": "csninc.ca",
+   "start": [
+    "https://www.csninc.ca/careers"
+   ]
+  },
+  {
+   "name": "Enterprise Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "enterprise.ca",
+   "start": [
+    "https://www.enterprise.ca/careers"
+   ]
+  },
+  {
+   "name": "Discount Car",
+   "kind": "private",
+   "province": "CA",
+   "domain": "discountcar.com",
+   "start": [
+    "https://www.discountcar.com/careers"
+   ]
+  },
+  {
+   "name": "Uhaul",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uhaul.com",
+   "start": [
+    "https://www.uhaul.com/careers"
+   ]
+  },
+  {
+   "name": "GKN Aerospace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gknaerospace.com",
+   "start": [
+    "https://www.gknaerospace.com/careers"
+   ]
+  },
+  {
+   "name": "Mitsubishi Heavy Industries Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mhirj.com",
+   "start": [
+    "https://www.mhirj.com/careers"
+   ]
+  },
+  {
+   "name": "Davie",
+   "kind": "private",
+   "province": "CA",
+   "domain": "davie.ca",
+   "start": [
+    "https://www.davie.ca/careers"
+   ]
+  },
+  {
+   "name": "Ontario Shipyards",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ontarioshipyards.com",
+   "start": [
+    "https://www.ontarioshipyards.com/careers"
+   ]
+  },
+  {
+   "name": "Hammond Power",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hammondpowersolutions.com",
+   "start": [
+    "https://www.hammondpowersolutions.com/careers"
+   ]
+  },
+  {
+   "name": "Hammond Manufacturing",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hammfg.com",
+   "start": [
+    "https://www.hammfg.com/careers"
+   ]
+  },
+  {
+   "name": "Creation Technologies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "creationtech.com",
+   "start": [
+    "https://www.creationtech.com/careers"
+   ]
+  },
+  {
+   "name": "SMTC",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smtc.com",
+   "start": [
+    "https://www.smtc.com/careers"
+   ]
+  },
+  {
+   "name": "Teledyne",
+   "kind": "private",
+   "province": "CA",
+   "domain": "teledyne.com",
+   "start": [
+    "https://www.teledyne.com/careers"
+   ]
+  },
+  {
+   "name": "Christie Digital",
+   "kind": "private",
+   "province": "CA",
+   "domain": "christiedigital.com",
+   "start": [
+    "https://www.christiedigital.com/careers"
+   ]
+  },
+  {
+   "name": "Clearpath Robotics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clearpathrobotics.com",
+   "start": [
+    "https://www.clearpathrobotics.com/careers"
+   ]
+  },
+  {
+   "name": "Kinova",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kinovarobotics.com",
+   "start": [
+    "https://www.kinovarobotics.com/careers"
+   ]
+  },
+  {
+   "name": "Robotiq",
+   "kind": "private",
+   "province": "CA",
+   "domain": "robotiq.com",
+   "start": [
+    "https://www.robotiq.com/careers"
+   ]
+  },
+  {
+   "name": "Conestoga Meats",
+   "kind": "private",
+   "province": "CA",
+   "domain": "conestogameats.com",
+   "start": [
+    "https://www.conestogameats.com/careers"
+   ]
+  },
+  {
+   "name": "Ivaco",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ivacorm.com",
+   "start": [
+    "https://www.ivacorm.com/careers"
+   ]
+  },
+  {
+   "name": "Aluminerie Alouette",
+   "kind": "private",
+   "province": "CA",
+   "domain": "alouette.com",
+   "start": [
+    "https://www.alouette.com/careers"
+   ]
+  },
+  {
+   "name": "Artemis Gold",
+   "kind": "private",
+   "province": "CA",
+   "domain": "artemisgoldinc.com",
+   "start": [
+    "https://www.artemisgoldinc.com/careers"
+   ]
+  },
+  {
+   "name": "Imperial Metals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "imperialmetals.com",
+   "start": [
+    "https://www.imperialmetals.com/careers"
+   ]
+  },
+  {
+   "name": "Iron Ore Company of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ironore.ca",
+   "start": [
+    "https://www.ironore.ca/careers"
+   ]
+  },
+  {
+   "name": "Baffinland",
+   "kind": "private",
+   "province": "CA",
+   "domain": "baffinland.com",
+   "start": [
+    "https://www.baffinland.com/careers"
+   ]
+  },
+  {
+   "name": "Westshore Terminals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westshore.com",
+   "start": [
+    "https://www.westshore.com/careers"
+   ]
+  },
+  {
+   "name": "Rocky Mountain Equipment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockymtn.com",
+   "start": [
+    "https://www.rockymtn.com/careers"
+   ]
+  },
+  {
+   "name": "Hewitt",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hewitt.ca",
+   "start": [
+    "https://www.hewitt.ca/careers"
+   ]
+  },
+  {
+   "name": "Herc Rentals",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hercrentals.com",
+   "start": [
+    "https://www.hercrentals.com/careers"
+   ]
+  },
+  {
+   "name": "Chemtrade",
+   "kind": "private",
+   "province": "CA",
+   "domain": "chemtradelogistics.com",
+   "start": [
+    "https://www.chemtradelogistics.com/careers"
+   ]
+  },
+  {
+   "name": "Brenntag Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "brenntag.ca",
+   "start": [
+    "https://www.brenntag.ca/careers"
+   ]
+  }
+ ]
+}
