@@ -376,9 +376,9 @@ class PdfList(unittest.TestCase):
         self.assertIn("no readable text", driver["retrieval_error"])
 
     def test_words_that_only_describe_the_link_are_no_title(self):
-        for words in ("Click Here", "click here for the full posting.", "Download Job Description", "Learn More", "PDF", "Voir l'offre"):
+        for words in ("Click Here", "click here for the full posting.", "Download Job Description", "Learn More", "PDF", "Voir l'offre", "Download a full description of the opportunity here"):
             self.assertTrue(pdf_list.VAGUE.fullmatch(words), words)
-        for words in ("Cook", "Information Officer", "Job Developer", "Reader Services Clerk"):
+        for words in ("Cook", "Information Officer", "Job Developer", "Reader Services Clerk", "Office Clerk"):
             self.assertFalse(pdf_list.VAGUE.fullmatch(words), words)
         self.assertEqual(pdf_list.TAIL.sub("", "Coordinator, GIS View PDF"), "Coordinator, GIS")
 

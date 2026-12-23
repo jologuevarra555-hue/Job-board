@@ -17,6 +17,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from html import unescape
 from pathlib import Path
 
 from .abroad import abroad, places_here
@@ -93,7 +94,7 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
         "job_key": p["canonical_url"],
         "source_id": source["id"],
         "source_job_id": fields["source_job_id"],
-        "title": p["title"],
+        "title": unescape(p["title"]) if p["title"] else p["title"],       # AtkinsRéalis: "Ing&#233;nieur(e)"
         "company": source["company"],
         "location": location,
         "location_basis": basis,

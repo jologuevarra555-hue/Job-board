@@ -21772,6 +21772,20 @@
       "refresh_hours": 168
     },
     {
+      "id": "cmhatoronto",
+      "company": "CMHA Toronto",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=87723da6-70fb-45ce-9c54-e0b7dbd486d1&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "87723da6-70fb-45ce-9c54-e0b7dbd486d1",
+      "ccId": "19000101_000001",
+      "official_domain": "cmhato.org",
+      "found_on": "https://cmhato.org/about-us/careers/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
       "id": "foodbankwaterloo",
       "company": "The Food Bank of Waterloo Region",
       "adapter": "adp_wfn",
@@ -29317,13 +29331,15 @@
       "adapter": "schema_jobs",
       "url": "https://www.broadmeadcare.com/get-involved/work-with-us/",
       "job_path": "/job/",
+      "text_selector": ".awsm-job-content",
       "official_domain": "broadmeadcare.com",
-      "found_on": "https://www.broadmeadcare.com/",
-      "enabled": false,
+      "found_on": "https://www.broadmeadcare.com/get-involved/work-with-us/",
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
+      "home": "BC",
       "refresh_hours": 168,
-      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around."
+      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around. Its job pages give the place, the hours and the closing date; the full ad is a PDF that its robots.txt says not to read, so people open it on the site."
     },
     {
       "id": "genomebc",
@@ -29333,7 +29349,7 @@
       "title_selector": "h4",
       "official_domain": "genomebc.ca",
       "found_on": "https://www.genomebc.ca/about/working-at-genome-bc/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168,
@@ -29346,13 +29362,16 @@
       "url": "https://secure.collage.co/jobs/sources",
       "job_path": "^/jobs/sources/\\d+/?$",
       "text_selector": ".ATS-position-header, .ATS-position-description",
+      "title_prefix": "\\[\\d\\d-\\d+[\\]}]\\s*",
+      "skip_titles": "community living worker",
+      "skip_titles_note": "Left out: Community Living Worker. These ads name one home and describe the people who live there.",
       "also_official": [
         "collage.co"
       ],
       "also_official_note": "sourcesbc.ca/current-opportunities shows its list from Collage (its page loads collageEmbed(\"sources\")), checked 2026-12-23.",
       "official_domain": "sourcesbc.ca",
       "found_on": "https://www.sourcesbc.ca/current-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Surrey, BC",
       "refresh_hours": 168,

@@ -8,7 +8,7 @@ The owner wants **more official job sites of Canadian non-profits and charities*
 working on that name).
 
 **Where it stands** (2026-12-23)
-- **575 organizations are on**: 566 counted by matching the name lists with `sources.json` (464 by the same count at the start of the day), and nine more in the evening (robot check now and then, see below). What was added is under "Second session" below.
+- **579 organizations are on**: 566 counted by matching the name lists with `sources.json` (464 by the same count at the start of the day), and 13 more in the evening: twelve that show a robot check now and then (see below), and CMHA Toronto. What was added is under "Second session" below.
 - The first 103 added that day were read by the collection of 18:08 UTC: 79 have 505 jobs open, every one with its text; 24 have nothing open.
 - Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries stay off the board, as the owner decided for the private employers on 2026-12-23
   (`docs/PRIVATE.md`). It was also added to seven non-profits that were already on: `ymcaquebec`, `rickhansen`, `secondharvest`, `issbc`, `salvationarmy`, `archway`, `interiorcommunity`.
@@ -24,8 +24,11 @@ working on that name).
   the collecting is done, the owner will write to the employers and job sites and ask whether they want to stay on the board.
 - How chat 3 does it: these sites are switched on and read like any other, on the visits where the page opens. When the check comes up, that visit reads nothing and the saved jobs stay. The check is not solved, the reader does
   not pose as something else, and there are no extra tries to get past it (chat 3's own limit, told to the owner; `docs/HANDOFF.md` has the owner's earlier "Don't bypass robot checks").
-- They are `bgcwinnipeg`, `cornerstonewomen`, `burnsidegorge`, `cactusmontreal`, `ywcaquebec`, `anhbc`, `hullservices`, `clhmidland`, `posabilities` and
-  `laruedesfemmes`. All their texts were read before they were switched on; two postings of CLH that only build a pool are left out.
+- They are `bgcwinnipeg`, `cornerstonewomen`, `burnsidegorge`, `cactusmontreal`, `ywcaquebec`, `anhbc`, `hullservices`, `clhmidland`, `posabilities`, `laruedesfemmes`, `genomebc`, `sourcesbc` and `broadmeadcare`.
+  The full ads of `broadmeadcare` are PDFs that its robots.txt says not to read, so the board shows the place, the hours and the closing date, and people open the ad on the site.
+  All their texts were read before they were switched on. Left out: two postings of CLH that only build a pool, and Sources BC's "Community Living Worker" (these name one home and describe the people who live there).
+- HSC Foundation, C.D. Howe and MADD (madd.ca/pages/about-us/who-we-are/jobs-madd-canada/) also open now, with nothing open on 2026-12-23: look again. Moisson Québec answered 429, so it was left alone.
+- One more visit to the others that had refused: still "forbidden" (403) are Canadian Red Cross, Scouts Canada, March of Dimes, Lookout, Covenant House Toronto, LOFT and Imagine Canada; DIVERSEcity's robots.txt says no. They stay off.
 - The run's message says what a page without text does say: look for "One moment" and "sgcaptcha" in the log of "Collect jobs". In the collection of 18:08 UTC no site showed the check.
 - Not changed by this: only employers' own job sites, never Job Bank, LinkedIn or Indeed; no postings that describe the people of one home.
 
@@ -103,7 +106,7 @@ working on that name).
 - **Not usable:** only on Indeed, Jobboom, Jobillico, LinkedIn or SaskJobs (Montreal SPCA, Vecova, Skills Society, Volunteer Canada, Maison du Père, Welcome Hall Mission, Harvest Manitoba, Homes First, War Child, CUPS, Fondation
   du CHUM, Saskatoon Food Bank); other employers' jobs (Lifesaving Society BC, Saskatchewan Medical Association, Easter Seals Canada, SHN Foundation, MOA); abroad (Movember); general applications only (Inclusion Chilliwack,
   Cosmopolitan Industries); Community Living Thunder Bay (one posting of 2024); MCC (Salesforce); T-CARE (PDFs of 2015).
-- **Refused:** Community Living Upper Ottawa Valley ("noindex"), ADRA (robots.txt), Samaritan's Purse (403), Broadmead Care, C.D. Howe, Genome BC, HSC Foundation, Moisson Québec, Sources BC (robot check). `yukontransitionhome.ca`
+- **Refused:** Community Living Upper Ottawa Valley ("noindex"), ADRA (robots.txt), Samaritan's Purse (403), Moisson Québec (robot check, then 429). `yukontransitionhome.ca`
   is now a parked domain: never use it.
 - **Systems that may not or cannot be read:** UKG (Science World, YMCA of the National Capital Region, Mount Carmel Clinic), UKG Ready (Enviros, Kelowna's Gospel Mission), Rise People (Aunt Leah's, Britannia Mine Museum, UBCM and
   those named below), Rippling (FoodShare, Teach For Canada), StartDate ("noindex": Victoria Cool Aid, Canuck Place, Tamir), Aga Khan Foundation's BrassRing (needs a session).
@@ -323,8 +326,7 @@ working on that name).
     YW Calgary, Union Gospel Mission, Atira, PCRS, YMCA of Greater Toronto.
   - robots.txt says no: YMCA Calgary (Avanti).
   - The site refuses or shows a robot check: Canadian Red Cross, March of Dimes, Scouts Canada, Imagine Canada, Covenant House
-    Toronto, LOFT, Lookout, DIVERSEcity, Vecova, Science World, YWCA Edmonton, Easter Seals, MADD,
-    CMHA Toronto.
+    Toronto, LOFT, Lookout, DIVERSEcity, Vecova, Science World, YWCA Edmonton, Easter Seals.
 - **Only on Indeed or by e-mail, so no official list to read:** Chrysalis, Skills Society (partly), St. John Ambulance Alberta.
 - **No jobs open when looked at:** MS Canada, BGC Canada.
 - **Never guess an address:** Calgary Humane Society's page links to single EasyApply jobs only, so its list address is not known.

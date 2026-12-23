@@ -98,7 +98,7 @@ def find_date(s: str):
 
 
 CLOSE_LABELS = ("COMP END DATE", "CLOSING DATE")
-CLOSE_WORDS = re.compile(r"(closing\s+date|posting\s+closes?|closes?(?:\s+on)?|deadline|no\s+later\s+than|"
+CLOSE_WORDS = re.compile(r"(closing\s+(?:date|on)|posting\s+closes?|closes?(?:\s+on)?|deadline|no\s+later\s+than|"
                          r"received\s+by|submit[^\n]{0,100}?\bby\b)", re.I)
 OPEN_RE = re.compile(r"(open\s+until\s+filled|until\s+filled|continuous(?:ly)?\s+(?:posting|recruitment))", re.I)
 # right after "Closing date:", so that a later date (the first interviews, the end of a contract) is not taken for the deadline

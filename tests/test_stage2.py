@@ -83,6 +83,7 @@ class Fields(unittest.TestCase):
     def test_closing_date_variants(self):
         sub = "Applicants should submit a resume via email to hr@example.ca by 4:30 p.m. on "
         self.assertEqual(extract_fields(sub + "Friday, October 31, 2026.")[0]["closing_date"], "2026-10-31")
+        self.assertEqual(extract_fields("Closing on: Jan 29, 2027\nDownload the PDF")[0]["closing_date"], "2027-01-29")     # WP Job Openings
         f, by = extract_fields(sub + "Friday, October 31.")        # no year: never guessed
         self.assertEqual((f["closing_date"], f["closing_date_text"]), (None, "October 31"))
         f, _ = extract_fields("Posting closing date: Open Until Filled\n\nBody")
@@ -122,6 +123,13 @@ class Normalize(unittest.TestCase):
 
     def load(self, d):
         return storage.read_jobs(Path(d) / "normalized" / "jobs.json")["jobs"]
+
+    def test_an_accent_written_as_a_code_is_shown_as_the_letter(self):
+        """AtkinsRéalis, 2026-12-23: 194 titles stood on the board as "Ing&#233;nieur(e)"."""
+        with tempfile.TemporaryDirectory() as d:
+            self.setup(d, [raw_post("Ing&#233;nieur(e) &amp; analyste", "https://example.ca/a.pdf", NO_LABELS)])
+            normalize_all(d, [SOURCE])
+            self.assertEqual([j["title"] for j in self.load(d)], ["Ingénieur(e) & analyste"])
 
     def test_records_are_valid_and_honest(self):
         with tempfile.TemporaryDirectory() as d:
