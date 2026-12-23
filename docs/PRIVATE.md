@@ -4,7 +4,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, updated for Version 232)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 233)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 10:12 UTC)
@@ -20,6 +20,8 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. Before adding a name, look for it in `sources.json` (name, official domain and hiring site: a brand may be read through its owner) and under "Not read" below.
 
 **Open work, in this order**
+0. **From chat 2, closed on 2026-12-23** (details: "What chat 2 left, by category" in `docs/HANDOFF.md`): **Loblaw** is this chat's now (it fills in by itself; check it after about three more collections);
+   Shoppers Drug Mart is on nobody's list yet. The **backup reader** (`pipeline/scrapling_fetch.py`) tries again after a refusal, posing as Chrome: change it only when the owner has said yes.
 1. **Circle K: 10 jobs are left out, and they turn every "Collect jobs" run red.** Their addresses contain a non-breaking space
    (`.../R586414/Gérant-e-de-magasin<space>6000653-ACT`), so `pipeline/validate.py` says "posting_url is not a web address". Writing that space as `%C2%A0` when the
    `phenom` reader takes the address should do it. Not tried yet.
@@ -63,7 +65,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 - **Talent pool ads ("Talent Pool", "Future Opportunities", "Banque de candidatures", "General Application", "Expression of Interest") are not openings.** The owner had them removed on
   2026-12-23. `"skip_talent_pools": true` does it, by the title (`TALENT_POOL` in `pipeline/left_out.py`, tests in `tests/test_left_out.py`); all 791 entries of this list have it: 121 ads left the board.
   Real jobs with similar words stay ("Pipeline Technician", "join our team!", "Coordinator, Talent Pool").
-- **Not decided by the owner:** (a) the same ads of the other chats' employers, about 215 (TD 69, Sun Life 25, Deloitte 21, UHN 20, Alberta 12, Scotiabank 10...): the same option works there, but ask the owner and tell
+- **Not decided by the owner:** (a) the same ads of the employers that chats 1 and 2 added and of the public and non-profit ones, about 215 (TD 69, Sun Life 25, Deloitte 21, UHN 20, Alberta 12, Scotiabank 10...): the same option works there, but ask the owner and tell
   the chat whose list it is. Public employers do hire from such pools. (b) Jobs with an ordinary title whose text says "This posting is for a future vacancy": at least 105 on this list, 71 of them at BGIS. They stay.
 
 ## Who does what (so nothing is done twice)
@@ -75,7 +77,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
   Maple Leaf Foods, Porter Airlines, Emera.
 - **From chat 2's old list, given to chat 4 on 2026-12-22:** Costco, Sobeys, Lululemon, Shopify, KPMG, ATCO, CPKC, Home Hardware.
   Costco, Lululemon, ATCO, Sobeys and Shopify have entries in `sources.json` now; the rest stand in `candidates.json` still (see "Not read").
-  **Loblaw and its banners (Shoppers Drug Mart, No Frills, Real Canadian Superstore) stay with chat 2**, which is doing them.
+  **Loblaw and its banners (Shoppers Drug Mart, No Frills, Real Canadian Superstore)** came from chat 2 when it closed on 2026-12-23.
 - **Chat 4's lists** are `discover/candidates_private.json` (188 employers) and `discover/candidates_private2.json` (140 more; both are
   read together with `candidates.json` by `scripts/find_sites.py`). Staffing agencies and brands of a parent company that is already read
   are left out. Non-profits go to chat 3. The third list (368 more) is in four parts, `candidates_private3a.json` to `3d`, so that four
