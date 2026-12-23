@@ -3,6 +3,67 @@
 Chat 3 collects category 3 of the owner's plan (see "The three categories" in `docs/HANDOFF.md`). Its state is kept on this
 page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who both edit HANDOFF.md.
 
+## Start here (handoff for a new session, 2026-12-23, Version 230)
+The owner wants **more official job sites of Canadian non-profits and charities** and continues in a fresh session. This part is enough to begin; the rest of the page is for
+looking things up (search it for a name before working on that name).
+
+**Where it stands** (data of 2026-12-23, 10:12 UTC)
+- **467 organizations are on**, counted by matching the name lists with `sources.json` (the hand-kept total further down says 470). 428 of them have jobs open: 3,472 jobs.
+- In the collection of 09:01 UTC every one was read except two: Special Olympics Canada (HTTP 403) and CAA-Québec (Workday, HTTP 429). 39 have nothing open, which is normal.
+- The last things chat 3 did are live and checked: House of Friendship (3 jobs), CAA Saskatchewan (4), Outward Bound Canada (2), and the 14 jobs that exist in French only (Leon's 7,
+  L'Arche 4, The Brick 2, Tennis Canada 1).
+- Nothing of chat 3 is waiting to be saved.
+
+**First steps**
+1. A fresh checkout of `main`, then `CLAUDE.md`, `AGENTS.md`, `docs/HANDOFF.md` (above all "Where jobs may come from") and this page, then `bash scripts/session-start.sh`.
+2. Tell the other chats that you are the non-profit chat now. Private employers: `docs/PRIVATE.md`; public: `docs/PUBLIC.md`. Leave their employers to them.
+3. Before adding a name, look for it in `sources.json` (name and domain), in `discover/candidates*.json` (a name may stand on one list only; a test checks this) and on this page.
+
+**Open work, in this order**
+1. **Prepared, but switched off** (these are all of them):
+   - *Close to ready:* `creativeoptions` (Creative Options Regina, ADP: the trial read its one job, "Support Personnel". It supports people with disabilities, so read the text first).
+     `protectchildren` (Canadian Centre for Child Protection: 2 jobs read; the titles begin with "Careers:", which has to go). `collingwoodnh` (3 jobs read; the titles end in
+     "Internal/External Job Posting #...", which has to go).
+   - *Texts very short:* `metacentre` (about 550 characters, and it supports people with disabilities) and `lfsfamily` (about 300). Probably leave them off.
+   - *Text not found by the reader:* `liver` (Canadian Liver Foundation), `symewoolner`.
+   - *Try again another day:* `bbbscanada` (its site did not answer in time, twice), `winnipegsymphony` (its robots.txt answered with an error), `unitedwaycanada` and `bcnu` (nothing open), `mcconnell`
+     (BambooHR gives no list).
+   - *Leave off:* `workingwomen` and `ncsa` (the host of their files refuses, HTTP 403), `cmhayork` (moved to UKG), `youthdale` (its UKG links lead to pages without a job).
+2. **Special Olympics Canada** worked on 2026-12-22 and answered 403 in both collections of 2026-12-23. Its 2 saved jobs stay on the board meanwhile. If it keeps refusing, switch it off: a refusal is a no.
+3. **Hiring systems that can be read now, not tried for these yet:** Food Banks Canada (Teamtailor links on its own page; the `teamtailor` reader is new since Build 214), Catholic Children's Aid Society of
+   Toronto (Oracle, `camh_oracle`), Aga Khan Foundation Canada (`brassring`).
+4. **Hiring systems without a reader:** iCIMS (Alberta Motor Association, Pacific National Exhibition, Carefor; the private chat has sample pages in `discover/dump_private4.txt`, so ask it first), Paycor (United Way
+   Greater Toronto), hrmdirect.com (Workplace Safety and Prevention Services), TalentNest (PACE), sigma-rh (Elementary Teachers' Federation of Ontario). A reader is worth writing when it opens several employers.
+5. **Look again:** the organizations below under "No jobs open that day" and "Nothing open". They were only looked at on 2026-12-22.
+6. **New names are nearly used up:** of 245 well-known names tried last, 208 were on a list already. The 13 non-profit lists hold 1,272 names, so a second look at old ones gives more than new names.
+
+**How to add an organization**
+1. *Which hiring system?* Put the names in a new `discover/candidates_nonprofits9.json` (copy the layout of `candidates_nonprofits8.json`), save, and start **Find job sites**:
+   ```bash
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:nonprofits9"
+   ```
+   `ref` can also be the `chat/...` branch that `safe-push.sh` prints, while it still exists, so there is no need to wait for the merge. Each organization is one `FOUND {...}` line in the run's log.
+   This session's own computer cannot open most hiring sites; GitHub's can, so lookups and trials run there.
+2. *Entry:* add it to `sources.json` with `"enabled": false` and a `"home"` (for example "Windsor ON"). Copy the options of an organization that uses the same reader and is on. If the jobs are on another domain, add
+   `"also_official": ["exact.host"]`; do not edit `pipeline/trust.py`.
+3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. Look at the titles, places, dates and texts.
+4. *Read the texts* of every organization that supports people with disabilities or in their homes. A posting that describes the one person (or the people of one home) who would be supported does not go on the board. The
+   trial marks some with "READ FIRST", but not all. Leave them out with `skip_titles`. Volunteer roles and "general application" entries are left out the same way.
+5. *Good trial:* `"enabled": true`. Not good: leave it off and write the reason here.
+6. *No reader fits:* put page addresses in `discover/dump_urls_chat3aj.txt` and run `only` = `dump:dump_urls_chat3aj`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+7. *Before saving:* `python3 scripts/run_tests.py` (two to three minutes).
+
+**Good to know**
+- **A refusal is a no:** robots.txt, a robot check ("One moment, please..."), 403, 429 and pages marked "noindex" are respected, and not gone around with another tool. Never guess an address.
+- **A save can be held** when another chat changed the same file after you started ("Concurrent changes"). Merge the newest `main`, keep both sides, run the tests and save again. Shared readers are where this happens.
+- After your save is merged, begin again from the newest `main`: it holds your work as one new commit, and an old checkout would see its own lines twice.
+- `retrieved_at` in `data/raw/<id>/postings.json` only moves when the jobs changed. An old date does not mean that the site was not read; the log of "Collect jobs" says that.
+- One bad run is not a changed site: at 00:41 UTC on 2026-12-23, 20 sites with their own pages or PDF files gave no text, and at 09:01 all 20 were read again (cause not looked into).
+- **Decided by the owner:** hospitals, universities and Crown corporations are public. **Told to the owner, no objection so far:** unions, professional bodies, automobile clubs, Blue Cross, independent
+  schools and sport organizations count as non-profit; credit unions and co-ops as private.
+- **Old branches:** `chat/1222-051927-22131-2800`, `chat/1222-053249-22744-11582` and `chat/1222-123720-3386-24334` were chat 3's; everything in them is on `main`. The owner agreed on 2026-12-22 to delete these three,
+  but a chat session is not allowed to; the owner can do it on GitHub's branches page. The other old `chat/...` branches are not chat 3's: leave them.
+
 ## How chat 3 works
 - The first list of organizations is in `discover/candidates.json`: every entry with `"kind": "nonprofit"` (from "Boyle Street
   Community Services" on). The second list is chat 3's own file, `discover/candidates_nonprofits.json`; add new ones there.
@@ -35,7 +96,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Switched on after the third trial, 49 more:**
   - ADP: The Alex, TELUS World of Science Edmonton, Calgary Zoo, Parkland CLASS, Mental Health Commission of Canada, Manitoba
     Possible, MAGMA, Surrey Place, Ottawa Humane Society, Youth Services Bureau of Ottawa, Royal Botanical Gardens, Mission Services of
-    Hamilton, YWCA Saskatoon, Creative Options Regina; Stella's Circle (empty that day).
+    Hamilton, YWCA Saskatoon; Stella's Circle (empty that day). Creative Options Regina passed too, but was never switched on.
   - BambooHR: YESS, Amii, Greater Vancouver Food Bank, Cuso, Mitacs, Association for New Canadians, The Stop, Canadian Opera
     Company, Wesley Urban Ministries. Workable: Vision Loss Rehabilitation Canada. HiringPlatform: Lumenus.
   - Dayforce: Connective, Canadian Hearing Services, Peel CAS, Circle of Care, Indwell, Evergreen; Compassion Canada (empty).
@@ -178,9 +239,7 @@ page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who bot
 - **Community Living Essex County:** its "PTI SW - Kingsville" postings tell the care needs of the people at one house. They are
   left out by title (`skip_titles`); the other jobs are read. The trial's "READ FIRST" check now knows this wording.
 - **Left out on purpose:** SACLA (Lethbridge) and Spectrum Society (Vancouver): their postings describe the people who live in one home.
-- **In `sources.json`, still switched off:** Big Brothers Big Sisters of Canada (the setting is corrected, but its site did
-  not answer GitHub in time on two tries: try again another day), United Way Centraide Canada (only a call for nominations, so its layout is untested), the
-  entries that are being tried (2026-12-22): 28 + 30 more with PDF postings, and 28 found on the third list's own careers pages. CMHA York moved to UKG and stays off.
+- **In `sources.json`, still switched off:** see "Open work" under "Start here" at the top.
 - **SCOPE Society is on**, without its respite postings (`skip_titles`): the one of 2026-10-29 describes the person who would stay
   in the worker's home. `skip_titles` works for every reader and at once (`pipeline/left_out.py`, 2026-12-22): the
   board's list leaves such a posting out even while an older saved copy still has it, and the next read drops the copy. Before that, a

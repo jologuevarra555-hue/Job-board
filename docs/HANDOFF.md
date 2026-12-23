@@ -15,6 +15,7 @@ The owner sorts every employer into one of three categories. Use these names whe
 - **Who does what:** chat 3 (new on 2026-12-22) looks for category 3 and keeps its list and state in `docs/NONPROFITS.md`.
   Chats 1 and 2 keep their own lists below, which are categories 1 and 2. If you meet a non-profit that is not on your list,
   leave it to chat 3; chat 3 leaves government and businesses to chats 1 and 2.
+- **Non-profits (chat 3's work):** a new chat begins with "Start here" at the top of `docs/NONPROFITS.md`.
 - **Private organizations (chat 4's work):** a new chat begins with "Start here" at the top of `docs/PRIVATE.md`.
 - **All three categories:** Canadian jobs only, from the employer's own official job site.
 - **In-between cases:** hospitals, universities and Crown corporations count as **public** (the owner decided this on 2026-12-22).
