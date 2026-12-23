@@ -1,0 +1,608 @@
+{
+ "note": "The Private chat's thirteenth list, part a of a-b: employers with 100 or more staff from the public lists of Canada's Top Employers 2026-2027 (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "AME Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "amegroup.ca",
+   "start": [
+    "https://www.amegroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "Admiral Insurance Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "admiral.com",
+   "start": [
+    "https://admiraljobs.ca/"
+   ]
+  },
+  {
+   "name": "Advanced Solutions (DXC)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "advancedsolutions.ca",
+   "start": [
+    "https://www.advancedsolutions.ca/careers"
+   ]
+  },
+  {
+   "name": "Aquifer Group of Companies",
+   "kind": "private",
+   "province": "CA",
+   "domain": "aquifergroup.ca",
+   "start": [
+    "https://aquifergroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "Arctic Co-operatives",
+   "kind": "private",
+   "province": "CA",
+   "domain": "arctic-coop.com",
+   "start": [
+    "https://arctic-coop.com/index.php/careers/"
+   ]
+  },
+  {
+   "name": "Artis REIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "artisreit.com",
+   "start": [
+    "https://www.artisreit.com/careers/"
+   ]
+  },
+  {
+   "name": "Atwill-Morin",
+   "kind": "private",
+   "province": "CA",
+   "domain": "atwillmorin.ca",
+   "start": [
+    "https://atwillmorin.ca/en/careers/"
+   ]
+  },
+  {
+   "name": "Audiokinetic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "audiokinetic.com",
+   "start": [
+    "https://www.audiokinetic.com/en/about/careers/"
+   ]
+  },
+  {
+   "name": "BCF Business Law",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bcf.ca",
+   "start": [
+    "https://www.bcf.ca/en/careers"
+   ]
+  },
+  {
+   "name": "BluEarth Renewables",
+   "kind": "private",
+   "province": "CA",
+   "domain": "bluearthrenewables.com",
+   "start": [
+    "https://bluearthrenewables.com/careers/"
+   ]
+  },
+  {
+   "name": "Blue Cross Canassurance (Quebec Blue Cross)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "qc.bluecross.ca",
+   "start": [
+    "https://qc.bluecross.ca/about-us/careers"
+   ]
+  },
+  {
+   "name": "Boomi",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boomi.com",
+   "start": [
+    "https://boomi.com/company/careers/"
+   ]
+  },
+  {
+   "name": "Boughton Law",
+   "kind": "private",
+   "province": "CA",
+   "domain": "boughtonlaw.com",
+   "start": [
+    "https://www.boughtonlaw.com/careers/"
+   ]
+  },
+  {
+   "name": "Broadsign",
+   "kind": "private",
+   "province": "CA",
+   "domain": "broadsign.com",
+   "start": [
+    "https://broadsign.com/careers/"
+   ]
+  },
+  {
+   "name": "Crozier Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cfcrozier.ca",
+   "start": [
+    "https://www.cfcrozier.ca/careers/"
+   ]
+  },
+  {
+   "name": "CBCL",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cbcl.ca",
+   "start": [
+    "https://www.cbcl.ca/careers"
+   ]
+  },
+  {
+   "name": "Caltrax",
+   "kind": "private",
+   "province": "CA",
+   "domain": "caltrax.ca",
+   "start": [
+    "https://caltrax.ca/careers/"
+   ]
+  },
+  {
+   "name": "Century Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "centurygroup.ca",
+   "start": [
+    "https://www.centurygroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Cerence AI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cerence.com",
+   "start": [
+    "https://www.cerence.com/careers"
+   ]
+  },
+  {
+   "name": "CityWest",
+   "kind": "private",
+   "province": "CA",
+   "domain": "citywest.ca",
+   "start": [
+    "https://www.citywest.ca/careers"
+   ]
+  },
+  {
+   "name": "Clarins Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "clarins.ca",
+   "start": [
+    "https://www.clarins.ca/careers"
+   ]
+  },
+  {
+   "name": "Computer Room Services Corporation",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crsc.ca",
+   "start": [
+    "https://www.crsc.ca/careers"
+   ]
+  },
+  {
+   "name": "Crakmedia",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crakmedia.com",
+   "start": [
+    "https://crakmedia.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Croesus",
+   "kind": "private",
+   "province": "CA",
+   "domain": "croesus.com",
+   "start": [
+    "https://www.croesus.com/careers/"
+   ]
+  },
+  {
+   "name": "Crowe BGK",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crowebgk.com",
+   "start": [
+    "https://www.crowe.com/ca/crowebgk/careers"
+   ]
+  },
+  {
+   "name": "Crown Property Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crownpropertymanagement.ca",
+   "start": [
+    "https://www.crownpropertymanagement.ca/careers"
+   ]
+  },
+  {
+   "name": "Crown Realty Partners",
+   "kind": "private",
+   "province": "CA",
+   "domain": "crownrealtypartners.com",
+   "start": [
+    "https://www.crownrealtypartners.com/careers"
+   ]
+  },
+  {
+   "name": "DRW Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "drw.com",
+   "start": [
+    "https://www.drw.com/work-at-drw"
+   ]
+  },
+  {
+   "name": "Dash Social",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dashsocial.com",
+   "start": [
+    "https://www.dashsocial.com/careers"
+   ]
+  },
+  {
+   "name": "Dig Insights",
+   "kind": "private",
+   "province": "CA",
+   "domain": "diginsights.com",
+   "start": [
+    "https://diginsights.com/careers/"
+   ]
+  },
+  {
+   "name": "Drax Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "drax.com",
+   "start": [
+    "https://www.drax.com/ca/careers/"
+   ]
+  },
+  {
+   "name": "DJB Chartered Professional Accountants",
+   "kind": "private",
+   "province": "CA",
+   "domain": "djb.com",
+   "start": [
+    "https://www.djb.com/careers/"
+   ]
+  },
+  {
+   "name": "EDI Environmental Dynamics",
+   "kind": "private",
+   "province": "CA",
+   "domain": "edynamics.com",
+   "start": [
+    "https://edynamics.com/careers/"
+   ]
+  },
+  {
+   "name": "ETRO Construction",
+   "kind": "private",
+   "province": "CA",
+   "domain": "etroconstruction.com",
+   "start": [
+    "https://etroconstruction.com/careers/"
+   ]
+  },
+  {
+   "name": "Ecclesiastical Insurance Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ecclesiastical.ca",
+   "start": [
+    "https://www.ecclesiastical.ca/careers/"
+   ]
+  },
+  {
+   "name": "Elopak Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "elopak.com",
+   "start": [
+    "https://www.elopak.com/career/"
+   ]
+  },
+  {
+   "name": "FCT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fct.ca",
+   "start": [
+    "https://fct.ca/careers/"
+   ]
+  },
+  {
+   "name": "FIRST Insurance Funding of Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "firstinsurancefunding.ca",
+   "start": [
+    "https://www.firstinsurancefunding.ca/careers"
+   ]
+  },
+  {
+   "name": "Farm Mutual Re",
+   "kind": "private",
+   "province": "CA",
+   "domain": "farmmutualre.com",
+   "start": [
+    "https://www.farmmutualre.com/careers"
+   ]
+  },
+  {
+   "name": "Fengate Asset Management",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fengate.com",
+   "start": [
+    "https://fengate.com/careers/"
+   ]
+  },
+  {
+   "name": "Fleetway",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fleetway.ca",
+   "start": [
+    "https://www.fleetway.ca/careers/"
+   ]
+  },
+  {
+   "name": "Fresche Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "freschesolutions.com",
+   "start": [
+    "https://freschesolutions.com/careers/"
+   ]
+  },
+  {
+   "name": "Fundserv",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fundserv.com",
+   "start": [
+    "https://www.fundserv.com/careers/"
+   ]
+  },
+  {
+   "name": "Fusion Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fusioncu.com",
+   "start": [
+    "https://www.fusioncu.com/careers"
+   ]
+  },
+  {
+   "name": "GINCOR Werx",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gincorwerx.com",
+   "start": [
+    "https://www.gincorwerx.com/careers"
+   ]
+  },
+  {
+   "name": "Gilead Sciences Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "gilead.ca",
+   "start": [
+    "https://www.gilead.com/careers"
+   ]
+  },
+  {
+   "name": "Great Little Box Company",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greatlittlebox.com",
+   "start": [
+    "https://www.greatlittlebox.com/careers/"
+   ]
+  },
+  {
+   "name": "Bel Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupe-bel.com",
+   "start": [
+    "https://www.groupe-bel.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Groupe CH (Montreal Canadiens, evenko)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupech.com",
+   "start": [
+    "https://groupech.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Groupe Marcelle",
+   "kind": "private",
+   "province": "CA",
+   "domain": "groupemarcelle.com",
+   "start": [
+    "https://groupemarcelle.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Harper Grey",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harpergrey.com",
+   "start": [
+    "https://www.harpergrey.com/careers/"
+   ]
+  },
+  {
+   "name": "Hyundai Capital Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hyundaicapital.ca",
+   "start": [
+    "https://www.hyundaicapital.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Integrated Sustainability",
+   "kind": "private",
+   "province": "CA",
+   "domain": "integratedsustainability.ca",
+   "start": [
+    "https://integratedsustainability.ca/careers/"
+   ]
+  },
+  {
+   "name": "Johnston Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "johnstongroup.ca",
+   "start": [
+    "https://www.johnstongroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "KGS Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kgsgroup.com",
+   "start": [
+    "https://www.kgsgroup.com/careers/"
+   ]
+  },
+  {
+   "name": "KTI Limited",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kti.ca",
+   "start": [
+    "https://www.kti.ca/careers"
+   ]
+  },
+  {
+   "name": "Klick Health",
+   "kind": "private",
+   "province": "CA",
+   "domain": "klick.com",
+   "start": [
+    "https://careers.klick.com/"
+   ]
+  },
+  {
+   "name": "LBMX",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lbmx.com",
+   "start": [
+    "https://www.lbmx.com/careers"
+   ]
+  },
+  {
+   "name": "LEA Consulting",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lea.ca",
+   "start": [
+    "https://www.lea.ca/careers/"
+   ]
+  },
+  {
+   "name": "Laurentide Controls",
+   "kind": "private",
+   "province": "CA",
+   "domain": "laurentide.com",
+   "start": [
+    "https://www.laurentide.com/careers/"
+   ]
+  },
+  {
+   "name": "Lawrie Insurance Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lawrieinsurance.com",
+   "start": [
+    "https://lawriegroup.com/careers/"
+   ]
+  },
+  {
+   "name": "Legend",
+   "kind": "private",
+   "province": "CA",
+   "domain": "legend.com",
+   "start": [
+    "https://www.legend.com/careers"
+   ]
+  },
+  {
+   "name": "Longboard Products",
+   "kind": "private",
+   "province": "CA",
+   "domain": "longboardproducts.com",
+   "start": [
+    "https://longboardproducts.com/careers/"
+   ]
+  },
+  {
+   "name": "MSC Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "msc.com",
+   "start": [
+    "https://www.msc.com/en/careers"
+   ]
+  },
+  {
+   "name": "MUFG Investor Services",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mufg-investorservices.com",
+   "start": [
+    "https://www.mufg-investorservices.com/careers/"
+   ]
+  },
+  {
+   "name": "Maples Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maples.com",
+   "start": [
+    "https://maples.com/careers"
+   ]
+  },
+  {
+   "name": "Maximus Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "maximuscanada.ca",
+   "start": [
+    "https://maximuscanada.ca/careers/"
+   ]
+  }
+ ]
+}

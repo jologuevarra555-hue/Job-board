@@ -1,0 +1,662 @@
+{
+ "note": "The Private chat's fourteenth list, part b of a-e: winners of Canada's Best Managed Companies 2026 that no other list names, with the web address the award's own public list gives (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Hundseth Power Line Construction",
+   "kind": "private",
+   "province": "SK",
+   "domain": "hundseth.ca",
+   "start": [
+    "https://www.hundseth.ca/careers"
+   ]
+  },
+  {
+   "name": "John Ross & Sons Limited",
+   "kind": "private",
+   "province": "NS",
+   "domain": "jrsons.ca",
+   "start": [
+    "https://www.jrsons.ca/careers"
+   ]
+  },
+  {
+   "name": "Lopes Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lopes.ca",
+   "start": [
+    "https://www.lopes.ca/careers"
+   ]
+  },
+  {
+   "name": "Mancal Corporation",
+   "kind": "private",
+   "province": "AB",
+   "domain": "mancal.com",
+   "start": [
+    "https://www.mancal.com/careers"
+   ]
+  },
+  {
+   "name": "Mondetta",
+   "kind": "private",
+   "province": "MB",
+   "domain": "mondetta.com",
+   "start": [
+    "https://www.mondetta.com/careers"
+   ]
+  },
+  {
+   "name": "Nutra Holdings",
+   "kind": "private",
+   "province": "NL",
+   "domain": "nutraholdings.com",
+   "start": [
+    "https://www.nutraholdings.com/careers"
+   ]
+  },
+  {
+   "name": "QScale",
+   "kind": "private",
+   "province": "QC",
+   "domain": "qscale.com",
+   "start": [
+    "https://www.qscale.com/careers"
+   ]
+  },
+  {
+   "name": "Rebel Vac Systems",
+   "kind": "private",
+   "province": "AB",
+   "domain": "rebelvac.ca",
+   "start": [
+    "https://www.rebelvac.ca/careers"
+   ]
+  },
+  {
+   "name": "Rochon Building Corporation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rochonbuildingcorp.com",
+   "start": [
+    "https://www.rochonbuildingcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Rohit Group",
+   "kind": "private",
+   "province": "AB",
+   "domain": "rohitgroup.com",
+   "start": [
+    "https://www.rohitgroup.com/careers"
+   ]
+  },
+  {
+   "name": "SKYGRiD Construction Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "skygrid.ca",
+   "start": [
+    "https://www.skygrid.ca/careers"
+   ]
+  },
+  {
+   "name": "Taste of Nature Foods Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tasteofnature.com",
+   "start": [
+    "https://www.tasteofnature.com/careers"
+   ]
+  },
+  {
+   "name": "Team Group Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "team-group.com",
+   "start": [
+    "https://www.team-group.com/careers"
+   ]
+  },
+  {
+   "name": "The Crump Group Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "thecrumpgroup.ca",
+   "start": [
+    "https://www.thecrumpgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Thames River Chemical",
+   "kind": "private",
+   "province": "ON",
+   "domain": "trc-corp.com",
+   "start": [
+    "https://www.trc-corp.com/careers"
+   ]
+  },
+  {
+   "name": "WPIC Marketing + Technologies",
+   "kind": "private",
+   "province": "BC",
+   "domain": "wpic.co",
+   "start": [
+    "https://www.wpic.co/careers"
+   ]
+  },
+  {
+   "name": "Wyse Meter Solutions",
+   "kind": "private",
+   "province": "ON",
+   "domain": "wysemeter.com",
+   "start": [
+    "https://www.wysemeter.com/careers"
+   ]
+  },
+  {
+   "name": "A V Gauge & Fixture Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "avgauge.com",
+   "start": [
+    "https://www.avgauge.com/careers"
+   ]
+  },
+  {
+   "name": "Acadian Construction",
+   "kind": "private",
+   "province": "NB",
+   "domain": "acadianconstruction.com",
+   "start": [
+    "https://www.acadianconstruction.com/careers"
+   ]
+  },
+  {
+   "name": "Acadian Seaplants Limited",
+   "kind": "private",
+   "province": "NS",
+   "domain": "acadianseaplants.com",
+   "start": [
+    "https://www.acadianseaplants.com/careers"
+   ]
+  },
+  {
+   "name": "Adastra Corporation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "adastracorp.com",
+   "start": [
+    "https://www.adastracorp.com/careers"
+   ]
+  },
+  {
+   "name": "AFD Petroleum Ltd.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "afdpetroleum.com",
+   "start": [
+    "https://www.afdpetroleum.com/careers"
+   ]
+  },
+  {
+   "name": "Agilus Work Solutions",
+   "kind": "private",
+   "province": "AB",
+   "domain": "agilus.ca",
+   "start": [
+    "https://www.agilus.ca/careers"
+   ]
+  },
+  {
+   "name": "Agri-Marché Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "agri-marche.com",
+   "start": [
+    "https://www.agri-marche.com/careers"
+   ]
+  },
+  {
+   "name": "Agrocrop Exports Ltd",
+   "kind": "private",
+   "province": "ON",
+   "domain": "agrocropexports.com",
+   "start": [
+    "https://www.agrocropexports.com/careers"
+   ]
+  },
+  {
+   "name": "AIL Group of Companies",
+   "kind": "private",
+   "province": "NB",
+   "domain": "ail.ca",
+   "start": [
+    "https://www.ail.ca/careers"
+   ]
+  },
+  {
+   "name": "AirSprint Inc.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "airsprint.com",
+   "start": [
+    "https://www.airsprint.com/careers"
+   ]
+  },
+  {
+   "name": "Airstart Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "airstart.com",
+   "start": [
+    "https://www.airstart.com/careers"
+   ]
+  },
+  {
+   "name": "All Weather Group",
+   "kind": "private",
+   "province": "AB",
+   "domain": "allweathergroup.ca",
+   "start": [
+    "https://www.allweathergroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Alliance Energy Ltd.",
+   "kind": "private",
+   "province": "SK",
+   "domain": "alliance-energy.com",
+   "start": [
+    "https://www.alliance-energy.com/careers"
+   ]
+  },
+  {
+   "name": "Almag Aluminum",
+   "kind": "private",
+   "province": "ON",
+   "domain": "almag.com",
+   "start": [
+    "https://www.almag.com/careers"
+   ]
+  },
+  {
+   "name": "Altis Recruitment & Technology Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "altisrecruitment.com",
+   "start": [
+    "https://www.altisrecruitment.com/careers"
+   ]
+  },
+  {
+   "name": "Amisco",
+   "kind": "private",
+   "province": "QC",
+   "domain": "amisco.com",
+   "start": [
+    "https://www.amisco.com/careers"
+   ]
+  },
+  {
+   "name": "Anatolia Tile + Stone",
+   "kind": "private",
+   "province": "ON",
+   "domain": "anatoliatile.com",
+   "start": [
+    "https://www.anatoliatile.com/careers"
+   ]
+  },
+  {
+   "name": "Aplin",
+   "kind": "private",
+   "province": "AB",
+   "domain": "aplin.com",
+   "start": [
+    "https://www.aplin.com/careers"
+   ]
+  },
+  {
+   "name": "Apollo Health and Beauty Care",
+   "kind": "private",
+   "province": "ON",
+   "domain": "apollocorp.com",
+   "start": [
+    "https://www.apollocorp.com/careers"
+   ]
+  },
+  {
+   "name": "Arbor Memorial",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arbormemorial.com",
+   "start": [
+    "https://www.arbormemorial.com/careers"
+   ]
+  },
+  {
+   "name": "Arconas",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arconas.com",
+   "start": [
+    "https://www.arconas.com/careers"
+   ]
+  },
+  {
+   "name": "Armco Group of Companies",
+   "kind": "private",
+   "province": "NS",
+   "domain": "armcocapital.com",
+   "start": [
+    "https://www.armcocapital.com/careers"
+   ]
+  },
+  {
+   "name": "Armstrong Fluid Technology",
+   "kind": "private",
+   "province": "ON",
+   "domain": "armstrongfluidtechnology.com",
+   "start": [
+    "https://www.armstrongfluidtechnology.com/careers"
+   ]
+  },
+  {
+   "name": "Artitalia Group Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "artitalia.com",
+   "start": [
+    "https://www.artitalia.com/careers"
+   ]
+  },
+  {
+   "name": "ASL Distribution Services Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "asldistribution.com",
+   "start": [
+    "https://www.asldistribution.com/careers"
+   ]
+  },
+  {
+   "name": "ASL Paving Ltd.",
+   "kind": "private",
+   "province": "SK",
+   "domain": "aslpaving.ca",
+   "start": [
+    "https://www.aslpaving.ca/careers"
+   ]
+  },
+  {
+   "name": "Atlantic Coated Papers",
+   "kind": "private",
+   "province": "ON",
+   "domain": "atlanticcoatedpapers.com",
+   "start": [
+    "https://www.atlanticcoatedpapers.com/careers"
+   ]
+  },
+  {
+   "name": "ATS Traffic Ltd.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "atstraffic.ca",
+   "start": [
+    "https://www.atstraffic.ca/careers"
+   ]
+  },
+  {
+   "name": "Bäckerhaus Veit Ltd.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "backerhausveit.com",
+   "start": [
+    "https://www.backerhausveit.com/careers"
+   ]
+  },
+  {
+   "name": "BEST - For a cleaner world",
+   "kind": "private",
+   "province": "BC",
+   "domain": "best.ca",
+   "start": [
+    "https://www.best.ca/careers"
+   ]
+  },
+  {
+   "name": "Bill Gosling Outsourcing",
+   "kind": "private",
+   "province": "ON",
+   "domain": "billgosling.com",
+   "start": [
+    "https://www.billgosling.com/careers"
+   ]
+  },
+  {
+   "name": "Blue Water Group",
+   "kind": "private",
+   "province": "NS",
+   "domain": "bluewatergroup.ca",
+   "start": [
+    "https://www.bluewatergroup.ca/careers"
+   ]
+  },
+  {
+   "name": "BMI Canada Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bmicanada.com",
+   "start": [
+    "https://www.bmicanada.com/careers"
+   ]
+  },
+  {
+   "name": "Boire & Frères inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "boire.ca",
+   "start": [
+    "https://www.boire.ca/careers"
+   ]
+  },
+  {
+   "name": "Bond Brand Loyalty",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bondbrandloyalty.com",
+   "start": [
+    "https://www.bondbrandloyalty.com/careers"
+   ]
+  },
+  {
+   "name": "Borger Group of Companies",
+   "kind": "private",
+   "province": "AB",
+   "domain": "borger.ca",
+   "start": [
+    "https://www.borger.ca/careers"
+   ]
+  },
+  {
+   "name": "Boulangerie St-Méthode inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "boulangeriestmethode.com",
+   "start": [
+    "https://www.boulangeriestmethode.com/careers"
+   ]
+  },
+  {
+   "name": "Bradford Greenhouses Ltd.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bradfordgreenhouses.com",
+   "start": [
+    "https://www.bradfordgreenhouses.com/careers"
+   ]
+  },
+  {
+   "name": "BrettYoung",
+   "kind": "private",
+   "province": "MB",
+   "domain": "brettyoung.ca",
+   "start": [
+    "https://www.brettyoung.ca/careers"
+   ]
+  },
+  {
+   "name": "BroadGrain Commodities",
+   "kind": "private",
+   "province": "ON",
+   "domain": "broadgrain.com",
+   "start": [
+    "https://www.broadgrain.com/careers"
+   ]
+  },
+  {
+   "name": "Brock Solutions",
+   "kind": "private",
+   "province": "ON",
+   "domain": "brocksolutions.com",
+   "start": [
+    "https://www.brocksolutions.com/careers"
+   ]
+  },
+  {
+   "name": "Bryton Marine Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "bryton.com",
+   "start": [
+    "https://www.bryton.com/careers"
+   ]
+  },
+  {
+   "name": "C.A.T. Holding",
+   "kind": "private",
+   "province": "QC",
+   "domain": "cat.ca",
+   "start": [
+    "https://www.cat.ca/careers"
+   ]
+  },
+  {
+   "name": "Campus Living Centres",
+   "kind": "private",
+   "province": "ON",
+   "domain": "campuslivingcentres.com",
+   "start": [
+    "https://www.campuslivingcentres.com/careers"
+   ]
+  },
+  {
+   "name": "CANA Group of Companies",
+   "kind": "private",
+   "province": "AB",
+   "domain": "cana.ca",
+   "start": [
+    "https://www.cana.ca/careers"
+   ]
+  },
+  {
+   "name": "Canad Inns",
+   "kind": "private",
+   "province": "MB",
+   "domain": "canadinns.com",
+   "start": [
+    "https://www.canadinns.com/careers"
+   ]
+  },
+  {
+   "name": "Canada Moving",
+   "kind": "private",
+   "province": "ON",
+   "domain": "canadamoving.com",
+   "start": [
+    "https://www.canadamoving.com/careers"
+   ]
+  },
+  {
+   "name": "Canarm Ltd.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "canarm.com",
+   "start": [
+    "https://www.canarm.com/careers"
+   ]
+  },
+  {
+   "name": "Capital Paving Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "capitalpaving.net",
+   "start": [
+    "https://www.capitalpaving.net/careers"
+   ]
+  },
+  {
+   "name": "Caron Transportation Systems",
+   "kind": "private",
+   "province": "AB",
+   "domain": "carontransport.ca",
+   "start": [
+    "https://www.carontransport.ca/careers"
+   ]
+  },
+  {
+   "name": "CCI Inc.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "ccisolutions.ca",
+   "start": [
+    "https://www.ccisolutions.ca/careers"
+   ]
+  },
+  {
+   "name": "CEDA",
+   "kind": "private",
+   "province": "AB",
+   "domain": "ceda.com",
+   "start": [
+    "https://www.ceda.com/careers"
+   ]
+  },
+  {
+   "name": "CenterLine (Windsor) Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cntrline.com",
+   "start": [
+    "https://www.cntrline.com/careers"
+   ]
+  },
+  {
+   "name": "Chambers Transportation Group Ltd.",
+   "kind": "private",
+   "province": "BC",
+   "domain": "chambersgroup.co",
+   "start": [
+    "https://www.chambersgroup.co/careers"
+   ]
+  },
+  {
+   "name": "Charger Logistics",
+   "kind": "private",
+   "province": "ON",
+   "domain": "chargerlogistics.com",
+   "start": [
+    "https://www.chargerlogistics.com/careers"
+   ]
+  },
+  {
+   "name": "Cherubini Group of Companies",
+   "kind": "private",
+   "province": "NS",
+   "domain": "cherubinigroup.com",
+   "start": [
+    "https://www.cherubinigroup.com/careers"
+   ]
+  }
+ ]
+}

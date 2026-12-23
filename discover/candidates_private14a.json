@@ -1,0 +1,662 @@
+{
+ "note": "The Private chat's fourteenth list, part a of a-e: winners of Canada's Best Managed Companies 2026 that no other list names, with the web address the award's own public list gives (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "ABC Recycling",
+   "kind": "private",
+   "province": "BC",
+   "domain": "abcrecycling.com",
+   "start": [
+    "https://www.abcrecycling.com/careers"
+   ]
+  },
+  {
+   "name": "Adfast Canada Inc",
+   "kind": "private",
+   "province": "QC",
+   "domain": "adfast.store",
+   "start": [
+    "https://www.adfast.store/careers"
+   ]
+  },
+  {
+   "name": "Automobile en direct.com inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "automobileendirect.com",
+   "start": [
+    "https://www.automobileendirect.com/careers"
+   ]
+  },
+  {
+   "name": "Averna",
+   "kind": "private",
+   "province": "QC",
+   "domain": "averna.com",
+   "start": [
+    "https://www.averna.com/careers"
+   ]
+  },
+  {
+   "name": "Barkman",
+   "kind": "private",
+   "province": "MB",
+   "domain": "barkmanconcrete.com",
+   "start": [
+    "https://www.barkmanconcrete.com/careers"
+   ]
+  },
+  {
+   "name": "BE Power Equipment",
+   "kind": "private",
+   "province": "BC",
+   "domain": "bepowerequipment.com",
+   "start": [
+    "https://www.bepowerequipment.com/careers"
+   ]
+  },
+  {
+   "name": "Beaudoin Construction",
+   "kind": "private",
+   "province": "QC",
+   "domain": "beaudoincanada.com",
+   "start": [
+    "https://www.beaudoincanada.com/careers"
+   ]
+  },
+  {
+   "name": "BioScript Solutions",
+   "kind": "private",
+   "province": "NB",
+   "domain": "bioscript.ca",
+   "start": [
+    "https://www.bioscript.ca/careers"
+   ]
+  },
+  {
+   "name": "Birch Mountain Enterprises LP",
+   "kind": "private",
+   "province": "AB",
+   "domain": "bmel.ca",
+   "start": [
+    "https://www.bmel.ca/careers"
+   ]
+  },
+  {
+   "name": "Blendtek",
+   "kind": "private",
+   "province": "ON",
+   "domain": "blendtek.com",
+   "start": [
+    "https://www.blendtek.com/careers"
+   ]
+  },
+  {
+   "name": "Bondi Produce & Specialty Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bondiproduce.com",
+   "start": [
+    "https://www.bondiproduce.com/careers"
+   ]
+  },
+  {
+   "name": "Book Depot Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bookdepot.ca",
+   "start": [
+    "https://www.bookdepot.ca/careers"
+   ]
+  },
+  {
+   "name": "Caravan Group of Companies",
+   "kind": "private",
+   "province": "ON",
+   "domain": "caravangroup.com",
+   "start": [
+    "https://www.caravangroup.com/careers"
+   ]
+  },
+  {
+   "name": "Carrington Group of Companies",
+   "kind": "private",
+   "province": "AB",
+   "domain": "carrington.ca",
+   "start": [
+    "https://www.carrington.ca/careers"
+   ]
+  },
+  {
+   "name": "Centra Windows",
+   "kind": "private",
+   "province": "BC",
+   "domain": "centrawindows.com",
+   "start": [
+    "https://www.centrawindows.com/careers"
+   ]
+  },
+  {
+   "name": "Champlain Seafood",
+   "kind": "private",
+   "province": "NB",
+   "domain": "champlainseafood.com",
+   "start": [
+    "https://www.champlainseafood.com/careers"
+   ]
+  },
+  {
+   "name": "CMP Advanced Mechanical Solutions",
+   "kind": "private",
+   "province": "QC",
+   "domain": "cmpdifference.com",
+   "start": [
+    "https://www.cmpdifference.com/careers"
+   ]
+  },
+  {
+   "name": "Crawford Packaging",
+   "kind": "private",
+   "province": "ON",
+   "domain": "crawfordpackaging.com",
+   "start": [
+    "https://www.crawfordpackaging.com/careers"
+   ]
+  },
+  {
+   "name": "DE LA FONTAINE",
+   "kind": "private",
+   "province": "QC",
+   "domain": "delafontaine.com",
+   "start": [
+    "https://www.delafontaine.com/careers"
+   ]
+  },
+  {
+   "name": "GrainsConnect Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "grainsconnect.com",
+   "start": [
+    "https://www.grainsconnect.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Boucher Sports",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupebouchersports.com",
+   "start": [
+    "https://www.groupebouchersports.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Morneau",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupemorneau.com",
+   "start": [
+    "https://www.groupemorneau.com/careers"
+   ]
+  },
+  {
+   "name": "Gusto 54 Restaurant Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gusto54.com",
+   "start": [
+    "https://www.gusto54.com/careers"
+   ]
+  },
+  {
+   "name": "Ironclad Developments Inc.",
+   "kind": "private",
+   "province": "MB",
+   "domain": "ironcladdevelopments.ca",
+   "start": [
+    "https://www.ironcladdevelopments.ca/careers"
+   ]
+  },
+  {
+   "name": "ITI",
+   "kind": "private",
+   "province": "QC",
+   "domain": "iti.ca",
+   "start": [
+    "https://www.iti.ca/careers"
+   ]
+  },
+  {
+   "name": "JNE Welding",
+   "kind": "private",
+   "province": "SK",
+   "domain": "jnewelding.com",
+   "start": [
+    "https://www.jnewelding.com/careers"
+   ]
+  },
+  {
+   "name": "L. Fournier & Fils",
+   "kind": "private",
+   "province": "QC",
+   "domain": "fournier-fils.com",
+   "start": [
+    "https://www.fournier-fils.com/careers"
+   ]
+  },
+  {
+   "name": "LE GROUPE BEAUCAGE",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupebeaucage.com",
+   "start": [
+    "https://www.groupebeaucage.com/careers"
+   ]
+  },
+  {
+   "name": "lg2",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lg2.com",
+   "start": [
+    "https://www.lg2.com/careers"
+   ]
+  },
+  {
+   "name": "Logistik Unicorp Inc",
+   "kind": "private",
+   "province": "QC",
+   "domain": "logistikunicorp.com",
+   "start": [
+    "https://www.logistikunicorp.com/careers"
+   ]
+  },
+  {
+   "name": "Magna IV Engineering, Inc.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "magnaiv.com",
+   "start": [
+    "https://www.magnaiv.com/careers"
+   ]
+  },
+  {
+   "name": "McKeil Marine",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mckeil.com",
+   "start": [
+    "https://www.mckeil.com/careers"
+   ]
+  },
+  {
+   "name": "Medicom",
+   "kind": "private",
+   "province": "QC",
+   "domain": "medicom.com",
+   "start": [
+    "https://www.medicom.com/careers"
+   ]
+  },
+  {
+   "name": "Mevotech LP",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mevotech.com",
+   "start": [
+    "https://www.mevotech.com/careers"
+   ]
+  },
+  {
+   "name": "Mikisew Group of Companies",
+   "kind": "private",
+   "province": "AB",
+   "domain": "mikisewgroup.com",
+   "start": [
+    "https://www.mikisewgroup.com/careers"
+   ]
+  },
+  {
+   "name": "MOBIA",
+   "kind": "private",
+   "province": "NS",
+   "domain": "mobia.io",
+   "start": [
+    "https://www.mobia.io/careers"
+   ]
+  },
+  {
+   "name": "Modern Beauty Supplies",
+   "kind": "private",
+   "province": "AB",
+   "domain": "modernbeauty.com",
+   "start": [
+    "https://www.modernbeauty.com/careers"
+   ]
+  },
+  {
+   "name": "MP Lundy Construction Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mplundy.com",
+   "start": [
+    "https://www.mplundy.com/careers"
+   ]
+  },
+  {
+   "name": "NDT Global",
+   "kind": "private",
+   "province": "QC",
+   "domain": "ndt-global.com",
+   "start": [
+    "https://www.ndt-global.com/careers"
+   ]
+  },
+  {
+   "name": "Neighbourly Pharmacy",
+   "kind": "private",
+   "province": "ON",
+   "domain": "neighbourlypharmacy.ca",
+   "start": [
+    "https://www.neighbourlypharmacy.ca/careers"
+   ]
+  },
+  {
+   "name": "Norbec",
+   "kind": "private",
+   "province": "QC",
+   "domain": "norbec.com",
+   "start": [
+    "https://www.norbec.com/careers"
+   ]
+  },
+  {
+   "name": "Policaro Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "policaro.ca",
+   "start": [
+    "https://www.policaro.ca/careers"
+   ]
+  },
+  {
+   "name": "Polykar",
+   "kind": "private",
+   "province": "QC",
+   "domain": "polykar.com",
+   "start": [
+    "https://www.polykar.com/careers"
+   ]
+  },
+  {
+   "name": "Préval AG inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "prevalag.com",
+   "start": [
+    "https://www.prevalag.com/careers"
+   ]
+  },
+  {
+   "name": "Rockwood Custom Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "rockwoodcustomhomes.com",
+   "start": [
+    "https://www.rockwoodcustomhomes.com/careers"
+   ]
+  },
+  {
+   "name": "Roy.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "servicesroy.com",
+   "start": [
+    "https://www.servicesroy.com/careers"
+   ]
+  },
+  {
+   "name": "Rustica Foods",
+   "kind": "private",
+   "province": "QC",
+   "domain": "rusticafoods.com",
+   "start": [
+    "https://www.rusticafoods.com/careers"
+   ]
+  },
+  {
+   "name": "Seaboard Transport Group",
+   "kind": "private",
+   "province": "NS",
+   "domain": "seaboardtransportgroup.com",
+   "start": [
+    "https://www.seaboardtransportgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Seafair Capital",
+   "kind": "private",
+   "province": "NL",
+   "domain": "seafaircapital.com",
+   "start": [
+    "https://www.seafaircapital.com/careers"
+   ]
+  },
+  {
+   "name": "Seasons Retirement Communities",
+   "kind": "private",
+   "province": "ON",
+   "domain": "seasonsretirement.com",
+   "start": [
+    "https://www.seasonsretirement.com/careers"
+   ]
+  },
+  {
+   "name": "State Window Corporation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "statewindowcorp.com",
+   "start": [
+    "https://www.statewindowcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Synergie Canada Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "synergiecanada.com",
+   "start": [
+    "https://www.synergiecanada.com/careers"
+   ]
+  },
+  {
+   "name": "The PUR Company Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "thepurcompany.com",
+   "start": [
+    "https://www.thepurcompany.com/careers"
+   ]
+  },
+  {
+   "name": "The Universal Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "theuniversalgroup.ca",
+   "start": [
+    "https://www.theuniversalgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Therrien",
+   "kind": "private",
+   "province": "QC",
+   "domain": "gtherrien.com",
+   "start": [
+    "https://www.gtherrien.com/careers"
+   ]
+  },
+  {
+   "name": "Transit",
+   "kind": "private",
+   "province": "QC",
+   "domain": "transitinc.com",
+   "start": [
+    "https://www.transitinc.com/careers"
+   ]
+  },
+  {
+   "name": "Tri-Mach Group Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tri-machgroup.com",
+   "start": [
+    "https://www.tri-machgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Trudell Medical Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "trudellmedicalgroup.com",
+   "start": [
+    "https://www.trudellmedicalgroup.com/careers"
+   ]
+  },
+  {
+   "name": "TULLOCH",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tulloch.ca",
+   "start": [
+    "https://www.tulloch.ca/careers"
+   ]
+  },
+  {
+   "name": "Turf Care Products Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "turfcare.ca",
+   "start": [
+    "https://www.turfcare.ca/careers"
+   ]
+  },
+  {
+   "name": "Vos Collection",
+   "kind": "private",
+   "province": "ON",
+   "domain": "medspapartners.com",
+   "start": [
+    "https://www.medspapartners.com/careers"
+   ]
+  },
+  {
+   "name": "Wills Transfer Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "willstransfer.com",
+   "start": [
+    "https://www.willstransfer.com/careers"
+   ]
+  },
+  {
+   "name": "Algo Communication Products",
+   "kind": "private",
+   "province": "BC",
+   "domain": "algosolutions.com",
+   "start": [
+    "https://www.algosolutions.com/careers"
+   ]
+  },
+  {
+   "name": "ARTIKA FOR LIVING INC",
+   "kind": "private",
+   "province": "QC",
+   "domain": "artika.com",
+   "start": [
+    "https://www.artika.com/careers"
+   ]
+  },
+  {
+   "name": "Axxess International Inc",
+   "kind": "private",
+   "province": "QC",
+   "domain": "axxessintl.com",
+   "start": [
+    "https://www.axxessintl.com/careers"
+   ]
+  },
+  {
+   "name": "Bellai Alliance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bellai.ca",
+   "start": [
+    "https://www.bellai.ca/careers"
+   ]
+  },
+  {
+   "name": "Beyond Energy Services and Technology",
+   "kind": "private",
+   "province": "AB",
+   "domain": "beyondmpd.com",
+   "start": [
+    "https://www.beyondmpd.com/careers"
+   ]
+  },
+  {
+   "name": "Capital Automotive Group",
+   "kind": "private",
+   "province": "SK",
+   "domain": "capitalautomotivegroup.ca",
+   "start": [
+    "https://www.capitalautomotivegroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Construction Dinamo Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "constructiondinamo.com",
+   "start": [
+    "https://www.constructiondinamo.com/careers"
+   ]
+  },
+  {
+   "name": "Doyon Després",
+   "kind": "private",
+   "province": "QC",
+   "domain": "doyondespres.com",
+   "start": [
+    "https://www.doyondespres.com/careers"
+   ]
+  },
+  {
+   "name": "F12.net",
+   "kind": "private",
+   "province": "AB",
+   "domain": "f12.net",
+   "start": [
+    "https://www.f12.net/careers"
+   ]
+  },
+  {
+   "name": "Groupe AGF inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupeagf.com",
+   "start": [
+    "https://www.groupeagf.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe DCM Inc",
+   "kind": "private",
+   "province": "QC",
+   "domain": "dcm.aero",
+   "start": [
+    "https://www.dcm.aero/careers"
+   ]
+  }
+ ]
+}

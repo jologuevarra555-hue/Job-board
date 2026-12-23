@@ -1,4 +1,4 @@
-"""Scout Talent careers sites (<name>.scouterecruit.net): Regional District of Okanagan-Similkameen. Checked against
+"""Scout Talent careers sites (<name>.scouterecruit.net, <name>.applynow.net.au): Regional District of Okanagan-Similkameen. Checked against
 the real pages on 2026-12-22; robots.txt allows the list and the job pages. No HTTP happens in the parse functions:
  * the site's first page lists every open job in full, one ".jobblock" each, whose data- attributes give the title, number,
    place, posted and closing days, and whether the job is only for the employer's own staff (those are left out);
@@ -16,6 +16,8 @@ from ..htmltext import html_to_text
 from ..urls import canonical
 from . import listed_jobs
 from .listed_jobs import ParseError
+
+SYSTEM = (".scouterecruit.net", ".applynow.net.au")
 
 
 def _t(el):
@@ -41,7 +43,8 @@ def parse_listing(html: str, base_url: str) -> list:
         url, title = canonical(d.get("data-url") or ""), " ".join((d.get("data-title") or "").split())
         where = urlsplit(url)
         # the list and the jobs may stand on two addresses (MPA Society: new-opportunites., mpa-society.scouterecruit.net)
-        hosts = {"same" if (h or "").endswith(".scouterecruit.net") else h for h in (where.hostname, urlsplit(base_url).hostname)}
+        # or one per home under its other name (V!VA: viva-retirement-communities., viva-barrhaven.applynow.net.au)
+        hosts = {next((s for s in SYSTEM if (h or "").endswith(s)), h) for h in (where.hostname, urlsplit(base_url).hostname)}
         if not title or where.scheme != "https" or len(hosts) != 1:
             raise ParseError("a job in the list has no title or address: the site layout may have changed")
         if d.get("data-external") == "false" or (d.get("data-country") or "Canada") != "Canada":

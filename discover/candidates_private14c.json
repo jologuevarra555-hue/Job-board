@@ -1,0 +1,662 @@
+{
+ "note": "The Private chat's fourteenth list, part c of a-e: winners of Canada's Best Managed Companies 2026 that no other list names, with the web address the award's own public list gives (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "ClearTech Industries Inc.",
+   "kind": "private",
+   "province": "SK",
+   "domain": "cleartech.ca",
+   "start": [
+    "https://www.cleartech.ca/careers"
+   ]
+  },
+  {
+   "name": "CMiC",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cmicglobal.com",
+   "start": [
+    "https://www.cmicglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Coleman's Food Centres",
+   "kind": "private",
+   "province": "NL",
+   "domain": "colemans.ca",
+   "start": [
+    "https://www.colemans.ca/careers"
+   ]
+  },
+  {
+   "name": "Cowater International",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cowater.com",
+   "start": [
+    "https://www.cowater.com/careers"
+   ]
+  },
+  {
+   "name": "Crystal Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "crystalclaire.com",
+   "start": [
+    "https://www.crystalclaire.com/careers"
+   ]
+  },
+  {
+   "name": "Dancor/Coreydale",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dancor.ca",
+   "start": [
+    "https://www.dancor.ca/careers"
+   ]
+  },
+  {
+   "name": "Deca Cables",
+   "kind": "private",
+   "province": "ON",
+   "domain": "decacables.com",
+   "start": [
+    "https://www.decacables.com/careers"
+   ]
+  },
+  {
+   "name": "Delnor Construction Ltd.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "delnor.ca",
+   "start": [
+    "https://www.delnor.ca/careers"
+   ]
+  },
+  {
+   "name": "Dilawri's Crown Auto Group",
+   "kind": "private",
+   "province": "MB",
+   "domain": "crownautogroup.ca",
+   "start": [
+    "https://www.crownautogroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Donna Cona Inc",
+   "kind": "private",
+   "province": "ON",
+   "domain": "donnacona.com",
+   "start": [
+    "https://www.donnacona.com/careers"
+   ]
+  },
+  {
+   "name": "DPI Construction Management",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dpiconstruction.com",
+   "start": [
+    "https://www.dpiconstruction.com/careers"
+   ]
+  },
+  {
+   "name": "Driving Change Automotive Group Ltd.",
+   "kind": "private",
+   "province": "SK",
+   "domain": "dcag.ca",
+   "start": [
+    "https://www.dcag.ca/careers"
+   ]
+  },
+  {
+   "name": "E.C.S. Electrical Cable Supply Ltd.",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ecswire.com",
+   "start": [
+    "https://www.ecswire.com/careers"
+   ]
+  },
+  {
+   "name": "Eddy Group Limited",
+   "kind": "private",
+   "province": "NB",
+   "domain": "eddygroup.com",
+   "start": [
+    "https://www.eddygroup.com/careers"
+   ]
+  },
+  {
+   "name": "Emmerson Packaging",
+   "kind": "private",
+   "province": "NS",
+   "domain": "emmersonpackaging.com",
+   "start": [
+    "https://www.emmersonpackaging.com/careers"
+   ]
+  },
+  {
+   "name": "Engineered Air",
+   "kind": "private",
+   "province": "AB",
+   "domain": "engineeredair.com",
+   "start": [
+    "https://www.engineeredair.com/careers"
+   ]
+  },
+  {
+   "name": "Equipment Sales & Service Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "essltd.com",
+   "start": [
+    "https://www.essltd.com/careers"
+   ]
+  },
+  {
+   "name": "Esri Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "esri.ca",
+   "start": [
+    "https://www.esri.ca/careers"
+   ]
+  },
+  {
+   "name": "Fastfrate Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fastfrate.com",
+   "start": [
+    "https://www.fastfrate.com/careers"
+   ]
+  },
+  {
+   "name": "Fenplast Portes & Fenêtres",
+   "kind": "private",
+   "province": "QC",
+   "domain": "fenplast.com",
+   "start": [
+    "https://www.fenplast.com/careers"
+   ]
+  },
+  {
+   "name": "Fillmore Construction Management Inc.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "fillmoreconstruction.com",
+   "start": [
+    "https://www.fillmoreconstruction.com/careers"
+   ]
+  },
+  {
+   "name": "Fisherman's Market",
+   "kind": "private",
+   "province": "NS",
+   "domain": "fishermansmarket.com",
+   "start": [
+    "https://www.fishermansmarket.com/careers"
+   ]
+  },
+  {
+   "name": "FLOFORM Countertops",
+   "kind": "private",
+   "province": "MB",
+   "domain": "floform.com",
+   "start": [
+    "https://www.floform.com/careers"
+   ]
+  },
+  {
+   "name": "Forest Group of Companies",
+   "kind": "private",
+   "province": "ON",
+   "domain": "forestgroup.ca",
+   "start": [
+    "https://www.forestgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Franchise Management Inc.",
+   "kind": "private",
+   "province": "NB",
+   "domain": "fmigroup.ca",
+   "start": [
+    "https://www.fmigroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Fresh Direct Produce",
+   "kind": "private",
+   "province": "BC",
+   "domain": "freshdirectproduce.com",
+   "start": [
+    "https://www.freshdirectproduce.com/careers"
+   ]
+  },
+  {
+   "name": "Friesens Corporation",
+   "kind": "private",
+   "province": "MB",
+   "domain": "friesens.com",
+   "start": [
+    "https://www.friesens.com/careers"
+   ]
+  },
+  {
+   "name": "Fruit d'Or Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "fruitdor.ca",
+   "start": [
+    "https://www.fruitdor.ca/careers"
+   ]
+  },
+  {
+   "name": "FWS",
+   "kind": "private",
+   "province": "MB",
+   "domain": "fwsgroup.com",
+   "start": [
+    "https://www.fwsgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Genesis Hospitality Inc.",
+   "kind": "private",
+   "province": "MB",
+   "domain": "genesishospitality.ca",
+   "start": [
+    "https://www.genesishospitality.ca/careers"
+   ]
+  },
+  {
+   "name": "Gentec International",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gentec-intl.com",
+   "start": [
+    "https://www.gentec-intl.com/careers"
+   ]
+  },
+  {
+   "name": "Genumark",
+   "kind": "private",
+   "province": "ON",
+   "domain": "genumark.com",
+   "start": [
+    "https://www.genumark.com/careers"
+   ]
+  },
+  {
+   "name": "Gerrie Electric Wholesale Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gerrie.com",
+   "start": [
+    "https://www.gerrie.com/careers"
+   ]
+  },
+  {
+   "name": "GHY International",
+   "kind": "private",
+   "province": "MB",
+   "domain": "ghy.com",
+   "start": [
+    "https://www.ghy.com/careers"
+   ]
+  },
+  {
+   "name": "Giampaolo Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gg-inc.ca",
+   "start": [
+    "https://www.gg-inc.ca/careers"
+   ]
+  },
+  {
+   "name": "Global Relay",
+   "kind": "private",
+   "province": "BC",
+   "domain": "globalrelay.com",
+   "start": [
+    "https://www.globalrelay.com/careers"
+   ]
+  },
+  {
+   "name": "Grascan Construction Ltd.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "grascan.com",
+   "start": [
+    "https://www.grascan.com/careers"
+   ]
+  },
+  {
+   "name": "Greenfield Global Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "greenfield.com",
+   "start": [
+    "https://www.greenfield.com/careers"
+   ]
+  },
+  {
+   "name": "Gregg Distributors LP",
+   "kind": "private",
+   "province": "AB",
+   "domain": "greggdistributors.ca",
+   "start": [
+    "https://www.greggdistributors.ca/careers"
+   ]
+  },
+  {
+   "name": "Groupe Deschenes",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupedeschenes.com",
+   "start": [
+    "https://www.groupedeschenes.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Intersand",
+   "kind": "private",
+   "province": "QC",
+   "domain": "intersand.com",
+   "start": [
+    "https://www.intersand.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Master",
+   "kind": "private",
+   "province": "QC",
+   "domain": "master.ca",
+   "start": [
+    "https://www.master.ca/careers"
+   ]
+  },
+  {
+   "name": "Groupe Montoni (1995) Division Construction Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupemontoni.com",
+   "start": [
+    "https://www.groupemontoni.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Novatech inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "novatechgroup.com",
+   "start": [
+    "https://www.novatechgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Raymond",
+   "kind": "private",
+   "province": "QC",
+   "domain": "grouperaymond.ca",
+   "start": [
+    "https://www.grouperaymond.ca/careers"
+   ]
+  },
+  {
+   "name": "Groupe Trans-West",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupetranswest.com",
+   "start": [
+    "https://www.groupetranswest.com/careers"
+   ]
+  },
+  {
+   "name": "Harnois Énergies",
+   "kind": "private",
+   "province": "QC",
+   "domain": "harnoisenergies.com",
+   "start": [
+    "https://www.harnoisenergies.com/careers"
+   ]
+  },
+  {
+   "name": "HTS",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hts.com",
+   "start": [
+    "https://www.hts.com/careers"
+   ]
+  },
+  {
+   "name": "Hunter Amenities International Ltd.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hunteramenities.com",
+   "start": [
+    "https://www.hunteramenities.com/careers"
+   ]
+  },
+  {
+   "name": "Imperial Manufacturing Group",
+   "kind": "private",
+   "province": "NB",
+   "domain": "imperialgroup.ca",
+   "start": [
+    "https://www.imperialgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Index Exchange",
+   "kind": "private",
+   "province": "ON",
+   "domain": "indexexchange.com",
+   "start": [
+    "https://www.indexexchange.com/careers"
+   ]
+  },
+  {
+   "name": "Innovair Solutions",
+   "kind": "private",
+   "province": "QC",
+   "domain": "innovairsolutions.com",
+   "start": [
+    "https://www.innovairsolutions.com/careers"
+   ]
+  },
+  {
+   "name": "Integral Energy Services Ltd.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "integralenergy.ca",
+   "start": [
+    "https://www.integralenergy.ca/careers"
+   ]
+  },
+  {
+   "name": "Island West Coast Developments Ltd.",
+   "kind": "private",
+   "province": "BC",
+   "domain": "iwcd.ca",
+   "start": [
+    "https://www.iwcd.ca/careers"
+   ]
+  },
+  {
+   "name": "ITC Construction Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "itc-group.com",
+   "start": [
+    "https://www.itc-group.com/careers"
+   ]
+  },
+  {
+   "name": "J SONIC SERVICES INC.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "jsonic.ca",
+   "start": [
+    "https://www.jsonic.ca/careers"
+   ]
+  },
+  {
+   "name": "J.L. Richards & Associates Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "jlrichards.ca",
+   "start": [
+    "https://www.jlrichards.ca/careers"
+   ]
+  },
+  {
+   "name": "jefo nutrition Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "jefo.ca",
+   "start": [
+    "https://www.jefo.ca/careers"
+   ]
+  },
+  {
+   "name": "Johnvince Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "johnvince.com",
+   "start": [
+    "https://www.johnvince.com/careers"
+   ]
+  },
+  {
+   "name": "Kriska Transportation Group Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kriskagroup.com",
+   "start": [
+    "https://www.kriskagroup.com/careers"
+   ]
+  },
+  {
+   "name": "Lakeside Process Controls",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lakesidecontrols.com",
+   "start": [
+    "https://www.lakesidecontrols.com/careers"
+   ]
+  },
+  {
+   "name": "Lamour Group",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lamour.com",
+   "start": [
+    "https://www.lamour.com/careers"
+   ]
+  },
+  {
+   "name": "LANCTOT LTÉE",
+   "kind": "private",
+   "province": "QC",
+   "domain": "rlanctot.com",
+   "start": [
+    "https://www.rlanctot.com/careers"
+   ]
+  },
+  {
+   "name": "Layfield",
+   "kind": "private",
+   "province": "BC",
+   "domain": "layfieldgroup.com",
+   "start": [
+    "https://www.layfieldgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Le Groupe Dissan",
+   "kind": "private",
+   "province": "QC",
+   "domain": "dissan.com",
+   "start": [
+    "https://www.dissan.com/careers"
+   ]
+  },
+  {
+   "name": "Les Emballages Carrousel Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "carrousel.ca",
+   "start": [
+    "https://www.carrousel.ca/careers"
+   ]
+  },
+  {
+   "name": "Les Toitures Hogue",
+   "kind": "private",
+   "province": "QC",
+   "domain": "toitureshogue.com",
+   "start": [
+    "https://www.toitureshogue.com/careers"
+   ]
+  },
+  {
+   "name": "Levitt-Safety",
+   "kind": "private",
+   "province": "ON",
+   "domain": "levitt-safety.com",
+   "start": [
+    "https://www.levitt-safety.com/careers"
+   ]
+  },
+  {
+   "name": "LMS Reinforcing Steel Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "lmsgroup.ca",
+   "start": [
+    "https://www.lmsgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Location Brossard Inc.",
+   "kind": "private",
+   "province": "QC",
+   "domain": "brossard.com",
+   "start": [
+    "https://www.brossard.com/careers"
+   ]
+  },
+  {
+   "name": "Logel Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "logelhomes.com",
+   "start": [
+    "https://www.logelhomes.com/careers"
+   ]
+  },
+  {
+   "name": "Lorneville",
+   "kind": "private",
+   "province": "NB",
+   "domain": "lorneville.com",
+   "start": [
+    "https://www.lorneville.com/careers"
+   ]
+  },
+  {
+   "name": "Losani Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "losanihomes.com",
+   "start": [
+    "https://www.losanihomes.com/careers"
+   ]
+  }
+ ]
+}

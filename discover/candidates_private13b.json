@@ -1,0 +1,608 @@
+{
+ "note": "The Private chat's thirteenth list, part b of a-b: employers with 100 or more staff from the public lists of Canada's Top Employers 2026-2027 (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "McDougall Gauley",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mcdougallgauley.com",
+   "start": [
+    "https://www.mcdougallgauley.com/careers/"
+   ]
+  },
+  {
+   "name": "Motive Studio",
+   "kind": "private",
+   "province": "CA",
+   "domain": "motive.gg",
+   "start": [
+    "https://www.ea.com/ea-studios/motive/careers"
+   ]
+  },
+  {
+   "name": "Mott MacDonald Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mottmac.com",
+   "start": [
+    "https://www.mottmac.com/en-ca/careers/"
+   ]
+  },
+  {
+   "name": "Multi-Health Systems (MHS)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mhs.com",
+   "start": [
+    "https://mhs.com/careers/"
+   ]
+  },
+  {
+   "name": "Multiview Financial Software",
+   "kind": "private",
+   "province": "CA",
+   "domain": "multiviewcorp.com",
+   "start": [
+    "https://multiviewcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Nicola Wealth",
+   "kind": "private",
+   "province": "CA",
+   "domain": "nicolawealth.com",
+   "start": [
+    "https://nicolawealth.com/careers"
+   ]
+  },
+  {
+   "name": "OCAS",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ocas.ca",
+   "start": [
+    "https://www.ocas.ca/careers"
+   ]
+  },
+  {
+   "name": "Olympia Financial Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "olympiafinancial.com",
+   "start": [
+    "https://www.olympiafinancial.com/careers"
+   ]
+  },
+  {
+   "name": "Olympus Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "olympuscanada.com",
+   "start": [
+    "https://www.olympus-global.com/careers/"
+   ]
+  },
+  {
+   "name": "One Insurance Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oneinsurance.ca",
+   "start": [
+    "https://oneinsurance.ca/careers/"
+   ]
+  },
+  {
+   "name": "OneSpan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "onespan.com",
+   "start": [
+    "https://www.onespan.com/careers"
+   ]
+  },
+  {
+   "name": "Oppy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "oppy.com",
+   "start": [
+    "https://oppy.com/careers/"
+   ]
+  },
+  {
+   "name": "PBX Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pbxeng.com",
+   "start": [
+    "https://pbxeng.com/careers/"
+   ]
+  },
+  {
+   "name": "PRIMED Medical Products",
+   "kind": "private",
+   "province": "CA",
+   "domain": "primed.com",
+   "start": [
+    "https://www.primed.ca/careers/"
+   ]
+  },
+  {
+   "name": "PSB Boisjoli",
+   "kind": "private",
+   "province": "CA",
+   "domain": "psbboisjoli.ca",
+   "start": [
+    "https://psbboisjoli.ca/en/careers/"
+   ]
+  },
+  {
+   "name": "Peterson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "petersonbc.com",
+   "start": [
+    "https://petersonbc.com/careers/"
+   ]
+  },
+  {
+   "name": "Pixieset",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pixieset.com",
+   "start": [
+    "https://pixieset.com/careers/"
+   ]
+  },
+  {
+   "name": "Pollard Banknote",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pollardbanknote.com",
+   "start": [
+    "https://www.pollardbanknote.com/careers/"
+   ]
+  },
+  {
+   "name": "ProServeIT",
+   "kind": "private",
+   "province": "CA",
+   "domain": "proserveit.com",
+   "start": [
+    "https://www.proserveit.com/careers"
+   ]
+  },
+  {
+   "name": "Pure Industrial",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pureindustrial.ca",
+   "start": [
+    "https://www.pureindustrial.ca/careers/"
+   ]
+  },
+  {
+   "name": "Pythian",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pythian.com",
+   "start": [
+    "https://pythian.com/careers/"
+   ]
+  },
+  {
+   "name": "Qlik",
+   "kind": "private",
+   "province": "CA",
+   "domain": "qlik.com",
+   "start": [
+    "https://www.qlik.com/us/company/careers"
+   ]
+  },
+  {
+   "name": "Redbrick",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rdbrck.com",
+   "start": [
+    "https://rdbrck.com/careers/"
+   ]
+  },
+  {
+   "name": "ResMed",
+   "kind": "private",
+   "province": "CA",
+   "domain": "resmed.com",
+   "start": [
+    "https://careers.resmed.com/"
+   ]
+  },
+  {
+   "name": "Rolls-Royce Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rolls-royce.com",
+   "start": [
+    "https://careers.rolls-royce.com/"
+   ]
+  },
+  {
+   "name": "SV Law",
+   "kind": "private",
+   "province": "CA",
+   "domain": "svlaw.ca",
+   "start": [
+    "https://svlaw.ca/careers/"
+   ]
+  },
+  {
+   "name": "Safe Software",
+   "kind": "private",
+   "province": "CA",
+   "domain": "safe.com",
+   "start": [
+    "https://engage.safe.com/company/careers/"
+   ]
+  },
+  {
+   "name": "Silvacom Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "silvacom.com",
+   "start": [
+    "https://www.silvacom.com/careers/"
+   ]
+  },
+  {
+   "name": "Smith Bros. & Wilson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sbw.ca",
+   "start": [
+    "https://sbw.ca/careers/"
+   ]
+  },
+  {
+   "name": "Société Générale Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "societegenerale.ca",
+   "start": [
+    "https://careers.societegenerale.com/en"
+   ]
+  },
+  {
+   "name": "Solotech",
+   "kind": "private",
+   "province": "CA",
+   "domain": "solotech.com",
+   "start": [
+    "https://www.solotech.com/careers"
+   ]
+  },
+  {
+   "name": "Spiegel Ryan",
+   "kind": "private",
+   "province": "CA",
+   "domain": "spiegelryan.com",
+   "start": [
+    "https://spiegelryan.com/en/careers/"
+   ]
+  },
+  {
+   "name": "StarTech.com",
+   "kind": "private",
+   "province": "CA",
+   "domain": "startech.com",
+   "start": [
+    "https://www.startech.com/en-ca/careers"
+   ]
+  },
+  {
+   "name": "Sterling Capital Brokers",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sterlingbrokers.com",
+   "start": [
+    "https://www.sterlingcapitalbrokers.com/careers"
+   ]
+  },
+  {
+   "name": "TYLin Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tylin.com",
+   "start": [
+    "https://www.tylin.com/careers"
+   ]
+  },
+  {
+   "name": "TAQA North",
+   "kind": "private",
+   "province": "CA",
+   "domain": "taqa.com",
+   "start": [
+    "https://www.taqa.com/careers/"
+   ]
+  },
+  {
+   "name": "Tatham Engineering",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tathameng.com",
+   "start": [
+    "https://tathameng.com/careers/"
+   ]
+  },
+  {
+   "name": "Techtronic Industries Canada (Milwaukee Tool, Ryobi)",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ttigroup.ca",
+   "start": [
+    "https://www.ttigroupna.com/careers"
+   ]
+  },
+  {
+   "name": "Teine Energy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "teine-energy.com",
+   "start": [
+    "https://www.teine-energy.com/careers"
+   ]
+  },
+  {
+   "name": "Terracon Geotechnique",
+   "kind": "private",
+   "province": "CA",
+   "domain": "terracon.ca",
+   "start": [
+    "https://terracon.ca/careers/"
+   ]
+  },
+  {
+   "name": "UV Insurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "uvinsurance.ca",
+   "start": [
+    "https://uvinsurance.ca/en/careers"
+   ]
+  },
+  {
+   "name": "VERB Interactive",
+   "kind": "private",
+   "province": "CA",
+   "domain": "verbinteractive.com",
+   "start": [
+    "https://www.verbinteractive.com/careers/"
+   ]
+  },
+  {
+   "name": "Vena Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "venasolutions.com",
+   "start": [
+    "https://www.venasolutions.com/careers"
+   ]
+  },
+  {
+   "name": "Virtus Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "virtusgroup.ca",
+   "start": [
+    "https://www.virtusgroup.ca/careers/"
+   ]
+  },
+  {
+   "name": "WalterFedy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "walterfedy.com",
+   "start": [
+    "https://www.walterfedy.com/careers"
+   ]
+  },
+  {
+   "name": "Warrington PCI",
+   "kind": "private",
+   "province": "CA",
+   "domain": "warringtonpci.com",
+   "start": [
+    "https://warringtonpci.com/careers/"
+   ]
+  },
+  {
+   "name": "Wesgroup Equipment",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wesgroupequipment.com",
+   "start": [
+    "https://wesgroupequipment.com/careers/"
+   ]
+  },
+  {
+   "name": "Westbow Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westbow.ca",
+   "start": [
+    "https://westbow.ca/careers/"
+   ]
+  },
+  {
+   "name": "Western Financial Group",
+   "kind": "private",
+   "province": "CA",
+   "domain": "westernfinancialgroup.ca",
+   "start": [
+    "https://westernfinancialgroup.ca/Careers"
+   ]
+  },
+  {
+   "name": "Willson International",
+   "kind": "private",
+   "province": "CA",
+   "domain": "willsonintl.com",
+   "start": [
+    "https://www.willsonintl.com/careers/"
+   ]
+  },
+  {
+   "name": "The Beer Store",
+   "kind": "private",
+   "province": "CA",
+   "domain": "thebeerstore.ca",
+   "start": [
+    "https://www.thebeerstore.ca/careers/"
+   ]
+  },
+  {
+   "name": "Badger Infrastructure Solutions",
+   "kind": "private",
+   "province": "CA",
+   "domain": "badgerinc.com",
+   "start": [
+    "https://www.badgerinc.com/careers"
+   ]
+  },
+  {
+   "name": "Mattr",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mattr.com",
+   "start": [
+    "https://www.mattr.com/careers/"
+   ]
+  },
+  {
+   "name": "Denison Mines",
+   "kind": "private",
+   "province": "CA",
+   "domain": "denisonmines.com",
+   "start": [
+    "https://denisonmines.com/careers/"
+   ]
+  },
+  {
+   "name": "Foraco Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "foraco.com",
+   "start": [
+    "https://www.foraco.com/careers/"
+   ]
+  },
+  {
+   "name": "Olympia Tile",
+   "kind": "private",
+   "province": "CA",
+   "domain": "olympiatile.com",
+   "start": [
+    "https://olympiatile.com/careers/"
+   ]
+  },
+  {
+   "name": "Kohltech Windows",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kohltech.com",
+   "start": [
+    "https://www.kohltech.com/careers"
+   ]
+  },
+  {
+   "name": "Durabuilt Windows",
+   "kind": "private",
+   "province": "CA",
+   "domain": "durabuiltwindows.com",
+   "start": [
+    "https://durabuiltwindows.com/careers/"
+   ]
+  },
+  {
+   "name": "Loewen Windows",
+   "kind": "private",
+   "province": "CA",
+   "domain": "loewen.com",
+   "start": [
+    "https://loewen.com/careers/"
+   ]
+  },
+  {
+   "name": "Keilhauer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "keilhauer.com",
+   "start": [
+    "https://www.keilhauer.com/careers/"
+   ]
+  },
+  {
+   "name": "Sun-Rype",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunrype.ca",
+   "start": [
+    "https://www.sunrype.ca/careers"
+   ]
+  },
+  {
+   "name": "Earth's Own",
+   "kind": "private",
+   "province": "CA",
+   "domain": "earthsown.com",
+   "start": [
+    "https://earthsown.com/careers/"
+   ]
+  },
+  {
+   "name": "Kit and Ace",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kitandace.com",
+   "start": [
+    "https://www.kitandace.com/careers"
+   ]
+  },
+  {
+   "name": "Mountain Warehouse",
+   "kind": "private",
+   "province": "CA",
+   "domain": "mountainwarehouse.com",
+   "start": [
+    "https://www.mountainwarehouse.com/careers/"
+   ]
+  },
+  {
+   "name": "New Look Eyewear",
+   "kind": "private",
+   "province": "CA",
+   "domain": "newlook.ca",
+   "start": [
+    "https://www.newlook.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Novocol Pharma",
+   "kind": "private",
+   "province": "CA",
+   "domain": "novocolpharma.com",
+   "start": [
+    "https://www.novocolpharma.com/careers"
+   ]
+  },
+  {
+   "name": "ERCO Worldwide",
+   "kind": "private",
+   "province": "CA",
+   "domain": "ercoworldwide.com",
+   "start": [
+    "https://www.ercoworldwide.com/careers/"
+   ]
+  }
+ ]
+}
