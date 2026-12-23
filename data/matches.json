@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:01:12+00:00",
+  "generated_at": "2026-12-23T21:08:04+00:00",
   "evaluated_on": "2026-12-23",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 69195,
-    "matches": 39870,
-    "excluded": 29325
+    "normalized": 69269,
+    "matches": 39905,
+    "excluded": 29364
   },
   "matches": [
     {
@@ -36421,6 +36421,54 @@
       "flags": []
     },
     {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15403",
+      "source_id": "newbrunswickportal",
+      "title": "Senior Business Analyst",
+      "company": "Government of New Brunswick",
+      "location": "NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15403",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17506",
+      "source_id": "newbrunswickportal",
+      "title": "Quality Assurance Analyst",
+      "company": "Government of New Brunswick",
+      "location": "NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17506",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://emqk.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/149782",
       "source_id": "sha",
       "title": "Recreation Therapist Degree",
@@ -49903,6 +49951,121 @@
       "flags": []
     },
     {
+      "job_key": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Lead%20Activity%20Worker%20Job%20Posting%20-%20December%202026.pdf",
+      "source_id": "bgcwinnipeg",
+      "title": "Lead Activity Worker (South Pembina/Aniibiminan Clubs and Sister MacNamara/Carpathia Clubs)",
+      "company": "BGC Winnipeg",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Full-Time | 35 Hours/Week | Mondays-Fridays 1:30pm-9:00pm |$35,490 annually",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Lead%20Activity%20Worker%20Job%20Posting%20-%20December%202026.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Youth%20Employment%20Coordinator%20-%20Job%20Posting.pdf",
+      "source_id": "bgcwinnipeg",
+      "title": "Youth Employment Coordinator",
+      "company": "BGC Winnipeg",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Full-Time 3 Year Term| 35 Hours/Week | $52,229/year",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Youth%20Employment%20Coordinator%20-%20Job%20Posting.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Club%20Manager%20-%20Indigenous%20Centered%20Children%20&%20Youth%20Program%20-%20William%20Whyte.pdf",
+      "source_id": "bgcwinnipeg",
+      "title": "Club Manager (William Whyte Club – Indigenous Centered Program)",
+      "company": "BGC Winnipeg",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Full-Time | 35 Hours/Week | Mondays-Fridays 1:30pm-9:00pm |$52,229 annually",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Club%20Manager%20-%20Indigenous%20Centered%20Children%20&%20Youth%20Program%20-%20William%20Whyte.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Program%20Facilitator%20-%20Indigenous%20Centered%20Children%20&%20Youth%20Program%20-%20William%20Whyte.pdf",
+      "source_id": "bgcwinnipeg",
+      "title": "Program Facilitator (William Whyte Club – Indigenous Centered Program)",
+      "company": "BGC Winnipeg",
+      "location": "Winnipeg, MB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Full-Time | 35 Hours/Week | Mondays-Fridays 1:30pm-9:00pm |starting at $38,722 annually",
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://www.bgcwinnipeg.ca/uploads/public/employment-resources/Program%20Facilitator%20-%20Indigenous%20Centered%20Children%20&%20Youth%20Program%20-%20William%20Whyte.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18120",
+      "source_id": "newbrunswickportal",
+      "title": "Programmer Analyst",
+      "company": "Government of New Brunswick",
+      "location": "NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-03",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18120",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://emqk.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/149835",
       "source_id": "sha",
       "title": "Nurse B - Clinical Nurse Educator",
@@ -53701,6 +53864,29 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18144",
+      "source_id": "newbrunswickportal",
+      "title": "Deskside Support Technician",
+      "company": "Government of New Brunswick",
+      "location": "Edmundston, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-04",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18144",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page1800?poster=2495016",
@@ -75772,6 +75958,55 @@
       "flags": []
     },
     {
+      "job_key": "https://cornerstonewomen.ca/wp-content/uploads/2026/12/Director-of-Fundraising_External-Job-Posting_Jan-2027.pdf",
+      "source_id": "cornerstonewomen",
+      "title": "Director of Fundraising",
+      "company": "Cornerstone Housing for Women",
+      "location": "Ottawa, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "RATE OF PAY: Starting at $93,286.00 per annum, plus 4 weeks vacation, excellent pension plan and group benefits including dental and vision.",
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://cornerstonewomen.ca/wp-content/uploads/2026/12/Director-of-Fundraising_External-Job-Posting_Jan-2027.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:33+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18205",
+      "source_id": "newbrunswickportal",
+      "title": "Advisor or Senior Advisor",
+      "company": "Government of New Brunswick",
+      "location": "NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-08",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18205",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
       "job_key": "https://jobs.smartrecruiters.com/UniversityHealthNetwork/744000168766324",
       "source_id": "uhn",
       "title": "Finance Business Manager",
@@ -85916,6 +86151,53 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18185",
+      "source_id": "newbrunswickportal",
+      "title": "Financial Analyst",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18185",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18156",
+      "source_id": "newbrunswickportal",
+      "title": "Claims Analyst",
+      "company": "Government of New Brunswick",
+      "location": "Fredericton, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-11",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18156",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown"
+      ]
     },
     {
       "job_key": "https://jobpostings.alberta.ca/job/Edmonton-Team-Lead%2C-Administrative-Services/609236117/",
@@ -125768,6 +126050,555 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://burnsidegorge.ca/wp-content/uploads/2026/12/Office-Administrator-December-2026-1.pdf",
+      "source_id": "burnsidegorge",
+      "title": "Office Administrator (December 2026)",
+      "company": "Burnside Gorge Community Association",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "● $25.75/hour, 35-37.5 hrs a week (Regular hours Monday through Friday, 8:30 am – 4 pm)",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://burnsidegorge.ca/wp-content/uploads/2026/12/Office-Administrator-December-2026-1.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://burnsidegorge.ca/wp-content/uploads/2026/10/OSC-Leader-October-2026-.pdf",
+      "source_id": "burnsidegorge",
+      "title": "OSC Leader",
+      "company": "Burnside Gorge Community Association",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Wage: $22.35/hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": "no date; posting says: Open until filled",
+      "posting_url": "https://burnsidegorge.ca/wp-content/uploads/2026/10/OSC-Leader-October-2026-.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://burnsidegorge.ca/wp-content/uploads/2026/07/BB-Store-Assistant-JD-May-2026.pdf",
+      "source_id": "burnsidegorge",
+      "title": "BB – Store Assistant JD May 2026",
+      "company": "Burnside Gorge Community Association",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://burnsidegorge.ca/wp-content/uploads/2026/07/BB-Store-Assistant-JD-May-2026.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://burnsidegorge.ca/wp-content/uploads/2026/05/Custodian-Assistant.pdf",
+      "source_id": "burnsidegorge",
+      "title": "Custodian Assistant",
+      "company": "Burnside Gorge Community Association",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://burnsidegorge.ca/wp-content/uploads/2026/05/Custodian-Assistant.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://burnsidegorge.ca/wp-content/uploads/2026/07/OSC-Leader-Assistant-JD-May-2026.pdf",
+      "source_id": "burnsidegorge",
+      "title": "OSC Leader Assistant JD May 2026",
+      "company": "Burnside Gorge Community Association",
+      "location": "Victoria, BC",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://burnsidegorge.ca/wp-content/uploads/2026/07/OSC-Leader-Assistant-JD-May-2026.pdf",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.clhmidland.on.ca/job-posting/permanent-bilingual-resource-consultant-barrie",
+      "source_id": "clhmidland",
+      "title": "Permanent Bilingual Resource Consultant (Barrie)",
+      "company": "CLH Developmental Support Services",
+      "location": "Midland, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.clhmidland.on.ca/job-posting/permanent-bilingual-resource-consultant-barrie",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:32+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.clhmidland.on.ca/job-posting/full-time-permanent-indigenous-resource-consultant-midland-simcoe-county",
+      "source_id": "clhmidland",
+      "title": "Full Time Permanent Indigenous Resource Consultant (Midland / Simcoe County)",
+      "company": "CLH Developmental Support Services",
+      "location": "Midland, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.clhmidland.on.ca/job-posting/full-time-permanent-indigenous-resource-consultant-midland-simcoe-county",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:32+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/behaviour-consultant-british-columbia/",
+      "source_id": "posabilities",
+      "title": "Behaviour Consultant (British Columbia)",
+      "company": "posAbilities",
+      "location": "Burnaby, BC",
+      "employment_status": "1 Full Time - Term (12 months)",
+      "listing_section": null,
+      "salary_text": "Compensation: $47.26 hourly – as per Community Living Collective Agreement",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/behaviour-consultant-british-columbia/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/behaviour-support-worker/",
+      "source_id": "posabilities",
+      "title": "Behaviour Support Worker",
+      "company": "posAbilities",
+      "location": "Burnaby, Coquitlam",
+      "employment_status": "Casual and Part Time positions available",
+      "listing_section": null,
+      "salary_text": "Compensation: From $27.53 per hour – as per Community Living Collective Agreement",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/behaviour-support-worker/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-engagement-manager/",
+      "source_id": "posabilities",
+      "title": "Community Engagement Manager",
+      "company": "posAbilities",
+      "location": "Burnaby, BC",
+      "employment_status": "Full time Term (Hybrid, Exempt) – 40.0 hours per week",
+      "listing_section": null,
+      "salary_text": "Compensation: $84,000 annually, excellent benefits included after successfully completing a probationary",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-engagement-manager/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-housing-coordinator-coquitlam-and-vancouver/",
+      "source_id": "posabilities",
+      "title": "Community Housing Coordinator (Coquitlam and Vancouver)",
+      "company": "posAbilities",
+      "location": "Coquitlam, Vancouver",
+      "employment_status": "2 Full Time positions available",
+      "listing_section": null,
+      "salary_text": "Compensation: From $30.95 per hour – as per Community Living Collective Agreement",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-housing-coordinator-coquitlam-and-vancouver/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-housing-coordinator-north-vancouver/",
+      "source_id": "posabilities",
+      "title": "Community Housing Coordinator (North Vancouver)",
+      "company": "posAbilities",
+      "location": "North Vancouver",
+      "employment_status": "Full Time positions available",
+      "listing_section": null,
+      "salary_text": "Compensation: From $30.95 per hour – as per Community Living Collective Agreement",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-housing-coordinator-north-vancouver/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-housing-worker-pt/",
+      "source_id": "posabilities",
+      "title": "Community Housing Worker – Part Time",
+      "company": "posAbilities",
+      "location": "Maple Ridge, Coquitlam, New Westminster",
+      "employment_status": "Part Time",
+      "listing_section": null,
+      "salary_text": "Compensation: From $25.95 per hour as per Community Living Collective Agreement",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-housing-worker-pt/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-housing-worker-coquitlam/",
+      "source_id": "posabilities",
+      "title": "Community Housing Worker (Coquitlam)",
+      "company": "posAbilities",
+      "location": "Coquitlam",
+      "employment_status": "Part Time – 4 positions available",
+      "listing_section": null,
+      "salary_text": "Compensation: From $27.53 per hour – as per Community Living Collective Agreement. + health and",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-housing-worker-coquitlam/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-housing-worker-maple-ridge/",
+      "source_id": "posabilities",
+      "title": "Community Housing Worker (Maple Ridge)",
+      "company": "posAbilities",
+      "location": "Burnaby, BC",
+      "employment_status": "Part Time – Multiple Positions",
+      "listing_section": null,
+      "salary_text": "Compensation: From $27.53 per hour – as per Community Living Collective Agreement. + health and",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-housing-worker-maple-ridge/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-support-worker-casual/",
+      "source_id": "posabilities",
+      "title": "Community Support Worker – Casual",
+      "company": "posAbilities",
+      "location": "Burnaby, Coquitlam, Vancouver, North Vancouver, New Westminster and Maple Ridge Area",
+      "employment_status": "Casual positions available",
+      "listing_section": null,
+      "salary_text": "Compensation: From $27.53 per hour – as per Community Living Collective Agreement",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-support-worker-casual/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://posabilities.ca/job_posting/community-support-worker-part-time-and-casual-north-vancouver/",
+      "source_id": "posabilities",
+      "title": "Community Support Worker – Part Time and Casual (North Vancouver)",
+      "company": "posAbilities",
+      "location": "North Vancouver",
+      "employment_status": "Part Time (4 day/afternoon positions, 2 overnight awake positions) and Casuals",
+      "listing_section": null,
+      "salary_text": "Compensation: $25.95 per hour as per Community Living Collective Agreement plus excellent extended",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://posabilities.ca/job_posting/community-support-worker-part-time-and-casual-north-vancouver/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:30+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/relief-child-youth-care-counsellor1027/",
+      "source_id": "hullservices",
+      "title": "Relief Child & Youth Care Counsellor",
+      "company": "Hull Services",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": "Salary Range: $22.67 – $24.51 an hour",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://hullservices.ca/current-opening/relief-child-youth-care-counsellor1027/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/river-lodge-child-and-youth-care-counsellor/",
+      "source_id": "hullservices",
+      "title": "River Lodge – Child and Youth Care Counsellor",
+      "company": "Hull Services",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://hullservices.ca/current-opening/river-lodge-child-and-youth-care-counsellor/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/mountainside-counsellor1026/",
+      "source_id": "hullservices",
+      "title": "Mountainside – Full Time CYC Counsellor",
+      "company": "Hull Services",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://hullservices.ca/current-opening/mountainside-counsellor1026/",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:27+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18020",
+      "source_id": "newbrunswickportal",
+      "title": "Demand Analyst",
+      "company": "Government of New Brunswick",
+      "location": "NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18020",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17255",
+      "source_id": "newbrunswickportal",
+      "title": "Service Desk Analyst",
+      "company": "Government of New Brunswick",
+      "location": "NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17255",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15000",
+      "source_id": "newbrunswickportal",
+      "title": "Highway Supervisor I-II",
+      "company": "Government of New Brunswick",
+      "location": "Robinsonville, NB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15000",
+      "application_email": null,
+      "first_seen": "2026-12-23T21:02:23+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://signetjewelers.wd1.myworkdayjobs.com/signetjeweleryretailsales/job/Canada---Tanger-Ottawa-Outlet---Ottawa-ON/Sales-Associate---Jewelry-Consultant---Peoples-Jewellers---Tanger-Outlet-Center---Ottawa---Ottawa--ON_PE05544PEOP",
@@ -1176500,6 +1177331,166 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18196",
+      "title": "Operation Worker I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18151",
+      "title": "Mechanic Supervisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18195",
+      "title": "Maintenance Repairworker",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17775",
+      "title": "Mechanical Engineering Technologist (Engineering and Field Level VII)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18179",
+      "title": "Architectural Technologist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18182",
+      "title": "Financial Accountant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18188",
+      "title": "Mechanical Engineering Technologist (Engineering and Field Level VIII)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18118",
+      "title": "Electrical Engineering Technologist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18163",
+      "title": "Administrative Officer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18072",
+      "title": "Maintenance Repairworker I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18153",
+      "title": "Operations Worker I",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18135",
+      "title": "Senior Resident Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18103",
+      "title": "Engineer 2",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/18084",
+      "title": "Plant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17877",
+      "title": "Transportation Maintenance Superintendent-Highways",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15466",
+      "title": "Salesforce Developer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15408",
+      "title": "Senior Project Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15631",
+      "title": "Intermediate or Independent Conference Interpreter",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15402",
+      "title": "Mechanic (AST and T&T)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13658",
+      "title": "Mechanic (Auto Service and Truck and Transport Technician)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://carrieres.ville.magog.qc.ca/fr_CA/annonce/4746701-prepose-e-a-la-paie-j1x-1y4-magog",
       "title": "Préposé·e à la paie",
       "reasons": [
@@ -1178668,6 +1179659,159 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://cactusmontreal.org/offre-demploi/agent%c2%b7e-de-prevention-a-plaisiirs/",
+      "title": "AGENT·E DE PRÉVENTION",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://cactusmontreal.org/offre-demploi/intervenant%c2%b7e-de-proximite-a-plaisiirs-2/",
+      "title": "INTERVENANT·E DE PROXIMITÉ",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://cactusmontreal.org/offre-demploi/agente-agent-de-prevention-pair-aidant-liste-de-rappel/",
+      "title": "AGENT·E DE PRÉVENTION (PAIR·E AIDANT·E)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://cactusmontreal.org/offre-demploi/intervenante-intervenant-de-proximite-liste-de-rappel/",
+      "title": "INTERVENANT·E DE PROXIMITÉ",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://laruedesfemmes.org/offre-emploi/intervenantes-psychosociales-de-nuit/",
+      "title": "Intervenantes psychosociales de nuit (sur appel/liste de rappel)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://laruedesfemmes.org/offre-emploi/direction-des-finances/",
+      "title": "Direction des finances",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://laruedesfemmes.org/offre-emploi/infirmiere-praticienne-en-sante-communautaire/",
+      "title": "Infirmière praticienne en santé communautaire",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/yrp-relief-child-and-youth-care-counsellors1216/",
+      "title": "YRP – Relief Child and Youth Care Counsellors",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/therapeutic-campus-based-care-programs-tcbc-night-counsellor-lead/",
+      "title": "Therapeutic Campus Based Care Programs (TCBC) – Night Counsellor Lead",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description",
+        "closed: closing date 2026-12-11 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/secure-services-weekend-child-and-youth-care-counsellor1123/",
+      "title": "Secure Services – Weekend Child and Youth Care Counsellor",
+      "reasons": [
+        "closed: closing date 2026-12-08 has passed"
+      ],
+      "closing_status": "expired"
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/relief-night-counsellors/",
+      "title": "Relief Night Counsellors",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://hullservices.ca/current-opening/braiding-the-sweetgrass-relief-facilitator0826/",
+      "title": "Braiding the Sweetgrass – Relief Facilitator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/intervenante-animatrice/",
+      "title": "Intervenant.e animateur.trice",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/cheffe-dequipe-a-lhebergement-nuit/",
+      "title": "Chef.fe d’équipe à l’hébergement nuit",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/moniteur-trice-specialiste-h2027/",
+      "title": "Moniteur.trice spécialiste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/moniteur-trice-de-natation-h2027/",
+      "title": "Moniteur.trice de natation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/intervenante-de-milieu-sur-appel/",
+      "title": "Intervenantes de milieu sur appel (jour et/ou nuit)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/intervenante-attitree-2/",
+      "title": "Intervenant.e de milieu",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://ywcaquebec.qc.ca/emploi-ou-benevolat/intervenante-jeunesse/",
+      "title": "Intervenant.e jeunesse",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
     },
     {
       "job_key": "https://bgcbc.ca/jobs/activity-leader/",
