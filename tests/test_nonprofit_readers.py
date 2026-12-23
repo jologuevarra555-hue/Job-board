@@ -288,6 +288,11 @@ class JobsOnANamedHiringSite(unittest.TestCase):
                          ["https://employmenthero.com/en-ca/jobs/position/outward-bound-canada-instructor-3t/"])
         self.assertEqual(len(schema_jobs.job_links(page, base, path)), 1)      # without it: the page's own site only
 
+    def test_a_place_that_names_canada_twice_says_it_once(self):
+        place = lambda town, region: schema_jobs._place({"address": {"addressLocality": town, "addressRegion": region}})
+        self.assertEqual([place("Canada", "Canada"), place("Quebec", "Quebec"), place("Mississauga", "ON"), place(None, None)],
+                         ["Canada", "Quebec, Quebec", "Mississauga, ON", None])
+
 
 class Registered(unittest.TestCase):
     def test_in_the_list_of_readers(self):

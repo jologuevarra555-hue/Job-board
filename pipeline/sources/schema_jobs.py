@@ -165,7 +165,10 @@ def _place(loc):
     if isinstance(a, str):
         return _s(a)
     region = re.sub(r",\s*CA$", "", _s(a.get("addressRegion")) or "")      # ATB: "AB,CA" (Alberta, Canada)
-    return ", ".join(x for x in (_s(a.get("addressLocality")), _s(region)) if x) or _s(loc.get("name"))
+    town = _s(a.get("addressLocality"))
+    if town == region == "Canada":                   # Food Banks Canada's remote jobs; "Quebec, Quebec" stays, that is the city
+        return "Canada"
+    return ", ".join(x for x in (town, _s(region)) if x) or _s(loc.get("name"))
 
 
 def _salary(bs):

@@ -154,6 +154,44 @@ class FindSites(unittest.TestCase):
         self.assertEqual(names('<script src="https://tbcdn.talentbrew.com/x.js"></script>'), ["talentbrew"])
         self.assertEqual(names("<p>hello</p>"), [])
 
+    def test_careers_pages_named_in_the_sites_own_list_of_pages(self):
+        pages = lambda *urls: "<urlset>" + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>"
+        self.assertEqual(fs.listed_pages(pages("https://x.ca/about/join-our-team/", "https://www.x.ca/careers", "https://x.ca/news/new-careers",
+                                               "https://x.ca/programs/employment-services", "https://other.ca/careers", "https://x.ca/careers/cook/apply"), "x.ca"),
+                         (["https://www.x.ca/careers", "https://x.ca/about/join-our-team/"], []))
+        index = pages("https://x.ca/post-sitemap.xml", "https://x.ca/page-sitemap.xml", "https://x.ca/product-sitemap.xml").replace("urlset", "sitemapindex")
+        self.assertEqual(fs.listed_pages(index, "x.ca"), ([], ["https://x.ca/page-sitemap.xml"]))
+        self.assertEqual(fs.listed_pages("<html>not found</html>", "x.ca"), ([], []))
+        shown = {"https://www.x.ca/": "<a href='/donate'>Donate</a><a href='/employment-services'>Employment Services</a>",
+                 "https://www.x.ca/sitemap.xml": index, "https://x.ca/page-sitemap.xml": pages("https://x.ca/about/join-our-team/"),
+                 "https://x.ca/about/join-our-team/": "<script src='https://x.bamboohr.com/js/embed.js'></script>"}
+
+        def fake(url, **_):
+            if url not in shown:
+                raise fs.FetchError(f"{url}: HTTP 404")
+            return type("Page", (), {"final_url": url, "body": shown[url].encode()})
+        old = fs.fetch, fs.robots_allows
+        fs.fetch, fs.robots_allows = fake, lambda url: True
+        try:
+            found = fs.find({"name": "X", "domain": "x.ca"})
+        finally:
+            fs.fetch, fs.robots_allows = old
+        self.assertEqual((found["status"], found["careers_url"], found["platforms"][0]["platform"]), ("found", "https://x.ca/about/join-our-team/", "bamboohr"))
+
+    def test_a_list_that_a_script_puts_into_the_page(self):
+        seen = lambda html: [(p["platform"], p["evidence"]) for p in fs.detect(html, "https://x.ca/careers/")]
+        self.assertEqual(seen('<div id="BambooHR" data-domain="x.bamboohr.com"></div><script src="https://x.bamboohr.com/js/embed.js"></script>'),
+                         [("bamboohr", "x.bamboohr.com")])
+        self.assertEqual(seen('<script src="//app.jazz.co/widgets/basic/create/xcentre"></script>'),
+                         [("jazzhr", "app.jazz.co/widgets/basic/create/xcentre")])
+        self.assertEqual(seen("<script src='https://x-foundation.breezy.hr/embed/js?inline=true'></script>")[0][0], "breezy")
+        self.assertEqual(seen(r'{"collageUrl":"https:\/\/api.collage.co\/v1\/positions\/xrail"}'), [("collage", "api.collage.co/v1/positions/xrail")])
+        self.assertEqual(seen('<a href="https://x.easyapply.co/">Jobs</a>')[0][0], "easyapply")
+        self.assertEqual(seen('<a href="https://ats.rippling.com/x/jobs">Jobs</a>')[0][0], "no_reader")
+        self.assertEqual(seen('<a href="https://x.bamboohr.com/careers">Jobs</a>'), [("bamboohr", "https://x.bamboohr.com/careers")])
+        for page in ('<a href="https://www.bamboohr.com/">Our HR system</a>', '<style>.BambooHR-ATS-board a{}</style>', '<img src="https://assets-cdn.breezy.hr/x.png">'):
+            self.assertEqual(seen(page), [], page)
+
 
 class Towns(unittest.TestCase):
     def test_jobs_abroad_are_counted(self):
@@ -174,6 +212,21 @@ class OnePerson(unittest.TestCase):
         for text in ("Applicants must be at least 16 years old.", "He/she is responsible for the site.",
                      "Support individuals with disabilities in their homes.", ""):
             self.assertEqual(fs.about_one_person(text), [], text)
+
+
+class Texts(unittest.TestCase):
+    def test_a_text_is_packed_like_a_page(self):
+        """texts:<id> puts a posting's whole text in the run log in the same form as a page read with dump:<list>."""
+        import base64
+        import contextlib
+        import gzip
+        import io
+        out, text = io.StringIO(), "Support Worker\n\n" + "".join(chr(200 + n % 90) for n in range(9000))
+        with contextlib.redirect_stderr(out):
+            fs.print_packed("text:here/1", "https://here.ca/jobs/1", text.encode())
+        lines = out.getvalue().splitlines()
+        self.assertEqual((lines[0], lines[-1]), ("DUMP-BEGIN text:here/1 https://here.ca/jobs/1", "DUMP-END"))
+        self.assertEqual(gzip.decompress(base64.b64decode("".join(x[5:] for x in lines[1:-1]))).decode(), text)
 
 
 if __name__ == "__main__":

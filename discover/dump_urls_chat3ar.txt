@@ -1,0 +1,21 @@
+# chat 3, 2026-12-23: a job page of each organization whose careers page was found today (list 3ao), and the pages those lead to
+https://www.spectrumsociety.org/careers/current-job-postings/ => /job-posting/
+https://newdawn.ca/jobs/ => /jobs/[a-z]
+https://www.clhmidland.on.ca/join-our-team/careers => /job-posting/
+https://waterfirst.ngo/about-us/careers/ => job-posting
+https://cactusmontreal.org/tout-sur-cactus/emplois/ => /offre-demploi/
+https://hullservices.ca/join-our-team/employment-opportunities/ => /current-opening/
+https://ywcaquebec.qc.ca/emploi-ou-benevolat/ => /emploi-ou-benevolat/[a-z]
+https://bgcbc.ca/work/ => /jobs/[a-z]
+https://www.ongwanada.com/about-ongwanada/careers/ => /careers/[a-z]
+https://posabilities.ca/about/careers/ => /job_posting/
+https://facsniagara.betterteam.com/ => betterteam.com/[a-z0-9-]+$
+https://laruedesfemmes.org/nos-emplois/
+https://haltoncas.ca/join-our-team/working-at-society/current-opportunities/
+https://calgaryphil.com/about/careers/administration-positions/
+https://mtyp.ca/about/opportunities
+https://www.communitylivingupperottawavalley.ca/community-living-worker
+https://login.hrwize.com/hr/recruitment/jobs/bdb1074a4dbfa217e9d146d3e71bd6c2
+BROWSER https://monsheong.org/careers/
+BROWSER https://www.cltb.ca/employment-opportunities/
+BROWSER https://neighbours.org/careers-at-neighbours/

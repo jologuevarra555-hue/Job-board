@@ -73,6 +73,24 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("paradox", r"https?://[a-z0-9.-]*paradox\.ai" + URL),
     ("eightfold_site", r"https?://[a-z0-9.-]*(?:vscdn\.net|eightfold\.ai)" + URL),
     ("avature_site", r"https?://[a-z0-9.-]*avacdn\.net" + URL),
+    # a list that a script puts into the employer's own page: no link leads to it, only the script's address
+    ("bamboohr", r"\b(?!(?:www|app|api|help|resources|documentation|cdn|images\d*)\.)[a-z0-9-]+\.bamboohr\.com\b"),
+    ("jazzhr", r"app\.jazz\.co/widgets/basic/create/[a-z0-9_-]+"),
+    ("lever", r"api\.(?:eu\.)?lever\.co/v0/postings/[a-z0-9_-]+"),
+    ("workable", r"workable\.com/(?:api/accounts/\w+|assets/embed)"),
+    ("collage", r"(?:secure|api)\.collage\.co/(?:v1/positions|jobs)/[a-z0-9_-]+"),
+    ("breezy", r"https?://(?!(?:www|app|help|developer|assets[a-z0-9-]*)\.)[a-z0-9-]+\.breezy\.hr" + URL),
+    ("teamtailor", r"https?://(?!(?:www|app|api|support|assets[a-z0-9-]*|images|scripts|cdn)\.)[a-z0-9-]+\.teamtailor\.com" + URL),
+    ("easyapply", r"https?://(?!www\.)[a-z0-9-]+\.easyapply\.co\b" + URL),
+    ("hiring_platform", r"https?://(?!www\.)[a-z0-9-]+\.hiringplatform\.(?:ca|com)" + URL),
+    ("prevueaps", r"https?://(?!www\.)[a-z0-9-]+\.(?:prevueaps\.(?:ca|com)|applicantpro\.com)" + URL),
+    ("scout_talent", r"https?://[a-z0-9-]+\.scouterecruit\.net" + URL),
+    ("avanti", r"https?://[a-z0-9-]+\.avanti\.ca" + URL),
+    ("pinpoint", r"https?://(?!www\.)[a-z0-9-]+\.pinpointhq\.com" + URL),
+    # systems without a reader, or that may not be read (docs/NONPROFITS.md): named, so that nobody has to look again
+    ("applytojobs", r"https?://(?!www\.)[a-z0-9-]+\.applytojobs\.ca\b" + URL),       # schema_jobs, where its robots.txt allows it
+    ("no_reader", r"https?://[a-z0-9.-]*(?:risepeople\.com|ats\.rippling\.com|recruitingbypaycor\.com|recruiting\.paylocity\.com|ukgready\.(?:ca|com)|"
+                  r"saashr\.com|hrmdirect\.com|talentnest\.com|startdate\.ca|criterionhcm\.com|sigma-rh\.net|curos\.ca)" + URL),
     ("schema_jobposting", r'"@type"\s*:\s*"JobPosting"'),
 ]
 CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work(?:ing)? (?:with|for|at) |work-(?:with|for)-us|join (?:our|the) team|"
@@ -84,6 +102,9 @@ HELPS_OTHERS = re.compile(r"employment[- ]?(?:services?|supports?|programs?|cent
 # menu pages that often hold the careers link when the home page has none ("About us > Careers")
 ABOUT_WORDS = re.compile(r"^(?:about|who we are|our (?:team|people|organi[sz]ation)|get involved|contact|connect|à propos|qui sommes|"
                          r"nous joindre|s.impliquer|impliquez)", re.I)
+# the page's own address, in a site's list of its pages ("/about/careers", "/join-our-team"), with nothing after it
+CAREER_PAGE = re.compile(r"/[a-z0-9-]*(?:careers?|jobs?|employment|emplois?|carri[eè]res?|hiring|vacanc(?:y|ies)|(?:job|career|work|employment)-opportunit(?:y|ies)|"
+                         r"join-(?:our|the|us|my)[a-z-]*|work-(?:with|for|at)[a-z-]*|working-(?:with|for|at)[a-z-]*)[a-z0-9-]*/?$", re.I)
 COMMON_PATHS = ("/careers", "/jobs", "/employment", "/careers/", "/en/careers", "/about/careers")
 LINK = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", re.I | re.S)
 FRAME = re.compile(r"""<iframe\b[^>]*?src\s*=\s*["']([^"']+)["']""", re.I)
@@ -134,6 +155,17 @@ def about_links(html: str, base: str, domain: str) -> list:
     return out
 
 
+def listed_pages(xml: str, domain: str):
+    """(careers pages, further lists) named in a site's own sitemap: the shortest addresses first, no page that helps others
+    find work. Of the further lists only those of pages or jobs, never the ones of news, products or pictures."""
+    urls = [htmllib.unescape(u) for u in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)", xml, re.I)]
+    urls = [u for u in urls if u.startswith("https://") and official(urlsplit(u).hostname or "", domain)]
+    if re.search(r"<sitemapindex\b", xml, re.I):
+        return [], sorted((u for u in urls if re.search(r"page|job|career", urlsplit(u).path, re.I)), key=len)[:2]
+    pages = [u for u in urls if CAREER_PAGE.search(urlsplit(u).path) and not HELPS_OTHERS.search(urlsplit(u).path)]
+    return sorted(dict.fromkeys(pages), key=lambda u: (u.count("/"), len(u)))[:3], []
+
+
 def outside_links(html: str, base: str, domain: str) -> list:
     """Job-looking links and embedded frames that leave the official domain, whatever the site. Only reported."""
     pairs = LINK.findall(html) + [(src, "") for src in FRAME.findall(html)]
@@ -150,9 +182,10 @@ def outside_links(html: str, base: str, domain: str) -> list:
 
 def detect(html: str, url: str) -> list:
     found = []
+    html = html.replace("\\/", "/")                         # addresses inside a page's scripts: "https:\/\/..."
     for name, pat in PLATFORMS:
         m = re.search(pat, url, re.I) or re.search(pat, html, re.I)
-        if m:
+        if m and name not in [f["platform"] for f in found]:
             found.append({"platform": name, "evidence": m.group(0)[:300]})
     return found
 
@@ -197,6 +230,17 @@ def find(c: dict) -> dict:
                 if own:
                     first = own[:2] + first[:1]
                     break
+            else:                                 # the site's own list of its pages, which is no guess at an address
+                budget[0] += 3
+                lists, own = [urljoin(home[1], "/sitemap.xml")], []
+                while lists and not own:
+                    try:
+                        own, more = listed_pages(get(lists.pop(0))[0], domain)
+                    except FetchError as e:
+                        result["problems"].append(str(e)[:200])
+                        continue
+                    lists += more
+                first = own + first[:1]
         queue += first
     queue += [f"https://www.{domain}{p}" for p in COMMON_PATHS[:2]]
     tried = set()
@@ -270,11 +314,24 @@ def about_one_person(text: str) -> list:
     return sorted({m.lower() for m in ONE_PERSON.findall(text or "")})
 
 
-def trial(ids, pages=None) -> int:
+def print_packed(url, final_url, body: bytes):
+    """A page or a text in the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines."""
+    import base64
+    import gzip
+    blob = base64.b64encode(gzip.compress(body)).decode()
+    print(f"DUMP-BEGIN {url} {final_url}", file=sys.stderr)
+    for i in range(0, len(blob), 4000):
+        print("DUMP " + blob[i:i + 4000], file=sys.stderr)
+    print("DUMP-END", file=sys.stderr)
+
+
+def trial(ids, pages=None, texts=False) -> int:
     """Runs the readers of just these sources (as Collect jobs would) into a throwaway copy of their data and prints
     each result and the most common problems, so a fix can be checked without a full collection. Saves nothing.
     Run with only = trial:<id>,<id>,... or, for a first look at several employers, quick:<id>,<id>,...: the whole job
-    list but at most 10 job pages each, and what the board would show for some of them."""
+    list but at most 10 job pages each, and what the board would show for some of them. texts:<id>,<id>,... does the same
+    for up to 40 job pages and adds each posting's whole text, packed as "dump" packs a page: the texts of an organization
+    that supports people with disabilities are read before it is switched on."""
     import shutil
     import tempfile
     from pipeline.cli import load_sources
@@ -310,6 +367,8 @@ def trial(ids, pages=None) -> int:
             for p in withtext:                    # only the words: this log is public
                 if words := about_one_person(p["document_text"]):
                     print(f"TRIAL   READ FIRST, may describe one person: {p.get('title')} {words[:6]} {p.get('posting_url') or ''}", file=sys.stderr)
+            for n, p in enumerate(withtext if texts else [], 1):
+                print_packed(f"text:{sid}/{n}", p.get("posting_url") or "-", f"{p.get('title')}\n\n{p['document_text']}".encode())
             if pages:
                 from pipeline import normalize, trust, validate
                 file = Path(tmp) / "raw" / sid / "postings.json"
@@ -405,8 +464,6 @@ def dump_pages(listfile: Path):
     "BROWSER <address>" opens the page in a real browser (pipeline/browser.py), for a list that is filled in by script: the page as it
     stands then, and a DUMP-ASKED line for each address it asked for its data. Nothing is typed or pressed.
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
-    import base64
-    import gzip
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
     done, seen_hosts, nonce = set(), set(), ""
     while queue:
@@ -440,11 +497,7 @@ def dump_pages(listfile: Path):
             continue
         found = re.search(rb'"nonce":"(\w+)"', page.body)
         nonce = found.group(1).decode() if found else nonce
-        blob = base64.b64encode(gzip.compress(page.body)).decode()
-        print(f"DUMP-BEGIN {url} {page.final_url}", file=sys.stderr)
-        for i in range(0, len(blob), 4000):
-            print("DUMP " + blob[i:i + 4000], file=sys.stderr)
-        print("DUMP-END", file=sys.stderr)
+        print_packed(url, page.final_url, page.body)
         if pattern:
             queue[:0] = follow_links(page.body.decode("utf-8", errors="replace"), page.final_url or url, pattern)
     return 0
@@ -471,6 +524,8 @@ def main(argv=None):
         return trial([a.only[0][6:]] + a.only[1:])
     if a.only and a.only[0].startswith("quick:"):
         return trial([a.only[0][6:]] + a.only[1:], pages=10)
+    if a.only and a.only[0].startswith("texts:"):
+        return trial([a.only[0][6:]] + a.only[1:], pages=40, texts=True)
     if a.only and re.fullmatch(r"dump(:[a-z0-9_]+)?", a.only[0]):
         return dump_pages(Path(a.candidates).parent / f"{a.only[0].partition(':')[2] or 'dump_urls'}.txt")
     if a.only and (own := re.fullmatch(r"list:([a-z0-9_]+)", a.only[0])):
