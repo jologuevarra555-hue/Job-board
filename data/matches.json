@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T04:15:29+00:00",
+  "generated_at": "2026-12-23T04:23:05+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 64415,
-    "matches": 39081,
-    "excluded": 25334
+    "normalized": 64550,
+    "matches": 39155,
+    "excluded": 25395
   },
   "matches": [
     {
@@ -117509,6 +117509,1780 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto-Office-TRO/Senior-Manager--Project---Program-Management--Transformation-_JR-165357",
+      "source_id": "equinix",
+      "title": "Project & Program Management (Transformation) Senior Manager",
+      "company": "Equinix Canada",
+      "location": "Toronto Office TRO; Dallas Infomart Office DAI",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto-Office-TRO/Senior-Manager--Project---Program-Management--Transformation-_JR-165357",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/FP-A-Senior-Analyst_JR-165037",
+      "source_id": "equinix",
+      "title": "FP&A Senior Analyst",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/FP-A-Senior-Analyst_JR-165037",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "analyst",
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Contracts-Manager--Product---Standards_JR-165236",
+      "source_id": "equinix",
+      "title": "Contracts Manager, Product & Standards",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Contracts-Manager--Product---Standards_JR-165236",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/FP-A-Senior-Manager_JR-162654-1",
+      "source_id": "equinix",
+      "title": "FP&A Senior Manager",
+      "company": "Equinix Canada",
+      "location": "Dallas Infomart Office DAI; Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/FP-A-Senior-Manager_JR-162654-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas/Principal-Engineer--Product-Software_JR-165318",
+      "source_id": "equinix",
+      "title": "Principal Engineer, Product Software",
+      "company": "Equinix Canada",
+      "location": "Dallas; Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas/Principal-Engineer--Product-Software_JR-165318",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Digital-Information-Security---Manager--Security-Engineering_JR-165274",
+      "source_id": "equinix",
+      "title": "Digital Information Security — Manager, Security Engineering",
+      "company": "Equinix Canada",
+      "location": "Dallas Infomart Office DAI; Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Digital-Information-Security---Manager--Security-Engineering_JR-165274",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Treasury-Senior-Manager--Capital-Markets--xScale_JR-165296",
+      "source_id": "equinix",
+      "title": "Treasury Senior Manager, Capital Markets, xScale",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Treasury-Senior-Manager--Capital-Markets--xScale_JR-165296",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Communication-Senior-Specialist_JR-165127",
+      "source_id": "equinix",
+      "title": "Communication Senior Specialist",
+      "company": "Equinix Canada",
+      "location": "Toronto; Dallas Infomart Office DAI",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Communication-Senior-Specialist_JR-165127",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "research",
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Vice-President-Legal--Regulatory-and-Global-Markets-_JR-165403",
+      "source_id": "equinix",
+      "title": "Vice President Legal, Regulatory and Global Markets",
+      "company": "Equinix Canada",
+      "location": "Dallas Infomart Office DAI; Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Vice-President-Legal--Regulatory-and-Global-Markets-_JR-165403",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Global-Mobility-Director_JR-164942-1",
+      "source_id": "equinix",
+      "title": "Global Mobility Director",
+      "company": "Equinix Canada",
+      "location": "Dallas Infomart Office DAI; Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Global-Mobility-Director_JR-164942-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/AI-Engineer--Trust---Evaluation_JR-164650-1",
+      "source_id": "equinix",
+      "title": "AI Engineer, Trust & Evaluation",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/AI-Engineer--Trust---Evaluation_JR-164650-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "research",
+        "crime",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/AI-Machine-Learning-Experience-Engineer_JR-164652",
+      "source_id": "equinix",
+      "title": "AI/Machine Learning Experience Engineer",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/AI-Machine-Learning-Experience-Engineer_JR-164652",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Global-Total-Rewards---Benefits-Senior-Manager--M-A_JR-164961",
+      "source_id": "equinix",
+      "title": "Global Total Rewards & Benefits Senior Manager- M&A",
+      "company": "Equinix Canada",
+      "location": "Toronto; Bangalore Office BLS2",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Global-Total-Rewards---Benefits-Senior-Manager--M-A_JR-164961",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Learning-Experience-Design-Manager_JR-164715",
+      "source_id": "equinix",
+      "title": "Learning Experience Design Manager",
+      "company": "Equinix Canada",
+      "location": "Toronto; London; Dallas Infomart Office DAI",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Learning-Experience-Design-Manager_JR-164715",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Principal--AI-Technical-Expert_JR-164711",
+      "source_id": "equinix",
+      "title": "Principal AI Engineer, Developer Relations",
+      "company": "Equinix Canada",
+      "location": "Toronto; London; Dallas Infomart Office DAI",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Principal--AI-Technical-Expert_JR-164711",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Principal--Engineering-Technical-Expert_JR-164813",
+      "source_id": "equinix",
+      "title": "Principal Engineer, Developer Relations",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Principal--Engineering-Technical-Expert_JR-164813",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Principal-Product-Manager--AI-Infrastructure_JR-164127",
+      "source_id": "equinix",
+      "title": "Sr Principal Product Manager, AI Infrastructure",
+      "company": "Equinix Canada",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Principal-Product-Manager--AI-Infrastructure_JR-164127",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Principal-Product-Manager--Model-Customization---Open-Weight-Models_JR-164471-1",
+      "source_id": "equinix",
+      "title": "Principal Product Manager, Model Customization & Open-Weight Models",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Principal-Product-Manager--Model-Customization---Open-Weight-Models_JR-164471-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Principal-Product-Manager_JR-165148",
+      "source_id": "equinix",
+      "title": "Principal Product Manager",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Principal-Product-Manager_JR-165148",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Principal-Security-Engineer--Security-Platform_JR-164277",
+      "source_id": "equinix",
+      "title": "Principal Security Engineer, Security Platform",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Principal-Security-Engineer--Security-Platform_JR-164277",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Denver/Director--Corporate-Development_JR-163571",
+      "source_id": "equinix",
+      "title": "Director, Corporate Development",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Denver/Director--Corporate-Development_JR-163571",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Production-Reliability-Engineer--AI-Platform_JR-164645-1",
+      "source_id": "equinix",
+      "title": "Production Reliability Engineer, AI Platform",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Production-Reliability-Engineer--AI-Platform_JR-164645-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/SDN-Engineer--Product-Software_JR-164024-1",
+      "source_id": "equinix",
+      "title": "SDN Engineer, Product Software",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/SDN-Engineer--Product-Software_JR-164024-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-AI-Engineer--Innovation-and-R-D_JR-164653",
+      "source_id": "equinix",
+      "title": "Senior AI Engineer, Innovation and R&D",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-AI-Engineer--Innovation-and-R-D_JR-164653",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Associate-Engineer--Product-Software_JR-164809",
+      "source_id": "equinix",
+      "title": "Senior Associate Engineer, Product Software",
+      "company": "Equinix Canada",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Associate-Engineer--Product-Software_JR-164809",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Category-Procurement-Manager--Global-Security-_JR-165116",
+      "source_id": "equinix",
+      "title": "Senior Category Procurement Manager (Global Security)",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Category-Procurement-Manager--Global-Security-_JR-165116",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Senior-Director--Developer-Experience_JR-163789",
+      "source_id": "equinix",
+      "title": "Senior Director, Developer Experience",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Senior-Director--Developer-Experience_JR-163789",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Director--Legal--Global-Contracts_JR-164435",
+      "source_id": "equinix",
+      "title": "Senior Director, Legal, Global Contracts",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Director--Legal--Global-Contracts_JR-164435",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-GTM-Engineer--Customer-Lifecycle_JR-165230",
+      "source_id": "equinix",
+      "title": "Senior GTM Engineer, Customer Lifecycle",
+      "company": "Equinix Canada",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-GTM-Engineer--Customer-Lifecycle_JR-165230",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-GTM-Engineer--Pipeline-Generation_JR-165228",
+      "source_id": "equinix",
+      "title": "Senior GTM Engineer, Pipeline Generation",
+      "company": "Equinix Canada",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-GTM-Engineer--Pipeline-Generation_JR-165228",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Staff-Engineer--Product-Software_JR-164804",
+      "source_id": "equinix",
+      "title": "Senior Staff Engineer, Product Software",
+      "company": "Equinix Canada",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Staff-Engineer--Product-Software_JR-164804",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Technology-Program-Manager_JR-164422",
+      "source_id": "equinix",
+      "title": "Senior Technology Program Manager",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Technology-Program-Manager_JR-164422",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/New-York-City-Office-NYO1/Software-Development-Engineer-Staff_JR-164082-1",
+      "source_id": "equinix",
+      "title": "Software Development Engineer Staff",
+      "company": "Equinix Canada",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/New-York-City-Office-NYO1/Software-Development-Engineer-Staff_JR-164082-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Staff-Engineer--Product-Software_JR-164805",
+      "source_id": "equinix",
+      "title": "Staff Engineer, Product Software",
+      "company": "Equinix Canada",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Staff-Engineer--Product-Software_JR-164805",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Strategy-Manager--Market-Intelligence_JR-165131",
+      "source_id": "equinix",
+      "title": "Strategy Manager, Market Intelligence",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Strategy-Manager--Market-Intelligence_JR-165131",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Treasury-Manager_JR-164459",
+      "source_id": "equinix",
+      "title": "Treasury Manager",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Treasury-Manager_JR-164459",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Deal-Strategy-and-Enablement--Senior-Manager_JR-165340",
+      "source_id": "equinix",
+      "title": "Deal Strategy and Enablement, Senior Manager",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Deal-Strategy-and-Enablement--Senior-Manager_JR-165340",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Director--Customer-Success_JR-165345-1",
+      "source_id": "equinix",
+      "title": "Director, Customer Success",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Director--Customer-Success_JR-165345-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Principal-Engineer--Dataplane_JR-165275",
+      "source_id": "equinix",
+      "title": "Principal Engineer, Dataplane",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Principal-Engineer--Dataplane_JR-165275",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Legal-Counsel--Employment_JR-165168-1",
+      "source_id": "equinix",
+      "title": "Senior Legal Counsel, Employment",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Legal-Counsel--Employment_JR-165168-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Strategy-Director--Catalyst-Team_JR-165281",
+      "source_id": "equinix",
+      "title": "Strategy Director, Catalyst Team",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Strategy-Director--Catalyst-Team_JR-165281",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/xScale-Finance-Assistant-Project-Manager_JR-165167",
+      "source_id": "equinix",
+      "title": "xScale Finance Assistant Project Manager",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/xScale-Finance-Assistant-Project-Manager_JR-165167",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Technology-Partner-Communications-Manager_JR-163636",
+      "source_id": "equinix",
+      "title": "Technology Partner Communications Manager",
+      "company": "Equinix Canada",
+      "location": "7 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Technology-Partner-Communications-Manager_JR-163636",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Principle-Product-Manager--Verticals-Agents---Data_JR-164773",
+      "source_id": "equinix",
+      "title": "Principal Product Manager, Verticals Agents & Data",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Principle-Product-Manager--Verticals-Agents---Data_JR-164773",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Slough/Global-Travel-Operations---Transformation-Manager_JR-164869",
+      "source_id": "equinix",
+      "title": "Global Travel Operations & Transformation Manager",
+      "company": "Equinix Canada",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Slough/Global-Travel-Operations---Transformation-Manager_JR-164869",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Digital-Transformation---Change-Management-Senior-Manager_JR-164713-1",
+      "source_id": "equinix",
+      "title": "Digital Transformation & Change Management Senior Manager",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Digital-Transformation---Change-Management-Senior-Manager_JR-164713-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Principal-AI-Engineer--Trust---Evaluation_JR-164772-1",
+      "source_id": "equinix",
+      "title": "Principal AI Security Engineer",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Principal-AI-Engineer--Trust---Evaluation_JR-164772-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Director--WFI-Solutions---TPT-Partnering_JR-164799",
+      "source_id": "equinix",
+      "title": "Director, Workforce Insight Solutions & Product Strategy",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Director--WFI-Solutions---TPT-Partnering_JR-164799",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Director--Commercial-Solutions_JR-164964",
+      "source_id": "equinix",
+      "title": "Director, Deal Strategy & Enablement",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Director--Commercial-Solutions_JR-164964",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Senior-Director-AI--Chief-Revenue-Organization_JR-164181",
+      "source_id": "equinix",
+      "title": "Senior Director Applied Machine Learning",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Redwood-City/Senior-Director-AI--Chief-Revenue-Organization_JR-164181",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Manager--Digital-Strategy---Operations_JR-164388-1",
+      "source_id": "equinix",
+      "title": "Senior Manager, Digital Strategy & Operations",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Manager--Digital-Strategy---Operations_JR-164388-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Director--EX-Innovation_JR-164466",
+      "source_id": "equinix",
+      "title": "Director, EX Innovation",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Director--EX-Innovation_JR-164466",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Product-Manager--Interconnection-Strategy_JR-164857",
+      "source_id": "equinix",
+      "title": "Product Manager, Interconnection Strategy",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Product-Manager--Interconnection-Strategy_JR-164857",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Product-Manager--Interconnection---Network-Services_JR-164851",
+      "source_id": "equinix",
+      "title": "Senior Product Manager, Interconnection & Network Services",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Product-Manager--Interconnection---Network-Services_JR-164851",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Manager--xScale-Finance-Transformation---Service-Enablement_JR-164416-1",
+      "source_id": "equinix",
+      "title": "Manager, xScale Finance Transformation & Service Enablement",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Manager--xScale-Finance-Transformation---Service-Enablement_JR-164416-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Manager--People-Science_JR-164748",
+      "source_id": "equinix",
+      "title": "People Science Leader",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Manager--People-Science_JR-164748",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Legal-Counsel--Channel---Partner-Programs_JR-164581",
+      "source_id": "equinix",
+      "title": "Senior Legal Counsel, Channel & Partner Programs",
+      "company": "Equinix Canada",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Toronto/Senior-Legal-Counsel--Channel---Partner-Programs_JR-164581",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Product-Manager--Customer-Success_JR-164402",
+      "source_id": "equinix",
+      "title": "Senior Product Manager, Gainsight CS",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Product-Manager--Customer-Success_JR-164402",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas/Senior-Staff-Engineer--Software-Defined-Dataplane_JR-163436",
+      "source_id": "equinix",
+      "title": "Senior Staff Engineer, Software Defined Dataplane",
+      "company": "Equinix Canada",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas/Senior-Staff-Engineer--Software-Defined-Dataplane_JR-163436",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Product-Manager_JR-162082",
+      "source_id": "equinix",
+      "title": "Senior Product Manager, Security Operations (SecOps)",
+      "company": "Equinix Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Senior-Product-Manager_JR-162082",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Sr-Director--Executive-Compensation_JR-163274",
+      "source_id": "equinix",
+      "title": "Senior Director, Executive Compensation",
+      "company": "Equinix Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://equinix.wd1.myworkdayjobs.com/External/job/Dallas-Infomart-Office-DAI/Sr-Director--Executive-Compensation_JR-163274",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:55+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oOncBfwI",
+      "source_id": "lasikmd",
+      "title": "Analyste en approvisionnement",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/oOncBfwI",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ouH7AfwC",
+      "source_id": "lasikmd",
+      "title": "Assistant Center Director",
+      "company": "LASIK MD",
+      "location": "Mississauga, Ontario",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/ouH7AfwC",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oUxaBfwW",
+      "source_id": "lasikmd",
+      "title": "Center Director",
+      "company": "LASIK MD",
+      "location": "Toronto, Ontario",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/oUxaBfwW",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/odl7AfwZ",
+      "source_id": "lasikmd",
+      "title": "Conseiller(ère) Chirurgical(e)",
+      "company": "LASIK MD",
+      "location": "Dieppe, New Brunswick",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/odl7AfwZ",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o4yfBfwc",
+      "source_id": "lasikmd",
+      "title": "Customer Service Supervisor",
+      "company": "LASIK MD",
+      "location": "Winnipeg, Manitoba",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/o4yfBfwc",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o24fBfwG",
+      "source_id": "lasikmd",
+      "title": "Directeur(trice) principal(e), croissance et engagement des patients",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/o24fBfwG",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ouleBfwo",
+      "source_id": "lasikmd",
+      "title": "Financial Transformation Specialist",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/ouleBfwo",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ok4fBfwY",
+      "source_id": "lasikmd",
+      "title": "Senior Director, Patient Growth & Engagement",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/ok4fBfwY",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/omn2Afw5",
+      "source_id": "lasikmd",
+      "title": "Spécialiste de l'engagement des patients",
+      "company": "LASIK MD",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/omn2Afw5",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/onleBfwh",
+      "source_id": "lasikmd",
+      "title": "Spécialiste en transformation financière",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/onleBfwh",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oOt9BfwL",
+      "source_id": "lasikmd",
+      "title": "Spécialiste principal(e), médias payants",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/oOt9BfwL",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oxl7Afwj",
+      "source_id": "lasikmd",
+      "title": "Surgical Counselor",
+      "company": "LASIK MD",
+      "location": "Dieppe, New Brunswick",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/oxl7Afwj",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oZz7AfwZ",
+      "source_id": "lasikmd",
+      "title": "Vice President, Operations",
+      "company": "LASIK MD",
+      "location": "Montréal, Canada",
+      "employment_status": "Permanent Full-Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.jobvite.com/visiongroup/job/oZz7AfwZ",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:17:32+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://creationtech.wd1.myworkdayjobs.com/Creation/job/Vancouver-BC-CAN/Hand-Solderer--Afternoon-Shift--regular-indefinite-_JR6867",
@@ -1042985,6 +1044759,494 @@
     {
       "job_key": "https://carrieres.st-hubert.com/fr/carrieres/aide-cuisinier-aide-cuisiniere-longueuil-qc-259724-fr",
       "title": "Aide-cuisinier | Aide-cuisinière",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o8j6AfwR",
+      "title": "Assistant Center Director",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oi28AfwM",
+      "title": "Assistant(e) chirurgical(e)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ohXaBfwJ",
+      "title": "Assistant(e) clinique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/osPcBfwO",
+      "title": "Assistant(e) clinique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o1Y9Bfwt",
+      "title": "Assistant(e) clinique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oOXdBfwj",
+      "title": "Assistant(e) clinique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o88QAfwq",
+      "title": "Assistant(e) clinique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ou78Afw3",
+      "title": "Assistant(e) en stérilisation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oqodBfwm",
+      "title": "Bilingual Customer Service Representative - Remote",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oRIXAfwQ",
+      "title": "Center Director",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oqgVAfwV",
+      "title": "Client Experience Advisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oKyfBfwS",
+      "title": "Client Experience Advisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oq17AfwS",
+      "title": "Client Experience Advisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oSi9BfwE",
+      "title": "Client Experience Advisor - Remote",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oaXdBfwF",
+      "title": "Clinical Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ois8Afwc",
+      "title": "Clinical Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oXPcBfwj",
+      "title": "Clinical Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oHr9BfwC",
+      "title": "Clinical Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/opULAfwo",
+      "title": "Clinical Patient Advisor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oNi9Bfwz",
+      "title": "Conseiller(ère) aux relations clients - Télétravail",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o8l6AfwT",
+      "title": "Directeur(rice) de centre - Adjoint(e)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/odB5Afwd",
+      "title": "Directeur(trice) de clinique - Brossard",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/osl4Afwb",
+      "title": "Emploi étudiant(e) – Assistant(e) clinique | Hiver 2027",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oID9BfwP",
+      "title": "Gestionnaire de territoire, relations avec les médecins",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oyr9Bfwt",
+      "title": "Gestionnaire principal(e) de marque",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ostOAfw3",
+      "title": "Gestionnaire TI – Infrastructure, infonuagique et cybersécurité",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oAj4Afwh",
+      "title": "Infirmier(ère)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oAoeBfwx",
+      "title": "Infirmier(ère)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ouh9Bfwf",
+      "title": "Infirmier(ère)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/old8Afw0",
+      "title": "Infirmier(ère) auxiliaire",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o0g8AfwI",
+      "title": "Infirmier(ère) auxiliaire",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oepZAfwW",
+      "title": "Licensed  Practical Nurse",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ois9Bfwe",
+      "title": "Medical Device Reprocessing Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ostcBfws",
+      "title": "Medical Device Reprocessing Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/odznzfws",
+      "title": "Ophthalmic Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/osQcBfwP",
+      "title": "Ophthalmic Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ougbBfwg",
+      "title": "Ophthalmic Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o3B5Afw3",
+      "title": "Opticien(ne) / Technicien(ne) ophtalmique",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oS38Afwn",
+      "title": "Optometrist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/okv4yfwb",
+      "title": "Optometrist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/olBVAfwb",
+      "title": "Optométriste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/opCVAfwg",
+      "title": "Optométriste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/orCVAfwi",
+      "title": "Optométriste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oQT2Afw5",
+      "title": "Patient Engagement Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/olC9Bfwr",
+      "title": "Physician Relations Territory Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/omJ9Bfwz",
+      "title": "Préposé(e) à la stérilisation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/onyfBfwv",
+      "title": "Receptionist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oxyfBfwF",
+      "title": "Receptionist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oqscBfwp",
+      "title": "Receptionist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/owc8Afwa",
+      "title": "Registered Nurse",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oLjdBfwC",
+      "title": "Registered Practical Nurse",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oW78Afwv",
+      "title": "Reprocessing Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/orodBfwn",
+      "title": "Représentant(e) bilingue du service à la clientèle - Télétravail",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oTf4Afww",
+      "title": "Réceptionniste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oArcBfwy",
+      "title": "Réceptionniste",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oxu0Afwl",
+      "title": "Senior Clinical Counselor",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oQt9BfwN",
+      "title": "Senior Paid Media Specialist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/oNs7AfwG",
+      "title": "Superviseur(e) du bloc opératoire",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ozpeAfww",
+      "title": "Surgical Assistant",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/ofFVAfw9",
+      "title": "Technicien(ne) ophtalmique (Opticien(ne) ou diplômé(e) sciences)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.jobvite.com/visiongroup/job/o2z7Afw2",
+      "title": "Vice-président aux opérations",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
