@@ -152,6 +152,26 @@ def filter_names(body: bytes) -> dict:
     return names
 
 
+def chosen(body: bytes, patterns: dict) -> dict:
+    """The filter values whose name fits: {"locations": "^Canada - "} -> {"locations": [<ids of every such place>]}, for a site
+    without a Country box (Signet, Onterris). Read from the site each time, so a new shop is never missed."""
+    out = {}
+
+    def walk(node, name=None):
+        if isinstance(node, list):
+            for x in node:
+                walk(x, name)
+        elif isinstance(node, dict):
+            name = node.get("facetParameter") or name
+            if name in patterns and isinstance(node.get("id"), str) and re.search(patterns[name], node.get("descriptor") or ""):
+                out.setdefault(name, []).append(node["id"])
+            for v in node.values():
+                if isinstance(v, (dict, list)):
+                    walk(v, name)
+    walk(_json(body, "job list").get("facets"))
+    return out
+
+
 def named(facets: dict, names: dict) -> dict:
     """The same filter values under the names the site itself gives them; a value the site does not show keeps its name."""
     out = {}
@@ -199,6 +219,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     slow = bool(source.get("slow"))
     # Optional list filter, the same one the careers page's own "Country" box applies, e.g. Canada only for an employer
     # hiring worldwide: sources.json "applied_facets": {"Location_Country": ["<Workday's id for Canada>"]}.
+    # For a site without a Country box, "facet_pattern": {"locations": "^Canada - "} picks its places by name.
     facets = dict(source.get("applied_facets") or {})
     renamed = ""
 
@@ -210,6 +231,12 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         """The first page, with the filter under the name this site knows it by."""
         nonlocal facets, renamed
         got = None
+        if source.get("facet_pattern"):
+            facets = chosen(ask(0, {}, 1).body, source["facet_pattern"])
+            if not facets:
+                raise ParseError(f"no place in the site's own filter fits {source['facet_pattern']}: there may be no job in Canada now")
+            sleep(delay)
+            return ask(0, facets)
         try:
             got = ask(0, facets)
         except FetchError as e:

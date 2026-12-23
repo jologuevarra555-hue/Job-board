@@ -164,6 +164,18 @@ class OracleTown(unittest.TestCase):
         self.assertEqual(camh_oracle.parse_detail(json.dumps({"items": [job]}).encode())["work_town"], "Ottawa, Ontario")
 
 
+class NewerJobviteList(unittest.TestCase):
+    """LASIK MD's list has no table: name and town stand inside the link (2026-12-23)."""
+    def test_name_and_town(self):
+        from pipeline.sources import jobvite
+        page = """<ul class="list-unstyled"><li class="row"><a href="/visiongroup/job/o8j6AfwR"><h3 class="jv-job-list-name"> Assistant Center Director </h3>
+            <div class="jv-job-list-subsidiary">LASIK MD</div><div class="jv-job-list-location"><em> Laval,
+            Québec </em></div></a></li></ul>"""
+        self.assertEqual(jobvite.parse_list(page, {"url": "https://jobs.jobvite.com/visiongroup"}),
+                         [{"url": "https://jobs.jobvite.com/visiongroup/job/o8j6AfwR", "job_id": "o8j6AfwR", "title": "Assistant Center Director",
+                           "location": "Laval, Québec"}])
+
+
 class SamplesOfAForm(unittest.TestCase):
     def test_the_form_carries_the_visitors_number_of_the_page_before(self):
         sent = []

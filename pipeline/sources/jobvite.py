@@ -67,8 +67,9 @@ def parse_list(html: str, source) -> list:
         cells = [_clean(td.get_text(" ")) for td in tr.find_all("td")] if tr else []
         # the place is the cell after the title; a job without one can show its number there instead (VON: "ReqID: 45618")
         place = next((c for c in cells[1:] if not re.match(r"req(?:uisition)? ?id\b", c, re.I)), None)
-        rows.append({"url": f"{board(source)}/job/{m.group(1)}", "job_id": m.group(1),
-                     "title": _clean(a.get_text(" ")), "location": place})
+        name, town = a.select_one(".jv-job-list-name"), a.select_one(".jv-job-list-location")      # the newer list (LASIK MD)
+        rows.append({"url": f"{board(source)}/job/{m.group(1)}", "job_id": m.group(1), "title": _clean((name or a).get_text(" ")),
+                     "location": re.sub(r"\s+,", ",", _clean(town.get_text(" "))) or None if town else place})
     if not rows and soup.select_one(".jv-job-list, .jv-page-body") is None:
         raise ParseError("the job list was not found: the site layout may have changed")
     return rows
@@ -111,7 +112,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     from ..run import RunResult      # imported here to avoid a circular import
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     try:
-        got = get(board(source) + "/jobs", expect="html")
+        got = get(board(source) + source.get("list_path", "/jobs"), expect="html")
         rows = parse_list(got.body.decode("utf-8", errors="replace"), source)
     except FetchError as e:
         kind = "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"

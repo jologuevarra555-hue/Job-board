@@ -87,7 +87,7 @@ class FilterTest(unittest.TestCase):
     SOURCE = {"id": "x", "company": "X", "adapter": "workday", "url": "https://x.wd1.myworkdayjobs.com/s", "host": "x.wd1.myworkdayjobs.com",
               "tenant": "x", "site": "s", "applied_facets": {"locationCountry": [CANADA]}}
 
-    def run_with(self, unknown_name, box="Location_Country", listed=("Shanghai, China Mainland", "Beaverton, Oregon", "Toronto, Canada")):
+    def run_with(self, unknown_name, box="Location_Country", listed=("Shanghai, China Mainland", "Beaverton, Oregon", "Toronto, Canada"), source=None):
         asked = []
         facets = [{"facetParameter": "locationMainGroup", "values": [{"facetParameter": box, "values": [
             {"descriptor": "Canada", "id": CANADA, "count": 1}, {"descriptor": "China", "id": "b" * 32, "count": 2}]}]}]
@@ -107,7 +107,7 @@ class FilterTest(unittest.TestCase):
             return SimpleNamespace(body=json.dumps({"jobPostingInfo": {"title": "Job", "jobDescription": "<p>Work</p>",
                                                                        "location": "Toronto, Canada"}}).encode(), sha256="s", final_url=url)
         with tempfile.TemporaryDirectory() as d:
-            res = workday.fetch_source(self.SOURCE, Path(d), fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None, post_fn=post)
+            res = workday.fetch_source(source or self.SOURCE, Path(d), fetch_fn=get, robots_fn=lambda u: True, sleep=lambda s: None, post_fn=post)
         return res, asked
 
     def test_wrong_filter_name_is_put_right(self):
@@ -117,6 +117,15 @@ class FilterTest(unittest.TestCase):
             self.assertEqual([p["structured"]["location"] for p in res.postings], ["Toronto, Canada"])
             self.assertEqual(asked[-1], {"Location_Country": [CANADA]})
             self.assertIn("calls the filter Location_Country", res.message)
+
+    def test_places_picked_by_their_name(self):
+        """A site without a Country box: its places that begin with "Canad" (Signet's shops, 2026-12-23)."""
+        source = {**self.SOURCE, "applied_facets": None, "facet_pattern": {"Location_Country": "^Canad"}}
+        res, asked = self.run_with(400, source=source)
+        self.assertEqual([p["structured"]["location"] for p in res.postings], ["Toronto, Canada"])
+        self.assertEqual(asked, [{}, {"Location_Country": [CANADA]}])
+        res, _ = self.run_with(400, source={**source, "facet_pattern": {"Location_Country": "^Norway"}})
+        self.assertEqual(res.status, "parse_failed")
 
     def test_a_filter_that_does_nothing_is_refused(self):
         res, _ = self.run_with("every job", box="locationCountry")
