@@ -445,15 +445,30 @@ def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:
     return out[:most]
 
 
-def opened_in_browser(url: str):
+NEXT_FRAME = "\n<!-- NEXT FRAME -->\n"      # between a page and the frames in it
+
+
+def opened_in_browser(url: str, frames=False):
     from pipeline import browser
     asked = []
     with browser.visit() as v:
         v.watch(asked.append)
-        body = v.html(url).encode("utf-8")
-    for address in dict.fromkeys(asked):
-        print(f"DUMP-ASKED {address[:500]}", file=sys.stderr)
-    return Fetched(url, url, 200, "text/html", body, "", "")
+        address, parts = v.parts(url) if frames else (url, [v.html(url)])
+    for a in dict.fromkeys(asked):
+        print(f"DUMP-ASKED {a[:500]}", file=sys.stderr)
+    return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
+
+
+def pressed_in_browser(url: str, title: str):
+    """What shows after pressing one job title of a list: only on the sites where the owner allowed it (browser.MAY_PRESS)."""
+    from pipeline import browser
+    asked = []
+    with browser.visit() as v:
+        v.watch(asked.append)
+        address, parts = v.press_title(url, title, rows=title)
+    for a in dict.fromkeys(asked):
+        print(f"DUMP-ASKED {a[:500]}", file=sys.stderr)
+    return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
 
 
 def dump_pages(listfile: Path):
@@ -463,14 +478,20 @@ def dump_pages(listfile: Path):
     "POST <address> <a=1&b=2>" sends the form a page's own search sends; {nonce} in it is the one on the last page read.
     "BROWSER <address>" opens the page in a real browser (pipeline/browser.py), for a list that is filled in by script: the page as it
     stands then, and a DUMP-ASKED line for each address it asked for its data. Nothing is typed or pressed.
+    "FRAMES <address>" does the same and also prints the frames in the page, for a posting whose text stands in them.
+    "PRESS <address> => <CSS selector>" presses the first item that fits and prints what then shows, frames included; it works only on
+    the sites where the owner allowed pressing a job's title (MAY_PRESS in pipeline/browser.py).
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
     done, seen_hosts, nonce = set(), set(), ""
     while queue:
         line, form = queue.pop(0), None
         url, _, pattern = (x.strip() for x in line.partition(" => "))
-        in_browser = url.startswith("BROWSER ")
-        url = url.removeprefix("BROWSER ").strip()
+        in_browser = next((w for w in ("BROWSER", "FRAMES") if url.startswith(w + " ")), "")
+        url = url.removeprefix(in_browser).strip()
+        press = pattern if url.startswith("PRESS ") else ""
+        if press:
+            url, pattern, in_browser = url.removeprefix("PRESS ").strip(), "", press
         if line.startswith("POST "):
             _, address, form = line.split(None, 2)
             url, pattern = f"{address}#{form}", ""
@@ -488,8 +509,10 @@ def dump_pages(listfile: Path):
             if form:
                 from pipeline.sources.sobeys_jobs import post_form
                 page = post_form(url.split("#")[0], form.replace("{nonce}", nonce))
+            elif press:
+                page = pressed_in_browser(url, press)
             elif in_browser:
-                page = opened_in_browser(url)
+                page = opened_in_browser(url, frames=in_browser == "FRAMES")
             else:
                 page = fetch(url, timeout=30, retries=1)
         except FetchError as e:

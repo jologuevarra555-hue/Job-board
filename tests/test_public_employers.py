@@ -1,9 +1,11 @@
 """Chat 5's governments, agencies, police and towns: what their job sites do that the others did not (2026-12-22)."""
+import contextlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
+from pipeline import browser
 from pipeline.fetch import Fetched, FetchError
 from pipeline.locations import resolve
 from pipeline.sources import (camh_oracle, hiring_platform as hp, listed_jobs, manitoba, newbrunswick, newfoundland,
@@ -129,7 +131,8 @@ class PublicEmployers(unittest.TestCase):
             newfoundland.parse_job_page('<body class="competition-details"><main>This competition has closed.</main></body>')
 
     def test_new_brunswick(self):
-        """One table with every open competition; a posting has no address of its own, so only the list is read."""
+        """One table with every open competition. A posting opens when its title is pressed (the owner's yes of 2026-12-23) and then
+        names its own address, which is used from then on. Jobs on the new Career Portal are left to that entry."""
         url = "https://www.ere.gnb.ca/competition.aspx"
         page = (FIX / "newbrunswick_list.html").read_text(encoding="utf-8")
         rows = newbrunswick.parse_list(page, url)
@@ -145,15 +148,67 @@ class PublicEmployers(unittest.TestCase):
         self.assertEqual({r["posting_url"] for r in rows}, {url})
         with self.assertRaises(newbrunswick.ParseError):
             newbrunswick.parse_list(page.replace("Closing Date", "Date"), url)
-        asked = []
+        twice = page.replace("</table>", '<tr><td><a href="#">Casual "Pool"</a></td><td>N/A</td><td>SD</td><td>Moncton</td><td></td></tr>' * 2 + "</table>")
+        self.assertEqual([newbrunswick.title_of(r) for r in newbrunswick.parse_list(twice, url)[-2:]],
+                         [f':nth-match(table#dgCompetition tr:has(td:text-is("N/A")) a:text-is("Casual \\"Pool\\""), {n})' for n in (1, 2)])
+        own = url + "?compno=%d&lang=E"
+        posting = ('<form><h1>Open Competitions</h1><div id="divCompDetail"><span id="lblCompDetail">{}</span><input type="submit" value="Apply Online">'
+                   '<a id="hlDirect" href="https://www.ere.gnb.ca/competition.aspx?compno={}&amp;lang=E">address</a></div></form>')
+        moved = '<h2>The selected competition is posted on the new Career Portal.</h2><a id="aManual" href="https://portal.example/job/1">here</a>'
+        asked, pressed = [], []
+
+        class Visit:
+            def press_title(self, address, title, **kw):
+                pressed.append(title)
+                number = 26100 + len(pressed)
+                return address, [posting.format(moved if "On-Call" in title else "<p>You will answer the telephone.</p>", number)]
 
         def fetch(address, **kw):
             asked.append(address)
-            return Fetched(address, address, 200, "text/html", page.encode(), "sha", NOW)
+            return Fetched(address, address, 200, "text/html", (posting.format("<p>Read again.</p>", 26101) if "compno" in address else page).encode(), "sha", NOW)
         with tempfile.TemporaryDirectory() as tmp:
-            source = {"id": "newbrunswick", "company": "Government of New Brunswick", "url": url}
-            result = newbrunswick.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
-        self.assertEqual((result.status, len(result.postings), asked), ("ok", 8, [url]))
+            source = {"id": "newbrunswick", "company": "Government of New Brunswick", "url": url, "portal": "newbrunswickportal", "refresh_hours": 0}
+            portal = Path(tmp) / "raw" / "newbrunswickportal" / "postings.json"
+            portal.parent.mkdir(parents=True)
+            portal.write_text(json.dumps({"postings": [{"source_job_id": "18163", "listed_now": True}, {"source_job_id": "18182", "listed_now": False}]}))
+            run = lambda: newbrunswick.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None,
+                                                    visit=lambda: contextlib.nullcontext(Visit()))
+            result = run()
+            # 18163, 18182, 15000 and 16007 have a number of the portal; three of them are closed there
+            self.assertEqual((result.status, len(result.postings), asked, len(pressed)), ("ok", 4, [url], 4))
+            self.assertIn("4 more belong to the new Career Portal (newbrunswickportal); 3 of them are closed there", result.message)
+            first = result.postings[0]
+            self.assertEqual((first["posting_url"], first["application_url"], first["document_text"]),
+                             (url, own % 26101, "You will answer the telephone."))
+            self.assertIn("moved to the new Career Portal", result.postings[-1]["retrieval_error"])
+            again = run()
+            count = (len(asked), len(pressed))
+            portal.unlink()
+            self.assertEqual(sum(p["listed_now"] for p in run().postings), 8)                 # an unread portal hides nothing
+        self.assertEqual((again.postings[0]["posting_url"], again.postings[0]["document_text"]), (own % 26101, "Read again."))
+        self.assertEqual(count, (1 + 1 + 3, 4 + 1))             # each address is read as a page, only the one without an address is pressed again
+
+    def test_only_sites_with_the_owners_yes_are_pressed(self):
+        self.assertEqual(browser.MAY_PRESS, {"www.ere.gnb.ca"})
+        with self.assertRaisesRegex(FetchError, "the owner has not allowed"):
+            browser.Visit(None, ValueError).press_title("https://jobs.example.ca/", "a", rows="a")
+
+    def test_the_last_day_on_an_oracle_site(self):
+        """Closing times are in UTC: 04:00 on January 7 is midnight at the end of January 6 in New Brunswick."""
+        for written, day in (("2027-01-07T04:00:00+00:00", "2027-01-06"), ("2027-01-07T05:59:00+00:00", "2027-01-06"),      # Fredericton, Winnipeg
+                             ("2027-01-01T08:00:00+00:00", "2026-12-31"), ("2026-12-24T22:00:00+00:00", "2026-12-24"),      # Vancouver, 5 p.m. in Toronto
+                             ("2027-04-29T00:00:00+00:00", "2027-04-29"), ("2027-01-07T04:00:00.000Z", "2027-01-06"),       # a date without a time
+                             ("2027-01-07T04:00:00-04:00", "2027-01-07"), ("2027-01-05", "2027-01-05"), (None, None), ("soon", None)):
+            self.assertEqual(camh_oracle.last_day(written), day, written)
+        detail = {"items": [{"Title": "Clerk", "ExternalDescriptionStr": "<p>Text</p>", "ExternalPostedEndDate": "2027-01-07T04:00:00+00:00"}]}
+        job = camh_oracle.parse_detail(json.dumps(detail).encode())
+        self.assertEqual((job["closing_date"], job["closing_date_text"]), ("2027-01-06", "Last day: 2027-01-06"))
+        # a job saved a day late is corrected at once; its changed closing text has the page read again. The others are left alone
+        rows = [{"url": "a"}, {"url": "b"}, {"url": "new"}]
+        saved = [{"canonical_url": "a", "structured": {"closing_date_text": "Posting ends 2027-01-01"}},
+                 {"canonical_url": "b", "structured": {"closing_date_text": "Last day: 2027-01-06"}}]
+        self.assertEqual(camh_oracle._corrected(rows, saved),
+                         [{"url": "a", "closing_date": "2026-12-31", "closing_text": "Last day: 2026-12-31"}, {"url": "b"}, {"url": "new"}])
 
     def test_prevueaps(self):
         base, body = "https://northcowichan.prevueaps.ca/jobs/", (FIX / "prevueaps_list.json").read_bytes()
@@ -199,12 +254,12 @@ class PublicEmployers(unittest.TestCase):
         self.assertEqual(schema_jobs.parse_job_page(page)["text"], "Job Type: Full-time")
 
     def test_vip(self):
-        """Victoriaville and Blainville: the table of a page drawn by script; a posting opens only when pressed, so only the list is read."""
+        """Victoriaville and Blainville: the table of a page drawn by script; each posting opens at the address its share button names."""
         html, url = (FIX / "vip_jobs_blainville.html").read_text(encoding="utf-8"), "https://emplois.blainville.ca/default"
         rows = vip_jobs.parse_list(html, url)
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0], {
-            "url": url + "#00826", "posting_url": url, "job_id": "NS1226-E022", "category": "Emploi étudiant et stages",
+            "url": url + "#00826", "posting_url": "https://emplois.blainville.ca/rep.aspx?REQ_ID=00826&Language=2", "job_id": "NS1226-E022", "category": "Emploi étudiant et stages",
             "title": "Coordonnateur (trice) adjoint (e) - Camps de jour (poste étudiant)", "location": None,
             "employment_status": "Temps partiel - Temporaire", "posted_date": "2026-12-17", "closing_text": "06/01/2027", "closing_date": "2027-01-06"})
         # Victoriaville's table has a place and no last day
@@ -220,11 +275,21 @@ class PublicEmployers(unittest.TestCase):
             vip_jobs.parse_list("<html><body>Votre navigateur</body></html>", url)
         source = {"id": "x", "company": "Ville", "url": url}
         with tempfile.TemporaryDirectory() as tmp:
-            asked = []
-            run = lambda page, ok=True: vip_jobs.fetch_source(source, tmp, robots_fn=lambda u: ok,
+            asked, opened = [], []
+
+            class Visit:
+                def parts(self, address, **kw):
+                    opened.append(address)
+                    frame = "<html><head><title>ContentDoc</title></head><body>%s</body></html>"
+                    fields = '<input value="Temporaire"><input value="06/01/2027"><input value="00826">'
+                    return address, [fields, frame % "Foire aux questions", frame % "", frame % "<p>Encadrer les camps</p>", frame % "<b>Horaire</b><p>30 heures</p>"]
+            run = lambda page, ok=True: vip_jobs.fetch_source(source, tmp, robots_fn=lambda u: ok, visit=lambda: contextlib.nullcontext(Visit()),
                                                               render=lambda u, **kw: asked.append((u, kw)) or [page])
             result = run(html)
             self.assertEqual((result.status, len(result.postings)), ("ok", 2))
+            self.assertEqual(opened, [f"https://emplois.blainville.ca/rep.aspx?REQ_ID={r['url'][-5:]}&Language=2" for r in rows])
+            self.assertEqual(result.postings[0]["document_text"], "Encadrer les camps\nHoraire\n30 heures")
+            self.assertIn("does not show that job", result.postings[1]["retrieval_error"])          # another job's page is never taken for it
             self.assertEqual(asked, [(url, {"wait_for": "tr[recno]", "scroll_rows": "tr[recno]"})])      # nothing is pressed
             self.assertEqual(run(table % "").status, "no_postings_found")
             self.assertEqual(run(html, ok=False).status, "blocked_by_robots")

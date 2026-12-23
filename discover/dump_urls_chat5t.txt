@@ -1,0 +1,7 @@
+# Chat 5, 2026-12-23: one opened job of each site where the owner allowed pressing a job's title (2026-12-23)
+PRESS https://www.ere.gnb.ca/competition.aspx => table#dgCompetition tr:nth-of-type(2) a
+PRESS https://www.ere.gnb.ca/competition.aspx => table#dgCompetition tr:nth-of-type(3) a
+PRESS https://recrutement.victoriaville.ca/default => tr[recno="1"] td[colidx="0"] [clk="1"]
+PRESS https://recrutement.victoriaville.ca/default => tr[recno="3"] td[colidx="0"] [clk="1"]
+PRESS https://emplois.blainville.ca/default => tr[recno="1"] td[colidx="0"] [clk="1"]
+PRESS https://emplois.blainville.ca/default => tr[recno="3"] td[colidx="0"] [clk="1"]

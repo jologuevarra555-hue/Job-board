@@ -25327,7 +25327,26 @@
       "enabled": true,
       "default_location": "New Brunswick",
       "refresh_hours": 168,
-      "home": "NB"
+      "home": "NB",
+      "portal": "newbrunswickportal",
+      "max_pages_per_run": 50
+    },
+    {
+      "id": "newbrunswickportal",
+      "company": "Government of New Brunswick",
+      "adapter": "camh_oracle",
+      "url": "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+      "official_domain": "gnb.ca",
+      "found_on": "https://www.ere.gnb.ca/competition.aspx",
+      "enabled": true,
+      "default_location": "New Brunswick",
+      "host": "emgi.fa.ca3.oraclecloud.com",
+      "site_number": "CX_1001",
+      "site_name": "CX_1001",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168,
+      "home": "NB",
+      "note": "The government's new Career Portal: a posting pressed in the list of the entry above says it has moved there and links to it (2026-12-23)."
     },
     {
       "id": "magog",

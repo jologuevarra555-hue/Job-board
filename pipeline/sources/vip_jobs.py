@@ -4,19 +4,24 @@ against the real pages on 2026-12-23. Neither site has a robots.txt (HTTP 404), 
 The first page ("/default", "Offres d'emploi") is drawn by script, so it is opened in a real browser (pipeline/browser.py) and scrolled,
 because the table loads more rows as you go down. The table is all this reader takes: title, request number, category, competition number,
 kind of work, place (Victoriaville), and the day the posting starts and ends (Blainville; Victoriaville shows only the start).
-A posting has no address of its own: it opens only when its title is pressed. The owner decides about that for each site, so the board
-shows these jobs without their text, and the link leads to the list. A job's key is the list's address and its request number.
-Never requested: the sign-in ("Connexion"), profile and application pages. No HTTP happens in the parse function."""
+Pressing a title opens the posting without changing the address, but the posting's own "share" button names one that opens it directly:
+"/rep.aspx?REQ_ID=<request number>&Language=2". That page is opened in the browser too, because its text stands in several frames;
+nothing is pressed. It is also the link visitors get. A job's key is the list's address and its request number.
+Never requested: the sign-in ("Connexion"), profile and application pages. No HTTP happens in the parse functions."""
 import re
+from contextlib import ExitStack
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
 from .. import browser
 from ..fetch import FetchError, robots_allows as default_robots
+from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
 
 ROW = "tr[recno]"
+NOT_THE_POSTING = {"foire aux questions"}                    # a frame of the site's own menu
 
 
 def _t(el):
@@ -59,14 +64,29 @@ def parse_list(html: str, url: str) -> list:
             continue
         used.add(number)
         closing = " ".join(said["closing"]) or None
-        rows.append({"url": f"{url}#{number}", "posting_url": url, "job_id": _after(facts, "concours") or number, "title": title,
+        rows.append({"url": f"{url}#{number}", "posting_url": urljoin(url, f"/rep.aspx?REQ_ID={number}&Language=2"), "job_id": _after(facts, "concours") or number, "title": title,
                      "category": _after(facts, "Catégorie"), "employment_status": " ".join(said["kind"]) or None,
                      "location": f"{said['place'][-1]}, QC" if said["place"] else None, "posted_date": _day(" ".join(said["posted"])),
                      "closing_text": closing, "closing_date": _day(closing)})
     return rows
 
 
-def fetch_source(source, out_root, *, robots_fn=default_robots, limit=None, render=None, **kw):
+def parse_job(parts: list, number: str) -> dict:
+    """parts: the page's HTML, then the HTML of each frame in it. The page has the facts in read-only fields, the frames the text."""
+    said = [(i.get("value") or "").strip() for i in BeautifulSoup(parts[0], "html.parser").find_all("input")]
+    if number not in said:
+        raise ParseError(f"the page of request {number} does not show that job: it may have just closed")
+    text = []
+    for part in parts[1:]:
+        body = BeautifulSoup(part, "html.parser").body
+        t = html_to_text(str(body)) if body else ""
+        if t and t.lower() not in NOT_THE_POSTING:
+            text.append(t)
+    days = [d for d in map(_day, said) if d]                  # "Fin de l'affichage", when the town says it
+    return {"text": "\n".join(text) or None, "closing_date": days[0] if len(days) == 1 else None}
+
+
+def fetch_source(source, out_root, *, robots_fn=default_robots, limit=None, render=None, visit=None, **kw):
     from ..run import RunResult      # imported here to avoid a circular import
     kept, url = "Saved postings were kept unchanged.", source["url"]
     if not robots_fn(url):
@@ -77,5 +97,14 @@ def fetch_source(source, out_root, *, robots_fn=default_robots, limit=None, rend
         return RunResult("parse_failed" if isinstance(e, ParseError) else "fetch_failed", f"{e}. {kept}")
     if not rows:
         return RunResult("no_postings_found", f"The list shows no jobs. Not treating that as 'all closed'. {kept}")
-    return listed_jobs.save(source, out_root, rows, read=None, limit=limit,
-                            note="Only the list is read, so these jobs have no posting text.")
+    with ExitStack() as stack:                                # one browser visit for all jobs, started by the first that needs it
+        opened = []
+
+        def read(row):
+            if not robots_fn(row["posting_url"]):
+                raise FetchError(f"{row['posting_url']}: blocked by robots.txt")
+            if not opened:
+                opened.append(stack.enter_context((visit or browser.visit)()))
+            _, parts = opened[0].parts(row["posting_url"], wait_for="iframe")
+            return parse_job(parts, row["url"].rpartition("#")[2])
+        return listed_jobs.save(source, out_root, rows, read=read, limit=limit)

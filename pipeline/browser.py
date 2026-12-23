@@ -10,19 +10,24 @@ Rules, the same as for every other reader:
    and, where the owner allowed it for a site, one button that shows the full job list (press_first: Halifax's
    BrassRing site shows 10 featured jobs until its "Job Opportunities" button is pressed; owner's decision 2026-12-21);
    and, also only where the owner allowed it, a job in the list, to open it, then the page's "Next Job" button
-   (open_each: most of TransLink's jobs open in no other way; owner's decision 2026-12-22);
+   (open_each: most of TransLink's jobs open in no other way; owner's decision 2026-12-22), or one title after the other
+   (press_title: New Brunswick; owner's decision 2026-12-23). MAY_PRESS names the sites;
  * the browser is closed after each page.
 JF_CHROME (an environment variable) can point at another Chrome or Chromium program; otherwise Playwright's "chrome"
 channel is used. No HTTP happens here except through the browser."""
 import os
 import threading
 from contextlib import contextmanager
+from urllib.parse import urlsplit
 
 from .fetch import FetchError
 
 _ONE_AT_A_TIME = threading.Lock()     # sources run in parallel lanes; one browser at a time is plenty
 
 SKIP_TYPES = {"image", "font", "media"}
+# The only sites where press_title may open a job by pressing its title. The owner says yes for each site by name: ask before adding one.
+# (Victoriaville and Blainville have a yes of 2026-12-23 too, but their jobs turned out to open at their own address: nothing to press.)
+MAY_PRESS = {"www.ere.gnb.ca"}
 TIMEOUT_MS = 60_000
 
 
@@ -183,6 +188,52 @@ class Visit:
                 page.close()
         except self._error as e:
             raise FetchError(f"{url}: the browser could not open the jobs ({str(e).splitlines()[0][:200]})") from e
+
+    def parts(self, url, *, wait_for=None, settle_ms=2500) -> tuple:
+        """(address, [HTML of the page, HTML of each frame in it]) of one page opened at its own address: a posting whose text stands
+        in frames. Nothing is pressed."""
+        try:
+            page, _ = self._open(url, None)
+            try:
+                if wait_for:
+                    try:
+                        page.wait_for_selector(wait_for, timeout=TIMEOUT_MS)
+                    except self._error:
+                        pass                           # the reader decides what an unexpected page means
+                page.wait_for_timeout(settle_ms)
+                page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                return page.url, [f.content() for f in page.frames]
+            finally:
+                page.close()
+        except self._error as e:
+            raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
+
+    def press_title(self, url, title, *, rows, scroll=False, settle_ms=2500) -> tuple:
+        """Opens the list at `url`, presses one job's `title` (a CSS selector) and gives (address, [HTML of the page, HTML of each frame
+        in it]) of what then shows, in the same window or a new one. `rows`: the items of the list, waited for first; `scroll`: load
+        them all by scrolling. The list is opened anew for each job, so nothing else on the job's page is ever pressed.
+        Only for the sites in MAY_PRESS, where the owner allowed it."""
+        if urlsplit(url).hostname not in MAY_PRESS:
+            raise FetchError(f"{url}: the owner has not allowed opening jobs by pressing them on this site")
+        opened, before = [], len(self._ctx.pages)
+        try:
+            page, _ = self._open(url, None)
+            try:
+                page.wait_for_selector(rows, timeout=TIMEOUT_MS)
+                if scroll:
+                    page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                    _scroll_until_stable(page, rows)
+                page.click(title, timeout=TIMEOUT_MS)
+                page.wait_for_timeout(settle_ms)
+                opened = self._ctx.pages[before + 1:]              # a job that comes up in a window of its own
+                shown = opened[-1] if opened else page
+                shown.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
+                return shown.url, [f.content() for f in shown.frames]
+            finally:
+                for p in (*opened, page):
+                    p.close()
+        except self._error as e:
+            raise FetchError(f"{url}: the browser could not open the job ({str(e).splitlines()[0][:200]})") from e
 
     def html(self, url, *, wait_for=None, frame=None) -> str:
         """One page's HTML (inside `frame` if given), once `wait_for` has appeared when given."""

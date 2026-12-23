@@ -10,14 +10,19 @@ which this reads directly, read-only, the same two requests the page makes:
 The site number (CX_1) is in sources.json ("site_number"); the job's own page is /hcmUI/CandidateExperience/en/sites/<site
 name>/job/<id>. "country": "CA" (optional, for an employer hiring worldwide: Hilton, Linamar) keeps only the jobs the list
 places in Canada, by their main place or another of their places; "max_jobs" is the longest list read (default 2000).
+Closing times are written in UTC: "2027-01-07T04:00:00+00:00" is the end of January 6 in New Brunswick (last_day). Until 2026-12-23 the
+date was taken as written, a day late; jobs saved that way are corrected at once and their page is read again (_corrected).
 Nothing is applied to and nothing is signed in to. No HTTP happens in the parse functions."""
 import json
 import re
 import time
+from datetime import date, timedelta
+from pathlib import Path
 from urllib.parse import quote
 
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
+from ..storage import read_json
 from . import listed_jobs
 from .listed_jobs import ParseError
 
@@ -47,6 +52,30 @@ def _place(loc):
     return re.sub(r",\s*Canada$", "", loc) or None
 
 
+def last_day(v):
+    """The last day to apply, as a date in Canada. Everywhere in Canada a day ends between 02:30 and 08:00 UTC, so a time up to 08:00
+    still belongs to the day before. 00:00 sharp is a date typed without a time (J.D. Irving) and stays."""
+    m = re.match(r"(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d:\d\d)(?:\.\d+)?(?:Z|\+00:?00)$)?", _s(v) or "")
+    if not m:
+        return None
+    return _day_before(m[1]) if m[2] and "00:00:00" < m[2] <= "08:00:00" else m[1]
+
+
+def _day_before(day: str) -> str:
+    return (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+
+
+def _corrected(rows, saved) -> list:
+    """Jobs saved before 2026-12-23 ("Posting ends 2027-01-07") get the day before; the changed closing text has their page read again."""
+    old = {p["canonical_url"]: p.get("structured") or {} for p in saved}
+    out = []
+    for r in rows:
+        m = re.fullmatch(r"Posting ends (\d{4}-\d\d-\d\d)", old.get(r["url"], {}).get("closing_date_text") or "")
+        day = _day_before(m[1]) if m else None
+        out.append(dict(r, closing_date=day, closing_text=f"Last day: {day}") if day else r)
+    return out
+
+
 def _load(body: bytes, what: str):
     try:
         data = json.loads(body.decode("utf-8", errors="replace"))
@@ -70,7 +99,7 @@ def parse_list(body: bytes, job_url):
         places += [(_s(x.get("CountryCode")), _place(x.get("Name"))) for x in r.get("secondaryLocations") or [] if isinstance(x, dict)]
         rows.append({"url": job_url(jid), "job_id": jid, "title": _s(r.get("Title")), "places": places,
                      "location": _place(r.get("PrimaryLocation")), "posted_date": _s(r.get("PostedDate")),
-                     "closing_date": (_s(r.get("PostingEndDate")) or "")[:10] or None})
+                     "closing_date": last_day(r.get("PostingEndDate"))})
     return rows, block.get("TotalJobsCount")
 
 
@@ -102,7 +131,7 @@ def parse_detail(body: bytes) -> dict:
         t = html_to_text(d.get(key) or "")
         if t:
             parts.append(f"{head}\n{t}" if head else t)
-    end = (_s(d.get("ExternalPostedEndDate")) or "")[:10] or None
+    end = last_day(d.get("ExternalPostedEndDate"))
     status = _flex(d, "job status")
     info = [f"{k}: {v}" for k, v in (("Department", _s(d.get("Department"))), ("Job status", status),
                                      ("Workplace", _s(d.get("WorkplaceType"))), ("Openings", _s(d.get("NumberOfOpenings"))))
@@ -118,7 +147,7 @@ def parse_detail(body: bytes) -> dict:
                                              and _s(w.get("TownOrCity")))) or None,
         "posted_date": (_s(d.get("ExternalPostedStartDate")) or "")[:10] or None,
         "closing_date": end,
-        "closing_date_text": f"Posting ends {end}" if end else None,
+        "closing_date_text": f"Last day: {end}" if end else None,
         "text": "\n".join(info + parts) or None,
     }
 
@@ -160,6 +189,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         if not rows:
             return RunResult("no_postings_found", f"None of the {everywhere} jobs listed is in {source['country']}. Not treating "
                                                   "that as 'all closed'. Saved postings were kept unchanged.")
+
+    saved = read_json(Path(out_root) / "raw" / source["id"] / "postings.json", default=None) or {}
+    rows = _corrected(rows, saved.get("postings", []))
 
     def read(row):
         job = parse_detail(get(detail_url(host, site, row["job_id"])).body)

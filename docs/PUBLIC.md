@@ -18,15 +18,19 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
 - **Switched on by the second chat 5 on 2026-12-23**, each after a trial with the right places and closing dates:
   - Essex County, Ontario (JazzHR, 13 jobs) and Frontenac County (12; a posting that never mentions external applicants is left out);
   - Government of Saskatchewan (134 jobs, full texts). Its own address passes the visitor on to an Oracle server, which is now `host`;
-  - Government of New Brunswick (72 jobs, reader `newbrunswick`): **titles, towns and closing dates only**, see "Ask the owner first";
+  - Government of New Brunswick, in two entries. `newbrunswick` (the old list, 72 jobs): a title is pressed once (the owner's yes, below), the
+    opened posting names its own address, and from then on it is read there. `newbrunswickportal` (30 jobs): the new Career Portal the
+    government is moving to, an Oracle site its old postings link to. The 33 jobs of the old list with a portal
+    number ("18163") are left to that entry ("portal" in `sources.json`); 5 of them were closed on the portal. So 39 + 30 = 69 jobs;
   - Town of Bonnyville (4; `pdf_list` now knows the "Download" buttons of WordPress Download Manager) and Magog (7; plain job data).
-  - Victoriaville (5) and Blainville (6): reader `vip_jobs`, opened in a real browser: list only, like New Brunswick;
+  - Victoriaville (5) and Blainville (6): reader `vip_jobs`, opened in a real browser. Nothing has to be pressed after all: each posting's
+    share button names an address that opens it (`/rep.aspx?REQ_ID=...`), which is also the link visitors get;
   - BC Securities Commission (1): its Taleo page has no job data behind it, so `taleo_business` takes the text the page shows.
   - MD of Greenview (`mdgreenview`, 4 jobs): the text on a job page is a summary; `linked_posting` adds the PDF with the full posting. The
     end date in its job data is the end of a month, while the posting read says "until a suitable candidate is found": it is not shown;
   - Peel police (`peelpolice`, 5): its job pages do open at their own address, nothing has to be pressed. They only lack the site's job
     number field (`job_id_hidden`), so the number, pay and kind of work come from the table inside the text.
-  Together: 11 employers, 263 jobs at their trials.
+  Together: 11 employers, 260 jobs at their trials.
 
 **What to do next**
 1. Check that the 11 employers above are on the board with their jobs (**New employers** reads them after the merge).
@@ -39,8 +43,9 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
    Boucherville's list was empty too, and its list of job pages (`career-sitemap.xml`) answered with a robot check.
 
 **Ask the owner first**
-- **Opening a posting by pressing its title in the list.** The owner allowed that for TransLink only (2026-12-22). New Brunswick,
-  Victoriaville and Blainville show their postings in no other way, so the board has these jobs without their text and links to the list.
+- **Opening a posting by pressing its title in the list.** Allowed for TransLink (2026-12-22) and, asked and answered on 2026-12-23, for
+  New Brunswick, Victoriaville and Blainville: only to read the description, nothing is filled in or sent as an application. Only New
+  Brunswick needs it. `MAY_PRESS` (`pipeline/browser.py`) names the sites; any other site needs its own yes first.
 - Anything on another shared job board, and any site that answers with a robot check, a refusal or "noindex". The yes of 2026-12-22 to
   the shared municipal boards was for the towns named on this page, not for others.
 - **Collection runs less often than planned.** The schedule says every 3 hours, but GitHub started only 7 scheduled runs from
@@ -48,9 +53,13 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
   fill in slowly: at 09:01 UTC on 2026-12-23, 1,257 of Saskatchewan Health Authority's postings (200 a run) and 522 of Manitoba's
   health regions (300 a run) still had no text. Those jobs are on the board, with a link to the employer.
 
+**Closing dates on Oracle sites were a day late until 2026-12-23** (`camh_oracle`, about 60 employers, 1,545 jobs with a date). Oracle writes
+the time in UTC, so "January 7, 04:00" is the end of January 6; of the postings that name their own deadline, 76 were a day late and 3
+right. `last_day` puts that right, and jobs saved before are corrected at the next run and read again.
+
 **How chat 5 works**
 - Chat sessions cannot open most employers' sites; GitHub's computers can. To get pages, put addresses in a new
-  `discover/dump_urls_chat5t.txt` (a to s are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5t`.
+  `discover/dump_urls_chat5x.txt` (a to w are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5t`.
   A line that starts with `BROWSER` opens the page in a real browser and also prints the addresses it asks for by itself (`DUMP-ASKED`):
   that shows how a list drawn by script gets its jobs. Nothing is typed or pressed, and robots.txt is asked first.
 - Prepare an employer in `sources.json` with `"enabled": false`, save, run **Find job sites** with `quick:<id>,<id>` (at most 10 job pages
