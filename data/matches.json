@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T02:14:37+00:00",
+  "generated_at": "2026-12-23T02:24:28+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 59450,
-    "matches": 36786,
-    "excluded": 22664
+    "normalized": 59657,
+    "matches": 36927,
+    "excluded": 22730
   },
   "matches": [
     {
@@ -38769,6 +38769,50 @@
         "community"
       ],
       "match_scope": "full_text",
+      "flags": []
+    },
+    {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Territory-Manager_R0249959",
+      "source_id": "freseniusmedical",
+      "title": "Territory Manager",
+      "company": "Fresenius Medical Care Canada",
+      "location": "Richmond Hill, ON, CAN",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Territory-Manager_R0249959",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:17:06+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Clinical-Application-Specialist_R0268749",
+      "source_id": "freseniusmedical",
+      "title": "Registered Nurse, Clinical Consultant - Hemodialysis",
+      "company": "Fresenius Medical Care Canada",
+      "location": "Richmond Hill, ON, CAN",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2026-12-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Clinical-Application-Specialist_R0268749",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:17:06+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
       "flags": []
     },
     {
@@ -101442,6 +101486,48 @@
       "flags": []
     },
     {
+      "job_key": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Ottawa/Senior-Photonics-Test-Development-Engineer_J2466319",
+      "source_id": "jabil",
+      "title": "Senior Photonics Test Development Engineer",
+      "company": "Jabil",
+      "location": "Ottawa",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Ottawa/Senior-Photonics-Test-Development-Engineer_J2466319",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:23:02+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Bilingual-Customer-Service-Representative_R0274397",
+      "source_id": "freseniusmedical",
+      "title": "Bilingual Customer Service Representative",
+      "company": "Fresenius Medical Care Canada",
+      "location": "Richmond Hill, ON, CAN",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-01-31",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Bilingual-Customer-Service-Representative_R0274397",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:17:06+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://kenvue.wd5.myworkdayjobs.com/kenvue/job/North-America-Canada-Ontario-Guelph/Facilities-Services-Technician--Technician-3-_2607048630W",
       "source_id": "kenvue",
       "title": "Facilities Services Technician",
@@ -113183,6 +113269,28 @@
       "flags": []
     },
     {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Clinical-Application-Specialist_R0199821-1",
+      "source_id": "freseniusmedical",
+      "title": "Registered Nurse, Clinical Consultant - Hemodialysis (Casual)",
+      "company": "Fresenius Medical Care Canada",
+      "location": "Richmond Hill, ON, CAN",
+      "employment_status": "Part time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": "2027-04-30",
+      "closing_status": "open_until_date",
+      "closing_note": null,
+      "posting_url": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Richmond-Hill-ON-CAN/Clinical-Application-Specialist_R0199821-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:17:06+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": []
+    },
+    {
       "job_key": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Calgary-AB/Assistant-Maintenance-Manager_REQ555287",
       "source_id": "jll",
       "title": "Assistant Maintenance Manager",
@@ -116157,6 +116265,3242 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Vancouver-Canada/Domain-Consultant---Security-Operations-Transformation_JR-024899",
+      "source_id": "paloaltonetworks",
+      "title": "Domain Consultant - Security Operations Transformation",
+      "company": "Palo Alto Networks",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Vancouver-Canada/Domain-Consultant---Security-Operations-Transformation_JR-024899",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Remote---Canada---Ontario/Principal-Consultant--Offensive-Security--Proactive-Services--Unit-42----Remote-CANADA_JR-025657",
+      "source_id": "paloaltonetworks",
+      "title": "Principal Consultant, Offensive Security, Proactive Services (Unit 42) - Remote CANADA",
+      "company": "Palo Alto Networks",
+      "location": "Remote - Canada - Ontario",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Remote---Canada---Ontario/Principal-Consultant--Offensive-Security--Proactive-Services--Unit-42----Remote-CANADA_JR-025657",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Principal-Consultant--DFIR--Reactive-Services--Unit-42-_JR-017411",
+      "source_id": "paloaltonetworks",
+      "title": "Principal Consultant, DFIR, Reactive Services (Unit 42)",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada; Remote - Canada - Alberta",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Principal-Consultant--DFIR--Reactive-Services--Unit-42-_JR-017411",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Office---Canada---Toronto/Solutions-Consultant-2_JR-025296",
+      "source_id": "paloaltonetworks",
+      "title": "Solutions Consultant 2",
+      "company": "Palo Alto Networks",
+      "location": "Office - Canada - Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Office---Canada---Toronto/Solutions-Consultant-2_JR-025296",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Calgary-Canada/District-Systems-Engineer_JR-020759",
+      "source_id": "paloaltonetworks",
+      "title": "District Systems Engineer",
+      "company": "Palo Alto Networks",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Calgary-Canada/District-Systems-Engineer_JR-020759",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Domain-Consultant---IAM-IGA-Solutions_JR-020557",
+      "source_id": "paloaltonetworks",
+      "title": "Sales Engineer- IAM/IGA Solutions",
+      "company": "Palo Alto Networks",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Domain-Consultant---IAM-IGA-Solutions_JR-020557",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Winnipeg-Canada/Solutions-Consultant_JR-024882",
+      "source_id": "paloaltonetworks",
+      "title": "Solutions Consultant",
+      "company": "Palo Alto Networks",
+      "location": "Winnipeg, Canada; Calgary, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Winnipeg-Canada/Solutions-Consultant_JR-024882",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Domain-Consultant---Canada_JR-024482",
+      "source_id": "paloaltonetworks",
+      "title": "Domain Consultant - Canada",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada; Montreal, Canada; Vancouver, Canada; Calgary, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Domain-Consultant---Canada_JR-024482",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Solutions-Consultant-2_JR-023972-1",
+      "source_id": "paloaltonetworks",
+      "title": "Solutions Consultant 2",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Solutions-Consultant-2_JR-023972-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Ottawa-Canada/Named-Account-Manager---Public-Sector_JR-023876",
+      "source_id": "paloaltonetworks",
+      "title": "Named Account Manager - Public Sector",
+      "company": "Palo Alto Networks",
+      "location": "Ottawa, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Ottawa-Canada/Named-Account-Manager---Public-Sector_JR-023876",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Solutions-Consultant-2_JR-020704",
+      "source_id": "paloaltonetworks",
+      "title": "Solutions Consultant 2",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Solutions-Consultant-2_JR-020704",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Named-Account-Manager_JR-023291",
+      "source_id": "paloaltonetworks",
+      "title": "Named Account Manager",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Named-Account-Manager_JR-023291",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/District-Sales-Manager---Public-Sector_JR-019336",
+      "source_id": "paloaltonetworks",
+      "title": "District Sales Manager",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/District-Sales-Manager---Public-Sector_JR-019336",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Solutions-Consultant-1_JR-021918",
+      "source_id": "paloaltonetworks",
+      "title": "Solutions Consultant 1",
+      "company": "Palo Alto Networks",
+      "location": "Toronto, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Toronto-Canada/Solutions-Consultant-1_JR-021918",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:21:16+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Analyste--Revenu-fixe-intgr_JR-10994",
+      "source_id": "fieracapital",
+      "title": "Junior Analyst, Integrated Fixed Income",
+      "company": "Fiera Capital",
+      "location": null,
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Analyste--Revenu-fixe-intgr_JR-10994",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "analyst",
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "location_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Associate--Private-Wealth_JR-10981",
+      "source_id": "fieracapital",
+      "title": "Associate, Private Wealth",
+      "company": "Fiera Capital",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Associate--Private-Wealth_JR-10981",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Senior-Analyst--Treasury---Investor-Relations_JR-10982",
+      "source_id": "fieracapital",
+      "title": "Senior Analyst, Treasury & Investor Relations",
+      "company": "Fiera Capital",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Senior-Analyst--Treasury---Investor-Relations_JR-10982",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Analyst--Sales-Enablement_JR-10988",
+      "source_id": "fieracapital",
+      "title": "Analyst, Sales Enablement",
+      "company": "Fiera Capital",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Analyst--Sales-Enablement_JR-10988",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Toronto/Associate-Director--Corporate-Debt_JR-10943",
+      "source_id": "fieracapital",
+      "title": "Associate Director, Corporate Debt",
+      "company": "Fiera Capital",
+      "location": "Toronto; Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Toronto/Associate-Director--Corporate-Debt_JR-10943",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Toronto/Vice-President--Deputy-Fund-Manager_JR-10924",
+      "source_id": "fieracapital",
+      "title": "Vice President, Deputy Fund Manager",
+      "company": "Fiera Capital",
+      "location": "Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Toronto/Vice-President--Deputy-Fund-Manager_JR-10924",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Investment-Counsellor--Private-Wealth_JR-10860",
+      "source_id": "fieracapital",
+      "title": "Investment Counsellor, Private Wealth",
+      "company": "Fiera Capital",
+      "location": "Montreal",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Montreal/Investment-Counsellor--Private-Wealth_JR-10860",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "analyst",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Calgary/Investment-Counsellor--Private-Wealth_JR-10859",
+      "source_id": "fieracapital",
+      "title": "Investment Counsellor, Private Wealth",
+      "company": "Fiera Capital",
+      "location": "Calgary",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Calgary/Investment-Counsellor--Private-Wealth_JR-10859",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:20:16+00:00",
+      "matched_terms": [
+        "analyst",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Advanced-Quality-Engineer_R-14126",
+      "source_id": "invesco",
+      "title": "Advanced Quality Engineer",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Advanced-Quality-Engineer_R-14126",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Client-Admin-Representative_R-15588",
+      "source_id": "invesco",
+      "title": "Client Admin Representative",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Client-Admin-Representative_R-15588",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Senior-Cloud-Security-Engineer_R-15567",
+      "source_id": "invesco",
+      "title": "Senior Cloud Security Engineer",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Senior-Cloud-Security-Engineer_R-15567",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Houston-Texas/Senior-Principal-Security-Architect_R-15431",
+      "source_id": "invesco",
+      "title": "Senior Principal Security Architect",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Houston-Texas/Senior-Principal-Security-Architect_R-15431",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Sr-Eng--Cloud-Solutions_R-14319",
+      "source_id": "invesco",
+      "title": "Principal AI Platform Infrastructure Engineer",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island; Henley-on-Thames, Oxfordshire",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Sr-Eng--Cloud-Solutions_R-14319",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Advanced-Power-BI-Engineer_R-14674",
+      "source_id": "invesco",
+      "title": "Advanced Power BI Engineer",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Advanced-Power-BI-Engineer_R-14674",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Senior-Software-Quality-Engineer_R-13756",
+      "source_id": "invesco",
+      "title": "Senior Software Quality Engineer",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Senior-Software-Quality-Engineer_R-13756",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Advanced-Engineer--Product-Engagement_R-14285",
+      "source_id": "invesco",
+      "title": "Advanced Engineer, Product Engagement",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Advanced-Engineer--Product-Engagement_R-14285",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Senior-Software-Quality-Engineer_R-13753",
+      "source_id": "invesco",
+      "title": "Senior Software Quality Engineer",
+      "company": "Invesco Canada",
+      "location": "Charlottetown, Prince Edward Island",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://invesco.wd1.myworkdayjobs.com/IVZ/job/Charlottetown-Prince-Edward-Island/Senior-Software-Quality-Engineer_R-13753",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:44+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote-NY/Principal-AI-Platform-Strategist--Cyber-Superintelligence-Lab_R31374",
+      "source_id": "crowdstrike",
+      "title": "Principal AI Platform Strategist, Cyber Superintelligence Lab",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote BC; Canada - Remote AB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote-NY/Principal-AI-Platform-Strategist--Cyber-Superintelligence-Lab_R31374",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-BC/Customer-Success-Intern---TAM---Summer-2027--Remote--CAN-_R31265",
+      "source_id": "crowdstrike",
+      "title": "Customer Success Intern - TAM - Summer 2027 (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote BC; Canada - Remote ON; Canada - Remote NB; Canada - Remote AB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-BC/Customer-Success-Intern---TAM---Summer-2027--Remote--CAN-_R31265",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Sr-Engineer---Automation--Falcon-Complete--Remote--CAN-_R31384",
+      "source_id": "crowdstrike",
+      "title": "Sr. Engineer - Automation, Falcon Complete (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Sr-Engineer---Automation--Falcon-Complete--Remote--CAN-_R31384",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Corporate-Account-Manager--Remote--CAN-_R31373",
+      "source_id": "crowdstrike",
+      "title": "Corporate Account Manager (Remote, CAN) / Gestionnaire de comptes corporatifs (Télétravail, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB; Canada - Remote QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Corporate-Account-Manager--Remote--CAN-_R31373",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Manager--Customer-Sales--Remote--CAN-_R31372",
+      "source_id": "crowdstrike",
+      "title": "Manager, Customer Sales (Remote, CAN) / Gestionnaire, Ventes aux clients (Télétravail, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB; Canada - Remote QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Manager--Customer-Sales--Remote--CAN-_R31372",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Program-Manager--Digital-Customer-Success--Remote--CAN-_R31135",
+      "source_id": "crowdstrike",
+      "title": "Program Manager, Digital Customer Success (Remote)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Program-Manager--Digital-Customer-Success--Remote--CAN-_R31135",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Incident-Response-Sr-Consultant--Remote--CAN-_R31345",
+      "source_id": "crowdstrike",
+      "title": "Incident Response Sr. Consultant (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Incident-Response-Sr-Consultant--Remote--CAN-_R31345",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "crime",
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Threat-Emulation---Exposure-Management--TEEM--Technical-Lead--Remote--CAN-_R31355",
+      "source_id": "crowdstrike",
+      "title": "Threat Emulation & Exposure Management (TEEM) Technical Lead (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote BC; Canada - Remote AB; Canada - Remote, MB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Threat-Emulation---Exposure-Management--TEEM--Technical-Lead--Remote--CAN-_R31355",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-BC/Detection-Engineer--Falcon-Complete--Remote-_R30635",
+      "source_id": "crowdstrike",
+      "title": "Detection Engineer II, Falcon Complete (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote BC; Canada - Remote ON; Canada - Remote NS; Canada - Remote NB; Canada - Remote AB; Canada - Remote, MB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-BC/Detection-Engineer--Falcon-Complete--Remote-_R30635",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-AB/Software-Development-Engineer-in-Test---Agentic-Automation--Remote--CAN-_R30708",
+      "source_id": "crowdstrike",
+      "title": "Software Development Engineer in Test - Agentic Automation (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-AB/Software-Development-Engineer-in-Test---Agentic-Automation--Remote--CAN-_R30708",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Incident-Response-Senior-Consultant--Remote--CAN-_R31170",
+      "source_id": "crowdstrike",
+      "title": "Incident Response Senior Consultant (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Incident-Response-Senior-Consultant--Remote--CAN-_R31170",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Red-Team-Services-Sr-Consultant--Remote--CAN-_R31264-1",
+      "source_id": "crowdstrike",
+      "title": "Red Team Services Sr. Consultant (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Red-Team-Services-Sr-Consultant--Remote--CAN-_R31264-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Corporate-Account-Executive---Ontario--Remote--CAN-_R30250",
+      "source_id": "crowdstrike",
+      "title": "Corporate Account Executive - Canada (Remote)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-ON/Corporate-Account-Executive---Ontario--Remote--CAN-_R30250",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-QC/Manager--Sales-Engineering---Gestionnaire--Ingnierie-des-Ventes---Remote--CAN-_R30813",
+      "source_id": "crowdstrike",
+      "title": "Manager, Sales Engineering (Gestionnaire, Ingénierie des Ventes) (Remote, CAN)",
+      "company": "CrowdStrike",
+      "location": "Canada - Remote QC",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Canada---Remote-QC/Manager--Sales-Engineering---Gestionnaire--Ingnierie-des-Ventes---Remote--CAN-_R30813",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "intelligence",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Sr-Competitive-Intelligence-Analyst-III--Remote-_R29966",
+      "source_id": "crowdstrike",
+      "title": "Sr. Competitive Intelligence Analyst, Exposure Management (Remote)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Sr-Competitive-Intelligence-Analyst-III--Remote-_R29966",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [
+        "analyst",
+        "intelligence"
+      ],
+      "match_scope": "none",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Engineer-III--Cloud---CTIO--Hybrid-_R30264",
+      "source_id": "crowdstrike",
+      "title": "Engineer III, Cloud - CTIO (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Engineer-III--Cloud---CTIO--Hybrid-_R30264",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Engineering-Manager--Endpoint-Sensor---CTIO--Hybrid-_R30388-1",
+      "source_id": "crowdstrike",
+      "title": "Engineering Manager, Endpoint Sensor - CTIO (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "6 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Engineering-Manager--Endpoint-Sensor---CTIO--Hybrid-_R30388-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Sr-Engineer--Cloud---CTIO--Hybrid-_R29865-1",
+      "source_id": "crowdstrike",
+      "title": "Sr. Engineer, Cloud - CTIO (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Sr-Engineer--Cloud---CTIO--Hybrid-_R29865-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Sr-Engineer--Cloud---CTIO--Hybrid-_R30263",
+      "source_id": "crowdstrike",
+      "title": "Manager, Software Engineering, Cloud Distributed Systems - CTIO (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Sr-Engineer--Cloud---CTIO--Hybrid-_R30263",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Engineer-II--Cloud---CTIO--Hybrid-_R29965",
+      "source_id": "crowdstrike",
+      "title": "Sr. Engineer II, Cloud - CTIO (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Engineer-II--Cloud---CTIO--Hybrid-_R29965",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Sr-Manager--Business-Resilience---Response-Operations--Remote-_R30659",
+      "source_id": "crowdstrike",
+      "title": "Sr. Manager, Business Resilience — Response Operations (Remote)",
+      "company": "CrowdStrike",
+      "location": "7 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Remote/Sr-Manager--Business-Resilience---Response-Operations--Remote-_R30659",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Product-Manager---Identity-Protection--NYC--Hybrid-_R29578-1",
+      "source_id": "crowdstrike",
+      "title": "Sr. Product Manager - Falcon Privileged Access (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "7 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Product-Manager---Identity-Protection--NYC--Hybrid-_R29578-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Software-Engineer---Sensor---Mac--Linux--or-Windows--Hybrid-_R30867",
+      "source_id": "crowdstrike",
+      "title": "Sr. Software Engineer, Sensor - Mac, Linux, or Windows (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Software-Engineer---Sensor---Mac--Linux--or-Windows--Hybrid-_R30867",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Software-Engineer-II--AI-on-Sensor---Mac--Linux--or-Windows--Hybrid-_R30332",
+      "source_id": "crowdstrike",
+      "title": "Sr. Software Engineer II, AI on Sensor – Mac, Linux, or Windows (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Software-Engineer-II--AI-on-Sensor---Mac--Linux--or-Windows--Hybrid-_R30332",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Sr-Software-Engineer-II--Linux-Sensor---CTIO--Remote-_R26316",
+      "source_id": "crowdstrike",
+      "title": "Principal Software Engineer, Sensor - Mac, Linux, or Windows (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Redmond-WA/Sr-Software-Engineer-II--Linux-Sensor---CTIO--Remote-_R26316",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Software-Engineer-II--MacOS-Sensor---CTIO--Hybrid-_R26832",
+      "source_id": "crowdstrike",
+      "title": "Sr. Software Engineer II, Sensor - Mac, Linux, or Windows (Hybrid)",
+      "company": "CrowdStrike",
+      "location": "5 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/Sr-Software-Engineer-II--MacOS-Sensor---CTIO--Hybrid-_R26832",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:18:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Senior-Compiler-Engineer_JR0288448",
+      "source_id": "intel",
+      "title": "Senior Compiler Engineer",
+      "company": "Intel Canada",
+      "location": "Canada, Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Senior-Compiler-Engineer_JR0288448",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:17:02+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Compiler-Engineering-Graduate-Intern_JR0287933",
+      "source_id": "intel",
+      "title": "Compiler Engineering Graduate Intern",
+      "company": "Intel Canada",
+      "location": "Canada, Toronto",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://intel.wd1.myworkdayjobs.com/External/job/Canada-Toronto/Compiler-Engineering-Graduate-Intern_JR0287933",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:17:02+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Sr-Research-Associate--Analytical-Ops_R0057062-1",
+      "source_id": "gilead",
+      "title": "Sr Research Associate, Analytical Ops",
+      "company": "Gilead",
+      "location": "Canada - Alberta - Edmonton",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Sr-Research-Associate--Analytical-Ops_R0057062-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:49+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Vice-President--Edmonton-Manufacturing-Operations-and-Site-Head_R0056376-1",
+      "source_id": "gilead",
+      "title": "Vice President, Edmonton Manufacturing Operations and Site Head",
+      "company": "Gilead",
+      "location": "Canada - Alberta - Edmonton",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Vice-President--Edmonton-Manufacturing-Operations-and-Site-Head_R0056376-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:49+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Director--Engineering---Gilead-Alberta_R0056164-1",
+      "source_id": "gilead",
+      "title": "Director, Engineering - Gilead Alberta",
+      "company": "Gilead",
+      "location": "Canada - Alberta - Edmonton",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Director--Engineering---Gilead-Alberta_R0056164-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:49+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Sr-Research-Associate--Analytical-Ops_R0056100-1",
+      "source_id": "gilead",
+      "title": "Sr Research Associate, Analytical Ops",
+      "company": "Gilead",
+      "location": "Canada - Alberta - Edmonton",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Sr-Research-Associate--Analytical-Ops_R0056100-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:49+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8869173-sales-operations-price-and-policy-analyst",
+      "source_id": "usg",
+      "title": "Sales Operations Price and Policy Analyst",
+      "company": "CGC (USG)",
+      "location": "Oakville, ON",
+      "employment_status": null,
+      "listing_section": "Sales & Sales Operations",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.usg.com/jobs/8869173-sales-operations-price-and-policy-analyst",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:39+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.iphlimited.com/Smart_and_Biggar/job/Toronto-Billing-Clerk-ON-M5H-3Y2/1371300266/",
+      "source_id": "smartbiggar",
+      "title": "Billing Clerk",
+      "company": "Smart & Biggar",
+      "location": "Toronto, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.iphlimited.com/Smart_and_Biggar/job/Toronto-Billing-Clerk-ON-M5H-3Y2/1371300266/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:38+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/ee9afd18-cc57-4e1d-a12c-4aaa0c939550",
+      "source_id": "eqbank",
+      "title": "Account Manager, Special Accounts Management Unit",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Special Accounts Management Unit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/ee9afd18-cc57-4e1d-a12c-4aaa0c939550",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/db6c293a-ad94-469c-a1d2-7779b2d1b1ed",
+      "source_id": "eqbank",
+      "title": "Assistant, Office Experience and Facilities",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Administration",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/db6c293a-ad94-469c-a1d2-7779b2d1b1ed",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/24603efc-1665-4b2f-b869-ca9796071d6c",
+      "source_id": "eqbank",
+      "title": "Associate Director, Internal Audit AML/ATF/SE",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Internal Audit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/24603efc-1665-4b2f-b869-ca9796071d6c",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/34a13dc1-1bcf-4633-85c0-6c33581ce4d7",
+      "source_id": "eqbank",
+      "title": "Associate Director, RCM Monitoring & Testing",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Compliance",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/34a13dc1-1bcf-4633-85c0-6c33581ce4d7",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/753c829b-1404-4a5f-bcec-4d5a1d559683",
+      "source_id": "eqbank",
+      "title": "Associate Manager, Office Experience",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Administration",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/753c829b-1404-4a5f-bcec-4d5a1d559683",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/72b59b15-8011-4eda-afd0-38c6a2d3a851",
+      "source_id": "eqbank",
+      "title": "Associate, Commercial Credit, Commercial Finance Group (CFG)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Commercial Credit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/72b59b15-8011-4eda-afd0-38c6a2d3a851",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/a9e31edb-6bb8-4f25-b589-e3bb8fd97225",
+      "source_id": "eqbank",
+      "title": "Bilingual Fraud Analyst - Cards",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Digital Banking",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/a9e31edb-6bb8-4f25-b589-e3bb8fd97225",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "analyst",
+        "research",
+        "crime",
+        "intelligence",
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/31d5b15e-3a6c-4d4e-a5d3-8a5cf1e33ce2",
+      "source_id": "eqbank",
+      "title": "Bilingual Manager, Commercial Real Estate Underwriting",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Commercial Credit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/31d5b15e-3a6c-4d4e-a5d3-8a5cf1e33ce2",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/04dad1ba-6bce-459b-94d8-9999b3de67fb",
+      "source_id": "eqbank",
+      "title": "Bilingual Residential Mortgage Underwriter",
+      "company": "EQ Bank",
+      "location": "Montreal",
+      "employment_status": "Full Time",
+      "listing_section": "SFR",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/04dad1ba-6bce-459b-94d8-9999b3de67fb",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/7e80d59c-b671-4383-8b37-356ee907f666",
+      "source_id": "eqbank",
+      "title": "Bilingual Reverse Mortgage Fulfillment Support",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Reverse Mortgage",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/7e80d59c-b671-4383-8b37-356ee907f666",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/3d5bacf5-2c18-41d3-a659-5645769df8ed",
+      "source_id": "eqbank",
+      "title": "Commercial Underwriting Manager, Business Enterprise Solutions (BES)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Commercial Credit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/3d5bacf5-2c18-41d3-a659-5645769df8ed",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/c1b4e9a7-8406-44f8-b482-eaf231c17a11",
+      "source_id": "eqbank",
+      "title": "Credit Coordinator",
+      "company": "EQ Bank",
+      "location": "Oakville",
+      "employment_status": "Full Time",
+      "listing_section": "Bennington Financial Corp",
+      "salary_text": "CAD 42000 to 46000 per year",
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/c1b4e9a7-8406-44f8-b482-eaf231c17a11",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/6d858052-8862-47b5-a25e-5915424c6691",
+      "source_id": "eqbank",
+      "title": "Data Scientist, Growth (12 month contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Long",
+      "listing_section": "Digital Banking, Product Strategy & Analytics",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/6d858052-8862-47b5-a25e-5915424c6691",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/a2fbe9be-696b-41a5-b699-bc82699e47c1",
+      "source_id": "eqbank",
+      "title": "Director (Program Manager), Cyber Program & Transformation",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Information Security",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/a2fbe9be-696b-41a5-b699-bc82699e47c1",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/367d0016-6a34-4a2d-b277-62a490233833",
+      "source_id": "eqbank",
+      "title": "Director, Internal Audit (Information Technology)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Internal Audit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/367d0016-6a34-4a2d-b277-62a490233833",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/5bd6e789-e169-495b-899a-7134cadb8519",
+      "source_id": "eqbank",
+      "title": "Lead Network and Security Engineer",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Infrastructure & Operations",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/5bd6e789-e169-495b-899a-7134cadb8519",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/16689a63-374d-40a2-b614-7559287827e6",
+      "source_id": "eqbank",
+      "title": "Manager Operational Risk Management",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Operational Risk",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/16689a63-374d-40a2-b614-7559287827e6",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/069c2c04-ca59-4a63-bfea-26e21ef624eb",
+      "source_id": "eqbank",
+      "title": "Manager, Customer Care (12 Month Contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Long",
+      "listing_section": "Customer Care",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/069c2c04-ca59-4a63-bfea-26e21ef624eb",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/f8a66dbc-dace-426e-a1cb-dcb26a00c70a",
+      "source_id": "eqbank",
+      "title": "Manager, Paid Social",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Marketing",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/f8a66dbc-dace-426e-a1cb-dcb26a00c70a",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/7350e7d3-a39d-4733-b43e-42cdb89acab9",
+      "source_id": "eqbank",
+      "title": "Manager, RCM Monitoring & Testing",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Compliance",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/7350e7d3-a39d-4733-b43e-42cdb89acab9",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "crime",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/eb043e3f-bf05-44ad-836d-94e2ec3ba96d",
+      "source_id": "eqbank",
+      "title": "Manager, Risk Data & Model Implementation",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Risk and AML/ATF Data, Analytics & Insight",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/eb043e3f-bf05-44ad-836d-94e2ec3ba96d",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/58248ecf-4fd5-4b83-a749-5a9ddf1372da",
+      "source_id": "eqbank",
+      "title": "Manager, Strategic Finance & Corporate Development",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Strategy and Corp Development",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/58248ecf-4fd5-4b83-a749-5a9ddf1372da",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/566ff0f4-c045-48bf-a84d-0b7d1319b1ab",
+      "source_id": "eqbank",
+      "title": "Manager, Technology Workplace Services",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Technology Workspace",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/566ff0f4-c045-48bf-a84d-0b7d1319b1ab",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/262e0f7a-d845-4471-8b47-b5f00e15c46e",
+      "source_id": "eqbank",
+      "title": "Manager, Third Party Risk",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Operational Risk",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/262e0f7a-d845-4471-8b47-b5f00e15c46e",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/b606d164-e90d-4c2a-95e2-4a7d242403b0",
+      "source_id": "eqbank",
+      "title": "Operations Officer, Digital Banking (6 Months Contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Short",
+      "listing_section": "EQ Banking Ops",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/b606d164-e90d-4c2a-95e2-4a7d242403b0",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/7ed2b7f6-bab1-4ad7-a5c1-9eb82cfb28fc",
+      "source_id": "eqbank",
+      "title": "Payouts Administrator",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Mortgage Services",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/7ed2b7f6-bab1-4ad7-a5c1-9eb82cfb28fc",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/8d48fdac-4d18-465b-9b99-183a68fd68f2",
+      "source_id": "eqbank",
+      "title": "Product Manager, Deposits Portfolio",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": "PCF - Prod & Platform",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/8d48fdac-4d18-465b-9b99-183a68fd68f2",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/e82cacfc-1937-4d57-8ab7-3ae56a557b31",
+      "source_id": "eqbank",
+      "title": "Property Tax Administrator",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Mortgage Services",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/e82cacfc-1937-4d57-8ab7-3ae56a557b31",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/13783cc0-7311-42c8-b332-b06a86d817fa",
+      "source_id": "eqbank",
+      "title": "Regional Channel Manager, Reverse Mortgages",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Reverse Mortgage",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/13783cc0-7311-42c8-b332-b06a86d817fa",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/18642b31-1b44-466f-b181-de2d58e80e72",
+      "source_id": "eqbank",
+      "title": "Senior Account Manager, Special Loans and Restructuring",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Special Accounts Management Unit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/18642b31-1b44-466f-b181-de2d58e80e72",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/289c1ba4-c519-43e0-8cf9-f26bfcb169cb",
+      "source_id": "eqbank",
+      "title": "Senior Analyst, Commercial QA (12 month contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Long",
+      "listing_section": "Credit Risk",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/289c1ba4-c519-43e0-8cf9-f26bfcb169cb",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/75082323-bc60-441f-8238-7faa95d373ba",
+      "source_id": "eqbank",
+      "title": "Senior Analyst, Operational Risk Management",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "PCF - President's Choice Financial",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/75082323-bc60-441f-8238-7faa95d373ba",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/62912703-403b-417f-988d-bc7a3ad80daa",
+      "source_id": "eqbank",
+      "title": "Senior Application Analyst (12 Months contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Long",
+      "listing_section": "Enterprise Functions Technology",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/62912703-403b-417f-988d-bc7a3ad80daa",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "analyst",
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/b7e99e1a-30f4-4f1c-be00-0cc6296220d2",
+      "source_id": "eqbank",
+      "title": "Senior Business System Analyst (12 Months contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Long",
+      "listing_section": "Enterprise Functions Technology",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/b7e99e1a-30f4-4f1c-be00-0cc6296220d2",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/61f4fbe2-804a-4d29-8112-d1d777b160d4",
+      "source_id": "eqbank",
+      "title": "Senior Director, Engineering, Operations & Servicing",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "PCF - President's Choice Financial",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/61f4fbe2-804a-4d29-8112-d1d777b160d4",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "crime",
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/ecf5ddae-1dac-40a2-9bf0-b48155e3bce3",
+      "source_id": "eqbank",
+      "title": "Senior Director, Financial Planning and Analysis",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Financial Planning & Analysis",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/ecf5ddae-1dac-40a2-9bf0-b48155e3bce3",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/4b4b6944-de17-4e1e-8606-fbc1eba4b849",
+      "source_id": "eqbank",
+      "title": "Senior Director, Growth and Franchise Value",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "PCF - Prod & Platform",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/4b4b6944-de17-4e1e-8606-fbc1eba4b849",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "intelligence",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/d0290d3d-29a9-433b-9eb3-462e4e62d21f",
+      "source_id": "eqbank",
+      "title": "Senior Event Marketing Specialist",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Marketing",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/d0290d3d-29a9-433b-9eb3-462e4e62d21f",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/75f4cc66-ea6c-4f5d-9d14-710785fd727b",
+      "source_id": "eqbank",
+      "title": "Senior Executive Assistant",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Office of the CEO",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/75f4cc66-ea6c-4f5d-9d14-710785fd727b",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/d91ec325-c7a3-4df3-a9a4-bda556c2d63e",
+      "source_id": "eqbank",
+      "title": "Senior Manager, Events Strategy",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Marketing",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/d91ec325-c7a3-4df3-a9a4-bda556c2d63e",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/adb70050-e8ea-4c03-9b14-7e6d7acd8643",
+      "source_id": "eqbank",
+      "title": "Senior Manager, FP&A and Capital",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Financial Planning & Analysis",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/adb70050-e8ea-4c03-9b14-7e6d7acd8643",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/628cc663-d4c5-4b4d-90a6-04384a08daf7",
+      "source_id": "eqbank",
+      "title": "Senior Manager, Hedge Accounting & Financial Operations",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Accounting and Finance",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/628cc663-d4c5-4b4d-90a6-04384a08daf7",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/c9a76e84-89bb-4f7f-a130-379d1522530f",
+      "source_id": "eqbank",
+      "title": "Senior Manager, Special Accounts Management Unit",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Special Accounts Management Unit",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/c9a76e84-89bb-4f7f-a130-379d1522530f",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy",
+        "community"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/d0407de2-54e0-42e5-a01b-6cdeb7ce1b9c",
+      "source_id": "eqbank",
+      "title": "Senior Product Marketing Manager, Credit Card Acquisition (12 month contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "CON-Long",
+      "listing_section": "Marketing",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/d0407de2-54e0-42e5-a01b-6cdeb7ce1b9c",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/1af36346-6dd1-475a-bee9-1d5e805452e8",
+      "source_id": "eqbank",
+      "title": "Senior ServiceNow Engineer",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Infrastructure & Operations",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/1af36346-6dd1-475a-bee9-1d5e805452e8",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/eb416f10-9ef6-416b-ab6f-a02858949cdb",
+      "source_id": "eqbank",
+      "title": "Senior Software Engineer - Java (Contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Consultant",
+      "listing_section": "Digital Banking & Channel Technology",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/eb416f10-9ef6-416b-ab6f-a02858949cdb",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/829d7ea0-2de7-4cb9-ae4a-9af04fa7b595",
+      "source_id": "eqbank",
+      "title": "Specialty Servicing Associate",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "Mortgage Services",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/829d7ea0-2de7-4cb9-ae4a-9af04fa7b595",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/65120959-6229-42b5-b77a-93e3d3d68e37",
+      "source_id": "eqbank",
+      "title": "Staff Engineer, Infrastructure Solutions (12 month contract)",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Consultant",
+      "listing_section": "Infrastructure & Operations",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/65120959-6229-42b5-b77a-93e3d3d68e37",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/d31be5fd-8e7e-4d76-96bd-4ae8f2c01e34",
+      "source_id": "eqbank",
+      "title": "Vice President, Enterprise Risk Management",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": null,
+      "listing_section": "Risk Transformation Office",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/d31be5fd-8e7e-4d76-96bd-4ae8f2c01e34",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/a95d0630-3a45-4b4f-bdd0-6f7cd40a23ac",
+      "source_id": "eqbank",
+      "title": "Vice President, Strategy, Personal Banking",
+      "company": "EQ Bank",
+      "location": "Toronto",
+      "employment_status": "Full Time",
+      "listing_section": "PCF - Prod & Platform",
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.lever.co/eqbank/a95d0630-3a45-4b4f-bdd0-6f7cd40a23ac",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:37+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Estimator-IntermediateSenior-%28CB%29-AB-T6H-5P9/1460072300/",
+      "source_id": "clarkbuilders",
+      "title": "Estimator - Intermediate/Senior (CB)",
+      "company": "Clark Builders",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.turnerconstruction.com/job/Edmonton-Estimator-IntermediateSenior-%28CB%29-AB-T6H-5P9/1460072300/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-HSE-Advisor-%28CB%29-AB-T6H-5P9/1460080700/",
+      "source_id": "clarkbuilders",
+      "title": "HSE Advisor (CB)",
+      "company": "Clark Builders",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.turnerconstruction.com/job/Edmonton-HSE-Advisor-%28CB%29-AB-T6H-5P9/1460080700/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Virtual-Design-&-Construction-%28VDC%29-Reality-Capture-Technician-%28CB%29-AB-T6H-5P9/1460112700/",
+      "source_id": "clarkbuilders",
+      "title": "Virtual Design & Construction (VDC) Reality Capture Technician (CB)",
+      "company": "Clark Builders",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.turnerconstruction.com/job/Edmonton-Virtual-Design-&-Construction-%28VDC%29-Reality-Capture-Technician-%28CB%29-AB-T6H-5P9/1460112700/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Environmental-Coordinator-%28CB%29-AB-T6H-5P9/1460090800/",
+      "source_id": "clarkbuilders",
+      "title": "Environmental Coordinator (CB)",
+      "company": "Clark Builders",
+      "location": "Edmonton, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.turnerconstruction.com/job/Edmonton-Environmental-Coordinator-%28CB%29-AB-T6H-5P9/1460090800/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "investigation",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/cybersecspec/",
+      "source_id": "stingray",
+      "title": "Cybersecurity Analyst, Operations and Vulnerability Management",
+      "company": "Stingray",
+      "location": "Montreal",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.stingray.com/job/cybersecspec/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "analyst",
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/senior-financial-analyst/",
+      "source_id": "stingray",
+      "title": "Senior Financial Analyst",
+      "company": "Stingray",
+      "location": "Montreal",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.stingray.com/job/senior-financial-analyst/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/headofdata/",
+      "source_id": "stingray",
+      "title": "Head of Data & Business Intelligence",
+      "company": "Stingray",
+      "location": "Montreal",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.stingray.com/job/headofdata/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/qaleaden/",
+      "source_id": "stingray",
+      "title": "Team Lead in Quality Assurance and Application Deployment",
+      "company": "Stingray",
+      "location": "Montreal",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://jobs.stingray.com/job/qaleaden/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:36+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "full_text",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://www.dropbox.jobs/en/jobs/8411611/technical-account-manager-tigris-agent-cloud/",
+      "source_id": "dropbox",
+      "title": "Technical Account Manager, Tigris Agent Cloud",
+      "company": "Dropbox",
+      "location": "Remote - Canada: Select locations",
+      "employment_status": "Full Time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://www.dropbox.jobs/en/jobs/8411611/technical-account-manager-tigris-agent-cloud/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Staff-Electrical-Engineer-Nuclear-Power-Toronto-ON/1401016433/",
+      "source_id": "blackveatch",
+      "title": "Staff Electrical Engineer - Nuclear Power - Toronto",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Staff-Electrical-Engineer-Nuclear-Power-Toronto-ON/1401016433/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Associate-Electrical-Engineer-Substation-ON/1442505633/",
+      "source_id": "blackveatch",
+      "title": "Associate Electrical Engineer - Substation",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Associate-Electrical-Engineer-Substation-ON/1442505633/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Senior-Process-Engineer-Industrial-WaterWastewater-ON/1443022933/",
+      "source_id": "blackveatch",
+      "title": "Senior Process Engineer - Industrial Water/Wastewater",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Senior-Process-Engineer-Industrial-WaterWastewater-ON/1443022933/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Senior-Registered-Electrical-Engineer-Nuclear-Power-ON/1443515033/",
+      "source_id": "blackveatch",
+      "title": "Senior Registered Electrical Engineer - Nuclear Power",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Senior-Registered-Electrical-Engineer-Nuclear-Power-ON/1443515033/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Calgary-Staff-Reg-Engineer-Mechanical-Systems-AB/1448218133/",
+      "source_id": "blackveatch",
+      "title": "Staff Reg Engineer-Mechanical Systems",
+      "company": "Black & Veatch",
+      "location": "Calgary, AB",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Calgary-Staff-Reg-Engineer-Mechanical-Systems-AB/1448218133/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Project-Manager-WaterWastewater-ON/1255666401/",
+      "source_id": "blackveatch",
+      "title": "Project Manager - Water/Wastewater",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Project-Manager-WaterWastewater-ON/1255666401/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Electrical-Project-Engineer-Substation-ON/1403584833/",
+      "source_id": "blackveatch",
+      "title": "Electrical Project Engineer - Substation",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Electrical-Project-Engineer-Substation-ON/1403584833/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Project-Engineering-Manager-%28REG%29-Industrial-Water-Toronto-ON/1458992033/",
+      "source_id": "blackveatch",
+      "title": "Project Engineering Manager (REG) - Industrial Water - Toronto",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Project-Engineering-Manager-%28REG%29-Industrial-Water-Toronto-ON/1458992033/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Civil-Engineer-Water-ON/1425419933/",
+      "source_id": "blackveatch",
+      "title": "Civil Engineer - Water",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Civil-Engineer-Water-ON/1425419933/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research",
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Sr_-Project-Engineering-Manager-WaterWastewater-Toronto-ON/1467025333/",
+      "source_id": "blackveatch",
+      "title": "Sr. Project Engineering Manager - Water/Wastewater - Toronto",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Sr_-Project-Engineering-Manager-WaterWastewater-Toronto-ON/1467025333/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Senior-Structural-Engineer-Industrial-Water-ON/1420470233/",
+      "source_id": "blackveatch",
+      "title": "Senior Structural Engineer - Industrial Water",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Senior-Structural-Engineer-Industrial-Water-ON/1420470233/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "community"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Sr_-Project-Engineering-Manager-Power-Generation-ON/1383835433/",
+      "source_id": "blackveatch",
+      "title": "Sr. Project Engineering Manager - Power Generation",
+      "company": "Black & Veatch",
+      "location": "Markham, ON",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://careers.bv.com/job/Markham-Sr_-Project-Engineering-Manager-Power-Generation-ON/1383835433/",
+      "application_email": null,
+      "first_seen": "2026-12-23T02:15:35+00:00",
+      "matched_terms": [
+        "research"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
     },
     {
       "job_key": "https://rcgt.wd3.myworkdayjobs.com/External/job/Montral-600-de-la-Gauchetire/Analyste-financire-ou-financier---Performance-financire-et-oprationnelle_R006821",
@@ -945995,6 +949339,22 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/QA-Specialist-I--Technical-Quality-_R0056718",
+      "title": "QA Specialist I (Technical Quality)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://gilead.wd1.myworkdayjobs.com/gileadcareers/job/Canada---Alberta---Edmonton/Sr-Director--Business-Strategy-and-Operations_R0055649-1",
+      "title": "Sr Director, Business Strategy and Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://alcon.wd5.myworkdayjobs.com/careers_alcon/job/Remote---Canada/Key-Account-Manager_R-2026-51413-1",
       "title": "Key Account Manager (Bilingual)",
       "reasons": [
@@ -957455,6 +960815,30 @@
       "closing_status": "open_until_date"
     },
     {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Vaudreuil-Dorion-QC-CAN/lectromcanicien-Electromechanic_R0281088",
+      "title": "Électromécanicien/Electromechanic",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Vaudreuil-Dorion-QC-CAN/Directeur-d-usine-Plant-Manager_R0278992",
+      "title": "Directeur d'usine/Plant Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme/job/Lachine-Quebec/Expditeur-Rcepteur---Shipper-Receiver_R0263415",
+      "title": "Expéditeur/Récepteur / Shipper/Receiver",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://iko.wd3.myworkdayjobs.com/IKO_Careers/job/Brampton-ON/Maintenance-Manager_REQ-14042",
       "title": "Maintenance Manager",
       "reasons": [
@@ -959375,6 +962759,94 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Chef-Contrle-Qualit--QC-Manager-_550597",
+      "title": "Chef Contrôle Qualité (QC Manager)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Oprateur-snior-en-fabrication---Compression--enrobage-et-mlange---NUIT_547338",
+      "title": "Opérateur sénior en fabrication - Compression, enrobage et mélange - Quart ROTATIF",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Mississauga-Standish-Court/Senior-Procurement-Manager--OU-Corporate-Services-NAM---LATAM_547041",
+      "title": "Senior Procurement Manager, OU Corporate Services NAM & LATAM",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Spcialiste-ESS-et-hygine-industrielle_550577",
+      "title": "Spécialiste ESS et hygiène industrielle",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Expert-technique-d-emballage--Quart-de-Soir_550403",
+      "title": "Expert technique d'emballage -Quart de Soir",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Technicien-en-automatisation_550005",
+      "title": "Technicien en automatisation",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Superviseur-Entrept---NUIT_550364-1",
+      "title": "Superviseur Entrepôt - NUIT",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Mcanicien-de-Ligne---Quart-Rotatif_547067",
+      "title": "Mécanicien de Ligne - Quart Rotatif",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Electrotechnicien---NUIT_550010",
+      "title": "Électrotechnicien - NUIT",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/Electrotechnicien---Soir_550009",
+      "title": "Électrotechnicien - Soir",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://gsknch.wd3.myworkdayjobs.com/GSKCareers/job/Saint-Laurent-Montreal/lectrotechnicien---Fin-de-semaine-NUIT_550011",
+      "title": "Électrotechnicien - Fin de semaine NUIT",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "open_until_date"
+    },
+    {
       "job_key": "https://ebwb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/12987",
       "title": "Surgical Sales Specialist - Western Canada (18 months FTC)",
       "reasons": [
@@ -959921,6 +963393,54 @@
     {
       "job_key": "https://jobs.dayforcehcm.com/en-US/ksp/KSPCAREERS/jobs/812",
       "title": "SHIFT LEADER - NEWMARKET (YONGE & GREEN LANE)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Office---Canada---Toronto/Regional-Marketing-Manager--Canada_JR-025736",
+      "title": "Regional Marketing Manager, Canada",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Office---Canada---Toronto/Business-Development-Representative_JR-024834",
+      "title": "Business Development Representative",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Remote---Canada---Nova-Scotia/Territory-Sales-Manager_JR-019346",
+      "title": "Territory Sales Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Ottawa-Canada/Named-Account-Manager---Public-Sector_JR-024386",
+      "title": "Named Account Manager - Public Sector",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Vancouver-Canada/Named-Account-Manager---Public-Sector_JR-024080",
+      "title": "Named Account Manager - Public Sector",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers/job/Calgary-Canada/Manager--Solutions-Consulting_JR-023847-2",
+      "title": "Manager, Solutions Consulting",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -961281,6 +964801,46 @@
     {
       "job_key": "https://www.whitespot.ca/position/line-cook-24",
       "title": "Line Cook",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.dropbox.jobs/en/jobs/8465428/chief-of-staff-to-cto/",
+      "title": "Chief of Staff to CTO",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.dropbox.jobs/en/jobs/8411604/customer-success-business-operations-manager/",
+      "title": "Customer Success Business Operations Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.dropbox.jobs/en/jobs/8430063/senior-product-manager-web-experience/",
+      "title": "Senior Product Manager, Web Experience",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.dropbox.jobs/en/jobs/8469734/principal-product-manager-tigris-agent-cloud/",
+      "title": "Principal Product Manager, Tigris Agent Cloud",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://www.dropbox.jobs/en/jobs/8328530/senior-atlassian-cloud-engineer-jira-service-management/",
+      "title": "Senior Atlassian Cloud Engineer, Jira Service Management",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -963943,6 +967503,22 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Toronto/Associ-principal--Service--la-clientle_JR-10996-1",
+      "title": "Senior Client Service Associate",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://fieracapital.wd3.myworkdayjobs.com/Career/job/Toronto/Head--Global-Portfolio-Administration_JR-10990-1",
+      "title": "Head, Global Portfolio Administration (Vice President Level)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://flowserve.wd1.myworkdayjobs.com/applied/job/Woodbridge-Canada/Nuclear-QA-Engineer_R-19430-1",
       "title": "Nuclear QA Engineer",
       "reasons": [
@@ -965567,6 +969143,38 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://careers.bv.com/job/Markham-I&C-Engineer-WaterWastewater-Treatment-ON/1412419233/",
+      "title": "I&C Engineer - Water/Wastewater Treatment",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Program-Manager-ON/1265513601/",
+      "title": "Program Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Markham-Senior-Construction-Manager-Tunnels-Toronto-ON/1462709533/",
+      "title": "Senior Construction Manager - Tunnels - Toronto",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.bv.com/job/Calgary-Hexagon-SmartPlant-3D-%28S3D%29-Lead-Administrator-Canada-AB/1463215933/",
+      "title": "Hexagon SmartPlant 3D (S3D) Lead Administrator - Canada",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://careers.gates.com/job/Brantford-Welder-ON-N3S-7P5/1457202700/",
       "title": "Welder",
       "reasons": [
@@ -965585,6 +969193,38 @@
     {
       "job_key": "https://careers.gates.com/job/Windsor-Pilot-Plant-Machinist-ON-N8W-5B1/1447192200/",
       "title": "Pilot Plant Machinist",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.sealedair.com/job/Brampton-Maintenance-Technician-ON-L6T-2H8/1438174000/",
+      "title": "Maintenance Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.sealedair.com/job/Brampton-Maintenance-Tech-II-ON-L6T-2H8/1459789100/",
+      "title": "Maintenance Tech II",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.sealedair.com/job/Mississauga-Senior-Field-Service-Technician-ON-L5L-0B3/1452262300/",
+      "title": "Senior Field Service Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.sealedair.com/job/Mississauga-Technical-Service-Representative-Field-Service-Engineer-Autobag-ON-L5L-0B3/1430430200/",
+      "title": "Technical Service Representative - Field Service Engineer - Autobag",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
@@ -967799,6 +971439,62 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Infection-Prevention-&-Control-Mgr-%28Red-Deer%2C-AB%29-AB-T6H-5P9/1460085000/",
+      "title": "Infection Prevention & Control Mgr (Red Deer, AB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-CB-Carpenter-AB-T6H-5P9/1460147900/",
+      "title": "CB Carpenter",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Senior-Project-Manager-%28CivilEarthworks%29-AB-T6H-5P9/1460083600/",
+      "title": "Senior Project Manager (Civil/Earthworks)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Virtual-Design-&-Construction-%28VDC%29-Specialist-%28CB%29-AB-T6H-5P9/1460102900/",
+      "title": "Virtual Design & Construction (VDC) Specialist (CB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Calgary-Heavy-Equipment-Technician-AB-T2G-2W3/1460045400/",
+      "title": "Heavy Equipment Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Carpenter-Foreman-AB-T6H-5P9/1460083300/",
+      "title": "Carpenter Foreman",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.turnerconstruction.com/job/Edmonton-Equipment-Rentals-Specialist-%28CB%29-AB-T6B-1E4/1460091200/",
+      "title": "Equipment Rentals Specialist (CB)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://careers.latecoere.aero/job/Delta-Quality-Engineer-BC/1233110801/",
       "title": "Quality Engineer",
       "reasons": [
@@ -967813,6 +971509,182 @@
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
       "closing_status": "open_until_date"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/762b2011-5731-4af8-86a4-b247fe3c3f57",
+      "title": "Data Platform Administrator",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/ad82e9f3-81d9-4fac-850b-b64035536f73",
+      "title": "Director of Product, Operations and Servicing",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/135973d3-dee2-4b03-b937-6146c457d3b4",
+      "title": "Director, Integration Program Planning and Capacity",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/06d25004-8174-4f78-b85d-cca1604aae83",
+      "title": "Lead Software Engineer – Java (Contract)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/7189b490-8ed2-4e2e-816f-d0836c336be3",
+      "title": "Lead, AI Governance",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/2f5340fb-44a1-45e2-9c9c-ed9721353193",
+      "title": "Senior Manager, Financial Systems & Data Analytics",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.lever.co/eqbank/13c7317a-cab0-4083-a9ec-7f3aa2b0c819",
+      "title": "Senior Technical Program Manager (18 Month Contract)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/techen/",
+      "title": "IT Technician",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/manager-content-strategy-and-operations/",
+      "title": "Manager, Content strategy and Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/project-manager-2/",
+      "title": "Project Manager",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/dev_digit/",
+      "title": "Business Systems Developer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/devai3/",
+      "title": "AI Software Developer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://jobs.stingray.com/job/assistant-controller-2/",
+      "title": "Assistant Controller",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8546197-mine-maintenance-mechanic",
+      "title": "Mine Maintenance Mechanic",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8833674-mine-installation-operator-1",
+      "title": "Mine Installation Operator-1",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8875183-fp-a-manager-imperial-building-products",
+      "title": "FP&A Manager - Imperial Building Products",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8869204-associate-customer-experience-specialist-bilingual-contract",
+      "title": "Associate Customer Experience Specialist (Bilingual)- Contract",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8869127-digital-experience-marketing-specialist-contract",
+      "title": "Digital Experience & Marketing Specialist (Contract)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8845219-electrical-supervisor-1",
+      "title": "Electrical Supervisor 1",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8699856-customer-experience-specialist-bilingual-co-op",
+      "title": "Customer Experience Specialist (Bilingual-Co-op)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8699709-customer-experience-specialist-co-op",
+      "title": "Customer Experience Specialist (Co-op)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://careers.usg.com/jobs/8281667-wheatland-millwright",
+      "title": "Wheatland Millwright",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
     },
     {
       "job_key": "https://bestbuycanada.wd3.myworkdayjobs.com/BestBuyCA_Career/job/11929-Langley/Retail-Store-Manager_R-54580",
