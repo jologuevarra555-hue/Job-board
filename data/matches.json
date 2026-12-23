@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T04:34:08+00:00",
+  "generated_at": "2026-12-23T04:48:17+00:00",
   "evaluated_on": "2026-12-22",
   "filters_sha256": "c82c0b1796177e2f",
   "filters": {
@@ -40,9 +40,9 @@
     }
   },
   "counts": {
-    "normalized": 65094,
-    "matches": 39364,
-    "excluded": 25730
+    "normalized": 65126,
+    "matches": 39385,
+    "excluded": 25741
   },
   "matches": [
     {
@@ -117509,6 +117509,503 @@
       ],
       "match_scope": "sections",
       "flags": []
+    },
+    {
+      "job_key": "https://plains.wd1.myworkdayjobs.com/plains/job/Houston-TX/Analyst--AI-Software-Engineer_R0015382-1",
+      "source_id": "plains",
+      "title": "Analyst, AI Software Engineer",
+      "company": "Plains Midstream Canada",
+      "location": "Calgary, AB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://plains.wd1.myworkdayjobs.com/plains/job/Houston-TX/Analyst--AI-Software-Engineer_R0015382-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:46:27+00:00",
+      "matched_terms": [
+        "analyst",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://plains.wd1.myworkdayjobs.com/plains/job/Kerrobert-SK/Mechanical-Maintenance-Technician_R0015323",
+      "source_id": "plains",
+      "title": "Mechanical Maintenance Technician",
+      "company": "Plains Midstream Canada",
+      "location": "Kerrobert, SK",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://plains.wd1.myworkdayjobs.com/plains/job/Kerrobert-SK/Mechanical-Maintenance-Technician_R0015323",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:46:27+00:00",
+      "matched_terms": [
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://plains.wd1.myworkdayjobs.com/plains/job/Calgary-AB/Human-Resources-Intern_R0015281-1",
+      "source_id": "plains",
+      "title": "Human Resources Intern",
+      "company": "Plains Midstream Canada",
+      "location": "Calgary, AB",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://plains.wd1.myworkdayjobs.com/plains/job/Calgary-AB/Human-Resources-Intern_R0015281-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:46:27+00:00",
+      "matched_terms": [
+        "research",
+        "policy"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://plains.wd1.myworkdayjobs.com/plains/job/Kerrobert-SK/Pipeline-Technician_R0015284",
+      "source_id": "plains",
+      "title": "Pipeline Technician",
+      "company": "Plains Midstream Canada",
+      "location": "Kerrobert, SK",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://plains.wd1.myworkdayjobs.com/plains/job/Kerrobert-SK/Pipeline-Technician_R0015284",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:46:27+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Senior-Analyst--QC-Compliance_R-107209",
+      "source_id": "resilience",
+      "title": "Senior Analyst, QC Compliance (Microbiology)",
+      "company": "Resilience",
+      "location": "CAN - ON - Mississauga - Meadowpine Blvd",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Senior-Analyst--QC-Compliance_R-107209",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:45:27+00:00",
+      "matched_terms": [
+        "analyst",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Analyst--QC-Microbiology--6-00-PM---3-00-AM-_R-107341",
+      "source_id": "resilience",
+      "title": "Analyst, QC Microbiology (6:00 PM - 3:00 AM)",
+      "company": "Resilience",
+      "location": "CAN - ON - Mississauga - Meadowpine Blvd",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Analyst--QC-Microbiology--6-00-PM---3-00-AM-_R-107341",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:45:27+00:00",
+      "matched_terms": [
+        "analyst"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Analyst-II--QC-Microbiology--18-month-Fixed-Term-Contract-_R-107193",
+      "source_id": "resilience",
+      "title": "Analyst II, QC Microbiology (18-month Fixed-Term Contract)",
+      "company": "Resilience",
+      "location": "CAN - ON - Mississauga - Meadowpine Blvd",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Analyst-II--QC-Microbiology--18-month-Fixed-Term-Contract-_R-107193",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:45:27+00:00",
+      "matched_terms": [
+        "analyst",
+        "investigation"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Toronto-Canada/Senior-Principal-Interconnect-Architect--Custom-Cloud-Solutions_2605900",
+      "source_id": "marvell",
+      "title": "Senior Principal Interconnect Architect, Custom Cloud Solutions",
+      "company": "Marvell Canada",
+      "location": "Toronto, Canada; Ottawa, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Toronto-Canada/Senior-Principal-Interconnect-Architect--Custom-Cloud-Solutions_2605900",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Senior-Principal-Analog-Mixed-Signal-Architect---Optical-Connectivity---Customer-Solutions_2605519",
+      "source_id": "marvell",
+      "title": "Senior Principal Analog/Mixed-Signal Architect – Optical Connectivity & Customer Solutions",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada; CA-ON - Toronto - TOR; CA-ON - Markham; Vancouver, Canada",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Senior-Principal-Analog-Mixed-Signal-Architect---Optical-Connectivity---Customer-Solutions_2605519",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-SI-PI-System-Design-Engineer---AI-and-Data-Center_2605313-1",
+      "source_id": "marvell",
+      "title": "Principal SI/PI System Design Engineer - AI and Data Center",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada; CA-ON - Toronto - TOR; CA-ON - Markham; CA-BC - Vancouver",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-SI-PI-System-Design-Engineer---AI-and-Data-Center_2605313-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "employment_type_unknown",
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-Emulation-Engineer_2605863",
+      "source_id": "marvell",
+      "title": "Principal Emulation Engineer",
+      "company": "Marvell Canada",
+      "location": "3 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-Emulation-Engineer_2605863",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Silicon-Photonics---Validation-Intern_2604620",
+      "source_id": "marvell",
+      "title": "Silicon Photonics & Validation Intern",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Silicon-Photonics---Validation-Intern_2604620",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Analog-Design-Intern_2604621",
+      "source_id": "marvell",
+      "title": "Analog Design Intern",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Analog-Design-Intern_2604621",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-High-Speed-Silicon-Photonics-Design-Engineer_2605474",
+      "source_id": "marvell",
+      "title": "Principal High-Speed Silicon Photonics Design Engineer",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-High-Speed-Silicon-Photonics-Design-Engineer_2605474",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Model-Correlation---SI-Intern--MS-PhD----Co-Op-2027_2604159",
+      "source_id": "marvell",
+      "title": "Model Correlation & SI Intern (MS/PhD) – Co-Op 2027",
+      "company": "Marvell Canada",
+      "location": "Ottawa, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Model-Correlation---SI-Intern--MS-PhD----Co-Op-2027_2604159",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Ontario---Toronto/System-Engineer---Optical-DSP-Intern--PhD----Co-Op-2027_2604424",
+      "source_id": "marvell",
+      "title": "System Engineer - Optical DSP Intern (PhD) - Co-Op 2027",
+      "company": "Marvell Canada",
+      "location": "CA-ON - Ontario - Toronto; CA-ON - Ottawa",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Ontario---Toronto/System-Engineer---Optical-DSP-Intern--PhD----Co-Op-2027_2604424",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Toronto-Canada/Staff-CAD-Flow-and-Methodology_2605218",
+      "source_id": "marvell",
+      "title": "Staff CAD Flow and Methodology",
+      "company": "Marvell Canada",
+      "location": "Toronto, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Toronto-Canada/Staff-CAD-Flow-and-Methodology_2605218",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Ottawa/Principal-Analog-Mixed-Signal-Design-Engineer---Optical_2604838",
+      "source_id": "marvell",
+      "title": "Principal Analog Mixed-Signal Design Engineer - Optical",
+      "company": "Marvell Canada",
+      "location": "CA-ON - Ottawa; CA-ON - Ontario - Toronto",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Ottawa/Principal-Analog-Mixed-Signal-Design-Engineer---Optical_2604838",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Toronto-Canada/DSP---Systems-Architecture-Intern_2604806-1",
+      "source_id": "marvell",
+      "title": "DSP & Systems Architecture Intern",
+      "company": "Marvell Canada",
+      "location": "Toronto, Canada",
+      "employment_status": "Full time",
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Toronto-Canada/DSP---Systems-Architecture-Intern_2604806-1",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [
+        "research",
+        "intelligence"
+      ],
+      "match_scope": "sections",
+      "flags": [
+        "closing_date_unknown"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Toronto---TOR/Hardware-Validation-Intern--MS---2027-Co-Op_2603755",
+      "source_id": "marvell",
+      "title": "Signal Integrity Intern, MS – 2027 Co-Op",
+      "company": "Marvell Canada",
+      "location": "CA-ON - Toronto - TOR",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/CA-ON---Toronto---TOR/Hardware-Validation-Intern--MS---2027-Co-Op_2603755",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/Engineering-IP-Program-Manager---Sr-Principal_2604833",
+      "source_id": "marvell",
+      "title": "Engineering IP Program Manager, Sr. Principal",
+      "company": "Marvell Canada",
+      "location": "2 Locations",
+      "employment_status": null,
+      "listing_section": null,
+      "salary_text": null,
+      "closing_date": null,
+      "closing_status": "unknown",
+      "closing_note": null,
+      "posting_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/Engineering-IP-Program-Manager---Sr-Principal_2604833",
+      "application_email": null,
+      "first_seen": "2026-12-23T04:42:38+00:00",
+      "matched_terms": [],
+      "match_scope": "none",
+      "flags": [
+        "keywords_unchecked_no_text",
+        "employment_type_unknown",
+        "closing_date_unknown",
+        "no_document_text"
+      ]
     },
     {
       "job_key": "https://careers.calian.com/careers/df-preventive-medicine-public-health-services-58318/",
@@ -1038359,6 +1038856,30 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-Optical-Interconnect-Design-Engineer_2605280",
+      "title": "Principal Optical Interconnect Design Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Principal-Thermo-mechanical-Chiplet-Architect--AI-and-Data-Center_2605279",
+      "title": "Principal Thermo-mechanical Chiplet Architect, AI and Data Center",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Ottawa-Canada/Senior-Principal-Optical-Chiplet-System-Integration-Engineer_2605281",
+      "title": "Senior Principal Optical Chiplet System Integration Engineer",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://harriscomputer.wd3.myworkdayjobs.com/1/job/Michigan-United-States/Remote-Care-Management---Certified-Medical-Assistant_R0475590",
       "title": "Remote Care Management - Certified Medical Assistant",
       "reasons": [
@@ -1038599,6 +1039120,54 @@
       "closing_status": "unknown"
     },
     {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Senior-Specialist--QA-Operations_R-107514-1",
+      "title": "Senior Specialist, QA Operations",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Manager--Engineering--Fixed-Term-Contract-12-Month-_R-107287",
+      "title": "Manager, Engineering (Fixed-Term Contract 12-Month)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Specialist-II--Validation_R-107243",
+      "title": "Specialist II, Validation (Cleaning)",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Calibration-Technician-IV_R-107277",
+      "title": "Calibration Technician IV",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Maintenance-Technician-IV_R-107103",
+      "title": "Maintenance Technician IV",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://resilience.wd1.myworkdayjobs.com/Resilience_Careers/job/CAN---ON---Mississauga---Meadowpine-Blvd/Project-Engineer-Senior-Specialist--Project-Engineering_R-106941",
+      "title": "Project Engineer/Senior Specialist, Project Engineering",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
       "job_key": "https://uhaul.wd1.myworkdayjobs.com/UhaulJobs/job/Vancouver-British-Columbia/U-Box-Warehouse-Worker_R261858",
       "title": "U-Box Warehouse Worker",
       "reasons": [
@@ -1038609,6 +1039178,22 @@
     {
       "job_key": "https://uhaul.wd1.myworkdayjobs.com/UhaulJobs/job/Ottawa-Ontario/Customer-Service-Representative_R261646",
       "title": "Customer Service Representative",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://plains.wd1.myworkdayjobs.com/plains/job/Calgary-AB/Senior-Associate--Scheduler_R0015364",
+      "title": "Senior Associate, Scheduler",
+      "reasons": [
+        "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
+      ],
+      "closing_status": "unknown"
+    },
+    {
+      "job_key": "https://plains.wd1.myworkdayjobs.com/plains/job/Sherwood-Park-AB/Mechanical-Engineering-Intern_R0015319-1",
+      "title": "Mechanical Engineering Intern",
       "reasons": [
         "keywords: none of analyst, research, crime, intelligence, public safety, investigation, policy, community found in title or description"
       ],
