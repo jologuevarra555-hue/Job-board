@@ -13,7 +13,8 @@ The owner sorts every employer into one of three categories. Use these names whe
 | 3 | **Non-profit and charitable organizations** | charities, community agencies, foundations, such as Bissell Centre |
 
 - **Who does what:** chat 3 (new on 2026-12-22) looks for category 3 and keeps its list and state in `docs/NONPROFITS.md`.
-  Chat 1 keeps its own list below. **Chat 2 is closed (2026-12-23):** what it left is in the next section, by category. If you meet
+  **Chats 1 and 2 are closed (2026-12-23).** What chat 2 left is in the next section, by category; what chat 1 left is under
+  "Chat 1's open work, passed on by category" further down. Lines that say "chat 1 keeps ..." no longer count. If you meet
   an employer of another category, leave it to that category's chat.
 - **Non-profits (chat 3's work):** a new chat begins with "Start here" at the top of `docs/NONPROFITS.md`.
 - **Private organizations (chat 4's work):** a new chat begins with "Start here" at the top of `docs/PRIVATE.md`.
@@ -78,7 +79,8 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 ## Start here, new chat (2026-12-22)
 - **Read "Where jobs may come from" just above first.** It says which sites may be used at all.
 - **One chat per category:** Private (`docs/PRIVATE.md`), Public (`docs/PUBLIC.md`), Nonprofit (`docs/NONPROFITS.md`). Chat 1 took the "New reader for
-  one hiring system" list (see "Next sites"). Chat 2 is closed: "What chat 2 left, by category" above says who has what now, and
+  one hiring system" list (see "Next sites"). Both are closed: "What chat 2 left, by category" above and "Chat 1's open work, passed
+  on by category" below say who has what now, and
   "Chat 2: state on 2026-12-22" below keeps the details.
 - **The board:** 1078 employers switched on (61 more prepared, still off), about 37,600 jobs (2026-12-22, 21:00 UTC). Every employer in sources.json has saved jobs except
   the Legislative Assembly of Alberta and AGLC (0 jobs: maybe no openings; not checked yet).
@@ -88,7 +90,7 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
   Moncton), Cornerstone (U of Saskatchewan), BrassRing (Halifax), plus RBC, Air Canada, Walmart Canada, Covenant Health.
 - **Chat 1's third list, new on 2026-12-22 (owner: "let's continue with other job sites"):** employers that were in neither chat's
   list: 100 hospitals, colleges, Crown corporations, school boards, energy and engineering companies, added at the end of
-  `discover/candidates.json` from "Pembina Pipeline" on. Chat 2: please leave these to chat 1.
+  `discover/candidates.json` from "Pembina Pipeline" on. Finished; since 2026-12-23 each employer belongs to the chat of its category.
   - Switched on so far: 63 employers (rows in the table under "Job sites"). In sources.json they sit after `durham`.
   - `lcbo`, `fcc`, `algonquin`, `olg` (Workday's wd3 servers answer 429 to every trial): switched on 2026-12-22 without one, because the
     hourly Workday catch-up reads them a little at a time ("slow", as for TD and CIBC) and they hire only in Canada. Look at their
@@ -106,7 +108,7 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
     incomplete, so a safe connection is refused), Nova Scotia Power / Emera (no open list found on nspower.ca).
   - Still switched off in sources.json: `wsib` (its own list says 0 jobs on 2026-12-22; look again in January).
   - `finning`, `cae`: on in the slow lane, first jobs saved 2026-12-22 (Finning 30, CAE 77); the texts follow a few at a time.
-  - `translink` is on (91 jobs, 45 job pages a run; trial 51153975242, first 45 saved 20:31 UTC on 2026-12-22). Most of its jobs do
+  - `translink` is on (45 job pages a run; trial 51153975242). Complete on 2026-12-23: 95 jobs, all with text. Most of its jobs do
     not open by their own address: the site answers with the job list again, whatever posting number is asked for. The reader
     tries the address first and otherwise opens the job by pressing it in the list, then the page's "Next Job" button
     ("browser_jobs" in sources.json, `OpenedJobs` in peoplesoft_cg.py, `open_each` in pipeline/browser.py). The owner allowed that
@@ -122,25 +124,38 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
     its scripts could not be read through Firecrawl on 2026-12-22). Manitoba's doctors' list (healthcareersmanitoba.mua.hrdepartment.com)
     is left out: robots.txt allows single postings but not the list. Shared Health's jobs are in `wrha`. Calgary Public Library
     (gjobs.neogov.ca) had only two "future opportunities" on 2026-12-22.
-- **Chat 1's area, still open:**
-  - Region of Peel: the owner says its career site is only down for now (2026-12-22), so it is worth trying again.
-  - iCIMS (Guelph, Thunder Bay, Region of Peel, Victoria): retried 2026-12-22, still no DNS answer from here or from
-    Firecrawl (also careersen-thunderbay.icims.com), while guelph.ca still links there. Try again later; a reader is needed then.
-    It is not only these four: Manitoba Public Insurance and the Alberta Securities Commission (careers-mpi / careers-asc.icims.com)
-    have no DNS answer either, so the fault is on iCIMS's side.
-    Victoria and Thunder Bay wait for their own site to come back (not Job Bank: next point).
+- **Chat 1's open work, passed on by category (2026-12-23; chat 1 is closed, the owner asked for this):**
+  - **Public chat** (`docs/PUBLIC.md`):
+    1. **iCIMS: City of Guelph, Region of Peel, City of Thunder Bay, City of Victoria, Manitoba Public Insurance, Alberta Securities
+       Commission.** Their job sites (careers-guelph, careers-peelregion, careersen-thunderbay, careersen-victoria, careers-mpi, careers-asc,
+       all .icims.com) had no DNS answer on 2026-12-22, from here, from GitHub or from Firecrawl, while the employers' own pages still linked
+       there. So the fault was on iCIMS's side. The owner says Peel's site is only down for now. Try again; when they answer, one new
+       reader does them all. `victoria` and `thunderbay` have an entry that is off (it used Job Bank): give it the new reader.
+    2. **WSIB** (`wsib`, prepared, off): its own list said 0 jobs on 2026-12-22. Look again in January, then a trial.
+    3. **FCC and LCBO** (`fcc` 15 of 27 with text, `lcbo` 5 of 7): the hourly Workday catch-up fills these in by itself. Only check.
+    4. **Unity Health Toronto:** would need a new reader (Infor "Candidate Space": a script asks for the list inside a visitor session).
+    5. **Fraser Health** (its job site did not answer GitHub's computers) and **The Ottawa Hospital** (its website's certificate is
+       incomplete, so a safe connection is refused): worth one more try later.
+    6. **Legislative Assembly of Alberta** (`assembly`) and **AGLC** (`aglc`): on, but 0 jobs so far. Check whether they really have no openings.
+    7. **The owner could help find the right page:** Greater Sudbury (only a staff-only page found) and EPSB's teacher postings.
+    8. Small: `cambridge` (24 jobs) and `peterborough` (7) have no descriptions, because robots.txt forbids their job pages.
+    9. Not readable, do not retry without a change on their side: Chatham-Kent and Lacombe (UKG), City of North Vancouver, Dalhousie (its
+       professors and senior staff come from University Affairs), Durham Region, Niagara Region. Reasons under "Next sites", checked
+       again 2026-12-22. `cnv` and `durham` stay off.
+  - **Private chat** (`docs/PRIVATE.md`):
+    1. **Finning and CAE** (`finning` 15 of 30 with text, `cae` 30 of 77): the hourly Workday catch-up fills these in by itself. Only
+       check. Every place named so far is in Canada (2026-12-23).
+    2. **CGI** (Njoyn): on the third list, not looked at again. There is a reader for Njoyn (`njoyn.py`); read robots.txt first.
+    3. **Nova Scotia Power / Emera:** no open list was found on nspower.ca.
+    4. iCIMS: see the Public chat's point 1. Once it answers again, the same new reader fits the private employers there too.
+    5. Not readable, do not retry without a change on their side: Servus Credit Union (UKG) and Home Hardware (robot check).
+  - **Nonprofit chat** (`docs/NONPROFITS.md`):
+    1. **Good Samaritan Society:** its website's certificate is incomplete, so a safe connection is refused. Worth one more try later.
+    2. **Canadian Blood Services** (`bloodservices`) is on and complete. Nothing to do; it is yours if something breaks.
+  - Employers that refused (listed just above under "Refused, so left out") stay out, whatever their category.
   - **Job Bank (reader `job_bank`): switched off 2026-12-22, the owner does not want it as a source** (see "Where jobs may come from").
     It was on for a few hours for `cnv`, `victoria`, `thunderbay` and `durham` (18 jobs); those jobs are no longer shown. The four come
-    back only with a reader for their own job site: Victoria and Thunder Bay when iCIMS answers again; North Vancouver and Durham
-    do not allow reading (see "Not readable" below). The reader's code stays in the project, unused.
-  - The owner could help find the right page: Greater Sudbury (only a staff-only page found), EPSB teacher postings,
-    Penticton (the finder matched Dynacare's board).
-  - Not readable, do not retry without a change on their side: UKG (Chatham-Kent, Lacombe, Servus), City of
-    North Vancouver, Dalhousie, Durham, Niagara, Home Hardware (reasons under "Next sites"; all checked again 2026-12-22 with
-    the robots.txt reader that follows the standard: same answers). Dalhousie's professors and senior staff come from
-    University Affairs.
-  - Small: Cambridge and Peterborough have no descriptions (robots.txt forbids their job pages). Cochrane's browser
-    timed out once on 2026-12-21 (its jobs were kept); look only if it repeats.
+    back only with a reader for their own job site. The reader's code stays in the project, unused.
 - **Owner decisions this round (2026-12-21/22):** a real browser may be used where a list is only built in the browser
   (`pipeline/browser.py`); Covenant Health is read with a browser's name like AHS; the board may press Halifax's own
   "Job Opportunities" button once (`press_first` in sources.json; nothing is ever typed or submitted). No "Collect now"
