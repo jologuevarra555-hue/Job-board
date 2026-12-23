@@ -17,8 +17,9 @@ The board must feel legitimate: real, well-known employers only.
   if there is none we can read, the employer stays off the board.
 - No small local businesses (a neighbourhood store, an auto shop, a phone shop). An employer needs an official website with a
   careers page and must fit one of the owner's three categories.
-- GC Jobs (the federal government's own site) stays, and so do the few public-sector boards listed in `docs/HANDOFF.md`, until the
-  owner says otherwise. Do not add another job board without asking the owner.
+- GC Jobs (the federal government's own site) stays. So do University Affairs, Alberta Municipalities and the Municipal Information
+  Network, only for universities and towns picked by name (owner's decision, 2026-12-23). Do not add another job board without
+  asking the owner.
 - Only the owner changes this rule. Details: "Where jobs may come from" in `docs/HANDOFF.md`.
 
 ## How to save (automatic; several chats never cancel each other)
