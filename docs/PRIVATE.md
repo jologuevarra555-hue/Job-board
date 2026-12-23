@@ -4,6 +4,60 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
+## Start here (handoff for a new session, 2026-12-23, Version 228)
+The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
+
+**Where it stands** (data of 2026-12-23, 10:12 UTC)
+- The board shows 67,022 jobs from 1,559 employers. This list has 672 entries: 542 are on, with about 21,700 jobs, and 130 are off.
+- 94 employers were added between Version 221 and 228. The largest: St-Hubert, Enterprise/National/Alamo, Rocky Mountain Equipment, Calian, COBS Bread, Optima Living, WELL Health, U-Haul.
+- Nothing of this chat is waiting to be saved. The old `chat/1221-...` and `chat/1222-...` branches on GitHub are held for the owner's review: leave them.
+
+**First steps**
+1. A fresh checkout of `main`, then `CLAUDE.md`, `AGENTS.md`, `docs/HANDOFF.md` and this page, then `bash scripts/session-start.sh`.
+2. Tell the other chats what you take, and look at the waiting branches, so that nothing is done twice (non-profits: `docs/NONPROFITS.md`; public: `docs/PUBLIC.md`).
+3. Before adding a name, look for it in `sources.json` (name, official domain and hiring site: a brand may be read through its owner) and under "Not read" below.
+
+**Open work, in this order**
+1. **Circle K: 10 jobs are left out, and they turn every "Collect jobs" run red.** Their addresses contain a non-breaking space
+   (`.../R586414/Gérant-e-de-magasin<space>6000653-ACT`), so `pipeline/validate.py` says "posting_url is not a web address". Writing that space as `%C2%A0` when the
+   `phenom` reader takes the address should do it. Not tried yet.
+2. **Stripe is not refreshed:** its board lists 727 jobs worldwide, the limit is 500. Its entry needs `"max_jobs"` (see `pipeline/sources/job_board_api.py`). Its 30 saved jobs in Canada stay until then.
+3. **47 prepared employers still need a trial that works.** 38 use Workday, which has turned most of them away with HTTP 429 so far. Three or four per run, one per server, a few hours apart:
+   - wd3: `telushealth` (109 jobs in Canada), `foresters`, `fednav`, `nortonrose`, `swarovski`, `intelcom`, `agropur`, `irvingoil`, `diageo`, `agf`, `tricon`, `canopygrowth`, `guillevin`, `elementfleet`,
+     `heidelbergmaterials`, `gadventures`, `firstquantum`, `bacardi`, `corby`, `sandvik`, `valeo`, `richemont`, `claimspro`, `uniselect`
+   - wd1: `signet` (Peoples Jewellers and Mappins, 100+ shops), `micron`, `concentrix`, `pitneybowes`, `ags`, `ribbon` (it answered 422)
+   - wd5: `campbells`, `gevernova`, `workdayinc`. wd103: `lego` (4 jobs), `clydeco`, `slr`. wd108: `expedia`
+   - Other systems: `morguard`, `ashgrove`, `lpcorp`, `victoriassecret`, `mondelez` (its address gives 404), `globant` (robots.txt forbids its search), `asana` (cities without a country),
+     `performanceauto` and `firstcapital` (their Jobvite lists were empty). `thyssenkrupp` (wd12) needs a place filter of its own first.
+4. **A ninth list of names.** The eight lists hold 1,758 names; 776 have an entry, most of the others stand under "Not read" with the reason. Good places to start: the names there marked "not sampled yet" and
+   "to look up again" (HTTP 404), and the pages in `discover/dump_private16.txt` to `dump_private22.txt`.
+5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
+6. **On, but without jobs on the board:** `kellanova`, `softchoice`, `subway` (its one posting has no text).
+
+**How to add an employer**
+1. *Which hiring system?* Put the names in a new `discover/candidates_private9a.json` (copy the layout of 8a: name, kind, province, domain, start;
+   a name may stand on one list only), save, then start **Find job sites** on `main` with
+   `only` = `list:private9a`. About 90 names fit in one run (30 minutes at most):
+   ```bash
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private9a"
+   ```
+   Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
+2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on. Keep the file's layout
+   (`json.dumps(data, indent=2, ensure_ascii=False)` and a line end), and add new entries after the last one of this list, so that other chats' lines do not change. Save: a trial reads `main`.
+3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
+4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
+   A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
+5. *No reader fits:* put sample addresses in `discover/dump_private24.txt` and run `only` = `dump:dump_private24`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
+
+**Good to know**
+- After a save, begin again from a fresh checkout. `main` holds your save as one new commit, so an old checkout sees its own lines twice, and git can put `sources.json` entries in double without a conflict.
+- An employer whose jobs are on another domain needs `also_official` and `also_official_note`. Do not widen the list of known hiring systems in `pipeline/trust.py` for one employer.
+- The full tests (`python3 scripts/run_tests.py`) take about three minutes; do not edit `sources.json` while they run.
+- **Red runs that are normal:** "Auto merge chat branches" (older held branches) and, until item 1 is done, "Collect jobs". In the run of 09:01 UTC 76 employers were not read; 70 of them use Workday, which
+  answered 429. Their saved jobs stay on the board and the "Workday catch-up" run (every hour) goes on with them.
+- **Not decided by the owner:** whether "talent pool" and "future opportunities" ads should stay. They do now; this list has about 54 (Bruce Power 14, BGIS 12, BHP 6, Longview 5).
+
 ## Who does what (so nothing is done twice)
 - **Already on the board, do not add again:** BMO, Walmart Canada, RBC, TD, CIBC, Scotiabank, National Bank, Desjardins, ATB,
   Canadian Tire, Rogers, Bell, TELUS, Air Canada, WestJet, CN, Purolator, Deloitte, Manulife, Sun Life, Canada Life, Intact,
@@ -17,7 +71,8 @@ not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 - **Chat 4's lists** are `discover/candidates_private.json` (188 employers) and `discover/candidates_private2.json` (140 more; both are
   read together with `candidates.json` by `scripts/find_sites.py`). Staffing agencies and brands of a parent company that is already read
   are left out. Non-profits go to chat 3. The third list (368 more) is in four parts, `candidates_private3a.json` to `3d`, so that four
-  lookups can run at the same time (`only` = `list:private3a`, ...). The fourth (142 more) is in two parts, `private4a` and `private4b`; the fifth (147 more) in `private5a` and `private5b`.
+  lookups can run at the same time (`only` = `list:private3a`, ...). The fourth (142 more) is in two parts, `private4a` and `private4b`; the fifth (147 more) in `private5a` and `private5b`;
+  the sixth (311) in `6a` to `6c`, the seventh (112) in `7a` to `7c`, the eighth (350) in `8a` to `8d`.
 
 ## How chat 4 works
 The same rules as everywhere: only the employer's own official job site, Canadian jobs only, robots.txt is followed, and a robot
@@ -174,7 +229,7 @@ without a note waits for its trial.
 - **Enterprise Mobility:** `schema_jobs` with one job list per language (`more_sitemaps`); its closing dates are made anew at every visit and not used (`"automatic_deadline_days": "always"`). **Skyline** keeps 845 job pages, most of them old, and does not say which are open: left out.
 - **Jobs abroad:** `pipeline/abroad.py` now also knows "Fremont, CA" (towns that are only in California; "Montreal, CA" stays Canada) and "Bengaluru, IN-KA".
 - **"Calgary Office", "Montreal HQ", "Langley Township"** now count for the town (`pipeline/locations.py`); "London Office" and "Field Office" do not.
-- **Still open:** Michael Kors (its filter "Michael Kors Canada" holds 44 jobs; trial to come), Mondelez (its Phenom address gives HTTP 404), 
+- **Still open:** Mondelez (its Phenom address gives HTTP 404), 
   Triple O's (many job pages are only a form, without a description), Husky (job addresses change on every visit), Stellantis (its list of 368 jobs has none in Canada, 2026-12-23), IHG (101 pages for the whole world).
 - **Behind a robot check, left alone:** Milestones, IRIS. **No reader:** 9 Story (Salesforce), Moosehead (Alongside), Kaizen, Kabam, Klei. **Midland Transport and Kent Building Supplies** hire through J.D. Irving, which is on the board.
 - **Off after a trial:** Cabot Revelstoke and DNEG (empty now), Vale Base Metals (HTTP 403), Signature Aviation (no jobs in Canada), Northern Reflections (empty now), FIS (no filter for Canada, the whole world is listed), Viatris (no jobs in Canada now). Flight Centre and Michael Hill: after a few pages their sites answer without the job, also at a slow pace: left alone.
