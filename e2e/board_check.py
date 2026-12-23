@@ -4,12 +4,14 @@
 
 Builds the site from the saved jobs (scripts/build_site.py, with a test passkey), serves it on this machine, and uses it in
 Chromium at desktop and phone sizes: no passkey, the list, search, the employer filter, opening a posting with its text, a
-posting without text, the back link and an old list.html#/job/ link. Screenshots and a summary go to e2e-output/.
+posting without text, the back link and an old list.html#/job/ link. Then it makes sure the board stays smooth as it grows and
+on slow computers (e2e/growth.py). Screenshots and a summary go to e2e-output/.
 Exits 1 if any check fails."""
 import functools
 import http.server
 import importlib.util
 import os
+import shutil
 import sys
 import tempfile
 import threading
@@ -18,6 +20,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from e2e import growth  # noqa: E402
+
 OUT = ROOT / "e2e-output"
 results = []
 
@@ -41,6 +46,11 @@ def serve(folder: Path):
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder)))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/"
+
+
+def shows(page, count) -> bool:
+    """Whether the list comes to this many jobs. The count follows a moment after the first jobs of an answer."""
+    return growth.until(page, f"document.getElementById('count').textContent.split(' ')[0] === '{count}'", 10)
 
 
 def wait_for_jobs(page):
@@ -78,8 +88,7 @@ def main():
         pg.select_option("#region", "AB")
         check("quick location filter", pg.locator("#chips").is_visible() and pg.input_value("#region") == "AB")
         pg.locator("#chips button").first.click()
-        check("removing the province restores all jobs", not pg.input_value("#region")
-              and pg.inner_text("#count").split()[0] == str(len(shown)))
+        check("removing the province restores all jobs", not pg.input_value("#region") and shows(pg, len(shown)), pg.inner_text("#count"))
         theme = pg.evaluate("getComputedStyle(document.documentElement).colorScheme")
         pg.click("#theme")
         pg.reload()
@@ -105,7 +114,7 @@ def main():
         pg.click("#employers summary")
         employer.select_option("exclude")
         pg.click("#apply")
-        check("employer exclusion", pg.inner_text("#count").split()[0] == str(len(shown) - n))
+        check("employer exclusion", shows(pg, len(shown) - n), pg.inner_text("#count"))
         pg.click("#lens")
         pg.click("#clear")
         pg.click("#apply")
@@ -115,7 +124,7 @@ def main():
         pg.select_option("#place", "AB|Edmonton")
         pg.click("#apply")
         expected = sum("Edmonton" in j["regions"].get("AB", []) or j["unresolved"] for j in shown)
-        check("local results include unresolved multi-site jobs", pg.inner_text("#count").split()[0] == str(expected))
+        check("local results include unresolved multi-site jobs", shows(pg, expected), pg.inner_text("#count"))
         pg.click("#lens")
         pg.click("#clear")
         pg.click("#apply")
@@ -190,8 +199,17 @@ def main():
             ph.click(".back")
             ph.wait_for_selector(".row")
             check("returning to results keeps the reading position", abs(ph.evaluate("scrollY") - position) < 3)
+        ph.close()
+        pg.close()
+
+        growth.learns(browser, base, check)
+        growth.published_again(browser, base, check)
+        larger = site.parent / "larger"
+        shutil.copytree(site, larger, ignore=shutil.ignore_patterns("text", "search", "board", "*.json", "translate-*"))
+        growth.rehearse(browser, data, base, larger, serve, check)
         browser.close()
     httpd.shutdown()
+    shutil.rmtree(site.parent)
 
     failed = [r for r in results if not r[1]]
     lines = [f"### Job board check: {len(results) - len(failed)} of {len(results)} passed", ""]

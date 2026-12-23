@@ -7,12 +7,14 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     index.html              the job board
     list.html               the same page, so older links (list.html#/job/...) still open their job
     ui/                     the board's script and style
-    board.json              the jobs (public job postings; the site has no passkey since 2026-12-15) as columns, without
-                            their posting text, so the board can show the list quickly
+    board.json              the board and its first jobs (public job postings; the site has no passkey since 2026-12-15) as
+                            columns, without their posting text, so the list shows at once
+    board/001.json ...      the rest of the jobs, a few thousand to a file; newest.json is their order for "New posts"
     text/000.json ...       the posting text, {job key: text}, in many small files: the page fetches the one it needs when a
                             job is opened
     search/000.json ...     which jobs' posting text has which word: the page fetches the one it needs when someone searches
-                            (all three are made by pipeline/site_data.py)
+                            (all of these are made by pipeline/site_data.py, which picks the number of files and how they are
+                            packed from the size of the site, anew each time)
     health.json             collection health for the owner's private dashboard (pipeline/health.py): per-employer
                             status counted from the saved files, which are public in the repository anyway
 """
@@ -22,6 +24,7 @@ import os
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline import health  # noqa: E402
 from pipeline.board import Refusal, build_board  # noqa: E402
-from pipeline.site_data import publish  # noqa: E402
+from pipeline.site_data import advice, publish  # noqa: E402
 
 # The published pages use local assets. Only configured service access is added to connect-src. No
 # inline script, so even a hostile job posting that slipped through could not run code (tests/test_security.py).
@@ -38,7 +41,7 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
 UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js", "drive.js",
-            "privacy.html", "look.js", "glass.css", "sky.js", "labour.js", "critters.js",
+            "privacy.html", "look.js", "glass.css", "smooth.js", "sky.js", "labour.js", "critters.js",
             "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt",
             "translate.js", "translate-engine.js", "translate-engine.gz", "translate-model.gz", "translate-words.gz",
             "translate-vocab.gz", "translate.txt")
@@ -50,6 +53,7 @@ INBOX = "AKfycbwhO1lIgW1M5d0bPuX6edDaMtAXPdIrrc7FyzMJyZfNLuKiuWz5syCyu-jchLZy8UV
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
 LEFTOVER = re.compile(r'(?:href|src)\s*[=:]\s*"/|fetch\("/(?!api/)|url\("/')
+TIME_ALLOWED = 600              # seconds the Publish site workflow gives this script
 PAGES = {   # published name: source page
     "index.html": ROOT / "ui" / "board.html",
     "list.html": ROOT / "ui" / "board.html",
@@ -72,7 +76,7 @@ def design_version() -> str:
     """Invalidate the stylesheet and its dependencies together on design changes."""
     digest = hashlib.sha256()
     for name in UI_FILES:
-        if name.endswith((".css", ".svg", ".woff2")) or name in ("look.js", "sky.js", "labour.js", "critters.js"):
+        if name.endswith((".css", ".svg", ".woff2")) or name in ("look.js", "smooth.js", "sky.js", "labour.js", "critters.js"):
             digest.update((ROOT / "ui" / name).read_bytes())
     return digest.hexdigest()[:16]
 
@@ -108,7 +112,7 @@ def page(src: Path) -> str:
 
 def build(out: Path) -> dict:
     try:
-        data = build_board(ROOT)
+        data = build_board(ROOT, workers=None)
     except Refusal as e:
         raise SystemExit(f"build_site: {e}")
 
@@ -139,9 +143,10 @@ def build(out: Path) -> dict:
     labour = ROOT / "data" / "labour.json"      # Statistics Canada figures (pipeline/labour.py), when saved
     if labour.is_file():
         shutil.copyfile(labour, out / "labour.json")
-    publish(data, out)
+    data["fit"] = publish(data, out)
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
         report = health.report(ROOT, data=data)
+        report["recommendations"][:0] = advice(data["fit"])
         (out / "health.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"build_site: health.json skipped ({type(e).__name__}: {e})", file=sys.stderr)
@@ -152,9 +157,18 @@ def main(argv):
     if len(argv) not in (1, 2):           # an older workflow also passed a profile first; it is not read
         print(__doc__.split("\n\n")[1])
         return 2
+    began = time.monotonic()
     data = build(Path(argv[-1]))
+    took, fit = time.monotonic() - began, data["fit"]
     per = ", ".join(f"{s['name']} {s['count']}" for s in data["sources"])
     print(f"Built the site: {data['count']} open jobs, {data['with_text']} with posting text ({per}), {data['made']} Edmonton time.")
+    print(f"Set up for {fit['jobs']:,} jobs: the list in {fit['listFiles']} files, posting text in {fit['textFiles']}, "
+          f"search in {fit['searchFiles']}{', all packed' if fit['packed'] else ''} ({fit['splitWords']} large groups of words split up). "
+          f"{fit['size'] // 10**6} MB of the {fit['limit'] // 10**6} MB GitHub allows; room for about {int(fit['roomFor']):,} jobs. "
+          f"Took {took:.0f} seconds.")
+    for note in [n["why"] for n in advice(fit)] + ([f"Building the site took {took / 60:.0f} of the 10 minutes this workflow "
+                                                    "gets (publish-site.yml, timeout-minutes)."] if took > TIME_ALLOWED * .6 else []):
+        print(f"::warning title=The site is outgrowing its limits::{note}")
     return 0
 
 

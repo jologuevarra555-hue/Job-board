@@ -1,14 +1,21 @@
 // Job Finder: the job board. Every open job from every employer, with its full posting text. No profile, no matching.
 // Data: the published site reads board.json (named on <html data-board>); the Codespace version reads /api/board.
-// There are tens of thousands of jobs, so whatever needs their full text is worked out when the site is built
-// (pipeline/site_data.py), and nothing here goes through all of them more often than it has to.
+// It has to stay quick however many jobs there are, so whatever needs their full text or a sorting of them all is worked
+// out when the site is built (pipeline/site_data.py), and whatever goes through all of them here does so in slices of a few
+// thousandths of a second (soon, SLICE), between which the page draws and answers taps. More jobs, or a slower computer,
+// then make more slices, never a longer wait.
 "use strict";
 (function () {
   const PAGE = 60;
   const STORE = "jf-board";
   const $ = id => document.getElementById(id);
   const defaults = {include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: ""};
-  const state = {data: null, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
+  // The jobs come in parts (load, below). `at`: all of them by their number in the published list; `whole`: they are all here.
+  const state = {data: null, names: new Map(), byKey: new Map(), at: [], whole: false, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
+  const SLICE = 8;                             // thousandths of a second
+  const gaps = new MessageChannel(), next = [];
+  gaps.port1.onmessage = () => next.shift()();
+  function soon(f) { next.push(f); gaps.port2.postMessage(0); }     // after anything that is waiting, such as a tap
   // Stars need a Google sign-in. Signed out, this list stays empty and nothing is kept in the browser.
   const guest = new Set();
   let stars = guest, account = null, accountFailed = false;
@@ -139,7 +146,7 @@
   // The saved copy of a job that has left the board, shaped like a job on the board; null if there is none.
   const copies = {from: null, jobs: new Map()};
   function copyOf(key) {
-    if (!state.byKey || state.byKey.has(key)) return null;
+    if (!state.whole || state.byKey.has(key)) return null;         // until every job is here, it may still come
     if (copies.from !== stages) { copies.from = stages; copies.jobs.clear(); }
     if (copies.jobs.has(key)) return copies.jobs.get(key);
     const e = stages?.[key];
@@ -154,7 +161,7 @@
     copies.jobs.set(key, j);
     return j;
   }
-  const onHand = key => !!state.byKey && (state.byKey.has(key) || !!copyOf(key));
+  const onHand = key => state.byKey.has(key) || !!copyOf(key);
 
   // Every starred job gets a full copy of its posting in the visitor's account, next to its Tracker stage. It is brought up
   // to date while the job is on the board and removed only when the job is unstarred. Each job is written at most once per
@@ -207,17 +214,48 @@
   }
   const sureToDelete = title => confirm(`“${title}” is no longer on the board. Removing it deletes your saved copy for good. Remove it?`);
 
-  // The jobs a visitor asked for, in order. The jobs arrive sorted by closing date and title, so nothing is sorted here
-  // unless "New posts" is picked, and the last answer is kept: opening a job or starring one does not work it out again.
-  let answer = {};
+  // The jobs a visitor asked for, in order. The jobs arrive sorted (by closing date and title; newest.json has the order of
+  // "New posts"), so nothing is sorted here, and the last answer is kept: opening a job or starring one does not work it out
+  // again. The search goes through the jobs in slices: the first one now, which is nearly always enough for the
+  // first screen, and the rest in the gaps, after which the count is filled in.
+  let search = {};
   function filtered() {
-    const f = state.filters, asked = JSON.stringify([f, state.q, state.sort, todayNum(), hits.version]);
-    if (answer.asked === asked) return answer.list;
-    hits.waiting = false;
-    const fits = test(f), local = [], unsure = [];
-    for (const j of state.sort === "new" ? newest() : state.data.jobs) if (fits(j)) (localMatch(j, f) ? local : unsure).push(j);
-    answer = {asked, list: unsure.length ? local.concat(unsure) : local, unsure: unsure.length};
-    return answer.list;
+    const f = state.filters, asked = JSON.stringify([f, state.q, state.sort, todayNum(), hits.version, state.data.stamp]);
+    if (search.asked !== asked) {
+      hits.waiting = false;
+      search = {asked, f, fits: test(f), i: 0, local: [], unsure: [], done: false};
+      lookOn(search);
+    }
+    if (!search.done) goOn();
+    return search;
+  }
+  // Whether what is to be shown now is certain. Jobs whose place is unclear come after all of the others.
+  const settled = s => s.done || s.local.length >= state.shown;
+  const listOf = s => s.list ??= s.done && s.unsure.length ? s.local.concat(s.unsure) : s.local;
+  function lookOn(s) {
+    const from = state.sort === "new" ? newest() : state.data.jobs, until = performance.now() + SLICE;
+    if (!from) return;                         // the order is on its way
+    while (s.i < from.length && performance.now() < until) {
+      for (const end = Math.min(s.i + 100, from.length); s.i < end; s.i++) {
+        const j = from[s.i];
+        if (j && s.fits(j)) (localMatch(j, s.f) ? s.local : s.unsure).push(j);
+      }
+    }
+    s.done = allIn() && s.i >= from.length;
+    s.list = null;
+  }
+  function goOn() {
+    if (goOn.waits) return;
+    goOn.waits = true;
+    soon(() => {
+      goOn.waits = false;
+      const s = search;
+      if (!s.asked || s.done) return;          // nothing is asked of the list yet (Starred, Tracker), or it is all here
+      const before = s.i, was = settled(s);
+      lookOn(s);
+      if (s.done || settled(s) !== was) draw();
+      if (!s.done && s.i > before) goOn();     // otherwise the next part of the list is awaited (add)
+    });
   }
   // A quick yes or no for one job after another.
   function test(f) {
@@ -231,8 +269,25 @@
       (!pay || payOf(j.salary).some(([unit, lo, hi]) => unit === f.period && hi >= low && (!f.high || lo <= high))) &&
       words.every(({word, inText}) => wordsOf(j).includes(word) || inText(j));
   }
+  // The jobs by the day they were first seen, then title; null until that order is here (newest.json, fetched when asked for).
   function newest() {
     if (state.newest) return state.newest;
+    if (!allIn()) return null;
+    if (!state.data.newest || load.failed) return sortNewest();
+    if (!newest.coming) {
+      const board = state.data;
+      newest.coming = getJson(`newest.json?v=${board.newest}`).then(got => {
+        if (got.stamp !== board.stamp) throw NEWER;
+        const order = atob(got.order), jobs = new Array(order.length / 3);
+        for (let i = 0, k = 0; k < order.length; i++, k += 3) {
+          jobs[i] = state.at[order.charCodeAt(k) << 16 | order.charCodeAt(k + 1) << 8 | order.charCodeAt(k + 2)];
+        }
+        if (state.data === board) state.newest = jobs;
+      }).catch(() => { if (state.data === board) sortNewest(); }).finally(() => { newest.coming = null; goOn(); });
+    }
+    return null;
+  }
+  function sortNewest() {                      // the local server, or the file could not be fetched
     const days = new Map();
     for (const j of state.data.jobs) {
       const day = days.get(j.first_seen);
@@ -247,8 +302,10 @@
 
   // Searching the posting text. The published site has a file for each group of words (search/NNN.json, pipeline/site_data.py)
   // that says which jobs' text has them; the ones for the words being typed are fetched then. A word finds the words that
-  // start with it ("nurs": nurse, nursing); one or two letters find just that word ("hr", "rn"). Until a file is here,
-  // search covers the rest of each job, and the count says so. (The local server's jobs carry their text: wordsOf has it.)
+  // start with it ("nurs": nurse, nursing); one or two letters find just that word ("hr", "rn"). A group is the words that
+  // share their first three letters, or more where so many words do ("pro") that the group was split up (search.deep).
+  // Until a file is here, search covers the rest of each job, and the count says so. (The local server's jobs carry their
+  // text: wordsOf has it.)
   const hits = {files: new Map(), words: new Map(), version: 0, waiting: false};
   function wordInText(word) {
     const found = state.data.search ? (word.match(/[0-9a-zà-öø-ÿœ]+/g) || []).map(jobsWith) : [];
@@ -256,12 +313,20 @@
   }
   function jobsWith(word) {
     if (hits.words.has(word)) return hits.words.get(word);
-    const {parts, version} = state.data.search, n = partOf(word.slice(0, 3), parts), file = hits.files.get(n);
+    const board = state.data, {parts, version, deep = []} = board.search;
+    let letters = 3;
+    while (letters < word.length && deep.includes(word.slice(0, letters))) letters++;
+    const n = partOf(word.slice(0, letters), parts), file = hits.files.get(n);
     if (!file) {
       hits.waiting = true;
       if (file === undefined) {
         hits.files.set(n, null);                 // on its way
-        getJson(`search/${fileName(n)}?v=${version}`).catch(() => ({words: [], jobs: []})).then(got => {
+        getJson(`search/${fileName(n)}?v=${version}`).catch(() => ({stamp: board.stamp, words: [], jobs: []})).then(got => {
+          if (state.data !== board) return;
+          if (got.stamp !== board.stamp) {       // its numbers are for a newer list than this one
+            if (renew()) return;
+            got = {words: [], jobs: []};
+          }
           hits.files.set(n, got);
           hits.version++;
           if (state.q) draw();
@@ -269,7 +334,7 @@
       }
       return null;
     }
-    const jobs = new Uint8Array(state.size);
+    const jobs = new Uint8Array(state.data.count);
     file.words.forEach((w, i) => {
       if (w !== word && (word.length < 3 || !w.startsWith(word))) return;
       const steps = atob(file.jobs[i]);          // the steps from one job's number to the next, 7 bits to a byte
@@ -293,7 +358,11 @@
     return ((c ^ -1) >>> 0) % parts;
   }
   const fileName = n => n.toString(16).padStart(3, "0") + ".json";
-  const getJson = (url, options) => fetch(url, options).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  // One of the published data files. They are packed once the site is large, to save room (board.json says so).
+  const getJson = (url, options, packed = state.data.packed) => fetch(url, options).then(r => {
+    if (!r.ok) throw new Error(r.status);
+    return packed ? new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() : r.json();
+  });
 
   function fillSelect(sel, first, items, value) {
     sel.replaceChildren(el("option", {value: ""}, first), ...items.map(([v, t]) => el("option", {value: v}, t)));
@@ -335,10 +404,13 @@
   }
 
   // Every town with a job, by name: only Job Lens needs them.
-  const cities = () => state.cities ??= [...new Set(state.data.jobs.flatMap(j => j._cities))].sort((a, b) =>
+  const cities = () => state.cities ??= [...new Set(state.data.towns || state.data.jobs.flatMap(j => j._cities))].sort((a, b) =>
     byName.compare(a.slice(3), b.slice(3)) || (a < b ? -1 : 1));
   const byName = new Intl.Collator("en-CA");
-  let citiesOf = null;                         // the province whose towns the menu lists now
+  // The menu of towns. Thousands of choices would be laid out again each time Job Lens opens or closes, so a long list
+  // goes into the menu only when someone turns to it (pointer or keyboard); until then it holds the town that is chosen.
+  const FEW_TOWNS = 700;
+  let towns = {of: null, fill: null};          // the province whose towns the menu lists; and how to list them, if that waits
   function cityOptions(code, value) {
     const choices = cities().filter(id => !code || id.startsWith(code + "|"));
     // Earlier versions stored just a name. Migrate it only when unambiguous.
@@ -346,11 +418,17 @@
       const matching = choices.filter(id => id.slice(3) === value);
       value = matching.length === 1 ? matching[0] : "";
     }
-    if (citiesOf === code) $("place").value = choices.includes(value) ? value : "";
-    else fillSelect($("place"), "All cities and towns", choices.map(id =>
-      [id, id.slice(3) + (code ? "" : ", " + id.slice(0, 2))]), value);
-    citiesOf = code;
+    if (!choices.includes(value)) value = "";
+    const list = (ids, picked) => fillSelect($("place"), "All cities and towns", ids.map(id =>
+      [id, id.slice(3) + (code ? "" : ", " + id.slice(0, 2))]), picked);
+    if (towns.of === code && !towns.fill) $("place").value = value;
+    else if (choices.length <= FEW_TOWNS) { towns = {of: code, fill: null}; list(choices, value); }
+    else {
+      towns = {of: code, fill: () => { towns.fill = null; list(choices, $("place").value); }};
+      list(value ? [value] : [], value);
+    }
   }
+  for (const turned of ["pointerdown", "focus", "keydown"]) $("place").addEventListener(turned, () => towns.fill?.());
 
   const fields = ["province", "place", "edu", "period", "low", "high"];
   function draft() {
@@ -390,10 +468,17 @@
       "· " + f.include.length + " included, " + f.exclude.length + " excluded" : "· All";
     const invalid = f.high && Number(f.high) < Number(f.low);
     $("high").setCustomValidity(invalid ? "Maximum must be at least the minimum." : "");
-    const fits = test(f);
-    let n = 0;
-    for (const j of state.data.jobs) if (fits(j)) n++;
-    $("apply").textContent = "Show " + n + (n === 1 ? " job" : " jobs");
+    const fits = test(f), jobs = state.data.jobs, turn = preview.turn = (preview.turn || 0) + 1;
+    let i = 0, n = 0;
+    clearTimeout(preview.slow);
+    preview.slow = setTimeout(() => { $("apply").textContent = "Show jobs"; }, 150);     // the old number must not stand for the new
+    (function count() {
+      const until = performance.now() + SLICE;
+      while (i < jobs.length && performance.now() < until) for (const end = Math.min(i + 100, jobs.length); i < end; i++) if (fits(jobs[i])) n++;
+      if (i < jobs.length) return soon(() => { if (turn === preview.turn) count(); });
+      clearTimeout(preview.slow);
+      $("apply").textContent = !state.whole ? "Show jobs" : "Show " + n + (n === 1 ? " job" : " jobs");
+    })();
   }
 
   function populate(f) {
@@ -612,7 +697,11 @@
       return card.li;
     });
     cards = now;
-    const rows = $("rows"), shown = rows.children;
+    const rows = $("rows"), long = list.length > 2 * PAGE;
+    // on a long list the browser skips the cards that are off the screen (glass.css): it needs to know about how high one is
+    if (long && !rows.classList.contains("long") && rows.children.length > 10) rows.style.setProperty("--card", Math.round(rows.offsetHeight / rows.children.length - 12) + "px");
+    rows.classList.toggle("long", long);
+    const shown = rows.children;
     let same = 0;
     while (same < shown.length && shown[same] === list[same]) same++;
     if (same === shown.length) rows.append(...list.slice(same)); else rows.replaceChildren(...list);
@@ -655,10 +744,21 @@
   const desktop = matchMedia("(min-width: 860px)");
   desktop.addEventListener("change", () => draw());
 
+  // Not everything a page shows may be here yet: while the jobs come in, or while a search goes through them. The page then
+  // stays as it is, and is drawn as soon as that has changed. `late`: such a page waits (and what draw was called with).
+  let late = null;
   function draw(navigating = false) {
     if (!state.data) return;
+    if (late !== null) navigating = navigating || late;
+    late = null;
     updateLibrary();
+    const key = current();
+    if (!state.whole && (tracking() || starred() || key && !state.byKey.has(key))) {
+      late = navigating;
+      return comingIn();
+    }
     if (tracking()) {
+      announce();
       document.title = "Tracker · Job Finder";
       return drawTracker();
     }
@@ -670,7 +770,7 @@
     showFilters(f);
     $("lensLabel").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
     document.querySelector(".sort").hidden = starred();
-    let list, closed = 0;
+    let list, closed = 0, counted = true;
     if (starred()) {
       const mine = [...new Set([...stars, ...held.keys()])].filter(shownOn).map(key => state.byKey.get(key) || copyOf(key)).filter(Boolean);
       const open = mine.filter(j => !over(j)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999") || a._n - b._n);
@@ -678,18 +778,23 @@
       calendar(open, mine.length);
       list = selected ? open.filter(j => (j.closing_date || "unknown") === selected) : [...open, ...past];
       closed = selected ? 0 : past.length;
-    } else list = filtered();
-    $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (closed ? ` · ${closed} closed` : "") + (!starred() && state.q ? ` matching “${state.q}”` : "")
-      + (!starred() && state.q && hits.waiting ? " · checking posting text…" : "");
-    if (!starred() && (f.province || f.place)) {
-      const uncertain = answer.unsure;
-      if (uncertain) $("count").textContent += " · " + (list.length - uncertain) + " local, " + uncertain + " unconfirmed";
+    } else {
+      const found = filtered();
+      if (!settled(found)) { late = navigating; return; }
+      list = listOf(found);
+      counted = found.done;                    // otherwise the count follows when the search is through
     }
-    const key = current();
+    announce();
+    if (counted) {
+      const unsure = !starred() && (f.province || f.place) ? search.unsure.length : 0;
+      $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (closed ? ` · ${closed} closed` : "") + (!starred() && state.q ? ` matching “${state.q}”` : "")
+        + (!starred() && state.q && hits.waiting ? " · checking posting text…" : "")
+        + (unsure ? ` · ${list.length - unsure} local, ${unsure} unconfirmed` : "");
+    } else if (!$("count").textContent) $("count").textContent = "Counting jobs…";
     const linked = key && (state.byKey.get(key) || copyOf(key));
     // Opening a deep link must work even when saved filters exclude that job.
     // A starred link waits for the stars to load, and a saved copy opens wherever it is linked from.
-    if (linked && !linked.saved && !navigating && !list.includes(linked) && !(starred() && stars !== guest && !starsSettled)) {
+    if (linked && !linked.saved && !navigating && !(starred() ? list.includes(linked) || stars !== guest && !starsSettled : search.fits(linked))) {
       history.replaceState(null, "", starred() ? "#/starred" : "#/");
     }
     const visible = list.slice(0, starred() ? list.length : state.shown);
@@ -700,7 +805,7 @@
       "Tap the star beside a job to save it here.") : "No jobs match. Clear your search or adjust Job Lens.";
     if (!list.length) $("rows").append(el("li", {class: "none muted"}, empty));
     $("more").hidden = starred() || list.length <= state.shown;
-    $("more").textContent = `Show more (${list.length - state.shown} left)`;
+    $("more").textContent = counted ? `Show more (${list.length - state.shown} left)` : "Show more";
     document.body.classList.toggle("reading", !!current() && !!linked);
     if (!job || $("pane").dataset.key !== job.key || navigating) {
       $("pane").dataset.key = job ? job.key : "";
@@ -715,6 +820,23 @@
       if (!desktop.matches) window.scrollTo(0, 0);
       $("pane").focus({preventScroll: true});
     }
+  }
+
+  // The numbers under the headline, with the first page that is drawn: the loading scene (critters.js) lifts when it sees them.
+  function announce() {
+    const said = load.failed ? "Some jobs couldn’t be loaded. Reload to try again."
+      : `${state.data.open} open jobs from ${state.data.sources.length} employers`;
+    if ($("made").textContent !== said) $("made").textContent = said;
+  }
+  // A page that needs all of the jobs, asked for before they are here (a slow connection).
+  function comingIn() {
+    if (load.failed) announce();
+    const text = load.failed ? $("made").textContent : "Loading jobs…";
+    $("count").textContent = tracking() ? "" : text;
+    $("rows").replaceChildren();
+    cards.clear();
+    $("more").hidden = true;
+    $("trackerStatus").textContent = tracking() ? text : "";
   }
 
   // Application tracker. Starred jobs still on the board use their live details; jobs that have left the board
@@ -1419,36 +1541,113 @@
     }
   }
 
-  async function load() {
-    let data;
+  // Loads the board: board.json has everything about it and its first jobs, which are shown at once; the rest follows in parts
+  // (board/NNN.json), a few at a time, and joins the list in order.
+  const published = document.documentElement.dataset.board;
+  async function load(again = false) {
+    let board;
     try {
-      const published = document.documentElement.dataset.board;
       // "no-cache": always checked with the server, but an unchanged board is not downloaded again
-      const r = await (published && window.jobsDownload || fetch(published || "/api/board", {cache: "no-cache"}));
+      const r = await (published && !again && window.jobsDownload || fetch(published || "/api/board", {cache: "no-cache"}));
       if (!r.ok && published) throw new Error("The jobs aren’t published yet. Run the Publish site workflow on GitHub.");
-      data = unpack(await r.json()); if (!r.ok) throw new Error(data.error || "Couldn’t load jobs.");
+      board = await r.json(); if (!r.ok) throw new Error(board.error || "Couldn’t load jobs.");
     } catch (e) { $("made").textContent = e.message || "Couldn’t load jobs."; return; }
+    const {columns, jobs, parts = [], ...about} = board;
+    show(empty(about));
+    setUp();
+    await add(state, jobs || columns);
+    route();
+    try {
+      await rest(state, parts, () => { if (late !== null) draw(); else goOn(); });
+      complete(state);
+    } catch (e) {
+      if (e === NEWER && !again) return load(true);
+      load.failed = true;
+    }
+    if ($("filters").open) preview();
+    if (!search.done) goOn();
+    connect();
+    draw();
+    warmUp();
+  }
+  const NEWER = new Error("published again since");      // a file is for another list than the one it was asked for
+  const allIn = () => state.whole || load.failed;
+  const empty = about => ({data: {...about, jobs: [], open: about.count}, names: new Map(about.sources.map(s => [s.id, s.name])),
+    byKey: new Map(), at: [], whole: false, newest: null, cities: null});
+  function show(board) {
+    Object.assign(state, board);
+    Object.assign(hits, {files: new Map(), words: new Map(), version: 0, waiting: false});
+    search = {};
+  }
+  async function rest(board, parts, added = () => {}) {
+    const files = [], {stamp, packed} = board.data;
+    const get = n => getJson(`board/${fileName(n + 1)}?v=${parts[n]}`, {}, packed);
+    const ask = n => files[n] ??= get(n).catch(() => get(n));                      // a dropped connection gets a second try
+    for (let n = 0; n < parts.length; n++) {
+      for (let k = n; k < Math.min(n + 4, parts.length); k++) ask(k).catch(() => { /* told when its turn comes */ });
+      const part = await ask(n);
+      files[n] = true;                           // no longer needed
+      if (part.stamp !== stamp) throw NEWER;
+      await add(board, part.columns);
+      added();
+    }
+  }
+  // Takes jobs in, a slice at a time: columns as published, or a list of jobs as the local server sends them.
+  function add(board, from) {
+    const jobs = Array.isArray(from) ? from : null, n = jobs ? jobs.length : from.title.length, make = jobs ? i => jobs[i] : unpack(from, board.data);
     // A static deployment may outlive a browser check. Keep ordinary board entries untouched.
-    const browserNow = Date.now();
-    const browserDay = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Vancouver", year: "numeric", month: "2-digit", day: "2-digit"
-    }).format(browserNow);
-    state.size = data.jobs.length;               // before any is left out: search/ numbers them as they were published
-    data.jobs = data.jobs.filter(j => {
+    const now = Date.now(), day = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Vancouver", year: "numeric", month: "2-digit", day: "2-digit"}).format(now);
+    const fresh = j => {
       if (!j.browser_checked) return true;
-      const age = browserNow - Date.parse(j.browser_checked);
-      return age >= 0 && age < 86400000 && j.closing_date > browserDay;
-    });
-    data.count = data.jobs.length;
-    const counts = new Map();
-    for (const j of data.jobs) counts.set(j.source, (counts.get(j.source) || 0) + 1);
-    for (const source of data.sources) source.count = counts.get(source.id) || 0;
-    state.data = data;
-    state.names = new Map(data.sources.map(s => [s.id, s.name]));
-    data.jobs.forEach(place);
-    state.byKey = new Map(data.jobs.map(j => [j.key, j]));
+      const age = now - Date.parse(j.browser_checked);
+      return age >= 0 && age < 86400000 && j.closing_date > day;
+    };
+    let i = 0;
+    return new Promise(resolve => (function slice() {
+      const until = performance.now() + SLICE;
+      while (i < n && performance.now() < until) {
+        for (const end = Math.min(i + 50, n); i < end; i++) {
+          const j = make(i), kept = fresh(j);
+          j._n = board.at.length;
+          board.at.push(kept ? j : null);
+          if (!kept) continue;
+          place(j);
+          board.data.jobs.push(j);
+          board.byKey.set(j.key, j);
+        }
+      }
+      if (i < n) soon(slice); else resolve();
+    })());
+  }
+  function complete(board) {
+    const {jobs, sources} = board.data, counts = new Map();
+    for (const j of jobs) counts.set(j.source, (counts.get(j.source) || 0) + 1);
+    for (const source of sources) source.count = counts.get(source.id) || 0;
+    board.data.open = jobs.length;
+    board.whole = true;
+  }
+  // The site is published again several times a day. When a file turns out to be for a newer list than the one on this page, the
+  // new list is fetched, unseen, and takes the old one's place. False when that was just tried.
+  function renew() {
+    if (renew.on) return true;
+    if (performance.now() - (renew.at ?? -1e9) < 60000) return false;
+    renew.at = performance.now();
+    renew.on = true;
+    (async () => {
+      const {columns, parts = [], ...about} = await getJson(published, {cache: "no-cache"}, false), board = empty(about);
+      await add(board, columns);
+      await rest(board, parts);
+      complete(board);
+      show(board);
+      employers = towns.of = null;
+      $("companies").replaceChildren();
+    })().catch(() => { hits.files.clear(); }).finally(() => { renew.on = false; hits.version++; draw(); });
+    return true;
+  }
+  function setUp() {
+    const data = state.data;
     const when = data.made.replace(/^(\d{4})-(\d\d)-(\d\d) /, (_, y, m, d) => fmt(`${y}-${m}-${d}`) + ", ");
-    $("made").textContent = `${data.count} open jobs from ${data.sources.length} employers`;
     $("updated").textContent = "Updated " + when + " MT";
     $("updated").title = "Edmonton time";
     const f = state.filters;
@@ -1459,42 +1658,40 @@
     f.province = $("province").value;
     fillSelect($("region"), "All locations", Object.entries(data.provinces), f.province);
     $("region").disabled = false;
-    if (f.place) {
+    if (f.place && data.towns) {
       cityOptions(f.province, f.place);
       f.place = $("place").value;
     }
     fillSelect($("edu"), "Any education", data.education.map(k => [k, k]), f.edu);
     $("sort").value = state.sort;
     $("lens").disabled = false;
-    const config = document.documentElement.dataset;
-    if (config.project) {
-      $("account").hidden = false;
-      $("syncStatus").textContent = "Connecting…";
-      import("./account.js").then(module => module.connect(config, (keys, settled) => {
-        stars = keys ? new Set(keys) : guest;
-        starsSettled = !!keys && !!settled;
-        if (!keys) { copied.clear(); copyNote = ""; }
-        keepCopies();
-        draw();
-      }, (entries, status) => {
-        stages = entries;
-        stageStatus = status;
-        keepCopies();
-        redraw();
-      }, showPlace)).then(client => { account = client; keepCopies(); draw(); }).catch(() => {
-        accountFailed = true;
-        draw();
-        $("syncStatus").textContent = "Sign-in unavailable right now, so jobs can't be starred. Reload to try again.";
-      });
-    }
-    route();
-    warmUp();
   }
-
-  // The published board.json holds the jobs as columns, each repeated value once (pipeline/site_data.py pack).
-  function unpack(data) {
-    if (!data.columns) return data;              // the local server sends them as they are
-    const {columns: c, ...board} = data, n = c.title.length;
+  function connect() {
+    const config = document.documentElement.dataset;
+    if (!config.project) return;
+    $("account").hidden = false;
+    $("syncStatus").textContent = "Connecting…";
+    import("./account.js").then(module => module.connect(config, (keys, settled) => {
+      stars = keys ? new Set(keys) : guest;
+      starsSettled = !!keys && !!settled;
+      if (!keys) { copied.clear(); copyNote = ""; }
+      keepCopies();
+      draw();
+    }, (entries, status) => {
+      stages = entries;
+      stageStatus = status;
+      keepCopies();
+      redraw();
+    }, showPlace)).then(client => { account = client; keepCopies(); draw(); }).catch(() => {
+      accountFailed = true;
+      draw();
+      $("syncStatus").textContent = "Sign-in unavailable right now, so jobs can't be starred. Reload to try again.";
+    });
+  }
+  // The published files hold the jobs as columns, each repeated value once (pipeline/site_data.py pack). Returns a function that
+  // makes the job at a place in them.
+  function unpack(c, board) {
+    const n = c.title.length;
     const marked = places => { const all = new Uint8Array(n); for (const i of places) all[i] = 1; return all; };
     const unresolved = marked(c.unresolved), filled = marked(c.filled), textless = marked(c.textless);
     const [[folders, folder], names] = c.key, coded = field => i => c[field][0][c[field][1][i]];
@@ -1505,17 +1702,17 @@
       if (!kinds.has(bits)) kinds.set(bits, board.types.filter((_, k) => bits >> k & 1));
       return kinds.get(bits);
     };
-    const jobs = new Array(n);
-    for (let i = 0; i < n; i++) {
-      const key = folders[folder[i]] + names[i];
-      jobs[i] = {_n: i, key, title: c.title[i], company: company(i), source: board.sources[c.source[i]].id, location: location(i),
+    // an application link: 0 when it is the job's own, or [how much of the start they share, the rest]
+    const applyTo = (link, url) => link === undefined ? "" : link === 0 ? url : url.slice(0, link[0]) + link[1];
+    return i => {
+      const key = folders[folder[i]] + names[i], url = c.url[i] ?? key;
+      return {_n: 0, key, title: c.title[i], company: company(i), source: board.sources[c.source[i]].id, location: location(i),
         regions: regions(i), unresolved: !!unresolved[i], employment: employment(i), salary: salary(i), department: department(i),
-        closing_date: closing_date(i), closing_text: closing_text(i), first_seen: first_seen(i), url: c.url[i] ?? key,
-        apply_url: c.apply_url[i] || "", email: c.email[i] || "", types: typesOf(c.types[i]), edu: board.education[c.edu[i]],
+        closing_date: closing_date(i), closing_text: closing_text(i), first_seen: first_seen(i), url,
+        apply_url: applyTo(c.apply_url[i], url), email: c.email[i] || "", types: typesOf(c.types[i]), edu: board.education[c.edu[i]],
         filled: !!filled[i], textApart: !textless[i], description: "", lang: c.lang[i], check: c.check[i],
         browser_checked: c.browser_checked[i]};
-    }
-    return {...board, jobs};
+    };
   }
 
   // Gets search ready in the gaps while the page is idle, so the first letter typed is as quick as the next.
