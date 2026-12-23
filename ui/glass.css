@@ -4,7 +4,8 @@
    1. One live blur only, behind the header, where the page slides under it. A blur is worked out again for every
       picture in which anything behind it moved. Every other surface is denser glass over a sky that is soft already.
    2. What moves for ever moves by transform or opacity alone: the graphics chip does that without repainting.
-   3. .lite (a computer too slow even so, see "pace" in ui/sky.js) stops the sky and swaps the header's blur for denser glass. */
+   3. A device too slow even so finds out by itself which effects it is better off without (ui/smooth.js): .save-glass swaps
+      the header's blur for denser glass, .save-sky stops the sky. */
 
 :root {
   --glass: light-dark(rgb(255 255 255 / .7), rgb(14 34 38 / .7));
@@ -79,7 +80,7 @@ body::before {
 .sky .sky-shoot { height: 1.6px; border-radius: 1px; transform-origin: 0 50%; opacity: 0;
   background: linear-gradient(90deg, transparent, rgb(255 252 235 / .95)); }
 /* a still sky is the same sky, stopped: each piece stays where it was on its way */
-.lite .sky *, .lite .pulse-dot::after { animation-play-state: paused; will-change: auto; }
+.save-sky .sky *, .save-sky .pulse-dot::after { animation-play-state: paused; will-change: auto; }
 @media (prefers-reduced-motion: reduce) { .sky * { animation-play-state: paused !important; transition: none !important; will-change: auto; } }
 
 /* Glass recipe */
@@ -91,7 +92,7 @@ body::before {
 /* the one live blur: the page slides under the header */
 .top { background: light-dark(rgb(255 255 255 / .66), rgb(12 32 38 / .66));
   -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
-.lite .top { background: light-dark(rgb(235 246 243 / .97), rgb(14 36 44 / .97)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.save-glass .top { background: light-dark(rgb(235 246 243 / .97), rgb(14 36 44 / .97)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Surfaces that come in dozens (job cards, tracker cards, stage tabs) are denser glass with a soft sheen */
 .row, .tk-card, .tk-tabs button, .none {
   background: linear-gradient(170deg, light-dark(rgb(255 255 255 / .84), rgb(30 62 64 / .74)),
@@ -165,6 +166,11 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 .sort [data-icon=down] { right: 14px; }
 .sort select { color: light-dark(#1f3a37, #dbe9e5); }
 .rows { gap: 12px; }
+/* A long list ("Show more", a few times): cards far off the screen are not drawn until they come near. Only where a card's shadow
+   and a star's sparks may still show past its edge (not in every browser). */
+@supports (content-visibility: auto) and (overflow-clip-margin: 1px) {
+  .rows.long li { content-visibility: auto; contain-intrinsic-size: auto var(--card, 190px); overflow-clip-margin: 40px; }
+}
 .row { transition: border-color .24s, box-shadow .24s, translate .3s cubic-bezier(.2, .8, .2, 1), scale .3s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) {
   .row:hover { border-color: color-mix(in oklch, var(--accent) 30%, var(--glass-rim)); translate: 0 -2px;

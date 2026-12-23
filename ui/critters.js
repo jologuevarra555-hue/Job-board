@@ -519,7 +519,7 @@
       // both curled up asleep and still: hand the breathing to CSS and let the page rest
       if (this.list.every(c => c.settled())) { for (const c of this.list) c.el.classList.add("dozing"); return; }
       // both only standing about: 20 pictures a second are plenty (whatever makes them move calls start, and they are off)
-      if (this.list.every(c => c.calm())) this.pause = setTimeout(() => { if (this.pause) this.start(); }, 34);
+      if (this.list.every(c => c.calm())) this.pause = setTimeout(() => { if (this.pause) this.start(); }, root.classList.contains("save-helpers") ? 110 : 34);
       else this.raf = requestAnimationFrame(t => this.tick(t));
     },
   };
@@ -839,8 +839,9 @@
     }, true);
   }
   const ready = el => helpersOn() && !booting && !still.matches && visible(el);
-  // On a slow computer (".lite", ui/sky.js) nothing waits for them: the change comes first and they come after it (react).
-  const slow = () => root.classList.contains("lite");
+  // On a device that needs it to stay smooth ("save-helpers", smooth.js) nothing waits for them: the change comes first and
+  // they come after it (react).
+  const slow = () => root.classList.contains("save-helpers");
 
   // A star (the board's "jobstar"): the beaver presses it, the star turns on (or off) under its paw, and a job starred
   // is hauled up to Starred. The list may be redrawn meanwhile, so the star is found again by its job key.

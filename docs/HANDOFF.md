@@ -268,17 +268,35 @@ blurs were redone up to 60 times a second. Measured on the same machine (no grap
 | a tapped job opens in | 0.8 to 1.3 s | about 0.3 s |
 
 Keep it that way:
-- **Work that needs the posting text belongs in `pipeline/site_data.py`**, done once when the site is built (Job Lens's job
-  types and education, the search's word lists), never in the visitor's browser. The page only ever fetches the text of
-  the jobs being opened or starred.
-- **Nothing in `ui/board.js` may go over all jobs more than once for one action**, or sort them all again when the order has
-  not changed. Cards already on screen are kept and reused when the list is redrawn.
+- **Work that needs the posting text, or all of the jobs sorted, belongs in `pipeline/site_data.py`**, done once when the site
+  is built, never in the visitor's browser. The page only ever fetches the text of the jobs being opened or starred.
+- **What goes through all jobs in `ui/board.js` does so in slices of 8 thousandths of a second** (`SLICE`, `soon`): the search
+  (`lookOn`), the count in Job Lens (`preview`), taking the list in (`add`). Never write a plain loop over all jobs, and never
+  sort them. Cards already on screen are kept and reused when the list is redrawn.
 - **One live blur (`backdrop-filter`) only, behind the header.** Every other surface is denser glass (top of `ui/glass.css`).
 - **What moves for ever moves by `transform` or `opacity` only.** The sky (`ui/sky.js`) is drawn once and moved by the
   graphics chip; only the aurora is redrawn, small, 10 times a second.
-- A computer too slow even so gets a still sky, plain glass and no waiting for the helpers (`.lite`, "pace" in `ui/sky.js`).
 - The search finds words in posting text from their beginning ("engin" finds "engineer"; "ware" does not find "software");
   titles, employers and places still match anywhere.
+
+### It adjusts by itself as the site grows (2026-12-23; the owner asked for this)
+| When | What adjusts | Where |
+|---|---|---|
+| every time the site is published | how many files the list, the posting text and the search are spread over, so that none gets larger; word groups that have grown large ("pro...") are split up; all files are packed once the site nears GitHub Pages' 1 GB | `pipeline/site_data.py`, limits at the top |
+| every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the workflow stops at 10) | `pipeline/workers.py` |
+| while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; long lists skip the cards that are off the screen | `ui/board.js` |
+| on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. Nothing is sent anywhere | `ui/smooth.js` |
+| when the site is published while a page is open | the page notices at the next file it needs and changes to the new list | `renew` in `ui/board.js`, `stamp` in `site_data.py` |
+| after every change to the app | the browser check rehearses four times today's jobs on a slowed-down browser and turns red if anything freezes longer than it does today | `e2e/growth.py`, run by `e2e/board_check.py` |
+
+- Every published data file that counts on the order of the list carries the list's `stamp`. A new one must too.
+- A new costly effect: give it a class `save-<name>` that switches it off and add it to `SAVERS` in `ui/smooth.js`.
+- Measured with 4 times the jobs (258,464) on a browser slowed down 4 times, longest freeze: loading 2,106 ms before, 120 after;
+  "New posts" 970, 75; opening Job Lens 357, 157; typing a search 365, 97.
+- **What it cannot do by itself:** GitHub Pages holds 1 GB, room for about 500,000 jobs packed; the whole list is still downloaded (42 bytes
+  a job: 2.7 MB now, about 11 MB at 250,000), which a phone on a slow connection would notice. The first jobs show before that. When
+  room runs short, "The site is running out of room" appears at the top of the dashboard's Collection health (`advice` in
+  `site_data.py`), and the Publish site run shows a warning when building takes more than 6 of its 10 minutes.
 
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository

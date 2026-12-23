@@ -26,7 +26,7 @@
   css.href = base + "glass.css" + v;
   css.onload = css.onerror = show;
   head.append(css);
-  const files = ["sky", "labour", "critters"].map(f => base + f + ".js" + v);
+  const files = ["smooth", "sky", "labour", "critters"].map(f => base + f + ".js" + v);
   for (const src of files) {                   // start downloading now...
     const pre = document.createElement("link");
     pre.rel = "preload"; pre.as = "script"; pre.href = src;

@@ -123,9 +123,11 @@ that page needs one, Firecrawl only if Scrapling fails), and their **Apply** lin
 Alberta Health Services is paused (`"enabled": false`): its site answers Job Finder's collector with "403 Forbidden"
 because the collector says honestly that it is a program, not a browser. Its reader is ready if that changes.
 
-The site has no passkey (since 2026-12-15): the jobs are public postings, published as `board.json`, with their
-posting text in `text/` (the page fetches the small file with a job's text when that job is opened) and word lists for the
-search in `search/` (`pipeline/site_data.py`; why: "Keeping the site fast" in `docs/HANDOFF.md`).
+The site has no passkey (since 2026-12-15): the jobs are public postings, published as `board.json` (the first
+2,000) and `board/` (the rest), with their posting text in `text/` (the page fetches the small file with a job's text when that
+job is opened), word lists for the search in `search/` and the order of "New posts" in `newest.json` (`pipeline/site_data.py`).
+How many files there are, and whether they are packed, is chosen from the number of jobs every time the site is published; the
+page itself adjusts to each visitor's device (`ui/smooth.js`). Why and how: "Keeping the site fast" in `docs/HANDOFF.md`.
 `list.html#/job/...` links still open their job.
 
 One-time setup, in the repository's **Settings**:

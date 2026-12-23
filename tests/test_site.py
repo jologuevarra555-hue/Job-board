@@ -24,6 +24,7 @@ class PublishedSite(unittest.TestCase):
         cls.out = cls.tmp / "site"
         with patch.object(cls.mod, "build_board", real_board):
             cls.data = cls.mod.build(cls.out)
+        cls.board = json.loads((cls.out / "board.json").read_text(encoding="utf-8"))
 
     @classmethod
     def tearDownClass(cls):
@@ -78,9 +79,10 @@ class PublishedSite(unittest.TestCase):
             self.assertFalse((self.out / gone).exists(), gone)
         # Statistics Canada's figures are published only once the job collection has saved them
         labour = ["labour.json"] if (self.mod.ROOT / "data" / "labour.json").is_file() else []
-        self.assertEqual(sorted(p.name for p in self.out.glob("*.json")), sorted(["board.json", "health.json"] + labour))
-        for folder, parts in (("text", site_data.TEXT_PARTS), ("search", site_data.SEARCH_PARTS)):
-            self.assertEqual(sorted(p.name for p in (self.out / folder).iterdir()), [f"{n:03x}.json" for n in range(parts)])
+        self.assertEqual(sorted(p.name for p in self.out.glob("*.json")), sorted(["board.json", "health.json", "newest.json"] + labour))
+        for folder, first, parts in (("board", 1, self.board["parts"]), ("text", 0, self.board["text"]),
+                                     ("search", 0, range(self.board["search"]["parts"]))):
+            self.assertEqual(sorted(p.name for p in (self.out / folder).iterdir()), [f"{n:03x}.json" for n in range(first, len(parts) + first)])
         for page in ("index.html", "list.html"):
             s = (self.out / page).read_text()
             self.assertIn("Content-Security-Policy", s)
@@ -98,31 +100,50 @@ class PublishedSite(unittest.TestCase):
             self.assertIn(f'url("{asset}?v={version}")', css)
 
     def test_board_json_is_the_board_without_matching(self):
-        got = json.loads((self.out / "board.json").read_text(encoding="utf-8"))
+        got = self.board
         self.assertEqual(got["kind"], "board")
         self.assertEqual(got["count"], self.data["count"])
-        starts, which = got["columns"]["key"][0]
-        self.assertEqual([starts[n] + end for n, end in zip(which, got["columns"]["key"][1])], [j["key"] for j in self.data["jobs"]])
-        self.assertFalse({"tier", "essential", "relevance", "description"} & set(got["columns"]))
+        keys = []
+        for part in [got] + [json.loads((self.out / "board" / f"{n:03x}.json").read_text(encoding="utf-8")) for n, _ in enumerate(got["parts"], 1)]:
+            starts, which = part["columns"]["key"][0]
+            keys += [starts[n] + end for n, end in zip(which, part["columns"]["key"][1])]
+            self.assertEqual(part["stamp"], got["stamp"])
+            self.assertFalse({"tier", "essential", "relevance", "description"} & set(part["columns"]))
+        self.assertEqual(keys, [j["key"] for j in self.data["jobs"]])
         self.assertGreater(got["with_text"], 0)
         self.assertEqual(sum(s["count"] for s in got["sources"]), got["count"])
 
     def test_the_list_stays_small_enough_to_load_at_once(self):
-        """Every visitor downloads board.json before the first job shows: keep it far below what the text takes."""
-        self.assertLess((self.out / "board.json").stat().st_size, 300 * self.data["count"])
+        """Every visitor downloads board.json before the first job shows, however many jobs there are, and the rest of the list
+        after it: keep that far below what the text takes."""
+        self.assertLess((self.out / "board.json").stat().st_size, 300 * site_data.FIRST_JOBS + 300_000)
+        for part in (self.out / "board").iterdir():
+            self.assertLess(part.stat().st_size, 300 * site_data.LIST_JOBS)
+
+    def test_the_build_says_how_the_site_was_set_up(self):
+        fit = self.data["fit"]
+        self.assertEqual((fit["jobs"], fit["textFiles"], fit["searchFiles"]), (self.data["count"], len(self.board["text"]), self.board["search"]["parts"]))
+        self.assertGreater(fit["roomFor"], fit["jobs"])
+        report = json.loads((self.out / "health.json").read_text(encoding="utf-8"))
+        self.assertFalse([r for r in report["recommendations"] if "room" in r["title"]])
+        with patch.object(self.mod, "advice", lambda fit: [{"title": "The site is running out of room", "why": "It is full."}]), \
+                patch.object(self.mod, "build_board", real_board):
+            self.mod.build(self.tmp / "full")
+        report = json.loads((self.tmp / "full" / "health.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["recommendations"][0]["title"], "The site is running out of room")
 
     def test_posting_text_is_published_apart_from_the_list(self):
         """Every job's posting text is in the file of text/ that its key picks, and board.json knows each file's version."""
-        got = json.loads((self.out / "board.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(got["text"]), site_data.TEXT_PARTS)
+        got = self.board
         for version in got["text"]:
             self.assertRegex(version, r"^[0-9a-f]{8}$")
-        parts = [json.loads((self.out / "text" / f"{n:03x}.json").read_text(encoding="utf-8")) for n in range(site_data.TEXT_PARTS)]
+        count = len(got["text"])
+        parts = [json.loads((self.out / "text" / f"{n:03x}.json").read_text(encoding="utf-8")) for n in range(count)]
         for j in self.data["jobs"]:
             if j.get("description"):
-                self.assertEqual(parts[site_data.part_of(j["key"], site_data.TEXT_PARTS)][j["key"]], j["description"])
+                self.assertEqual(parts[site_data.part_of(j["key"], count)][j["key"]], j["description"])
         self.assertEqual(sum(map(len, parts)), got["with_text"])
-        self.assertEqual(len(got["columns"]["textless"]), got["count"] - got["with_text"])
+        self.assertFalse(got["packed"])
 
 
 if __name__ == "__main__":

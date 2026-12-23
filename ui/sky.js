@@ -5,7 +5,7 @@
 // "The sky's motion"), which the graphics chip does by itself, at the screen's own pace and without the page's help; so
 // the sky stays smooth while the board is busy, and the board stays smooth under it. The one thing drawn again and again
 // is the aurora: a picture 1/6 of the size, 10 times a second, which holds still while the page is being scrolled.
-// Reduced motion shows the same scene, still. A computer too slow for even this gets a still sky and plain glass (pace).
+// Reduced motion shows the same scene, still; so does a device that needs it to stay smooth ("save-sky", smooth.js).
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -240,7 +240,7 @@
     down.globalCompositeOperation = "destination-in";     // fading out toward the shore
     down.fillStyle = aurora.fade; down.fillRect(0, 0, w, 25);
   }
-  const moving = () => !still.matches && !document.hidden && !root.classList.contains("lite");
+  const moving = () => !still.matches && !document.hidden && !root.classList.contains("save-sky");
   function runAurora() {
     clearTimeout(aurora.timer); cancelAnimationFrame(aurora.frame);
     if (!dark || !moving()) return;
@@ -301,39 +301,10 @@
   addEventListener("scroll", () => { aurora.quiet = performance.now() + 180; }, { passive: true });
   document.addEventListener("visibilitychange", runAurora);
   still.addEventListener("change", runAurora);
-  new MutationObserver(() => { if (dark !== root.classList.contains("dark")) { build(); pace(); } })
+  let stopped = root.classList.contains("save-sky");
+  new MutationObserver(() => {
+    if (dark !== root.classList.contains("dark")) build();
+    if (stopped !== root.classList.contains("save-sky")) { stopped = !stopped; runAurora(); }
+  })
     .observe(root, { attributes: true, attributeFilter: ["class"] });
-
-  // ---------- a slow computer ----------
-  // A few seconds after the page is in, look at how fast it really draws. If two looks in a row find it under about 40
-  // pictures a second, the sky holds still and the header's glass stops blurring (".lite" in glass.css) for the rest of
-  // the visit, so that all the strength there is goes to scrolling and opening jobs. The helpers then never keep a tap
-  // waiting either (critters.js).
-  const lite = () => { root.classList.add("lite"); runAurora(); };
-  const store = { get: () => { try { return sessionStorage.getItem("lite"); } catch { return null; } },
-                  set: () => { try { sessionStorage.setItem("lite", "1"); } catch { /* storage off */ } } };
-  function look(next) {                                   // the usual time between two pictures, over 45 of them
-    const gaps = [];
-    let last = 0;
-    const f = t => {
-      if (document.hidden) return next(0);
-      if (last) gaps.push(t - last);
-      last = t;
-      gaps.length < 45 ? requestAnimationFrame(f) : next(gaps.sort((a, b) => a - b)[22]);
-    };
-    requestAnimationFrame(f);
-  }
-  function pace(looks = 0) {
-    clearTimeout(pace.t);
-    if (still.matches || root.classList.contains("lite")) return;
-    pace.t = setTimeout(() => {
-      if (document.hidden || document.querySelector(".boot")) return pace(looks);
-      look(gap => {
-        if (!gap) return pace(looks);                     // the tab was put away meanwhile: look again later
-        if (gap <= 25) return;
-        if (looks) { store.set(); lite(); } else pace(1);
-      });
-    }, looks ? 1500 : 3000);
-  }
-  if (store.get()) lite(); else pace();
 })();

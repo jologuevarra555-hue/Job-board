@@ -15,6 +15,7 @@ from .french import language, pay as french_pay
 from .locations import PROVINCES as PROVINCE_NAMES, resolve
 from .storage import read_jobs, read_json
 from .urls import canonical
+from .workers import spread
 
 ROOT = Path(__file__).resolve().parent.parent
 DISPLAY_ZONE = "America/Edmonton"      # the owner's time zone: every time shown on screen is Edmonton time
@@ -179,28 +180,35 @@ def _job(j: dict) -> dict:
     return job
 
 
-def build_board(root: Path = ROOT, today=None, jobs_file=None) -> dict:
+def _entry(j: dict, known: tuple) -> tuple:
+    """(the job as the board shows it, None), or (None, why it is left out)."""
+    from .trust import check_job
+    srcs, bad_sources = known
+    sid = j.get("source_id") or ""
+    verdict, reasons = check_job(j, srcs.get(sid, {}))
+    if sid in bad_sources:
+        verdict, reasons = "hide", [f"the site failed the check: {'; '.join(bad_sources[sid])}"]
+    if verdict == "hide":
+        return None, {"title": _text(j.get("title")), "source": sid, "reasons": reasons}
+    x = _job(j)
+    if "browser_observation" in j.get("warnings", []):
+        x["browser_checked"] = j["retrieved_at"]
+    if reasons:
+        x["check"] = reasons
+    return x, None
+
+
+def build_board(root: Path = ROOT, today=None, jobs_file=None, workers=1) -> dict:
     """The board. Jobs that fail the scam check (pipeline/trust.py) are left out and listed in "hidden"; jobs with a
-    weaker warning carry "check" (the reasons), shown as "Check before applying"."""
-    from .trust import check_job, check_source
+    weaker warning carry "check" (the reasons), shown as "Check before applying". Working out tens of thousands of jobs
+    takes minutes: with workers=None, every processor of the computer takes a share (pipeline/workers.py)."""
+    from .trust import check_source
     today = today or get_today(None, root)
     srcs = {s["id"]: s for s in (read_json(Path(root) / "sources.json", default=None) or {}).get("sources", [])}
     bad_sources = {sid: p for sid, s in srcs.items() if (p := check_source(s))}
-    out, hidden = [], []
-    for j in without_copies(load_jobs(Path(root), today, jobs_file), srcs):
-        sid = j.get("source_id") or ""
-        verdict, reasons = check_job(j, srcs.get(sid, {}))
-        if sid in bad_sources:
-            verdict, reasons = "hide", [f"the site failed the check: {'; '.join(bad_sources[sid])}"]
-        if verdict == "hide":
-            hidden.append({"title": _text(j.get("title")), "source": sid, "reasons": reasons})
-            continue
-        x = _job(j)
-        if "browser_observation" in j.get("warnings", []):
-            x["browser_checked"] = j["retrieved_at"]
-        if reasons:
-            x["check"] = reasons
-        out.append(x)
+    entries = spread(_entry, without_copies(load_jobs(Path(root), today, jobs_file), srcs), (srcs, bad_sources), workers)
+    out = [x for x, _ in entries if x]
+    hidden = [left_out for _, left_out in entries if left_out]
     out.sort(key=lambda x: (x["closing_date"] or "9999-12-31", x["title"].lower()))
     counts = {}
     for x in out:
