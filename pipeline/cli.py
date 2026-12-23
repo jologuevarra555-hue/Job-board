@@ -252,7 +252,8 @@ def cmd_normalize(args):
         print("PROBLEM:", p)
     if res.rejected:
         print(f"{len(res.rejected)} records were rejected: see data/normalized/rejected.json")
-    return 1 if (res.problems or res.rejected) and not args.allow_rejected else 0
+    open_ones = [r for r in res.rejected if r.get("listed_now", True)]      # an old copy of a closed job is not a failure
+    return 1 if (res.problems or open_ones) and not args.allow_rejected else 0
 
 
 def cmd_report(args):

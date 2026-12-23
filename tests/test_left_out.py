@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pipeline import locations
+from pipeline import cli, locations
 from pipeline.abroad import abroad
 from pipeline.left_out import left_out
 from pipeline.normalize import normalize_all
@@ -54,6 +54,22 @@ class LeftOut(unittest.TestCase):
         self.assertEqual(saved["listing_count"], 1)
 
 
+class BadAddresses(unittest.TestCase):
+    def test_an_old_copy_of_a_closed_job_does_not_fail_the_run(self):      # Circle K: "...-clientèle<hidden space>-ACT"
+        source = {"id": "example", "company": "Example", "url": "https://jobs.example.ca", "adapter": "phenom"}
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "data" / "raw" / "example" / "postings.json"
+            file.parent.mkdir(parents=True)
+            bad = {**posting(1, "Clerk"), "posting_url": "https://jobs.example.ca/clerk\u00a0-ACT", "listed_now": False}
+            for listed, code in ((False, 0), (True, 1)):
+                file.write_text(json.dumps({"source_id": "example", "retrieved_at": "2026-12-22T12:00:00+00:00", "listing_count": 2,
+                                            "postings": [{**bad, "listed_now": listed}, posting(2, "Cook")]}), encoding="utf-8")
+                with mock.patch.object(cli, "ROOT", Path(tmp)), mock.patch.object(cli, "load_sources", return_value={"example": source}):
+                    self.assertEqual(cli.main(["normalize"]), code)
+                rejected = json.loads((Path(tmp) / "data" / "normalized" / "rejected.json").read_text(encoding="utf-8"))
+                self.assertEqual([r.get("listed_now", True) for r in rejected], [listed])
+
+
 class TalentPools(unittest.TestCase):
     """"skip_talent_pools": ads that collect resumes for later are not openings."""
     ON = {"id": "example", "skip_talent_pools": True}
@@ -64,14 +80,18 @@ class TalentPools(unittest.TestCase):
                       "Technicien CQ - Opportunités futures", "Technicienne (Banque de candidatures – Saison 2027)", "Moniteur - Bassin de candidatures HIVER",
                       "Candidatures spontanées Demande nº 3", "Tax Internship - Unsolicited applcation", "Spontaneous Application", "General Application",
                       "General Interest Application", "General Applicants", "Expression of Interest: E&I Engineers", "Sales Broker - (Pipeline Collection)",
-                      "Delivery Drivers | Join Our Talent Community | Dartmouth"):
+                      "Delivery Drivers | Join Our Talent Community | Dartmouth", "Advisor Trainee- Advisor Development Program -Future Opportunties",
+                      "Conseiller principal de Workday (multiples modules)- Occasions futures", "Communauté des talents étudiants : occasions futures",
+                      "Professional Sr, Engineering - Avionics Systems (Pool Posting)", "Spécialiste des réclamations - Affichage en réserve",
+                      "Technicien/Inspecteur - Géotechnique (Expression d'intérêt)", "Candidat à la profession d’ingénieur (CPI) (expression d´intérêt)"):
             self.assertTrue(left_out(self.ON, title), title)
             self.assertFalse(left_out({"id": "example"}, title), title)
 
     def test_openings_with_similar_words_stay(self):
         for title in ("Pipeline Technician", "Experienced Pipeline TD", "OWENS Landing is looking for a HOST to join our team!", "Coordinator, Talent Pool",
                       "Talent Community Manager", "Talent Acquisition Partner", "Building Future Leaders Program - Production Supervisor", "General Application Developer",
-                      "Futur policier | Sécurité", "Conseiller, Acquisition de talents", "Paid Internship, Summer 2027", None):
+                      "Futur policier | Sécurité", "Security Guard - GTA Floater Pool", "Casual Labour Pool", "Facility/Pool Maintenance",
+                      "Senior Advisor, Workforce of the Future – Future Skills", "Manager, Futures Operations", "Conseiller, Acquisition de talents", "Paid Internship, Summer 2027", None):
             self.assertFalse(left_out(self.ON, title), title)
 
     def test_works_together_with_skip_titles(self):

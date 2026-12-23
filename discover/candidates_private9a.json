@@ -1,0 +1,482 @@
+{
+ "note": "The Private chat's ninth list, part a of a-b: more private organizations (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-23. Same format as candidates.json. The web addresses were written from memory: check that a site really is the employer's before switching it on.",
+ "candidates": [
+  {
+   "name": "Shoppers Drug Mart",
+   "kind": "private",
+   "province": "CA",
+   "domain": "shoppersdrugmart.ca",
+   "start": [
+    "https://careers.shoppersdrugmart.ca/"
+   ]
+  },
+  {
+   "name": "Jean Coutu",
+   "kind": "private",
+   "province": "CA",
+   "domain": "jeancoutu.com",
+   "start": [
+    "https://www.jeancoutu.com/en/corpo/career/"
+   ]
+  },
+  {
+   "name": "Buy-Low Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "buy-low.com",
+   "start": [
+    "https://buy-low.com/careers/"
+   ]
+  },
+  {
+   "name": "Quality Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "qualityfoods.com",
+   "start": [
+    "https://www.qualityfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Red River Co-op",
+   "kind": "private",
+   "province": "CA",
+   "domain": "redriverco-op.crs",
+   "start": [
+    "https://www.redriverco-op.crs/careers"
+   ]
+  },
+  {
+   "name": "Country Grocer",
+   "kind": "private",
+   "province": "CA",
+   "domain": "countrygrocer.com",
+   "start": [
+    "https://www.countrygrocer.com/careers"
+   ]
+  },
+  {
+   "name": "Avril Supermarché Santé",
+   "kind": "private",
+   "province": "CA",
+   "domain": "avril.ca",
+   "start": [
+    "https://www.avril.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Tanguay",
+   "kind": "private",
+   "province": "CA",
+   "domain": "tanguay.ca",
+   "start": [
+    "https://www.tanguay.ca/en/careers"
+   ]
+  },
+  {
+   "name": "John Fluevog Shoes",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fluevog.com",
+   "start": [
+    "https://www.fluevog.com/careers/"
+   ]
+  },
+  {
+   "name": "Vessi",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vessi.com",
+   "start": [
+    "https://vessi.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Running Room",
+   "kind": "private",
+   "province": "CA",
+   "domain": "runningroom.com",
+   "start": [
+    "https://www.runningroom.com/ca/careers"
+   ]
+  },
+  {
+   "name": "Henry's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "henrys.com",
+   "start": [
+    "https://www.henrys.com/careers.html"
+   ]
+  },
+  {
+   "name": "Vistek",
+   "kind": "private",
+   "province": "CA",
+   "domain": "vistek.ca",
+   "start": [
+    "https://www.vistek.ca/careers"
+   ]
+  },
+  {
+   "name": "DeSerres",
+   "kind": "private",
+   "province": "CA",
+   "domain": "deserres.ca",
+   "start": [
+    "https://www.deserres.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Fabricland",
+   "kind": "private",
+   "province": "CA",
+   "domain": "fabricland.ca",
+   "start": [
+    "https://fabricland.ca/careers"
+   ]
+  },
+  {
+   "name": "Pizza Nova",
+   "kind": "private",
+   "province": "CA",
+   "domain": "pizzanova.com",
+   "start": [
+    "https://pizzanova.com/careers/"
+   ]
+  },
+  {
+   "name": "Smitty's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "smittys.ca",
+   "start": [
+    "https://smittys.ca/careers/"
+   ]
+  },
+  {
+   "name": "La Cage",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cage.ca",
+   "start": [
+    "https://www.cage.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Kicking Horse Coffee",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kickinghorsecoffee.com",
+   "start": [
+    "https://kickinghorsecoffee.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Première Moisson",
+   "kind": "private",
+   "province": "CA",
+   "domain": "premieremoisson.com",
+   "start": [
+    "https://premieremoisson.com/en/careers"
+   ]
+  },
+  {
+   "name": "Krispy Kreme Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "krispykreme.ca",
+   "start": [
+    "https://krispykreme.ca/careers/"
+   ]
+  },
+  {
+   "name": "Rocky Mountain Chocolate",
+   "kind": "private",
+   "province": "CA",
+   "domain": "rockychoc.com",
+   "start": [
+    "https://rockychoc.com/pages/careers"
+   ]
+  },
+  {
+   "name": "Kawartha Dairy",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kawarthadairy.com",
+   "start": [
+    "https://www.kawarthadairy.com/careers"
+   ]
+  },
+  {
+   "name": "HyLife",
+   "kind": "private",
+   "province": "CA",
+   "domain": "hylife.com",
+   "start": [
+    "https://hylife.com/careers/"
+   ]
+  },
+  {
+   "name": "Harmony Beef",
+   "kind": "private",
+   "province": "CA",
+   "domain": "harmonybeef.ca",
+   "start": [
+    "https://harmonybeef.ca/careers/"
+   ]
+  },
+  {
+   "name": "Old Dutch Foods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "olddutchfoods.ca",
+   "start": [
+    "https://www.olddutchfoods.ca/careers"
+   ]
+  },
+  {
+   "name": "Lantic",
+   "kind": "private",
+   "province": "CA",
+   "domain": "lantic.ca",
+   "start": [
+    "https://lanticrogers.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Clover Leaf",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cloverleaf.ca",
+   "start": [
+    "https://www.cloverleaf.ca/careers/"
+   ]
+  },
+  {
+   "name": "Louisbourg Seafoods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "louisbourgseafoods.ca",
+   "start": [
+    "https://www.louisbourgseafoods.ca/careers"
+   ]
+  },
+  {
+   "name": "Great Western Brewing",
+   "kind": "private",
+   "province": "CA",
+   "domain": "greatwesternbrewing.com",
+   "start": [
+    "https://www.greatwesternbrewing.com/careers"
+   ]
+  },
+  {
+   "name": "Dot Foods Canada",
+   "kind": "private",
+   "province": "CA",
+   "domain": "dotfoods.ca",
+   "start": [
+    "https://www.dotfoods.ca/careers/"
+   ]
+  },
+  {
+   "name": "Colabor",
+   "kind": "private",
+   "province": "CA",
+   "domain": "colabor.com",
+   "start": [
+    "https://www.colabor.com/en/careers/"
+   ]
+  },
+  {
+   "name": "Wallace & Carey",
+   "kind": "private",
+   "province": "CA",
+   "domain": "wacl.com",
+   "start": [
+    "https://wacl.com/careers/"
+   ]
+  },
+  {
+   "name": "Gray Ridge Eggs",
+   "kind": "private",
+   "province": "CA",
+   "domain": "grayridge.com",
+   "start": [
+    "https://www.grayridge.com/careers/"
+   ]
+  },
+  {
+   "name": "Mastronardi Produce",
+   "kind": "private",
+   "province": "CA",
+   "domain": "sunsetgrown.com",
+   "start": [
+    "https://www.sunsetgrown.com/careers/"
+   ]
+  },
+  {
+   "name": "Windset Farms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "windsetfarms.com",
+   "start": [
+    "https://www.windsetfarms.com/careers/"
+   ]
+  },
+  {
+   "name": "Houweling's",
+   "kind": "private",
+   "province": "CA",
+   "domain": "houwelings.com",
+   "start": [
+    "https://houwelings.com/careers/"
+   ]
+  },
+  {
+   "name": "Nature Fresh Farms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "naturefresh.ca",
+   "start": [
+    "https://www.naturefresh.ca/careers/"
+   ]
+  },
+  {
+   "name": "Highline Mushrooms",
+   "kind": "private",
+   "province": "CA",
+   "domain": "highlinemushrooms.com",
+   "start": [
+    "https://www.highlinemushrooms.com/careers"
+   ]
+  },
+  {
+   "name": "Viterra",
+   "kind": "private",
+   "province": "CA",
+   "domain": "viterra.ca",
+   "start": [
+    "https://www.viterra.ca/careers"
+   ]
+  },
+  {
+   "name": "Paterson GlobalFoods",
+   "kind": "private",
+   "province": "CA",
+   "domain": "patersonglobalfoods.com",
+   "start": [
+    "https://www.patersonglobalfoods.com/careers/"
+   ]
+  },
+  {
+   "name": "AGT Food and Ingredients",
+   "kind": "private",
+   "province": "CA",
+   "domain": "agtfoods.com",
+   "start": [
+    "https://www.agtfoods.com/careers/"
+   ]
+  },
+  {
+   "name": "Federated Insurance",
+   "kind": "private",
+   "province": "CA",
+   "domain": "federated.ca",
+   "start": [
+    "https://www.federated.ca/careers"
+   ]
+  },
+  {
+   "name": "Promutuel",
+   "kind": "private",
+   "province": "CA",
+   "domain": "promutuelassurance.ca",
+   "start": [
+    "https://www.promutuelassurance.ca/en/careers"
+   ]
+  },
+  {
+   "name": "Prospera Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "prospera.ca",
+   "start": [
+    "https://www.prospera.ca/careers"
+   ]
+  },
+  {
+   "name": "Beem Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "beemcreditunion.ca",
+   "start": [
+    "https://www.beemcreditunion.ca/careers"
+   ]
+  },
+  {
+   "name": "DUCA Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "duca.com",
+   "start": [
+    "https://www.duca.com/careers"
+   ]
+  },
+  {
+   "name": "Kindred Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "kindredcu.com",
+   "start": [
+    "https://www.kindredcu.com/careers"
+   ]
+  },
+  {
+   "name": "YNCU",
+   "kind": "private",
+   "province": "CA",
+   "domain": "yncu.com",
+   "start": [
+    "https://www.yncu.com/careers"
+   ]
+  },
+  {
+   "name": "Northern Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "northerncu.com",
+   "start": [
+    "https://www.northerncu.com/careers"
+   ]
+  },
+  {
+   "name": "Steinbach Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "scu.mb.ca",
+   "start": [
+    "https://www.scu.mb.ca/careers"
+   ]
+  },
+  {
+   "name": "Cambrian Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "cambrian.mb.ca",
+   "start": [
+    "https://www.cambrian.mb.ca/careers"
+   ]
+  },
+  {
+   "name": "Access Credit Union",
+   "kind": "private",
+   "province": "CA",
+   "domain": "accesscu.ca",
+   "start": [
+    "https://www.accesscu.ca/careers"
+   ]
+  }
+ ]
+}

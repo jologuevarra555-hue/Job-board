@@ -16,13 +16,14 @@ TALENT_POOL = re.compile(rf"""
     (?<!coordinator,\ )(?<!specialist,\ )(?<!manager,\ )(?<!advisor,\ )(?<!director,\ )(?<!partner,\ )
         \btalent\ (?:pool|pipeline|community|network|bank)s?\b(?!\ {WORK})
   | \bpipeline\ collection\b
-  | \bfuture\ (?:new\ grad\ )?(?:opportunit(?:y|ies)|consideration|openings?|vacanc(?:y|ies))\b
-  | \b(?:opportunit[ée]|possibilit[ée])s?(?:\ d['’]emploi)?[\ -]*futures?\b | \bfutures?\ opportunit[ée]s?\b
+  | \bpool\ posting\b | \baffichage\ en\ r[ée]serve\b
+  | \bfuture\ (?:new\ grad\ )?(?:opportun\w*|consideration|openings?|vacanc(?:y|ies))\b
+  | \b(?:opportunit[ée]|possibilit[ée])s?(?:\ d['’]emploi)?[\ -]*futures?\b | \bfutures?\ opportunit[ée]s?\b | \boccasions?(?:\ d['’]emploi)?\ futures?\b
   | \b(?:banque|bassin)\ de\ (?:candidat(?:ure)?|talent|cv)s?\b
   | \bcandidatures?\ (?:spontan[ée]e?|ouverte|g[ée]n[ée]rale)s?\b
   | \b(?:spontaneous|unsolicited)\ appl
   | \bgeneral\ (?:interest\ )?appli?ca(?:tion|nt)s?\b(?!\ {WORK}) | \bopen\ applications?\b(?!\ {WORK})
-  | \bexpressions?\ of\ interest\b
+  | \bexpressions?\ of\ interest\b | \bexpressions?\ d['’´]\ ?int[ée]r[êe]ts?\b
 """, re.I | re.X)
 
 

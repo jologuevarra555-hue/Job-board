@@ -5,7 +5,8 @@ and it never modifies the raw data.
 Safety rules:
  * A source whose raw file is missing or unreadable keeps its previous normalized records.
  * A record that fails validation is written to rejected.json, never silently dropped;
-   if an older valid version exists it is kept.
+   if an older valid version exists it is kept. "listed_now": false there marks an old copy of a job that is closed anyway
+   (Circle K, 2026-12-23: ten addresses saved with a hidden space): listed, but no reason to call the run a failure.
  * jobs.json is rewritten only when its contents actually change. It holds no posting texts (storage.read_jobs adds them).
  * This board is for jobs in Canada: a job whose every place is clearly abroad (abroad.py) is left out of jobs.json. Its raw
    record stays, and the run says how many were left out and whose they are.
@@ -169,7 +170,8 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
                 job, errors = None, [f"raw record is missing {e}"]
             if errors:
                 key = (p or {}).get("canonical_url")
-                result.rejected.append({"job_key": key, "source_id": src["id"], "errors": errors})
+                closed = {} if (p or {}).get("listed_now", True) else {"listed_now": False}
+                result.rejected.append({"job_key": key, "source_id": src["id"], "errors": errors, **closed})
                 if key in by_key:
                     built.append(by_key[key])      # keep the older valid version
                 continue
