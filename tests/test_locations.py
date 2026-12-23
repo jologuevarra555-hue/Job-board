@@ -10,6 +10,12 @@ from pipeline.sources.listed_jobs import save
 
 
 class Locations(unittest.TestCase):
+    def test_country_province_town_with_hyphens(self):
+        for place, towns in (("CAN-ON-Oakville-Upper Middle Rd", {"ON": ["Oakville"]}), ("CAN-Alberta-Calgary; CAN-Alberta-Cold Lake", {"AB": ["Calgary", "Cold Lake"]}),
+                             ("Toronto; CAN-QC-Virtual", {"ON": ["Toronto"]}), ("Valleyfield, QC", {"QC": ["Salaberry-de-Valleyfield"]}),
+                             ("Vaudreuil, Quebec, Canada", {"QC": ["Vaudreuil-Dorion"]})):
+            self.assertEqual(resolve("example", place, "")[0], towns, place)
+
     def test_multi_site(self):
         sites, unclear = resolve("example", "10+ Locations", "Work locations: Edmonton, Red Deer or Leduc, AB")
         self.assertEqual(sites, {"AB": ["Edmonton", "Red Deer", "Leduc"]})

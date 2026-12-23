@@ -204,7 +204,8 @@ PREFERRED.update({key(n): c for c, names in {
     "ON": ["Kitchener", "Vaughan", "Thornhill", "Newmarket", "Burlington", "Milton", "Scarborough", "Oakville", "Cambridge", "Windsor"],
     "QC": ["Sherbrooke", "Kirkland"],
 }.items() for n in names})
-ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal", "rockyview": "rockyviewcounty"}
+ALIASES = {"grandprairie": "grandeprairie", "quebeccity": "quebec", "montrealisland": "montreal", "rockyview": "rockyviewcounty",
+           "vaudreuil": "vaudreuildorion", "valleyfield": "salaberrydevalleyfield"}
 # how employers shorten a town's name; only tried when the province is given and the name as written is unknown there
 SHORT = {"st": "Saint", "ste": "Sainte", "n": "North", "s": "South", "e": "East", "w": "West"}
 FORMER = {("QC", key(old)): new for old, new in (             # towns that joined a larger one or changed name, still used in addresses
@@ -333,6 +334,8 @@ def province_first(location):
     """'NS Truro; NS Telehealth Dartmouth' (Medavie) -> 'Truro, NS; Dartmouth, NS': the town each part ends with.
     'ON-Markham' (Bayshore) -> 'Markham, ON'."""
     location = re.sub(r"\bCAN - (\D+?) (%s)\b[^;]*" % "|".join(PROVINCES), r"\1, \2", location)       # "CAN - Winnipeg MB Gamble Pl" (Ryder)
+    location = re.sub(r"\bCAN-([A-Z][A-Za-z ]+)-(?!Virtual)([^;-]+)(?:-[^;]*)?", lambda m: f"{m[2].strip()}, {c}" if (c := province(m[1])) else m[0],
+                      location)                                               # "CAN-ON-Oakville-Upper Middle Rd" (Onterris)
     parts = [p.strip() for p in location.split(";")]
     for i, part in enumerate(parts):
         if m := PROVINCE_FIRST.fullmatch(part):
