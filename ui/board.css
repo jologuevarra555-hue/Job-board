@@ -41,7 +41,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .skip:focus { position: fixed; z-index: 5; top: 6px; left: 6px; background: var(--card); padding: 10px; }
 .wrap { width: min(1260px, 90%); margin: auto; }
 .spread, .bar, .brand, nav, nav a, .tools, .btn, .org, .postbar, .back, .actions, .meta, .meta span,
-.pay, .cl, .fact dt, #chips, #chips button, #lensTitle { display: flex; align-items: center; gap: 8px; }
+.pay, .cl, .fact dt, #chips, #chips button { display: flex; align-items: center; gap: 8px; }
 .spread { justify-content: space-between; }
 .btn, .more { justify-content: center; border-radius: 11px; border: 1px solid var(--edge); background: var(--card);
   font-weight: 600; font-size: 15px; text-decoration: none; padding: 11px 19px; min-height: 46px; }
@@ -63,9 +63,9 @@ nav a[aria-current]::after { content: ""; position: absolute; bottom: 0; width: 
 #updated { font-size: 13px; color: var(--muted); }
 #updated:not(:empty)::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #29956c;
   box-shadow: 0 0 0 4px var(--sel); margin: 0 11px 2px 0; }
-#theme, .star, .copy, #cancel { display: grid; place-items: center; width: 44px; flex: none; border-radius: 50%; color: var(--muted); }
+#theme, .star, .copy, .round { display: grid; place-items: center; width: 44px; flex: none; border-radius: 50%; color: var(--muted); }
 #theme, .post .star, .copy { border: 1px solid var(--line); }
-#theme:hover, .star:hover, .copy:hover, #cancel:hover { color: var(--accent); background: var(--sel); }
+#theme:hover, .star:hover, .copy:hover, .round:hover { color: var(--accent); background: var(--sel); }
 #storageWarning { padding: 6px 5%; color: var(--soon); }
 .hero { position: relative; isolation: isolate; background: light-dark(#f6f5eb, #142e32); overflow: hidden; }
 .hero::before { content: ""; background: url("range.svg") center / 100% 100% no-repeat; }
@@ -227,25 +227,15 @@ dialog, #calendar { background: var(--card); color: var(--ink); border: 1px soli
 dialog { width: min(500px, 96vw); max-height: 94dvh; }
 dialog::backdrop { background: #071f21a6; }
 body:has(dialog[open]) { overflow: hidden; }
-#criteria { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(94dvh - 36px); }
-#criteria h2, fieldset { margin: 0; }
-#cancel { font-size: 26px; width: 44px; }
-.fields { overflow: auto; padding: 6px 4px 16px; display: grid; gap: 16px; }
-.fields > label, legend, summary { font-weight: 600; }
-.fields select, small { display: block; margin-top: 4px; font-weight: 400; }
-small, #summary { color: var(--muted); font-size: 13px; }
+fieldset { margin: 0; }
+legend, summary { font-weight: 600; }
+small { display: block; margin-top: 4px; font-weight: 400; }
+small { color: var(--muted); font-size: 13px; }
 fieldset { border: 0; padding: 0; }
 legend { padding: 0; }
 .pair { margin-top: 8px; }
-#types label { display: flex; align-items: center; gap: 7px; padding: 6px; font-size: 14px; background: var(--bg); border-radius: 8px; min-height: 44px; }
-#types input { width: 17px; height: 17px; min-height: 0; flex: none; accent-color: var(--accent); margin: 0; }
-#types label:has(:checked) { background: var(--sel); color: var(--accent); }
 details { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 summary { cursor: pointer; }
-#lookup { margin: 10px 0 4px; }
-#companies { max-height: 220px; overflow: auto; }
-#companies label { font-size: 14px; padding: 5px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-#companies select { width: 106px; flex: none; padding: 5px; }
 footer { border-top: 1px solid var(--line); padding-top: 10px; }
 #clear, #calendar button { color: var(--accent); font-weight: 600; }
 #calendar h2 { font-size: 19px; margin: 0; }
@@ -258,13 +248,7 @@ footer { border-top: 1px solid var(--line); padding-top: 10px; }
 #calendar [aria-pressed=true] { color: var(--accent-ink); background: var(--accent); }
 .days [aria-current=date] { box-shadow: inset 0 0 0 1px var(--accent); }
 
-.location label { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
-.location select { color: var(--ink); }
 dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #08191830; }
-#criteria { max-height: calc(94dvh - 44px); }
-#lensTitle .icon { width: 24px; height: 24px; color: var(--accent); }
-#criteria > .spread:first-child { padding-bottom: 12px; }
-#criteria footer { padding-top: 16px; }
 #calendar { padding: 20px; margin-bottom: 20px; }
 #calendar button { border-radius: 8px; }
 #calendar button:hover { background: var(--sel); }
@@ -333,7 +317,6 @@ dialog { padding: 20px; width: min(550px, 96vw); box-shadow: 0 20px 60px #081918
   .row { padding: 14px; }
   .row .org { gap: 7px; font-size: 13px; }
   .postbar .mark { display: none; }
-  #types { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
@@ -402,7 +385,6 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 @media(min-width:860px){.hero::before{mask-image:linear-gradient(90deg,transparent,#000 38%)}}
 @media(max-width:859px){.dark .hero::before{mask-image:linear-gradient(transparent,#000 34%)}}
 
-#lensTitle{font:500 26px fraunces,Georgia,serif;letter-spacing:-.025em}
 
 #preferences { width: min(408px, 94vw); padding: 18px 24px 24px; }
 #prefsTitle { font: 500 28px fraunces, Georgia, serif; letter-spacing: -.03em; }
@@ -668,3 +650,108 @@ h1{font-size:clamp(32px,9.4vw,46px)}
   nav :is(#explore, #library, #trackerLink) { gap: 1px; }
   #library .label + #saved { position: absolute; top: 3px; left: calc(50% + 6px); }
 }
+
+/* Job Lens: the filters, and a second screen to pick employers on. Everything to press is at least 44px high. */
+#filters { --lens-field: light-dark(#fff, #1a363a); --lens-sel: light-dark(#d9f0e7, #1f4540); --lens-rim: light-dark(#152f3019, #ffffff1a);
+  padding: 0; width: min(580px, 96vw); height: min(850px, 94dvh); max-height: none; border-radius: 26px; overflow: hidden; }
+#criteria { height: 100%; }
+.lens-view { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+#lensPick { grid-template-rows: auto auto minmax(0, 1fr) auto; animation: lens-in .22s cubic-bezier(.2, .8, .2, 1); }
+@keyframes lens-in { from { opacity: 0; transform: translateX(24px); } }
+.lens-view header { display: flex; align-items: center; gap: 8px; padding: 16px 16px 8px 26px; }
+#lensPick header { padding-left: 14px; }
+.lens-view h2 { flex: 1; font: 500 27px fraunces, Georgia, serif; letter-spacing: -.025em; }
+.lens-view h2:focus { outline: 0; }
+.lens-body { overflow: auto; overscroll-behavior: contain; padding: 6px 26px 28px; }
+.lens-body fieldset { position: relative; margin-bottom: 28px; min-width: 0; }
+.lens-body legend { font-size: 17px; font-weight: 650; margin-bottom: 12px; }
+.lens-body .pair { margin: 0; gap: 10px; }
+.lens-view footer { display: flex; align-items: center; gap: 12px; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); border-color: var(--lens-rim); }
+.lens-view .show { flex: 1; min-height: 52px; border-radius: 14px; font-size: 16px; font-variant-numeric: tabular-nums; }
+#clear, #pickAll, #pickDone, #moreTypes { color: var(--accent); font-weight: 600; min-height: 46px; padding: 0 14px; border-radius: 12px; }
+
+/* ticks, drawn on the checkboxes themselves */
+.sector input, .employer input { appearance: none; width: 24px; height: 24px; min-height: 0; flex: none; margin: 0; padding: 0; display: grid;
+  place-items: center; cursor: pointer; border: 1.5px solid light-dark(#152f3040, #ffffff45); border-radius: 50%; background: none; }
+:is(.sector, .employer) input:is(:checked, :indeterminate) { background: var(--accent); border-color: var(--accent); }
+:is(.sector, .employer) input:checked::before { content: ""; width: 6px; height: 11px; margin-top: -3px; rotate: 45deg;
+  border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0; }
+:is(.sector, .employer) input:indeterminate::before { content: ""; width: 11px; height: 2.5px; border-radius: 2px; background: var(--accent-ink); }
+:is(.sector, .employer, #types label, .seg label):has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+:is(.sector, .employer, #types, .seg) input:focus-visible { outline: 0; }
+
+.sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sector, .choose, #types label { background: var(--lens-field); box-shadow: inset 0 0 0 1px var(--lens-rim); cursor: pointer;
+  transition: background-color .15s, box-shadow .15s; }
+.sector { position: relative; display: grid; align-content: start; padding: 16px; border-radius: 18px; }
+.sector .icon { width: 27px; height: 27px; margin-bottom: 12px; color: var(--accent); }
+.sector b { font-weight: 650; }
+.sector small, .choose small, .employer small { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sector input { position: absolute; top: 16px; right: 14px; }
+:is(.sector, #types label):has(:checked, :indeterminate) { background: var(--lens-sel); box-shadow: inset 0 0 0 2px var(--accent); }
+.choose { width: 100%; min-height: 62px; margin-top: 10px; padding: 10px 16px; border-radius: 18px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.choose > span:first-child { flex: 1; min-width: 0; }
+.choose b { display: block; font-weight: 600; }
+.choose small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choose [data-icon] { color: var(--muted); }
+
+.box { position: relative; min-width: 0; }
+#filters .box :is(select, input) { height: 54px; border-radius: 15px; border-color: var(--lens-rim); background: var(--lens-field); padding: 0 16px; }
+#filters .box select { appearance: none; padding-right: 42px; text-overflow: ellipsis; }
+.box option { background: light-dark(#fff, #16282a); color: var(--ink); }
+.box > [data-icon] { position: absolute; right: 14px; top: 17px; color: var(--muted); }
+.box.find > [data-icon] { left: 16px; right: auto; }
+#filters .box.find input { padding-left: 48px; }
+#filters .box.money input { padding-left: 32px; appearance: textfield; }
+.money input::-webkit-inner-spin-button { display: none; }
+.money::before { content: "$"; position: absolute; left: 16px; top: 15px; color: var(--muted); }
+
+.types, #types { display: flex; flex-wrap: wrap; gap: 9px; }
+#types { display: contents; }
+#types label { display: flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 23px; font-weight: 500; position: relative; }
+#types input, .seg input { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; margin: 0; padding: 0; }
+#types label:has(:checked) { color: var(--accent); font-weight: 650; }
+
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 15px; background: light-dark(#e0ebe7, #0b1f24); }
+.seg > * { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 11px; color: var(--muted); font-weight: 600; cursor: pointer; }
+.seg > :is([aria-pressed=true], :has(:checked)) { background: var(--lens-field); color: var(--ink); box-shadow: 0 1px 4px #04201d2e; }
+/* the pay period stands beside its heading */
+fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
+#period { width: fit-content; margin: 0 0 12px auto; }
+#period + .pair { clear: both; }
+
+.lens-find { display: grid; gap: 12px; padding: 2px 22px 12px; border-bottom: 1px solid var(--lens-rim); }
+#companies { padding: 8px 12px 20px; }
+.employer { min-height: 56px; padding: 8px 14px; border-radius: 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;
+  content-visibility: auto; contain-intrinsic-size: auto 56px; }
+.employer span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.employer.whole { font-weight: 650; }
+#companies h3 { font-size: 15px; color: var(--muted); padding: 16px 14px 6px; }
+.nobody { padding: 40px 14px; text-align: center; color: var(--muted); }
+@media (hover: hover) {
+  .employer:hover, #clear:hover, #pickAll:hover, #pickDone:hover, #moreTypes:hover { background: var(--lens-sel); }
+  :is(.sector, .choose, #types label):not(:has(:checked, :indeterminate)):hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+}
+@media (max-width: 560px) {
+  #filters { width: 100%; max-width: none; height: 95dvh; margin: auto 0 0; border-radius: 26px 26px 0 0; }
+  .lens-view header { padding: 12px 10px 6px 20px; }
+  .lens-body { padding-inline: 18px; }
+  .lens-find { padding-inline: 16px; }
+  #companies { padding-inline: 6px; }
+  .lens-view footer { padding-inline: 14px; }
+  .sectors { gap: 8px; }
+  #types label { padding: 0 16px; }
+  .sector { padding: 14px 12px; }
+  .sector b { font-size: 15px; }
+  .sector small { font-size: 13px; }
+  .sector input { top: 13px; right: 10px; }
+  .seg > * { padding: 0 10px; }
+}
+@media (max-width: 350px) {
+  .places-pair { grid-template-columns: 1fr; }
+  .sector { padding: 12px 10px; }
+  .sector b, #sectorTabs button { font-size: 14px; white-space: nowrap; }
+  .sector small { letter-spacing: -.02em; }
+  #sectorTabs button { padding: 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { #lensPick { animation: none; } }
