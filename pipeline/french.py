@@ -68,13 +68,13 @@ YEAR = r"\s*(?:/|\(?\bper\b|\(?\bpar\b)\s*(?:ann[ée]e\b|an\b|year\b)|\s*/?\(?an
 UNIT = rf"(?P<hour>{HOUR})|(?P<year>{YEAR})"
 OTHER_UNIT = re.compile(r"\s*(?:/|par|de|la|chaque|aux)?\s*(?:la\s+)?(?:semaines?|jours?|mois|km|kilom|nuits?|quarts?|pieds?|personnes?|appels?)\b", re.I)
 DOLLAR = rf"{SPACE}?\$(?:{SPACE}?CAD?\b)?"
-TO = rf"{SPACE}*(?:à|et|a|-|–|—|jusqu['’]à){SPACE}*"
+TO = rf"{SPACE}*(?:à|et|a|-|–|—|jusqu['’]à|et où le maximum est de){SPACE}*"
 RANGE = re.compile(rf"(?P<a>{NUMBER})(?:{DOLLAR}(?:{HOUR}|{YEAR})?)?{TO}\$?{SPACE}?(?P<b>{NUMBER}){DOLLAR}(?:{UNIT})?", re.I)
 FIRST = rf"(?:CAD?{SPACE}?)?\${{1,2}}{SPACE}?"
 DOLLAR_FIRST = re.compile(rf"{FIRST}(?P<a>{NUMBER})(?:{SPACE}?CAD?\b)?(?:{HOUR}|{YEAR})?{SPACE}*(?:to|and|à|et|a|-|–|—){SPACE}*{FIRST}(?P<b>{NUMBER})(?:{UNIT})?", re.I)
 SINGLE = re.compile(rf"(?P<a>{NUMBER}){DOLLAR}(?:{UNIT})?", re.I)
 SINGLE_FIRST = re.compile(rf"{FIRST}(?P<a>{NUMBER})(?!{SPACE}?\$)(?:{UNIT})?", re.I)
-LABEL = re.compile(r"salaire|salarial|rémunération|taux horaire|taux de base|échelle|traitement (?:annuel|salarial)|groupe de traitement|compensation|\bpaie\b|"
+LABEL = re.compile(r"salaire|salarial|rémunération|taux horaire|taux de base|échelle|traitement (?:annuel|salarial)|traitement\s*:|minimum annuel|groupe de traitement|compensation|\bpaie\b|"
                    r"\bpay\b|salary|\bwage", re.I)
 # A $ amount that is something else: a bonus, a referral, an allowance, a purchase, a turnover.
 NOT_PAY = re.compile(r"\bprimes?\b|\bboni|bonus|référencement|recommandation|allocation|rembours|\brabais|crédit|bourse|assurance|"
