@@ -4,9 +4,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from pipeline.normalize import normalize_all
-from pipeline.storage import read_jobs, read_json, write_jobs, write_json_atomic
+from pipeline import storage
+from pipeline.storage import read_jobs, read_json, read_list, write_jobs, write_json_atomic, write_list
 
 SRC = {"id": "acme", "company": "Acme", "url": "https://acme.ca/jobs", "default_location": "Calgary, AB"}
 
@@ -83,6 +85,49 @@ class PostingTextsStoredOnce(unittest.TestCase):
         self.assertEqual([j["title"] for j in read_jobs(self.list)["jobs"]], ["Job 1"])
         self.raw.write_text(good, encoding="utf-8")                               # repaired: the text is back
         self.assertEqual(read_jobs(self.list)["jobs"][0]["description"], "Drive the truck.")
+
+    def test_a_list_that_is_too_large_for_one_file_goes_on_in_the_next(self):
+        self.save(*(posting(n, f"Text {n}, à Québec.") for n in range(40)))
+        normalize_all(self.data, [SRC])
+        whole, folder = read_jobs(self.list), self.list.parent
+        self.assertEqual([p.name for p in folder.iterdir()], ["jobs.json"])        # one file for as long as it fits
+        self.list.unlink()
+        with patch.object(storage, "PART", 6000):
+            self.assertTrue(normalize_all(self.data, [SRC]).wrote)
+            names = sorted(p.name for p in folder.iterdir())
+            self.assertGreater(len(names), 3)
+            self.assertEqual(names, sorted(["jobs.json"] + [f"jobs-{n}.json" for n in range(2, len(names) + 1)]))
+            for name in names:
+                self.assertLess((folder / name).stat().st_size, 6200)
+            self.assertFalse(normalize_all(self.data, [SRC]).wrote)              # and nothing changed: not written again
+            self.assertEqual({**read_jobs(self.list), "generated_at": ""}, {**whole, "generated_at": ""})
+            self.save(*(posting(n, None) for n in range(3)))                       # much shorter now: the other files are emptied
+            normalize_all(self.data, [SRC])
+        self.assertEqual(len(read_jobs(self.list)["jobs"]), 3)
+        self.assertEqual({(folder / name).read_text(encoding="utf-8") for name in names if name != "jobs.json"}, {'{"jobs": [\n\n]}\n'})
+
+    def test_a_missing_part_is_noticed_and_made_again(self):
+        self.save(*(posting(n, None) for n in range(40)))
+        with patch.object(storage, "PART", 6000):
+            normalize_all(self.data, [SRC])
+            (self.list.parent / "jobs-2.json").unlink()
+            with self.assertRaisesRegex(ValueError, "jobs-2.json is missing"):     # never a board with some of its jobs gone
+                read_jobs(self.list)
+            self.assertTrue(normalize_all(self.data, [SRC]).wrote)
+        self.assertEqual(len(read_jobs(self.list)["jobs"]), 40)
+
+    def test_a_document_with_two_lists_is_split_too(self):                         # data/matches.json
+        file = self.data / "matches.json"
+        doc = {"counts": {"matches": 30}, "matches": [{"title": f"M{n} é"} for n in range(30)], "excluded": [{"title": f"X{n}"} for n in range(50)]}
+        for part in (100, 250, 333, 10**6):
+            with patch.object(storage, "PART", part):
+                write_list(file, doc, "matches", "excluded")
+            self.assertEqual(read_list(file, "matches", "excluded"), doc)
+        self.assertEqual(read_json(file), doc)
+        self.assertIsNone(read_list(self.data / "none.json", "matches"))
+
+    def test_the_parts_stay_well_under_what_github_takes(self):
+        self.assertLess(storage.PART * 1.1, 100 * 2**20)
 
     def test_no_list_yet(self):
         self.assertIsNone(read_jobs(self.list))

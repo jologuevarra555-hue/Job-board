@@ -21,7 +21,7 @@ except ModuleNotFoundError:  # Python older than 3.11
 
 from .fetch import utcnow
 from .relevance import focus_text, plain
-from .storage import read_jobs, read_json, write_json_atomic
+from .storage import read_jobs, read_json, read_list, write_list
 
 DEFAULTS = {
     "keywords": {"include": [], "include_in": ["title", "description"], "exclude_title": [], "exclude_anywhere": [],
@@ -259,11 +259,11 @@ def run_filters(data_root, filters_path, today=None) -> FilterResult:
     }
     out = root / "matches.json"
     try:
-        old = read_json(out, default=None)
+        old = read_list(out, "matches", "excluded")
     except (ValueError, OSError):
         old = None                                   # derived file: safe to regenerate
     strip = lambda d: {k: v for k, v in d.items() if k not in IGNORED_WHEN_COMPARING}
     same = old is not None and strip(old) == strip(doc)
     if not same:
-        write_json_atomic(out, doc)
+        write_list(out, doc, "matches", "excluded")
     return FilterResult(wrote=not same, evaluated_on=today_d.isoformat(), matches=matches, excluded=excluded)

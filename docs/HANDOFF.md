@@ -287,6 +287,7 @@ Keep it that way:
 | every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the workflow stops at 10) | `pipeline/workers.py` |
 | while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; long lists skip the cards that are off the screen | `ui/board.js` |
 | on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. Nothing is sent anywhere | `ui/smooth.js` |
+| every time the job list is saved | what does not fit in one file (90 MB; GitHub refuses 105) goes into the next: `jobs.json`, `jobs-2.json` ..., the same for `matches.json`. It starts at about 79,000 jobs | `write_list`, `read_list` in `pipeline/storage.py` |
 | when the site is published while a page is open | the page notices at the next file it needs and changes to the new list | `renew` in `ui/board.js`, `stamp` in `site_data.py` |
 | after every change to the app | the browser check rehearses four times today's jobs on a slowed-down browser and turns red if anything freezes longer than it does today | `e2e/growth.py`, run by `e2e/board_check.py` |
 
@@ -298,6 +299,16 @@ Keep it that way:
   a job: 2.7 MB now, about 11 MB at 250,000), which a phone on a slow connection would notice. The first jobs show before that. When
   room runs short, "The site is running out of room" appears at the top of the dashboard's Collection health (`advice` in
   `site_data.py`), and the Publish site run shows a warning when building takes more than 6 of its 10 minutes.
+- **What is reached first (measured 2026-12-24 with 73,784 jobs of 1,759 employers):**
+  1. *Collecting, now:* a run reads for at most 60 minutes. The one of 2026-12-23 18:08 UTC read 1,514 employers and left 28 for
+     the next run (longest wait first). More employers means longer waits, not lost jobs. (An old `retrieved_at` in an
+     employer's file does not mean it was not read: a file in which only times changed is not saved.)
+  2. *Publishing, at about 290,000 jobs:* building takes 132 seconds of the workflow's 10 minutes (`timeout-minutes` in
+     `publish-site.yml`, which only the owner can merge).
+  3. *GitHub Pages, at about 500,000 jobs.*
+  4. *The project's history:* it grew about 250 MB on 2026-12-23, the busiest day so far. Every version of the data stays in it.
+- Never read `data/normalized/jobs.json` or `data/matches.json` with plain `json.load`: that is only the first part once there are
+  more. Use `read_jobs` or `read_list`.
 
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository

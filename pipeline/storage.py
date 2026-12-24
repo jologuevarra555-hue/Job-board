@@ -67,17 +67,67 @@ def without_texts(jobs: list, texts: PostingTexts) -> list:
             {k: v for k, v in j.items() if k != "description"} for j in jobs]
 
 
+# A list of all jobs grows with the board, and GitHub refuses a file over 100 MB (104.8 million bytes): on 2026-12-23 that
+# stopped two saves. So a list is written one record to a line, without indentation (a fifth less), and what does not fit in
+# one file goes into the next: jobs.json, jobs-2.json, jobs-3.json ... by itself, as many as it takes. The first file has
+# everything about the list and says how many there are ("parts", only when there is more than one).
+PART = 90_000_000
+
+
+def part_file(path, n: int) -> Path:
+    return Path(path) if n == 1 else Path(path).with_name(f"{Path(path).stem}-{n}.json")
+
+
+def write_list(path, doc: dict, *fields) -> None:
+    """Writes doc, whose fields (such as "jobs") are the long lists. Always read it with read_list."""
+    def body(about, lists):
+        items = [f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in about.items()]
+        items += [f"{json.dumps(k)}: [\n" + ",\n".join(lists[k]) + "\n]" for k in fields]
+        return ("{" + ", ".join(items) + "}\n").encode("utf-8")
+    parts, size = [{k: [] for k in fields}], 0
+    for field in fields:
+        for record in doc[field]:
+            line = json.dumps(record, ensure_ascii=False, separators=(",", ":"))
+            length = len(line.encode("utf-8")) + 2
+            if size and size + length > PART:
+                parts.append({k: [] for k in fields})
+                size = 0
+            parts[-1][field].append(line)
+            size += length
+    n = len(parts)
+    while part_file(path, n + 1).exists():         # the list was longer before: these are not read any more
+        n += 1
+        write_bytes_atomic(part_file(path, n), body({}, {k: [] for k in fields}))
+    for n in range(len(parts), 1, -1):
+        write_bytes_atomic(part_file(path, n), body({}, parts[n - 1]))
+    about = {k: v for k, v in doc.items() if k not in fields}
+    write_bytes_atomic(path, body({**about, "parts": len(parts)} if len(parts) > 1 else about, parts[0]))
+
+
+def read_list(path, *fields, default=None, whole=True):
+    """What write_list was given (or default without a file). A part that is missing is a ValueError; with whole=False, what
+    is there is good enough."""
+    doc = read_json(path, default=None)
+    if not isinstance(doc, dict):
+        return default if doc is None else doc
+    for n in range(2, doc.pop("parts", 1) + 1):
+        part = read_json(part_file(path, n), default=None)
+        if not isinstance(part, dict):
+            if whole:
+                raise ValueError(f"{part_file(path, n).name} is missing, a part of the list")
+            continue
+        for field in fields:
+            doc[field] = doc.get(field, []) + part.get(field, [])
+    return doc
+
+
 def write_jobs(path, doc: dict) -> None:
-    """Writes jobs.json with one job to a line and no indentation, which was a fifth of the file: on 2026-12-23 it had reached
-    104.0 of the 104.8 million bytes GitHub takes. Any JSON reader reads it as before."""
-    head = json.dumps({k: v for k, v in doc.items() if k != "jobs"}, ensure_ascii=False)
-    jobs = ",\n".join(json.dumps(j, ensure_ascii=False, separators=(",", ":")) for j in doc["jobs"])
-    write_bytes_atomic(path, f'{head[:-1]}, "jobs": [\n{jobs}\n]}}\n'.encode("utf-8"))
+    write_list(path, doc, "jobs")
 
 
 def read_jobs(path, default=None):
-    """data/normalized/jobs.json with the posting texts put back."""
-    doc = read_json(path, default=None)
+    """data/normalized/jobs.json, all of its parts, with the posting texts put back."""
+    doc = read_list(path, "jobs")
     if not doc:
         return default if doc is None else doc
     return {**doc, "jobs": with_texts(doc.get("jobs", []), PostingTexts(Path(path).parent.parent))}

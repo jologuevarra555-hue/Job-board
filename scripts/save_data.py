@@ -22,6 +22,7 @@ Rules:
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -31,9 +32,10 @@ import time
 from pathlib import Path
 
 PATTERNS = ["data/raw/*/postings.json", "data/raw/*/elsewhere.json", "data/raw/*/list.json",
-            "data/normalized/jobs.json", "data/normalized/rejected.json", "data/matches.json", "data/firecrawl_usage.json", "data/labour.json"]
-DERIVED = {"data/normalized/jobs.json", "data/normalized/rejected.json", "data/matches.json"}
-INPUTS = ("data/raw/", "data/normalized/", "data/matches.json", "sources.json", "filters.toml")   # of DERIVED
+            "data/normalized/jobs.json", "data/normalized/jobs-*.json", "data/normalized/rejected.json", "data/matches.json",
+            "data/matches-*.json", "data/firecrawl_usage.json", "data/labour.json"]
+DERIVED = re.compile(r"data/(normalized/(jobs(-\d+)?|rejected)|matches(-\d+)?)\.json").fullmatch    # (parts: pipeline/storage.py)
+INPUTS = ("data/raw/", "data/normalized/", "data/matches", "sources.json", "filters.toml")   # of DERIVED
 USAGE = "data/firecrawl_usage.json"
 # Fields that change on every run without meaning anything changed. (listing_sha256 is a hash of the whole
 # web page, which can differ from visit to visit even when the job list is identical.)
@@ -247,7 +249,7 @@ class Lists:
 
     @staticmethod
     def lists(files):
-        return {p: files.get(p) for p in DERIVED}
+        return {p: b for p, b in files.items() if DERIVED(p)}
 
     def __call__(self, tip):
         there = files_in(self.repo, tip)
@@ -259,7 +261,7 @@ class Lists:
             else:
                 git(self.folder, "checkout", "-q", "--force", "--detach", tip)
             self.rebuild(self.folder)
-            self.files = {p: b for p, b in changes(self.folder, there)[0].items() if p in DERIVED}
+            self.files = {p: b for p, b in changes(self.folder, there)[0].items() if DERIVED(p)}
             self.replaces = self.lists(there)
         return {p: b for p, b in self.files.items() if there.get(p) != b}
 
@@ -274,9 +276,9 @@ def catch_up(repo, commit, files):
     the next version of it (own commits, or an employer whose version on GitHub is someone else's)."""
     there = files_in(repo, commit)
     if git(repo, "merge-base", "--is-ancestor", "HEAD", commit, check=False, capture=True).returncode != 0 or \
-            any(there.get(p) != b for p, b in files.items() if p not in DERIVED):
+            any(there.get(p) != b for p, b in files.items() if not DERIVED(p)):
         return
-    for path in files:                                # the lists may have been worked out again: take the saved ones
+    for path in {**files, **Lists.lists(there)}:       # the lists may have been worked out again: take the saved ones
         if path in there:
             (Path(repo) / path).write_text(content(repo, there[path]), encoding="utf-8")
             git(repo, "add", "--", path)
@@ -298,8 +300,8 @@ def save(repo, dry_run=False, sleep=time.sleep, rebuild=rebuild_derived, clock=t
         return 0
     if only is None and cosmetic:
         git(repo, "checkout", "-q", "HEAD", "--", *cosmetic)
-    mine = {p: b for p, b in real.items() if p not in DERIVED}
-    lists = {p: b for p, b in real.items() if p in DERIVED}
+    mine = {p: b for p, b in real.items() if not DERIVED(p)}
+    lists = {p: b for p, b in real.items() if DERIVED(p)}
     if not real:
         print("No real data changes, nothing to commit.")
         return 0

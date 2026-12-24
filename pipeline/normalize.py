@@ -24,7 +24,7 @@ from .abroad import abroad, places_here
 from .extract import check_fields, extract_fields
 from .fetch import utcnow
 from .left_out import left_out
-from .storage import PostingTexts, read_json, with_texts, without_texts, write_jobs, write_json_atomic
+from .storage import PostingTexts, read_json, read_list, with_texts, without_texts, write_jobs, write_json_atomic
 from .validate import validate_job
 
 EXTRACTOR_VERSION = 2
@@ -152,7 +152,7 @@ def once_each(jobs, sources) -> list:
 def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
     root = Path(data_root)
     out_file = root / "normalized" / "jobs.json"
-    saved, texts = (read_json(out_file, default=None) or {}).get("jobs", []), PostingTexts(root)
+    saved, texts = (read_list(out_file, "jobs", whole=False) or {}).get("jobs", []), PostingTexts(root)
     existing = with_texts(saved, texts)
     by_key = {j["job_key"]: j for j in existing}
     result = NormalizeResult()

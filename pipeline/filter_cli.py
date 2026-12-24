@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from .filtering import FilterError, load_filters, run_filters, today_in
-from .storage import read_jobs, read_json
+from .storage import read_jobs, read_list
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, FILTERS = ROOT / "data", ROOT / "filters.toml"
@@ -76,7 +76,7 @@ def cmd_run(args):
 
 
 def cmd_why(args):
-    doc = read_json(DATA / "matches.json", default=None)
+    doc = read_list(DATA / "matches.json", "matches", "excluded")
     if not doc:
         print("No matches file yet. Run:  python -m pipeline.filter_cli run")
         return 1

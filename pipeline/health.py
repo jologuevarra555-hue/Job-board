@@ -17,6 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import board
+from .storage import read_list
 
 STATES = ("Failed", "Rate-limited", "Partial", "Stale", "Unknown", "Waiting", "Healthy", "Paused")
 CALM = ("Healthy", "Paused", "Waiting")
@@ -117,7 +118,11 @@ def priority(r):
 
 def overview(root, now, data, raw_keys, unavailable, rows):
     """Board-level numbers: what is open, what lacks text, what the raw and normalized files disagree on."""
-    jobs = records(read(Path(root) / "data" / "normalized" / "jobs.json"), "jobs", "job_key")
+    try:
+        norm = read_list(Path(root) / "data" / "normalized" / "jobs.json", "jobs")
+    except (OSError, ValueError, RecursionError):
+        norm = None
+    jobs = records(norm if isinstance(norm, dict) else None, "jobs", "job_key")
     if jobs is None or data is None:
         return {}
     try:
@@ -146,7 +151,6 @@ def overview(root, now, data, raw_keys, unavailable, rows):
                            "not on the board yet", action="Usually fixed by the next collection. If it stays, "
                            "compare the save time with the last normalize step.")
     readable = len(rows) > len(unavailable)
-    norm = read(Path(root) / "data" / "normalized" / "jobs.json") or {}
     return dict(generated=stamp(instant(norm.get("generated_at"))), today=data["today"],
                 open=data["count"], missing=data["count"] - data["with_text"], hidden=len(data.get("hidden", [])),
                 day=recent(24), week=recent(168), unknownDates=len(eligible) - len(valid),

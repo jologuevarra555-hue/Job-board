@@ -105,6 +105,21 @@ class SaveData(unittest.TestCase):
         sd.save(self.a)
         self.assertIn("data/normalized/rejected.json", self.remote_files())
 
+    def test_a_job_list_in_parts_is_saved_whole(self):         # pipeline/storage.py write_list
+        parts = [NORM, "data/normalized/jobs-2.json", "data/normalized/jobs-13.json", "data/matches-2.json"]
+        for n, rel in enumerate(parts):
+            write(self.a, rel, {"parts": 13, "jobs": [n]})
+        write(self.a, "data/normalized/jobs-old.json", {"jobs": ["not one of them"]})
+        self.assertEqual(sd.save(self.a), 0)
+        self.assertEqual([self.on_main(rel)["jobs"] for rel in parts], [[n] for n in range(4)])
+        write(self.a, parts[1], {"parts": 13, "jobs": [1], "generated_at": "t"})            # only its time: left alone
+        write(self.a, parts[2], {"jobs": []})
+        self.assertEqual(sd.save(self.a), 0)
+        self.assertEqual([self.on_main(rel)["jobs"] for rel in parts], [[0], [1], [], [3]])
+        self.assertNotIn("generated_at", self.on_main(parts[1]))
+        self.assertTrue(all(sd.DERIVED(rel) for rel in parts + ["data/normalized/rejected.json"]))
+        self.assertFalse(any(sd.DERIVED(rel) for rel in (RAW, "data/labour.json", "data/normalized/jobs-old.json")))
+
     def test_the_list_of_jobs_abroad_is_kept(self):             # else every run reads those pages again (Teck, RBC)
         write(self.a, "data/raw/teck/elsewhere.json", {"https://jobs.teck.com/job/1/": {"countries": ["Chile"]}})
         sd.save(self.a)
