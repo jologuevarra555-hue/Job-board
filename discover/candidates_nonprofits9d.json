@@ -1,0 +1,485 @@
+{
+ "note": "Chat 3, list 9d: Ontario charities not looked at before (docs/NONPROFITS.md), 2026-12-24. Run: only = list:nonprofits9d",
+ "candidates": [
+  {
+   "name": "Access Community Services Port Hope",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "accesscommunityservices.ca"
+  },
+  {
+   "name": "Aisling Discoveries",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "aislingdiscoveries.on.ca"
+  },
+  {
+   "name": "AlphaPlus",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "alphaplus.ca"
+  },
+  {
+   "name": "Barrie and Area Food Bank",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "barriefoodbank.org"
+  },
+  {
+   "name": "BGC Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "boysandgirlsclubniagara.org"
+  },
+  {
+   "name": "Catholic Family Services of Hamilton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfshw.com"
+  },
+  {
+   "name": "Catholic Family Services Peel Dufferin",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfspd.com"
+  },
+  {
+   "name": "Catholic Family Services Durham",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfsdurham.com"
+  },
+  {
+   "name": "Catholic Family Services Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfstoronto.com"
+  },
+  {
+   "name": "Child and Community Resources",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ccrconnect.ca"
+  },
+  {
+   "name": "Child Development Institute",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "childdevelop.ca"
+  },
+  {
+   "name": "Children First Essex",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "children-first.ca"
+  },
+  {
+   "name": "Children's Aid Society Oxford",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "casoxford.on.ca"
+  },
+  {
+   "name": "Children's Mental Health Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cmho.org"
+  },
+  {
+   "name": "Christian Resource Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tcrc.ca"
+  },
+  {
+   "name": "Community Care of St. Catharines and Thorold",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitycarestca.ca"
+  },
+  {
+   "name": "Community Living Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitylivingontario.ca"
+  },
+  {
+   "name": "Community Living Durham North",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cldurhamnorth.ca"
+  },
+  {
+   "name": "Community Living Ajax-Pickering",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cl-ap.org"
+  },
+  {
+   "name": "Community Living Georgina",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitylivinggeorgina.com"
+  },
+  {
+   "name": "Community Living Grimsby",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cl-grimsbylincoln.ca"
+  },
+  {
+   "name": "Community Living Port Colborne-Wainfleet",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clpcwainfleet.org"
+  },
+  {
+   "name": "Community Living Kincardine and District",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clkd.ca"
+  },
+  {
+   "name": "Community Living Quinte West",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clqw.ca"
+  },
+  {
+   "name": "Community Living Belleville",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitylivingbelleville.org"
+  },
+  {
+   "name": "Community Living Cambridge",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clcambridge.ca"
+  },
+  {
+   "name": "Community Living Stratford",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clsa.ca"
+  },
+  {
+   "name": "Community Living Timmins",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cltic.ca"
+  },
+  {
+   "name": "Community Living Owen Sound",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitylivingowensound.ca"
+  },
+  {
+   "name": "Community Living Walkerton",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clwalkerton.org"
+  },
+  {
+   "name": "Community Living South Huron",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clsh.ca"
+  },
+  {
+   "name": "Community Living Wallaceburg",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "getintocommunityliving.com"
+  },
+  {
+   "name": "Community Living Central York",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clcy.ca"
+  },
+  {
+   "name": "Community Living Trent Highlands",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clth.ca"
+  },
+  {
+   "name": "Community Living Prince Edward",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clpe.ca"
+  },
+  {
+   "name": "Community Living North Bay",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitylivingnorthbay.org"
+  },
+  {
+   "name": "Community Living Espanola",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clespanola.ca"
+  },
+  {
+   "name": "Community Living West Nipissing",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clwn.ca"
+  },
+  {
+   "name": "Distress Centres of Greater Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dcogt.com"
+  },
+  {
+   "name": "Family Service Thames Valley",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "familyservicethamesvalley.com"
+  },
+  {
+   "name": "Family Counselling Cambridge",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fcccnd.com"
+  },
+  {
+   "name": "Family Service York",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fsyr.ca"
+  },
+  {
+   "name": "Feed Scarborough",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "feedscarborough.ca"
+  },
+  {
+   "name": "Four Villages CHC",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "4villageschc.ca"
+  },
+  {
+   "name": "Griffin Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "griffincentre.org"
+  },
+  {
+   "name": "Hospice Vaughan",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hospicevaughan.com"
+  },
+  {
+   "name": "Houselink",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "houselink.on.ca"
+  },
+  {
+   "name": "Huron Perth Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hpcentre.on.ca"
+  },
+  {
+   "name": "Inn From the Cold",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "innfromthecold.ca"
+  },
+  {
+   "name": "John Howard Peterborough",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "jhsptbo.com"
+  },
+  {
+   "name": "KW Multicultural Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kwmc.on.ca"
+  },
+  {
+   "name": "Mary Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "marycentre.ca"
+  },
+  {
+   "name": "Mothercraft",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mothercraft.ca"
+  },
+  {
+   "name": "Muki Baum",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mukibaum.com"
+  },
+  {
+   "name": "Oak Park Neighbourhood Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "opnc.ca"
+  },
+  {
+   "name": "Kerr Street Mission",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kerrstreet.com"
+  },
+  {
+   "name": "Open Hands",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "openhands.ca"
+  },
+  {
+   "name": "Kawartha Participation Projects",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kpp.ca"
+  },
+  {
+   "name": "Peel Children's Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "peelcc.org"
+  },
+  {
+   "name": "Parkdale Activity-Recreation Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "parc.on.ca"
+  },
+  {
+   "name": "Planned Parenthood Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ppt.on.ca"
+  },
+  {
+   "name": "Rygiel Supports",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "rygiel.ca"
+  },
+  {
+   "name": "Senior Persons Living Connected",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "splc.ca"
+  },
+  {
+   "name": "Stonegate CHC",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stonegatechc.org"
+  },
+  {
+   "name": "Thunder Bay Counselling",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tbaycounselling.com"
+  },
+  {
+   "name": "Traverse Independence",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "travind.ca"
+  },
+  {
+   "name": "Youth Assisting Youth",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "yay.org"
+  },
+  {
+   "name": "Yellow Brick House",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "yellowbrickhouse.org"
+  },
+  {
+   "name": "Women's Crisis Services Waterloo",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wcswr.org"
+  },
+  {
+   "name": "Women's Resources Kawartha",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "womensresources.ca"
+  },
+  {
+   "name": "Victim Services Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "victimservicestoronto.com"
+  },
+  {
+   "name": "Toronto People With AIDS Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pwatoronto.org"
+  },
+  {
+   "name": "St. Leonard's Place Peel",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stleonardsplace.com"
+  },
+  {
+   "name": "St. Leonard's Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "st-leonards.ca"
+  },
+  {
+   "name": "St. Joseph Immigrant Women's Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stjosephwomen.on.ca"
+  },
+  {
+   "name": "Southdown",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "southdown.on.ca"
+  },
+  {
+   "name": "ESS Support Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "esssupportservices.ca"
+  },
+  {
+   "name": "Storefront Humber",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "storefronthumber.ca"
+  },
+  {
+   "name": "Bernard Betel Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "betelcentre.org"
+  },
+  {
+   "name": "North York Seniors Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "nyseniors.org"
+  }
+ ]
+}
