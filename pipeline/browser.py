@@ -20,6 +20,7 @@ import threading
 from contextlib import contextmanager
 from urllib.parse import urlsplit
 
+from . import own_scraper
 from .fetch import FetchError
 
 _ONE_AT_A_TIME = threading.Lock()     # sources run in parallel lanes; one browser at a time is plenty
@@ -40,6 +41,8 @@ def available() -> bool:
 
 
 def _launch(p):
+    if own_scraper.on():
+        return own_scraper.launch(p)
     path = os.environ.get("JF_CHROME")
     if path:
         return p.chromium.launch(executable_path=path)
@@ -258,12 +261,15 @@ def visit():
     """with browser.visit() as v: v.pages(...), v.html(...). Raises FetchError when the browser cannot start."""
     if not available():
         raise FetchError("the browser reader is not installed (pip install playwright)")
-    from playwright.sync_api import Error as PlaywrightError, sync_playwright
+    if own_scraper.on():
+        sync_playwright, PlaywrightError = own_scraper.sync_playwright, own_scraper.browser_error()
+    else:
+        from playwright.sync_api import Error as PlaywrightError, sync_playwright
     try:
         with _ONE_AT_A_TIME, sync_playwright() as p:
             browser = _launch(p)
             try:
-                yield Visit(browser.new_context(), PlaywrightError)
+                yield Visit(own_scraper.new_context(browser) if own_scraper.on() else browser.new_context(), PlaywrightError)
             finally:
                 browser.close()
     except PlaywrightError as e:

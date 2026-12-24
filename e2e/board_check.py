@@ -58,6 +58,62 @@ def wait_for_jobs(page):
     check("no passkey is asked for", page.locator("input[type=password]").count() == 0)
 
 
+def advanced_filter(pg, everything):
+    """Keywords joined by AND and OR, in Job Lens. Their counts must add up, and agree with the search bar."""
+    def count():
+        """The count once it has stood still for a moment: it follows shortly after the jobs."""
+        said, same = "", 0
+        for _ in range(100):
+            pg.wait_for_timeout(100)
+            now = pg.inner_text("#count")
+            same = same + 1 if now == said and now[:1].isdigit() and "checking" not in now else 0
+            said = now
+            if same == 10:
+                break
+        return int(said.split()[0])
+
+    def ask(*keywords):
+        pg.click("#lens")
+        pg.click("#clear")
+        for n, (how, word) in enumerate(keywords):
+            if n:
+                pg.click("#addOr" if how == "or" else "#addAnd")
+            pg.locator("#keywords input").nth(n).fill(word)
+        said = pg.inner_text("#keywordsRead")
+        pg.click("#apply")
+        return count(), said
+
+    def search(text):
+        pg.fill("#q", text)
+        pg.wait_for_timeout(300)
+        found = count()
+        pg.fill("#q", "")
+        pg.wait_for_timeout(300)
+        return found
+    nurse, truck, both = search("nurse"), search("truck"), search("nurse truck")
+    check("a keyword finds what the search bar finds", 0 < nurse < everything and ask(("", "nurse"))[0] == nurse)
+    check("AND needs both keywords", ask(("", "nurse"), ("and", "truck"))[0] == both)
+    either = ask(("", "nurse"), ("or", "truck"))[0]
+    check("OR needs either keyword", either == nurse + truck - both, f"{either}, {nurse} + {truck} - {both} expected")
+    mixed, said = ask(("", "nurse"), ("or", "truck"), ("and", "night"))
+    check("AND and OR together", said == "Jobs that mention (nurse or truck) and night." and 0 < mixed < either, f"{said} {mixed} of {either}")
+    check("each part shows as a chip", pg.locator("#chips button").all_inner_texts()[:2] == ["nurse or truck", "night"])
+    pg.reload()
+    wait_for_jobs(pg)
+    check("the keywords survive a reload", count() == mixed)
+    pg.click("#lens")
+    check("and Job Lens shows them again", pg.inner_text("#keywordsRead") == said and pg.locator("#keywords input").count() == 3)
+    check("Job Lens counts them too", growth.until(pg, f"document.getElementById('apply').textContent.replace(/[^0-9]/g, '') === '{mixed}'", 15),
+          pg.inner_text("#apply"))
+    pg.locator(".join").nth(1).get_by_text("OR").click()
+    check("AND turns into OR", pg.inner_text("#keywordsRead") == "Jobs that mention nurse or truck or night.")
+    pg.locator("#addOr").scroll_into_view_if_needed()
+    pg.screenshot(path=str(OUT / "board-advanced.png"))
+    pg.click("#clear")
+    pg.click("#apply")
+    check("clearing them brings every job back", shows(pg, everything), pg.inner_text("#count"))
+
+
 def main():
     from playwright.sync_api import sync_playwright
     OUT.mkdir(exist_ok=True)
@@ -140,6 +196,7 @@ def main():
         pg.click("#lens")
         pg.click("#clear")
         pg.click("#apply")
+        advanced_filter(pg, len(shown))
         # Stars need a Google sign-in. This test site has no sign-in set up, so tapping a star explains that and
         # stars nothing, and stars an older version kept in the browser are cleared on load.
         notices = []

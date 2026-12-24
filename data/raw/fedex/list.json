@@ -1,10 +1,554 @@
 {
-  "read_at": "2026-12-23T18:21:04+00:00",
+  "read_at": "2026-12-24T18:07:54+00:00",
   "complete": true,
-  "sha": "d53aa22ada7e697d4d4dbd2c5bbb1442b6c6249cf7f24b088539670dd1e76a9c",
+  "sha": "a2cf573c883a044c1541ac680a0794c3af5af289dffb146899f22bb594387c1f",
   "next_page": null,
-  "listed": 2869,
+  "listed": 2867,
   "rows": [
+    {
+      "url": "https://careers.fedex.com/p-d-operations-manager/job/P25-405369-1",
+      "job_id": "P25-405369-1",
+      "title": "P&D Operations Manager",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Regina, SK",
+          "street": "2128 EMMET HALL RD"
+        }
+      ],
+      "employment_status": "Full Time",
+      "location": "Regina, SK"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-93286-8",
+      "job_id": "P25-93286-8",
+      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Edmonton, AB",
+          "street": "6364 50TH ST NW"
+        }
+      ],
+      "employment_status": null,
+      "location": "Edmonton, AB"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-93295-3",
+      "job_id": "P25-93295-3",
+      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Saanichton, BC",
+          "street": "6670A BUTLER CR DR"
+        }
+      ],
+      "employment_status": null,
+      "location": "Saanichton, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-93297-3",
+      "job_id": "P25-93297-3",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Comox, BC",
+          "street": "1660 Knight Road"
+        }
+      ],
+      "employment_status": null,
+      "location": "Comox, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-93306-3",
+      "job_id": "P25-93306-3",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Kirkland Lake, ON",
+          "street": "155 ARCHER DRIVE"
+        }
+      ],
+      "employment_status": null,
+      "location": "Kirkland Lake, ON"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-93309-4",
+      "job_id": "P25-93309-4",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "St-Augustin, QC",
+          "street": "125 RUE DE HAMBOURG"
+        }
+      ],
+      "employment_status": null,
+      "location": "St-Augustin, QC"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver/job/P25-93330-16",
+      "job_id": "P25-93330-16",
+      "title": "Package Handler/Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Saint-Laurent, QC",
+          "street": "4041 Rue Sere"
+        }
+      ],
+      "employment_status": null,
+      "location": "Saint-Laurent, QC"
+    },
+    {
+      "url": "https://careers.fedex.com/manutentionnaire-de-colis-occasionnel-non-conducteur-temps-partiel/job/P25-93337-7",
+      "job_id": "P25-93337-7",
+      "title": "Manutentionnaire de colis occasionnel/Non conducteur – Temps partiel­",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Mirabel, QC",
+          "street": "12005 Raymonde de la Roche Suite 200"
+        }
+      ],
+      "employment_status": null,
+      "location": "Mirabel, QC"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-93340-5",
+      "job_id": "P25-93340-5",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Quebec, QC",
+          "street": "5205 Rideau Quebec"
+        }
+      ],
+      "employment_status": null,
+      "location": "Quebec, QC"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-93342-8",
+      "job_id": "P25-93342-8",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Dieppe, NB",
+          "street": "1785 Champlain Street"
+        }
+      ],
+      "employment_status": null,
+      "location": "Dieppe, NB"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-warehouse-like/job/P25-93476-2",
+      "job_id": "P25-93476-2",
+      "title": "Seasonal Package Handler (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Delta, BC",
+          "street": "6849 72 ST"
+        }
+      ],
+      "employment_status": null,
+      "location": "Delta, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-part-time-warehouse-like/job/P25-93468-1",
+      "job_id": "P25-93468-1",
+      "title": "Package Handler - Part Time (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Woodbridge, ON",
+          "street": "45 DI POCE WAY"
+        }
+      ],
+      "employment_status": null,
+      "location": "Woodbridge, ON"
+    },
+    {
+      "url": "https://careers.fedex.com/casual-package-handler-part-time-warehouse-like/job/P25-93417-6",
+      "job_id": "P25-93417-6",
+      "title": "Casual Package Handler - Part Time (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Kingston, ON",
+          "street": "97 Binnington Court"
+        }
+      ],
+      "employment_status": null,
+      "location": "Kingston, ON"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-warehouse-like/job/P25-93484-4",
+      "job_id": "P25-93484-4",
+      "title": "Seasonal Package Handler (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Nepean (ottawa), ON",
+          "street": "1031 MOODIE DR"
+        }
+      ],
+      "employment_status": null,
+      "location": "Nepean (ottawa), ON"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-117831-6",
+      "job_id": "P25-117831-6",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Truro, NS",
+          "street": "196 Lower Turo Road"
+        }
+      ],
+      "employment_status": null,
+      "location": "Truro, NS"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-117833-1",
+      "job_id": "P25-117833-1",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Debert, NS",
+          "street": "44 SPITFIRE ROAD"
+        }
+      ],
+      "employment_status": null,
+      "location": "Debert, NS"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-117834-3",
+      "job_id": "P25-117834-3",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Kentville, NS",
+          "street": "1568 HARRINGTON ROAD"
+        }
+      ],
+      "employment_status": null,
+      "location": "Kentville, NS"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-117835-3",
+      "job_id": "P25-117835-3",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Blockhouse, NS",
+          "street": "936 HWY 325"
+        }
+      ],
+      "employment_status": null,
+      "location": "Blockhouse, NS"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-117836-2",
+      "job_id": "P25-117836-2",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Hebron, NS",
+          "street": "5 FEDEX COURT"
+        }
+      ],
+      "employment_status": null,
+      "location": "Hebron, NS"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-141478-5",
+      "job_id": "P25-141478-5",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Medicine Hat, AB",
+          "street": "4400 BOX SPRINGS ST NW"
+        }
+      ],
+      "employment_status": null,
+      "location": "Medicine Hat, AB"
+    },
+    {
+      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-337195-4",
+      "job_id": "P25-337195-4",
+      "title": "Seasonal Package Handler Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "North Calgary, AB",
+          "street": "566 AERO DR NE"
+        }
+      ],
+      "employment_status": null,
+      "location": "North Calgary, AB"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-162078-4",
+      "job_id": "P25-162078-4",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Kenora, ON",
+          "street": "661-9th Street North Building 3, Unit 2"
+        }
+      ],
+      "employment_status": null,
+      "location": "Kenora, ON"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-216491-8",
+      "job_id": "P25-216491-8",
+      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Thornhill, BC",
+          "street": "3169 KOFOED DRIVE"
+        }
+      ],
+      "employment_status": null,
+      "location": "Thornhill, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver/job/P25-273242-10",
+      "job_id": "P25-273242-10",
+      "title": "Package Handler/Non-Driver",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Lloydminster, SK",
+          "street": "4401 52 ST"
+        }
+      ],
+      "employment_status": null,
+      "location": "Lloydminster, SK"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-328904-4",
+      "job_id": "P25-328904-4",
+      "title": "Package Handler/Non-Driver (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Cranbrook, BC",
+          "street": "1001 INDUSTRIAL RD 2"
+        }
+      ],
+      "employment_status": null,
+      "location": "Cranbrook, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/casual-package-handler-part-time-warehouse-like/job/P25-194715-7",
+      "job_id": "P25-194715-7",
+      "title": "Casual Package Handler - Part Time (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Calgary, AB",
+          "street": "24 Aero Drive NE"
+        }
+      ],
+      "employment_status": null,
+      "location": "Calgary, AB"
+    },
+    {
+      "url": "https://careers.fedex.com/package-handler-warehouse-like/job/P25-280784-4",
+      "job_id": "P25-280784-4",
+      "title": "Package Handler (Warehouse like)",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Dartmouth, NS",
+          "street": "355 WILKINSON AVE"
+        }
+      ],
+      "employment_status": null,
+      "location": "Dartmouth, NS"
+    },
+    {
+      "url": "https://careers.fedex.com/gts-operations-supervisor/job/P25-401798-2",
+      "job_id": "P25-401798-2",
+      "title": "GTS Operations Supervisor",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Mississauga, ON",
+          "street": "6895 Bramalea Road"
+        }
+      ],
+      "employment_status": "Full Time",
+      "location": "Mississauga, ON"
+    },
+    {
+      "url": "https://careers.fedex.com/operations-supervisor/job/P25-406366-1",
+      "job_id": "P25-406366-1",
+      "title": "Operations Supervisor",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Surrey, BC",
+          "street": "101 - 15110 54A Avenue"
+        }
+      ],
+      "employment_status": "Part Time",
+      "location": "Surrey, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/courier/job/P25-406207-1",
+      "job_id": "P25-406207-1",
+      "title": "Courier",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Woodbridge, ON",
+          "street": "45 DI POCE WAY"
+        }
+      ],
+      "employment_status": "Full Time",
+      "location": "Woodbridge, ON"
+    },
+    {
+      "url": "https://careers.fedex.com/customer-rep-station/job/P25-406193-1",
+      "job_id": "P25-406193-1",
+      "title": "Customer Rep-Station",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Langley, BC",
+          "street": "26103 30A AVE"
+        }
+      ],
+      "employment_status": "Part Time",
+      "location": "Langley, BC"
+    },
+    {
+      "url": "https://careers.fedex.com/sr-marketing-specialist/job/P25-406073-1",
+      "job_id": "P25-406073-1",
+      "title": "Sr Marketing Specialist",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Mississauga, ON",
+          "street": "5550 Explorer Drive Suite 600"
+        }
+      ],
+      "employment_status": "Full Time",
+      "location": "Mississauga, ON"
+    },
     {
       "url": "https://careers.fedex.com/sr-courier/job/P25-406064-1",
       "job_id": "P25-406064-1",
@@ -242,499 +786,6 @@
       ],
       "employment_status": "Part Time",
       "location": "London, ON"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-117836-2",
-      "job_id": "P25-117836-2",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Hebron, NS",
-          "street": "5 FEDEX COURT"
-        }
-      ],
-      "employment_status": null,
-      "location": "Hebron, NS"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-141478-5",
-      "job_id": "P25-141478-5",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Medicine Hat, AB",
-          "street": "4400 BOX SPRINGS ST NW"
-        }
-      ],
-      "employment_status": null,
-      "location": "Medicine Hat, AB"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-162078-4",
-      "job_id": "P25-162078-4",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Kenora, ON",
-          "street": "661-9th Street North Building 3, Unit 2"
-        }
-      ],
-      "employment_status": null,
-      "location": "Kenora, ON"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-216491-8",
-      "job_id": "P25-216491-8",
-      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Thornhill, BC",
-          "street": "3169 KOFOED DRIVE"
-        }
-      ],
-      "employment_status": null,
-      "location": "Thornhill, BC"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver/job/P25-273242-10",
-      "job_id": "P25-273242-10",
-      "title": "Package Handler/Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Lloydminster, SK",
-          "street": "4401 52 ST"
-        }
-      ],
-      "employment_status": null,
-      "location": "Lloydminster, SK"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-117835-3",
-      "job_id": "P25-117835-3",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Blockhouse, NS",
-          "street": "936 HWY 325"
-        }
-      ],
-      "employment_status": null,
-      "location": "Blockhouse, NS"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-328904-4",
-      "job_id": "P25-328904-4",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Cranbrook, BC",
-          "street": "1001 INDUSTRIAL RD 2"
-        }
-      ],
-      "employment_status": null,
-      "location": "Cranbrook, BC"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-337195-4",
-      "job_id": "P25-337195-4",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "North Calgary, AB",
-          "street": "566 AERO DR NE"
-        }
-      ],
-      "employment_status": null,
-      "location": "North Calgary, AB"
-    },
-    {
-      "url": "https://careers.fedex.com/casual-package-handler-part-time-warehouse-like/job/P25-194715-7",
-      "job_id": "P25-194715-7",
-      "title": "Casual Package Handler - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Calgary, AB",
-          "street": "24 Aero Drive NE"
-        }
-      ],
-      "employment_status": null,
-      "location": "Calgary, AB"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-warehouse-like/job/P25-280784-4",
-      "job_id": "P25-280784-4",
-      "title": "Package Handler (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Dartmouth, NS",
-          "street": "355 WILKINSON AVE"
-        }
-      ],
-      "employment_status": null,
-      "location": "Dartmouth, NS"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-93282-27",
-      "job_id": "P25-93282-27",
-      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Winnipeg, MB",
-          "street": "1950 SARGENT AVE"
-        }
-      ],
-      "employment_status": null,
-      "location": "Winnipeg, MB"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-93286-8",
-      "job_id": "P25-93286-8",
-      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Edmonton, AB",
-          "street": "6364 50TH ST NW"
-        }
-      ],
-      "employment_status": null,
-      "location": "Edmonton, AB"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-93295-3",
-      "job_id": "P25-93295-3",
-      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Saanichton, BC",
-          "street": "6670A BUTLER CR DR"
-        }
-      ],
-      "employment_status": null,
-      "location": "Saanichton, BC"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-93297-3",
-      "job_id": "P25-93297-3",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Comox, BC",
-          "street": "1660 Knight Road"
-        }
-      ],
-      "employment_status": null,
-      "location": "Comox, BC"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-93306-3",
-      "job_id": "P25-93306-3",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Kirkland Lake, ON",
-          "street": "155 ARCHER DRIVE"
-        }
-      ],
-      "employment_status": null,
-      "location": "Kirkland Lake, ON"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-93309-4",
-      "job_id": "P25-93309-4",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "St-Augustin, QC",
-          "street": "125 RUE DE HAMBOURG"
-        }
-      ],
-      "employment_status": null,
-      "location": "St-Augustin, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-part-time-warehouse-like/job/P25-93318-7",
-      "job_id": "P25-93318-7",
-      "title": "Package Handler/Non-Driver - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Montreal-Est, QC",
-          "street": "8481, Place Marien"
-        }
-      ],
-      "employment_status": null,
-      "location": "Montreal-Est, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver/job/P25-93330-16",
-      "job_id": "P25-93330-16",
-      "title": "Package Handler/Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Saint-Laurent, QC",
-          "street": "4041 Rue Sere"
-        }
-      ],
-      "employment_status": null,
-      "location": "Saint-Laurent, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/manutentionnaire-de-colis-occasionnel-non-conducteur-temps-partiel/job/P25-93337-7",
-      "job_id": "P25-93337-7",
-      "title": "Manutentionnaire de colis occasionnel/Non conducteur – Temps partiel­",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Mirabel, QC",
-          "street": "12005 Raymonde de la Roche Suite 200"
-        }
-      ],
-      "employment_status": null,
-      "location": "Mirabel, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-93340-5",
-      "job_id": "P25-93340-5",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Quebec, QC",
-          "street": "5205 Rideau Quebec"
-        }
-      ],
-      "employment_status": null,
-      "location": "Quebec, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-93342-8",
-      "job_id": "P25-93342-8",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Dieppe, NB",
-          "street": "1785 Champlain Street"
-        }
-      ],
-      "employment_status": null,
-      "location": "Dieppe, NB"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-warehouse-like/job/P25-93484-4",
-      "job_id": "P25-93484-4",
-      "title": "Seasonal Package Handler (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Nepean (ottawa), ON",
-          "street": "1031 MOODIE DR"
-        }
-      ],
-      "employment_status": null,
-      "location": "Nepean (ottawa), ON"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-part-time-warehouse-like/job/P25-93468-1",
-      "job_id": "P25-93468-1",
-      "title": "Package Handler - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Woodbridge, ON",
-          "street": "45 DI POCE WAY"
-        }
-      ],
-      "employment_status": null,
-      "location": "Woodbridge, ON"
-    },
-    {
-      "url": "https://careers.fedex.com/casual-package-handler-part-time-warehouse-like/job/P25-93417-6",
-      "job_id": "P25-93417-6",
-      "title": "Casual Package Handler - Part Time (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Kingston, ON",
-          "street": "97 Binnington Court"
-        }
-      ],
-      "employment_status": null,
-      "location": "Kingston, ON"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-warehouse-like/job/P25-93476-2",
-      "job_id": "P25-93476-2",
-      "title": "Seasonal Package Handler (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Delta, BC",
-          "street": "6849 72 ST"
-        }
-      ],
-      "employment_status": null,
-      "location": "Delta, BC"
-    },
-    {
-      "url": "https://careers.fedex.com/package-handler-non-driver-warehouse-like/job/P25-117831-6",
-      "job_id": "P25-117831-6",
-      "title": "Package Handler/Non-Driver (Warehouse like)",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Truro, NS",
-          "street": "196 Lower Turo Road"
-        }
-      ],
-      "employment_status": null,
-      "location": "Truro, NS"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-117833-1",
-      "job_id": "P25-117833-1",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Debert, NS",
-          "street": "44 SPITFIRE ROAD"
-        }
-      ],
-      "employment_status": null,
-      "location": "Debert, NS"
-    },
-    {
-      "url": "https://careers.fedex.com/seasonal-package-handler-non-driver/job/P25-117834-3",
-      "job_id": "P25-117834-3",
-      "title": "Seasonal Package Handler Non-Driver",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Kentville, NS",
-          "street": "1568 HARRINGTON ROAD"
-        }
-      ],
-      "employment_status": null,
-      "location": "Kentville, NS"
-    },
-    {
-      "url": "https://careers.fedex.com/p-d-operations-manager/job/P25-405369-1",
-      "job_id": "P25-405369-1",
-      "title": "P&D Operations Manager",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Regina, SK",
-          "street": "2128 EMMET HALL RD"
-        }
-      ],
-      "employment_status": "Full Time",
-      "location": "Regina, SK"
     },
     {
       "url": "https://careers.fedex.com/customer-rep-station/job/P25-405428-1",
@@ -1179,23 +1230,6 @@
       "location": "Chicoutimi, QC"
     },
     {
-      "url": "https://careers.fedex.com/courier/job/P25-404251-1",
-      "job_id": "P25-404251-1",
-      "title": "Courier",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Clairmont, AB",
-          "street": "6901 98 ST"
-        }
-      ],
-      "employment_status": "Part Time",
-      "location": "Clairmont, AB"
-    },
-    {
       "url": "https://careers.fedex.com/sr-vehicle-technician-pud/job/P25-404012-1",
       "job_id": "P25-404012-1",
       "title": "Sr Vehicle Technician - PUD",
@@ -1279,23 +1313,6 @@
       ],
       "employment_status": "Full Time",
       "location": "Dorval, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/customer-rep-station/job/P25-402839-1",
-      "job_id": "P25-402839-1",
-      "title": "Customer Rep-Station",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Nisku, AB",
-          "street": "9126 130 ST SW"
-        }
-      ],
-      "employment_status": "Part Time",
-      "location": "Nisku, AB"
     },
     {
       "url": "https://careers.fedex.com/courier/job/P25-396478-1",
@@ -2369,23 +2386,6 @@
       "location": "Saint-Laurent, QC"
     },
     {
-      "url": "https://careers.fedex.com/operations-administrator-ii/job/P25-402840-1",
-      "job_id": "P25-402840-1",
-      "title": "Operations Administrator II",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Nisku, AB",
-          "street": "9126 130 ST SW"
-        }
-      ],
-      "employment_status": "Part Time",
-      "location": "Nisku, AB"
-    },
-    {
       "url": "https://careers.fedex.com/casual-courier-4/job/P25-402704-1",
       "job_id": "P25-402704-1",
       "title": "Casual Courier-4",
@@ -2656,40 +2656,6 @@
       ],
       "employment_status": "Part Time",
       "location": "Saint Hubert, QC"
-    },
-    {
-      "url": "https://careers.fedex.com/courier/job/P25-404271-1",
-      "job_id": "P25-404271-1",
-      "title": "Courier",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Mount Pearl, NL",
-          "street": "26 BECLIN ROAD"
-        }
-      ],
-      "employment_status": "Part Time",
-      "location": "Mount Pearl, NL"
-    },
-    {
-      "url": "https://careers.fedex.com/sr-courier/job/P25-404184-1",
-      "job_id": "P25-404184-1",
-      "title": "Sr Courier",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Barrie, ON",
-          "street": "1 Big Bay Point Road"
-        }
-      ],
-      "employment_status": "Full Time",
-      "location": "Barrie, ON"
     },
     {
       "url": "https://careers.fedex.com/courier-port-mcneill/job/P25-386122-2",

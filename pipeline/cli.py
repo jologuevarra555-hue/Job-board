@@ -103,6 +103,12 @@ def has_listed_jobs(root, source) -> bool:
         return True
 
 
+# When a shared server refused this many employers in a row (HTTP 429, "too many requests"), the rest of them wait for the next
+# run. In the six runs of 2026-12-22 to 24, 2 of Workday wd3's employers were still read after that point, while the refusals
+# (90 seconds each) held up publishing everyone else's new jobs by up to half an hour.
+REFUSALS = 6
+
+
 def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False,
                   only_new=False, on_read=None):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
@@ -169,9 +175,23 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
         finally:
             deadline.reset(token)
 
+    def one_lane(members):
+        read, refused = {}, 0
+        for s in members:
+            if refused >= REFUSALS and s.get("enabled", True) is not False:
+                say(f"[server_busy] {s['id']}: not read this run (the server it shares refused {REFUSALS} employers in a row). "
+                    "Its saved jobs are kept; it goes first on the next run.", flush=True)
+                read[s["id"]] = (s["id"], s.get("company") or s["id"], "failure",
+                                 "[server_busy] not read this run (its shared server refuses more requests); saved jobs kept")
+                continue
+            row = read[s["id"]] = one_in_time(s)
+            if row[2] != "paused":
+                refused = refused + 1 if row[2] == "failure" and "HTTP 429" in row[3] else 0
+        return read
+
     with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "10")))) as pool:
         done = {}
-        for part in pool.map(lambda ss: [(x["id"], one_in_time(x)) for x in ss], [lanes[n] for n in turns]):
+        for part in pool.map(one_lane, [lanes[n] for n in turns]):
             done.update(part)
     rows = [done[s["id"]] for s in sources]
     for _, _, outcome, _ in rows:

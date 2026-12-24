@@ -132,6 +132,14 @@ class ListOnSeveralPages(unittest.TestCase):
             r = own_pages.fetch_source(self.SRC, tmp, fetch_fn=fetch, robots_fn=robots, sleep=lambda s: None)
         return r, [u for u in asked if "/list" in u]
 
+    def test_every_other_list_is_read_also_after_one_that_adds_nothing(self):          # YM Inc.: offices and shops, 2026-12-24
+        lists = ["https://jobs.example.ca/list?page=1", "https://jobs.example.ca/list?page=2"]
+        with patch.object(self, "SRC", {**{k: v for k, v in self.SRC.items() if k != "more_pages"}, "more_urls": lists}):
+            r, asked = self.read()
+            self.assertEqual((r.status, asked), ("ok", [self.SRC["url"], *lists]))
+            self.assertIn("4 postings", r.message)
+            self.assertNotEqual(self.read(broken="page=2")[0].status, "ok")            # one list missing: nothing is closed
+
     def test_reads_on_until_a_page_adds_nothing(self):
         r, lists = self.read()
         self.assertEqual((r.status, len(r.postings), len(lists)), ("ok", 4, 3))

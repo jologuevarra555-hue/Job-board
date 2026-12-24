@@ -9,8 +9,8 @@ How the site works, and what this does (read-only, as a visitor who is not signe
  * A job's poster (page1800?poster=<number>) has the whole posting: duties, conditions, essential and asset
    qualifications, who can apply, how to apply and the contact.
  * Some departments advertise on their own site instead: their poster only says "You will leave the GC Jobs Web site"
-   with a link. That outside page is then opened (a plain download, or Firecrawl when the page needs a browser and the
-   FIRECRAWL_API_KEY secret is set) and its text is used; the job's Apply link points there.
+   with a link. That outside page is then opened (a plain download; Scrapling's browser when the page needs one; Firecrawl
+   as the last resort, when the FIRECRAWL_API_KEY secret is set) and its text is used; the job's Apply link points there.
  * The site serves no robots.txt (the server closes the connection on that address), which is read as "no rules", the
    same as a missing file.
 No HTTP happens in the parse functions."""

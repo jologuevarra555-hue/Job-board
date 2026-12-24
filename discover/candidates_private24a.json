@@ -1,0 +1,653 @@
+{
+ "note": "The Private chat's twenty-fourth list, part a: private schools and colleges, insurance, home builders and shops that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Albert College",
+   "kind": "private",
+   "province": "ON",
+   "domain": "albertcollege.ca",
+   "start": [
+    "https://www.albertcollege.ca/careers"
+   ]
+  },
+  {
+   "name": "Elmwood School",
+   "kind": "private",
+   "province": "ON",
+   "domain": "elmwood.ca",
+   "start": [
+    "https://www.elmwood.ca/careers"
+   ]
+  },
+  {
+   "name": "Stanstead College",
+   "kind": "private",
+   "province": "QC",
+   "domain": "stansteadcollege.com",
+   "start": [
+    "https://www.stansteadcollege.com/careers"
+   ]
+  },
+  {
+   "name": "Trafalgar School for Girls",
+   "kind": "private",
+   "province": "QC",
+   "domain": "trafalgar.qc.ca",
+   "start": [
+    "https://www.trafalgar.qc.ca/careers"
+   ]
+  },
+  {
+   "name": "Miss Edgar's and Miss Cramp's School",
+   "kind": "private",
+   "province": "QC",
+   "domain": "ecs.qc.ca",
+   "start": [
+    "https://www.ecs.qc.ca/careers"
+   ]
+  },
+  {
+   "name": "West Island College",
+   "kind": "private",
+   "province": "AB",
+   "domain": "westislandcollege.ab.ca",
+   "start": [
+    "https://www.westislandcollege.ab.ca/careers"
+   ]
+  },
+  {
+   "name": "Armbrae Academy",
+   "kind": "private",
+   "province": "NS",
+   "domain": "armbrae.ns.ca",
+   "start": [
+    "https://www.armbrae.ns.ca/careers"
+   ]
+  },
+  {
+   "name": "Sacred Heart School of Halifax",
+   "kind": "private",
+   "province": "NS",
+   "domain": "shsh.ca",
+   "start": [
+    "https://www.shsh.ca/careers"
+   ]
+  },
+  {
+   "name": "Triton Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "tritoncanada.ca",
+   "start": [
+    "https://www.tritoncanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Medix College",
+   "kind": "private",
+   "province": "ON",
+   "domain": "medixcollege.ca",
+   "start": [
+    "https://www.medixcollege.ca/careers"
+   ]
+  },
+  {
+   "name": "Anderson College",
+   "kind": "private",
+   "province": "ON",
+   "domain": "andersoncollege.com",
+   "start": [
+    "https://www.andersoncollege.com/careers"
+   ]
+  },
+  {
+   "name": "Oxford College",
+   "kind": "private",
+   "province": "ON",
+   "domain": "oxfordedu.ca",
+   "start": [
+    "https://www.oxfordedu.ca/careers"
+   ]
+  },
+  {
+   "name": "Robertson College",
+   "kind": "private",
+   "province": "MB",
+   "domain": "robertsoncollege.com",
+   "start": [
+    "https://www.robertsoncollege.com/careers"
+   ]
+  },
+  {
+   "name": "Academy of Learning Career College",
+   "kind": "private",
+   "province": "ON",
+   "domain": "academyoflearning.com",
+   "start": [
+    "https://www.academyoflearning.com/careers"
+   ]
+  },
+  {
+   "name": "Mathnasium Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mathnasium.ca",
+   "start": [
+    "https://www.mathnasium.ca/careers"
+   ]
+  },
+  {
+   "name": "ILSC Education Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ilsc.com",
+   "start": [
+    "https://www.ilsc.com/careers"
+   ]
+  },
+  {
+   "name": "EF Education First Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ef.com",
+   "start": [
+    "https://www.ef.com/careers"
+   ]
+  },
+  {
+   "name": "Berlitz Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "berlitz.com",
+   "start": [
+    "https://www.berlitz.com/careers"
+   ]
+  },
+  {
+   "name": "McDougall Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mcdougallinsurance.com",
+   "start": [
+    "https://www.mcdougallinsurance.com/careers"
+   ]
+  },
+  {
+   "name": "Mitchell & Whale",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mitchellandwhale.com",
+   "start": [
+    "https://www.mitchellandwhale.com/careers"
+   ]
+  },
+  {
+   "name": "Surex",
+   "kind": "private",
+   "province": "AB",
+   "domain": "surex.com",
+   "start": [
+    "https://www.surex.com/careers"
+   ]
+  },
+  {
+   "name": "Billyard Insurance Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "thebig.ca",
+   "start": [
+    "https://www.thebig.ca/careers"
+   ]
+  },
+  {
+   "name": "Excalibur Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "excaliburinsurance.ca",
+   "start": [
+    "https://www.excaliburinsurance.ca/careers"
+   ]
+  },
+  {
+   "name": "Johnson Insurance",
+   "kind": "private",
+   "province": "NL",
+   "domain": "johnson.ca",
+   "start": [
+    "https://www.johnson.ca/careers"
+   ]
+  },
+  {
+   "name": "Trillium Mutual Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "trilliummutual.com",
+   "start": [
+    "https://www.trilliummutual.com/careers"
+   ]
+  },
+  {
+   "name": "Optimum General",
+   "kind": "private",
+   "province": "QC",
+   "domain": "optimum-general.com",
+   "start": [
+    "https://www.optimum-general.com/careers"
+   ]
+  },
+  {
+   "name": "Unica Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "unicainsurance.com",
+   "start": [
+    "https://www.unicainsurance.com/careers"
+   ]
+  },
+  {
+   "name": "Echelon Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "echeloninsurance.ca",
+   "start": [
+    "https://www.echeloninsurance.ca/careers"
+   ]
+  },
+  {
+   "name": "Pembridge Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pembridge.com",
+   "start": [
+    "https://www.pembridge.com/careers"
+   ]
+  },
+  {
+   "name": "Zenith Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "zenithinsurance.ca",
+   "start": [
+    "https://www.zenithinsurance.ca/careers"
+   ]
+  },
+  {
+   "name": "GMS",
+   "kind": "private",
+   "province": "SK",
+   "domain": "gms.ca",
+   "start": [
+    "https://www.gms.ca/careers"
+   ]
+  },
+  {
+   "name": "Sagicor Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sagicor.com",
+   "start": [
+    "https://www.sagicor.com/careers"
+   ]
+  },
+  {
+   "name": "Royal LePage",
+   "kind": "private",
+   "province": "ON",
+   "domain": "royallepage.ca",
+   "start": [
+    "https://www.royallepage.ca/careers"
+   ]
+  },
+  {
+   "name": "Sotheby's International Realty Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sothebysrealty.ca",
+   "start": [
+    "https://www.sothebysrealty.ca/careers"
+   ]
+  },
+  {
+   "name": "Zolo",
+   "kind": "private",
+   "province": "ON",
+   "domain": "zolo.ca",
+   "start": [
+    "https://www.zolo.ca/careers"
+   ]
+  },
+  {
+   "name": "Shane Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "shanehomes.com",
+   "start": [
+    "https://www.shanehomes.com/careers"
+   ]
+  },
+  {
+   "name": "Cardel Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "cardelhomes.com",
+   "start": [
+    "https://www.cardelhomes.com/careers"
+   ]
+  },
+  {
+   "name": "Truman Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "trumanhomes.com",
+   "start": [
+    "https://www.trumanhomes.com/careers"
+   ]
+  },
+  {
+   "name": "Melcor Developments",
+   "kind": "private",
+   "province": "AB",
+   "domain": "melcor.ca",
+   "start": [
+    "https://www.melcor.ca/careers"
+   ]
+  },
+  {
+   "name": "Landmark Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "landmarkhomes.ca",
+   "start": [
+    "https://www.landmarkhomes.ca/careers"
+   ]
+  },
+  {
+   "name": "Sterling Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "sterlingedmonton.com",
+   "start": [
+    "https://www.sterlingedmonton.com/careers"
+   ]
+  },
+  {
+   "name": "Pacesetter Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "yourpacesetter.ca",
+   "start": [
+    "https://www.yourpacesetter.ca/careers"
+   ]
+  },
+  {
+   "name": "Richcraft Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "richcraft.com",
+   "start": [
+    "https://www.richcraft.com/careers"
+   ]
+  },
+  {
+   "name": "Claridge Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "claridgehomes.com",
+   "start": [
+    "https://www.claridgehomes.com/careers"
+   ]
+  },
+  {
+   "name": "Urbandale",
+   "kind": "private",
+   "province": "ON",
+   "domain": "urbandale.com",
+   "start": [
+    "https://www.urbandale.com/careers"
+   ]
+  },
+  {
+   "name": "Taggart Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "taggart.ca",
+   "start": [
+    "https://www.taggart.ca/careers"
+   ]
+  },
+  {
+   "name": "Caivan",
+   "kind": "private",
+   "province": "ON",
+   "domain": "caivan.com",
+   "start": [
+    "https://www.caivan.com/careers"
+   ]
+  },
+  {
+   "name": "Fernbrook Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fernbrookhomes.com",
+   "start": [
+    "https://www.fernbrookhomes.com/careers"
+   ]
+  },
+  {
+   "name": "Geranium",
+   "kind": "private",
+   "province": "ON",
+   "domain": "geranium.com",
+   "start": [
+    "https://www.geranium.com/careers"
+   ]
+  },
+  {
+   "name": "Tribute Communities",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mytribute.ca",
+   "start": [
+    "https://www.mytribute.ca/careers"
+   ]
+  },
+  {
+   "name": "Marlin Spring",
+   "kind": "private",
+   "province": "ON",
+   "domain": "marlinspring.com",
+   "start": [
+    "https://www.marlinspring.com/careers"
+   ]
+  },
+  {
+   "name": "Lifetime Developments",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lifetimedevelopments.com",
+   "start": [
+    "https://www.lifetimedevelopments.com/careers"
+   ]
+  },
+  {
+   "name": "Lanterra Developments",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lanterradevelopments.com",
+   "start": [
+    "https://www.lanterradevelopments.com/careers"
+   ]
+  },
+  {
+   "name": "CentreCourt",
+   "kind": "private",
+   "province": "ON",
+   "domain": "centrecourt.com",
+   "start": [
+    "https://www.centrecourt.com/careers"
+   ]
+  },
+  {
+   "name": "Pinnacle International",
+   "kind": "private",
+   "province": "BC",
+   "domain": "pinnacleinternational.ca",
+   "start": [
+    "https://www.pinnacleinternational.ca/careers"
+   ]
+  },
+  {
+   "name": "Cressey Development",
+   "kind": "private",
+   "province": "BC",
+   "domain": "cressey.com",
+   "start": [
+    "https://www.cressey.com/careers"
+   ]
+  },
+  {
+   "name": "Adera Development",
+   "kind": "private",
+   "province": "BC",
+   "domain": "adera.com",
+   "start": [
+    "https://www.adera.com/careers"
+   ]
+  },
+  {
+   "name": "Townline",
+   "kind": "private",
+   "province": "BC",
+   "domain": "townline.ca",
+   "start": [
+    "https://www.townline.ca/careers"
+   ]
+  },
+  {
+   "name": "PC Urban Properties",
+   "kind": "private",
+   "province": "BC",
+   "domain": "pcurban.ca",
+   "start": [
+    "https://www.pcurban.ca/careers"
+   ]
+  },
+  {
+   "name": "Hungerford Properties",
+   "kind": "private",
+   "province": "BC",
+   "domain": "hungerfordproperties.com",
+   "start": [
+    "https://www.hungerfordproperties.com/careers"
+   ]
+  },
+  {
+   "name": "BMTC Group (Brault & Martineau)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "braultetmartineau.com",
+   "start": [
+    "https://www.braultetmartineau.com/careers"
+   ]
+  },
+  {
+   "name": "Corbeil Appliances",
+   "kind": "private",
+   "province": "QC",
+   "domain": "corbeilelectro.com",
+   "start": [
+    "https://www.corbeilelectro.com/careers"
+   ]
+  },
+  {
+   "name": "2001 Audio Video",
+   "kind": "private",
+   "province": "ON",
+   "domain": "2001audiovideo.com",
+   "start": [
+    "https://www.2001audiovideo.com/careers"
+   ]
+  },
+  {
+   "name": "Grand & Toy",
+   "kind": "private",
+   "province": "ON",
+   "domain": "grandandtoy.com",
+   "start": [
+    "https://www.grandandtoy.com/careers"
+   ]
+  },
+  {
+   "name": "EB Games Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ebgames.ca",
+   "start": [
+    "https://www.ebgames.ca/careers"
+   ]
+  },
+  {
+   "name": "Source for Sports",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sourceforsports.ca",
+   "start": [
+    "https://www.sourceforsports.ca/careers"
+   ]
+  },
+  {
+   "name": "Play It Again Sports",
+   "kind": "private",
+   "province": "ON",
+   "domain": "playitagainsports.com",
+   "start": [
+    "https://www.playitagainsports.com/careers"
+   ]
+  },
+  {
+   "name": "Canadian Appliance Source",
+   "kind": "private",
+   "province": "ON",
+   "domain": "canadianappliance.ca",
+   "start": [
+    "https://www.canadianappliance.ca/careers"
+   ]
+  },
+  {
+   "name": "Coast Appliances",
+   "kind": "private",
+   "province": "BC",
+   "domain": "coastappliances.ca",
+   "start": [
+    "https://www.coastappliances.ca/careers"
+   ]
+  },
+  {
+   "name": "Goemans Appliances",
+   "kind": "private",
+   "province": "ON",
+   "domain": "goemans.com",
+   "start": [
+    "https://www.goemans.com/careers"
+   ]
+  },
+  {
+   "name": "Peavey Mart",
+   "kind": "private",
+   "province": "AB",
+   "domain": "peaveymart.com",
+   "start": [
+    "https://www.peaveymart.com/careers"
+   ]
+  },
+  {
+   "name": "TSC Stores",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tscstores.com",
+   "start": [
+    "https://www.tscstores.com/careers"
+   ]
+  }
+ ]
+}

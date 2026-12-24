@@ -13,7 +13,7 @@
 
 It opens the page in a browser on the machine running the collection (GitHub's runner; the Collect jobs workflow installs
 Scrapling and its browser) and turns the finished page into Markdown, the same shape Firecrawl returns, so one parser reads
-both. Used when Firecrawl has no key, is out of credits, or cannot be reached. If Scrapling is not installed, available()
+both. If Scrapling is not installed, available()
 is False and nothing here runs.
 
 On GitHub's runner, when the backup is first needed and Scrapling is not installed yet, it installs Scrapling and its browser
@@ -33,6 +33,7 @@ import time
 from collections import Counter
 from urllib.parse import urlsplit
 
+from . import own_scraper
 from .fetch import FetchError, Fetched, utcnow
 
 TIMEOUT_MS = 60_000
@@ -53,6 +54,8 @@ _failed_hosts: Counter = Counter()
 
 
 def available() -> bool:
+    if own_scraper.on():
+        return True
     try:
         import markdownify  # noqa: F401
         from scrapling.fetchers import Fetcher, StealthyFetcher  # noqa: F401
@@ -132,6 +135,8 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
     """The address read through Scrapling, in the same shape fetch.fetch returns. FetchError when the backup is off,
     out of time for this run, has given up on this site, or cannot read it either.
     payload: JSON to send (a POST data request); those are only downloaded, never opened in the browser."""
+    if own_scraper.on():
+        return own_scraper.fetch(url, expect=expect, max_bytes=max_bytes, payload=payload)
     host = urlsplit(url).netloc.lower()
     with _lock:
         if not _state["on"]:
@@ -202,6 +207,12 @@ def scrape(url: str, *, fetcher=None, wait_selector="h2", raw=False) -> Fetched:
     wait_selector: an element the finished page has (the portal's job title is an h2); None waits for the network only.
     raw=True: the finished page's HTML instead of Markdown (for readers that parse the page themselves)."""
     try:
+        if fetcher is None and own_scraper.on():
+            got = own_scraper.render(url, selector=wait_selector)
+            if not raw:
+                got.body = to_markdown(got.body.decode("utf-8", errors="replace")).encode("utf-8")
+                got.content_type, got.sha256 = "text/markdown", hashlib.sha256(got.body).hexdigest()
+            return got
         if fetcher is None:
             from scrapling.fetchers import StealthyFetcher as fetcher
         wait = {"wait_selector": wait_selector, "wait_selector_state": "attached"} if wait_selector else {}

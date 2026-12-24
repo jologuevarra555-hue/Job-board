@@ -22,7 +22,7 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       # Always main, never the chat branch that started the merge.
       - name: Get the code
@@ -60,8 +60,8 @@ jobs:
         if: steps.look.outputs.found == 'true'
         continue-on-error: true
         env:
-          JF_FETCH_BUDGET: "900"
-        run: timeout --kill-after=30s 18m python -m pipeline.cli fetch-enabled --only-new --summary "$GITHUB_STEP_SUMMARY"
+          JF_FETCH_BUDGET: "1800"
+        run: timeout --kill-after=30s 33m python -m pipeline.cli fetch-enabled --only-new --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Update the job list
         if: steps.fetch.outputs.any_ok == 'true'

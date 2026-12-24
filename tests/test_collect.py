@@ -281,6 +281,38 @@ class FetchBudget(unittest.TestCase):
         self.assertEqual([r[0] for r in rows], ["recent", "older", "never", "broken"])       # the summary keeps its order
 
 
+class ABusySharedServer(unittest.TestCase):
+    def read(self, answers, **lane):
+        """The outcome of each employer when the server gives these answers, and the order in which they were asked."""
+        asked = []
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": f"e{n:02}", "company": f"e{n:02}", "url": f"https://e{n:02}.ca/", **lane} for n in range(len(answers))]}))
+
+            def fake(s, out, delay):
+                asked.append(s["id"])
+                return RunResult(*answers[int(s["id"][1:])])
+            with mock.patch.dict("os.environ", {"JF_PARALLEL": "1"}):
+                rows, _, _ = cli.fetch_enabled(Path(tmp), run=fake, say=lambda *a, **k: None)
+        return [r[3][1:r[3].index("]")] for r in rows], asked
+
+    NO, YES = ("fetch_failed", "https://x.ca/robots.txt: HTTP 429; saved postings kept"), ("ok", "fine")
+
+    def test_after_six_refusals_in_a_row_the_rest_waits(self):
+        got, asked = self.read([self.YES] + [self.NO] * 6 + [self.YES] * 3, lane="one")
+        self.assertEqual(got, ["ok"] + ["fetch_failed"] * 6 + ["server_busy"] * 3)
+        self.assertEqual(len(asked), 7)
+
+    def test_a_server_that_answers_in_between_is_asked_on(self):
+        got, asked = self.read(([self.NO] * 5 + [self.YES]) * 3, lane="one")
+        self.assertEqual((len(asked), got.count("ok"), got.count("server_busy")), (18, 3, 0))
+
+    def test_other_failures_and_other_servers_do_not_count(self):
+        broken = ("fetch_failed", "https://x.ca/: HTTP 500; saved postings kept")
+        self.assertNotIn("server_busy", self.read([broken] * 9, lane="one")[0])
+        self.assertNotIn("server_busy", self.read([self.NO] * 9)[0])            # each on a server of its own
+
+
 class OnlySlow(unittest.TestCase):
     def test_only_slow_sources(self):
         with tempfile.TemporaryDirectory() as tmp:

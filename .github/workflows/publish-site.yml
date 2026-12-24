@@ -33,7 +33,7 @@ jobs:
     outputs:
       publish: ${{ steps.compare.outputs.publish }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30      # about 2 now; it grows with the number of jobs (free: GitHub allows up to 360)
     steps:
       - name: Get the code (with the newest job data)
         uses: actions/checkout@v7
@@ -48,6 +48,7 @@ jobs:
       - name: Build the job board
         env:
           FIREBASE_WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
+          PROJECT_KB: ${{ github.event.repository.size }}      # for the dashboard's early warning
         run: python scripts/build_site.py _site | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Compare with the public site

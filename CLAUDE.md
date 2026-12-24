@@ -22,6 +22,20 @@ The board must feel legitimate: real, well-known employers only.
   asking the owner.
 - Only the owner changes this rule. Details: "Where jobs may come from" in `docs/HANDOFF.md`.
 
+## How pages may be read (owner's rule, 2026-12-24; replaces every older "a refusal is a no" line in these notes)
+The goal is to get every job from employers' official job sites, as long as it is **safe for the owner**.
+- **Allowed:** reading a public job page although robots.txt says no, it answers "forbidden" (403) or 429, it carries a "noindex" tag, or it shows
+  a robot check. Reading like a normal browser, solving a robot check and using a proxy are allowed too.
+- **Order: plain download first, then Scrapling, then Firecrawl** only as the last resort. The owner plans to make their own version of Scrapling the
+  only reader: see `docs/SCRAPER_PLAN.md`.
+- **Not allowed: anything dangerous.** Do not read a site, and tell the owner, when it is fake or a scam, is reported for viruses or phishing, has a broken
+  security certificate, sends visitors to a strange address, or wants a program downloaded. Never run or open a file that a job site hands out, other than
+  reading a posting (web page, data or PDF).
+- **Public pages only,** as before: nothing behind a sign-in, no accounts or passwords, no applications sent.
+- **Do not overload a site:** keep the pauses between pages. It also keeps us from being blocked.
+- **"Where jobs may come from" has not changed:** official job sites only, never Job Bank (not reliable), LinkedIn or Indeed.
+- Details: the same heading in `docs/HANDOFF.md`.
+
 ## How to save (automatic; several chats never cancel each other)
 - Save ONLY with `scripts/safe-push.sh "what changed"`. Chats NEVER push to `main`.
   No plain `git push`, no force-push, no `git reset` to an old copy. **No approval popup is needed; the owner wants this fully automatic.**

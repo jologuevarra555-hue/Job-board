@@ -132,6 +132,22 @@ class PublishedSite(unittest.TestCase):
         report = json.loads((self.tmp / "full" / "health.json").read_text(encoding="utf-8"))
         self.assertEqual(report["recommendations"][0]["title"], "The site is running out of room")
 
+    def test_the_owner_hears_in_time_that_publishing_gets_slow(self):
+        """The warning follows the timer in the workflow file, so raising one raises the other."""
+        root = self.tmp / "timer"
+        (root / ".github/workflows").mkdir(parents=True)
+        self.assertEqual(self.mod.minutes_allowed(root), 10)                      # no workflow file: GitHub's old setting
+        (root / ".github/workflows/publish-site.yml").write_text("jobs:\n  build:\n    timeout-minutes: 30\n  deploy:\n    timeout-minutes: 5\n")
+        self.assertEqual(self.mod.minutes_allowed(root), 30)
+        self.assertGreaterEqual(self.mod.minutes_allowed(), 10)
+        self.assertEqual(self.mod.slow(17 * 60, 30), [])
+        self.assertIn("19 of the 30 minutes", self.mod.slow(19 * 60, 30)[0]["why"])
+
+    def test_the_owner_hears_in_time_that_the_history_gets_large(self):
+        for quiet in ("", "307672", "not a number"):
+            self.assertEqual(self.mod.history(quiet), [])
+        self.assertIn("812 MB", self.mod.history("812345")[0]["why"])
+
     def test_posting_text_is_published_apart_from_the_list(self):
         """Every job's posting text is in the file of text/ that its key picks, and board.json knows each file's version."""
         got = self.board
