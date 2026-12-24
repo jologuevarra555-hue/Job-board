@@ -4,7 +4,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 264)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 265)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
@@ -105,20 +105,25 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    **UKG only** (robots.txt forbids the list): Skeena, Coastal Community, Boulevard Club, RP Investment Advisors, CTDI, O2E Brands, Dejero. **iCIMS:** Match Retail, Martin Brower (Reyes). **No reader:** General Bank (UKG Ready), Syntax (SuccessFactors classic), 360insights (Rippling, 403), Servier and Crédit Agricole CIB (their own job portals). Jobs only on Indeed, LinkedIn or CareerBeacon: Actemium, FacilityOS, Mobile Climate Control.
    No jobs in Canada or none listed: OceanaGold, Lundin Gold, Laserax, Magnus, Orange Traffic, TerraVest, Fairfax; Fortis's companies have their own entries. Left out: Aylo (adult websites).
    About 28 refuse readers, do not answer or have no careers page (Fortuna, Cantiro, Lundbeck, MCAN, Marcon, Whirlpool, Zoetis, Kitco and others).
-   **Sixteenth list** (161 names, `candidates_private16a.json`, `16b`): well-known makers, carriers, chip makers, care homes, schools, child care and hotels that no other list had. Looked up 2026-12-24: 32 entries prepared (from `keystoneenv` to `oxfordlearning`, the last ones before `winnipeg`), off until their trial. `dump_private39` and `dump_private40` sample 65 careers pages without a known system.
+   **Sixteenth list** (161 names, `candidates_private16a.json`, `16b`): well-known makers, carriers, chip makers, care homes, schools, child care and hotels that no other list had. Looked up 2026-12-24: 32 entries prepared and tried the same day. **On** (19): `keystoneenv`, `gwal`, `savaria`, `weidmuller`, `uniboard`, `rundle`, `pedalheads`, `giveandgo`, `multicolor`, `pointswest`, `nors`, `skyworks`, `onsemi`, `jamfilled`, `ludia`, `acebeverage`, `marcusmillichap`, `lambweston`, `oxfordlearning`.
+   Off: `beckhoff` (US list only), `stmicro` (404), `texasinstruments` (not the usual Oracle list), `honeybee` and `polestar` (no jobs that day). To try again with a filter for Canadian addresses: `mohawk`, `chobani`, `getinge`, `aligntech`; Workday refused: `vaderstad`; not tried: `analogdevices`, `sonoco`; `psicro` (155 jobs worldwide, needs a full run).
    **UKG:** Ag Growth International, Unilock. **iCIMS:** Lennox, H&R Block. Liebherr and UniFirst: old SuccessFactors and Taleo behind their own job pages (in the samples). FP Canada's page only shows other companies' ads.
    About 45 were not found, refuse readers or have no careers page (Weston Foods, Yara, Voortman, VersaCold, Rosenau, AMJ Campbell, Aquilini, Busy Bees, Dana Hospitality, Money Mart, Humanscale, Mercier, Lauzon and others).
-   **Seventeenth list** (72 names, `candidates_private17a.json`): law and consulting firms, banks, aerospace, marine, wind, oil and gas, food wholesale. To look up with `only` = `list:private17a`.
+   **Seventeenth list** (72 names, `candidates_private17a.json`): law and consulting firms, banks, aerospace, marine, wind, oil and gas, food wholesale. Looked up 2026-12-24.
+   **Prepared from this list and from `dump_private39`/`40`** (48, from `macdon` to `trapeze`, the last ones before `winnipeg`): off until their trial. `dump_private41` samples 22 more pages.
+   **UKG:** Paymentus, Vecima, Morton and Windsor Salt, Bourgault. **iCIMS:** Tree of Life. **No reader:** CMLS (Rippling), Groq (Gem), Murphy Oil (old SuccessFactors). Jobs only on Indeed: SeedMaster, CEFA. **Robot check:** Plasp, Sharon Village Care Homes, BCM Insurance, Pacrim. **Not found or refused:** Hana Bank, Collabria, Haywood, Alvarez & Marsal, Leonardo DRS, Heddle, Mecaer, Repsol, PETRONAS, MEG, Pratts, Core-Mark, PH&N, Bank of China.
+   **Eighteenth list** (65 names, `candidates_private18a.json`): shops, appliances, pet food, vitamins, car service, restaurants. To look up with `only` = `list:private18a`.
+   **Nineteenth list** (`candidates_private19a.json`): machinery dealers, automation, lighting, plumbing, forest, farm supply and food ingredient makers. To look up with `only` = `list:private19a`.
    Town wordings for about 40 employers (`place_wording`) gave 230 jobs their town on 2026-12-24, the Extendicare homes from its own list of homes. Supremex's plants in Illinois and Massachusetts go off by themselves: `own_pages.py` now keeps a place abroad that `place_pattern` finds.
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
 **How to add an employer**
-1. *Which hiring system?* Put the names in a new `discover/candidates_private18a.json` (copy the layout of 8a: name, kind, province, domain, start;
+1. *Which hiring system?* Put the names in a new `discover/candidates_private20a.json` (copy the layout of 8a: name, kind, province, domain, start;
    a name may stand on one list only), save, then start **Find job sites** on `main` with
-   `only` = `list:private18a`. About 90 names fit in one run (30 minutes at most):
+   `only` = `list:private20a`. About 90 names fit in one run (30 minutes at most):
    ```bash
-   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private18a"
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private20a"
    ```
    Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
 2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on,
@@ -127,7 +132,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private41.txt` and run `only` = `dump:dump_private41`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private42.txt` and run `only` = `dump:dump_private42`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**

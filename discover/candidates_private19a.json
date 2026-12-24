@@ -1,0 +1,797 @@
+{
+ "note": "The Private chat's nineteenth list, part a: machinery dealers, automation, lighting, plumbing, forest, farm supply and food ingredient names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Hecla Quebec",
+   "kind": "private",
+   "province": "QC",
+   "domain": "hecla.com",
+   "start": [
+    "https://www.hecla.com/careers"
+   ]
+  },
+  {
+   "name": "Coeur Mining (Silvertip)",
+   "kind": "private",
+   "province": "BC",
+   "domain": "coeur.com",
+   "start": [
+    "https://www.coeur.com/careers"
+   ]
+  },
+  {
+   "name": "G Mining Ventures",
+   "kind": "private",
+   "province": "QC",
+   "domain": "gmin.gold",
+   "start": [
+    "https://www.gmin.gold/careers"
+   ]
+  },
+  {
+   "name": "Harmac Pacific",
+   "kind": "private",
+   "province": "BC",
+   "domain": "harmacpacific.com",
+   "start": [
+    "https://www.harmacpacific.com/careers"
+   ]
+  },
+  {
+   "name": "Chantiers Chibougamau",
+   "kind": "private",
+   "province": "QC",
+   "domain": "chibou.com",
+   "start": [
+    "https://www.chibou.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Remabec",
+   "kind": "private",
+   "province": "QC",
+   "domain": "remabec.com",
+   "start": [
+    "https://www.remabec.com/careers"
+   ]
+  },
+  {
+   "name": "Arbec Forest Products",
+   "kind": "private",
+   "province": "QC",
+   "domain": "arbec.ca",
+   "start": [
+    "https://www.arbec.ca/careers"
+   ]
+  },
+  {
+   "name": "Goodfellow",
+   "kind": "private",
+   "province": "QC",
+   "domain": "goodfellowinc.com",
+   "start": [
+    "https://www.goodfellowinc.com/careers"
+   ]
+  },
+  {
+   "name": "Knauf Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "knauf.com",
+   "start": [
+    "https://www.knauf.com/careers"
+   ]
+  },
+  {
+   "name": "Bartle & Gibson",
+   "kind": "private",
+   "province": "AB",
+   "domain": "bartlegibson.com",
+   "start": [
+    "https://www.bartlegibson.com/careers"
+   ]
+  },
+  {
+   "name": "Bradford White Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bradfordwhitecanada.com",
+   "start": [
+    "https://www.bradfordwhitecanada.com/careers"
+   ]
+  },
+  {
+   "name": "Rheem Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rheem.com",
+   "start": [
+    "https://www.rheem.com/careers"
+   ]
+  },
+  {
+   "name": "A. O. Smith Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "aosmith.com",
+   "start": [
+    "https://www.aosmith.com/careers"
+   ]
+  },
+  {
+   "name": "Navien Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "navieninc.com",
+   "start": [
+    "https://www.navieninc.com/careers"
+   ]
+  },
+  {
+   "name": "Viessmann Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "viessmann.ca",
+   "start": [
+    "https://www.viessmann.ca/careers"
+   ]
+  },
+  {
+   "name": "LIXIL Canada (American Standard)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lixil.com",
+   "start": [
+    "https://www.lixil.com/careers"
+   ]
+  },
+  {
+   "name": "Electromate",
+   "kind": "private",
+   "province": "ON",
+   "domain": "electromate.com",
+   "start": [
+    "https://www.electromate.com/careers"
+   ]
+  },
+  {
+   "name": "Hubbell Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hubbell.com",
+   "start": [
+    "https://www.hubbell.com/careers"
+   ]
+  },
+  {
+   "name": "Legrand Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "legrand.ca",
+   "start": [
+    "https://www.legrand.ca/careers"
+   ]
+  },
+  {
+   "name": "Prysmian Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "prysmian.com",
+   "start": [
+    "https://www.prysmian.com/careers"
+   ]
+  },
+  {
+   "name": "Signify Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "signify.com",
+   "start": [
+    "https://www.signify.com/careers"
+   ]
+  },
+  {
+   "name": "Acuity Brands Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "acuitybrands.com",
+   "start": [
+    "https://www.acuitybrands.com/careers"
+   ]
+  },
+  {
+   "name": "Lumenpulse (LMPG)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lmpg.com",
+   "start": [
+    "https://www.lmpg.com/careers"
+   ]
+  },
+  {
+   "name": "Liteline",
+   "kind": "private",
+   "province": "ON",
+   "domain": "liteline.com",
+   "start": [
+    "https://www.liteline.com/careers"
+   ]
+  },
+  {
+   "name": "Rittal Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rittal.com",
+   "start": [
+    "https://www.rittal.com/careers"
+   ]
+  },
+  {
+   "name": "Turck Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "turck.ca",
+   "start": [
+    "https://www.turck.ca/careers"
+   ]
+  },
+  {
+   "name": "Pepperl+Fuchs Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pepperl-fuchs.com",
+   "start": [
+    "https://www.pepperl-fuchs.com/careers"
+   ]
+  },
+  {
+   "name": "SICK Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sick.com",
+   "start": [
+    "https://www.sick.com/careers"
+   ]
+  },
+  {
+   "name": "ifm electronic Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ifm.com",
+   "start": [
+    "https://www.ifm.com/careers"
+   ]
+  },
+  {
+   "name": "Keyence Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "keyence.ca",
+   "start": [
+    "https://www.keyence.ca/careers"
+   ]
+  },
+  {
+   "name": "Cognex Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "cognex.com",
+   "start": [
+    "https://www.cognex.com/careers"
+   ]
+  },
+  {
+   "name": "Omron Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "omron.com",
+   "start": [
+    "https://www.omron.com/careers"
+   ]
+  },
+  {
+   "name": "Yaskawa Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "yaskawa.com",
+   "start": [
+    "https://www.yaskawa.com/careers"
+   ]
+  },
+  {
+   "name": "FANUC Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fanucamerica.com",
+   "start": [
+    "https://www.fanucamerica.com/careers"
+   ]
+  },
+  {
+   "name": "NTN Bearing Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ntnamericas.com",
+   "start": [
+    "https://www.ntnamericas.com/careers"
+   ]
+  },
+  {
+   "name": "Regal Rexnord Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "regalrexnord.com",
+   "start": [
+    "https://www.regalrexnord.com/careers"
+   ]
+  },
+  {
+   "name": "Applied Industrial Technologies Canada",
+   "kind": "private",
+   "province": "SK",
+   "domain": "applied.com",
+   "start": [
+    "https://www.applied.com/careers"
+   ]
+  },
+  {
+   "name": "Motion Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "motion.com",
+   "start": [
+    "https://www.motion.com/careers"
+   ]
+  },
+  {
+   "name": "Cervus Equipment",
+   "kind": "private",
+   "province": "AB",
+   "domain": "cervusequipment.com",
+   "start": [
+    "https://www.cervusequipment.com/careers"
+   ]
+  },
+  {
+   "name": "Pattison Agriculture",
+   "kind": "private",
+   "province": "SK",
+   "domain": "pattisonag.com",
+   "start": [
+    "https://www.pattisonag.com/careers"
+   ]
+  },
+  {
+   "name": "Young's Equipment",
+   "kind": "private",
+   "province": "SK",
+   "domain": "youngs.ca",
+   "start": [
+    "https://www.youngs.ca/careers"
+   ]
+  },
+  {
+   "name": "Mazergroup",
+   "kind": "private",
+   "province": "MB",
+   "domain": "mazergroup.ca",
+   "start": [
+    "https://www.mazergroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Enns Brothers",
+   "kind": "private",
+   "province": "MB",
+   "domain": "ennsbrothers.com",
+   "start": [
+    "https://www.ennsbrothers.com/careers"
+   ]
+  },
+  {
+   "name": "Green Tractors",
+   "kind": "private",
+   "province": "ON",
+   "domain": "greentractors.ca",
+   "start": [
+    "https://www.greentractors.ca/careers"
+   ]
+  },
+  {
+   "name": "Premier Equipment",
+   "kind": "private",
+   "province": "ON",
+   "domain": "premierequipment.ca",
+   "start": [
+    "https://www.premierequipment.ca/careers"
+   ]
+  },
+  {
+   "name": "Huron Tractor",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hurontractor.com",
+   "start": [
+    "https://www.hurontractor.com/careers"
+   ]
+  },
+  {
+   "name": "CLAAS of America Canada",
+   "kind": "private",
+   "province": "SK",
+   "domain": "claasofamerica.com",
+   "start": [
+    "https://www.claasofamerica.com/careers"
+   ]
+  },
+  {
+   "name": "Behlen Industries",
+   "kind": "private",
+   "province": "MB",
+   "domain": "behlen.ca",
+   "start": [
+    "https://www.behlen.ca/careers"
+   ]
+  },
+  {
+   "name": "Meridian Manufacturing",
+   "kind": "private",
+   "province": "SK",
+   "domain": "meridianmfg.com",
+   "start": [
+    "https://www.meridianmfg.com/careers"
+   ]
+  },
+  {
+   "name": "Convey-All Industries",
+   "kind": "private",
+   "province": "MB",
+   "domain": "convey-all.com",
+   "start": [
+    "https://www.convey-all.com/careers"
+   ]
+  },
+  {
+   "name": "Walinga",
+   "kind": "private",
+   "province": "ON",
+   "domain": "walinga.com",
+   "start": [
+    "https://www.walinga.com/careers"
+   ]
+  },
+  {
+   "name": "Lely Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lely.com",
+   "start": [
+    "https://www.lely.com/careers"
+   ]
+  },
+  {
+   "name": "DeLaval Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "delaval.com",
+   "start": [
+    "https://www.delaval.com/careers"
+   ]
+  },
+  {
+   "name": "GEA Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "gea.com",
+   "start": [
+    "https://www.gea.com/careers"
+   ]
+  },
+  {
+   "name": "Semex",
+   "kind": "private",
+   "province": "ON",
+   "domain": "semex.com",
+   "start": [
+    "https://www.semex.com/careers"
+   ]
+  },
+  {
+   "name": "Holstein Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "holstein.ca",
+   "start": [
+    "https://www.holstein.ca/careers"
+   ]
+  },
+  {
+   "name": "Masterfeeds (Alltech)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "masterfeeds.com",
+   "start": [
+    "https://www.masterfeeds.com/careers"
+   ]
+  },
+  {
+   "name": "Trouw Nutrition Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "trouwnutrition.ca",
+   "start": [
+    "https://www.trouwnutrition.ca/careers"
+   ]
+  },
+  {
+   "name": "Ceres Global Ag",
+   "kind": "private",
+   "province": "SK",
+   "domain": "ceresglobalagcorp.com",
+   "start": [
+    "https://www.ceresglobalagcorp.com/careers"
+   ]
+  },
+  {
+   "name": "FMC Canada",
+   "kind": "private",
+   "province": "SK",
+   "domain": "fmc.com",
+   "start": [
+    "https://www.fmc.com/careers"
+   ]
+  },
+  {
+   "name": "UPL Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "upl-ltd.com",
+   "start": [
+    "https://www.upl-ltd.com/careers"
+   ]
+  },
+  {
+   "name": "Nufarm Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "nufarm.com",
+   "start": [
+    "https://www.nufarm.com/careers"
+   ]
+  },
+  {
+   "name": "ADAMA Canada",
+   "kind": "private",
+   "province": "MB",
+   "domain": "adama.com",
+   "start": [
+    "https://www.adama.com/careers"
+   ]
+  },
+  {
+   "name": "Gowan Canada",
+   "kind": "private",
+   "province": "MB",
+   "domain": "gowanco.com",
+   "start": [
+    "https://www.gowanco.com/careers"
+   ]
+  },
+  {
+   "name": "Weetabix Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "weetabix.ca",
+   "start": [
+    "https://www.weetabix.ca/careers"
+   ]
+  },
+  {
+   "name": "Aspire Bakeries Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "aspirebakeries.com",
+   "start": [
+    "https://www.aspirebakeries.com/careers"
+   ]
+  },
+  {
+   "name": "Rich Products Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "richs.com",
+   "start": [
+    "https://www.richs.com/careers"
+   ]
+  },
+  {
+   "name": "Dawn Foods Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dawnfoods.com",
+   "start": [
+    "https://www.dawnfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Puratos Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "puratos.ca",
+   "start": [
+    "https://www.puratos.ca/careers"
+   ]
+  },
+  {
+   "name": "AB Mauri Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "abmauri.com",
+   "start": [
+    "https://www.abmauri.com/careers"
+   ]
+  },
+  {
+   "name": "Ingredion Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ingredion.com",
+   "start": [
+    "https://www.ingredion.com/careers"
+   ]
+  },
+  {
+   "name": "Primient Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "primient.com",
+   "start": [
+    "https://www.primient.com/careers"
+   ]
+  },
+  {
+   "name": "McCormick Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mccormickcorporation.com",
+   "start": [
+    "https://www.mccormickcorporation.com/careers"
+   ]
+  },
+  {
+   "name": "Griffith Foods Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "griffithfoods.com",
+   "start": [
+    "https://www.griffithfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Kerry Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kerry.com",
+   "start": [
+    "https://www.kerry.com/careers"
+   ]
+  },
+  {
+   "name": "Givaudan Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "givaudan.com",
+   "start": [
+    "https://www.givaudan.com/careers"
+   ]
+  },
+  {
+   "name": "IFF Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "iff.com",
+   "start": [
+    "https://www.iff.com/careers"
+   ]
+  },
+  {
+   "name": "Symrise Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "symrise.com",
+   "start": [
+    "https://www.symrise.com/careers"
+   ]
+  },
+  {
+   "name": "dsm-firmenich Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dsm-firmenich.com",
+   "start": [
+    "https://www.dsm-firmenich.com/careers"
+   ]
+  },
+  {
+   "name": "Sensient Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sensient.com",
+   "start": [
+    "https://www.sensient.com/careers"
+   ]
+  },
+  {
+   "name": "Novonesis Canada",
+   "kind": "private",
+   "province": "SK",
+   "domain": "novonesis.com",
+   "start": [
+    "https://www.novonesis.com/careers"
+   ]
+  },
+  {
+   "name": "Kinnikinnick Foods",
+   "kind": "private",
+   "province": "AB",
+   "domain": "kinnikinnick.com",
+   "start": [
+    "https://www.kinnikinnick.com/careers"
+   ]
+  },
+  {
+   "name": "Holcim Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "holcim.com",
+   "start": [
+    "https://www.holcim.com/careers"
+   ]
+  },
+  {
+   "name": "Agrocentre (Synagri)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "synagri.ca",
+   "start": [
+    "https://www.synagri.ca/careers"
+   ]
+  },
+  {
+   "name": "Westeel",
+   "kind": "private",
+   "province": "MB",
+   "domain": "westeel.com",
+   "start": [
+    "https://www.westeel.com/careers"
+   ]
+  },
+  {
+   "name": "Genex Coop Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "genex.coop",
+   "start": [
+    "https://www.genex.coop/careers"
+   ]
+  },
+  {
+   "name": "Ultima Foods",
+   "kind": "private",
+   "province": "QC",
+   "domain": "ultimayog.ca",
+   "start": [
+    "https://www.ultimayog.ca/careers"
+   ]
+  },
+  {
+   "name": "Lesaffre Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lesaffre.com",
+   "start": [
+    "https://www.lesaffre.com/careers"
+   ]
+  }
+ ]
+}

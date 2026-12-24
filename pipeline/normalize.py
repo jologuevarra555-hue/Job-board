@@ -70,6 +70,8 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
                   "salary_text": st.get("salary_text"), "closing_date": st.get("closing_date"),
                   "closing_date_text": st.get("closing_date_text"), "application_email": None,
                   "document_location": st.get("location")}
+        if st.get("work_address") and re.fullmatch(r"\d+ possible locations", st.get("location") or "", re.I):
+            fields["document_location"] = st["work_address"]      # National Bank: read before avature.py used the towns its page names
         fields = {k: None if isinstance(v, str) and not v.strip() else v for k, v in fields.items()}   # blank = not given
         if _year_typo(st.get("posted_date"), fields["closing_date"]):
             fields["closing_date_text"] = fields["closing_date_text"] or fields["closing_date"]

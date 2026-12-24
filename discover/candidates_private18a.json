@@ -1,0 +1,590 @@
+{
+ "note": "The Private chat's eighteenth list, part a: shop, appliance, pet food, vitamin, car service and restaurant names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Suzy Shier",
+   "kind": "private",
+   "province": "QC",
+   "domain": "suzyshier.com",
+   "start": [
+    "https://www.suzyshier.com/careers"
+   ]
+  },
+  {
+   "name": "MUJI Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "muji.com",
+   "start": [
+    "https://www.muji.com/careers"
+   ]
+  },
+  {
+   "name": "Mango Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mango.com",
+   "start": [
+    "https://www.mango.com/careers"
+   ]
+  },
+  {
+   "name": "Makita Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "makita.ca",
+   "start": [
+    "https://www.makita.ca/careers"
+   ]
+  },
+  {
+   "name": "Milwaukee Tool Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "milwaukeetool.ca",
+   "start": [
+    "https://www.milwaukeetool.ca/careers"
+   ]
+  },
+  {
+   "name": "Matco Tools Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "matcotools.com",
+   "start": [
+    "https://www.matcotools.com/careers"
+   ]
+  },
+  {
+   "name": "Advance Auto Parts Canada (Carquest)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "advanceautoparts.com",
+   "start": [
+    "https://www.advanceautoparts.com/careers"
+   ]
+  },
+  {
+   "name": "Benson Auto Parts",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bensonautoparts.com",
+   "start": [
+    "https://www.bensonautoparts.com/careers"
+   ]
+  },
+  {
+   "name": "Craftsman Collision",
+   "kind": "private",
+   "province": "BC",
+   "domain": "craftsmancollision.com",
+   "start": [
+    "https://www.craftsmancollision.com/careers"
+   ]
+  },
+  {
+   "name": "Mondofix (ProColor, CARSTAR)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "mondofix.com",
+   "start": [
+    "https://www.mondofix.com/careers"
+   ]
+  },
+  {
+   "name": "Krown Rust Control",
+   "kind": "private",
+   "province": "ON",
+   "domain": "krown.com",
+   "start": [
+    "https://www.krown.com/careers"
+   ]
+  },
+  {
+   "name": "Bestar",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bestar.com",
+   "start": [
+    "https://www.bestar.com/careers"
+   ]
+  },
+  {
+   "name": "BDI Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bdicanada.com",
+   "start": [
+    "https://www.bdicanada.com/careers"
+   ]
+  },
+  {
+   "name": "Umbra",
+   "kind": "private",
+   "province": "ON",
+   "domain": "umbra.com",
+   "start": [
+    "https://www.umbra.com/careers"
+   ]
+  },
+  {
+   "name": "Trudeau Corporation",
+   "kind": "private",
+   "province": "QC",
+   "domain": "trudeaucorp.com",
+   "start": [
+    "https://www.trudeaucorp.com/careers"
+   ]
+  },
+  {
+   "name": "Danesco",
+   "kind": "private",
+   "province": "QC",
+   "domain": "danescoinc.com",
+   "start": [
+    "https://www.danescoinc.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe SEB Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "groupeseb.com",
+   "start": [
+    "https://www.groupeseb.com/careers"
+   ]
+  },
+  {
+   "name": "De'Longhi Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "delonghi.com",
+   "start": [
+    "https://www.delonghi.com/careers"
+   ]
+  },
+  {
+   "name": "Breville Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "breville.com",
+   "start": [
+    "https://www.breville.com/careers"
+   ]
+  },
+  {
+   "name": "Dyson Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dyson.com",
+   "start": [
+    "https://www.dyson.com/careers"
+   ]
+  },
+  {
+   "name": "SharkNinja Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "sharkninja.com",
+   "start": [
+    "https://www.sharkninja.com/careers"
+   ]
+  },
+  {
+   "name": "Electrolux Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "electroluxgroup.com",
+   "start": [
+    "https://www.electroluxgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Bose Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bose.com",
+   "start": [
+    "https://www.bose.com/careers"
+   ]
+  },
+  {
+   "name": "Sonos Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sonos.com",
+   "start": [
+    "https://www.sonos.com/careers"
+   ]
+  },
+  {
+   "name": "Royal Canin Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "royalcanin.com",
+   "start": [
+    "https://www.royalcanin.com/careers"
+   ]
+  },
+  {
+   "name": "Champion Petfoods",
+   "kind": "private",
+   "province": "AB",
+   "domain": "championpetfoods.com",
+   "start": [
+    "https://www.championpetfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Petcurean",
+   "kind": "private",
+   "province": "BC",
+   "domain": "petcurean.com",
+   "start": [
+    "https://www.petcurean.com/careers"
+   ]
+  },
+  {
+   "name": "Simmons Pet Food Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "simmonsfoods.com",
+   "start": [
+    "https://www.simmonsfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Hill's Pet Nutrition Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hillspet.ca",
+   "start": [
+    "https://www.hillspet.ca/careers"
+   ]
+  },
+  {
+   "name": "Elanco Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "elanco.com",
+   "start": [
+    "https://www.elanco.com/careers"
+   ]
+  },
+  {
+   "name": "Petland Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "petland.ca",
+   "start": [
+    "https://www.petland.ca/careers"
+   ]
+  },
+  {
+   "name": "Mary Kay Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "marykay.ca",
+   "start": [
+    "https://www.marykay.ca/careers"
+   ]
+  },
+  {
+   "name": "Nu Skin Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nuskin.com",
+   "start": [
+    "https://www.nuskin.com/careers"
+   ]
+  },
+  {
+   "name": "Amway Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "amway.ca",
+   "start": [
+    "https://www.amway.ca/careers"
+   ]
+  },
+  {
+   "name": "USANA Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "usana.com",
+   "start": [
+    "https://www.usana.com/careers"
+   ]
+  },
+  {
+   "name": "WN Pharmaceuticals (webber naturals)",
+   "kind": "private",
+   "province": "BC",
+   "domain": "webbernaturals.com",
+   "start": [
+    "https://www.webbernaturals.com/careers"
+   ]
+  },
+  {
+   "name": "SISU Vitamins",
+   "kind": "private",
+   "province": "BC",
+   "domain": "sisu.com",
+   "start": [
+    "https://www.sisu.com/careers"
+   ]
+  },
+  {
+   "name": "Genuine Health",
+   "kind": "private",
+   "province": "ON",
+   "domain": "genuinehealth.com",
+   "start": [
+    "https://www.genuinehealth.com/careers"
+   ]
+  },
+  {
+   "name": "Community Natural Foods",
+   "kind": "private",
+   "province": "AB",
+   "domain": "communitynaturalfoods.com",
+   "start": [
+    "https://www.communitynaturalfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Goodness Me! Natural Food Market",
+   "kind": "private",
+   "province": "ON",
+   "domain": "goodnessme.ca",
+   "start": [
+    "https://www.goodnessme.ca/careers"
+   ]
+  },
+  {
+   "name": "Body Energy Club",
+   "kind": "private",
+   "province": "BC",
+   "domain": "bodyenergyclub.com",
+   "start": [
+    "https://www.bodyenergyclub.com/careers"
+   ]
+  },
+  {
+   "name": "COWS",
+   "kind": "private",
+   "province": "PE",
+   "domain": "cows.ca",
+   "start": [
+    "https://www.cows.ca/careers"
+   ]
+  },
+  {
+   "name": "Mother Parkers Tea & Coffee",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mother-parkers.com",
+   "start": [
+    "https://www.mother-parkers.com/careers"
+   ]
+  },
+  {
+   "name": "Salt Spring Coffee",
+   "kind": "private",
+   "province": "BC",
+   "domain": "saltspringcoffee.com",
+   "start": [
+    "https://www.saltspringcoffee.com/careers"
+   ]
+  },
+  {
+   "name": "Tetley (Tata Consumer Products Canada)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tetley.ca",
+   "start": [
+    "https://www.tetley.ca/careers"
+   ]
+  },
+  {
+   "name": "Crabby Joe's",
+   "kind": "private",
+   "province": "ON",
+   "domain": "crabbyjoes.com",
+   "start": [
+    "https://www.crabbyjoes.com/careers"
+   ]
+  },
+  {
+   "name": "St. Louis Bar & Grill",
+   "kind": "private",
+   "province": "ON",
+   "domain": "stlouiswings.com",
+   "start": [
+    "https://www.stlouiswings.com/careers"
+   ]
+  },
+  {
+   "name": "Pizzaville",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pizzaville.ca",
+   "start": [
+    "https://www.pizzaville.ca/careers"
+   ]
+  },
+  {
+   "name": "Grinner's Food Systems (Greco Pizza)",
+   "kind": "private",
+   "province": "NS",
+   "domain": "greco.ca",
+   "start": [
+    "https://www.greco.ca/careers"
+   ]
+  },
+  {
+   "name": "Mandarin Restaurant",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mandarinrestaurant.com",
+   "start": [
+    "https://www.mandarinrestaurant.com/careers"
+   ]
+  },
+  {
+   "name": "Firehouse Subs Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "firehousesubs.ca",
+   "start": [
+    "https://www.firehousesubs.ca/careers"
+   ]
+  },
+  {
+   "name": "Arby's Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arbys.ca",
+   "start": [
+    "https://www.arbys.ca/careers"
+   ]
+  },
+  {
+   "name": "Glowbal Restaurant Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "glowbalgroup.com",
+   "start": [
+    "https://www.glowbalgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Freehouse Collective (Donnelly Group)",
+   "kind": "private",
+   "province": "BC",
+   "domain": "freehousecollective.com",
+   "start": [
+    "https://www.freehousecollective.com/careers"
+   ]
+  },
+  {
+   "name": "Charcoal Group of Restaurants",
+   "kind": "private",
+   "province": "ON",
+   "domain": "charcoalgroup.ca",
+   "start": [
+    "https://www.charcoalgroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Symposium Cafe",
+   "kind": "private",
+   "province": "ON",
+   "domain": "symposiumcafe.com",
+   "start": [
+    "https://www.symposiumcafe.com/careers"
+   ]
+  },
+  {
+   "name": "INK Entertainment",
+   "kind": "private",
+   "province": "ON",
+   "domain": "inkentertainment.com",
+   "start": [
+    "https://www.inkentertainment.com/careers"
+   ]
+  },
+  {
+   "name": "OEB Breakfast Co.",
+   "kind": "private",
+   "province": "AB",
+   "domain": "eatoeb.com",
+   "start": [
+    "https://www.eatoeb.com/careers"
+   ]
+  },
+  {
+   "name": "Concorde Entertainment Group",
+   "kind": "private",
+   "province": "AB",
+   "domain": "concordegroup.ca",
+   "start": [
+    "https://www.concordegroup.ca/careers"
+   ]
+  },
+  {
+   "name": "Lagostina and WMF Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "wmf.com",
+   "start": [
+    "https://www.wmf.com/careers"
+   ]
+  },
+  {
+   "name": "Valvoline Great Canadian Oil Change",
+   "kind": "private",
+   "province": "BC",
+   "domain": "gcocltd.com",
+   "start": [
+    "https://www.gcocltd.com/careers"
+   ]
+  },
+  {
+   "name": "RH Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rh.com",
+   "start": [
+    "https://www.rh.com/careers"
+   ]
+  },
+  {
+   "name": "Church's Texas Chicken Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "churchstexaschicken.com",
+   "start": [
+    "https://www.churchstexaschicken.com/careers"
+   ]
+  },
+  {
+   "name": "Menchie's Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "menchies.com",
+   "start": [
+    "https://www.menchies.com/careers"
+   ]
+  },
+  {
+   "name": "GNC Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gnc.ca",
+   "start": [
+    "https://www.gnc.ca/careers"
+   ]
+  }
+ ]
+}

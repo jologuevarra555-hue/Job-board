@@ -120,6 +120,16 @@ class ThroughNormalize(unittest.TestCase):
                          ["Regular Full-Time"] * 3 + ["Temporary Full-Time", "Temporary Part-Time"])
         self.assertFalse([w for j in jobs for w in j["warnings"] if w.startswith("check_")])
 
+    def test_several_places_named_on_the_page_are_the_jobs_place(self):
+        """National Bank's list says "3 possible locations"; the job's page, saved as "work_address", names them."""
+        def place(location, address):
+            p = raw("Manager", "https://e.ca/1", "Manage.")
+            p["structured"] = {"location": location, "work_address": address}
+            return build_job(p, {"id": "t", "company": "T"}, {})["location"]
+        self.assertEqual(place("3 possible locations", "Abbotsford, Langley, Surrey"), "Abbotsford, Langley, Surrey")
+        self.assertEqual(place("Laval", "1 Main St"), "Laval")
+        self.assertEqual(place("2 possible locations", None), "2 possible locations")
+
     def test_a_deadline_with_last_years_number_does_not_hide_the_job(self):
         def closing(posted, closes):
             p = raw("Clerk", "https://e.ca/1", "Clerk. Closing Date: " + closes)
