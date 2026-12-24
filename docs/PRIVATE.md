@@ -4,11 +4,11 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 256)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 258)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
-- The board shows 70,011 jobs from 1,623 employers. About 960 entries are private employers (`"skip_talent_pools"` in `sources.json`, less the non-profits that use it too): about 825 are on,
+- The board shows 70,011 jobs from 1,623 employers. About 960 entries are private employers (`"skip_talent_pools"` in `sources.json`, less the non-profits that use it too): about 840 are on,
   with about 48,900 jobs. Finning (30 of 30) and Stripe are complete, CAE has 72 of 76, TD 272 of 591 so far; Shoppers fills in 400 at a time.
 - **Towns:** a Workday job whose page is not read yet now takes its town from its own address (`pipeline/workday_place.py`; 340 jobs had none). An employer with its own way to write places
   ("ST JEROME STORE - 7147", "Canada - Ottawa ON 2100-112 Kent Street") says so in its entry: `place_wording` (pattern → what to put there) and then `places` (own words → town). Home Depot, Aviva,
@@ -54,7 +54,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    `dialpad`, `benchsci`, `justenergy`, `realmatters`, `genoadesign` (empty lists that day), `candorail` (404), `empirecommunities` (first ten jobs all abroad), `fluevog` (no jobs in Canada that day), `caressantcare` (list filled in by the browser), `nexgen` (robots.txt does not allow the feed).
    **Metro, Food Basics, Super C, Jean Coutu, Brunet: waiting for the owner.** `talent.metro.ca` allows readers (robots.txt: "Allow: /"), but the lists that file names answer 404. The page itself asks `/api/jobs` (with a token from `/api/csrf`,
    index `rs-metro-index-en-prod`, `offset` and `limit`), and it is made to show visitors outside Canada only a few kinds of jobs (IT, butchers...). Our collector runs outside Canada, so asking for everything steps around a limit
-   Metro chose: do not build it unless the owner says yes. Laurentian Bank (`jobs.banquelaurentienne.ca`, 9 jobs) uses the same software. `dump_private31` samples Jean Coutu's own search page.
+   Metro chose: do not build it unless the owner says yes. Laurentian Bank (`jobs.banquelaurentienne.ca`, 9 jobs) uses the same software. Jean Coutu's own search page refuses readers (403).
    **The eleventh list**, `discover/candidates_private11a.json` and `11b.json` (101 names; of 725 well-known names 599 were already covered). Tried 2026-12-23 and **on**: `eurofins` (72), `agatlabs` (62), `skyservice` (34), `houle` (32),
    `intertek` (21), `sandc` (17), `yorkvilleu` (12), `ulsolutions` (9), `bigviking` (5), `southwire`, `electrocables` (4 each), `farrow` (3), `sprott`, `terrapure`, `sheridannurseries` (2 each), `cineflix`, `kidsandcompany` (1 each).
    Off with a note: `baesystems` (1,438 jobs worldwide, no filter for Canada yet), `abmcanada`, `mascocanada`, `navitas`, `silfab` (no jobs in Canada that day). Workday, still to try: `cdk` (no filter for Canada), `sompo` (429). Workday, **on**: `convergint` (51), `canadiansolar` (31), `gategourmet` (16). **UKG only:** Rocky Mountaineer, Canucks Sports, Sunrise Soya, Canadian Bearings.
@@ -62,15 +62,21 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    Copper Mountain, Allianz Assistance, Foss, Lallemand, Kumon, Collingwood School, Herzing. To look at: Nexans (career.nexans.com), G&W, Moen (fbin.com), triOS.
    **The twelfth list** (`12a`, `12b`, 77 names), tried 2026-12-23. **On:** `westower` (42), `tailscale` (37), `lantic` (20), `keewatinair` (18), `svante`, `vertex` (14 each), `omniabio` (11), `execulink` (8), `fieldeffect`,
    `aspectbiosystems` (7 each), `carsonair` (6), `customheli`, `goto` (4 each), `rockymountainsoap`, `zendesk` (3 each), `guilbault` (2).
-   Prepared, off until their trial: `notion`, `plaid`, `webflow`, `openai`, `janeapp`, `floatfinancial`, `clearco`, `rewind` (all with the reader `ashby_pages`; the data address of Ashby answers 401), `anthropic` (737 jobs worldwide), `moderna`, `zipcar` (wd1),
-   `elsevier` (wd3, 429), `turnertownsend`, `robinhoodmarkets`, `mozilla`, `vivaretirement`, `drewlo`, `colabor`, `supremex`, `litens`. Off with a note: `vercel` (no jobs in Canada that day), `grammarly`, `verkada` (404), `nativeshoes` (empty list).
+   Second round, **on** since 2026-12-24: `turnertownsend` (107), `vivaretirement` (26), `janeapp`, `floatfinancial` (20 each), `supremex`, `colabor` (19 each), `robinhoodmarkets`, `mozilla` (15 each), `webflow` (5 or more), `drewlo`, `rewind` (5 each), `clearco` (3),
+   `anthropic` (2), `notion`, `plaid` (all pages are read to find the Canadian jobs). Ashby boards use the reader `ashby_pages` (Ashby's data address answers 401). Still off: `litens` (text part corrected, try again), `openai` (887 jobs worldwide, its list names no country),
+   `zipcar` (empty list that day), `gevernova` (no filter for Canada), `moderna` (wd1), `elsevier`, `telushealth` (wd3), `sompo` (wd103): all four 429 again. Off with a note: `vercel` (no jobs in Canada that day), `grammarly`, `verkada` (404), `nativeshoes` (empty list).
    Refused or forbidden: Gusto, Turo, Simon & Schuster, Peloton, Yelp, eBay, Silk & Snow. No reader: Communauto (HiBob), Soucy (DigitalRecruiters), Bee-Clean (Findd), Dilawri (hr4.com), Laurentian Bank. SaskTel International's jobs are in `sasktel`; Confluent's are IBM's now.
-   Filled in by the browser, sampled by `dump_private31`: Discord, Airtable, Samsara, Roblox, PagerDuty, Fivetran, Ripple, Deel, Clutch, Veeva, Automattic, On Running, Etsy, Brex. Rothmans (`join.pmicareers.com`): no jobs in Canada that day.
+   Sampled by `dump_private31`: prepared `discord`, `ripple`, `brex`, `fivetran`, `roblox` (Greenhouse), `veeva` (Lever), `deel` (Ashby). Not readable from their page: Airtable, Samsara, Clutch, Automattic; PagerDuty and Etsy (Clinch), On Running (Eightfold) have no Canadian jobs in view. Rothmans (`join.pmicareers.com`): no jobs in Canada that day.
    36 well-known names of the lists 3a to 5b were looked up again: Toromont, SMS Equipment, John Deere, Hyundai, Nissan, BMW, Orano and Peyto answer 404 everywhere; Blakes and CCL do not answer; Gateway Casinos has a wrong certificate; Indigo Park had no jobs.
    **The thirteenth list** (`13a`, `13b`, 134 names) comes from the public lists of Canada's Top Employers (canadastop100.com: /national, /sme, /bc, /alberta, /toronto, /montreal, /ncr, /ns, /manitoba, /waterloo, /family, /immigrants), private
    employers with 100 or more staff only. Of 340 well-known names written down from memory that day, 300 were already covered, so such public lists are the better source now.
    **The fourteenth list** (`14a` to `14e`, 363 names) holds the winners of Canada's Best Managed Companies 2026 (Deloitte's public list, 505 names with their own web addresses) that no other list names. Most are middle-sized Canadian
    companies; leave out any that turn out to be one local shop.
+   **Results of lists 13 and 14** (looked up 2026-12-23, 497 names): 119 entries prepared, off until their trial (all carry the note "Prepared 2026-12-24"). 243 names have a careers page without a known system: `dump_private32` to `dump_private34` hold those pages, to see which list
+   their jobs on their own site. About 80 refuse readers (403), do not answer, or have no careers page. **UKG only:** BioScript, Italian Centre, Rohit, All Weather, ATS Traffic, Friesens, Fruit d'Or, Romet, Red Sun Farms, Sifton, Southmedic, TerraPro, BluEarth, Farm Mutual Re,
+   Laurentide Controls, Longboard, StarTech.com, Terracon, Westbow. **iCIMS:** Adastra. **Curos** (curos.ca, no reader yet): Transit, Driving Change Automotive, Gentec. **Rippling** (no reader yet; Sterling Capital's list answers 403): Algo, Joseph Haulage, Pythian, Kraken Robotics,
+   Fix Network. **Others without a reader:** Morneau, Dinamo (sigma-rh), PUR, Bradford Greenhouses (UKG Ready), Weston Forest (Rise People), lg2 (Recruitee), Campus Living Centres (HRMDirect), Equipment Sales & Service (Breezy), ProServeIT (Collage). Worldwide, not prepared: Qlik,
+   Maximus, Drax, MSC. Staffing agencies are left out (Agilus, Altis, Procom): their ads are other employers' jobs. Fresh Prep is already in the list. Groupe AGF: only a staff-referral list was found.
    **Robot check, so left alone:** Peoplecare, Spectrum Health Care, GreenFirst, Orkin, Promation. **Only on Indeed:** Buy-Low, Harmony Beef, HyLife, MAAX, OMNI, Loch Lomond Villa, primacare. **List filled in by the browser:** Avril, Emil Anderson, Direct Energy.
    Jobs written out on one page per province: Fabricland. Synergy now sends people to Conexus Credit Union (UKG).
    Already in lists we read: Red River Co-op (`fcl`), DeSerres (`renaudbray`), Prospera (`coastcapital`), Tangerine (`scotiabank`). **UKG only** (its robots.txt forbids the list): Vessi, Kindred, Beem, Cambrian, Steinbach, Northern,
@@ -99,7 +105,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private32.txt` and run `only` = `dump:dump_private32`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private35.txt` and run `only` = `dump:dump_private35`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**
