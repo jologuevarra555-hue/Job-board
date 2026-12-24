@@ -18,6 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from ..abroad import abroad, names_canada
+from .. import own_scraper
 from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
 from ..htmltext import html_to_text
 from ..locations import resolve
@@ -37,6 +38,8 @@ def api_base(source):
 def post_json(url, payload, *, timeout=30, retries=3, backoff=2.0) -> Fetched:
     """Workday's job search. If Workday refuses or fails even after the retries, the Scrapling backup sends the same
     question once more (scrapling_fetch.backup_fetch; only while collection runs as a program)."""
+    if own_scraper.on():
+        return own_scraper.fetch(url, payload=payload, retries=retries, backoff=backoff, max_bytes=5_000_000)
     try:
         return _post_direct(url, payload, timeout=timeout, retries=retries, backoff=backoff)
     except FetchError as e:

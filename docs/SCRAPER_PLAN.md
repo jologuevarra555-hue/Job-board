@@ -1,8 +1,9 @@
 # Plan: our own scraper, built on Scrapling (2026-12-24)
 
-Status (2026-12-24): **step 1 is done** (5 of 5 job sites read on the owner's Windows computer). **Step 2 is built** and waits for `scraper check` there.
-The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions.
-Steps 3 to 7 are not built; Job Finder does not use the scraper yet.
+Status (2026-12-24): **steps 1 and 2 are done** (on the owner's Windows computer 5 of 5 job sites were read and 5 of 5 protections work). **Step 3 is built** and
+waits for its test there: `scraper compare` reads 50 employers and holds the result against today's jobs.
+The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. Job Finder's side is
+`pipeline/own_scraper.py`: a switch that is on only inside the scraper's Docker box, so collection on GitHub is unchanged. Steps 4 to 7 are not built.
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
 moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
@@ -36,6 +37,8 @@ jologuevarra555-hue/Scrapling   (the fork)
     safety.py         is this address safe?
     gateway.py        the only way out of the box; checks every connection, also those a page makes by itself
     reader.py         read one page, trying each way in turn
+    door.py           the same for Job Finder's readers: gives back exactly what the site sent
+    compare.py        50 employers, against today's jobs
     pace.py           how fast each host may be read, and when to stop
     memory.py         what worked for each site last time
     discover.py       find the careers page, hiring system and job addresses
@@ -43,7 +46,7 @@ jologuevarra555-hue/Scrapling   (the fork)
   Dockerfile          the box it runs in
 
 Job-board
-  pipeline/fetch.py   calls jobs.reader instead of its own download; the readers do not notice
+  pipeline/own_scraper.py   the switch: in the box, fetch.py, scrapling_fetch.py and browser.py read through jobs/door.py; the readers do not notice
 ```
 - Scrapling's licence (BSD 3-Clause) allows forking and changing it. Its `LICENSE` file has to stay in.
 - A fork of a public GitHub repository is public too. No passwords, proxy logins or keys go in it.

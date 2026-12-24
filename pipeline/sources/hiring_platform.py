@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 from bs4 import BeautifulSoup
 
+from .. import own_scraper
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..urls import absolute, same_site
@@ -66,7 +67,7 @@ def parse_job_page(html, url):
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, delay=1.0, **kw):
     def allowed(url, **options):
         page = fetch_fn(url, **options)
-        if noindex(page.body):
+        if noindex(page.body) and not own_scraper.on():      # inside the owner's own scraper it is no longer a "no"
             raise FetchError("blocked by robots: the page carries a noindex tag, which the site's robots.txt says to follow")
         return page
 

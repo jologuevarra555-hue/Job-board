@@ -91,7 +91,8 @@ The goal is to get every job from employers' official job sites, as long as it i
 - **"Where jobs may come from" has not changed:** official job sites only, never Job Bank (not reliable), LinkedIn or Indeed.
 - **The code does not do all of this yet (2026-12-24):** Scrapling already goes around 401, 403, 429 and Cloudflare checks, but every reader still stops when
   robots.txt says no (`robots_allows` in `pipeline/fetch.py`), and `hiring_platform` stops at "noindex". The owner is about to change how pages are read,
-  so this comes with the new scraper (step 3 of `docs/SCRAPER_PLAN.md`). Until then an employer left out for robots.txt stays unread.
+  so this comes with the new scraper: inside its box (`pipeline/own_scraper.py`) neither stops a reader any more. On GitHub they still do, until
+  collection moves (step 5 of `docs/SCRAPER_PLAN.md`).
 - **Employers left out for a refusal** are named all over `docs/PUBLIC.md`, `docs/PRIVATE.md`, `docs/NONPROFITS.md` and in the `note` of entries in
   `sources.json`. Those lines record what happened then. They are now the list of employers to try again, not a "no".
 - **History:** the owner had told chat 2 "Don't bypass robot checks, "forbidden" pages or robots.txt" (2026-12-22) and changed that on 2026-12-24.
