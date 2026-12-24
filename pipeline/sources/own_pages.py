@@ -17,6 +17,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
    town, for job pages that do not name it (Pan American Silver, White Spot).
  * "title_prefix": a pattern cut from the start of titles ("Careers: "); "title_suffix": one cut from their end
    (Collingwood Neighbourhood House: "Internal/External Job Posting #HC01-26-06").
+ * "more_urls": other lists of the same employer (YM Inc.: one for its offices, one for its shops); all are read;
  * "more_pages": the address of the list's further pages, "https://example.org/careers?page={page}", from page 2 until a page
    adds no job (Mondou). When one of them cannot be read, nothing is changed in this run.
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
@@ -299,8 +300,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
 
     def listing(html, base):
         rows = parse_listing(html, base, source)
-        for n in range(2, MAX_LIST_PAGES + 1) if source.get("more_pages") and rows else ():
-            url = source["more_pages"].replace("{page}", str(n))
+        pages = [source["more_pages"].replace("{page}", str(n)) for n in range(2, MAX_LIST_PAGES + 1)] if source.get("more_pages") and rows else []
+        others = source.get("more_urls", [])
+        for n, url in enumerate(others + pages, 2):
             if not robots_fn(url):
                 raise ParseError(f"robots.txt does not allow page {n} of the job list")
             sleep(max(delay, float(source.get("crawl_delay", 0))))
@@ -310,7 +312,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 raise ParseError(f"page {n} of the job list could not be read: {e}") from e
             known = {r["url"] for r in rows}
             new = [r for r in parse_listing(page.body.decode("utf-8", errors="replace"), page.final_url or url, source) if r["url"] not in known]
-            if not new:
+            if not new and url not in others:
                 break
             rows += new
         titles.update({r["url"]: r["title"] for r in rows})

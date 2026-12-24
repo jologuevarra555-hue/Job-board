@@ -4,7 +4,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 266)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 267)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
@@ -123,17 +123,26 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    `meridianmfg`, `behlen`, `semex` (ADP), `keyence` (Recruitee), `harmac` (JazzHR), `hurontractor` (EasyApply), `legrand`, `genex` (Oracle), `aosmith`, `hubbell`, `omron`, `sick`, `mccormick`, `upl`, `adama`, `holcim` (SuccessFactors), `signify`, `kerry`, `givaudan` (Phenom), `primient`, `sensient` (TalentBrew),
    `prysmian` (wd3), `fmc`, `griffithfoods` (wd12), `ingredion` (wd1), `novonesis` (wd103). `dump_private43` samples 23 more pages. **iCIMS:** Premier Equipment (with Green Tractors). **UKG only:** Yaskawa. Trouw Nutrition: nutreco.com lists 126 jobs worldwide, look at a job page. Refused (403): Knauf, Acuity, Pepperl+Fuchs,
    Regal Rexnord, Applied Industrial, Motion, Pattison Agriculture, Enns, Mazergroup, Nufarm, Gowan, Rich Products, IFF.
-   **To look up next** (`only` = `list:private20a`, `21a`, `22a`): `20a` drug, medical device, optical, dental, household and engineering software names (90); `21a` trucking, storage, hotel, ski, leisure, air, bus and building service names (61); `22a` technology companies (85).
+   **Tried on 2026-12-24 after Version 267 (54 of lists 17 to 19), on:** `unifirst` (about 47), `lpcorp` (15), `hubbell` (12), `mccormick` (11), `hurontractor` (10), `adama`, `legrand` (9 each), `esricanada` (17), `sharkninja` (5), `perlaw`, `nelliganlaw` (4 each), `mayrand`, `mohawk`,
+   `keyence` (3 each), `ventum`, `shapeproperties`, `griffithfoods` (2 each), `engie`, `harmac`, `upl` (1 each), `vestas`, `nordex`, `topcon`, and long worldwide lists that show their Canadian jobs after a full collection: `electrolux`, `bose`, `signify`, `kerry`, `givaudan`.
+   Off with a note: `genex`, `aosmith`, `omron`, `holcim`, `primient`, `sensient` (no jobs in Canada that day), `sick` (no answer in time), `fmc` (no Canadian place among its filters), `selwynhouse` (its PDFs are forbidden by robots.txt), `jarislowsky` (its jobs are in `scotiabank`), `carquest` (7,408 jobs, nearly all in the United States), `breville`.
+   Workday refused (429): `prysmian`, `ingredion`, `novonesis`, `curtisswright`.
+   From `dump_private42`/`43`: `yminc` (YM Inc.: Urban Planet, Suzy Shier, Bluenotes, Stitches, West 49; two lists, option `more_urls` of `own_pages.py`), `remabec` (33 jobs on one page, with the Arbec sawmills), `masterfeeds` (JobAdder), `aspirebakeries`, `puratos`, `claas`, `walinga`. Not useful: Mandarin (one PDF), COWS (texts of 2017),
+   G Mining, Liteline, Holstein Canada, Viessmann, Turck, NTN, Rheem, Navien, DeLaval, dsm-firmenich, Symrise (no Canadian list, or filled in by script).
+   **Lists 21 and 22** (`candidates_private21a.json`, 61 names of transport, storage, hotels, skiing and services; `22a`, 85 technology companies), looked up on 2026-12-24. Prepared from 21a: `flexport`, `flashfood`, `uniuni`, `tommyguns`, `voyago`, `omnitrax`, `vintagehotels`, `chartright`, `panorama`, `chatters`, `kennborek`, `daveytree`, `sbm`.
+   Prepared from 22a: `tenable` to `amdocs` in `sources.json` (36). **UKG:** Titanium, Hercules, Fuel Transport, Alsco, Ebus, WeCook. **iCIMS:** Asplundh, Applied Systems, Arm. **Rippling:** PureFacts, Peak Power. **CareerPlug:** Snap Fitness, Clintar. Only on Indeed: Overland West, Trenton Cold Storage, Freightcom. Cougar and Landtran show no list.
+   Refused or not found: Veeam, TextNow, Cymax, Resolver, Voices, Litera, Moka, Tealbook, ProNavigator.
+   **To look up next** (`only` = `list:private23a`, `24a`, `25a`): `23a` mining, oil service, media and animation names (49); `24a` private schools, insurance, builders and shops (72); `25a` food, drink, produce and factories (49). `20a` (drug, medical device, household names) is looked up, its results are to be read.
    Town wordings for about 40 employers (`place_wording`) gave 230 jobs their town on 2026-12-24, the Extendicare homes from its own list of homes. Supremex's plants in Illinois and Massachusetts go off by themselves: `own_pages.py` now keeps a place abroad that `place_pattern` finds.
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
 **How to add an employer**
-1. *Which hiring system?* Put the names in a new `discover/candidates_private23a.json` (copy the layout of 8a: name, kind, province, domain, start;
+1. *Which hiring system?* Put the names in a new `discover/candidates_private26a.json` (copy the layout of 8a: name, kind, province, domain, start;
    a name may stand on one list only), save, then start **Find job sites** on `main` with
-   `only` = `list:private23a`. About 90 names fit in one run (30 minutes at most):
+   `only` = `list:private26a`. About 90 names fit in one run (30 minutes at most):
    ```bash
-   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private23a"
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private26a"
    ```
    Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
 2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on,
