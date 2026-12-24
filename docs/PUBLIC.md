@@ -37,7 +37,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
   Together: 11 employers, 260 jobs at their trials.
 
 **What to do next**
-1. Check that the 11 employers above are on the board with their jobs (**New employers** reads them after the merge).
+1. Done 2026-12-24: the 11 employers above are on the board with their jobs, all with full text.
 2. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
    Commission. Their job sites had no DNS answer on 2026-12-22 and again on 2026-12-23 (from GitHub). When they answer, one reader does
    them all. The pages of Guelph, Peel Region, Manitoba Public Insurance and the Securities Commission still send people there.
@@ -61,9 +61,21 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
 the time in UTC, so "January 7, 04:00" is the end of January 6; of the postings that name their own deadline, 76 were a day late and 3
 right. `last_day` puts that right, and jobs saved before are corrected at the next run and read again.
 
+**Pay** (owner's request, 2026-12-24; for every category's employers). Three out of four postings that name their pay only do so in the
+text, and the board's pay field stayed empty. `pipeline/pay.py` reads it for English postings and `pipeline/french.py` for French ones, while
+the board is built, so nothing is collected again and postings saved long ago get it too. What the employer's hiring system gives comes
+first; the text only fills an empty field, or one without any amount ("Subject to Qualifications"). Bonuses, premiums, allowances, sales
+targets and pay per day, visit or mile are left alone, and an unclear amount is not shown.
+- *Result on 2026-12-24:* 35,558 of 73,546 jobs with pay, before about 15,000.
+- *How it was checked:* where the hiring system and the text both name the pay, they agree for 96 of 100 jobs. The differences that were looked
+  at are the employer's own (two different figures) or a second rate for another group in the same posting. About 200 of the new ones,
+  picked at random, were compared with their posting.
+- *Known gaps:* a posting with a range for each city or level shows the first Canadian one. Pay every two weeks is shown as written, and the pay
+  filter passes over it. A new wording goes into `tests/test_pay.py` first.
+
 **How chat 5 works**
 - Chat sessions cannot open most employers' sites; GitHub's computers can. To get pages, put addresses in a new
-  `discover/dump_urls_chat5x.txt` (a to w are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5t`.
+  `discover/dump_urls_chat5x.txt` (a to x are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
   A line that starts with `BROWSER` opens the page in a real browser and also prints the addresses it asks for by itself (`DUMP-ASKED`):
   that shows how a list drawn by script gets its jobs. Nothing is typed or pressed, and robots.txt is asked first.
 - Prepare an employer in `sources.json` with `"enabled": false`, save, run **Find job sites** with `quick:<id>,<id>` (at most 10 job pages

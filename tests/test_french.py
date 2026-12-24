@@ -60,6 +60,8 @@ class Pay(unittest.TestCase):
             "L’échelle salariale pour ce poste est de 58,000 $ à 102,000 $.": "$58,000 to $102,000 a year",
             "La rémunération varie entre 54,800.00 $ CA et 68,500.00 $ CA.": "$54,800 to $68,500 a year",
             "Salaire : de $$70 100,00–$$87 600,00 .": "$70,100 to $87,600 a year",
+            "Traitement : \nEntre 88 161$ et 110 201$ ": "$88,161 to $110,201 a year",
+            "où le minimum annuel de cette classe est de 107 494.31$ et où le maximum est de 142 562.88$": "$107,494.31 to $142,562.88 a year",
         }.items():
             self.assertEqual(pay(text), shown, text)
 
@@ -93,10 +95,10 @@ class OnTheBoard(unittest.TestCase):
         self.assertEqual(j["salary"], "Up to $26.35 an hour")
         self.assertEqual(self.build(description=FRENCH, salary_text="39.03 to 48.78 per hour")["salary"], "$39.03 to $48.78 per hour")
 
-    def test_an_english_posting_is_left_as_it_was(self):
+    def test_an_english_posting_is_not_marked(self):
         j = self.build(title="Library Clerk", description=ENGLISH + "\nSalary: $25.50 per hour")
         self.assertNotIn("lang", j)
-        self.assertEqual(j["salary"], "")
+        self.assertEqual(j["salary"], "$25.50 an hour")          # read by pipeline/pay.py
 
 
 class Translator(unittest.TestCase):
