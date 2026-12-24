@@ -43562,6 +43562,156 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "haltonhealthcare",
+      "company": "Halton Healthcare",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/HaltonHealthcare1",
+      "board": "HaltonHealthcare1",
+      "official_domain": "haltonhealthcare.com",
+      "found_on": "https://www.haltonhealthcare.com/",
+      "enabled": false,
+      "default_location": "Oakville, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "mlhu",
+      "company": "Middlesex-London Health Unit",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/mlhu/CANDIDATEPORTAL/jobs",
+      "lane": "dayforce",
+      "official_domain": "healthunit.com",
+      "found_on": "https://www.healthunit.com/careers",
+      "enabled": false,
+      "default_location": "London, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tfo",
+      "company": "Groupe Média TFO",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/fr-CA/groupemediatfo/CANDIDATEPORTAL/jobs",
+      "lane": "dayforce",
+      "official_domain": "tfo.org",
+      "found_on": "https://apropos.tfo.org/carrieres",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "jibc",
+      "company": "Justice Institute of British Columbia",
+      "adapter": "hiring_platform",
+      "url": "https://jibc.hiringplatform.ca/list/careers",
+      "also_official": [
+        "jibc.hiringplatform.ca"
+      ],
+      "also_official_note": "jibc.ca's careers page links to jibc.hiringplatform.ca, checked 2026-12-24.",
+      "official_domain": "jibc.ca",
+      "found_on": "https://www.jibc.ca/careers",
+      "enabled": false,
+      "default_location": "New Westminster, BC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "lakelandsph",
+      "company": "Lakelands Public Health",
+      "adapter": "cornerstone",
+      "url": "https://lakelands.csod.com/ux/ats/careersite/1/home?c=lakelands",
+      "official_domain": "peterboroughpublichealth.ca",
+      "found_on": "https://www.peterboroughpublichealth.ca/",
+      "enabled": false,
+      "default_location": "Peterborough, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cecce",
+      "company": "Conseil des écoles catholiques du Centre-Est",
+      "adapter": "njoyn",
+      "url": "https://cecce.njoyn.com/cl4/xweb/xweb.asp?page=joblisting&CLID=67536&lang=2",
+      "max_pages_per_run": 300,
+      "official_domain": "ecolecatholique.ca",
+      "found_on": "https://www.ecolecatholique.ca/offres-demploi",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "erieshores",
+      "company": "Erie Shores HealthCare",
+      "adapter": "njoyn",
+      "url": "https://eshc.njoyn.com/CL/xweb/Xweb.asp?page=joblisting&CLID=125640&lang=1",
+      "max_pages_per_run": 300,
+      "official_domain": "erieshoreshealthcare.ca",
+      "found_on": "https://www.erieshoreshealthcare.ca/",
+      "enabled": false,
+      "default_location": "Leamington, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nac",
+      "company": "National Arts Centre",
+      "adapter": "njoyn",
+      "url": "https://nac.njoyn.com/CL4/xweb/Xweb.asp?page=joblisting&CLID=74526&lang=1",
+      "max_pages_per_run": 300,
+      "official_domain": "nac-cna.ca",
+      "found_on": "https://nac-cna.ca/en/careers",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "wpshc",
+      "company": "West Parry Sound Health Centre",
+      "adapter": "scout_talent",
+      "url": "https://wpshc.scouterecruit.net/",
+      "also_official": [
+        "wpshc.scouterecruit.net"
+      ],
+      "also_official_note": "wpshc.com's careers page links to wpshc.scouterecruit.net, checked 2026-12-24.",
+      "official_domain": "wpshc.com",
+      "found_on": "https://www.wpshc.com/join-wpshc/careers/",
+      "enabled": false,
+      "default_location": "Parry Sound, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "mvca",
+      "company": "Mississippi Valley Conservation Authority",
+      "adapter": "scout_talent",
+      "url": "https://mississippivalleyconservationauthority.scouterecruit.net/",
+      "also_official": [
+        "mississippivalleyconservationauthority.scouterecruit.net"
+      ],
+      "also_official_note": "mvc.on.ca's careers page links to mississippivalleyconservationauthority.scouterecruit.net, checked 2026-12-24.",
+      "official_domain": "mvc.on.ca",
+      "found_on": "https://mvc.on.ca/",
+      "enabled": false,
+      "default_location": "Carleton Place, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "snpolytechnic",
+      "company": "Six Nations Polytechnic",
+      "adapter": "bamboohr",
+      "url": "https://snpolytechnic.bamboohr.com/careers",
+      "official_domain": "snpolytechnic.com",
+      "found_on": "https://www.snpolytechnic.com/careers",
+      "enabled": false,
+      "default_location": "Ohsweken, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "nvit",
       "company": "Nicola Valley Institute of Technology",
       "adapter": "own_pages",
@@ -43572,7 +43722,11 @@
       "enabled": false,
       "default_location": "Merritt, BC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".main-content",
+      "title_selector": ".main-content h2",
+      "row_selector": ".full-width-section",
+      "row_location": ".inner_row .child_column:nth-of-type(5) .wpb_text_column"
     },
     {
       "id": "knowledgenetwork",
@@ -43609,7 +43763,7 @@
       "url": "https://grandtheatre.qc.ca/carrieres/",
       "official_domain": "grandtheatre.qc.ca",
       "found_on": "https://grandtheatre.qc.ca/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Québec, QC",
       "category": "public",
       "refresh_hours": 168
