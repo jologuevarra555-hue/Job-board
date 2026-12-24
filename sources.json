@@ -37096,8 +37096,9 @@
       "found_on": "https://sharesociety.ca/careers",
       "enabled": false,
       "default_location": "Coquitlam, BC",
-      "refresh_hours": 168,
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "skip_titles": "^volunteers?$",
+      "refresh_hours": 168
     },
     {
       "id": "cdcyukon",
@@ -37144,8 +37145,9 @@
       "found_on": "https://weseedchange.org/our-work/jobs-volunteers/",
       "enabled": false,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168,
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "skip_titles": "board director",
+      "refresh_hours": 168
     },
     {
       "id": "wcswr",
@@ -37333,6 +37335,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Peterborough, ON",
+      "skip_titles": "^registered (?:practical )?nurse \\(r",
       "refresh_hours": 168
     },
     {
@@ -37345,6 +37348,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
+      "title_selector": "strong",
       "refresh_hours": 168
     },
     {
@@ -37382,6 +37386,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Edmonton, AB",
+      "title_from": "file",
       "refresh_hours": 168
     },
     {
@@ -37394,6 +37399,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Cambridge, ON",
+      "title_from": "file",
+      "skip_titles": "board",
       "refresh_hours": 168
     },
     {
@@ -37406,6 +37413,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
+      "title_from": "document",
       "refresh_hours": 168
     },
     {
@@ -37422,18 +37430,6 @@
       "refresh_hours": 168
     },
     {
-      "id": "cltillsonburg",
-      "company": "Community Living Tillsonburg",
-      "adapter": "pdf_list",
-      "url": "https://communitylivingtillsonburg.ca/get-involved/career-opportunities/",
-      "official_domain": "communitylivingtillsonburg.ca",
-      "found_on": "https://communitylivingtillsonburg.ca/get-involved/career-opportunities/",
-      "enabled": false,
-      "skip_talent_pools": true,
-      "default_location": "Tillsonburg, ON",
-      "refresh_hours": 168
-    },
-    {
       "id": "mbchildrensmuseum",
       "company": "Manitoba Children's Museum",
       "adapter": "pdf_list",
@@ -37444,6 +37440,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Winnipeg, MB",
+      "title_from": "document",
       "refresh_hours": 168
     },
     {
@@ -37456,6 +37453,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Winnipeg, MB",
+      "skip_links": "2026-EOS-Job-Posting-1|PT-Youth-Programmer",
       "refresh_hours": 168
     },
     {
@@ -37505,6 +37503,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Port Hope, ON",
+      "title_from": "document",
       "refresh_hours": 168
     },
     {
@@ -37553,6 +37552,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
+      "title_from": "document",
       "refresh_hours": 168
     },
     {
@@ -37579,6 +37579,9 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Montréal, QC",
+      "skip_titles": "board of directors",
+      "title_selector": "h1.single-article__title",
+      "text_selector": ".entry-content",
       "refresh_hours": 168
     },
     {
@@ -37631,19 +37634,20 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Winkler, MB",
+      "list_selector": ".et_pb_ajax_pagination_container .entry-title",
       "refresh_hours": 168
     },
     {
       "id": "ccrconnect",
       "company": "Child and Community Resources",
-      "adapter": "own_pages",
+      "adapter": "pdf_list",
       "url": "https://ccrconnect.ca/careers/",
-      "job_path": "^/[a-z0-9_-]*job_posting[a-z0-9_-]*/?$",
       "official_domain": "ccrconnect.ca",
       "found_on": "https://ccrconnect.ca/careers/",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Sudbury, ON",
+      "doc_path": "job_posting",
       "refresh_hours": 168
     },
     {
@@ -37663,14 +37667,73 @@
     {
       "id": "bloomgroup",
       "company": "The Bloom Group",
-      "adapter": "own_pages",
-      "url": "https://thebloomgroup.org/careers/current-job-openings/",
-      "job_path": "^/careers/(?:current|external)-job-openings/[a-z0-9-]+/?$",
+      "adapter": "pdf_list",
+      "url": "https://thebloomgroup.org/careers/external-job-openings/",
       "official_domain": "thebloomgroup.org",
-      "found_on": "https://thebloomgroup.org/careers/current-job-openings/",
+      "found_on": "https://thebloomgroup.org/careers/",
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "sherbourne",
+      "company": "Sherbourne Health",
+      "adapter": "wp_job_feed",
+      "url": "https://sherbourne.on.ca/careers/",
+      "official_domain": "sherbourne.on.ca",
+      "found_on": "https://sherbourne.on.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "streethealth",
+      "company": "Street Health",
+      "adapter": "wp_job_feed",
+      "url": "https://streethealth.ca/about-us/careers/",
+      "official_domain": "streethealth.ca",
+      "found_on": "https://streethealth.ca/about-us/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "familyfutures",
+      "company": "Family Futures",
+      "adapter": "wp_job_feed",
+      "url": "https://familyfutures.ca/about/careers/",
+      "official_domain": "familyfutures.ca",
+      "found_on": "https://familyfutures.ca/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Duncan, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "clps",
+      "company": "Community Living Parry Sound",
+      "adapter": "wp_job_feed",
+      "url": "https://clps.ca/careers/",
+      "official_domain": "clps.ca",
+      "found_on": "https://clps.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Parry Sound, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "thans",
+      "company": "Transition House Association of Nova Scotia",
+      "adapter": "wp_job_feed",
+      "url": "https://thans.ca/current-jobs/",
+      "official_domain": "thans.ca",
+      "found_on": "https://thans.ca/current-jobs/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Halifax, NS",
       "refresh_hours": 168
     },
     {
@@ -37685,20 +37748,6 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Lindsay, ON",
-      "refresh_hours": 168
-    },
-    {
-      "id": "hospicewaterloo",
-      "company": "Hospice of Waterloo Region",
-      "adapter": "one_page",
-      "url": "https://www.hospicewaterloo.ca/career-opportunities/",
-      "job_selector": ".et_pb_blurb",
-      "title_selector": ".et_pb_module_header",
-      "official_domain": "hospicewaterloo.ca",
-      "found_on": "https://www.hospicewaterloo.ca/career-opportunities/",
-      "enabled": false,
-      "skip_talent_pools": true,
-      "default_location": "Waterloo, ON",
       "refresh_hours": 168
     },
     {
@@ -37757,6 +37806,594 @@
       "refresh_hours": 168
     },
     {
+      "id": "pacekids",
+      "company": "Pacekids Society for Children with Special Needs",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=13c9102c-42b1-44ff-8da4-2a6e636184b8&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "13c9102c-42b1-44ff-8da4-2a6e636184b8",
+      "ccId": "19000101_000001",
+      "official_domain": "pacekids.ca",
+      "found_on": "https://pacekids.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "avensseniors",
+      "company": "AVENS – A Community for Seniors",
+      "adapter": "easyapply",
+      "url": "https://avensacommunityforseniors.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "avensseniors.com's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "avensseniors.com",
+      "found_on": "https://www.avensseniors.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Yellowknife, NT",
+      "refresh_hours": 168
+    },
+    {
+      "id": "dewc",
+      "company": "Downtown Eastside Women's Centre",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=708ca31b-6934-4b5f-b1fb-de7f3c56fa36&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "708ca31b-6934-4b5f-b1fb-de7f3c56fa36",
+      "ccId": "19000101_000001",
+      "official_domain": "dewc.ca",
+      "found_on": "https://dewc.ca/get-involved/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "initiativesjc",
+      "company": "Initiatives for Just Communities",
+      "adapter": "easyapply",
+      "url": "https://initiativesforjustcommunitiesin.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "initiativesjc.org's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "initiativesjc.org",
+      "found_on": "https://www.initiativesjc.org/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Mitchell, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "qms",
+      "company": "Queen Margaret's School",
+      "adapter": "bamboohr",
+      "url": "https://qms.bamboohr.com/careers",
+      "official_domain": "qms.bc.ca",
+      "found_on": "https://qms.bc.ca/discover-qms/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Duncan, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "conccommunity",
+      "company": "Christie Ossington Neighbourhood Centre",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f0793a34-c205-4284-914b-c939b4a47d80&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "f0793a34-c205-4284-914b-c939b4a47d80",
+      "ccId": "19000101_000001",
+      "official_domain": "conccommunity.org",
+      "found_on": "https://www.conccommunity.org/get-involved/joinourteam/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "fraseracademy",
+      "company": "Fraser Academy",
+      "adapter": "bamboohr",
+      "url": "https://fraseracademy.bamboohr.com/careers",
+      "official_domain": "fraseracademy.ca",
+      "found_on": "https://fraseracademy.ca/who-we-are/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ourplacepeel",
+      "company": "Our Place Peel",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8d2ffeb2-1c4f-41ec-90f3-ce0622103ca0&ccId=9201329442967_2&type=MP&lang=en_CA",
+      "cid": "8d2ffeb2-1c4f-41ec-90f3-ce0622103ca0",
+      "ccId": "9201329442967_2",
+      "official_domain": "ourplacepeel.org",
+      "found_on": "https://ourplacepeel.org/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Mississauga, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "wechc",
+      "company": "Windsor Essex Community Health Centre",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=85553446-9dba-479b-932f-2651ffa7209b&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "85553446-9dba-479b-932f-2651ffa7209b",
+      "ccId": "19000101_000001",
+      "official_domain": "wechc.org",
+      "found_on": "https://wechc.org/apply/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Windsor, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "catulpa",
+      "company": "Catulpa Community Support Services",
+      "adapter": "bamboohr",
+      "url": "https://catulpa.bamboohr.com/careers",
+      "official_domain": "catulpa.on.ca",
+      "found_on": "https://www.catulpa.on.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Barrie, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "childrenbelieve",
+      "company": "Children Believe",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cefdcbd8-57ee-4443-850b-74160ac06342&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "cefdcbd8-57ee-4443-850b-74160ac06342",
+      "ccId": "19000101_000001",
+      "official_domain": "childrenbelieve.ca",
+      "found_on": "https://childrenbelieve.ca/about-us/who-we-are-en-us/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Markham, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "churchillpark",
+      "company": "Churchill Park Family Care Society",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/churchillpark",
+      "job_path": "^/jobs/churchillpark/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "churchillpark.ca's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "churchillpark.ca",
+      "found_on": "https://churchillpark.ca/join-our-team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cmhamps",
+      "company": "CMHA Muskoka-Parry Sound",
+      "adapter": "bamboohr",
+      "url": "https://cmhamps.bamboohr.com/careers",
+      "official_domain": "cmhamps.ca",
+      "found_on": "https://mps.cmha.ca/get-involved/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Bracebridge, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cbfy",
+      "company": "Calgary Bridge Foundation for Youth",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ccf4225a-827f-410c-b3be-dfd45d718d46&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "ccf4225a-827f-410c-b3be-dfd45d718d46",
+      "ccId": "19000101_000001",
+      "official_domain": "cbfy.ca",
+      "found_on": "https://cbfy.ca/get-involved/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cdcd",
+      "company": "Community Development Council Durham",
+      "adapter": "easyapply",
+      "url": "https://communitydevelopmentcouncildurha.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "cdcd.org's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "cdcd.org",
+      "found_on": "https://www.cdcd.org/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ajax, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "mavenlane",
+      "company": "Maven Lane",
+      "adapter": "easyapply",
+      "url": "https://mavenlane.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "mavenlane.org's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "mavenlane.org",
+      "found_on": "https://mavenlane.org/about-us/employment/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vernon, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "missioncs",
+      "company": "Mission Community Services Society",
+      "adapter": "easyapply",
+      "url": "https://missioncommunityservicessociety.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "missioncommunityservices.com's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "missioncommunityservices.com",
+      "found_on": "https://missioncommunityservices.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Mission, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "norwestchc",
+      "company": "NorWest Community Health Centres",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/norwestchc/CANDIDATEPORTAL/jobs",
+      "lane": "dayforce",
+      "official_domain": "norwestchc.org",
+      "found_on": "https://norwestchc.org/team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Thunder Bay, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "saaac",
+      "company": "SAAAC Autism Centre",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/saaacautism/CANDIDATEPORTAL/jobs",
+      "lane": "dayforce",
+      "official_domain": "saaac.org",
+      "found_on": "https://saaac.org/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Scarborough, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "kidsthrive",
+      "company": "THRIVE Child Development Centre",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4022990a-4d50-4023-b9d7-028ce1babdab&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "4022990a-4d50-4023-b9d7-028ce1babdab",
+      "ccId": "19000101_000001",
+      "official_domain": "kidsthrive.ca",
+      "found_on": "https://kidsthrive.ca/get-involved/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Sault Ste. Marie, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "oich",
+      "company": "Ottawa Inner City Health",
+      "adapter": "schema_jobs",
+      "url": "https://ottawainnercityhealth.applytojobs.ca/",
+      "job_path": "/",
+      "job_pattern": "/\\d{4,}$",
+      "also_official": [
+        "ottawainnercityhealth.applytojobs.ca"
+      ],
+      "also_official_note": "ottawainnercityhealth.ca's careers page links to ottawainnercityhealth.applytojobs.ca (ApplyToJobs), its own hiring site, checked 2026-12-24.",
+      "official_domain": "ottawainnercityhealth.ca",
+      "found_on": "https://ottawainnercityhealth.ca/join-our-team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stratfordhall",
+      "company": "Stratford Hall",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=08348335-b6a3-45bc-98e4-63fb8188a124&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "08348335-b6a3-45bc-98e4-63fb8188a124",
+      "ccId": "19000101_000001",
+      "official_domain": "stratfordhall.ca",
+      "found_on": "https://www.stratfordhall.ca/who-we-are/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "maltbycentre",
+      "company": "Maltby Centre",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=c25c2d7b-4c3a-45fb-b74d-218dbdf1f136&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "c25c2d7b-4c3a-45fb-b74d-218dbdf1f136",
+      "ccId": "19000101_000001",
+      "official_domain": "maltbycentre.ca",
+      "found_on": "https://maltbycentre.ca/work-volunteer/employment/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Kingston, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "monctonresidences",
+      "company": "Moncton Community Residences",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a4b4548b-5988-4a42-9515-b6f4cce79ac1&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "a4b4548b-5988-4a42-9515-b6f4cce79ac1",
+      "ccId": "19000101_000001",
+      "official_domain": "monctoncommunityresidences.com",
+      "found_on": "https://monctoncommunityresidences.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Moncton, NB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "traverse",
+      "company": "Traverse Independence",
+      "adapter": "prevueaps",
+      "url": "https://traverseindependence.prevueaps.com/jobs/",
+      "also_official": [
+        "traverseindependence.prevueaps.com"
+      ],
+      "also_official_note": "traverseindependence.ca's careers page links to traverseindependence.prevueaps.com (Prevue), its own hiring site, checked 2026-12-24.",
+      "official_domain": "traverseindependence.ca",
+      "found_on": "https://www.traverseindependence.ca/about-us/careers/career-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nji",
+      "company": "National Judicial Institute",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/nji",
+      "job_path": "^/jobs/nji/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "nji-inm.ca's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "nji-inm.ca",
+      "found_on": "https://www.nji-inm.ca/index.cfm/about/careers/?langswitch=en",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "avi",
+      "company": "AVI Health & Community Services",
+      "adapter": "schema_jobs",
+      "url": "https://avi-health-community-services-9eb7555be744.breezy.hr/",
+      "job_path": "/p/",
+      "also_official": [
+        "avi-health-community-services-9eb7555be744.breezy.hr"
+      ],
+      "also_official_note": "avi.org's careers page links to avi-health-community-services-9eb7555be744.breezy.hr (Breezy), its own hiring site, checked 2026-12-24.",
+      "official_domain": "avi.org",
+      "found_on": "https://avi.org/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "abilitiescentre",
+      "company": "Abilities Centre Durham",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/abilities/CANDIDATEPORTAL/jobs",
+      "lane": "dayforce",
+      "official_domain": "abilitiescentre.org",
+      "found_on": "https://abilitiescentre.org/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Whitby, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nlchc",
+      "company": "North Lambton Community Health Centre",
+      "adapter": "bamboohr",
+      "url": "https://nlchc.bamboohr.com/careers",
+      "official_domain": "nlchc.com",
+      "found_on": "https://www.nlchc.com/about/job-postings/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Forest, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "eafwr",
+      "company": "Extend-A-Family Waterloo Region",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=df0fe22b-fd6a-46fc-88f1-3d588238f97c&ccId=9200570965625_2&type=MP&lang=en_CA",
+      "cid": "df0fe22b-fd6a-46fc-88f1-3d588238f97c",
+      "ccId": "9200570965625_2",
+      "official_domain": "eafwr.on.ca",
+      "found_on": "https://www.eafwr.on.ca/hiring/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cvims",
+      "company": "Central Vancouver Island Multicultural Society",
+      "adapter": "bamboohr",
+      "url": "https://cvims.bamboohr.com/careers",
+      "official_domain": "cvims.org",
+      "found_on": "https://www.cvims.org/about/work-with-us/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Nanaimo, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "hospicewindsor",
+      "company": "The Hospice of Windsor and Essex County",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f930f803-c1d5-4956-ade6-74cba723a6d8&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "f930f803-c1d5-4956-ade6-74cba723a6d8",
+      "ccId": "19000101_000001",
+      "official_domain": "thehospice.ca",
+      "found_on": "https://www.thehospice.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Windsor, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stmarg",
+      "company": "St. Margaret's School",
+      "adapter": "bamboohr",
+      "url": "https://stmarg.bamboohr.com/careers",
+      "official_domain": "stmarg.ca",
+      "found_on": "https://www.stmarg.ca/pages/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "haltonadapt",
+      "company": "ADAPT Halton",
+      "adapter": "bamboohr",
+      "url": "https://adaptadg.bamboohr.com/careers",
+      "official_domain": "haltonadapt.org",
+      "found_on": "https://haltonadapt.org/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Oakville, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "lft",
+      "company": "Lycée Français de Toronto",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=de5b8443-9957-464a-8b2b-bf9a8b678f1e&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "de5b8443-9957-464a-8b2b-bf9a8b678f1e",
+      "ccId": "19000101_000001",
+      "official_domain": "lft.ca",
+      "found_on": "https://lft.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "socialenterprise",
+      "company": "Social Enterprise for Canada",
+      "adapter": "easyapply",
+      "url": "https://seccareers.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "socialenterprise.ca's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "socialenterprise.ca",
+      "found_on": "https://www.socialenterprise.ca/career/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Newmarket, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "aspengroveschool",
+      "company": "Aspengrove School",
+      "adapter": "easyapply",
+      "url": "https://aspengroveschool.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "aspengroveschool.ca's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "aspengroveschool.ca",
+      "found_on": "https://aspengroveschool.ca/wp-content/uploads/2026/12/Job-Posting-Finance-Administrator-.docx-2.pdf",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Lantzville, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "kelownawomensshelter",
+      "company": "Kelowna Women's Shelter",
+      "adapter": "easyapply",
+      "url": "https://centralokanaganemergencyshelter.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "kelownawomensshelter.ca's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "kelownawomensshelter.ca",
+      "found_on": "https://www.kelownawomensshelter.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Kelowna, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "themuseum",
+      "company": "THEMUSEUM",
+      "adapter": "bamboohr",
+      "url": "https://themuseum.bamboohr.com/careers",
+      "official_domain": "themuseum.ca",
+      "found_on": "https://themuseum.ca/join-our-team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Kitchener, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "equalityfund",
+      "company": "Equality Fund",
+      "adapter": "bamboohr",
+      "url": "https://equalityfund.bamboohr.com/careers",
+      "official_domain": "equalityfund.ca",
+      "found_on": "https://equalityfund.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "takeahike",
+      "company": "Take a Hike Foundation",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/takeahikefoundation",
+      "job_path": "^/jobs/takeahikefoundation/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "takeahikefoundation.org's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "takeahikefoundation.org",
+      "found_on": "https://takeahikefoundation.org/get-involved/volunteer-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
       "id": "macaulay",
       "company": "Macaulay Centres for Children",
       "adapter": "adp_wfn",
@@ -37781,19 +38418,6 @@
       "found_on": "https://www.myencompass.ca/work-with-us/careers/",
       "enabled": false,
       "default_location": "Edmonton, AB",
-      "refresh_hours": 168,
-      "skip_talent_pools": true
-    },
-    {
-      "id": "belongottawa",
-      "company": "Belong Ottawa",
-      "adapter": "dayforce",
-      "url": "https://jobs.dayforcehcm.com/en-US/t85incsyn/CANDIDATEPORTAL/jobs",
-      "official_domain": "belongottawa.ca",
-      "found_on": "https://belongottawa.ca/join-us/careers-contact/",
-      "enabled": false,
-      "default_location": "Ottawa, ON",
-      "lane": "dayforce",
       "refresh_hours": 168,
       "skip_talent_pools": true
     },
