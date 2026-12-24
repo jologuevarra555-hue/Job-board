@@ -1,5 +1,9 @@
 # Chat 5: public organizations (started 2026-12-22)
 
+> **Changed by the owner on 2026-12-24:** a refusal (robots.txt, 403, 429, "noindex", a robot check) is no longer a no, as long as the site is safe. See
+> "How pages may be read" in `docs/HANDOFF.md`. Where this page says an employer was refused, forbidden or left alone, that is history: it may be tried again
+> once the new scraper is in (`docs/SCRAPER_PLAN.md`). Job Bank, LinkedIn and Indeed stay out.
+
 Chat 5 collects category 1 of the owner's plan (see "The three categories" in `docs/HANDOFF.md`): federal, provincial and
 municipal governments, their agencies, and police. Its state is kept on this page, not in HANDOFF.md, so its saves do not
 collide with the other chats.
@@ -46,7 +50,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
 - **Opening a posting by pressing its title in the list.** Allowed for TransLink (2026-12-22) and, asked and answered on 2026-12-23, for
   New Brunswick, Victoriaville and Blainville: only to read the description, nothing is filled in or sent as an application. Only New
   Brunswick needs it. `MAY_PRESS` (`pipeline/browser.py`) names the sites; any other site needs its own yes first.
-- Anything on another shared job board, and any site that answers with a robot check, a refusal or "noindex". The yes of 2026-12-22 to
+- Anything on another shared job board. (Robot checks, refusals and "noindex" need no question any more, since 2026-12-24.) The yes of 2026-12-22 to
   the shared municipal boards was for the towns named on this page, not for others.
 - **Collection runs less often than planned.** The schedule says every 3 hours, but GitHub started only 7 scheduled runs from
   2026-12-21 13:27 to 2026-12-23 09:01 UTC, about 3 a day. The schedule is a workflow file, so only the owner can change it. It is why texts
@@ -128,7 +132,7 @@ the same job would then be on the board twice.
   correctly on one try and answered with a robot check on another: that is a no. PSP Investments (Workday's slow server; also hires abroad).
   - Muskoka (`ukg_jobs`, for UKG employers whose own site links to each job: UKG's robots.txt allows the job pages and forbids
     the service that fills the job list). Its reader works, but the District's own page came back empty on two of four tries.
-- **Not readable, their choice (do not work around it):**
+- **Not readable then, their choice (may be tried again since 2026-12-24):**
   - robots.txt or the site refuses: Québec, Yukon and Nunavut governments, Surrey, Durham and Hamilton Police, Port of Vancouver,
     Trans Mountain, Sépaq, NSLC, ROM. Ontario's robots.txt forbids its page of all jobs.
   - a robot check: Prince Edward Island, Port Hope, Côte Saint-Luc, Drummondville, Lincoln, Bruce County, Mission, Petawawa,

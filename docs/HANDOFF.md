@@ -28,36 +28,31 @@ The owner sorts every employer into one of three categories. Use these names whe
   site build's log; put it right with `"category": "public"`, `"private"` or `"nonprofit"` in its entry in `sources.json`.
 - **Job Lens's employers** are ticks: a whole category (`sectors`, also counts employers added later), single employers besides it (`include`),
   and the ones unticked in a chosen category (`exclude`). Nothing ticked means everyone. The owner approved this design from a draft.
+  The list is alphabetical, and the sections run Employers, Location, Education, Job type, Pay, Advanced filter (the owner, 2026-12-24).
+- **Advanced filter** (`keywords` in the filters, approved from a draft 2026-12-24): keywords joined by AND or OR. The ones joined by OR form a
+  list, and a job needs one of each list. A keyword is looked for exactly as the search bar does (`mentions`), full posting text included.
+  The owner turned down sorting employers by industry: too much to keep up by hand.
 
 ## What chat 2 left, by category (2026-12-23, the owner closed chat 2)
 **Private chat**
 1. **Loblaw** (`loblaw`, reader `schema_jobs`; details under "Chat 2: state" below). It fills in by itself, 400 job pages a collection: 1,600
    saved on 2026-12-23 at 09:38 UTC (1,571 open), 1,082 pages to go, so about three more collections. Then check that the count is near the
    site's own and that nearly all have pay and a store name. Shoppers Drug Mart is not on Loblaw's site and is on nobody's list yet.
-2. **The backup reader goes against the owner's rule. WAITS FOR THE OWNER'S YES: asked on 2026-12-22 and 23, not answered yet.**
-   - *What it does:* `pipeline/scrapling_fetch.py` (called by `fetch.py`, `sources/workday.py`, `cfseu_wordpress.py`, `gc_jobs.py` and
-     `grandeprairie_listing.py`) asks again after a refusal (401, 403, 429 ...) posing as Chrome (`impersonate="chrome"`), then in a browser set
-     to solve robot checks (`solve_cloudflare=True`). robots.txt is checked first. The owner told chat 2: "Don't bypass robot checks,
-     "forbidden" pages or robots.txt."
-   - *How much depends on it:* only Workday pages that had answered 429 ("too many requests") were read through it: 352, 245 and 55 pages in runs
-     51147475872, 51161563226 and 51292842077. In the last one Workday still refused 70 employers (most of them private) after the backup's
-     15 minutes were used up. Their saved jobs were kept, and the hourly Workday catch-up goes on with them.
-   - *What chat 2 recommends:* no second try after 401, 403 or 429, no posing as Chrome, no solving of robot checks; when Workday says 429, wait
-     longer or leave the page for the next run. A browser only to show a page that needs scripts can stay.
-   - *What it costs:* some Workday jobs appear later. Public employers it can touch: CFSEU (2 jobs) and City of Grande Prairie, when their sites
-     show a robot check. Tell the Public chat before changing it.
-   - Until the owner answers: do not change it, and do not start extra collections by hand. `README.md` describes the backup too.
+2. **The backup reader: decided by the owner on 2026-12-24. It stays on.** `pipeline/scrapling_fetch.py` may ask again after a refusal (401, 403, 429 ...) as
+   Chrome (`impersonate="chrome"`), then in a browser that solves robot checks (`solve_cloudflare=True`). See "How pages may be read" below. It is called by
+   `fetch.py`, `sources/workday.py`, `cfseu_wordpress.py`, `gc_jobs.py` and `grandeprairie_listing.py`. Its 15 minutes a run are not enough for Workday: in run
+   51292842077 Workday still refused 70 employers after they were used up. Their saved jobs were kept, and the hourly Workday catch-up goes on with them.
 
 **Public chat**
 1. **The readers `abmunis`, `municipal_network` and `university_affairs`** and the towns and universities that use them are yours now. The owner
    decided on 2026-12-23 to keep these shared boards; do not add another board without asking.
-2. **Leave as they are, unless the site changes:** Maple Ridge's own pages (a "noindex" tag; its jobs come from the municipal board), York Region,
+2. **Were left alone because of a refusal; may be tried again since 2026-12-24:** Maple Ridge's own pages (a "noindex" tag; its jobs come from the municipal board), York Region,
    Newmarket and Whitehorse (their list is forbidden by robots.txt), Toronto Police (403), Laval's open data (an old archive).
-3. **CFSEU and City of Grande Prairie** may lose jobs or details if the owner switches the backup reader off (Private chat, point 2).
+3. (Settled 2026-12-24: the backup reader stays on, so CFSEU and City of Grande Prairie keep their jobs.)
 
 **Nonprofit chat**
-1. **Special Olympics Canada** (`specialolympics`) now answers "forbidden" (403), last on 2026-12-23. Do not go around it: look for another official
-   page of theirs, or switch it off. Its 2 saved jobs may be out of date.
+1. **Special Olympics Canada** (`specialolympics`) now answers "forbidden" (403), last on 2026-12-23. It may be read with
+   Scrapling now (owner's rule of 2026-12-24). Its 2 saved jobs may be out of date.
 2. **CAA-Québec** (`caaquebec`, Workday) was refused with 429 on 2026-12-23; the hourly catch-up tries again by itself.
 
 **The owner:** ten old copies of chat 2 on the dashboard (Code review) are all in `main` and can be rejected: `chat/1221-214946-8997-12641` and
@@ -82,7 +77,28 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
   only for universities and towns picked by name. GC Jobs stays too: it is the federal government's own site. Do not add another
   job board without asking the owner.
 
+## How pages may be read (owner's rule, 2026-12-24; replaces every older "a refusal is a no" line in these notes)
+The goal is to get every job from employers' official job sites, as long as it is **safe for the owner**.
+- **Allowed:** reading a public job page although robots.txt says no, it answers "forbidden" (403) or 429, it carries a "noindex" tag, or it shows
+  a robot check. Reading like a normal browser, solving a robot check and using a proxy are allowed too.
+- **Order: plain download first, then Scrapling, then Firecrawl** only as the last resort. The owner plans to make their own version of Scrapling the
+  only reader: see `docs/SCRAPER_PLAN.md`.
+- **Not allowed: anything dangerous.** Do not read a site, and tell the owner, when it is fake or a scam, is reported for viruses or phishing, has a broken
+  security certificate, sends visitors to a strange address, or wants a program downloaded. Never run or open a file that a job site hands out, other than
+  reading a posting (web page, data or PDF).
+- **Public pages only,** as before: nothing behind a sign-in, no accounts or passwords, no applications sent.
+- **Do not overload a site:** keep the pauses between pages. It also keeps us from being blocked.
+- **"Where jobs may come from" has not changed:** official job sites only, never Job Bank (not reliable), LinkedIn or Indeed.
+- **The code does not do all of this yet (2026-12-24):** Scrapling already goes around 401, 403, 429 and Cloudflare checks, but every reader still stops when
+  robots.txt says no (`robots_allows` in `pipeline/fetch.py`), and `hiring_platform` stops at "noindex". The owner is about to change how pages are read,
+  so this comes with the new scraper: inside its box (`pipeline/own_scraper.py`) neither stops a reader any more. On GitHub they still do, until
+  collection moves (step 5 of `docs/SCRAPER_PLAN.md`).
+- **Employers left out for a refusal** are named all over `docs/PUBLIC.md`, `docs/PRIVATE.md`, `docs/NONPROFITS.md` and in the `note` of entries in
+  `sources.json`. Those lines record what happened then. They are now the list of employers to try again, not a "no".
+- **History:** the owner had told chat 2 "Don't bypass robot checks, "forbidden" pages or robots.txt" (2026-12-22) and changed that on 2026-12-24.
+
 ## Start here, new chat (2026-12-22)
+- **Read "How pages may be read" just above too:** a refusal is no longer a no.
 - **Read "Where jobs may come from" just above first.** It says which sites may be used at all.
 - **One chat per category:** Private (`docs/PRIVATE.md`), Public (`docs/PUBLIC.md`), Nonprofit (`docs/NONPROFITS.md`). Chat 1 took the "New reader for
   one hiring system" list (see "Next sites"). Both are closed: "What chat 2 left, by category" above and "Chat 1's open work, passed
@@ -154,7 +170,7 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
     2. **CGI** (Njoyn): on the third list, not looked at again. There is a reader for Njoyn (`njoyn.py`); read robots.txt first.
     3. **Nova Scotia Power / Emera:** no open list was found on nspower.ca.
     4. iCIMS: see the Public chat's point 1. Once it answers again, the same new reader fits the private employers there too.
-    5. Not readable, do not retry without a change on their side: Servus Credit Union (UKG) and Home Hardware (robot check).
+    5. Not readable, do not retry without a change on their side: Servus Credit Union (UKG) and Home Hardware (robot check). (Allowed since 2026-12-24.)
   - **Nonprofit chat** (`docs/NONPROFITS.md`):
     1. **Good Samaritan Society:** its website's certificate is incomplete, so a safe connection is refused. Worth one more try later.
     2. **Canadian Blood Services** (`bloodservices`) is on and complete. Nothing to do; it is yours if something breaks.
@@ -219,12 +235,12 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
 - **CN:** cn.ca refuses, but its own job site careers.cn.ca allows reading (`sf_rmk`, sitemap, `canada_only`). Every job is there in
   English and in French under one "Req Id": shown once, in English; a job in French only is shown too. First reading: 138 jobs in Canada, all with full text.
 - **Teck** 52 and **Nutrien** 162 jobs at the first reading, Canada only.
-- **Toronto Police: a clear no.** careers.tps.ca answers "forbidden" (403), robots.txt included. Do not go around it.
+- **Toronto Police:** careers.tps.ca answers "forbidden" (403), robots.txt included. Left out then; may be tried with Scrapling since 2026-12-24.
 
 **Next steps, easiest first:**
-1. **Maple Ridge's own pages: not read on purpose.** They open like Barrie's, but the list and both sampled job pages carry
+1. **Maple Ridge's own pages: not read then; allowed since 2026-12-24.** They open like Barrie's, but the list and both sampled job pages carry
    `<meta name="robots" content="noindex,nofollow,nosnippet,noarchive">`, and the platform's robots.txt says such a tag overrides
-   its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag). Do not switch it off.
+   its permission. The reader `hiring_platform` follows that by itself (also if Barrie adds the tag), until the new scraper changes it.
 2. (Done by chat 5 on 2026-12-22, see `docs/PUBLIC.md`: Penticton, Prince George, Yellowknife, West Kelowna, Medicine Hat, Leduc County,
    Lévis, Gatineau, Terrebonne, Trois-Rivières, Olds, Drumheller, Taber and Edson, most of them through their own job sites.)
 3. (Done by another chat in Build 118: the job list file went from 89 to 20 MB, so its size no longer holds back Loblaw.)
@@ -234,7 +250,7 @@ archive: 1,818 postings, almost all from 2017 to 2023, none open.
 Sample pages (each is gzip + base64 between DUMP-BEGIN and DUMP-END in the log of a Find job sites run): Barrie, Maple Ridge and
 ATB in run 50962400294. To get new ones: put addresses in `discover/dump_urls.txt`, save, run Find job sites with `only` = `dump`.
 
-**What was agreed about "bypassing":** the owner asked for a way around these blocks. Chat 2 told the owner it would not get
+**What was agreed about "bypassing" on 2026-12-22 (no longer the rule, see "How pages may be read"):** the owner asked for a way around these blocks. Chat 2 told the owner it would not get
 around robot checks, "forbidden" (403) answers or robots.txt, and looked for an open way in instead: the employer's
 real job site (Suncor, Sun Life), a public board where the employer posts (University Affairs; no longer Job Bank, see "Where jobs
 may come from"), or open data.
@@ -289,7 +305,7 @@ Keep it that way:
 | When | What adjusts | Where |
 |---|---|---|
 | every time the site is published | how many files the list, the posting text and the search are spread over, so that none gets larger; word groups that have grown large ("pro...") are split up; all files are packed once the site nears GitHub Pages' 1 GB | `pipeline/site_data.py`, limits at the top |
-| every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the workflow stops at 10) | `pipeline/workers.py` |
+| every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the timer is `timeout-minutes` in `publish-site.yml`) | `pipeline/workers.py` |
 | while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; long lists skip the cards that are off the screen | `ui/board.js` |
 | on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. Nothing is sent anywhere | `ui/smooth.js` |
 | every time the job list is saved | what does not fit in one file (90 MB; GitHub refuses 105) goes into the next: `jobs.json`, `jobs-2.json` ..., the same for `matches.json`. It starts at about 79,000 jobs | `write_list`, `read_list` in `pipeline/storage.py` |
@@ -302,23 +318,31 @@ Keep it that way:
   "New posts" 970, 75; opening Job Lens 357, 157; typing a search 365, 97.
 - **What it cannot do by itself:** GitHub Pages holds 1 GB, room for about 500,000 jobs packed; the whole list is still downloaded (42 bytes
   a job: 2.7 MB now, about 11 MB at 250,000), which a phone on a slow connection would notice. The first jobs show before that. When
-  room runs short, "The site is running out of room" appears at the top of the dashboard's Collection health (`advice` in
-  `site_data.py`), and the Publish site run shows a warning when building takes more than 6 of its 10 minutes.
-- **What is reached first (measured 2026-12-24 with 73,784 jobs of 1,759 employers):**
-  1. *Collecting, now:* a run reads for at most 60 minutes. The one of 2026-12-23 18:08 UTC read 1,514 employers and left 28 for
-     the next run (longest wait first). More employers means longer waits, not lost jobs. (An old `retrieved_at` in an
-     employer's file does not mean it was not read: a file in which only times changed is not saved.)
-  2. *Publishing, at about 290,000 jobs:* building takes 132 seconds of the workflow's 10 minutes (`timeout-minutes` in
-     `publish-site.yml`, which only the owner can merge).
-  3. *GitHub Pages, at about 500,000 jobs.*
-  4. *The project's history:* it grew about 250 MB on 2026-12-23, the busiest day so far. Every version of the data stays in it.
+  room runs short, "The site is running out of room" appears at the top of the dashboard's Collection health.
+- **What is reached first (measured 2026-12-24 with 73,796 jobs of about 1,800 employers).** Our own timers (`timeout-minutes` in
+  the workflow files) ran short long before GitHub's space does. They cost nothing and may go up to 360 minutes; the owner merges
+  changes to them by hand.
+  1. *Workday's wd3 server, now:* it refuses GitHub's computers after a while (HTTP 429). It is the only group a run leaves
+     employers of behind, and more time does not help. After 6 refusals in a row the rest of a shared server's employers wait for
+     the next run, where they go first (`REFUSALS` in `pipeline/cli.py`); before, the refusals held up publishing everybody
+     else's new jobs by up to half an hour. A second collection side by side would not help either: do not build one.
+  2. *The timers:* of the runs looked at, the longest took 9.5 minutes for Checks, 14.8 for Auto merge, 21.5 for New employers and
+     75.9 for Collect jobs. All of these grow with the number of jobs or employers.
+  3. *The project's history:* 247 MB on 2026-12-24, 85 MB of it old copies of `jobs.json` and `matches.json`, which can be worked out
+     again. GitHub recommends 1 GB for a project that publishes a site and 10 GB for any project; neither is enforced.
+  4. *Visitors:* GitHub Pages' guideline is 100 GB a month, about 25,000 first visits of 3.9 MB (a return visit takes 0.03 MB). It also
+     does not allow running an online business on it; donation buttons are allowed. Cloudflare Pages' free plan has no limit
+     on traffic and takes 20,000 files of 25 MiB; the site has about 3,100, the largest `ui/translate-model.gz` (23 MB).
+  5. *GitHub Pages' 1 GB, at about 500,000 jobs.*
+- The owner sees it coming at the top of the dashboard's Collection health: little room left (`advice` in `site_data.py`), publishing over
+  60% of its timer (`slow` in `scripts/build_site.py`, which reads the timer from the workflow file), history over 700 MB (`history`).
 - Never read `data/normalized/jobs.json` or `data/matches.json` with plain `json.load`: that is only the first part once there are
   more. Use `read_jobs` or `read_list`.
 
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
-  that had trouble; the data was still saved. 90-minute limit. Runs the unit tests first.
+  that had trouble; the data was still saved. Runs the unit tests first.
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
   and are read one after another, because Workday answers HTTP 429 when read at once. Within a lane the employer that waited
   longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).
@@ -346,8 +370,8 @@ Keep it that way:
 | Site | Reader | State |
 |---|---|---|
 | Government of Alberta, City of Edmonton, City of Calgary, Vancouver Police (civilian), Bissell Centre, Strathcona County, City of Beaumont | various | working |
-| City of Grande Prairie | `grandeprairie_listing` | job pages via Firecrawl (`FIRECRAWL_API_KEY` secret), Scrapling as free backup |
-| GC Jobs (Government of Canada) | `gc_jobs` | working: 461 jobs listed; 100 postings read per run, so full text for all needs ~4 more daily runs. Postings advertised on department sites are followed there (Firecrawl only if a page needs a browser). |
+| City of Grande Prairie | `grandeprairie_listing` | job pages in a browser: Scrapling first, Firecrawl (`FIRECRAWL_API_KEY` secret) only as the last resort |
+| GC Jobs (Government of Canada) | `gc_jobs` | working: 461 jobs listed; 100 postings read per run, so full text for all needs ~4 more daily runs. Postings advertised on department sites are followed there (when a page needs a browser: Scrapling first, then Firecrawl). |
 | CAMH | `camh_oracle` | working: 48 jobs, full text (Oracle's public job data) |
 | Legislative Assembly of Alberta | `assembly_ab` | working; no openings on 2026-12-14, so a real job link has never been seen |
 | CFSEU-BC | `cfseu_wordpress` | working: the ordinary-pages fallback read 2 jobs on the first run in `job-board` (2026-12-15). |
@@ -413,11 +437,10 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
    employers use `quick:<id>,<id>` (the whole list, at most 10 job pages each); `dump:<name>` reads the pages listed in
    `discover/<name>.txt`, so two chats do not share one list.
 5. Prefer plain public routes: a site's `sitemap.xml` (newer SuccessFactors sites list every job there, often with
-   full text), public JSON, RSS. Never work around a site's session or token checks.
+   full text), public JSON, RSS: they are faster and break less often than going around a block. Nothing behind a sign-in.
 - Workday "wd3" employers are marked `"slow"`: a moving slice of the list and up to 15 postings a run, stopping at the
   first refusal. The hourly **Workday catch-up** workflow (PR #6, owner merges) reads them; normal sources don't wait.
-- Firecrawl is used only as a fallback for CFSEU's and Grande Prairie's robot checks (plus Grande Prairie's portal
-  pages), with a ceiling of 400 pages a month (`data/firecrawl_usage.json`, `FIRECRAWL_MONTHLY_CAP`).
+- Scrapling goes first. Firecrawl is only the last resort, for CFSEU, Grande Prairie and GC Jobs postings on department sites, with a ceiling of 400 pages a month (`data/firecrawl_usage.json`, `FIRECRAWL_MONTHLY_CAP`).
 - Spruce Grove is paused: its Njoyn board errors (find its new board from sprucegrove.org).
 
 ## Scam/spam check (`pipeline/trust.py`)
@@ -503,7 +526,8 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
    3 hours. Do not build it unless they ask again.
 4. **Job Bank:** decided 2026-12-22: no. An earlier yes the same day was taken back; see "Where jobs may come from" at the top.
 5. The owner said they want to think about a better overall plan before more is built.
-6. **The backup reader that gets around refusals** (Scrapling): switch that part off? See "What chat 2 left, by category", Private chat, point 2.
+6. **The backup reader that gets around refusals** (Scrapling): decided 2026-12-24: it stays on. See "How pages may be read".
+7. **The new scraper:** the owner's choices are listed at the end of `docs/SCRAPER_PLAN.md`.
 
 ## Housekeeping
 - Three old branches are duplicates of work already in Version 13 and could not be deleted from the chat:

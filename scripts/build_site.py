@@ -48,12 +48,12 @@ UI_FILES = ("board.js", "board.css", "range.svg", "reasons.js", "account.js", "d
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
+PROJECT_KB = os.environ.get("PROJECT_KB", "")            # the project's size as GitHub counts it, from publish-site.yml
 REPORTS = "AKfycbwYWXWkg7W4W8SclON0r_lsHTk92C5Neoa-yiUcXCxrx5M-4BFCr7ee2PXnBNQMBl3E"  # Public Apps Script deployment ID
 INBOX = "AKfycbwhO1lIgW1M5d0bPuX6edDaMtAXPdIrrc7FyzMJyZfNLuKiuWz5syCyu-jchLZy8UVs"  # Owner-only Apps Script deployment ID
 # The server's addresses -> the published files (all at the top of the site). Most specific first.
 LINKS = [('"/ui/', '"ui/'), ('"/"', '"./"')]
 LEFTOVER = re.compile(r'(?:href|src)\s*[=:]\s*"/|fetch\("/(?!api/)|url\("/')
-TIME_ALLOWED = 600              # seconds the Publish site workflow gives this script
 PAGES = {   # published name: source page
     "index.html": ROOT / "ui" / "board.html",
     "list.html": ROOT / "ui" / "board.html",
@@ -110,7 +110,37 @@ def page(src: Path) -> str:
     return replace_once(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, src.name)
 
 
+def minutes_allowed(root: Path = ROOT) -> int:
+    """How long GitHub lets the Publish site workflow run (its timeout-minutes), read from the workflow itself so the warning below
+    always goes with the real timer."""
+    try:
+        return int(re.search(r"^    timeout-minutes: (\d+)", (root / ".github/workflows/publish-site.yml").read_text(encoding="utf-8"), re.M)[1])
+    except (OSError, TypeError):
+        return 10
+
+
+def slow(seconds: float, allowed: int) -> list:
+    """The note for the owner when building takes more than 60% of the time it gets, in the form of site_data.advice."""
+    if seconds <= allowed * 60 * .6:
+        return []
+    return [{"title": "Publishing the site is getting slow",
+             "why": f"It takes {seconds / 60:.0f} of the {allowed} minutes GitHub gives it. Past that, the site stops being updated (it stays "
+                    "online). Ask a chat to raise timeout-minutes in publish-site.yml; it is free, and GitHub allows up to 360."}]
+
+
+def history(kilobytes: str) -> list:
+    """The note for the owner when the project with all its old versions passes 700 of the 1,000 MB GitHub recommends for a project
+    that publishes a site. The workflow passes the size GitHub itself counts (PROJECT_KB); without it there is no note."""
+    if not kilobytes.isdigit() or int(kilobytes) < 700_000:
+        return []
+    return [{"title": "The project's history is getting large",
+             "why": f"GitHub counts {int(kilobytes) // 1000:,} MB with every old version, and recommends up to 1,000 MB. Nothing stops at "
+                    "that point. Ask a chat to stop keeping old copies of the job lists (data/normalized and data/matches), which can "
+                    "be worked out again at any time."}]
+
+
 def build(out: Path) -> dict:
+    began = time.monotonic()
     try:
         data = build_board(ROOT, workers=None)
     except Refusal as e:
@@ -146,7 +176,8 @@ def build(out: Path) -> dict:
     data["fit"] = publish(data, out)
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
         report = health.report(ROOT, data=data)
-        report["recommendations"][:0] = advice(data["fit"])
+        report["recommendations"][:0] = (advice(data["fit"]) + slow(time.monotonic() - began, minutes_allowed())
+                                           + history(PROJECT_KB))
         (out / "health.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         print(f"build_site: health.json skipped ({type(e).__name__}: {e})", file=sys.stderr)
@@ -168,9 +199,8 @@ def main(argv):
           f"Took {took:.0f} seconds.")
     if data["unsorted"]:
         print("Shown as private in Job Lens, but on no list that says so (pipeline/categories.py): " + ", ".join(data["unsorted"]))
-    for note in [n["why"] for n in advice(fit)] + ([f"Building the site took {took / 60:.0f} of the 10 minutes this workflow "
-                                                    "gets (publish-site.yml, timeout-minutes)."] if took > TIME_ALLOWED * .6 else []):
-        print(f"::warning title=The site is outgrowing its limits::{note}")
+    for note in advice(fit) + slow(took, minutes_allowed()) + history(PROJECT_KB):
+        print(f"::warning title={note['title']}::{note['why']}")
     return 0
 
 

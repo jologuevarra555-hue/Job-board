@@ -1,0 +1,446 @@
+{
+ "note": "The Private chat's twenty-fifth list, part a: poultry, dairy, bakery, drinks, wine, greenhouse and produce names, and factories that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Granny's Poultry",
+   "kind": "private",
+   "province": "MB",
+   "domain": "grannys.ca",
+   "start": [
+    "https://www.grannys.ca/careers"
+   ]
+  },
+  {
+   "name": "Dunn-Rite Food Products",
+   "kind": "private",
+   "province": "MB",
+   "domain": "dunnritefoods.com",
+   "start": [
+    "https://www.dunnritefoods.com/careers"
+   ]
+  },
+  {
+   "name": "Pinty's (Olymel)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pintys.com",
+   "start": [
+    "https://www.pintys.com/careers"
+   ]
+  },
+  {
+   "name": "Grand River Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "grandriverfoods.com",
+   "start": [
+    "https://www.grandriverfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Star Egg",
+   "kind": "private",
+   "province": "SK",
+   "domain": "staregg.ca",
+   "start": [
+    "https://www.staregg.ca/careers"
+   ]
+  },
+  {
+   "name": "Organic Meadow",
+   "kind": "private",
+   "province": "ON",
+   "domain": "organicmeadow.com",
+   "start": [
+    "https://www.organicmeadow.com/careers"
+   ]
+  },
+  {
+   "name": "Dairy Farmers of Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dairyfarmersofcanada.ca",
+   "start": [
+    "https://www.dairyfarmersofcanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Avalon Dairy",
+   "kind": "private",
+   "province": "BC",
+   "domain": "avalondairy.com",
+   "start": [
+    "https://www.avalondairy.com/careers"
+   ]
+  },
+  {
+   "name": "Vitalus Nutrition",
+   "kind": "private",
+   "province": "BC",
+   "domain": "vitalus.com",
+   "start": [
+    "https://www.vitalus.com/careers"
+   ]
+  },
+  {
+   "name": "Wow Factor Desserts",
+   "kind": "private",
+   "province": "AB",
+   "domain": "wowfactordesserts.com",
+   "start": [
+    "https://www.wowfactordesserts.com/careers"
+   ]
+  },
+  {
+   "name": "Terra Breads",
+   "kind": "private",
+   "province": "BC",
+   "domain": "terrabreads.com",
+   "start": [
+    "https://www.terrabreads.com/careers"
+   ]
+  },
+  {
+   "name": "Collective Arts Brewing",
+   "kind": "private",
+   "province": "ON",
+   "domain": "collectiveartsbrewing.com",
+   "start": [
+    "https://www.collectiveartsbrewing.com/careers"
+   ]
+  },
+  {
+   "name": "Beau's Brewing",
+   "kind": "private",
+   "province": "ON",
+   "domain": "beaus.ca",
+   "start": [
+    "https://www.beaus.ca/careers"
+   ]
+  },
+  {
+   "name": "Forty Creek (Campari Canada)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "camparigroup.com",
+   "start": [
+    "https://www.camparigroup.com/careers"
+   ]
+  },
+  {
+   "name": "Dillon's Distillers",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dillons.ca",
+   "start": [
+    "https://www.dillons.ca/careers"
+   ]
+  },
+  {
+   "name": "Colio Estate Wines",
+   "kind": "private",
+   "province": "ON",
+   "domain": "coliowinery.com",
+   "start": [
+    "https://www.coliowinery.com/careers"
+   ]
+  },
+  {
+   "name": "Magnotta Winery",
+   "kind": "private",
+   "province": "ON",
+   "domain": "magnotta.com",
+   "start": [
+    "https://www.magnotta.com/careers"
+   ]
+  },
+  {
+   "name": "Pelee Island Winery",
+   "kind": "private",
+   "province": "ON",
+   "domain": "peleeisland.com",
+   "start": [
+    "https://www.peleeisland.com/careers"
+   ]
+  },
+  {
+   "name": "Royal Greenland Canada",
+   "kind": "private",
+   "province": "NL",
+   "domain": "royalgreenland.com",
+   "start": [
+    "https://www.royalgreenland.com/careers"
+   ]
+  },
+  {
+   "name": "Beothic Fish Processors",
+   "kind": "private",
+   "province": "NL",
+   "domain": "beothicfish.com",
+   "start": [
+    "https://www.beothicfish.com/careers"
+   ]
+  },
+  {
+   "name": "Pure Flavor (Pure Hothouse Foods)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pure-flavor.com",
+   "start": [
+    "https://www.pure-flavor.com/careers"
+   ]
+  },
+  {
+   "name": "Village Farms",
+   "kind": "private",
+   "province": "BC",
+   "domain": "villagefarms.com",
+   "start": [
+    "https://www.villagefarms.com/careers"
+   ]
+  },
+  {
+   "name": "Monaghan Mushrooms Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "monaghan.eu",
+   "start": [
+    "https://www.monaghan.eu/careers"
+   ]
+  },
+  {
+   "name": "EarthFresh Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "earthfreshfoods.com",
+   "start": [
+    "https://www.earthfreshfoods.com/careers"
+   ]
+  },
+  {
+   "name": "Peak of the Market",
+   "kind": "private",
+   "province": "MB",
+   "domain": "peakofthemarket.com",
+   "start": [
+    "https://www.peakofthemarket.com/careers"
+   ]
+  },
+  {
+   "name": "Star Group (Star Produce)",
+   "kind": "private",
+   "province": "SK",
+   "domain": "starproduce.com",
+   "start": [
+    "https://www.starproduce.com/careers"
+   ]
+  },
+  {
+   "name": "Gambles Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "goproduce.com",
+   "start": [
+    "https://www.goproduce.com/careers"
+   ]
+  },
+  {
+   "name": "Burnac Produce",
+   "kind": "private",
+   "province": "ON",
+   "domain": "burnac.com",
+   "start": [
+    "https://www.burnac.com/careers"
+   ]
+  },
+  {
+   "name": "Discovery Organics",
+   "kind": "private",
+   "province": "BC",
+   "domain": "discoveryorganics.ca",
+   "start": [
+    "https://www.discoveryorganics.ca/careers"
+   ]
+  },
+  {
+   "name": "Dubé Loiselle",
+   "kind": "private",
+   "province": "QC",
+   "domain": "dubeloiselle.ca",
+   "start": [
+    "https://www.dubeloiselle.ca/careers"
+   ]
+  },
+  {
+   "name": "Horizon Distributors",
+   "kind": "private",
+   "province": "BC",
+   "domain": "horizondistributors.com",
+   "start": [
+    "https://www.horizondistributors.com/careers"
+   ]
+  },
+  {
+   "name": "PSC Natural Foods",
+   "kind": "private",
+   "province": "BC",
+   "domain": "pscnatural.ca",
+   "start": [
+    "https://www.pscnatural.ca/careers"
+   ]
+  },
+  {
+   "name": "Regitan",
+   "kind": "private",
+   "province": "ON",
+   "domain": "regitan.com",
+   "start": [
+    "https://www.regitan.com/careers"
+   ]
+  },
+  {
+   "name": "Avena Foods",
+   "kind": "private",
+   "province": "SK",
+   "domain": "avenafoods.com",
+   "start": [
+    "https://www.avenafoods.com/careers"
+   ]
+  },
+  {
+   "name": "Ardent Mills Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ardentmills.com",
+   "start": [
+    "https://www.ardentmills.com/careers"
+   ]
+  },
+  {
+   "name": "Catelli Foods",
+   "kind": "private",
+   "province": "QC",
+   "domain": "catelli.ca",
+   "start": [
+    "https://www.catelli.ca/careers"
+   ]
+  },
+  {
+   "name": "Italpasta",
+   "kind": "private",
+   "province": "ON",
+   "domain": "italpasta.com",
+   "start": [
+    "https://www.italpasta.com/careers"
+   ]
+  },
+  {
+   "name": "Unico Primo (Sofina)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "unico.ca",
+   "start": [
+    "https://www.unico.ca/careers"
+   ]
+  },
+  {
+   "name": "Sun-Brite Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sunbrite.com",
+   "start": [
+    "https://www.sunbrite.com/careers"
+   ]
+  },
+  {
+   "name": "Mitchel-Lincoln Packaging",
+   "kind": "private",
+   "province": "QC",
+   "domain": "mitchellincoln.ca",
+   "start": [
+    "https://www.mitchellincoln.ca/careers"
+   ]
+  },
+  {
+   "name": "Moore Packaging",
+   "kind": "private",
+   "province": "ON",
+   "domain": "moorepackaging.com",
+   "start": [
+    "https://www.moorepackaging.com/careers"
+   ]
+  },
+  {
+   "name": "IPL Plastics",
+   "kind": "private",
+   "province": "QC",
+   "domain": "ipl-global.com",
+   "start": [
+    "https://www.ipl-global.com/careers"
+   ]
+  },
+  {
+   "name": "Extrudex Aluminum",
+   "kind": "private",
+   "province": "ON",
+   "domain": "extrudex.com",
+   "start": [
+    "https://www.extrudex.com/careers"
+   ]
+  },
+  {
+   "name": "AltaSteel",
+   "kind": "private",
+   "province": "AB",
+   "domain": "altasteel.com",
+   "start": [
+    "https://www.altasteel.com/careers"
+   ]
+  },
+  {
+   "name": "Marmon Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "marmon.com",
+   "start": [
+    "https://www.marmon.com/careers"
+   ]
+  },
+  {
+   "name": "TS Tech Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tstech.com",
+   "start": [
+    "https://www.tstech.com/careers"
+   ]
+  },
+  {
+   "name": "Motor Coach Industries",
+   "kind": "private",
+   "province": "MB",
+   "domain": "mcicoach.com",
+   "start": [
+    "https://www.mcicoach.com/careers"
+   ]
+  },
+  {
+   "name": "Arnprior Aerospace",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arnprioraerospace.com",
+   "start": [
+    "https://www.arnprioraerospace.com/careers"
+   ]
+  },
+  {
+   "name": "Mondi Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mondigroup.com",
+   "start": [
+    "https://www.mondigroup.com/careers"
+   ]
+  }
+ ]
+}

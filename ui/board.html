@@ -110,6 +110,10 @@
                 <div class="box"><select id="place" aria-label="City, town or municipality"></select><span data-icon="down"></span></div>
               </div>
             </fieldset>
+            <fieldset>
+              <legend>Education</legend>
+              <div class="box"><select id="edu" aria-label="Minimum education"></select><span data-icon="down"></span></div>
+            </fieldset>
             <fieldset><legend>Job type</legend><div class="types"><div id="types"></div>
               <button type="button" id="moreTypes" aria-expanded="false">More types</button></div></fieldset>
             <fieldset>
@@ -124,8 +128,12 @@
               </div>
             </fieldset>
             <fieldset>
-              <legend>Education</legend>
-              <div class="box"><select id="edu" aria-label="Minimum education"></select><span data-icon="down"></span></div>
+              <legend>Advanced filter</legend>
+              <p class="hint">Add keywords, then choose how they join. <b>AND</b> needs both. <b>OR</b> needs either one.</p>
+              <div id="keywords"></div>
+              <div class="pair joins"><button type="button" id="addAnd" aria-label="Add a keyword with AND">+ AND</button>
+                <button type="button" id="addOr" aria-label="Add a keyword with OR">+ OR</button></div>
+              <p id="keywordsRead" aria-live="polite"></p>
             </fieldset>
             <small>Education is estimated from the posting, so check it before you apply. Jobs whose place is not confirmed come after the
               local ones. Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>

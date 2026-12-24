@@ -1,5 +1,9 @@
 # Chat 3: non-profit and charitable organizations (started 2026-12-22)
 
+> **Changed by the owner on 2026-12-24:** a refusal (robots.txt, 403, 429, "noindex", a robot check) is no longer a no, as long as the site is safe. See
+> "How pages may be read" in `docs/HANDOFF.md`. Where this page says an employer was refused, forbidden or left alone, that is history: it may be tried again
+> once the new scraper is in (`docs/SCRAPER_PLAN.md`). Job Bank, LinkedIn and Indeed stay out.
+
 Chat 3 collects category 3 of the owner's plan (see "The three categories" in `docs/HANDOFF.md`). Its state is kept on this
 page, not in HANDOFF.md, so its saves do not collide with chats 1 and 2, who both edit HANDOFF.md.
 
@@ -34,7 +38,7 @@ working on that name).
 
 **Open work, in this order**
 1. **Prepared, but switched off:** see the notes in `sources.json` (`"note"`). Only `rainbowrailroad` is worth another try as it is (nothing was open).
-   Staying off: `metacentre`, `lfsfamily`, `winnipegsymphony`, `unitedwaycanada`, `bcnu`, `mcconnell`, `workingwomen`, `ncsa`, `cmhayork`, `youthdale`, `specialolympics` (403 again and again: a refusal is a no),
+   Staying off: `metacentre`, `lfsfamily`, `winnipegsymphony`, `unitedwaycanada`, `bcnu`, `mcconnell`, `workingwomen`, `ncsa`, `cmhayork`, `youthdale`, `specialolympics` (403 again and again; may be tried with Scrapling since 2026-12-24),
    `spectrumsociety` (postings describe the people supported), `habitatgo` (scans), `habitatnb` (the host of its files refuses), `cmhacalgary` (no job pages found), `npower`, `valoris`, `ecomm911` ("noindex"), `ewb` (mostly volunteer placements abroad),
    `worldrenew`, `righttoplay` (jobs abroad), `reginafoodbank` (its one posting is over).
 2. **Look again** at the organizations with nothing open: the list is under "Second session" below. They need no lookup, only a look at the page that is named in `discover/dump_urls_chat3ap.txt` to `3as.txt`.
@@ -62,8 +66,7 @@ working on that name).
 7. *Before saving:* `python3 scripts/run_tests.py` (two to three minutes).
 
 **Good to know**
-- **A refusal is a no:** robots.txt, a robot check ("One moment, please..."), 403, 429 and pages marked "noindex" are respected, and not gone around with another tool. Never guess an address.
-  The one exception is the owner's: sites that show the check only now and then are read when they open (see above).
+- **A refusal is no longer a no** (owner, 2026-12-24): robots.txt, a robot check ("One moment, please..."), 403, 429 and "noindex" may be gone around when the site is safe. Never guess an address.
 - **A save can be held** when another chat changed the same file after you started ("Concurrent changes"). Merge the newest `main`, keep both sides, run the tests and save again. Shared readers are where this happens.
 - After your save is merged, begin again from the newest `main`: it holds your work as one new commit, and an old checkout would see its own lines twice.
 - `retrieved_at` in `data/raw/<id>/postings.json` only moves when the jobs changed. An old date does not mean that the site was not read; the log of "Collect jobs" says that.
@@ -115,7 +118,7 @@ working on that name).
 - The first list of organizations is in `discover/candidates.json`: every entry with `"kind": "nonprofit"` (from "Boyle Street
   Community Services" on). The second list is chat 3's own file, `discover/candidates_nonprofits.json`; add new ones there.
 - Only an organization's own official careers page, or the hiring system that page links to, is used. The same rules as
-  everywhere: robots.txt is followed, and a robot check or a "forbidden" answer is a no.
+  everywhere: see "How pages may be read" in `docs/HANDOFF.md`.
 - Steps: Find job sites (looks up the hiring system) → an entry in `sources.json`, switched off → a trial run
   (`only` = `quick:<id>,...`) → switched on when the trial shows real jobs.
 - Postings that describe the one person who would be supported (disability, home, hours of visits) are left out with

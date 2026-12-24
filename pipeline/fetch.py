@@ -11,6 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
+from . import own_scraper
 from .robots import Robots
 
 AGENT = "job-pipeline"
@@ -87,7 +88,11 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
     opener: only for cookie_session(); everything else downloads without cookies, as before.
     When the site refuses, rate-limits, errors or drops the connection even after the retries, Scrapling tries the same
     address once more (scrapling_fetch.backup_fetch: only while collection runs as a program). If that fails too, the
-    original error is raised, with the backup's reason added."""
+    original error is raised, with the backup's reason added.
+    Inside the owner's own scraper (own_scraper.py) the page comes from there instead."""
+    if own_scraper.on():
+        return own_scraper.fetch(on_the_wire(url), expect=expect, retries=retries, max_bytes=max_bytes, backoff=backoff,
+                                 visit=opener)
     try:
         return _fetch_direct(url, expect=expect, timeout=timeout, retries=retries, max_bytes=max_bytes,
                              backoff=backoff, opener=opener, ua=ua)
@@ -145,6 +150,8 @@ def cookie_session():
     """A fetch function that keeps cookies for one run, the way a browser does. Some sites (Oracle PeopleSoft, used by
     the City of Calgary) answer a public job page with "You must have cookies enabled" without them. The cookies are
     anonymous guest-session cookies held in memory only: nothing is saved, nothing is signed in to."""
+    if own_scraper.on():
+        return functools.partial(fetch, opener=own_scraper.session())
     return functools.partial(fetch, opener=build_opener(HTTPCookieProcessor(CookieJar())))
 
 
@@ -164,7 +171,10 @@ def browser_robots_allows(url) -> bool:
 
 def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     """True if robots.txt permits our agent. A missing robots.txt (404) means allowed.
-    If robots.txt cannot be read for any other reason we raise, so nothing is fetched."""
+    If robots.txt cannot be read for any other reason we raise, so nothing is fetched.
+    Inside the owner's own scraper it is not asked for (owner's rule, 2026-12-24)."""
+    if own_scraper.on():
+        return True
     s = urlsplit(url)
     root = f"{s.scheme}://{s.netloc}"
     key = (root, agent)

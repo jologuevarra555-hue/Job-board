@@ -1,0 +1,133 @@
+# Plan: our own scraper, built on Scrapling (2026-12-24)
+
+Status (2026-12-24): **steps 1 and 2 are done** (on the owner's Windows computer 5 of 5 job sites were read and 5 of 5 protections work). **Step 3 is built** and
+waits for its test there: `scraper compare` reads 50 employers and holds the result against today's jobs.
+The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. Job Finder's side is
+`pipeline/own_scraper.py`: a switch that is on only inside the scraper's Docker box, so collection on GitHub is unchanged. Steps 4 to 7 are not built.
+
+**The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
+moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
+
+## The main decisions
+| Question | Recommendation | Why |
+|---|---|---|
+| Firecrawl Local, or everything in Scrapling? | **Everything in our Scrapling** | Scrapling already has what we would use Firecrawl for (see below) |
+| How to customize it? | **Fork it, and put our features in a new folder of their own** | the original files stay almost untouched, so updates and security fixes still go in |
+| Where does it run? | **In Docker on the owner's computer** | it is walled off from personal files, and the same box moves to the server as it is |
+| Proxies? | **None at the start** | a home connection already looks like an ordinary visitor; buy only for sites that still fail |
+| Do the 73 readers get rewritten? | **No** | nearly all download through `pipeline/fetch.py`; we change what is behind that one door |
+
+## Why not Firecrawl Local
+| We need | Scrapling 0.5.4 | Firecrawl Local |
+|---|---|---|
+| Follow links through a site | yes (`CrawlSpider`) | yes |
+| Find all addresses of a site | yes (`SitemapSpider`, `LinkExtractor`) | yes (`map`) |
+| Page to clean text | yes | yes |
+| Get past blocks | yes: looks like Chrome, solves Cloudflare checks | no: it hands blocked pages to Firecrawl's paid cloud |
+| Language | Python, like Job Finder | Rust: a second program to run, update and secure |
+
+What Firecrawl does better is one ready-made "map this site" command. We build that small part ourselves (step 4). The full self-hosted Firecrawl is
+worse for us: several services to run, and its anti-block part is not included.
+
+## How it is put together
+```
+jologuevarra555-hue/Scrapling   (the fork)
+  scrapling/          the original, almost untouched
+  jobs/               ours
+    safety.py         is this address safe?
+    gateway.py        the only way out of the box; checks every connection, also those a page makes by itself
+    reader.py         read one page, trying each way in turn
+    door.py           the same for Job Finder's readers: gives back exactly what the site sent
+    compare.py        50 employers, against today's jobs
+    pace.py           how fast each host may be read, and when to stop
+    memory.py         what worked for each site last time
+    discover.py       find the careers page, hiring system and job addresses
+    report.py         what was read, what failed and why
+  Dockerfile          the box it runs in
+
+Job-board
+  pipeline/own_scraper.py   the switch: in the box, fetch.py, scrapling_fetch.py and browser.py read through jobs/door.py; the readers do not notice
+```
+- Scrapling's licence (BSD 3-Clause) allows forking and changing it. Its `LICENSE` file has to stay in.
+- A fork of a public GitHub repository is public too. No passwords, proxy logins or keys go in it.
+- Job Finder uses one exact version of the fork, so a change there never surprises a collection.
+
+## How one page is read
+Each step is tried only if the one before it failed. The way that worked is remembered per site, so next time it starts there.
+
+1. **Safety check.** Not safe: stop and tell the owner.
+2. **Plain download that looks like Chrome.** Fast; enough for most sites.
+3. **Hidden browser.** For pages drawn by scripts, or when the download is refused.
+4. **Hidden browser that solves the Cloudflare check.**
+5. **Proxy.** Off until the owner turns it on, and only for sites on a list.
+6. **Stop.** Keep the saved jobs, write down the reason, try again later.
+
+"Too many requests" (429, mostly Workday) is a speed problem, not a disguise problem. The answer is a slower pace for that host, one queue for all employers
+on the same server, and waiting as long as the server asks.
+
+## How job addresses are found
+1. The site's own lists first: `sitemap.xml`, RSS, and the data address behind the job list. These are the fastest and break least.
+2. Then follow links from the careers page, a few levels deep, only on the employer's official domain or a hiring system we know.
+3. Recognise the hiring system (Workday, Dayforce, ADP ...) and hand it to the reader we already have. `scripts/find_sites.py` does part of this today.
+4. Unknown system: open the page in the browser, record which data addresses it asks for, and save that as a starting point for a new reader.
+
+A new employer is still switched off until a trial shows real Canadian jobs.
+
+## Keeping the owner safe
+Found by reading Scrapling 0.5.4 and Playwright. These defaults matter much more on a home computer than on GitHub's throwaway machines:
+
+| Default today | Danger | Ours |
+|---|---|---|
+| Pages may lead the reader to addresses inside the home network (`SCRAPLING_INTERNAL_REQUESTS` is "1") | a bad page could reach the router or other devices | set to "0", plus the stricter checks of `pipeline/safefetch.py` |
+| Chrome's sandbox is off (Playwright's default) | a page that attacks the browser gets further into the computer | sandbox on, inside Docker |
+| Scrapling's hidden browser accepts broken security certificates | a fake or tampered site looks fine | refused |
+| Chrome's phishing check and Safe Browsing updates are turned off, to be faster and less noticeable | no warning about known bad sites | every name is looked up with Cloudflare's malware-blocking service (1.1.1.2); a known bad site is refused |
+
+Also:
+- **Docker, not run as administrator,** with access to one folder only. No personal files, no saved passwords, never the owner's own Chrome profile.
+- **Nothing downloaded is ever run or opened.** Only web pages, data and PDF postings, with a size limit.
+- **A site is stopped and reported** when its certificate is broken, it is a known bad site, or (step 3, where the employer's domain is known) it leaves the
+  official domain for an unknown one. The scam check
+  (`pipeline/trust.py`) still looks at every job afterwards.
+- **No sign-ins.** The scraper has no accounts, so there is none to steal.
+- **Never free proxies.** Whoever runs one can watch and change what passes through it.
+- **The key that saves to GitHub** works for `Job-board` only, is kept outside the code, and can be revoked at any time.
+- Updates of Scrapling and its packages are looked at and tested before they go in.
+
+No setup removes all risk. This keeps a bad page inside a box that holds nothing valuable.
+
+## Steps
+Each step can be used by itself. Collection on GitHub goes on unchanged until step 5.
+
+| Step | What is built | Finished when |
+|---|---|---|
+| 1. Fork and box | the fork, Docker, and one command that reads one page on the owner's computer | it reads 5 real job sites on Windows |
+| 2. Safety | `safety.py`, the list of known bad sites, and a wall between pages in the browser and the home network (the other settings above are in step 1) | tests prove that home-network addresses, bad certificates, downloads and known bad sites are refused |
+| 3. Reader | the steps above, pace, memory, report; `fetch.py` uses it; robots.txt and "noindex" no longer stop a reader | all Job Finder tests pass, and 50 employers give at least as many jobs as today |
+| 4. Discovery | `discover.py` | it finds the job list of 20 known employers without help |
+| 5. Move the collection | the owner's computer collects on a schedule; GitHub's schedule is switched off | a week without gaps; then Firecrawl and its key are removed |
+| 6. Try the refused employers again | the lists in `docs/PUBLIC.md`, `PRIVATE.md`, `NONPROFITS.md` | each one is on, or has a new reason |
+| 7. Server | the same Docker box on a rented server | a week without gaps |
+
+In step 6, begin with employers that only robots.txt kept out (UKG lists, for example): nothing has to be gone around there, so they are likely the easiest.
+
+**For step 5:**
+- Only one place may collect at a time. The hourly Workday catch-up moves too.
+- The site is now published after the GitHub workflow "Collect jobs". Saves from the owner's computer need their own trigger. This is a workflow file, so
+  the owner merges it by hand.
+- When the computer is off or asleep, nothing is collected.
+
+**For step 7:** a rented server has a data-centre address, which sites block more often than a home one. Some sites may need a proxy only then.
+Measure first; if it is bad, the computer at home can keep those few sites.
+
+## What to expect
+- **Not every site will open.** Scrapling solves Cloudflare's checks. It has nothing built in for other kinds of robot check. Blocks also change, so this needs upkeep.
+- **The home address can be blocked too.** Then the owner's own visits to that site may show robot checks for a while. The slow pace is what prevents it.
+- **Safe from hackers is not the same as free of legal risk.** Many sites' terms forbid automated reading, and in Canada site owners have gone to court over
+  copying (CanLII against Caseway). Going around a refusal, and showing full texts publicly, makes a complaint more likely. This is not legal advice. What lowers the risk: public
+  pages only, a slow pace, a link to the employer's own posting, and taking an employer off quickly when they ask.
+
+## The owner's choices (answered 2026-12-24)
+1. The fork is **public**.
+2. **Docker Desktop** on the Windows computer: yes.
+3. The computer is on **16 to 20 hours a day**, until there is a server soon.

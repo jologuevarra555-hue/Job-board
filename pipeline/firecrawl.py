@@ -1,8 +1,9 @@
 """Firecrawl (https://firecrawl.dev): loads a page in Firecrawl's own browser and returns it as Markdown.
 
-Used for job pages that exist only inside a JavaScript application, which a plain download cannot read (the City of Grande
-Prairie's applicant portal). Needs the FIRECRAWL_API_KEY environment variable (a repository secret in the Collect jobs
-workflow); without it nothing here is called and those jobs keep the listing's details only.
+Used only as the last resort, after Scrapling (scrapling_fetch.py), for job pages that exist only inside a JavaScript
+application, which a plain download cannot read (the City of Grande Prairie's applicant portal). Needs the
+FIRECRAWL_API_KEY environment variable (a repository secret in the Collect jobs workflow); without it nothing here is
+called.
 
 Each page costs one Firecrawl credit, so callers only ask for pages they do not already have (see html_pages.py)."""
 import hashlib

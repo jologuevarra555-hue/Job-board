@@ -1,0 +1,563 @@
+{
+ "note": "Chat 3, list 9c: charities not looked at before (docs/NONPROFITS.md), 2026-12-24. Run: only = list:nonprofits9c",
+ "candidates": [
+  {
+   "name": "Association québécoise des troubles d'apprentissage",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "institutta.com"
+  },
+  {
+   "name": "Autisme Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "autisme-montreal.com"
+  },
+  {
+   "name": "Bureau de la communauté haïtienne de Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "bchm.ca"
+  },
+  {
+   "name": "CARI St-Laurent",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "cari.qc.ca"
+  },
+  {
+   "name": "CSAI Centre social d'aide aux immigrants",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "centrecsai.org"
+  },
+  {
+   "name": "Centre des femmes de Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "centredesfemmesdemtl.org"
+  },
+  {
+   "name": "TOHU",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "tohu.ca"
+  },
+  {
+   "name": "Conseil régional de l'environnement de Montréal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "cremtl.org"
+  },
+  {
+   "name": "Face à Face",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "faceafacemontreal.org"
+  },
+  {
+   "name": "Fondation Dr Julien",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationdrjulien.org"
+  },
+  {
+   "name": "Fondation Mira",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "mira.ca"
+  },
+  {
+   "name": "Fondation OLO",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationolo.ca"
+  },
+  {
+   "name": "Fondation Lucie et André Chagnon",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationchagnon.org"
+  },
+  {
+   "name": "Jour de la Terre",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "jourdelaterre.org"
+  },
+  {
+   "name": "La Maison Bleue",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "maisonbleue.info"
+  },
+  {
+   "name": "Lauberivière",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lauberiviere.org"
+  },
+  {
+   "name": "Leucan",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "leucan.qc.ca"
+  },
+  {
+   "name": "Maison Michel-Sarrazin",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "michel-sarrazin.ca"
+  },
+  {
+   "name": "Moisson Estrie",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "moissonestrie.com"
+  },
+  {
+   "name": "Moisson Rive-Sud",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "moissonrivesud.org"
+  },
+  {
+   "name": "Moisson Outaouais",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "moissonoutaouais.com"
+  },
+  {
+   "name": "Opération Enfant Soleil",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "operationenfantsoleil.ca"
+  },
+  {
+   "name": "Québec International",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "quebecinternational.ca"
+  },
+  {
+   "name": "Santropol Roulant",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "santropolroulant.org"
+  },
+  {
+   "name": "Sentier Urbain",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "sentierurbain.org"
+  },
+  {
+   "name": "SPCA de Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "spcadequebec.com"
+  },
+  {
+   "name": "SUCO",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "suco.org"
+  },
+  {
+   "name": "CECI",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ceci.org"
+  },
+  {
+   "name": "Tel-jeunes",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "teljeunes.com"
+  },
+  {
+   "name": "Alternatives Montreal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "alternatives.ca"
+  },
+  {
+   "name": "Orchestre symphonique de Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "osq.org"
+  },
+  {
+   "name": "Festival TransAmériques",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fta.ca"
+  },
+  {
+   "name": "Phi Foundation",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "phi.ca"
+  },
+  {
+   "name": "Domaine Forget",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "domaineforget.com"
+  },
+  {
+   "name": "Atlantic Wildlife Institute",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "atlanticwildlife.ca"
+  },
+  {
+   "name": "Avalon Employment",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "avalonemployment.com"
+  },
+  {
+   "name": "Brunswick Street Mission",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "brunswickstreetmission.org"
+  },
+  {
+   "name": "Chalmers Foundation",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "chalmersfoundation.ca"
+  },
+  {
+   "name": "Community Sector Council NL",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "cscnl.ca"
+  },
+  {
+   "name": "Early Childhood Development Association PEI",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "ecdaofpei.ca"
+  },
+  {
+   "name": "Easter Seals NL",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "eastersealsnl.ca"
+  },
+  {
+   "name": "Elizabeth Fry Mainland NS",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "efrymns.ca"
+  },
+  {
+   "name": "John Howard Society of Newfoundland",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "jhsnl.ca"
+  },
+  {
+   "name": "John Howard Society New Brunswick",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "johnhowardnb.ca"
+  },
+  {
+   "name": "Romero House Saint John",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "romerohousesj.com"
+  },
+  {
+   "name": "Saint John Newcomers Centre",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "sjnewcomers.ca"
+  },
+  {
+   "name": "Stepping Stone Association",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "steppingstonens.ca"
+  },
+  {
+   "name": "Transition House Association of Nova Scotia",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "thans.ca"
+  },
+  {
+   "name": "YWCA St. John's",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "ywcastjohns.ca"
+  },
+  {
+   "name": "Canadian Museum for Human Rights Foundation",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "friendsofcmhr.com"
+  },
+  {
+   "name": "Clan Mothers Healing Village",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "clanmothershealingvillage.com"
+  },
+  {
+   "name": "Inclusion Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "inclusionwinnipeg.org"
+  },
+  {
+   "name": "Eden Health Care Services",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "edenhealthcare.ca"
+  },
+  {
+   "name": "Fort Garry Women's Resource Centre",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "fgwrc.ca"
+  },
+  {
+   "name": "Lighthouse Mission",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "lighthousemission.ca"
+  },
+  {
+   "name": "Manitoba Children's Museum",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "childrensmuseum.com"
+  },
+  {
+   "name": "North End Women's Centre",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "newcentre.org"
+  },
+  {
+   "name": "Rainbow Resource Centre",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "rainbowresourcecentre.org"
+  },
+  {
+   "name": "Rossbrook House",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "rossbrookhouse.ca"
+  },
+  {
+   "name": "Spence Neighbourhood Association",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "spenceneighbourhood.org"
+  },
+  {
+   "name": "Villa Rosa",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "villarosa.mb.ca"
+  },
+  {
+   "name": "Wahbung Abinoonjiiag",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "wahbung.org"
+  },
+  {
+   "name": "West Central Women's Resource Centre",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "wcwrc.ca"
+  },
+  {
+   "name": "Cheshire Homes of Saskatoon",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "cheshirehomes.ca"
+  },
+  {
+   "name": "Crocus Co-operative",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "crocuscooperative.org"
+  },
+  {
+   "name": "Elmwood Residences",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "elmwoodresidences.com"
+  },
+  {
+   "name": "Family Service Regina",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "familyserviceregina.ca"
+  },
+  {
+   "name": "Globe Theatre",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "globetheatrelive.com"
+  },
+  {
+   "name": "Interval House Saskatoon",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "saskatoonintervalhouse.org"
+  },
+  {
+   "name": "Nature Saskatchewan",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "naturesask.ca"
+  },
+  {
+   "name": "Persephone Theatre",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "persephonetheatre.org"
+  },
+  {
+   "name": "Regina Transition House",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "reginatransitionhouse.ca"
+  },
+  {
+   "name": "Saskatoon Crisis Intervention Service",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "saskatooncrisis.ca"
+  },
+  {
+   "name": "Saskatoon Housing Initiatives Partnership",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "shipweb.ca"
+  },
+  {
+   "name": "SIGN Yorkton",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "signyorkton.ca"
+  },
+  {
+   "name": "Street Culture Project",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "streetcultureproject.org"
+  },
+  {
+   "name": "Alberta Aviation Museum",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "albertaaviationmuseum.com"
+  },
+  {
+   "name": "Alberta Council of Women's Shelters",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "acws.ca"
+  },
+  {
+   "name": "Alberta Wilderness Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "albertawilderness.ca"
+  },
+  {
+   "name": "Boyle McCauley Health Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bmhc.net"
+  },
+  {
+   "name": "Calgary Meals on Wheels",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "mealsonwheels.com"
+  },
+  {
+   "name": "Developmental Disabilities Resource Centre of Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ddrc.ca"
+  },
+  {
+   "name": "Edmonton Immigrant Services Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "eisa-edmonton.org"
+  },
+  {
+   "name": "Glenrose Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "glenrosefoundation.com"
+  },
+  {
+   "name": "Grande Prairie Friendship Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "gpfriendshipcentre.ca"
+  },
+  {
+   "name": "Sagesse",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "sagesse.org"
+  },
+  {
+   "name": "Oxford House Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "oxfordhouse.ca"
+  },
+  {
+   "name": "Parents Empowering Parents",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "pepsociety.ca"
+  },
+  {
+   "name": "REACH Edmonton",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "reachedmonton.ca"
+  },
+  {
+   "name": "Red Deer Food Bank",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "reddeerfoodbank.com"
+  },
+  {
+   "name": "Sonshine Community Services",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "sonshine.ca"
+  },
+  {
+   "name": "Terra Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "terracentre.ca"
+  },
+  {
+   "name": "YWCA Lethbridge",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ywcalethbridge.ca"
+  }
+ ]
+}

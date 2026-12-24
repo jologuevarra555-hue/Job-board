@@ -1,0 +1,446 @@
+{
+ "note": "The Private chat's twenty-third list, part a: mining, oil service, cement, media, animation and care names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "NVA Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nvacanada.ca",
+   "start": [
+    "https://www.nvacanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Vigi Santé",
+   "kind": "private",
+   "province": "QC",
+   "domain": "vigisante.com",
+   "start": [
+    "https://www.vigisante.com/careers"
+   ]
+  },
+  {
+   "name": "Verreault Navigation",
+   "kind": "private",
+   "province": "QC",
+   "domain": "verreaultnavigation.com",
+   "start": [
+    "https://www.verreaultnavigation.com/careers"
+   ]
+  },
+  {
+   "name": "Con-Drain Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "condrain.com",
+   "start": [
+    "https://www.condrain.com/careers"
+   ]
+  },
+  {
+   "name": "Drain-All",
+   "kind": "private",
+   "province": "ON",
+   "domain": "drainall.com",
+   "start": [
+    "https://www.drainall.com/careers"
+   ]
+  },
+  {
+   "name": "Akita Drilling",
+   "kind": "private",
+   "province": "AB",
+   "domain": "akita-drilling.com",
+   "start": [
+    "https://www.akita-drilling.com/careers"
+   ]
+  },
+  {
+   "name": "High Arctic Energy Services",
+   "kind": "private",
+   "province": "AB",
+   "domain": "haes.ca",
+   "start": [
+    "https://www.haes.ca/careers"
+   ]
+  },
+  {
+   "name": "NCS Multistage",
+   "kind": "private",
+   "province": "AB",
+   "domain": "ncsmultistage.com",
+   "start": [
+    "https://www.ncsmultistage.com/careers"
+   ]
+  },
+  {
+   "name": "Nabors Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "nabors.com",
+   "start": [
+    "https://www.nabors.com/careers"
+   ]
+  },
+  {
+   "name": "WillScot Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "willscot.com",
+   "start": [
+    "https://www.willscot.com/careers"
+   ]
+  },
+  {
+   "name": "Strad",
+   "kind": "private",
+   "province": "AB",
+   "domain": "stradinc.com",
+   "start": [
+    "https://www.stradinc.com/careers"
+   ]
+  },
+  {
+   "name": "Spartan Delta",
+   "kind": "private",
+   "province": "AB",
+   "domain": "spartandeltacorp.com",
+   "start": [
+    "https://www.spartandeltacorp.com/careers"
+   ]
+  },
+  {
+   "name": "Surge Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "surgeenergy.ca",
+   "start": [
+    "https://www.surgeenergy.ca/careers"
+   ]
+  },
+  {
+   "name": "Freehold Royalties",
+   "kind": "private",
+   "province": "AB",
+   "domain": "freeholdroyalties.com",
+   "start": [
+    "https://www.freeholdroyalties.com/careers"
+   ]
+  },
+  {
+   "name": "Journey Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "journeyenergy.ca",
+   "start": [
+    "https://www.journeyenergy.ca/careers"
+   ]
+  },
+  {
+   "name": "Canlin Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "canlinenergy.com",
+   "start": [
+    "https://www.canlinenergy.com/careers"
+   ]
+  },
+  {
+   "name": "Pine Cliff Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "pinecliffenergy.com",
+   "start": [
+    "https://www.pinecliffenergy.com/careers"
+   ]
+  },
+  {
+   "name": "Perpetual Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "perpetualenergyinc.com",
+   "start": [
+    "https://www.perpetualenergyinc.com/careers"
+   ]
+  },
+  {
+   "name": "InPlay Oil",
+   "kind": "private",
+   "province": "AB",
+   "domain": "inplayoil.com",
+   "start": [
+    "https://www.inplayoil.com/careers"
+   ]
+  },
+  {
+   "name": "Mountain Province Diamonds",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mountainprovince.com",
+   "start": [
+    "https://www.mountainprovince.com/careers"
+   ]
+  },
+  {
+   "name": "Sherritt International",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sherritt.com",
+   "start": [
+    "https://www.sherritt.com/careers"
+   ]
+  },
+  {
+   "name": "Foran Mining",
+   "kind": "private",
+   "province": "SK",
+   "domain": "foranmining.com",
+   "start": [
+    "https://www.foranmining.com/careers"
+   ]
+  },
+  {
+   "name": "Nouveau Monde Graphite",
+   "kind": "private",
+   "province": "QC",
+   "domain": "nmg.com",
+   "start": [
+    "https://www.nmg.com/careers"
+   ]
+  },
+  {
+   "name": "Nemaska Lithium",
+   "kind": "private",
+   "province": "QC",
+   "domain": "nemaskalithium.com",
+   "start": [
+    "https://www.nemaskalithium.com/careers"
+   ]
+  },
+  {
+   "name": "Elevra Lithium (Sayona Quebec)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "elevra.com",
+   "start": [
+    "https://www.elevra.com/careers"
+   ]
+  },
+  {
+   "name": "Evolution Mining (Red Lake)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "evolutionmining.com",
+   "start": [
+    "https://www.evolutionmining.com/careers"
+   ]
+  },
+  {
+   "name": "McEwen",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mcewenmining.com",
+   "start": [
+    "https://www.mcewenmining.com/careers"
+   ]
+  },
+  {
+   "name": "Generation Mining",
+   "kind": "private",
+   "province": "ON",
+   "domain": "genmining.com",
+   "start": [
+    "https://www.genmining.com/careers"
+   ]
+  },
+  {
+   "name": "Seabridge Gold",
+   "kind": "private",
+   "province": "BC",
+   "domain": "seabridgegold.com",
+   "start": [
+    "https://www.seabridgegold.com/careers"
+   ]
+  },
+  {
+   "name": "Orbit Garant Drilling",
+   "kind": "private",
+   "province": "QC",
+   "domain": "orbitgarant.com",
+   "start": [
+    "https://www.orbitgarant.com/careers"
+   ]
+  },
+  {
+   "name": "Byrnecut Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "byrnecut.com",
+   "start": [
+    "https://www.byrnecut.com/careers"
+   ]
+  },
+  {
+   "name": "MacLean Engineering",
+   "kind": "private",
+   "province": "ON",
+   "domain": "macleanengineering.com",
+   "start": [
+    "https://www.macleanengineering.com/careers"
+   ]
+  },
+  {
+   "name": "Pattison Media",
+   "kind": "private",
+   "province": "BC",
+   "domain": "pattisonmedia.com",
+   "start": [
+    "https://www.pattisonmedia.com/careers"
+   ]
+  },
+  {
+   "name": "Vista Radio",
+   "kind": "private",
+   "province": "BC",
+   "domain": "vistaradio.ca",
+   "start": [
+    "https://www.vistaradio.ca/careers"
+   ]
+  },
+  {
+   "name": "Golden West Broadcasting",
+   "kind": "private",
+   "province": "MB",
+   "domain": "goldenwestradio.com",
+   "start": [
+    "https://www.goldenwestradio.com/careers"
+   ]
+  },
+  {
+   "name": "Blackburn Media",
+   "kind": "private",
+   "province": "ON",
+   "domain": "blackburnmedia.ca",
+   "start": [
+    "https://www.blackburnmedia.ca/careers"
+   ]
+  },
+  {
+   "name": "Evanov Communications",
+   "kind": "private",
+   "province": "ON",
+   "domain": "evanovradio.com",
+   "start": [
+    "https://www.evanovradio.com/careers"
+   ]
+  },
+  {
+   "name": "ZoomerMedia",
+   "kind": "private",
+   "province": "ON",
+   "domain": "zoomermedia.ca",
+   "start": [
+    "https://www.zoomermedia.ca/careers"
+   ]
+  },
+  {
+   "name": "ICON Creative Studio",
+   "kind": "private",
+   "province": "BC",
+   "domain": "iconcreativestudio.com",
+   "start": [
+    "https://www.iconcreativestudio.com/careers"
+   ]
+  },
+  {
+   "name": "Titmouse Vancouver",
+   "kind": "private",
+   "province": "BC",
+   "domain": "titmouse.net",
+   "start": [
+    "https://www.titmouse.net/careers"
+   ]
+  },
+  {
+   "name": "Pipeline Studios",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pipelinestudios.com",
+   "start": [
+    "https://www.pipelinestudios.com/careers"
+   ]
+  },
+  {
+   "name": "Brown Bag Films Toronto",
+   "kind": "private",
+   "province": "ON",
+   "domain": "brownbagfilms.com",
+   "start": [
+    "https://www.brownbagfilms.com/careers"
+   ]
+  },
+  {
+   "name": "House of Cool",
+   "kind": "private",
+   "province": "ON",
+   "domain": "houseofcool.com",
+   "start": [
+    "https://www.houseofcool.com/careers"
+   ]
+  },
+  {
+   "name": "Teranet",
+   "kind": "private",
+   "province": "ON",
+   "domain": "teranet.ca",
+   "start": [
+    "https://www.teranet.ca/careers"
+   ]
+  },
+  {
+   "name": "Savills Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "savills.ca",
+   "start": [
+    "https://www.savills.ca/careers"
+   ]
+  },
+  {
+   "name": "Hines Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hines.com",
+   "start": [
+    "https://www.hines.com/careers"
+   ]
+  },
+  {
+   "name": "Shato Holdings",
+   "kind": "private",
+   "province": "BC",
+   "domain": "shato.ca",
+   "start": [
+    "https://www.shato.ca/careers"
+   ]
+  },
+  {
+   "name": "Shindico",
+   "kind": "private",
+   "province": "MB",
+   "domain": "shindico.com",
+   "start": [
+    "https://www.shindico.com/careers"
+   ]
+  },
+  {
+   "name": "Genstar Development",
+   "kind": "private",
+   "province": "AB",
+   "domain": "genstar.com",
+   "start": [
+    "https://www.genstar.com/careers"
+   ]
+  }
+ ]
+}
