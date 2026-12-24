@@ -39,10 +39,14 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
 **What to do next**
 1. Done 2026-12-24: the 11 employers above are on the board with their jobs, all with full text.
 2. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
-   Commission. Their job sites had no DNS answer on 2026-12-22 and again on 2026-12-23 (from GitHub). When they answer, one reader does
+   Commission. Their job sites had no DNS answer on 2026-12-22, 2026-12-23 and 2026-12-24 (from GitHub). When they answer, one reader does
    them all. The pages of Guelph, Peel Region, Manitoba Public Insurance and the Securities Commission still send people there.
 3. The rest of what chats 1 and 2 passed on to the Public chat: `docs/HANDOFF.md`, "Chat 1's open work" and "What chat 2 left". Checked on
    2026-12-23: the Legislative Assembly of Alberta and AGLC say themselves that they have no openings, and WSIB's list is still empty.
+   **Unity Health Toronto** is on the board since 2026-12-24 (reader `infor_candidate`; trial run 51684670193: 54 jobs, 10 of 10 pages with
+   text and pay; the rest fills in at the next collection). **The Ottawa Hospital** stays off: its job site's security certificate is
+   incomplete, which the owner's rule of 2026-12-24 counts as not safe. **Fraser Health:** its job site answers "forbidden" (403).
+   The rule of 2026-12-24 allows reading it, but the owner asked chat 5 to be asked first about a site that refuses: wait for a yes.
 4. **Look again in January:** Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
    Boucherville's list was empty too, and its list of job pages (`career-sitemap.xml`) answered with a robot check.
 
@@ -66,7 +70,7 @@ text, and the board's pay field stayed empty. `pipeline/pay.py` reads it for Eng
 the board is built, so nothing is collected again and postings saved long ago get it too. What the employer's hiring system gives comes
 first; the text only fills an empty field, or one without any amount ("Subject to Qualifications"). Bonuses, premiums, allowances, sales
 targets and pay per day, visit or mile are left alone, and an unclear amount is not shown.
-- *Result on 2026-12-24:* 35,558 of 73,546 jobs with pay, before about 15,000.
+- *Result on 2026-12-24:* 37,606 of 75,091 jobs with pay; before, 15,479 of 73,796.
 - *How it was checked:* where the hiring system and the text both name the pay, they agree for 96 of 100 jobs. The differences that were looked
   at are the employer's own (two different figures) or a second rate for another group in the same posting. About 200 of the new ones,
   picked at random, were compared with their posting.
@@ -75,9 +79,11 @@ targets and pay per day, visit or mile are left alone, and an unclear amount is 
 
 **How chat 5 works**
 - Chat sessions cannot open most employers' sites; GitHub's computers can. To get pages, put addresses in a new
-  `discover/dump_urls_chat5x.txt` (a to x are used), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
+  `discover/dump_urls_chat5x.txt` (a to z are used; go on with `chat5za`), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
   A line that starts with `BROWSER` opens the page in a real browser and also prints the addresses it asks for by itself (`DUMP-ASKED`):
   that shows how a list drawn by script gets its jobs. Nothing is typed or pressed, and robots.txt is asked first.
+  `ANSWERS <address> => <part>` prints the data itself that the page gets from addresses with `<part>` in them. A reader can use the same
+  (`Visit.answers` in `pipeline/browser.py`) for a site that gives its data only to a visitor who has the page open (Unity Health Toronto).
 - Prepare an employer in `sources.json` with `"enabled": false`, save, run **Find job sites** with `quick:<id>,<id>` (at most 10 job pages
   each, nothing is saved), read the `TRIAL` lines of its log, and only then switch it on. Start it with
   `gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f 'inputs[only]=quick:<id>'`.
