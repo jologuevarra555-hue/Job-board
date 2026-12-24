@@ -216,7 +216,8 @@ FORMER = {("QC", key(old)): new for old, new in (             # towns that joine
 FORMER.update({("NB", "grandmananisland"): "Grand Manan", ("SK", "pinehouselake"): "Pinehouse",
                ("QC", "mountroyal"): "Mont-Royal", ("QC", "villemontroyal"): "Mont-Royal", ("NL", "goosebay"): "Happy Valley-Goose Bay"})
 CODES = {key(v): c for c, v in PROVINCES.items()}
-CODES.update(nouveaubrunswick="NB", terreneuve="NL", newfoundland="NL")
+CODES.update(nouveaubrunswick="NB", terreneuve="NL", newfoundland="NL", colombiebritannique="BC", nouvelleecosse="NS", ileduprinceedouard="PE",
+             terreneuveetlabrador="NL", territoiresdunordouest="NT")          # UniFirst: "Duncan, Colombie-Britannique"
 # regions that lie wholly in one province: the province is known, the town is not. They say nothing about the places next to
 # them ("Edmonton; Greater Toronto Area"), except for a town whose province is not known otherwise.
 AREAS = {key(n): c for n, c in (("Greater Toronto Area", "ON"), ("GTA", "ON"), ("Metro Vancouver", "BC"),
@@ -224,7 +225,7 @@ AREAS = {key(n): c for n, c in (("Greater Toronto Area", "ON"), ("GTA", "ON"), (
 MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|plusieurs)\s+(?:work )?(?:locations?|sites?|lieux|endroits?)\b", re.I)
 LABEL = re.compile(r"^(?:(?:primary|other|job|work|office|additional|possible|alternate|available|eligible|preferred) )?"
                    r"(?:locations?(?:\(s\))?|city|town|municipality|work sites?|workplaces?|place of work|lieux? de travail|ville|province|address)\s*[:\-–]?\s*$", re.I)
-BASED = re.compile(r"\b(?:(?:(?:position|role|job|candidate|you) (?:is |will be |can be |may be )?|^)(?:based|located) in|work out of|work from|position (?:is|will be) in|can be based at|locations? include|lieu de travail à)\s+([^.!?\n]{2,250})", re.I)
+BASED = re.compile(r"\b(?:(?:(?:position|role|job|candidate|you) (?:is |will be |can be |may be )?|^)(?:based|located) in|work out of|work from|position (?:is|will be) in|can be based at|locations? include|lieu de travail à|role (?:is|will be) (?:on-?site|hybrid|in-office) in|poste travaillera à)\s+([^.!?\n]{2,250})", re.I)
 
 
 # "60 Guildwood Parkway Scarborough", "514 Deline St. Peterborough": the town after the street
