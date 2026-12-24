@@ -1,8 +1,8 @@
 # Plan: our own scraper, built on Scrapling (2026-12-24)
 
-Status (2026-12-24): **step 1 is built** and waits for its test on the owner's computer. It is in the fork
-`jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. In a cloud session the finished box read
-5 of 5 job sites. Steps 2 to 7 are not built; Job Finder does not use the scraper yet.
+Status (2026-12-24): **step 1 is done** (5 of 5 job sites read on the owner's Windows computer). **Step 2 is built** and waits for `scraper check` there.
+The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions.
+Steps 3 to 7 are not built; Job Finder does not use the scraper yet.
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
 moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
@@ -33,7 +33,8 @@ worse for us: several services to run, and its anti-block part is not included.
 jologuevarra555-hue/Scrapling   (the fork)
   scrapling/          the original, almost untouched
   jobs/               ours
-    safety.py         is this address safe? asked before every page and every redirect
+    safety.py         is this address safe?
+    gateway.py        the only way out of the box; checks every connection, also those a page makes by itself
     reader.py         read one page, trying each way in turn
     pace.py           how fast each host may be read, and when to stop
     memory.py         what worked for each site last time
@@ -77,12 +78,13 @@ Found by reading Scrapling 0.5.4 and Playwright. These defaults matter much more
 | Pages may lead the reader to addresses inside the home network (`SCRAPLING_INTERNAL_REQUESTS` is "1") | a bad page could reach the router or other devices | set to "0", plus the stricter checks of `pipeline/safefetch.py` |
 | Chrome's sandbox is off (Playwright's default) | a page that attacks the browser gets further into the computer | sandbox on, inside Docker |
 | Scrapling's hidden browser accepts broken security certificates | a fake or tampered site looks fine | refused |
-| Chrome's phishing check and Safe Browsing updates are turned off, to be faster and less noticeable | no warning about known bad sites | our own check against a list of known bad sites, before a page is opened |
+| Chrome's phishing check and Safe Browsing updates are turned off, to be faster and less noticeable | no warning about known bad sites | every name is looked up with Cloudflare's malware-blocking service (1.1.1.2); a known bad site is refused |
 
 Also:
 - **Docker, not run as administrator,** with access to one folder only. No personal files, no saved passwords, never the owner's own Chrome profile.
 - **Nothing downloaded is ever run or opened.** Only web pages, data and PDF postings, with a size limit.
-- **A site is stopped and reported** when its certificate is broken, it leaves the official domain for an unknown one, or it is on the bad-site list. The scam check
+- **A site is stopped and reported** when its certificate is broken, it is a known bad site, or (step 3, where the employer's domain is known) it leaves the
+  official domain for an unknown one. The scam check
   (`pipeline/trust.py`) still looks at every job afterwards.
 - **No sign-ins.** The scraper has no accounts, so there is none to steal.
 - **Never free proxies.** Whoever runs one can watch and change what passes through it.
