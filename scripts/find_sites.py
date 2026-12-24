@@ -31,7 +31,7 @@ from urllib.parse import quote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline.fetch import Fetched, FetchError, crawl_delay, fetch, robots_allows  # noqa: E402
+from pipeline.fetch import Fetched, FetchError, cookie_session, crawl_delay, fetch, robots_allows  # noqa: E402
 
 MAX_REQUESTS = 8
 URL = r"""[^\s"'<>\\)]*"""
@@ -455,7 +455,7 @@ def opened_in_browser(url: str, frames=False):
         v.watch(asked.append)
         address, parts = v.parts(url) if frames else (url, [v.html(url)])
     for a in dict.fromkeys(asked):
-        print(f"DUMP-ASKED {a[:500]}", file=sys.stderr)
+        print(f"DUMP-ASKED {a[:2000]}", file=sys.stderr)
     return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
 
 
@@ -467,7 +467,7 @@ def pressed_in_browser(url: str, title: str):
         v.watch(asked.append)
         address, parts = v.press_title(url, title, rows=title)
     for a in dict.fromkeys(asked):
-        print(f"DUMP-ASKED {a[:500]}", file=sys.stderr)
+        print(f"DUMP-ASKED {a[:2000]}", file=sys.stderr)
     return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
 
 
@@ -479,15 +479,17 @@ def dump_pages(listfile: Path):
     "BROWSER <address>" opens the page in a real browser (pipeline/browser.py), for a list that is filled in by script: the page as it
     stands then, and a DUMP-ASKED line for each address it asked for its data. Nothing is typed or pressed.
     "FRAMES <address>" does the same and also prints the frames in the page, for a posting whose text stands in them.
+    "VISIT <address>" reads it plainly but keeps the guest cookies from one VISIT line to the next, as one visitor's visit does: for a job
+    list that is only given to a visitor who opened the page before it.
     "PRESS <address> => <CSS selector>" presses the first item that fits and prints what then shows, frames included; it works only on
     the sites where the owner allowed pressing a job's title (MAY_PRESS in pipeline/browser.py).
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
-    done, seen_hosts, nonce = set(), set(), ""
+    done, seen_hosts, nonce, visit = set(), set(), "", cookie_session()
     while queue:
         line, form = queue.pop(0), None
         url, _, pattern = (x.strip() for x in line.partition(" => "))
-        in_browser = next((w for w in ("BROWSER", "FRAMES") if url.startswith(w + " ")), "")
+        in_browser = next((w for w in ("BROWSER", "FRAMES", "VISIT") if url.startswith(w + " ")), "")
         url = url.removeprefix(in_browser).strip()
         press = pattern if url.startswith("PRESS ") else ""
         if press:
@@ -511,6 +513,8 @@ def dump_pages(listfile: Path):
                 page = post_form(url.split("#")[0], form.replace("{nonce}", nonce))
             elif press:
                 page = pressed_in_browser(url, press)
+            elif in_browser == "VISIT":
+                page = visit(url, timeout=30, retries=1)
             elif in_browser:
                 page = opened_in_browser(url, frames=in_browser == "FRAMES")
             else:
