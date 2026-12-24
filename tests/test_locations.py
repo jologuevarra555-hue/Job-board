@@ -122,6 +122,13 @@ class Locations(unittest.TestCase):
                                 "Paradise, Newfoundland": {"NL": ["Paradise"]}}.items():
             self.assertEqual(resolve("example", place, "")[0], expected, place)
 
+    def test_french_province_names_and_where_a_role_is_onsite(self):                    # UniFirst and Esri Canada, 2026-12-24
+        for place, expected in {"Duncan, Colombie-Britannique": {"BC": ["Duncan"]}, "Sydney, Nouvelle-Écosse": {"NS": ["Sydney"]}}.items():
+            self.assertEqual(resolve("example", place, "")[0], expected, place)
+        for text in ("This role is onsite in Kingston, Ontario.", "This role will be hybrid in Kingston, Ontario",
+                     "La ou le titulaire du poste travaillera à Kingston, Ontario."):
+            self.assertEqual(resolve("example", "", text)[0], {"ON": ["Kingston"]}, text)
+
     def test_cached_detail_survives_summary(self):
         source = dict(id="sample", company="Example", url="https://example.org")
         rows = [dict(url=source["url"] + "/1", title="Program Officer", location="2 Locations")]

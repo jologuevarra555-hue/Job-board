@@ -1,0 +1,473 @@
+{
+ "note": "The Private chat's twenty-sixth list, part a: shops, clothing makers, grocers, fuel and car names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Boathouse",
+   "kind": "private",
+   "province": "ON",
+   "domain": "boathousestores.com",
+   "start": [
+    "https://www.boathousestores.com/careers"
+   ]
+  },
+  {
+   "name": "Rossy",
+   "kind": "private",
+   "province": "QC",
+   "domain": "rossy.ca",
+   "start": [
+    "https://www.rossy.ca/careers"
+   ]
+  },
+  {
+   "name": "Hart Stores",
+   "kind": "private",
+   "province": "QC",
+   "domain": "hartstores.com",
+   "start": [
+    "https://www.hartstores.com/careers"
+   ]
+  },
+  {
+   "name": "ECCO Shoes Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ecco.com",
+   "start": [
+    "https://www.ecco.com/careers"
+   ]
+  },
+  {
+   "name": "Fabricville",
+   "kind": "private",
+   "province": "QC",
+   "domain": "fabricville.com",
+   "start": [
+    "https://www.fabricville.com/careers"
+   ]
+  },
+  {
+   "name": "Enghouse Systems",
+   "kind": "private",
+   "province": "ON",
+   "domain": "enghouse.com",
+   "start": [
+    "https://www.enghouse.com/careers"
+   ]
+  },
+  {
+   "name": "Bauer Hockey",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bauer.com",
+   "start": [
+    "https://www.bauer.com/careers"
+   ]
+  },
+  {
+   "name": "CCM Hockey",
+   "kind": "private",
+   "province": "QC",
+   "domain": "ccmhockey.com",
+   "start": [
+    "https://www.ccmhockey.com/careers"
+   ]
+  },
+  {
+   "name": "Louis Garneau Sports",
+   "kind": "private",
+   "province": "QC",
+   "domain": "garneau.com",
+   "start": [
+    "https://www.garneau.com/careers"
+   ]
+  },
+  {
+   "name": "Kombi",
+   "kind": "private",
+   "province": "QC",
+   "domain": "kombicanada.com",
+   "start": [
+    "https://www.kombicanada.com/careers"
+   ]
+  },
+  {
+   "name": "Baffin Footwear",
+   "kind": "private",
+   "province": "ON",
+   "domain": "baffin.com",
+   "start": [
+    "https://www.baffin.com/careers"
+   ]
+  },
+  {
+   "name": "Kamik (Genfoot)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "kamik.com",
+   "start": [
+    "https://www.kamik.com/careers"
+   ]
+  },
+  {
+   "name": "Helly Hansen Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "hellyhansen.com",
+   "start": [
+    "https://www.hellyhansen.com/careers"
+   ]
+  },
+  {
+   "name": "Stanfield's",
+   "kind": "private",
+   "province": "NS",
+   "domain": "stanfields.com",
+   "start": [
+    "https://www.stanfields.com/careers"
+   ]
+  },
+  {
+   "name": "Quartz Co",
+   "kind": "private",
+   "province": "QC",
+   "domain": "quartz-co.com",
+   "start": [
+    "https://www.quartz-co.com/careers"
+   ]
+  },
+  {
+   "name": "Phillips Brewing",
+   "kind": "private",
+   "province": "BC",
+   "domain": "phillipsbeer.com",
+   "start": [
+    "https://www.phillipsbeer.com/careers"
+   ]
+  },
+  {
+   "name": "duBreton",
+   "kind": "private",
+   "province": "QC",
+   "domain": "dubreton.com",
+   "start": [
+    "https://www.dubreton.com/careers"
+   ]
+  },
+  {
+   "name": "Allnorth",
+   "kind": "private",
+   "province": "BC",
+   "domain": "allnorth.com",
+   "start": [
+    "https://www.allnorth.com/careers"
+   ]
+  },
+  {
+   "name": "Voyageur Aviation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "voyav.com",
+   "start": [
+    "https://www.voyav.com/careers"
+   ]
+  },
+  {
+   "name": "Interactive Brokers Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "interactivebrokers.ca",
+   "start": [
+    "https://www.interactivebrokers.ca/careers"
+   ]
+  },
+  {
+   "name": "Tribe Property Technologies",
+   "kind": "private",
+   "province": "BC",
+   "domain": "tribetech.com",
+   "start": [
+    "https://www.tribetech.com/careers"
+   ]
+  },
+  {
+   "name": "Crossbridge Condominium Services",
+   "kind": "private",
+   "province": "ON",
+   "domain": "crossbridgecondominiums.com",
+   "start": [
+    "https://www.crossbridgecondominiums.com/careers"
+   ]
+  },
+  {
+   "name": "Shouldice Hospital",
+   "kind": "private",
+   "province": "ON",
+   "domain": "shouldice.com",
+   "start": [
+    "https://www.shouldice.com/careers"
+   ]
+  },
+  {
+   "name": "Tilley Endurables",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tilley.com",
+   "start": [
+    "https://www.tilley.com/careers"
+   ]
+  },
+  {
+   "name": "Point Zero",
+   "kind": "private",
+   "province": "QC",
+   "domain": "pointzero.ca",
+   "start": [
+    "https://www.pointzero.ca/careers"
+   ]
+  },
+  {
+   "name": "Buffalo David Bitton",
+   "kind": "private",
+   "province": "QC",
+   "domain": "buffalojeans.com",
+   "start": [
+    "https://www.buffalojeans.com/careers"
+   ]
+  },
+  {
+   "name": "Parasuco",
+   "kind": "private",
+   "province": "QC",
+   "domain": "parasuco.com",
+   "start": [
+    "https://www.parasuco.com/careers"
+   ]
+  },
+  {
+   "name": "Tristan",
+   "kind": "private",
+   "province": "QC",
+   "domain": "tristanstyle.com",
+   "start": [
+    "https://www.tristanstyle.com/careers"
+   ]
+  },
+  {
+   "name": "Uniprix",
+   "kind": "private",
+   "province": "QC",
+   "domain": "uniprix.com",
+   "start": [
+    "https://www.uniprix.com/careers"
+   ]
+  },
+  {
+   "name": "Pusateri's",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pusateris.com",
+   "start": [
+    "https://www.pusateris.com/careers"
+   ]
+  },
+  {
+   "name": "Summerhill Market",
+   "kind": "private",
+   "province": "ON",
+   "domain": "summerhillmarket.com",
+   "start": [
+    "https://www.summerhillmarket.com/careers"
+   ]
+  },
+  {
+   "name": "Nations Fresh Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nationsfreshfoods.ca",
+   "start": [
+    "https://www.nationsfreshfoods.ca/careers"
+   ]
+  },
+  {
+   "name": "H Mart Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "hmart.ca",
+   "start": [
+    "https://www.hmart.ca/careers"
+   ]
+  },
+  {
+   "name": "Galleria Supermarket",
+   "kind": "private",
+   "province": "ON",
+   "domain": "galleriasm.com",
+   "start": [
+    "https://www.galleriasm.com/careers"
+   ]
+  },
+  {
+   "name": "PAT Mart",
+   "kind": "private",
+   "province": "ON",
+   "domain": "patmart.ca",
+   "start": [
+    "https://www.patmart.ca/careers"
+   ]
+  },
+  {
+   "name": "Fairway Market",
+   "kind": "private",
+   "province": "BC",
+   "domain": "fairwaymarkets.com",
+   "start": [
+    "https://www.fairwaymarkets.com/careers"
+   ]
+  },
+  {
+   "name": "Stong's Market",
+   "kind": "private",
+   "province": "BC",
+   "domain": "stongs.com",
+   "start": [
+    "https://www.stongs.com/careers"
+   ]
+  },
+  {
+   "name": "Choices Markets",
+   "kind": "private",
+   "province": "BC",
+   "domain": "choicesmarkets.com",
+   "start": [
+    "https://www.choicesmarkets.com/careers"
+   ]
+  },
+  {
+   "name": "Kwik Trip",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kwiktrip.com",
+   "start": [
+    "https://www.kwiktrip.com/careers"
+   ]
+  },
+  {
+   "name": "Little Short Stop",
+   "kind": "private",
+   "province": "ON",
+   "domain": "littleshortstop.com",
+   "start": [
+    "https://www.littleshortstop.com/careers"
+   ]
+  },
+  {
+   "name": "Hasty Market",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hastymarket.com",
+   "start": [
+    "https://www.hastymarket.com/careers"
+   ]
+  },
+  {
+   "name": "Rabba Fine Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rabba.com",
+   "start": [
+    "https://www.rabba.com/careers"
+   ]
+  },
+  {
+   "name": "INS Market",
+   "kind": "private",
+   "province": "ON",
+   "domain": "insmarket.ca",
+   "start": [
+    "https://www.insmarket.ca/careers"
+   ]
+  },
+  {
+   "name": "Wilsons Gas Stops",
+   "kind": "private",
+   "province": "NS",
+   "domain": "wilsons.ca",
+   "start": [
+    "https://www.wilsons.ca/careers"
+   ]
+  },
+  {
+   "name": "Filgo",
+   "kind": "private",
+   "province": "QC",
+   "domain": "filgo.ca",
+   "start": [
+    "https://www.filgo.ca/careers"
+   ]
+  },
+  {
+   "name": "Crevier",
+   "kind": "private",
+   "province": "QC",
+   "domain": "crevier.ca",
+   "start": [
+    "https://www.crevier.ca/careers"
+   ]
+  },
+  {
+   "name": "MacEwen Petroleum",
+   "kind": "private",
+   "province": "ON",
+   "domain": "macewen.ca",
+   "start": [
+    "https://www.macewen.ca/careers"
+   ]
+  },
+  {
+   "name": "Budget Propane",
+   "kind": "private",
+   "province": "ON",
+   "domain": "budgetpropane.com",
+   "start": [
+    "https://www.budgetpropane.com/careers"
+   ]
+  },
+  {
+   "name": "Driving Force",
+   "kind": "private",
+   "province": "AB",
+   "domain": "drivingforce.ca",
+   "start": [
+    "https://www.drivingforce.ca/careers"
+   ]
+  },
+  {
+   "name": "Weins Auto Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "weinsautogroup.com",
+   "start": [
+    "https://www.weinsautogroup.com/careers"
+   ]
+  },
+  {
+   "name": "Canada Drives",
+   "kind": "private",
+   "province": "BC",
+   "domain": "canadadrives.ca",
+   "start": [
+    "https://www.canadadrives.ca/careers"
+   ]
+  },
+  {
+   "name": "Minute Muffler",
+   "kind": "private",
+   "province": "AB",
+   "domain": "minutemuffler.com",
+   "start": [
+    "https://www.minutemuffler.com/careers"
+   ]
+  }
+ ]
+}
