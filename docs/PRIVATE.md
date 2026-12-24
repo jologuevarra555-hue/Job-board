@@ -4,7 +4,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 261)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 262)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
@@ -96,9 +96,13 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    The first eight lists hold 1,758 names; 776 have an entry, most of the others stand under "Not read" with the reason.
    Good places to start after that: the names there marked "not sampled yet" and "to look up again" (HTTP 404), and the pages in `discover/dump_private16.txt` to `dump_private22.txt`.
    **2026-12-24, second round.** On (34): `keilhauer`, `polykar`, `svlaw`, `turfcare`, `proserveit`, `essltd`, `lg2`, `troylfs`, `fourquest`, `mondetta`, `fusioncu`, `lopes`, `abcrecycling`, `axxess`, `crownrealty`, `montoni`, `multiview`, `ghy`, `mlarteka`, `canarm`, `solutions2go`, `igiwax`, `bourassa`, `profab`, `oakenequipment`, `allianceenergy`, `mplundy`, `groupebeaucage`, `veeva`, `litens`, `cmpams`, `ironclad`, `cerence`, `ags`.
-   Prepared from `dump_private35`, off until their trial (16): `centurygroup`, `cfcrozier`, `centra`, `siriusxm`, `leaconsulting`, `amisco`, `avantis`, `modernbeauty`, `oneinsurance`, `ceda`, `armco`, `canadinns`, `ecclesiastical`, `almag`, `lamour`, `denison`.
-   `dump_private36` samples job pages of employers whose text, title or town the reader did not find: `edynamics`, `servicesroy`, `boirefreres`, `bockstael`, `globocam`, `cherubini`, `fwsgroup`, `parkderochie`, `summerfresh`, `westernsales`, `integratedsustainability`, `onespan`, `oppy`.
-   Names of the Toronto Stock Exchange's Composite Index and of Great Place To Work's lists by province: `candidates_private15a.json` (67) and `15b` (71).
+   Prepared from `dump_private35` and the job pages of `dump_private36`, tried the same day. On (27): `johnstongroup`, `onespan`, `servicesroy`, `boirefreres`, `cherubini`, `cleartech`, `fwsgroup`, `parkderochie`, `summerfresh`, `westernsales`, `bockstael`, `globocam`, `centurygroup`, `cfcrozier`, `centra`, `siriusxm`, `leaconsulting`, `amisco`, `avantis`, `modernbeauty`, `ceda`, `armco`, `canadinns`, `ecclesiastical`, `almag`, `lamour`, `denison`.
+   Off with a note: `oppy` (jobs in the United States only that day), `edynamics` and `integratedsustainability` (robot check), `solutions2go` (its job links open the home page), `wakefieldcanada` (http only). Off until a trial: `kgsgroup`, `oneinsurance`.
+   Not read: Index Exchange (Gem: `api.gem.com` answers 403 for its robots.txt; `dump_private37` opens its page in the browser once), Teine Energy (texts open by a click).
+   **Fifteenth list** (138 names of the Toronto Stock Exchange's Composite Index and Great Place To Work: `candidates_private15a.json`, `15b`), looked up 2026-12-24: 54 entries prepared, off until their trial (note "Prepared 2026-12-24"; the last ones before `winnipeg`).
+   39 have a careers page without a known system: `dump_private37` samples them. **UKG only** (robots.txt forbids the list): Skeena, Coastal Community, Boulevard Club, RP Investment Advisors, CTDI, O2E Brands, Dejero. **iCIMS:** Match Retail. **No reader:** General Bank (UKG Ready), Syntax (SuccessFactors classic).
+   About 28 refuse readers, do not answer or have no careers page (Fortuna, Cantiro, Lundbeck, MCAN, Marcon, Whirlpool, Zoetis, Kitco and others).
+   Town wordings for about 40 employers (`place_wording`) gave 190 jobs their town on 2026-12-24. Supremex's plants in Illinois and Massachusetts go off by themselves: `own_pages.py` now keeps a place abroad that `place_pattern` finds.
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
@@ -116,7 +120,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private37.txt` and run `only` = `dump:dump_private37`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private38.txt` and run `only` = `dump:dump_private38`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**

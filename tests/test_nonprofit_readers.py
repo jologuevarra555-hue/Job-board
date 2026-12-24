@@ -70,6 +70,8 @@ class EasyApply(unittest.TestCase):
             "https://easyapply.co/a/12/apply", "https://elsewhere.example/job/clerk"))
         rows = easyapply.parse_own_list(f"<main>{LONG}{links}</main>")
         self.assertEqual([r["url"] for r in rows], ["https://easyapply.co/job/cook-2", "https://easyapply.co/job/driver"])
+        rows = easyapply.parse_own_list(f'<main>{LONG}<a href="https://easyapply.co/a/4f8c-7d32">Read More</a><a href="https://easyapply.co/auth/login">Sign in</a></main>')
+        self.assertEqual([r["url"] for r in rows], ["https://easyapply.co/a/4f8c-7d32"])         # ONE Insurance
         with self.assertRaises(easyapply.ParseError):
             easyapply.parse_own_list("<html>Just a moment...</html>")
 

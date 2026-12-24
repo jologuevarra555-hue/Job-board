@@ -48,6 +48,7 @@ from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 
+from ..abroad import abroad
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import INVISIBLE, html_to_text
@@ -105,7 +106,10 @@ def _said(text, *names):
 
 def _place(text, shown=None):
     """The place the page shows ("location_selector"), else what a "Location" or "Province" line says, when it names a
-    town or province: "In person." or a shelter's name is left to pipeline/locations.py."""
+    town or province: "In person." or a shelter's name is left to pipeline/locations.py. A place abroad that the employer's
+    own setting points at is kept too, so that "skip_locations" can leave the job out (Supremex: "Naperville, IL, 60563")."""
+    if shown and abroad(shown):
+        return shown
     for said in (shown, _said(text, "Location", "Work Location"), _said(text, "Province")):
         if said and (resolve("", said, "")[0] or re.match(r"Remote\b", said)):        # Shopify: "Remote - Americas"
             return said

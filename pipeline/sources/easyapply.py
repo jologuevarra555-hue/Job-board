@@ -24,6 +24,7 @@ from . import listed_jobs, schema_jobs
 from .listed_jobs import ParseError
 
 JOB = re.compile(r"^https://easyapply\.co/job/[A-Za-z0-9-]+$")
+OWN_LINK = re.compile(r"^https://easyapply\.co/(?:job|a)/[A-Za-z0-9-]+$")          # /a/<id>: where /job/<name> forwards to (ONE Insurance)
 MAX_PAGES = 30
 
 
@@ -63,7 +64,7 @@ def parse_own_list(html: str) -> list:
     if len(_t(soup)) < 200:
         raise ParseError("the careers page has no text: the site may have changed")
     urls = (a["href"].strip().partition("?")[0] for a in soup.select("a[href]"))
-    return [{"url": u, "job_id": None, "title": None} for u in dict.fromkeys(urls) if JOB.match(u)]
+    return [{"url": u, "job_id": None, "title": None} for u in dict.fromkeys(urls) if OWN_LINK.match(u)]
 
 
 def parse_job(html: str) -> dict:

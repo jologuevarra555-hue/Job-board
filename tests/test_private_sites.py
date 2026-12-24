@@ -41,6 +41,12 @@ class RemotePlaces(unittest.TestCase):
         self.assertEqual(own_pages.parse_job_page(page.format("Remote - Americas"), at, entry)["location"], "Remote - Americas")
         self.assertIsNone(own_pages.parse_job_page(page.format("In person."), at, entry)["location"])
 
+    def test_a_place_abroad_is_kept_so_the_job_can_go(self):                 # Supremex: plants in Illinois and Massachusetts
+        page = '<main><h1>Folder-Gluer Operator</h1><div class="copy"><p>1500 Shore Rd</p><p>{}</p><p>' + "Runs and maintains the machine. " * 12 + '</p></div></main>'
+        entry = {"text_selector": ".copy", "place_pattern": r"^[A-Z][\w .'-]+, [A-Z]{2}, \w+(?: \w+)?$"}
+        for line in ("Naperville, IL, 60563", "Mississauga, ON, L5T 1K5"):
+            self.assertEqual(own_pages.parse_job_page(page.format(line), "https://example.ca/job/1", entry)["location"], line)
+
     def test_its_own_links_written_the_old_way(self):                       # Johnston Group: http:// links on an https:// page
         page = '<main>' + "<p>Work with us in Winnipeg.</p>" * 10 + '<a href="http://example.ca/careers/analyst">Analyst</a><a href="http://other.ca/careers/cook">Cook</a></main>'
         rows = own_pages.parse_listing(page, "https://example.ca/careers/", {"job_path": "^/careers/[a-z-]+$"})
