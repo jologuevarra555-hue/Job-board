@@ -289,7 +289,7 @@ Keep it that way:
 | When | What adjusts | Where |
 |---|---|---|
 | every time the site is published | how many files the list, the posting text and the search are spread over, so that none gets larger; word groups that have grown large ("pro...") are split up; all files are packed once the site nears GitHub Pages' 1 GB | `pipeline/site_data.py`, limits at the top |
-| every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the workflow stops at 10) | `pipeline/workers.py` |
+| every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the timer is `timeout-minutes` in `publish-site.yml`) | `pipeline/workers.py` |
 | while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; long lists skip the cards that are off the screen | `ui/board.js` |
 | on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. Nothing is sent anywhere | `ui/smooth.js` |
 | every time the job list is saved | what does not fit in one file (90 MB; GitHub refuses 105) goes into the next: `jobs.json`, `jobs-2.json` ..., the same for `matches.json`. It starts at about 79,000 jobs | `write_list`, `read_list` in `pipeline/storage.py` |
@@ -302,23 +302,31 @@ Keep it that way:
   "New posts" 970, 75; opening Job Lens 357, 157; typing a search 365, 97.
 - **What it cannot do by itself:** GitHub Pages holds 1 GB, room for about 500,000 jobs packed; the whole list is still downloaded (42 bytes
   a job: 2.7 MB now, about 11 MB at 250,000), which a phone on a slow connection would notice. The first jobs show before that. When
-  room runs short, "The site is running out of room" appears at the top of the dashboard's Collection health (`advice` in
-  `site_data.py`), and the Publish site run shows a warning when building takes more than 6 of its 10 minutes.
-- **What is reached first (measured 2026-12-24 with 73,784 jobs of 1,759 employers):**
-  1. *Collecting, now:* a run reads for at most 60 minutes. The one of 2026-12-23 18:08 UTC read 1,514 employers and left 28 for
-     the next run (longest wait first). More employers means longer waits, not lost jobs. (An old `retrieved_at` in an
-     employer's file does not mean it was not read: a file in which only times changed is not saved.)
-  2. *Publishing, at about 290,000 jobs:* building takes 132 seconds of the workflow's 10 minutes (`timeout-minutes` in
-     `publish-site.yml`, which only the owner can merge).
-  3. *GitHub Pages, at about 500,000 jobs.*
-  4. *The project's history:* it grew about 250 MB on 2026-12-23, the busiest day so far. Every version of the data stays in it.
+  room runs short, "The site is running out of room" appears at the top of the dashboard's Collection health.
+- **What is reached first (measured 2026-12-24 with 73,796 jobs of about 1,800 employers).** Our own timers (`timeout-minutes` in
+  the workflow files) ran short long before GitHub's space does. They cost nothing and may go up to 360 minutes; the owner merges
+  changes to them by hand.
+  1. *Workday's wd3 server, now:* it refuses GitHub's computers after a while (HTTP 429). It is the only group a run leaves
+     employers of behind, and more time does not help. After 6 refusals in a row the rest of a shared server's employers wait for
+     the next run, where they go first (`REFUSALS` in `pipeline/cli.py`); before, the refusals held up publishing everybody
+     else's new jobs by up to half an hour. A second collection side by side would not help either: do not build one.
+  2. *The timers:* of the runs looked at, the longest took 9.5 minutes for Checks, 14.8 for Auto merge, 21.5 for New employers and
+     75.9 for Collect jobs. All of these grow with the number of jobs or employers.
+  3. *The project's history:* 247 MB on 2026-12-24, 85 MB of it old copies of `jobs.json` and `matches.json`, which can be worked out
+     again. GitHub recommends 1 GB for a project that publishes a site and 10 GB for any project; neither is enforced.
+  4. *Visitors:* GitHub Pages' guideline is 100 GB a month, about 25,000 first visits of 3.9 MB (a return visit takes 0.03 MB). It also
+     does not allow running an online business on it; donation buttons are allowed. Cloudflare Pages' free plan has no limit
+     on traffic and takes 20,000 files of 25 MiB; the site has about 3,100, the largest `ui/translate-model.gz` (23 MB).
+  5. *GitHub Pages' 1 GB, at about 500,000 jobs.*
+- The owner sees it coming at the top of the dashboard's Collection health: little room left (`advice` in `site_data.py`), publishing over
+  60% of its timer (`slow` in `scripts/build_site.py`, which reads the timer from the workflow file), history over 700 MB (`history`).
 - Never read `data/normalized/jobs.json` or `data/matches.json` with plain `json.load`: that is only the first part once there are
   more. Use `read_jobs` or `read_list`.
 
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
-  that had trouble; the data was still saved. 90-minute limit. Runs the unit tests first.
+  that had trouble; the data was still saved. Runs the unit tests first.
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
   and are read one after another, because Workday answers HTTP 429 when read at once. Within a lane the employer that waited
   longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).
