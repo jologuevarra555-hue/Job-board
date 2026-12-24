@@ -1,0 +1,653 @@
+{
+ "note": "The Private chat's seventeenth list, part a: law and consulting firms, banks, aerospace, marine, wind, oil and gas, and food wholesale names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Mathews, Dinsdale & Clark",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mathewsdinsdale.com",
+   "start": [
+    "https://www.mathewsdinsdale.com/careers"
+   ]
+  },
+  {
+   "name": "Cohen Highley",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cohenhighley.com",
+   "start": [
+    "https://www.cohenhighley.com/careers"
+   ]
+  },
+  {
+   "name": "Nelligan Law",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nelliganlaw.ca",
+   "start": [
+    "https://www.nelliganlaw.ca/careers"
+   ]
+  },
+  {
+   "name": "Emond Harnden",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ehlaw.ca",
+   "start": [
+    "https://www.ehlaw.ca/careers"
+   ]
+  },
+  {
+   "name": "Perley-Robertson, Hill & McDougall",
+   "kind": "private",
+   "province": "ON",
+   "domain": "perlaw.ca",
+   "start": [
+    "https://www.perlaw.ca/careers"
+   ]
+  },
+  {
+   "name": "Demers Beaulne",
+   "kind": "private",
+   "province": "QC",
+   "domain": "demersbeaulne.com",
+   "start": [
+    "https://www.demersbeaulne.com/careers"
+   ]
+  },
+  {
+   "name": "Mallette",
+   "kind": "private",
+   "province": "QC",
+   "domain": "mallette.ca",
+   "start": [
+    "https://www.mallette.ca/careers"
+   ]
+  },
+  {
+   "name": "LTIMindtree Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ltimindtree.com",
+   "start": [
+    "https://www.ltimindtree.com/careers"
+   ]
+  },
+  {
+   "name": "Avanade Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "avanade.com",
+   "start": [
+    "https://www.avanade.com/careers"
+   ]
+  },
+  {
+   "name": "Alvarez & Marsal Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "alvarezandmarsal.com",
+   "start": [
+    "https://www.alvarezandmarsal.com/careers"
+   ]
+  },
+  {
+   "name": "FTI Consulting Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fticonsulting.com",
+   "start": [
+    "https://www.fticonsulting.com/careers"
+   ]
+  },
+  {
+   "name": "Kroll Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kroll.com",
+   "start": [
+    "https://www.kroll.com/careers"
+   ]
+  },
+  {
+   "name": "Eckler",
+   "kind": "private",
+   "province": "ON",
+   "domain": "eckler.ca",
+   "start": [
+    "https://www.eckler.ca/careers"
+   ]
+  },
+  {
+   "name": "CMLS Financial",
+   "kind": "private",
+   "province": "BC",
+   "domain": "cmls.ca",
+   "start": [
+    "https://www.cmls.ca/careers"
+   ]
+  },
+  {
+   "name": "RFA Bank",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rfa.ca",
+   "start": [
+    "https://www.rfa.ca/careers"
+   ]
+  },
+  {
+   "name": "Mizuho Bank Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mizuhogroup.com",
+   "start": [
+    "https://www.mizuhogroup.com/careers"
+   ]
+  },
+  {
+   "name": "MUFG Bank Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mufgamericas.com",
+   "start": [
+    "https://www.mufgamericas.com/careers"
+   ]
+  },
+  {
+   "name": "SMBC Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "smbcgroup.com",
+   "start": [
+    "https://www.smbcgroup.com/careers"
+   ]
+  },
+  {
+   "name": "SBI Canada Bank",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sbicanada.com",
+   "start": [
+    "https://www.sbicanada.com/careers"
+   ]
+  },
+  {
+   "name": "Hana Bank Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hanabank.ca",
+   "start": [
+    "https://www.hanabank.ca/careers"
+   ]
+  },
+  {
+   "name": "Shinhan Bank Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "shinhan.ca",
+   "start": [
+    "https://www.shinhan.ca/careers"
+   ]
+  },
+  {
+   "name": "Bank of China (Canada)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bankofchina.com",
+   "start": [
+    "https://www.bankofchina.com/careers"
+   ]
+  },
+  {
+   "name": "Jarislowsky Fraser",
+   "kind": "private",
+   "province": "QC",
+   "domain": "jflglobal.com",
+   "start": [
+    "https://www.jflglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Guardian Capital",
+   "kind": "private",
+   "province": "ON",
+   "domain": "guardiancapital.com",
+   "start": [
+    "https://www.guardiancapital.com/careers"
+   ]
+  },
+  {
+   "name": "Phillips, Hager & North",
+   "kind": "private",
+   "province": "BC",
+   "domain": "phn.com",
+   "start": [
+    "https://www.phn.com/careers"
+   ]
+  },
+  {
+   "name": "Haywood Securities",
+   "kind": "private",
+   "province": "BC",
+   "domain": "haywood.com",
+   "start": [
+    "https://www.haywood.com/careers"
+   ]
+  },
+  {
+   "name": "Ventum Financial",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ventumfinancial.com",
+   "start": [
+    "https://www.ventumfinancial.com/careers"
+   ]
+  },
+  {
+   "name": "Paymentus Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "paymentus.com",
+   "start": [
+    "https://www.paymentus.com/careers"
+   ]
+  },
+  {
+   "name": "Collabria Financial",
+   "kind": "private",
+   "province": "BC",
+   "domain": "collabriacreditcards.ca",
+   "start": [
+    "https://www.collabriacreditcards.ca/careers"
+   ]
+  },
+  {
+   "name": "Brim Financial",
+   "kind": "private",
+   "province": "ON",
+   "domain": "brimfinancial.com",
+   "start": [
+    "https://www.brimfinancial.com/careers"
+   ]
+  },
+  {
+   "name": "Jack Henry Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "jackhenry.com",
+   "start": [
+    "https://www.jackhenry.com/careers"
+   ]
+  },
+  {
+   "name": "Temenos Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "temenos.com",
+   "start": [
+    "https://www.temenos.com/careers"
+   ]
+  },
+  {
+   "name": "Finastra Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "finastra.com",
+   "start": [
+    "https://www.finastra.com/careers"
+   ]
+  },
+  {
+   "name": "Ellucian Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ellucian.com",
+   "start": [
+    "https://www.ellucian.com/careers"
+   ]
+  },
+  {
+   "name": "Blackbaud Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "blackbaud.com",
+   "start": [
+    "https://www.blackbaud.com/careers"
+   ]
+  },
+  {
+   "name": "Trapeze Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "trapezegroup.com",
+   "start": [
+    "https://www.trapezegroup.com/careers"
+   ]
+  },
+  {
+   "name": "Vecima Networks",
+   "kind": "private",
+   "province": "BC",
+   "domain": "vecima.com",
+   "start": [
+    "https://www.vecima.com/careers"
+   ]
+  },
+  {
+   "name": "Topcon Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "topconpositioning.com",
+   "start": [
+    "https://www.topconpositioning.com/careers"
+   ]
+  },
+  {
+   "name": "Fugro Canada",
+   "kind": "private",
+   "province": "NL",
+   "domain": "fugro.com",
+   "start": [
+    "https://www.fugro.com/careers"
+   ]
+  },
+  {
+   "name": "Ultra Maritime",
+   "kind": "private",
+   "province": "NS",
+   "domain": "umaritime.com",
+   "start": [
+    "https://www.umaritime.com/careers"
+   ]
+  },
+  {
+   "name": "Leonardo DRS Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "leonardodrs.com",
+   "start": [
+    "https://www.leonardodrs.com/careers"
+   ]
+  },
+  {
+   "name": "Irving Shipbuilding",
+   "kind": "private",
+   "province": "NS",
+   "domain": "shipsforcanada.ca",
+   "start": [
+    "https://www.shipsforcanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Heddle Shipyards",
+   "kind": "private",
+   "province": "ON",
+   "domain": "heddle.com",
+   "start": [
+    "https://www.heddle.com/careers"
+   ]
+  },
+  {
+   "name": "Vard Marine",
+   "kind": "private",
+   "province": "BC",
+   "domain": "vardmarine.com",
+   "start": [
+    "https://www.vardmarine.com/careers"
+   ]
+  },
+  {
+   "name": "QinetiQ Target Systems Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "qinetiq.com",
+   "start": [
+    "https://www.qinetiq.com/careers"
+   ]
+  },
+  {
+   "name": "Curtiss-Wright Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "curtisswright.com",
+   "start": [
+    "https://www.curtisswright.com/careers"
+   ]
+  },
+  {
+   "name": "Mecaer Aviation Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "mecaer.com",
+   "start": [
+    "https://www.mecaer.com/careers"
+   ]
+  },
+  {
+   "name": "Sonaca Montréal",
+   "kind": "private",
+   "province": "QC",
+   "domain": "sonaca.com",
+   "start": [
+    "https://www.sonaca.com/careers"
+   ]
+  },
+  {
+   "name": "Triumph Gear Systems Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "triumphgroup.com",
+   "start": [
+    "https://www.triumphgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Howmet Aerospace Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "howmet.com",
+   "start": [
+    "https://www.howmet.com/careers"
+   ]
+  },
+  {
+   "name": "Windsor Salt",
+   "kind": "private",
+   "province": "ON",
+   "domain": "windsorsalt.com",
+   "start": [
+    "https://www.windsorsalt.com/careers"
+   ]
+  },
+  {
+   "name": "Morton Salt Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mortonsalt.com",
+   "start": [
+    "https://www.mortonsalt.com/careers"
+   ]
+  },
+  {
+   "name": "ENGIE Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "engie.com",
+   "start": [
+    "https://www.engie.com/careers"
+   ]
+  },
+  {
+   "name": "Cypress Creek Renewables Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "ccrenew.com",
+   "start": [
+    "https://www.ccrenew.com/careers"
+   ]
+  },
+  {
+   "name": "Invenergy Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "invenergy.com",
+   "start": [
+    "https://www.invenergy.com/careers"
+   ]
+  },
+  {
+   "name": "RES Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "res-group.com",
+   "start": [
+    "https://www.res-group.com/careers"
+   ]
+  },
+  {
+   "name": "Vestas Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "vestas.com",
+   "start": [
+    "https://www.vestas.com/careers"
+   ]
+  },
+  {
+   "name": "Nordex Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "nordex-online.com",
+   "start": [
+    "https://www.nordex-online.com/careers"
+   ]
+  },
+  {
+   "name": "LM Wind Power Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lmwindpower.com",
+   "start": [
+    "https://www.lmwindpower.com/careers"
+   ]
+  },
+  {
+   "name": "MEG Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "megenergy.com",
+   "start": [
+    "https://www.megenergy.com/careers"
+   ]
+  },
+  {
+   "name": "PETRONAS Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "petronascanada.com",
+   "start": [
+    "https://www.petronascanada.com/careers"
+   ]
+  },
+  {
+   "name": "Repsol Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "repsol.com",
+   "start": [
+    "https://www.repsol.com/careers"
+   ]
+  },
+  {
+   "name": "Murphy Oil Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "murphyoilcorp.com",
+   "start": [
+    "https://www.murphyoilcorp.com/careers"
+   ]
+  },
+  {
+   "name": "Equinor Canada",
+   "kind": "private",
+   "province": "NL",
+   "domain": "equinor.com",
+   "start": [
+    "https://www.equinor.com/careers"
+   ]
+  },
+  {
+   "name": "Valero Energy (Ultramar)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "valero.com",
+   "start": [
+    "https://www.valero.com/careers"
+   ]
+  },
+  {
+   "name": "Highland Farms",
+   "kind": "private",
+   "province": "ON",
+   "domain": "highlandfarms.ca",
+   "start": [
+    "https://www.highlandfarms.ca/careers"
+   ]
+  },
+  {
+   "name": "PA Supermarché",
+   "kind": "private",
+   "province": "QC",
+   "domain": "supermarchepa.com",
+   "start": [
+    "https://www.supermarchepa.com/careers"
+   ]
+  },
+  {
+   "name": "Mayrand Entrepôt d'alimentation",
+   "kind": "private",
+   "province": "QC",
+   "domain": "mayrand.ca",
+   "start": [
+    "https://www.mayrand.ca/careers"
+   ]
+  },
+  {
+   "name": "UNFI Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "unfi.com",
+   "start": [
+    "https://www.unfi.com/careers"
+   ]
+  },
+  {
+   "name": "Tree of Life Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "treeoflife.ca",
+   "start": [
+    "https://www.treeoflife.ca/careers"
+   ]
+  },
+  {
+   "name": "Core-Mark Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "core-mark.com",
+   "start": [
+    "https://www.core-mark.com/careers"
+   ]
+  },
+  {
+   "name": "Pratts Wholesale",
+   "kind": "private",
+   "province": "MB",
+   "domain": "pratts.ca",
+   "start": [
+    "https://www.pratts.ca/careers"
+   ]
+  }
+ ]
+}
