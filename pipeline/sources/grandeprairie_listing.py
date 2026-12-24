@@ -7,10 +7,9 @@ The City publishes its open jobs on its own website as a table: Title (a link), 
 https://cityofgp.startdate.ca/#/career/info/public/<id>, a JavaScript application: a plain download of a posting gets an
 empty page. The portal has no robots.txt.
 
-The table is read every run. The posting text is read through Firecrawl (pipeline/firecrawl.py), which loads the portal
-page in a browser and returns it as Markdown, when the FIRECRAWL_API_KEY secret is set (the owner asked for this on
-2026-12-14). Scrapling (pipeline/scrapling_fetch.py, a browser on the GitHub runner) is the free backup when Firecrawl has no
-key or no credits left, or fails. With neither, the jobs keep the table's details only and show no posting text.
+The table is read every run. The posting text is read with Scrapling first (pipeline/scrapling_fetch.py, a free browser on
+the GitHub runner), which returns the portal page as Markdown. Firecrawl (pipeline/firecrawl.py) is the last resort, when
+Scrapling cannot read a page and the FIRECRAWL_API_KEY secret is set. With neither, the jobs keep the table's details only and show no posting text.
 No HTTP happens in this module's parsing (see html_pages.py)."""
 import os
 import re

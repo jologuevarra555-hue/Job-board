@@ -1,5 +1,9 @@
 # Chat 4: private organizations (started 2026-12-22)
 
+> **Changed by the owner on 2026-12-24:** a refusal (robots.txt, 403, 429, "noindex", a robot check) is no longer a no, as long as the site is safe. See
+> "How pages may be read" in `docs/HANDOFF.md`. Where this page says an employer was refused, forbidden or left alone, that is history: it may be tried again
+> once the new scraper is in (`docs/SCRAPER_PLAN.md`). Job Bank, LinkedIn and Indeed stay out.
+
 Chat 4 collects category 2 of the owner's plan (see "The three categories" in `docs/HANDOFF.md`): businesses, first of all
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
@@ -25,7 +29,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 
 **Open work, in this order**
 0. **From chat 2, closed on 2026-12-23** (details: "What chat 2 left, by category" in `docs/HANDOFF.md`): **Loblaw** is this chat's now (it fills in by itself; check it after about three more collections);
-   Shoppers Drug Mart is on (`shoppersdrugmart`). The **backup reader** (`pipeline/scrapling_fetch.py`) tries again after a refusal, posing as Chrome: change it only when the owner has said yes.
+   Shoppers Drug Mart is on (`shoppersdrugmart`). The **backup reader** (`pipeline/scrapling_fetch.py`) tries again after a refusal, as Chrome: the owner said on 2026-12-24 that it stays on.
    **From chat 1, closed the same day** ("Chat 1's open work, passed on by category" in `docs/HANDOFF.md`): its private employers are this chat's now. Finning (15 of 30 jobs with text) and CAE (30 of 77) are filled in by
    the hourly Workday catch-up: check them. CGI can be read, see item 4. Emera/Nova Scotia Power: no open job list found. Leave Servus Credit Union (UKG) and
    Home Hardware (robot check) alone. iCIMS did not answer on 2026-12-22; the Public chat has that group, so agree with it before anyone builds a reader (the non-profit chat needs one too).
@@ -186,8 +190,8 @@ The owner wants **more private employers** and continues in a fresh session. Thi
   the sixth (311) in `6a` to `6c`, the seventh (112) in `7a` to `7c`, the eighth (350) in `8a` to `8d`.
 
 ## How chat 4 works
-The same rules as everywhere: only the employer's own official job site, Canadian jobs only, robots.txt is followed, and a robot
-check or a "forbidden" answer is a no.
+The same rules as everywhere: only the employer's own official job site, Canadian jobs only. Since 2026-12-24 robots.txt, a robot
+check or a "forbidden" answer is no longer a no (top of this page).
 Steps: Find job sites (which hiring system?) → an entry in `sources.json`, switched off → a trial (`only` = `quick:<id>,...`) →
 switched on when the trial shows real Canadian jobs.
 

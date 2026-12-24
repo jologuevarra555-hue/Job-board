@@ -13,7 +13,7 @@
 
 It opens the page in a browser on the machine running the collection (GitHub's runner; the Collect jobs workflow installs
 Scrapling and its browser) and turns the finished page into Markdown, the same shape Firecrawl returns, so one parser reads
-both. Used when Firecrawl has no key, is out of credits, or cannot be reached. If Scrapling is not installed, available()
+both. If Scrapling is not installed, available()
 is False and nothing here runs.
 
 On GitHub's runner, when the backup is first needed and Scrapling is not installed yet, it installs Scrapling and its browser

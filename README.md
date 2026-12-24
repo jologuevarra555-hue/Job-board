@@ -108,9 +108,9 @@ CFSEU when its host shows a robot check. To check Scrapling works: **Actions > C
 **Scrapling is also the free backup for every other job site, including ones added later.** Every reader downloads
 through `pipeline/fetch.py`; when a site refuses, says "too many requests", has a server error or drops the connection
 (after the usual retries), Scrapling tries the same address again: first as a browser-like download, then for web pages
-in a headless browser (Workday's job search is sent again the same way). robots.txt is still checked first, and a page
-that is gone (404) is not retried. Government of Canada postings on department sites that need a browser also get the
-Scrapling browser after Firecrawl. On GitHub's runner Scrapling installs itself the first time a site needs it in a run.
+in a headless browser (Workday's job search is sent again the same way). A page that is gone (404) is not
+retried. The code still checks robots.txt first; the owner decided on 2026-12-24 that it no longer has to (`docs/SCRAPER_PLAN.md`). Government of Canada postings on department sites that need a browser also get the
+Scrapling browser before Firecrawl. On GitHub's runner Scrapling installs itself the first time a site needs it in a run.
 Limits per run: 15 minutes of backup reading in total, and a site that fails 3 backup reads waits for the next run.
 `SCRAPLING_BACKUP=0` turns the backup off.
 

@@ -32,7 +32,7 @@ branch `phase-p12-tilt`) if they are ever wanted again.
   Services has a reader but is paused: its site refuses the collector (HTTP 403). civicjobs.ca (which re-posts other
   employers' jobs; the owner wants the original employer's copy kept when both exist) is not added yet: it sits behind
   a Cloudflare robot check.
-- **City of Grande Prairie** postings are read through Firecrawl, with Scrapling as the free backup.
+- **City of Grande Prairie** postings are read with Scrapling first; Firecrawl is only the last resort.
 - **Checks:** unit tests before every merge; one quick browser check of the job board after app changes. The old
   browser checks of the removed screens are gone.
 - The sections below (Universe, P1.2, Phase 3R) describe the earlier plan and are kept as history.
