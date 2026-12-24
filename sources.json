@@ -43562,6 +43562,19 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "nvit",
+      "company": "Nicola Valley Institute of Technology",
+      "adapter": "own_pages",
+      "url": "https://www.nvit.ca/careers/current-employment-opportunities/",
+      "job_path": "^/careers/current-employment-opportunities/[a-z0-9-]+/?$",
+      "official_domain": "nvit.ca",
+      "found_on": "https://www.nvit.ca/careers/",
+      "enabled": false,
+      "default_location": "Merritt, BC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "knowledgenetwork",
       "company": "Knowledge Network",
       "adapter": "adp_wfn",

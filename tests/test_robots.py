@@ -92,7 +92,7 @@ class Compressed(unittest.TestCase):
 
     def test_compressed_rules_are_followed(self):
         for i, (body, encoding) in enumerate(((gzip.compress(self.RULES), "gzip"), (zlib.compress(self.RULES), "deflate"),
-                                              (self.RULES, None))):
+                                              (self.RULES, None), (self.RULES, "none"))):
             with self.answer(body, encoding):
                 self.assertFalse(robots_allows(f"https://zipped{i}.test/jobs"), encoding)
 
