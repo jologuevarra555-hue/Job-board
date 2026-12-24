@@ -9,10 +9,13 @@ reader for all of them; what differs is said in sources.json:
  * "skip_links": a pattern for documents that are not jobs, found in their address or link text ("annual report").
  * "title_selector" (CSS, default: any heading): where the title stands when the link says only "Click here": the nearest
    such element above the link. When the link names the job, the link's own words are the title.
+ * "title_from": "file" when the document's name says the job better than the page does ("2026-Warming-Centre-Cleaner.pdf" under a
+   button "How to Apply"), or "document" when only the document itself names it ("Position: ...").
  * "job_selector" (CSS): for a page of cards, where the title may stand below the link: each card is read by itself. A card
    can also be one big link with the title, town and hours in it (Water First).
  * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
    (a pattern) that the start of the document names (YMCA of Central East Ontario).
+ * "title_prefix" and "title_suffix": patterns cut from the start ("Competition 26-80 – ", "39-") and the end of titles.
  * "pages", "skip_titles", "empty_text": as in one_page.py and listed_jobs.py.
 A page made with WordPress Download Manager (Town of Bonnyville) needs no setting: its "Download" buttons carry the document's address
 in "data-downloadurl", and the title stands above the button.
@@ -35,7 +38,7 @@ from ..locations import REGIONAL, resolve
 from ..urls import absolute, page_base, same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .own_pages import _place, _said, _text, says
+from .own_pages import _file_title, _place, _said, _text, says
 from .vpd_civilian import ExtractError, pdf_to_text
 
 DOCUMENT = r"\.(?:pdf|docx?)$"
@@ -46,7 +49,7 @@ MAX_UNPACKED = 20_000_000            # a Word file is a zip: never unpack more t
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _ACTION = (r"(?:please )?(?:click|tap)?(?: ?here)?(?: ?(?:to|for))? ?(?:view|see|read|learn|find out|download|open|get)?"
            r"(?: ?(?:the|this|our|of|a|an|full|complete|more|about|(?:and|&|\+|to) apply|job|position|opportunity|posting|description|(?:for )?details?|information|"
-           r"info|\(?pdf\)?|\(?docx?\)?|word|version|here|file|in|english))*")
+           r"info|role|\(?pdf\)?|\(?docx?\)?|word|version|here|file|in|english))*")
 _FRENCH = r"(?:cliquez ici|voir|lire|télécharger|consulter|en savoir plus)(?: (?:plus|le|la|l['’]offre|poste|offre|pdf|description|complète|du|d['’]emploi))*"
 _SECTION = (r"(?:(?:our|current(?:ly)?|open|available|job|employment|career|staff|work|join|at|the|team|hiring) ?)*"
             r"(?:positions?|openings?|offers?|opportunit(?:y|ies)|listings?|careers?|jobs?|postings?|vacanc(?:y|ies))(?: available)?|about (?:this|the) (?:role|job|position)")
@@ -54,13 +57,13 @@ _WHEN = r"(?:closing|application|posting|posted|deadline)(?: (?:date|deadline|cl
 _NUMBER = r"(?:(?:job )?(?:posting|id|competition|file|ref)\W*)?#?(?=[\w-]*\d)[A-Z0-9-]+"
 # not a job's title: "Click here", a section's heading ("Open Positions"), a bare number ("Job Posting #2003")
 VAGUE = re.compile(rf"\W*(?:{_ACTION}|{_FRENCH}|{_SECTION}|{_WHEN}|{_NUMBER})\W*", re.I)
-NUMBERED = re.compile(r"^(20\d\d-\d{2,4})\s*[-–—:]*\s*(?=\D)")          # "2026-096 – Case Manager": the competition's number
+NUMBERED = re.compile(r"^((?:20)?2\d-\d{2,4}[A-Z]?(?![a-z]))\s*[-–—:]*\s*(?=\D)")      # "2026-096 – Case Manager", "26-14 Cook": the competition's number
 APPLY_BY = re.compile(r"[\s\-–—|:(]*\bapply (?:by|before) ([^)]*\d{4})\)?\s*$", re.I)
 # words after the title that only say what the link does: "GIS Coordinator View PDF"
 TAIL = re.compile(r"[\s\-–—|:]*(?:\(?\b(?:view|download|open|read)\b(?: the| full| job)*(?: posting| description| details)?(?: ?\(?pdf\)?)?|"
                   r"\((?:pdf|docx?)[^)]*\)|\bpdf|:? word document|\.pdf|\.docx?)\s*$", re.I)
 # what a title carries besides the title: "Position: ...", "... | Deadline: December 15, 2026", "... (Office: 8210 Yellowhead Trail NW)"
-LABEL = re.compile(r"^(?:job title|position title|position|job posting|careers?|offre d['’]emploi|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
+LABEL = re.compile(r"^(?:\**new\**|job title|position title|position|job posting|careers?|offre d['’]emploi|now hiring|we(?:['’]re| are) hiring)\s*[:–—-]\s*", re.I)
 EXTRA = re.compile(r"[\s|–—-]*(?:[–—-] ?\d+ (?:(?:full|part)[- ]time )?(?:positions?|openings?)(?: available)?|"
                    r"\((?:office|location)\s*:[^)]*\)|\([^()]*\d[^()]*\b(?:street|avenue|ave|road|trail|drive|blvd|boulevard)\b[^()]*\)|"
                    r"\((?:job description attached|internal ?(?:/|&|and) ?external|external|internal/external posting)\)|"
@@ -139,6 +142,14 @@ def document_text(body: bytes) -> str:
     return text
 
 
+def _name_of(link) -> str:
+    """".../2026-Overnight-Warming-Centre-Cleaner.pdf" -> "Overnight Warming Centre Cleaner"."""
+    words = _file_title(re.sub(r"(?i)\.docx?(?=(?:\.pdf)?$)", "", link))
+    words = re.sub(r"(?i)^(?:job )?posting[\s-]+", "", words)
+    words = re.sub(r"(?i)[\s-]*\b(?:job )?(?:description|posting|ad)s?$", "", words).strip()
+    return words[:1].upper() + words[1:]
+
+
 def parse_listing(html: str, url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     base = page_base(soup, url)
@@ -196,7 +207,11 @@ def parse_listing(html: str, url: str, source) -> list:
         if same in seen:                                      # one posting as a PDF and as a Word file
             continue
         seen.add(same)
-        title = title or order[link]
+        title = {"file": _name_of(link), "document": ""}.get(source.get("title_from"), title or order[link])
+        if source.get("title_prefix"):
+            title = re.sub(rf"^(?:{source['title_prefix']})", "", title or "").strip()
+        if source.get("title_suffix"):
+            title = re.sub(rf"(?:{source['title_suffix']})$", "", title or "").strip()
         number, by = NUMBERED.match(title), APPLY_BY.search(title)
         title = tidy_title(APPLY_BY.sub("", NUMBERED.sub("", title)).strip(" +–—|:"))
         out.append({"url": link, "posting_url": link if same_site(link, url) else url, "title": title or None,
