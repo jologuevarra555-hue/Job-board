@@ -28,7 +28,10 @@ The owner sorts every employer into one of three categories. Use these names whe
   site build's log; put it right with `"category": "public"`, `"private"` or `"nonprofit"` in its entry in `sources.json`.
 - **Job Lens's employers** are ticks: a whole category (`sectors`, also counts employers added later), single employers besides it (`include`),
   and the ones unticked in a chosen category (`exclude`). Nothing ticked means everyone. The owner approved this design from a draft.
-  The list is alphabetical, and the sections run Employers, Location, Education, Job type, Pay (the owner, 2026-12-24).
+  The list is alphabetical, and the sections run Employers, Location, Education, Job type, Pay, Advanced filter (the owner, 2026-12-24).
+- **Advanced filter** (`keywords` in the filters, approved from a draft 2026-12-24): keywords joined by AND or OR. The ones joined by OR form a
+  list, and a job needs one of each list. A keyword is looked for exactly as the search bar does (`mentions`), full posting text included.
+  The owner turned down sorting employers by industry: too much to keep up by hand.
 
 ## What chat 2 left, by category (2026-12-23, the owner closed chat 2)
 **Private chat**

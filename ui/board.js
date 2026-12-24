@@ -10,7 +10,8 @@
   const STORE = "jf-board";
   const $ = id => document.getElementById(id);
   // Employers: `sectors` are whole categories, `include` single employers besides them, `exclude` those left out.
-  const defaults = {sectors: [], include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: ""};
+  // `keywords` is the Advanced filter, [["mechanic", "millwright"], ["apprentice"]]: a job needs one of each list.
+  const defaults = {sectors: [], include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: "", keywords: []};
   // The jobs come in parts (load, below). `at`: all of them by their number in the published list; `whole`: they are all here.
   const state = {data: null, names: new Map(), byKey: new Map(), at: [], whole: false, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
   const SLICE = 8;                             // thousandths of a second
@@ -275,13 +276,18 @@
   function test(f) {
     const day = todayIso(), wanted = wantedEmployers(f);
     const low = Number(f.low), high = Number(f.high), pay = !!(f.low || f.high), anywhere = !f.place && !f.province;
-    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean).map(word => ({word, inText: wordInText(word)}));
+    const asked = mentions(state.q), keywords = f.keywords.map(some => some.map(mentions));
     return j => (!j.closing_date || j.closing_date >= day) &&
       (!wanted || wanted.has(j.source)) &&
       (anywhere || localMatch(j, f) || j.unresolved) && (!f.edu || f.edu === j.edu) &&
       (!f.types.length || f.types.some(t => j.types.includes(t))) &&
       (!pay || payOf(j.salary).some(([unit, lo, hi]) => unit === f.period && hi >= low && (!f.high || lo <= high))) &&
-      words.every(({word, inText}) => wordsOf(j).includes(word) || inText(j));
+      asked(j) && keywords.every(some => some.some(mentioned => mentioned(j)));
+  }
+  // Whether a job has every word of a text, in its posting or in what the list says about it.
+  function mentions(text) {
+    const words = text.toLowerCase().split(/\s+/).filter(Boolean).map(word => ({word, inText: wordInText(word)}));
+    return j => words.every(({word, inText}) => wordsOf(j).includes(word) || inText(j));
   }
   // The jobs by the day they were first seen, then title; null until that order is here (newest.json, fetched when asked for).
   function newest() {
@@ -343,7 +349,8 @@
           }
           hits.files.set(n, got);
           hits.version++;
-          if (state.q) draw();
+          if (state.q || state.filters.keywords.length) draw();
+          if ($("filters").open) preview();
         });
       }
       return null;
@@ -451,8 +458,61 @@
     f.types = Array.from($("types").querySelectorAll(":checked"), n => n.value);
     const all = picked.sectors.size === SECTORS.length && !picked.exclude.size;          // every employer: nothing to filter by
     for (const k of ["sectors", "include", "exclude"]) f[k] = all ? [] : [...picked[k]];
+    f.keywords = keywordLists();
     return f;
   }
+
+  // The Advanced filter: keywords one under another, each joined to the one above it by AND or OR. Those joined by OR stand
+  // together in one box and AND starts a new box, so a mix of the two can be read only one way.
+  let keywords = [{text: ""}];                 // {text, or: joined to the one above by OR}
+  function keywordLists() {
+    const lists = [];
+    keywords.forEach((k, n) => { if (n && k.or) lists.at(-1).push(k.text.trim()); else lists.push([k.text.trim()]); });
+    return lists.map(some => some.filter(Boolean)).filter(some => some.length);
+  }
+  const keywordInput = n => $("keywords").querySelectorAll("input")[n];
+  function showKeywords() {
+    let box;
+    $("keywords").replaceChildren();
+    keywords.forEach((k, n) => {
+      const join = n ? el("div", {class: "seg join", role: "group", "aria-label": "How this joins the keyword above"}, [false, true].map(or =>
+        el("button", {type: "button", "aria-pressed": String(!!k.or === or), onclick: () => {
+          k.or = or;
+          showKeywords();
+          $("keywords").querySelectorAll(".join")[n - 1].children[Number(or)].focus({preventScroll: true});
+          preview();
+        }}, or ? "OR" : "AND"))) : null;
+      if (join && !k.or) $("keywords").append(join);
+      if (!n || !k.or) $("keywords").append(box = el("div", {class: "keywords"}));
+      else box.append(join);
+      box.append(el("div", {class: "keyword"},
+        el("input", {type: "text", "data-keyword": n, value: k.text, placeholder: "Keyword", "aria-label": "Keyword " + (n + 1), maxlength: 60,
+          autocomplete: "off", enterkeyhint: "done"}),
+        keywords.length > 1 || k.text ? el("button", {type: "button", "aria-label": "Remove keyword " + (n + 1), onclick: () => {
+          keywords.splice(n, 1);
+          if (!keywords.length) keywords = [{text: ""}];
+          showKeywords();
+          keywordInput(Math.max(0, n - 1)).focus({preventScroll: true});
+          preview();
+        }}, icon("close")) : null));
+    });
+    readKeywords();
+  }
+  // The keywords as a sentence
+  function readKeywords() {
+    const lists = keywordLists(), said = lists.flatMap((some, n) => {
+      const words = some.flatMap((word, i) => [i ? " or " : null, el("b", null, word)]);
+      return [n ? " and " : null, ...(some.length > 1 && lists.length > 1 ? ["(", ...words, ")"] : words)];
+    });
+    $("keywordsRead").replaceChildren(...(said.length ? ["Jobs that mention ", ...said, "."] : []).filter(Boolean));
+  }
+  for (const [id, or] of [["addAnd", false], ["addOr", true]]) $(id).onclick = () => {
+    let n = keywords.findIndex(k => !k.text.trim());          // one still empty is used first
+    if (n < 0) n = keywords.push({text: ""}) - 1;
+    if (n) keywords[n].or = or;
+    showKeywords();
+    keywordInput(n).focus();
+  };
 
   // Employers in Job Lens. A category that is chosen counts for all its employers, also those added later, except the ones
   // unticked; an employer can be ticked on its own as well. Nothing chosen means everyone. One employer can have several feeds
@@ -579,9 +639,13 @@
     const say = text => { $("apply").textContent = $("applyPicked").textContent = text; };
     const invalid = f.high && Number(f.high) < Number(f.low);
     $("high").setCustomValidity(invalid ? "Maximum must be at least the minimum." : "");
-    const fits = test(f), jobs = state.data.jobs, turn = preview.turn = (preview.turn || 0) + 1;
+    const listWaits = hits.waiting;
+    hits.waiting = false;
+    const fits = test(f), waits = hits.waiting, jobs = state.data.jobs, turn = preview.turn = (preview.turn || 0) + 1;
+    hits.waiting = listWaits;
     let i = 0, n = 0;
     clearTimeout(preview.slow);
+    if (waits) return say("Show jobs");        // the postings' words are on their way, and then this is asked again
     preview.slow = setTimeout(() => say("Show jobs"), 150);     // the old number must not stand for the new
     (function count() {
       const until = performance.now() + SLICE;
@@ -597,6 +661,9 @@
     for (const id of fields) $(id).value = f[id];
     for (const radio of $("period").querySelectorAll("input")) radio.checked = radio.value === f.period;
     for (const k of ["sectors", "include", "exclude"]) picked[k] = new Set(f[k]);
+    keywords = f.keywords.flatMap(some => some.map((text, n) => ({text, or: n > 0})));
+    if (!keywords.length) keywords = [{text: ""}];
+    showKeywords();
     $("types").replaceChildren(...state.data.types.map(t =>
       el("label", null, el("input", {type: "checkbox", checked: f.types.includes(t), value: t}), t)));
     const order = t => (USUAL_TYPES.indexOf(t) + 1 || 99);
@@ -618,12 +685,20 @@
   $("criteria").oninput = e => {
     if (e.target === $("province")) cityOptions(e.target.value, $("place").value);
     if (e.target === $("lookup")) return showEmployers();
-const {sector, employer} = e.target.dataset;
+    const {sector, employer, keyword} = e.target.dataset;
+    if (keyword) {
+      keywords[keyword].text = e.target.value;
+      readKeywords();
+      clearTimeout(preview.typing);
+      preview.typing = setTimeout(preview, 200);
+      return;
+    }
     if (sector) pickSector(sector, !picked.sectors.has(sector));
     if (employer) pickEmployer(employerList().find(one => one.ids[0] === employer));
     if ((sector || employer) && !$("lensPick").hidden) tickEmployers();
     preview();
   };
+  $("keywords").onkeydown = e => { if (e.key === "Enter" && e.target.dataset.keyword) { e.preventDefault(); e.target.blur(); } };
   $("criteria").onsubmit = e => {
     e.preventDefault();
     $("filters").close();
@@ -855,6 +930,7 @@ const {sector, employer} = e.target.dataset;
       for (const name of new Set(f[k].map(nameOf))) add((k === "exclude" ? "Except " : "") + name, {[k]: f[k].filter(id => nameOf(id) !== name)});
     }
     for (const type of f.types) add(type, {types: f.types.filter(t => t !== type)});
+    for (const some of f.keywords) add(some.join(" or "), {keywords: f.keywords.filter(other => other !== some)});
     $("chips").hidden = !chips.length || starred();
     $("chips").replaceChildren(...chips, el("button", {class: "reset", onclick: () => {
       applyFilters({...defaults});
@@ -886,7 +962,7 @@ const {sector, employer} = e.target.dataset;
     document.querySelector(".controls").hidden = starred();
     $("calendar").hidden = !starred();
     const f = state.filters;
-    const n = [f.sectors.length || f.include.length || f.exclude.length, f.province || f.place, f.edu, f.low || f.high, f.types.length].filter(Boolean).length;
+    const n = [f.sectors.length || f.include.length || f.exclude.length, f.province || f.place, f.edu, f.low || f.high, f.types.length, f.keywords.length].filter(Boolean).length;
     $("region").value = f.province;
     showFilters(f);
     $("lensLabel").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
@@ -909,7 +985,7 @@ const {sector, employer} = e.target.dataset;
     if (counted) {
       const unsure = !starred() && (f.province || f.place) ? search.unsure.length : 0;
       $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (closed ? ` · ${closed} closed` : "") + (!starred() && state.q ? ` matching “${state.q}”` : "")
-        + (!starred() && state.q && hits.waiting ? " · checking posting text…" : "")
+        + (!starred() && (state.q || f.keywords.length) && hits.waiting ? " · checking posting text…" : "")
         + (unsure ? ` · ${list.length - unsure} local, ${unsure} unconfirmed` : "");
     } else if (!$("count").textContent) $("count").textContent = "Counting jobs…";
     const linked = key && (state.byKey.get(key) || copyOf(key));
@@ -1763,7 +1839,7 @@ const {sector, employer} = e.target.dataset;
       show(board);
       employers = towns.of = null;
       if ($("filters").open) { showSectors(); if (!$("lensPick").hidden) showEmployers(); }
-    })().catch(() => { hits.files.clear(); }).finally(() => { renew.on = false; hits.version++; draw(); });
+    })().catch(() => { hits.files.clear(); }).finally(() => { renew.on = false; hits.version++; draw(); if ($("filters").open) preview(); });
     return true;
   }
   function setUp() {
@@ -1775,6 +1851,7 @@ const {sector, employer} = e.target.dataset;
     const active = id => state.names.has(id);
     f.include = f.include.filter(active);
     f.exclude = f.exclude.filter(active);
+    f.keywords = (Array.isArray(f.keywords) ? f.keywords : []).map(some => [some].flat().filter(k => k && typeof k === "string")).filter(some => some.length);
     f.sectors = f.sectors.filter(id => SECTORS.some(s => s.id === id));
     // Filters kept from before there were categories: "everyone except these" ticks all three, and "only these" needs no exceptions.
     if (f.exclude.length && !f.sectors.length) { if (f.include.length) f.exclude = []; else f.sectors = SECTORS.map(s => s.id); }

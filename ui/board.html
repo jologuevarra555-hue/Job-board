@@ -127,6 +127,14 @@
                 <div class="box money"><input id="high" aria-label="Highest pay" type="number" inputmode="decimal" min="0" step="any" placeholder="Highest"></div>
               </div>
             </fieldset>
+            <fieldset>
+              <legend>Advanced filter</legend>
+              <p class="hint">Add keywords, then choose how they join. <b>AND</b> needs both. <b>OR</b> needs either one.</p>
+              <div id="keywords"></div>
+              <div class="pair joins"><button type="button" id="addAnd" aria-label="Add a keyword with AND">+ AND</button>
+                <button type="button" id="addOr" aria-label="Add a keyword with OR">+ OR</button></div>
+              <p id="keywordsRead" aria-live="polite"></p>
+            </fieldset>
             <small>Education is estimated from the posting, so check it before you apply. Jobs whose place is not confirmed come after the
               local ones. Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
               (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</small>
