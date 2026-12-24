@@ -13,6 +13,7 @@ from .categories import category, read_lists
 from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
 from .french import language, pay as french_pay
+from .pay import pay, shown as pay_shown
 from .locations import PROVINCES as PROVINCE_NAMES, resolve
 from .storage import read_jobs, read_json
 from .urls import canonical
@@ -152,12 +153,12 @@ def _text(v):
 
 
 def _salary(saved: str, text: str, lang: str) -> str:
-    """The pay shown for a job: what its employer's site gave, or else the pay its French text names."""
-    if not lang:
-        return saved
-    if re.fullmatch(r"\d[\d,.]*(?: to \d[\d,.]*)? per (?:hour|year)", saved):          # "39.03 to 48.78 per hour"
-        return re.sub(r"(^|to )(?=\d)", r"\1$", saved)
-    return saved or french_pay(text)
+    """The pay shown for a job: what its employer's site gave, or else the pay its text names (french.py, pay.py). Words without any
+    amount in the site's pay field ("Subject to Qualifications") stay only when the text names no pay either."""
+    given = saved if "$" in saved else pay_shown(saved)
+    if given:
+        return given
+    return (french_pay(text) if lang else "") or (pay(text) if lang != "fr" else "") or saved
 
 
 def _job(j: dict) -> dict:
