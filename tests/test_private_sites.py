@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from pipeline import browser
-from pipeline.sources import own_pages, schema_jobs, sobeys_jobs
+from pipeline.sources import one_page, own_pages, schema_jobs, sobeys_jobs
 from scripts import find_sites
 
 
@@ -40,6 +40,16 @@ class RemotePlaces(unittest.TestCase):
         at = "https://www.shopify.com/careers/engineering-manager_1"
         self.assertEqual(own_pages.parse_job_page(page.format("Remote - Americas"), at, entry)["location"], "Remote - Americas")
         self.assertIsNone(own_pages.parse_job_page(page.format("In person."), at, entry)["location"])
+
+    def test_its_own_links_written_the_old_way(self):                       # Johnston Group: http:// links on an https:// page
+        page = '<main>' + "<p>Work with us in Winnipeg.</p>" * 10 + '<a href="http://example.ca/careers/analyst">Analyst</a><a href="http://other.ca/careers/cook">Cook</a></main>'
+        rows = own_pages.parse_listing(page, "https://example.ca/careers/", {"job_path": "^/careers/[a-z-]+$"})
+        self.assertEqual([r["url"] for r in rows], ["https://example.ca/careers/analyst"])
+
+    def test_the_town_in_the_first_line_of_a_block(self):                    # Troy Life & Fire Safety
+        page = "<ul class='jobs'><li><h4>Estimator</h4><p>Ottawa, Ontario |</p><p>" + "Prices fire alarm work for our branches. " * 8 + "</p></li></ul>"
+        source = {"job_selector": ".jobs > li", "title_selector": "h4", "place_pattern": r"^[A-Z][\w .'-]+, Ontario\b"}
+        self.assertEqual(one_page.parse_page(page, "https://example.ca/careers", source)[0]["location"], "Ottawa, Ontario")
 
 
 class Sobeys(unittest.TestCase):

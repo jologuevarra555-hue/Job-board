@@ -4,7 +4,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 259)
+## Start here (handoff for a new session, 2026-12-23, last updated after Version 261)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
@@ -13,7 +13,8 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 - **Towns:** a Workday job whose page is not read yet now takes its town from its own address (`pipeline/workday_place.py`; 340 jobs had none). An employer with its own way to write places
   ("ST JEROME STORE - 7147", "Canada - Ottawa ON 2100-112 Kent Street") says so in its entry: `place_wording` (pattern → what to put there) and then `places` (own words → town). Home Depot, Aviva,
   Best Buy, Equifax, Puma, IPEX, Desjardins, Circle K, Xero, SNDL and Extendicare have it; about 380 of their jobs had no town.
-  Still without a town: BBA ("3 Locations Available", 144 jobs; `dump_private35` samples its list) and about 50 jobs of care homes whose own ads name no address.
+  BBA ("3 Locations Available", 144 jobs): the reader takes the towns its job pages name since 2026-12-24.
+  Still without a town: about 50 jobs of care homes whose own ads name no address.
 - **Talent pool ads are off** (the owner's decision of 2026-12-23, for this list): see "Good to know".
 - Nothing of this chat is waiting to be saved. The old `chat/1221-...` and `chat/1222-...` branches on GitHub are held for the owner's review: leave them.
 
@@ -80,7 +81,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    `novocol` (wd103), `veeva` (869 jobs worldwide, limit raised), `discord`.
    243 names have a careers page without a known system. Their pages (`dump_private32` to `dump_private34`) were read on 2026-12-24: 46 entries come from them (own job pages, or a system named in the page's code), off until their trial. `dump_private35` reads the lists that stand one click
    further, and samples of systems without a reader (Curos, careers-page.com, PrimLogix, Gem, HiBob, Viewpoint, JobsMedia, ClearCompany). Many of the others only link to Indeed or LinkedIn, which we do not read. About 80 refuse readers (403), do not answer, or have no careers page. **UKG only:** BioScript, Italian Centre, Rohit, All Weather, ATS Traffic, Friesens, Fruit d'Or, Romet, Red Sun Farms, Sifton, Southmedic, TerraPro, BluEarth, Farm Mutual Re,
-   Laurentide Controls, Longboard, StarTech.com, Terracon, Westbow. **iCIMS:** Adastra. **Curos** (curos.ca, no reader yet): Transit, Driving Change Automotive, Gentec. **Rippling** (its job pages refuse our reader with 403, although robots.txt allows them, so no reader was built): Algo, Joseph Haulage, Pythian, Kraken Robotics,
+   Laurentide Controls, Longboard, StarTech.com, Terracon, Westbow. **iCIMS:** Adastra. **Curos** (curos.ca; its pages carry a "noindex, nofollow" tag, so they are not read, as in docs/PUBLIC.md): Transit, Driving Change Automotive, Gentec. **Rippling** (its job pages refuse our reader with 403, although robots.txt allows them, so no reader was built): Algo, Joseph Haulage, Pythian, Kraken Robotics,
    Fix Network. **Others without a reader:** Morneau, Dinamo (sigma-rh), PUR, Bradford Greenhouses (UKG Ready), Weston Forest (Rise People), lg2 (Recruitee), Campus Living Centres (HRMDirect), Equipment Sales & Service (Breezy), ProServeIT (Collage). Worldwide, not prepared: Qlik,
    Maximus, Drax, MSC. Staffing agencies are left out (Agilus, Altis, Procom): their ads are other employers' jobs. Fresh Prep is already in the list. Groupe AGF: only a staff-referral list was found.
    **Robot check, so left alone:** Peoplecare, Spectrum Health Care, GreenFirst, Orkin, Promation. **Only on Indeed:** Buy-Low, Harmony Beef, HyLife, MAAX, OMNI, Loch Lomond Villa, primacare. **List filled in by the browser:** Avril, Emil Anderson, Direct Energy.
@@ -94,15 +95,19 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    Same employer under another name: BlueShore (Beem), Heartland Generation (`transalta`).
    The first eight lists hold 1,758 names; 776 have an entry, most of the others stand under "Not read" with the reason.
    Good places to start after that: the names there marked "not sampled yet" and "to look up again" (HTTP 404), and the pages in `discover/dump_private16.txt` to `dump_private22.txt`.
+   **2026-12-24, second round.** On (34): `keilhauer`, `polykar`, `svlaw`, `turfcare`, `proserveit`, `essltd`, `lg2`, `troylfs`, `fourquest`, `mondetta`, `fusioncu`, `lopes`, `abcrecycling`, `axxess`, `crownrealty`, `montoni`, `multiview`, `ghy`, `mlarteka`, `canarm`, `solutions2go`, `igiwax`, `bourassa`, `profab`, `oakenequipment`, `allianceenergy`, `mplundy`, `groupebeaucage`, `veeva`, `litens`, `cmpams`, `ironclad`, `cerence`, `ags`.
+   Prepared from `dump_private35`, off until their trial (16): `centurygroup`, `cfcrozier`, `centra`, `siriusxm`, `leaconsulting`, `amisco`, `avantis`, `modernbeauty`, `oneinsurance`, `ceda`, `armco`, `canadinns`, `ecclesiastical`, `almag`, `lamour`, `denison`.
+   `dump_private36` samples job pages of employers whose text, title or town the reader did not find: `edynamics`, `servicesroy`, `boirefreres`, `bockstael`, `globocam`, `cherubini`, `fwsgroup`, `parkderochie`, `summerfresh`, `westernsales`, `integratedsustainability`, `onespan`, `oppy`.
+   Names of the Toronto Stock Exchange's Composite Index and of Great Place To Work's lists by province: `candidates_private15a.json` (67) and `15b` (71).
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
 **How to add an employer**
-1. *Which hiring system?* Put the names in a new `discover/candidates_private15a.json` (copy the layout of 8a: name, kind, province, domain, start;
+1. *Which hiring system?* Put the names in a new `discover/candidates_private16a.json` (copy the layout of 8a: name, kind, province, domain, start;
    a name may stand on one list only), save, then start **Find job sites** on `main` with
-   `only` = `list:private15a`. About 90 names fit in one run (30 minutes at most):
+   `only` = `list:private16a`. About 90 names fit in one run (30 minutes at most):
    ```bash
-   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private15a"
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private16a"
    ```
    Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
 2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on,
@@ -111,7 +116,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private36.txt` and run `only` = `dump:dump_private36`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private37.txt` and run `only` = `dump:dump_private37`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**

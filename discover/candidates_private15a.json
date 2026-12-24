@@ -1,0 +1,608 @@
+{
+ "note": "The Private chat's fifteenth list, part a of a-b: companies of the S&P/TSX Composite Index and the largest of Great Place To Work's Best Workplaces by province (2025, 2026) that no other list names (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "5N Plus",
+   "kind": "private",
+   "province": "QC",
+   "domain": "5nplus.com",
+   "start": [
+    "https://www.5nplus.com/careers"
+   ]
+  },
+  {
+   "name": "Capstone Copper",
+   "kind": "private",
+   "province": "BC",
+   "domain": "capstonecopper.com",
+   "start": [
+    "https://www.capstonecopper.com/careers"
+   ]
+  },
+  {
+   "name": "Discovery Silver",
+   "kind": "private",
+   "province": "ON",
+   "domain": "discoverysilver.com",
+   "start": [
+    "https://www.discoverysilver.com/careers"
+   ]
+  },
+  {
+   "name": "Energy Fuels",
+   "kind": "private",
+   "province": "ON",
+   "domain": "energyfuels.com",
+   "start": [
+    "https://www.energyfuels.com/careers"
+   ]
+  },
+  {
+   "name": "Ero Copper",
+   "kind": "private",
+   "province": "BC",
+   "domain": "erocopper.com",
+   "start": [
+    "https://www.erocopper.com/careers"
+   ]
+  },
+  {
+   "name": "First Majestic Silver",
+   "kind": "private",
+   "province": "BC",
+   "domain": "firstmajestic.com",
+   "start": [
+    "https://www.firstmajestic.com/careers"
+   ]
+  },
+  {
+   "name": "Fortuna Mining",
+   "kind": "private",
+   "province": "BC",
+   "domain": "fortunamining.com",
+   "start": [
+    "https://www.fortunamining.com/careers"
+   ]
+  },
+  {
+   "name": "Granite REIT",
+   "kind": "private",
+   "province": "ON",
+   "domain": "granitereit.com",
+   "start": [
+    "https://www.granitereit.com/careers"
+   ]
+  },
+  {
+   "name": "Ivanhoe Mines",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ivanhoemines.com",
+   "start": [
+    "https://www.ivanhoemines.com/careers"
+   ]
+  },
+  {
+   "name": "InterRent REIT",
+   "kind": "private",
+   "province": "ON",
+   "domain": "irent.com",
+   "start": [
+    "https://www.irent.com/careers"
+   ]
+  },
+  {
+   "name": "Lundin Gold",
+   "kind": "private",
+   "province": "BC",
+   "domain": "lundingold.com",
+   "start": [
+    "https://www.lundingold.com/careers"
+   ]
+  },
+  {
+   "name": "OceanaGold",
+   "kind": "private",
+   "province": "BC",
+   "domain": "oceanagold.com",
+   "start": [
+    "https://www.oceanagold.com/careers"
+   ]
+  },
+  {
+   "name": "Orla Mining",
+   "kind": "private",
+   "province": "BC",
+   "domain": "orlamining.com",
+   "start": [
+    "https://www.orlamining.com/careers"
+   ]
+  },
+  {
+   "name": "Parex Resources",
+   "kind": "private",
+   "province": "AB",
+   "domain": "parexresources.com",
+   "start": [
+    "https://www.parexresources.com/careers"
+   ]
+  },
+  {
+   "name": "PrairieSky Royalty",
+   "kind": "private",
+   "province": "AB",
+   "domain": "prairiesky.com",
+   "start": [
+    "https://www.prairiesky.com/careers"
+   ]
+  },
+  {
+   "name": "RB Global (Ritchie Bros.)",
+   "kind": "private",
+   "province": "BC",
+   "domain": "rbglobal.com",
+   "start": [
+    "https://www.rbglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Richelieu Hardware",
+   "kind": "private",
+   "province": "QC",
+   "domain": "richelieu.com",
+   "start": [
+    "https://www.richelieu.com/careers"
+   ]
+  },
+  {
+   "name": "Skeena Resources",
+   "kind": "private",
+   "province": "BC",
+   "domain": "skeenagoldsilver.com",
+   "start": [
+    "https://www.skeenagoldsilver.com/careers"
+   ]
+  },
+  {
+   "name": "South Bow",
+   "kind": "private",
+   "province": "AB",
+   "domain": "southbow.com",
+   "start": [
+    "https://www.southbow.com/careers"
+   ]
+  },
+  {
+   "name": "Stella-Jones",
+   "kind": "private",
+   "province": "QC",
+   "domain": "stella-jones.com",
+   "start": [
+    "https://www.stella-jones.com/careers"
+   ]
+  },
+  {
+   "name": "Tamarack Valley Energy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "tamarackvalley.ca",
+   "start": [
+    "https://www.tamarackvalley.ca/careers"
+   ]
+  },
+  {
+   "name": "TerraVest Industries",
+   "kind": "private",
+   "province": "AB",
+   "domain": "terravestindustries.com",
+   "start": [
+    "https://www.terravestindustries.com/careers"
+   ]
+  },
+  {
+   "name": "Osisko Development",
+   "kind": "private",
+   "province": "QC",
+   "domain": "osiskodev.com",
+   "start": [
+    "https://www.osiskodev.com/careers"
+   ]
+  },
+  {
+   "name": "Fairfax Financial",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fairfax.ca",
+   "start": [
+    "https://www.fairfax.ca/careers"
+   ]
+  },
+  {
+   "name": "Fortis Inc",
+   "kind": "private",
+   "province": "NL",
+   "domain": "fortisinc.com",
+   "start": [
+    "https://www.fortisinc.com/careers"
+   ]
+  },
+  {
+   "name": "Headwater Exploration",
+   "kind": "private",
+   "province": "AB",
+   "domain": "headwaterexp.com",
+   "start": [
+    "https://www.headwaterexp.com/careers"
+   ]
+  },
+  {
+   "name": "Kelt Exploration",
+   "kind": "private",
+   "province": "AB",
+   "domain": "keltexploration.com",
+   "start": [
+    "https://www.keltexploration.com/careers"
+   ]
+  },
+  {
+   "name": "Symcor",
+   "kind": "private",
+   "province": "ON",
+   "domain": "symcor.com",
+   "start": [
+    "https://www.symcor.com/careers"
+   ]
+  },
+  {
+   "name": "Martin Brower Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "martinbrower.com",
+   "start": [
+    "https://www.martinbrower.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Polygon",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupepolygon.com",
+   "start": [
+    "https://www.groupepolygon.com/careers"
+   ]
+  },
+  {
+   "name": "Aylo",
+   "kind": "private",
+   "province": "QC",
+   "domain": "aylo.com",
+   "start": [
+    "https://www.aylo.com/careers"
+   ]
+  },
+  {
+   "name": "Syntax Systems",
+   "kind": "private",
+   "province": "QC",
+   "domain": "syntax.com",
+   "start": [
+    "https://www.syntax.com/careers"
+   ]
+  },
+  {
+   "name": "Associa Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "associaonline.com",
+   "start": [
+    "https://www.associaonline.com/careers"
+   ]
+  },
+  {
+   "name": "Coastal Community Credit Union",
+   "kind": "private",
+   "province": "BC",
+   "domain": "cccu.ca",
+   "start": [
+    "https://www.cccu.ca/careers"
+   ]
+  },
+  {
+   "name": "MBI Brands (Pizzaville and others)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mbibrands.com",
+   "start": [
+    "https://www.mbibrands.com/careers"
+   ]
+  },
+  {
+   "name": "Mobile Climate Control",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mcc-hvac.com",
+   "start": [
+    "https://www.mcc-hvac.com/careers"
+   ]
+  },
+  {
+   "name": "Ryan ULC",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ryan.com",
+   "start": [
+    "https://www.ryan.com/careers"
+   ]
+  },
+  {
+   "name": "TravelBrands",
+   "kind": "private",
+   "province": "ON",
+   "domain": "travelbrands.com",
+   "start": [
+    "https://www.travelbrands.com/careers"
+   ]
+  },
+  {
+   "name": "True Mechanical",
+   "kind": "private",
+   "province": "BC",
+   "domain": "truemechanical.ca",
+   "start": [
+    "https://www.truemechanical.ca/careers"
+   ]
+  },
+  {
+   "name": "Carmen's Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "carmensgroup.com",
+   "start": [
+    "https://www.carmensgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Peninsula Co-op",
+   "kind": "private",
+   "province": "BC",
+   "domain": "peninsulaco-op.com",
+   "start": [
+    "https://www.peninsulaco-op.com/careers"
+   ]
+  },
+  {
+   "name": "360insights",
+   "kind": "private",
+   "province": "ON",
+   "domain": "360insights.com",
+   "start": [
+    "https://www.360insights.com/careers"
+   ]
+  },
+  {
+   "name": "De Lage Landen (DLL) Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dllgroup.com",
+   "start": [
+    "https://www.dllgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Securian Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "securiancanada.ca",
+   "start": [
+    "https://www.securiancanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Talan Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "talan.com",
+   "start": [
+    "https://www.talan.com/careers"
+   ]
+  },
+  {
+   "name": "Synechron",
+   "kind": "private",
+   "province": "QC",
+   "domain": "synechron.com",
+   "start": [
+    "https://www.synechron.com/careers"
+   ]
+  },
+  {
+   "name": "Assurant Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "assurant.ca",
+   "start": [
+    "https://www.assurant.ca/careers"
+   ]
+  },
+  {
+   "name": "GFT Technologies Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "gft.com",
+   "start": [
+    "https://www.gft.com/careers"
+   ]
+  },
+  {
+   "name": "Marcon",
+   "kind": "private",
+   "province": "BC",
+   "domain": "marcon.ca",
+   "start": [
+    "https://www.marcon.ca/careers"
+   ]
+  },
+  {
+   "name": "LISI Aerospace Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lisi-aerospace.com",
+   "start": [
+    "https://www.lisi-aerospace.com/careers"
+   ]
+  },
+  {
+   "name": "SGGG Fund Services",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sgggfsi.com",
+   "start": [
+    "https://www.sgggfsi.com/careers"
+   ]
+  },
+  {
+   "name": "Kainos Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kainos.com",
+   "start": [
+    "https://www.kainos.com/careers"
+   ]
+  },
+  {
+   "name": "Giraffe Foods",
+   "kind": "private",
+   "province": "ON",
+   "domain": "giraffefoods.com",
+   "start": [
+    "https://www.giraffefoods.com/careers"
+   ]
+  },
+  {
+   "name": "Ventana Construction",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ventanaconstruction.com",
+   "start": [
+    "https://www.ventanaconstruction.com/careers"
+   ]
+  },
+  {
+   "name": "Actemium Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "actemium.ca",
+   "start": [
+    "https://www.actemium.ca/careers"
+   ]
+  },
+  {
+   "name": "Whirlpool Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "whirlpoolcorp.com",
+   "start": [
+    "https://www.whirlpoolcorp.com/careers"
+   ]
+  },
+  {
+   "name": "ScalePad",
+   "kind": "private",
+   "province": "BC",
+   "domain": "scalepad.com",
+   "start": [
+    "https://www.scalepad.com/careers"
+   ]
+  },
+  {
+   "name": "Match Retail",
+   "kind": "private",
+   "province": "ON",
+   "domain": "matchretail.com",
+   "start": [
+    "https://www.matchretail.com/careers"
+   ]
+  },
+  {
+   "name": "Picton Investments",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pictoninvestments.com",
+   "start": [
+    "https://www.pictoninvestments.com/careers"
+   ]
+  },
+  {
+   "name": "Boulevard Club",
+   "kind": "private",
+   "province": "ON",
+   "domain": "boulevardclub.com",
+   "start": [
+    "https://www.boulevardclub.com/careers"
+   ]
+  },
+  {
+   "name": "Optimus SBR",
+   "kind": "private",
+   "province": "ON",
+   "domain": "optimussbr.com",
+   "start": [
+    "https://www.optimussbr.com/careers"
+   ]
+  },
+  {
+   "name": "Vortex International",
+   "kind": "private",
+   "province": "QC",
+   "domain": "vortex-intl.com",
+   "start": [
+    "https://www.vortex-intl.com/careers"
+   ]
+  },
+  {
+   "name": "Bath Fitter",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bathfitter.com",
+   "start": [
+    "https://www.bathfitter.com/careers"
+   ]
+  },
+  {
+   "name": "Isaac Instruments",
+   "kind": "private",
+   "province": "QC",
+   "domain": "isaacinstruments.com",
+   "start": [
+    "https://www.isaacinstruments.com/careers"
+   ]
+  },
+  {
+   "name": "Cantiro",
+   "kind": "private",
+   "province": "AB",
+   "domain": "cantiro.ca",
+   "start": [
+    "https://www.cantiro.ca/careers"
+   ]
+  },
+  {
+   "name": "BTY Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "bty.com",
+   "start": [
+    "https://www.bty.com/careers"
+   ]
+  },
+  {
+   "name": "Util-Assist",
+   "kind": "private",
+   "province": "ON",
+   "domain": "util-assist.com",
+   "start": [
+    "https://www.util-assist.com/careers"
+   ]
+  }
+ ]
+}

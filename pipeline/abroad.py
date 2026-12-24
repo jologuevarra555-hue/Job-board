@@ -29,6 +29,8 @@ CODES3 = set("USA GBR DEU FRA ESP ITA PRT IRL NLD BEL LUX CHE AUT POL CZE SVK HU
              "SVN RUS ISR EGY MAR TUN DZA NGA KEN ZAF SAU ARE QAT KWT JOR LBN IND PAK BGD LKA CHN HKG TWN JPN KOR SGP MYS THA VNM IDN PHL AUS "
              "NZL BRA ARG CHL COL PER ECU URY VEN CRI PAN GTM DOM MEX PRI".split())
 US_FIRST = re.compile(r"US-[A-Z]{2}-\S")
+# the state first: "Massachusetts - Boston", "Texas - Austin" (Veeva); Canada has a Boston and an Austin too
+STATE_FIRST = re.compile(r"(?:%s)\s[-–—]\s+[A-Z]" % "|".join(s.replace("_", " ") for s in US_STATES))
 # well-known cities abroad that share their name with no town in Canada, for a place that says only the city ("Las Vegas", "Dahisar, Mumbai")
 CITIES_ABROAD = {key(c) for c in """New_York New_York_City Los_Angeles Las_Vegas Santa_Monica San_Francisco San_Diego San_Jose Palo_Alto Mountain_View Chicago
 Philadelphia Pittsburgh Seattle Minneapolis Detroit Salt_Lake_City Kansas_City Charlotte Mexico_City Guadalajara Monterrey São_Paulo Rio_de_Janeiro Buenos_Aires Bogotá
@@ -70,7 +72,7 @@ def _one(place: str) -> "bool | None":
         return True
     if (m := REMOTE.fullmatch(last)) and (m[1] or m[2]).strip(" -–") in {*COUNTRIES, "United States"}:       # "Remote US", "US Remote"
         return True
-    if key(last) in FOREIGN or key(last) in CITIES_ABROAD or US_FIRST.match(place.strip()):
+    if key(last) in FOREIGN or key(last) in CITIES_ABROAD or US_FIRST.match(place.strip()) or STATE_FIRST.match(place.strip()):
         return True
     if len(parts) > 1 and (key(parts[0]) in FIRST or parts[0] in CODES3 or last in CODES3):
         return True

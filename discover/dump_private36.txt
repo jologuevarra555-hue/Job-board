@@ -1,0 +1,36 @@
+# Private chat, 2026-12-24: two job pages each of employers with own job pages, to find the text, the title and the town.
+https://edynamics.com/careers/ => /careers/[a-z0-9-]+/$
+https://www.servicesroy.com/fr/carrieres => /fr/carrieres/[a-z0-9]{16,}
+https://boire.ca/offres-emplois/ => /emplois/
+https://bockstael.com/careers/ => /bockstael_careers/
+https://globocam.ca/fr/carriere/ => /fr/emplois/
+https://cherubinigroup.com/careers/careers-with-the-cherubini-group => /careers/(?!careers-with)[a-z0-9-]+$
+https://www.fwsgroup.com/careers => /careers/[a-z0-9-]+$
+https://parkderochie.com/careers/ => /career/
+https://www.summerfresh.com/careers/ => /career/
+https://www.westernsales.ca/careers => /careers/[a-z0-9-]+$
+https://www.integratedsustainability.com/about-us/careers/ => /careers/senior
+https://www.onespan.com/about/careers => /about/careers/job/
+https://oppy.com/careers/ => /position/
+https://www.groupebeaucage.com/emplois/ => /emplois/\d{8}
+https://www.polykar.com/en/careers => /careers/[a-z]
+https://www.mplundy.com/about/careers/ => /careers/[a-z]+-
+https://alliance-energy.com/careers/ => /career_posting/
+https://www.solutions2go.ca/careers => /careers/canada/
+https://igiwax.com/about/careers/ => /careers/[a-z]+-
+https://bourassa.ca/en/careers/ => /en/available-positions/
+https://www.profab.ca/carriere/ => /carriere/emplois/
+https://www.oakenequipment.ca/company/careers/ => /company/careers/[a-z]
+https://johnstongroup.ca/careers/ => /careers/[a-z]+-
+https://centurypeople.ca/ => /job-postings/job/
+https://www.cfcrozier.ca/career-opportunities/ => /career/
+https://www.centrawindows.com/careers/current-openings => /current-openings/
+https://www.siriusxm.ca/careers/current-openings/ => /career/
+https://www.lea.ca/Careers/Find-a-Job => /Careers/Jobs/
+https://nous.amisco.com/ => /offre_emploi/
+https://www.avantis.coop/carrieres/mon-champ-dappartenance/ => fiche-emploi
+https://www.modernbeauty.com/about-us/career.html => view=item
+https://successfactors.kgsgroup.com/search/?q=&locationsearch=
+https://iti.primlogix.com/jobs?divcod=2
+https://careers.smartrecruiters.com/CEDA1
+https://www.extendicare.com/locations

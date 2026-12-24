@@ -13,6 +13,7 @@ with no page of its own per job. One reader for all of them; what differs is sai
  * "skip_text": a pattern for blocks whose text says the job is gone ("(POSITION FILLED)").
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
  * "title_prefix": a pattern for what stands before the title in every posting ("FMTDAD – ").
+ * "place_pattern": a pattern for the words of the text that name the town (Troy Life & Fire Safety; as in own_pages.py).
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
 A block that holds only a link to its posting ("View Posting") is a job too: that PDF or Word file is read (pdf_list.py).
 A job's address is the page's address and its title ("https://example.org/careers/#cook"), so a job keeps its record from
@@ -124,10 +125,11 @@ def parse_page(html: str, url: str, source) -> list:
         used[slug] = used.get(slug, 0) + 1
         key = slug if used[slug] == 1 else f"{slug}-{used[slug]}"
         found, _ = extract_fields(text)
+        named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
         rows.append({
             "url": f"{url}#{key}", "posting_url": url, "job_id": found.get("source_job_id") or key, "title": title, "text": text,
             "application_url": next((u for u, words in links if u.startswith("https://") and APPLY.search(words)), None),
-            "location": _place(text) or _place("", re.split(r" [-–—] ", title)[-1]), "department": _said(text, "Department"),
+            "location": _place(text, named[0].strip() if named else None) or _place("", re.split(r" [-–—] ", title)[-1]), "department": _said(text, "Department"),
             "employment_status": found.get("employment_status") or _said(text, "Type", "Job Type", "Employment Type", "Position Type"),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_text": found.get("closing_date_text")})

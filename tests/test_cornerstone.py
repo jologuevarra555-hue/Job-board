@@ -65,6 +65,11 @@ class Cornerstone(unittest.TestCase):
         self.assertEqual(v.asked[0][2]["next_button"], cs.NEXT_BUTTON)
         self.assertEqual(len(waits), 3)                                   # a pause before every job page
 
+    def test_a_job_in_several_towns_names_each(self):                        # BBA
+        page = job("7", "Engineer").replace("Saskatoon, SK, Canada", "2 Locations Available") + "".join(
+            f'<span data-tag="LocationDisplayTitle">{t}</span>' for t in ("Quebec City, QC, Canada", "Montreal, QC, Canada"))
+        self.assertEqual(cs.parse_job(page, "7")["location"], "Quebec City, QC, Canada; Montreal, QC, Canada")
+
     def test_robots_refusal_opens_nothing(self):
         v = FakeVisit()
 

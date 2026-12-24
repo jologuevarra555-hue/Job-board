@@ -7,7 +7,8 @@ browser (pipeline/browser.py) for one visit:
    the list. Each job is a link .../careersite/<n>/home/requisition/<id>?c=<company>;
  * each job: that link, opened in the same visit: data-tag="ReqTitle", "displayLocationMessage" ("Saskatoon, SK,
    Canada"), "ReqId", "postingDates" ("Posted on: 12/21/2026") and the posting text in .p-view-jobdetailsad
-   .p-htmlviewer.
+   .p-htmlviewer. A job in several towns says "3 Locations Available" there and names each one further down, in
+   data-tag="LocationDisplayTitle" (BBA).
 Nothing is typed, submitted or signed in to (some union postings are visible only after signing in: those are not on
 the public list and are not read). robots.txt is honoured, including its Crawl-delay (10 seconds at usask.csod.com).
 No HTTP happens in the parse functions."""
@@ -62,7 +63,11 @@ def parse_job(html: str, job_id: str) -> dict:
         raise ParseError(f"the page is for job {req}, not {job_id}")
     text = html_to_text(str(body))
     posted = re.search(r"(\d{1,2}/\d{1,2}/\d{4})", tag("postingDates") or "")
-    out = {"title": title, "text": text or None, "location": tag("displayLocationMessage"),
+    place = tag("displayLocationMessage")
+    if re.fullmatch(r"\d+ (?:Locations? Available|Emplacements? disponibles?)", place or "", re.I):
+        towns = [_clean(e.get_text(" ")) for e in soup.select('[data-tag="LocationDisplayTitle"]')]
+        place = "; ".join(dict.fromkeys(filter(None, towns))) or None
+    out = {"title": title, "text": text or None, "location": place,
            "posted_date": us_date(posted.group(1)) if posted else None}
     m = CLOSING.search(text)
     if m:

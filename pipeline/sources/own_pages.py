@@ -179,6 +179,8 @@ def parse_listing(html: str, base_url: str, source) -> list:
         url = canonical(absolute(base, a["href"].strip()).partition("#")[0])
         pdf = _is_pdf(url)
         url = url.partition("?")[0] if pdf or source.get("drop_query") else url    # "?sfvrsn=3a1e" only names the file's version
+        if url.startswith("http://") and base_url.startswith("https://") and same_site(url, base_url):
+            url = "https" + url[4:]                                  # its own old-style links (Johnston Group)
         where = urlsplit(url)
         if not url.startswith("https://") or not same_site(url, base_url):
             continue
