@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from pipeline import browser
-from pipeline.sources import one_page, own_pages, schema_jobs, sobeys_jobs
+from pipeline.sources import one_page, own_pages, pdf_list, schema_jobs, sobeys_jobs
 from scripts import find_sites
 
 
@@ -215,6 +215,15 @@ class NewerJobviteList(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             r = jobvite.fetch_source(src, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
         self.assertEqual([p["title"] for p in r.postings], ["Clerk 1", "Clerk 2"])
+
+
+class CardsWithDocuments(unittest.TestCase):
+    def test_an_old_http_link_to_its_own_site_is_read_as_https(self):
+        """TravelBrands: each card has a heading, and a "Read More" button with an http:// address of its own site."""
+        html = ('<div class="card"><h5>Fraud Prevention Analyst</h5><a href="http://www.example.ca/a.pdf">Read More</a></div>'
+                '<div class="card"><h5>Elsewhere</h5><a href="http://other.example.com/b.pdf">Read More</a></div>')
+        rows = pdf_list.parse_listing(html, "https://www.example.ca/careers/", {"job_selector": ".card"})
+        self.assertEqual([(r["title"], r["url"]) for r in rows], [("Fraud Prevention Analyst", "https://www.example.ca/a.pdf")])
 
 
 class SitemapPerLanguage(unittest.TestCase):

@@ -161,6 +161,8 @@ def parse_listing(html: str, url: str, source) -> list:
             title = next((t for t in map(_text, card.select(heads)) if t and not VAGUE.fullmatch(t)), "")
             for el in [card] if card.name == "a" and card.get("href") else card.find_all("a", href=True):
                 link = absolute(base, el["href"].strip()).partition("#")[0]
+                if link.startswith("http://") and same_site(link, url):      # TravelBrands: old links to its own, now secure, site
+                    link = "https" + link[4:]
                 if link.startswith("https://") and is_document(link) and not skip.search(unquote(link)):
                     link = quote(link, safe="%/:?&=~+,;@!$'()*")
                     if link not in rows:                  # a second job that links to the first one's document by mistake

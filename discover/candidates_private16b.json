@@ -1,0 +1,815 @@
+{
+ "note": "The Private chat's sixteenth list, part b of a-b: well-known makers, carriers, chip makers, care homes, schools, child care and hotel names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Enerkem",
+   "kind": "private",
+   "province": "QC",
+   "domain": "enerkem.com",
+   "start": [
+    "https://www.enerkem.com/careers"
+   ]
+  },
+  {
+   "name": "Loomis Armored Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "loomis.us",
+   "start": [
+    "https://www.loomis.us/careers"
+   ]
+  },
+  {
+   "name": "Primary Response",
+   "kind": "private",
+   "province": "ON",
+   "domain": "primaryresponse.ca",
+   "start": [
+    "https://www.primaryresponse.ca/careers"
+   ]
+  },
+  {
+   "name": "Dana Hospitality",
+   "kind": "private",
+   "province": "ON",
+   "domain": "danahospitality.ca",
+   "start": [
+    "https://www.danahospitality.ca/careers"
+   ]
+  },
+  {
+   "name": "Nightingale Chairs",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nightingalechairs.com",
+   "start": [
+    "https://www.nightingalechairs.com/careers"
+   ]
+  },
+  {
+   "name": "Allseating",
+   "kind": "private",
+   "province": "ON",
+   "domain": "allseating.com",
+   "start": [
+    "https://www.allseating.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Lacasse",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupelacasse.com",
+   "start": [
+    "https://www.groupelacasse.com/careers"
+   ]
+  },
+  {
+   "name": "Humanscale Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "humanscale.com",
+   "start": [
+    "https://www.humanscale.com/careers"
+   ]
+  },
+  {
+   "name": "Mohawk Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mohawkind.com",
+   "start": [
+    "https://www.mohawkind.com/careers"
+   ]
+  },
+  {
+   "name": "Beaulieu Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "beaulieucanada.com",
+   "start": [
+    "https://www.beaulieucanada.com/careers"
+   ]
+  },
+  {
+   "name": "Mercier Wood Flooring",
+   "kind": "private",
+   "province": "QC",
+   "domain": "mercierwoodflooring.com",
+   "start": [
+    "https://www.mercierwoodflooring.com/careers"
+   ]
+  },
+  {
+   "name": "Preverco",
+   "kind": "private",
+   "province": "QC",
+   "domain": "preverco.com",
+   "start": [
+    "https://www.preverco.com/careers"
+   ]
+  },
+  {
+   "name": "Lauzon Flooring",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lauzonflooring.com",
+   "start": [
+    "https://www.lauzonflooring.com/careers"
+   ]
+  },
+  {
+   "name": "Boa-Franc (Mirage)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "miragefloors.com",
+   "start": [
+    "https://www.miragefloors.com/careers"
+   ]
+  },
+  {
+   "name": "Uniboard",
+   "kind": "private",
+   "province": "QC",
+   "domain": "uniboard.com",
+   "start": [
+    "https://www.uniboard.com/careers"
+   ]
+  },
+  {
+   "name": "Tafisa Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "tafisa.ca",
+   "start": [
+    "https://www.tafisa.ca/careers"
+   ]
+  },
+  {
+   "name": "Interex Forest Products",
+   "kind": "private",
+   "province": "QC",
+   "domain": "interexfp.com",
+   "start": [
+    "https://www.interexfp.com/careers"
+   ]
+  },
+  {
+   "name": "Georgia-Pacific Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gp.com",
+   "start": [
+    "https://www.gp.com/careers"
+   ]
+  },
+  {
+   "name": "Sonoco Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sonoco.com",
+   "start": [
+    "https://www.sonoco.com/careers"
+   ]
+  },
+  {
+   "name": "IPL Global",
+   "kind": "private",
+   "province": "QC",
+   "domain": "iplglobal.com",
+   "start": [
+    "https://www.iplglobal.com/careers"
+   ]
+  },
+  {
+   "name": "Silgan Plastics Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "silganholdings.com",
+   "start": [
+    "https://www.silganholdings.com/careers"
+   ]
+  },
+  {
+   "name": "Multi-Color Corporation Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mcclabel.com",
+   "start": [
+    "https://www.mcclabel.com/careers"
+   ]
+  },
+  {
+   "name": "Avery Dennison Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "averydennison.com",
+   "start": [
+    "https://www.averydennison.com/careers"
+   ]
+  },
+  {
+   "name": "RRD Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rrd.com",
+   "start": [
+    "https://www.rrd.com/careers"
+   ]
+  },
+  {
+   "name": "Sharp Electronics of Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sharp.ca",
+   "start": [
+    "https://www.sharp.ca/careers"
+   ]
+  },
+  {
+   "name": "Kyocera Document Solutions Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kyoceradocumentsolutions.ca",
+   "start": [
+    "https://www.kyoceradocumentsolutions.ca/careers"
+   ]
+  },
+  {
+   "name": "Arista Networks Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arista.com",
+   "start": [
+    "https://www.arista.com/careers"
+   ]
+  },
+  {
+   "name": "Analog Devices Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "analog.com",
+   "start": [
+    "https://www.analog.com/careers"
+   ]
+  },
+  {
+   "name": "Texas Instruments Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ti.com",
+   "start": [
+    "https://www.ti.com/careers"
+   ]
+  },
+  {
+   "name": "Infineon Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "infineon.com",
+   "start": [
+    "https://www.infineon.com/careers"
+   ]
+  },
+  {
+   "name": "NXP Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nxp.com",
+   "start": [
+    "https://www.nxp.com/careers"
+   ]
+  },
+  {
+   "name": "Renesas Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "renesas.com",
+   "start": [
+    "https://www.renesas.com/careers"
+   ]
+  },
+  {
+   "name": "STMicroelectronics Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "st.com",
+   "start": [
+    "https://www.st.com/careers"
+   ]
+  },
+  {
+   "name": "onsemi Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "onsemi.com",
+   "start": [
+    "https://www.onsemi.com/careers"
+   ]
+  },
+  {
+   "name": "Skyworks Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "skyworksinc.com",
+   "start": [
+    "https://www.skyworksinc.com/careers"
+   ]
+  },
+  {
+   "name": "Cerebras Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cerebras.ai",
+   "start": [
+    "https://www.cerebras.ai/careers"
+   ]
+  },
+  {
+   "name": "Groq Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "groq.com",
+   "start": [
+    "https://www.groq.com/careers"
+   ]
+  },
+  {
+   "name": "Money Mart",
+   "kind": "private",
+   "province": "ON",
+   "domain": "moneymart.ca",
+   "start": [
+    "https://www.moneymart.ca/careers"
+   ]
+  },
+  {
+   "name": "H&R Block Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hrblock.ca",
+   "start": [
+    "https://www.hrblock.ca/careers"
+   ]
+  },
+  {
+   "name": "Paychex Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "paychex.com",
+   "start": [
+    "https://www.paychex.com/careers"
+   ]
+  },
+  {
+   "name": "UKG Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ukg.com",
+   "start": [
+    "https://www.ukg.com/careers"
+   ]
+  },
+  {
+   "name": "Xenon Pharmaceuticals",
+   "kind": "private",
+   "province": "BC",
+   "domain": "xenon-pharma.com",
+   "start": [
+    "https://www.xenon-pharma.com/careers"
+   ]
+  },
+  {
+   "name": "Kohl & Frisch",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kohlandfrisch.com",
+   "start": [
+    "https://www.kohlandfrisch.com/careers"
+   ]
+  },
+  {
+   "name": "Straumann Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "straumann.com",
+   "start": [
+    "https://www.straumann.com/careers"
+   ]
+  },
+  {
+   "name": "Align Technology Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "aligntech.com",
+   "start": [
+    "https://www.aligntech.com/careers"
+   ]
+  },
+  {
+   "name": "Dräger Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "draeger.com",
+   "start": [
+    "https://www.draeger.com/careers"
+   ]
+  },
+  {
+   "name": "Getinge Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "getinge.com",
+   "start": [
+    "https://www.getinge.com/careers"
+   ]
+  },
+  {
+   "name": "CML HealthCare",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cmlhealthcare.com",
+   "start": [
+    "https://www.cmlhealthcare.com/careers"
+   ]
+  },
+  {
+   "name": "Jack Nathan Health",
+   "kind": "private",
+   "province": "ON",
+   "domain": "jacknathanhealth.com",
+   "start": [
+    "https://www.jacknathanhealth.com/careers"
+   ]
+  },
+  {
+   "name": "Proxim",
+   "kind": "private",
+   "province": "QC",
+   "domain": "groupeproxim.ca",
+   "start": [
+    "https://www.groupeproxim.ca/careers"
+   ]
+  },
+  {
+   "name": "Comfort Keepers Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "comfortkeepers.ca",
+   "start": [
+    "https://www.comfortkeepers.ca/careers"
+   ]
+  },
+  {
+   "name": "Senior Helpers Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "seniorhelpers.ca",
+   "start": [
+    "https://www.seniorhelpers.ca/careers"
+   ]
+  },
+  {
+   "name": "Riverstone Retirement",
+   "kind": "private",
+   "province": "ON",
+   "domain": "riverstoneretirement.ca",
+   "start": [
+    "https://www.riverstoneretirement.ca/careers"
+   ]
+  },
+  {
+   "name": "Bria Communities",
+   "kind": "private",
+   "province": "ON",
+   "domain": "briacommunities.ca",
+   "start": [
+    "https://www.briacommunities.ca/careers"
+   ]
+  },
+  {
+   "name": "Diversicare Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "diversicare.ca",
+   "start": [
+    "https://www.diversicare.ca/careers"
+   ]
+  },
+  {
+   "name": "arch Corporation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "archcorporation.com",
+   "start": [
+    "https://www.archcorporation.com/careers"
+   ]
+  },
+  {
+   "name": "Sharon Village Care Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "svch.ca",
+   "start": [
+    "https://www.svch.ca/careers"
+   ]
+  },
+  {
+   "name": "Unger Nursing Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "unger.ca",
+   "start": [
+    "https://www.unger.ca/careers"
+   ]
+  },
+  {
+   "name": "Golden Life Management",
+   "kind": "private",
+   "province": "BC",
+   "domain": "goldenlife.ca",
+   "start": [
+    "https://www.goldenlife.ca/careers"
+   ]
+  },
+  {
+   "name": "Points West Living",
+   "kind": "private",
+   "province": "AB",
+   "domain": "pointswestliving.com",
+   "start": [
+    "https://www.pointswestliving.com/careers"
+   ]
+  },
+  {
+   "name": "Willowbrae Academy",
+   "kind": "private",
+   "province": "ON",
+   "domain": "willowbraechildcare.com",
+   "start": [
+    "https://www.willowbraechildcare.com/careers"
+   ]
+  },
+  {
+   "name": "CEFA Early Learning",
+   "kind": "private",
+   "province": "BC",
+   "domain": "cefa.ca",
+   "start": [
+    "https://www.cefa.ca/careers"
+   ]
+  },
+  {
+   "name": "Lullaboo Nursery",
+   "kind": "private",
+   "province": "ON",
+   "domain": "lullaboo.ca",
+   "start": [
+    "https://www.lullaboo.ca/careers"
+   ]
+  },
+  {
+   "name": "Busy Bees Canada (BrightPath)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "busybees.ca",
+   "start": [
+    "https://www.busybees.ca/careers"
+   ]
+  },
+  {
+   "name": "PLASP Child Care Services",
+   "kind": "private",
+   "province": "ON",
+   "domain": "plasp.com",
+   "start": [
+    "https://www.plasp.com/careers"
+   ]
+  },
+  {
+   "name": "Oxford Learning",
+   "kind": "private",
+   "province": "ON",
+   "domain": "oxfordlearning.com",
+   "start": [
+    "https://www.oxfordlearning.com/careers"
+   ]
+  },
+  {
+   "name": "Rundle College",
+   "kind": "private",
+   "province": "AB",
+   "domain": "rundle.ab.ca",
+   "start": [
+    "https://www.rundle.ab.ca/careers"
+   ]
+  },
+  {
+   "name": "Selwyn House School",
+   "kind": "private",
+   "province": "QC",
+   "domain": "selwyn.ca",
+   "start": [
+    "https://www.selwyn.ca/careers"
+   ]
+  },
+  {
+   "name": "Bishop's College School",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bishopscollegeschool.com",
+   "start": [
+    "https://www.bishopscollegeschool.com/careers"
+   ]
+  },
+  {
+   "name": "King's-Edgehill School",
+   "kind": "private",
+   "province": "NS",
+   "domain": "kes.ns.ca",
+   "start": [
+    "https://www.kes.ns.ca/careers"
+   ]
+  },
+  {
+   "name": "University Canada West",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ucanwest.ca",
+   "start": [
+    "https://www.ucanwest.ca/careers"
+   ]
+  },
+  {
+   "name": "Outfront Media Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "outfront.ca",
+   "start": [
+    "https://www.outfront.ca/careers"
+   ]
+  },
+  {
+   "name": "Canadian Football League",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cfl.ca",
+   "start": [
+    "https://www.cfl.ca/careers"
+   ]
+  },
+  {
+   "name": "Ludia",
+   "kind": "private",
+   "province": "QC",
+   "domain": "ludia.com",
+   "start": [
+    "https://www.ludia.com/careers"
+   ]
+  },
+  {
+   "name": "Jam Filled Entertainment",
+   "kind": "private",
+   "province": "ON",
+   "domain": "jamfilled.com",
+   "start": [
+    "https://www.jamfilled.com/careers"
+   ]
+  },
+  {
+   "name": "theScore",
+   "kind": "private",
+   "province": "ON",
+   "domain": "thescore.com",
+   "start": [
+    "https://www.thescore.com/careers"
+   ]
+  },
+  {
+   "name": "DraftKings Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "draftkings.com",
+   "start": [
+    "https://www.draftkings.com/careers"
+   ]
+  },
+  {
+   "name": "FanDuel Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fanduel.com",
+   "start": [
+    "https://www.fanduel.com/careers"
+   ]
+  },
+  {
+   "name": "PokerStars Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pokerstars.com",
+   "start": [
+    "https://www.pokerstars.com/careers"
+   ]
+  },
+  {
+   "name": "Groupe Riotel",
+   "kind": "private",
+   "province": "QC",
+   "domain": "riotel.com",
+   "start": [
+    "https://www.riotel.com/careers"
+   ]
+  },
+  {
+   "name": "Pacrim Hospitality",
+   "kind": "private",
+   "province": "NS",
+   "domain": "pacrimhospitality.com",
+   "start": [
+    "https://www.pacrimhospitality.com/careers"
+   ]
+  },
+  {
+   "name": "Butchart Gardens",
+   "kind": "private",
+   "province": "BC",
+   "domain": "butchartgardens.com",
+   "start": [
+    "https://www.butchartgardens.com/careers"
+   ]
+  },
+  {
+   "name": "ClubLink",
+   "kind": "private",
+   "province": "ON",
+   "domain": "clublink.ca",
+   "start": [
+    "https://www.clublink.ca/careers"
+   ]
+  },
+  {
+   "name": "GolfNorth",
+   "kind": "private",
+   "province": "ON",
+   "domain": "golfnorth.ca",
+   "start": [
+    "https://www.golfnorth.ca/careers"
+   ]
+  },
+  {
+   "name": "FP Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fpcanada.ca",
+   "start": [
+    "https://www.fpcanada.ca/careers"
+   ]
+  },
+  {
+   "name": "Plenary Americas",
+   "kind": "private",
+   "province": "BC",
+   "domain": "plenary.com",
+   "start": [
+    "https://www.plenary.com/careers"
+   ]
+  },
+  {
+   "name": "Ace Beverage Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "acebeveragegroup.com",
+   "start": [
+    "https://www.acebeveragegroup.com/careers"
+   ]
+  },
+  {
+   "name": "BCM Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bcminsurance.ca",
+   "start": [
+    "https://www.bcminsurance.ca/careers"
+   ]
+  },
+  {
+   "name": "PSI CRO Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "psi-cro.com",
+   "start": [
+    "https://www.psi-cro.com/careers"
+   ]
+  },
+  {
+   "name": "Pedalheads",
+   "kind": "private",
+   "province": "BC",
+   "domain": "pedalheads.com",
+   "start": [
+    "https://www.pedalheads.com/careers"
+   ]
+  }
+ ]
+}

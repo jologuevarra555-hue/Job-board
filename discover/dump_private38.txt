@@ -1,0 +1,9 @@
+# Private chat, 2026-12-24: job pages and lists found through dump_private37.
+https://www.5nplus.com/en/career/list-of-positions/
+https://www.5nplus.com/fr/carriere/liste-de-postes/ => /fr/carriere/liste-de-postes/[^"'#]+
+https://keystoneenvironmental.ca/careers/career-postings/ => keystoneenvironmental\.ca/[a-z-]*(?:career|posting|job)[a-z-]*/[a-z0-9-]+/
+https://www.parexresources.com/careers/current-opportunities/
+BROWSER https://careers.bathfitter.com/en/
+BROWSER https://gwal.humi.ca/job-board
+https://jobs.ca-cib.com/homepage.aspx?LCID=2057
+https://jobs.servier.com/H?locale=en_US
