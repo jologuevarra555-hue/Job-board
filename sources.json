@@ -39895,6 +39895,46 @@
         "css-ezjf9k52wb5ac52e-prd.tam.ca1.inforcloudsuite.com"
       ],
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
+    },
+    {
+      "id": "knowledgenetwork",
+      "company": "Knowledge Network",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=efa50544-d2a2-404d-910f-cd3016dad02e&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "efa50544-d2a2-404d-910f-cd3016dad02e",
+      "ccId": "19000101_000001",
+      "official_domain": "knowledge.ca",
+      "found_on": "https://about.knowledge.ca/join-our-team/",
+      "enabled": false,
+      "default_location": "Burnaby, BC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "ontarioartscouncil",
+      "company": "Ontario Arts Council",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=9994fff3-e59f-47bb-bd5d-19c3e8890516&ccId=19000101_000003&type=MP&lang=en_CA",
+      "cid": "9994fff3-e59f-47bb-bd5d-19c3e8890516",
+      "ccId": "19000101_000003",
+      "official_domain": "arts.on.ca",
+      "found_on": "https://www.arts.on.ca/about-us/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "grandtheatreqc",
+      "company": "Grand Théâtre de Québec",
+      "adapter": "pdf_list",
+      "url": "https://grandtheatre.qc.ca/carrieres/",
+      "official_domain": "grandtheatre.qc.ca",
+      "found_on": "https://grandtheatre.qc.ca/carrieres/",
+      "enabled": false,
+      "default_location": "Québec, QC",
+      "category": "public",
+      "refresh_hours": 168
     }
   ]
 }
