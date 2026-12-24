@@ -1,0 +1,845 @@
+{
+ "note": "For the Public chat, from chat 3, 2026-12-24: hospitals, health units, school boards and colleges with 20 or more full-time staff on the Canada Revenue Agency's public list of charities (open.canada.ca) whose reported web address is on no list here yet. Some are already on the board under another address (Osler, Niagara Health, HEC, the CISSS): check the name first. Not looked up. Run: only = list:public_cra",
+ "candidates": [
+  {
+   "name": "Centre Integre Universitaire de Sante et de Services Sociaux de la Capitale-Nationale",
+   "kind": "public",
+   "province": "QC",
+   "domain": "csssqn.qc.ca"
+  },
+  {
+   "name": "Centre Integre Universitaire de Sante et de Services Sociauxde l'Estrie - Centre Hospitatlier Universitaire de",
+   "kind": "public",
+   "province": "QC",
+   "domain": "santeestrie.qc.ca"
+  },
+  {
+   "name": "Centre integre de sante et de services sociaux de la Monteregie-Est",
+   "kind": "public",
+   "province": "QC",
+   "domain": "santemonteregie.qc.ca"
+  },
+  {
+   "name": "Centre Integre Universitaire de Sante et de Services Sociaux du Centre-Ouest-de-L'Île-de-Montreal",
+   "kind": "public",
+   "province": "QC",
+   "domain": "cssscavendish.qc.ca"
+  },
+  {
+   "name": "Centre Integre Universitaire de Sante et de Services Sociaux de la Mauricie-et-du-Centre-du-Quebec",
+   "kind": "public",
+   "province": "QC",
+   "domain": "ciusssmcq.ca"
+  },
+  {
+   "name": "Centre Integre Universitaire de Sante et de Services Sociaux du Saguenay-Lac-Saint-Jean",
+   "kind": "public",
+   "province": "QC",
+   "domain": "csss-chicoutimi.qc.ca"
+  },
+  {
+   "name": "Halifax Regional Centre for Education",
+   "kind": "public",
+   "province": "NS",
+   "domain": "hrsb.ca"
+  },
+  {
+   "name": "Centre Integre de Sante et de Services Sociaux de l'Abitibi-Temiscamingue",
+   "kind": "public",
+   "province": "QC",
+   "domain": "csssvo.qc.ca"
+  },
+  {
+   "name": "William Osler Health System",
+   "kind": "public",
+   "province": "ON",
+   "domain": "williamoslerhs.ca"
+  },
+  {
+   "name": "Niagara Health System",
+   "kind": "public",
+   "province": "ON",
+   "domain": "niagarahealth.on.ca"
+  },
+  {
+   "name": "Conseil de District Catholique du Centre-est de L'ontario",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ecolecatholique.ca"
+  },
+  {
+   "name": "Mackenzie Health",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mackenziehealth.ca"
+  },
+  {
+   "name": "Halton Healthcare Services Corporation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "haltonhealthcare.com"
+  },
+  {
+   "name": "Southlake Health",
+   "kind": "public",
+   "province": "ON",
+   "domain": "southlakeregional.org"
+  },
+  {
+   "name": "Conseil des Ecoles Publiques de L'est de L'ontario",
+   "kind": "public",
+   "province": "ON",
+   "domain": "cepeo.on.ca"
+  },
+  {
+   "name": "Cape Breton-Victoria Regional Centre for Education",
+   "kind": "public",
+   "province": "NS",
+   "domain": "cbv.ns.ca"
+  },
+  {
+   "name": "Toronto East Health Network",
+   "kind": "public",
+   "province": "ON",
+   "domain": "tegh.on.ca"
+  },
+  {
+   "name": "Royal Ottawa Health Care Group/services de Sante Royal Ottawa",
+   "kind": "public",
+   "province": "ON",
+   "domain": "theroyal.ca"
+  },
+  {
+   "name": "Oak Valley Health",
+   "kind": "public",
+   "province": "ON",
+   "domain": "msh.on.ca"
+  },
+  {
+   "name": "Bruyère Health / Sante Bruyère",
+   "kind": "public",
+   "province": "ON",
+   "domain": "bruyere.org"
+  },
+  {
+   "name": "La Corporation de L'ecole Polytechnique de Montreal",
+   "kind": "public",
+   "province": "QC",
+   "domain": "polymtl.ca"
+  },
+  {
+   "name": "Institut de Cardiologie de Montreal-montreal Heart Institute",
+   "kind": "public",
+   "province": "QC",
+   "domain": "icm-mhi.org"
+  },
+  {
+   "name": "Strait Regional Centre for Education",
+   "kind": "public",
+   "province": "NS",
+   "domain": "srsb.ca"
+  },
+  {
+   "name": "Black Gold Regional Division No 18",
+   "kind": "public",
+   "province": "AB",
+   "domain": "blackgold.ab.ca"
+  },
+  {
+   "name": "Corporation de L'ecole des Hautes Etudes Commerciales de Montreal",
+   "kind": "public",
+   "province": "QC",
+   "domain": "hec.ca"
+  },
+  {
+   "name": "Ecole de Technologie Superieure/institute of Higher Technology",
+   "kind": "public",
+   "province": "QC",
+   "domain": "etsmtl.ca"
+  },
+  {
+   "name": "Waypoint Centre for Mental Health Care",
+   "kind": "public",
+   "province": "ON",
+   "domain": "waypointcentre.ca"
+  },
+  {
+   "name": "Palliser Regional Division # 26",
+   "kind": "public",
+   "province": "AB",
+   "domain": "pallisersd.ab.ca"
+  },
+  {
+   "name": "Ontario Shores Centre for Mental Health Sciences",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ontarioshores.ca"
+  },
+  {
+   "name": "Fort Mcmurray Catholic Board of Education",
+   "kind": "public",
+   "province": "AB",
+   "domain": "fmcschool.ca"
+  },
+  {
+   "name": "West Park Healthcare Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "westpark.org"
+  },
+  {
+   "name": "Huron Perth Healthcare Alliance",
+   "kind": "public",
+   "province": "ON",
+   "domain": "hpha.ca"
+  },
+  {
+   "name": "Chatham-Kent Health Alliance",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ckha.on.ca"
+  },
+  {
+   "name": "The Medicine Hat Public Board of Education",
+   "kind": "public",
+   "province": "AB",
+   "domain": "sd76.ab.ca"
+  },
+  {
+   "name": "Muskoka Algonquin Healthcare",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mahc.ca"
+  },
+  {
+   "name": "Bethany Nursing Home of Camrose Alberta",
+   "kind": "public",
+   "province": "AB",
+   "domain": "thebethanygroup.ca"
+  },
+  {
+   "name": "The Perley and Rideau Veterans' Health Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "perleyrideau.ca"
+  },
+  {
+   "name": "Institut national de psychiatrie legale Philippe-Pinel",
+   "kind": "public",
+   "province": "QC",
+   "domain": "pinel.qc.ca"
+  },
+  {
+   "name": "The Regional Authority of the Greater North Central Francophone Education Region #2",
+   "kind": "public",
+   "province": "AB",
+   "domain": "centrenord.ab.ca"
+  },
+  {
+   "name": "Headwaters Health Care Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "headwatershealth.ca"
+  },
+  {
+   "name": "West Parry Sound Health Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "wpshc.com"
+  },
+  {
+   "name": "The Southern Francophone Education Region",
+   "kind": "public",
+   "province": "AB",
+   "domain": "francosud.ca"
+  },
+  {
+   "name": "Yellowknife Education District # 1",
+   "kind": "public",
+   "province": "NT",
+   "domain": "yk1.nt.ca"
+  },
+  {
+   "name": "Northwoodcare Halifax Incorporated",
+   "kind": "public",
+   "province": "NS",
+   "domain": "nwood.ns.ca"
+  },
+  {
+   "name": "Justice Institute of British Columbia",
+   "kind": "public",
+   "province": "BC",
+   "domain": "jibc.ca"
+  },
+  {
+   "name": "Elk Island Catholic Separate Regional Division No. 41",
+   "kind": "public",
+   "province": "AB",
+   "domain": "eics.ab.ca"
+  },
+  {
+   "name": "International Development Research Centre-centre de Recherches pour le Developpement International",
+   "kind": "public",
+   "province": "ON",
+   "domain": "idrc.ca"
+  },
+  {
+   "name": "Division Scolaire Francophone #310",
+   "kind": "public",
+   "province": "SK",
+   "domain": "ecolefrancophone.com"
+  },
+  {
+   "name": "Aspen View Regional Division #19",
+   "kind": "public",
+   "province": "AB",
+   "domain": "aspenview.org"
+  },
+  {
+   "name": "National Arts Centre Corporation/societe du Centre National des Arts",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nac.cna.ca"
+  },
+  {
+   "name": "Runnymede Healthcare Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "runnymedehc.ca"
+  },
+  {
+   "name": "Centre Communautaire Juridique de Montreal",
+   "kind": "public",
+   "province": "QC",
+   "domain": "ccjm.qc.ca"
+  },
+  {
+   "name": "Erie Shores Healthcare",
+   "kind": "public",
+   "province": "ON",
+   "domain": "erieshoreshealthcare.ca"
+  },
+  {
+   "name": "Collège d'enseignement general et professionnel de St-Felicien",
+   "kind": "public",
+   "province": "QC",
+   "domain": "cegepstfe.ca"
+  },
+  {
+   "name": "Beaufort-Delta Divisional Education Council",
+   "kind": "public",
+   "province": "NT",
+   "domain": "bdec.learnnet.nt.ca"
+  },
+  {
+   "name": "Holy Family Catholic Regional Division No. 37",
+   "kind": "public",
+   "province": "AB",
+   "domain": "hfcrd.ab.ca"
+  },
+  {
+   "name": "Haliburton Kawartha Northumberland Peterborough Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "peterboroughpublichealth.ca"
+  },
+  {
+   "name": "Riverview Health Centre Inc.",
+   "kind": "public",
+   "province": "MB",
+   "domain": "rhc.mb.ca"
+  },
+  {
+   "name": "The Ffca Charter School Society",
+   "kind": "public",
+   "province": "AB",
+   "domain": "ffca-calgary.com"
+  },
+  {
+   "name": "Middlesex-london Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "healthunit.com"
+  },
+  {
+   "name": "Canadian Rockies Regional Division No. 12",
+   "kind": "public",
+   "province": "AB",
+   "domain": "crps.ca"
+  },
+  {
+   "name": "Board of Health for the Grand Erie Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "bchu.org"
+  },
+  {
+   "name": "New Leaf: Living and Learning Together Inc.",
+   "kind": "public",
+   "province": "ON",
+   "domain": "newleaf.ca"
+  },
+  {
+   "name": "Haliburton Highlands Health Services Corporation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "hhhs.ca"
+  },
+  {
+   "name": "Yellowknife Public Denominational District Education Authority",
+   "kind": "public",
+   "province": "NT",
+   "domain": "ycs.nt.ca"
+  },
+  {
+   "name": "Musee de la Civilisation",
+   "kind": "public",
+   "province": "QC",
+   "domain": "mcq.org"
+  },
+  {
+   "name": "The Halton Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "conservationhalton.on.ca"
+  },
+  {
+   "name": "North Bay Parry Sound District Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "myhealthunit.ca"
+  },
+  {
+   "name": "Northern Nishnawbe Education Council",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nnec.on.ca"
+  },
+  {
+   "name": "Ocean View Manor Society",
+   "kind": "public",
+   "province": "NS",
+   "domain": "oceanv.ca"
+  },
+  {
+   "name": "Standards Council of Canada",
+   "kind": "public",
+   "province": "ON",
+   "domain": "scc.ca"
+  },
+  {
+   "name": "Board of Health for the Algoma Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "algomapublichealth.com"
+  },
+  {
+   "name": "Advent Health Care Corporation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "adventhealth.org"
+  },
+  {
+   "name": "Office des telecommunications educatives de langue française de l'Ontario / Ontario French-Language Educationa",
+   "kind": "public",
+   "province": "ON",
+   "domain": "tfo.org"
+  },
+  {
+   "name": "Collège Andre-grasset (1973) Inc.",
+   "kind": "public",
+   "province": "QC",
+   "domain": "grasset.qc.ca"
+  },
+  {
+   "name": "The Eastern Ontario Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "eohu.ca"
+  },
+  {
+   "name": "Northwestern Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nwhu.on.ca"
+  },
+  {
+   "name": "Mccormick Care Group",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mccormickcaregroup.ca"
+  },
+  {
+   "name": "Sahtu Divisional Education Council",
+   "kind": "public",
+   "province": "NT",
+   "domain": "sahtudec.ca"
+  },
+  {
+   "name": "The Marie Esther Society",
+   "kind": "public",
+   "province": "BC",
+   "domain": "mountstmary.ca"
+  },
+  {
+   "name": "Board of Health for the Huron Perth Health Unit",
+   "kind": "public",
+   "province": "ON",
+   "domain": "pdhu.on.ca"
+  },
+  {
+   "name": "Broadway Pentecostal Care Association",
+   "kind": "public",
+   "province": "BC",
+   "domain": "broadwaylodge.ca"
+  },
+  {
+   "name": "North of Superior Healthcare Group",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nosh.ca"
+  },
+  {
+   "name": "Hamilton Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "conservationhamilton.ca"
+  },
+  {
+   "name": "Dehcho Divisional Board of Education",
+   "kind": "public",
+   "province": "NT",
+   "domain": "dehcho.nt.ca"
+  },
+  {
+   "name": "East Central Francophone Education Region #3",
+   "kind": "public",
+   "province": "AB",
+   "domain": "centreest.ca"
+  },
+  {
+   "name": "Brantwood Residential Development Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "brantwood.ca"
+  },
+  {
+   "name": "Lake Simcoe Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "lsrca.on.ca"
+  },
+  {
+   "name": "Six Nations Polytechnic Inc.",
+   "kind": "public",
+   "province": "ON",
+   "domain": "snpolytechnic.com"
+  },
+  {
+   "name": "STEM Innovation Academy Society",
+   "kind": "public",
+   "province": "AB",
+   "domain": "steminnovationacademy.com"
+  },
+  {
+   "name": "Kiwanis Nursing Home Inc.",
+   "kind": "public",
+   "province": "NB",
+   "domain": "kiwanisnursinghome.com"
+  },
+  {
+   "name": "North Centennial Manor Inc",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ncmanor.com"
+  },
+  {
+   "name": "La Ribambelle Centre Prescolaire Francophone de London",
+   "kind": "public",
+   "province": "ON",
+   "domain": "laribambelle.ca"
+  },
+  {
+   "name": "Collège Preuniversitaire Nouvelles Frontières",
+   "kind": "public",
+   "province": "QC",
+   "domain": "nouvelles-frontieres.ca"
+  },
+  {
+   "name": "Kristus Darzs Latvian Home",
+   "kind": "public",
+   "province": "ON",
+   "domain": "kdlatvianhome.com"
+  },
+  {
+   "name": "Yaletown House Society",
+   "kind": "public",
+   "province": "BC",
+   "domain": "yaletown.org"
+  },
+  {
+   "name": "Sunnyside Adventist Care Centre",
+   "kind": "public",
+   "province": "SK",
+   "domain": "sunnysidecare.ca"
+  },
+  {
+   "name": "Gabriel Dumont Institute of Native Studies and Applied Research Inc.",
+   "kind": "public",
+   "province": "SK",
+   "domain": "gdins.org"
+  },
+  {
+   "name": "Mill Cove Nursing Home Inc.",
+   "kind": "public",
+   "province": "NB",
+   "domain": "millcovenh.com"
+  },
+  {
+   "name": "Lamont Health Care Centre",
+   "kind": "public",
+   "province": "AB",
+   "domain": "lamonthealthcarecentre.com"
+  },
+  {
+   "name": "Surex Community Services",
+   "kind": "public",
+   "province": "ON",
+   "domain": "surexcs.com"
+  },
+  {
+   "name": "Lady Dunn Health Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ldhc.com"
+  },
+  {
+   "name": "Rideau Valley Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "rvca.ca"
+  },
+  {
+   "name": "Commission Scolaire Francophone de Division",
+   "kind": "public",
+   "province": "NT",
+   "domain": "csftno.com"
+  },
+  {
+   "name": "The Regional Authority of the Northwest Francophone Education",
+   "kind": "public",
+   "province": "AB",
+   "domain": "csno.ab.ca"
+  },
+  {
+   "name": "Connect Charter School Society",
+   "kind": "public",
+   "province": "AB",
+   "domain": "connectcharter.ca"
+  },
+  {
+   "name": "Four Counties Health Services Corporation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mhalliance.on.ca"
+  },
+  {
+   "name": "Nottawasaga Valley Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nvca.on.ca"
+  },
+  {
+   "name": "South Nation River Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nation.on.ca"
+  },
+  {
+   "name": "Mennonite Brethren Collegiate Institute Inc.",
+   "kind": "public",
+   "province": "MB",
+   "domain": "mbci.mb.ca"
+  },
+  {
+   "name": "The Children's Foundation",
+   "kind": "public",
+   "province": "BC",
+   "domain": "chidrens-foundation.org"
+  },
+  {
+   "name": "Collège St-hilaire Inc.",
+   "kind": "public",
+   "province": "QC",
+   "domain": "csh.qc.ca"
+  },
+  {
+   "name": "Essex Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "erca.org"
+  },
+  {
+   "name": "Mental Health Program Services of Metropolitan Toronto",
+   "kind": "public",
+   "province": "ON",
+   "domain": "habitatservices.org"
+  },
+  {
+   "name": "Grand Falls Manor Inc.",
+   "kind": "public",
+   "province": "NB",
+   "domain": "fallsvilladeschutes.com"
+  },
+  {
+   "name": "Centre de Sante Saint-boniface Inc/saint-boniface Health Centre Inc",
+   "kind": "public",
+   "province": "MB",
+   "domain": "centredesante.mb.ca"
+  },
+  {
+   "name": "Sherwood Park Care Centre Ltd.",
+   "kind": "public",
+   "province": "AB",
+   "domain": "sherwoodcare.com"
+  },
+  {
+   "name": "Nanaimo Christian School (1988) Society",
+   "kind": "public",
+   "province": "BC",
+   "domain": "ncsnanaimo.com"
+  },
+  {
+   "name": "Suzuki Charter School Society",
+   "kind": "public",
+   "province": "AB",
+   "domain": "suzukischool.ca"
+  },
+  {
+   "name": "Mississippi Valley Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mvc.on.ca"
+  },
+  {
+   "name": "Ressources Communautaires Omega / Omega Community Resources",
+   "kind": "public",
+   "province": "QC",
+   "domain": "omegacenter.org"
+  },
+  {
+   "name": "The Butterfly Learning Centre",
+   "kind": "public",
+   "province": "ON",
+   "domain": "butterflylearningcentre.com"
+  },
+  {
+   "name": "Kawartha Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "kawarthaconservation.com"
+  },
+  {
+   "name": "Saugeen Valley Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "svca.on.ca"
+  },
+  {
+   "name": "Ecole primaire Montessori",
+   "kind": "public",
+   "province": "QC",
+   "domain": "monecoleprivee.com"
+  },
+  {
+   "name": "Atlantic School of Theology",
+   "kind": "public",
+   "province": "NS",
+   "domain": "astheology.ns.ca"
+  },
+  {
+   "name": "St. Clair Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "scrca.on.ca"
+  },
+  {
+   "name": "Pictou Antigonish Regional Library",
+   "kind": "public",
+   "province": "NS",
+   "domain": "parl.ns.ca"
+  },
+  {
+   "name": "The Cataraqui Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "crca.ca"
+  },
+  {
+   "name": "Grey Sauble Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "greysauble.on.ca"
+  },
+  {
+   "name": "Our Lady Seat of Wisdom Academy for Studies in Christian Culture",
+   "kind": "public",
+   "province": "ON",
+   "domain": "seatofwisdom.org"
+  },
+  {
+   "name": "Children's Health Foundation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "childhealth.ca"
+  },
+  {
+   "name": "The Oxford School",
+   "kind": "public",
+   "province": "ON",
+   "domain": "theoxfordschool.ca"
+  },
+  {
+   "name": "New Horizons Charter School Society",
+   "kind": "public",
+   "province": "AB",
+   "domain": "newhorizons.ca"
+  },
+  {
+   "name": "William Osler Health System Foundation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "oslerfoundation.org"
+  },
+  {
+   "name": "Toronto East Health Network Foundation",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mghf.ca"
+  },
+  {
+   "name": "Rock Lake Health District",
+   "kind": "public",
+   "province": "MB",
+   "domain": "rlh.rha-central.mb.ca"
+  },
+  {
+   "name": "Lower Trent Region Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "ltc.on.ca"
+  },
+  {
+   "name": "Maitland Valley Conservation Authority",
+   "kind": "public",
+   "province": "ON",
+   "domain": "mvca.on.ca"
+  },
+  {
+   "name": "National Arts Centre Foundation/fondation Centre National des Arts",
+   "kind": "public",
+   "province": "ON",
+   "domain": "nac-cna.ca"
+  }
+ ]
+}
