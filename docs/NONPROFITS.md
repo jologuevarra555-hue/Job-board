@@ -81,11 +81,12 @@ working on that name).
 ## Third session, 2026-12-24
 - **Asked by the owner:** check those with nothing open again, and find more trustworthy non-profits and charities with a careers page.
 - **Second look (64 pages):** practically all still have nothing open. The lists to look at again are under "Second session" and at the end of this part.
-- **Where the new names come from:** the Canada Revenue Agency's open data on registered charities (T3010 returns of 2024 on open.canada.ca: identification, web addresses, compensation). Every charity with at least 10 full-time
+- **Where the new names come from:** the Canada Revenue Agency's open data on registered charities (T3010 returns of 2024 and 2025 on open.canada.ca: identification, web addresses, compensation). Every charity with at least 10 full-time
   staff and a website of its own: 10,138. Public bodies (schools, hospitals, universities) went to the Public chat as `discover/candidates_public_cra.json`; 3,501 non-profits were new to us. Being on this list also shows that a charity is
   real: only its own site and the hiring system linked there are read.
 - **Looked up:** the 1,610 with 25 staff or more, in `discover/candidates_nonprofits10_01.json` to `10_10.json`. About one in nine has a hiring system, half have only a careers page, and those pages are in
-  `discover/dump_urls_chat3ba.txt` to `3bq.txt`. **Still to look up: about 1,890 charities with 10 to 24 staff.**
+  `discover/dump_urls_chat3ba.txt` to `3bq.txt`. **Still to look up: the 1,890 with 10 to 24 staff, in
+  `candidates_nonprofits11_01.json` to `11_12.json`** (start them five or six at a time: GitHub runs 20 jobs at once, and the robot that merges needs one).
 - **On since this session:** 14 (morning) + 154 (evening), each after a trial with its texts read. More entries are prepared, switched off, until their trial is read.
 - **New reader `wp_job_feed`** (WordPress sites with "WP Job Manager": one feed with all jobs). A feed with more than one employer in it is refused: that is a job board (cmho.org).
 - **New settings:** `pdf_list`: `title_from` ("file" or "document"), `title_prefix`, `title_suffix`; `own_pages`: `empty_text`. An empty list of a hiring system is normal, so an organization with nothing open is switched on when its own site links
