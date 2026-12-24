@@ -31,6 +31,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
    A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
+ * "empty_text": a pattern for "no openings right now", for a list page with hardly any other words (Collage).
  * "encoding": how an older site writes its letters, when that is not UTF-8 ("cp1252": UNI, whose accents were lost otherwise).
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
 text, else the heading above the link, else the file's name; policies, forms and "job description" files are left out.
@@ -207,7 +208,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
             headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a, source.get("heading_selector")))
         if said and not (VAGUE_PDF if pdf else VAGUE).fullmatch(said) and len(said) > len(row["title"]):
             row["title"] = said
-    if not rows and len(_text(soup)) < 200:
+    if not rows and len(_text(soup)) < 200 and not (source.get("empty_text") and re.search(source["empty_text"], _text(soup), re.I)):
         raise ParseError(f'the careers page has no text ({says(soup)}): a robot check, or the site changed')
     for r in rows.values():                      # a link that says only "Learn more": the address names the job
         if r["url"] not in headings:

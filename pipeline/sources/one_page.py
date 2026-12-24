@@ -35,7 +35,7 @@ from ..htmltext import html_to_text
 from ..urls import same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .own_pages import _place, _said, _text
+from .own_pages import _place, _said, _text, says
 from .pdf_list import parse_document
 
 MIN_TEXT = 200          # shorter than this is a notice, not a posting
@@ -103,7 +103,9 @@ def blocks_of(soup, source) -> list:
 
 def parse_page(html: str, url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
-    rows, used = [], {}
+    for x in soup.find_all("svg"):                            # a drawn arrow has a name too: "Accordion toggle open button"
+        x.decompose()
+    rows, used, words = [], {}, len(_text(soup))
     blocks = blocks_of(soup, source)
     for title, block in blocks:
         if source.get("title_prefix"):
@@ -134,7 +136,8 @@ def parse_page(html: str, url: str, source) -> list:
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_text": found.get("closing_date_text")})
     if not rows and not (source.get("empty_text") and re.search(source["empty_text"], soup.get_text(" "), re.I)):
-        raise ParseError(f"no job was found on {url} ({len(blocks)} blocks): the site layout may have changed")
+        check = f", or it is a robot check: the page has no text ({says(soup)})" if words < 200 else ""
+        raise ParseError(f"no job was found on {url} ({len(blocks)} blocks): the site layout may have changed{check}")
     return rows
 
 
