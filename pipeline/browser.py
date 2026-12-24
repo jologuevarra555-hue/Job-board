@@ -211,6 +211,28 @@ class Visit:
         except self._error as e:
             raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
 
+    def answers(self, url, part, *, settle_ms=1500) -> list:
+        """[(address, text), ...] of the data the page at `url` asks its own site for while it opens, for the addresses that contain `part`:
+        a list or posting that the page's script fills in (Unity Health Toronto). Nothing more is asked for than the page itself does."""
+        got = []
+        try:
+            page, _ = self._open("about:blank", None)
+            try:
+                page.on("response", lambda r: got.append(r) if part in r.url and r.status < 400 else None)
+                resp = page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT_MS)
+                if resp is not None and resp.status >= 400:
+                    raise FetchError(f"{url}: HTTP {resp.status}", status=resp.status)
+                for _ in range(TIMEOUT_MS // 500):
+                    if got:
+                        break
+                    page.wait_for_timeout(500)
+                page.wait_for_timeout(settle_ms)
+                return [(r.url, r.text()) for r in got]
+            finally:
+                page.close()
+        except self._error as e:
+            raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
+
     def press_title(self, url, title, *, rows, scroll=False, settle_ms=2500) -> tuple:
         """Opens the list at `url`, presses one job's `title` (a CSS selector) and gives (address, [HTML of the page, HTML of each frame
         in it]) of what then shows, in the same window or a new one. `rows`: the items of the list, waited for first; `scroll`: load
