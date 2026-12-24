@@ -17,6 +17,8 @@ working on that name).
 - Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries stay off the board, as the owner decided for the private employers on 2026-12-23
   (`docs/PRIVATE.md`). It was also added to seven non-profits that were already on: `ymcaquebec`, `rickhansen`, `secondharvest`, `issbc`, `salvationarmy`, `archway`, `interiorcommunity`.
 
+- **Newest state: "Third session, 2026-12-24" just below this part.** Read it first: about 750 are on, and the list of names is far from used up.
+
 **First steps**
 1. A fresh checkout of `main`, then `CLAUDE.md`, `AGENTS.md`, `docs/HANDOFF.md` (above all "Where jobs may come from") and this page, then `bash scripts/session-start.sh`.
 2. Tell the other chats that you are the non-profit chat now. Private employers: `docs/PRIVATE.md`; public: `docs/PUBLIC.md`. Leave their employers to them.
@@ -45,7 +47,7 @@ working on that name).
 3. **Hiring systems without a reader:** HiBob (Neighbours Community Homes, 9 jobs, its page needs a browser), Paycor (United Way Greater Toronto), hrmdirect.com (Workplace Safety and Prevention Services), TalentNest
    (PACE), sigma-rh (Elementary Teachers' Federation of Ontario, Centraide Montréal). Each opens one or two employers, so a reader is not worth it yet. iCIMS (Alberta Motor Association, Pacific National Exhibition, Carefor): its
    host names do not resolve from GitHub's machines; the Public chat has it.
-4. **New names are nearly used up:** a second look at old ones gives more. The second session looked up 680 names again and added 103 organizations, nearly all of them that way.
+4. **New names:** see "Third session": the government's list of registered charities gives thousands more.
 5. **Passed on by chat 1:** Canadian Blood Services (`bloodservices`, on and complete; ours if something breaks). Good Samaritan Society: tried again on 2026-12-23, its
    certificate is still incomplete, so a safe connection is refused.
 
@@ -75,6 +77,30 @@ working on that name).
   schools and sport organizations count as non-profit; credit unions and co-ops as private.
 - **Old branches:** `chat/1222-051927-22131-2800`, `chat/1222-053249-22744-11582` and `chat/1222-123720-3386-24334` were chat 3's; everything in them is on `main`. The owner agreed on 2026-12-22 to delete these three,
   but a chat session is not allowed to; the owner can do it on GitHub's branches page. The other old `chat/...` branches are not chat 3's: leave them.
+
+## Third session, 2026-12-24
+- **Asked by the owner:** check those with nothing open again, and find more trustworthy non-profits and charities with a careers page.
+- **Second look (64 pages):** practically all still have nothing open. The lists to look at again are under "Second session" and at the end of this part.
+- **Where the new names come from:** the Canada Revenue Agency's open data on registered charities (T3010 returns of 2024 on open.canada.ca: identification, web addresses, compensation). Every charity with at least 10 full-time
+  staff and a website of its own: 10,138. Public bodies (schools, hospitals, universities) went to the Public chat as `discover/candidates_public_cra.json`; 3,501 non-profits were new to us. Being on this list also shows that a charity is
+  real: only its own site and the hiring system linked there are read.
+- **Looked up:** the 1,610 with 25 staff or more, in `discover/candidates_nonprofits10_01.json` to `10_10.json`. About one in nine has a hiring system, half have only a careers page, and those pages are in
+  `discover/dump_urls_chat3ba.txt` to `3bq.txt`. **Still to look up: about 1,890 charities with 10 to 24 staff.**
+- **On since this session:** 14 (morning) + 154 (evening), each after a trial with its texts read. More entries are prepared, switched off, until their trial is read.
+- **New reader `wp_job_feed`** (WordPress sites with "WP Job Manager": one feed with all jobs). A feed with more than one employer in it is refused: that is a job board (cmho.org).
+- **New settings:** `pdf_list`: `title_from` ("file" or "document"), `title_prefix`, `title_suffix`; `own_pages`: `empty_text`. An empty list of a hiring system is normal, so an organization with nothing open is switched on when its own site links
+  to that system: its next job then appears by itself.
+- **Never use, the address was taken over by strangers:** jobstart-cawl.org, catholiccharitiestor.org, cfshw.com, mabmackay.ca, accessind.com, dinsdalepch.ca, camhs.ca (now a casino page). lolcs.com shows the example jobs of its
+  website template ("Houston"): not real.
+- **Boards of other employers, so not used:** cmho.org, allianceon.org/jobs, acc-society.bc.ca, greatsn.com, cscnl.ca/sectorjobs, communitylivingcareers.ca.
+- **Only on Indeed, CharityVillage or SaskJobs:** tdcss.ca, mcha.ns.ca, parkviewhome.ca, prescottgroup.ca, fifehouse.org, youvillecentre.org, rivervalleyschool.ca, onecaresupport.ca, ioof.com, issiweb.ca, saraforwomen.ca, tricocentre.ca, hsomh.ca,
+  milestonescc.ca, resourcefulfutures.org, newhavencentre.com, reginaiwc.ca.
+- **Waiting for the owner's own reader** (robots.txt says no and GitHub's readers still stop there): the eight that always refuse (Canadian Red Cross, Scouts Canada, March of Dimes, Lookout, Covenant House Toronto, LOFT, Imagine Canada, DIVERSEcity),
+  Special Olympics Canada, `clwallaceburg`, `saskatooncrisis`, `careerfoundation`, and the UKG boards of Pathways to Independence, Humber Meadows, Mill Creek Care Centre, St. Joseph's Cornwall (sjccc.ca), IDS North and West Vancouver (idsbc.org), Hopewell, Helping Hands Orillia, New Vista,
+  Elmira District Community Living, L'Arche London (`larchelondon`), L'Arche Calgary, Karis and OFIFC.
+- **Left out of the postings:** `eafwr` "direct support" (described one person), `larchehomefires` "Core Member Specific Assistant" (same), volunteers, unpaid placements, board members and applicant pools.
+- **Nothing open, look again:** the groups of the second look; hopeandhealing.org, hivaidsconnection.ca, secc.on.ca, burnabyfamilylife.org, gersteincentre.org, belvedereheights.com. Pages without a reader: neofacs.org,
+  communitascare.com (Sincron), jubileeresidences.ca, tfs.ca (GetHired links on its page), occhildcare.ca (files on SharePoint), mcc.org (Salesforce), cmha-east.on.ca.
 
 ## Second session, 2026-12-23
 - **How:** 680 names of the older lists that had not led to a job site were looked up again with the better lookup (below), their pages were read (`discover/dump_urls_chat3aj.txt` to `3at.txt`), and every entry had

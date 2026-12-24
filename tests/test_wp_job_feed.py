@@ -64,15 +64,22 @@ class Titles(unittest.TestCase):
 
     def test_a_document_may_name_the_job_better_than_its_button(self):
         page = ("<h2>Available Opportunities</h2><a href='/a/2026-Overnight-Warming-Centre-Cleaner.pdf'>How to Apply</a>"
-                "<a href='/s/Development-Officer-Job-Description.pdf'>View Job Description</a>")
-        self.assertEqual(self.rows(page, title_from="file"), ["Overnight Warming Centre Cleaner", "Development Officer"])
-        self.assertEqual(self.rows(page, title_from="document"), [None, None])
+                "<a href='/s/Development-Officer-Job-Description.pdf'>View Job Description</a>"
+                "<a href='/s/Job-Posting-OG-Tutor.docx.pdf'>Open roles</a>")
+        self.assertEqual(self.rows(page, title_from="file"), ["Overnight Warming Centre Cleaner", "Development Officer", "OG Tutor"])
+        self.assertEqual(self.rows(page, title_from="document"), [None, None, None])
+
+    def test_words_an_employer_puts_around_every_title(self):
+        page = ("<a href='/a.pdf'>Competition 26-80 – Community Support Worker</a><a href='/b.pdf'>Competition 26-79 – Cook arrow_forward_ios</a>")
+        self.assertEqual(self.rows(page, title_prefix=r"Competition \d+-\d+\s*–\s*", title_suffix=r"\s*arrow_forward_ios"), ["Community Support Worker", "Cook"])
 
     def test_words_and_numbers_that_are_not_the_title(self):
         self.assertEqual(self.rows("<h3>Legacy Giving Advisor</h3><a href='/a.pdf'>Read the complete role description in this PDF!</a>"),
                          ["Legacy Giving Advisor"])
         self.assertEqual(self.rows("<h3>Nursing</h3><a href='/a.pdf'>26-19 Licensed Practical Nurse (Casual)</a>"), ["Licensed Practical Nurse (Casual)"])
         self.assertEqual(self.rows("<h3>Support</h3><a href='/a.pdf'>24-7 Support Worker</a>"), ["24-7 Support Worker"])
+        self.assertEqual(self.rows("<a href='/a.pdf'>2026-264R Residential Care Worker</a><a href='/b.pdf'>26-14 Cook</a>"),
+                         ["Residential Care Worker", "Cook"])
 
     def test_a_drawn_arrow_is_not_part_of_the_title(self):
         source = {"id": "x", "job_selector": "li", "title_selector": "h3"}
