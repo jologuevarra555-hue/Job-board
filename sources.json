@@ -37741,6 +37741,25 @@
       "home": "Valleyview AB",
       "automatic_deadline_days": "always",
       "automatic_deadline_note": "The date in the job data (always the end of a month) is the day the ad comes off the page. The posting read on 2026-12-23 says \"accepting applications until a suitable candidate is found\"."
+    },
+    {
+      "id": "unityhealth",
+      "company": "Unity Health Toronto",
+      "adapter": "infor_candidate",
+      "url": "https://css-ezjf9k52wb5ac52e-prd.tam.ca1.inforcloudsuite.com/hcm/CandidateSelfService/controller.servlet?context.dataarea=ezjf9k52wb5ac52e_prd_hcm&webappname=CandidateSelfService&context.session.key.HROrganization=1&context.session.key.JobBoard=EXTERNAL&context.session.key.noheader=true",
+      "skip_titles": "^indigenous candidates$",
+      "official_domain": "unityhealth.to",
+      "found_on": "https://unityhealth.to/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "max_pages_per_run": 60,
+      "also_official": [
+        "css-ezjf9k52wb5ac52e-prd.tam.ca1.inforcloudsuite.com"
+      ],
+      "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     }
   ]
 }
