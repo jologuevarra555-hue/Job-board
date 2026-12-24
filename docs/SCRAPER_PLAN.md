@@ -1,6 +1,8 @@
 # Plan: our own scraper, built on Scrapling (2026-12-24)
 
-Status: a plan. Nothing here is built yet. The owner's choices are at the end.
+Status (2026-12-24): **step 1 is built** and waits for its test on the owner's computer. It is in the fork
+`jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. In a cloud session the finished box read
+5 of 5 job sites. Steps 2 to 7 are not built; Job Finder does not use the scraper yet.
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
 moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
@@ -74,6 +76,7 @@ Found by reading Scrapling 0.5.4 and Playwright. These defaults matter much more
 |---|---|---|
 | Pages may lead the reader to addresses inside the home network (`SCRAPLING_INTERNAL_REQUESTS` is "1") | a bad page could reach the router or other devices | set to "0", plus the stricter checks of `pipeline/safefetch.py` |
 | Chrome's sandbox is off (Playwright's default) | a page that attacks the browser gets further into the computer | sandbox on, inside Docker |
+| Scrapling's hidden browser accepts broken security certificates | a fake or tampered site looks fine | refused |
 | Chrome's phishing check and Safe Browsing updates are turned off, to be faster and less noticeable | no warning about known bad sites | our own check against a list of known bad sites, before a page is opened |
 
 Also:
@@ -94,7 +97,7 @@ Each step can be used by itself. Collection on GitHub goes on unchanged until st
 | Step | What is built | Finished when |
 |---|---|---|
 | 1. Fork and box | the fork, Docker, and one command that reads one page on the owner's computer | it reads 5 real job sites on Windows |
-| 2. Safety | `safety.py` and the three settings above | tests prove that home-network addresses, bad certificates, downloads and known bad sites are refused |
+| 2. Safety | `safety.py`, the list of known bad sites, and a wall between pages in the browser and the home network (the other settings above are in step 1) | tests prove that home-network addresses, bad certificates, downloads and known bad sites are refused |
 | 3. Reader | the steps above, pace, memory, report; `fetch.py` uses it; robots.txt and "noindex" no longer stop a reader | all Job Finder tests pass, and 50 employers give at least as many jobs as today |
 | 4. Discovery | `discover.py` | it finds the job list of 20 known employers without help |
 | 5. Move the collection | the owner's computer collects on a schedule; GitHub's schedule is switched off | a week without gaps; then Firecrawl and its key are removed |
@@ -119,7 +122,7 @@ Measure first; if it is bad, the computer at home can keep those few sites.
   copying (CanLII against Caseway). Going around a refusal, and showing full texts publicly, makes a complaint more likely. This is not legal advice. What lowers the risk: public
   pages only, a slow pace, a link to the employer's own posting, and taking an employer off quickly when they ask.
 
-## The owner's choices
-1. **May the fork be public?** Recommended: yes. It is simplest, and nothing secret goes in it. A private one is possible, as a separate copy instead of a fork.
-2. **Is Docker Desktop on the Windows computer fine?** Recommended: yes. Without it the scraper runs directly on Windows, with less protection.
-3. **How long is the computer on each day?** This decides the schedule.
+## The owner's choices (answered 2026-12-24)
+1. The fork is **public**.
+2. **Docker Desktop** on the Windows computer: yes.
+3. The computer is on **16 to 20 hours a day**, until there is a server soon.
