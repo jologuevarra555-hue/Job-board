@@ -28,6 +28,7 @@ The owner sorts every employer into one of three categories. Use these names whe
   site build's log; put it right with `"category": "public"`, `"private"` or `"nonprofit"` in its entry in `sources.json`.
 - **Job Lens's employers** are ticks: a whole category (`sectors`, also counts employers added later), single employers besides it (`include`),
   and the ones unticked in a chosen category (`exclude`). Nothing ticked means everyone. The owner approved this design from a draft.
+  The list is alphabetical, and the sections run Employers, Location, Education, Job type, Pay (the owner, 2026-12-24).
 
 ## What chat 2 left, by category (2026-12-23, the owner closed chat 2)
 **Private chat**

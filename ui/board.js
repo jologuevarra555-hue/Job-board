@@ -456,7 +456,7 @@
 
   // Employers in Job Lens. A category that is chosen counts for all its employers, also those added later, except the ones
   // unticked; an employer can be ticked on its own as well. Nothing chosen means everyone. One employer can have several feeds
-  // (ids) and is shown once.
+  // (ids) and is shown once. They are listed by name.
   const picked = {sectors: new Set(), include: new Set(), exclude: new Set()};
   let employers = null, sectorTab = "private";
   function employerList() {
@@ -467,7 +467,7 @@
       if (e) { e.ids.push(s.id); e.count += s.count; }
       else byEmployer.set(s.name, {name: s.name, plain: plain(s.name), sector: s.category, ids: [s.id], count: s.count});
     }
-    return employers = [...byEmployer.values()].filter(e => e.count || e.ids.some(id => state.filters.include.includes(id))).sort((a, b) => b.count - a.count || byName.compare(a.name, b.name));
+    return employers = [...byEmployer.values()].filter(e => e.count || e.ids.some(id => state.filters.include.includes(id))).sort((a, b) => byName.compare(a.name, b.name));
   }
   const plain = text => text.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase();
   const inSector = id => employerList().filter(e => e.sector === id);
