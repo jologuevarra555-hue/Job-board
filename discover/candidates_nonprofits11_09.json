@@ -1,0 +1,947 @@
+{
+ "note": "Chat 3, list 11_09: registered charities with 10 to 24 full-time staff that were not looked at before, from the Canada Revenue Agency's public list of charities (open.canada.ca, Open Government Licence - Canada, returns of 2024 and 2025), 2026-12-24. The names and addresses are the charities' own; only the names found this way are used, no jobs. Run: only = list:nonprofits11_09",
+ "candidates": [
+  {
+   "name": "Cowichan Valley Intercultural And Immigrant Aid Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "cis-iwc.org"
+  },
+  {
+   "name": "COMMUNITY LEGAL EDUCATION ONTARIO/Education juridique communautaire Ontario",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cleo.on.ca"
+  },
+  {
+   "name": "Hope Action Values Ethics Culinary Training Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "have-cafe.ca"
+  },
+  {
+   "name": "Association Paritaire Pour La Sante Et La Securite Du Travail Du Secteur Fabrication D'Equipement De Transport Et De Machines",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "asfetm.com"
+  },
+  {
+   "name": "Sierra Club Of British Columbia Foundation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "sierraclub.bc.ca"
+  },
+  {
+   "name": "Au Jardin De La Famille De Fabreville Inc",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "jardindelafamille.org"
+  },
+  {
+   "name": "Canadian Council For International Co-Operation Conseil Canadien Pour La Cooperation Internationale",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ccic.ca"
+  },
+  {
+   "name": "Community Education Development Association Of Winnipeg Inc.",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "cedawpg.org"
+  },
+  {
+   "name": "English Language Institute in China Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "elic.org"
+  },
+  {
+   "name": "The Royal And Mcpherson Theatres Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "rmts.bc.ca"
+  },
+  {
+   "name": "Societe Alzheimer Du Centre Du Quebec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "alzheimer-centre-du-quebec.org"
+  },
+  {
+   "name": "Kingston Literacy & Skills",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "klandskills.ca"
+  },
+  {
+   "name": "North Point Douglas Women's Centre Inc.",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "npdwc.org"
+  },
+  {
+   "name": "The Inn Of The Good Shepherd (Sarnia) Inc",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "theinnsarnia.ca"
+  },
+  {
+   "name": "Kamloops Food Bank Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kamloopsfoodbank.org"
+  },
+  {
+   "name": "White Ribbon",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "whiteribbon.ca"
+  },
+  {
+   "name": "Vallee Des Roseaux 49",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lavalleedesroseaux.org"
+  },
+  {
+   "name": "H.I.M. Health Initiative for Men Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "checkhimout.ca"
+  },
+  {
+   "name": "Canadian Foundation For Children Youth And The Law Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "jfcy.org"
+  },
+  {
+   "name": "Canadian Association of Physicians for the Environment",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cape.ca"
+  },
+  {
+   "name": "The Ottawa Art Gallery / La Galerie D'Art D'Ottawa",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oaggao.ca"
+  },
+  {
+   "name": "Centre De Formation Option-Travail Ste-Foy",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "trouveunemploi.com"
+  },
+  {
+   "name": "Youth Diversion Program",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "youthdiversion.org"
+  },
+  {
+   "name": "United Way Waterloo Region Communities",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "uwaywrc.ca"
+  },
+  {
+   "name": "Cape Breton Centre For Craft And Design - Cape Breton School Of Crafts",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "capebretoncraft.com"
+  },
+  {
+   "name": "Big Brothers Big Sisters Of Saskatoon And Area Inc.",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "bbbssaskatoon.org"
+  },
+  {
+   "name": "London Regional Children's Museum",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "londonchildrensmuseum.ca"
+  },
+  {
+   "name": "Lincoln County Humane Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hsgn.ca"
+  },
+  {
+   "name": "La Maison Dalauze Centre D'Hebergement Pour Femmes Violentees Avec Ou Sans Enfants",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "maisondalauze.com"
+  },
+  {
+   "name": "Veterinarians Without Borders/Veterinaires Sans Frontieres",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "vetswithoutborders.ca"
+  },
+  {
+   "name": "Victim Services Of York Region Incorporated",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "victimservices-york.org"
+  },
+  {
+   "name": "Ewart Angus Homes Incorporated",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cedarhursthome.ca"
+  },
+  {
+   "name": "St. Peter's Seminary",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stpetersseminary.ca"
+  },
+  {
+   "name": "Ecole Marie Anne",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ecolemarieanne.org"
+  },
+  {
+   "name": "Ontario Aboriginal Hiv/Aids Strategy",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oahas.org"
+  },
+  {
+   "name": "Centre Quebecois De Developpement Durable",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "cqdd.qc.ca"
+  },
+  {
+   "name": "St Albert Day Care Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "sadcs.com"
+  },
+  {
+   "name": "Carrefour Familial Hochelaga",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "carrefourfamilial.com"
+  },
+  {
+   "name": "Regroupement Des Maisons Pour Femmes Victimes De Violence Conjugale",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "maisons-femmes.qc.ca"
+  },
+  {
+   "name": "Aids Committee Of Newfoundland And Labrador Inc.",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "acnl.net"
+  },
+  {
+   "name": "Centre De Sante Des Femmes De Montreal Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "csfmontreal.qc.ca"
+  },
+  {
+   "name": "Small World Learning Centre Society",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "smallworldbridgewater.com"
+  },
+  {
+   "name": "Posa/Source Des Monts",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "posasdm.org"
+  },
+  {
+   "name": "Kelowna Museums Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kelownamuseums.ca"
+  },
+  {
+   "name": "Hamilton East Kiwanis Non-Profit Homes Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kiwanishomes.ca"
+  },
+  {
+   "name": "Le Centre psychosocial Richelieu-Yamaska",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "cpsry.org"
+  },
+  {
+   "name": "Declic Action",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "declicaction.com"
+  },
+  {
+   "name": "St Joseph's Health Centre Foundation Of Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "foundation.stjoe.on.ca"
+  },
+  {
+   "name": "New Starts For Women Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "newstartsforwomen.com"
+  },
+  {
+   "name": "The Fraser Valley Society For Children With Learning Disabilities",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "jcs.bc.ca"
+  },
+  {
+   "name": "Christian Heritage School Society Of Brandon",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "chsbrandon.ca"
+  },
+  {
+   "name": "Steel Kids' Daycare-Richmond Hill",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "steelkids.ca"
+  },
+  {
+   "name": "Centre D'Hebergement Rayons Du Soleil (Phase Ii)",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "centreauxrayonsdusoleil.com"
+  },
+  {
+   "name": "Digital Opportunity Trust",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dotrust.org"
+  },
+  {
+   "name": "Trade Winds to Success Training Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "tradewindstosuccess.ca"
+  },
+  {
+   "name": "Kackaamin Family Development Centre Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kackaamin.org"
+  },
+  {
+   "name": "Indigenous Perspectives Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ipsociety.ca"
+  },
+  {
+   "name": "London Family Court Clinic Incorporated",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "lfcc.on.ca"
+  },
+  {
+   "name": "Pacific Youth And Family Services Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "peakhouse.ca"
+  },
+  {
+   "name": "Carrefour Jeunesse-Emploi De La Cote-Des Neiges (Cjecdn)",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "cjecdn.qc.ca"
+  },
+  {
+   "name": "Devon Christian School Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "devonchristianschool.ca"
+  },
+  {
+   "name": "E2 Society for Twice-Exceptional Learners",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "e2academy.com"
+  },
+  {
+   "name": "Canada West Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "cwf.ca"
+  },
+  {
+   "name": "Mcclure Place Association Inc",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "mcclureplace.com"
+  },
+  {
+   "name": "La Bouee Regionale Lac-Megantic Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "labouee.com"
+  },
+  {
+   "name": "Projet Suivi Communautaire",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "projetsuivicommunautaire.com"
+  },
+  {
+   "name": "Centre For Opportunities Respect & Empowerment",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "core-toronto.ca"
+  },
+  {
+   "name": "Centre D'Action Benevole Emilie-Gamelin",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "emiliegamelin.qc.ca"
+  },
+  {
+   "name": "Learning Disabilities Association Of Saskatchewan Inc.",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "ldas.org"
+  },
+  {
+   "name": "Fondation La Traversee",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationlatraversee.com"
+  },
+  {
+   "name": "The Art Gallery At Harbourfront",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "thepowerplant.org"
+  },
+  {
+   "name": "Smallwood Crescent Community Centre Inc.",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "ccnnl.ca"
+  },
+  {
+   "name": "Le Bureau De Consultation-Jeunesse Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "bureaudeconsultationjeunesse.org"
+  },
+  {
+   "name": "Autism Society Canada / Societe canadienne de l'autisme",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "autismcanada.org"
+  },
+  {
+   "name": "Kitimat Museum & Archives",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kitimatmuseum.ca"
+  },
+  {
+   "name": "Vancouver Association For The Survivors Of Torture",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vast-vancouver.ca"
+  },
+  {
+   "name": "TRC (The Resource Centre) for Youth in Greater Saint John Inc.",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "trc4youth.org"
+  },
+  {
+   "name": "Calgary Chinese Cultural Centre Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "culturalcentre.ca"
+  },
+  {
+   "name": "Dechinta Initiatives",
+   "kind": "nonprofit",
+   "province": "NT",
+   "domain": "dechinta.ca"
+  },
+  {
+   "name": "House Of Lazarus Matilda Resource Centre Inc",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "houseoflazarus.com"
+  },
+  {
+   "name": "Family Caregivers Society of British Columbia",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "familycaregiversbc.ca"
+  },
+  {
+   "name": "Fondation Dr Clown / Dr Clown Foundation",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "fondationdrclown.ca"
+  },
+  {
+   "name": "Trails Youth Initiatives Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "trails.ca"
+  },
+  {
+   "name": "Coralwood Adventist Academy",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "coralwood.org"
+  },
+  {
+   "name": "The Community Social Planning Council Of Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "socialplanningtoronto.org"
+  },
+  {
+   "name": "Inside Education Society Of Alberta",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "insideeducation.ca"
+  },
+  {
+   "name": "Tearfund Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tearfund.ca"
+  },
+  {
+   "name": "Taber Safe Haven Women's Shelter Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "tabersafehaven.ca"
+  },
+  {
+   "name": "O.C.C. Our Children's Centre Society of Greater Victoria",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ourchildrenscentre.com"
+  },
+  {
+   "name": "Le P'Tit Bonheur De Sablon",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ptitbonheur.com"
+  },
+  {
+   "name": "Canadian Forces Base Gander Family Resource Centre Inc",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "cfmws.com"
+  },
+  {
+   "name": "Black Opportunity Fund",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "blackopportunityfund.ca"
+  },
+  {
+   "name": "Lennox & Addington Interval House",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "intervalhousenapanee.ca"
+  },
+  {
+   "name": "St Margarets Arena Association",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "stmargaretscentre.ca"
+  },
+  {
+   "name": "BC Foster Parents Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcfosterparents.ca"
+  },
+  {
+   "name": "The Howl Experience",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "experiencehowl.com"
+  },
+  {
+   "name": "Bandaged Paws Animal Rescue Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bandagedpaws.org"
+  },
+  {
+   "name": "Canadian Ramgarhia Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "ramgarhiabc.com"
+  },
+  {
+   "name": "The Olive Tree Community Centre Inc.",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "theolivetreelloyd.ca"
+  },
+  {
+   "name": "Carleton Preschool",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "rainbowkidschool.ca"
+  },
+  {
+   "name": "QUEST - Quality Urban Energy Systems of Tomorrow/QUEST - Systèmes d'energie de qualite pour les villes de demain",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "poweredbycommunities.ca"
+  },
+  {
+   "name": "La Maree Regroupement Des Parents & Amis De La Personne Atteinte De Maladie Mentale",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lamaree.ca"
+  },
+  {
+   "name": "Coup De Pouce Jeunesse De Montreal-Nord Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "coupdepoucejeunesse.com"
+  },
+  {
+   "name": "Societe Quebecoise De La Schizophrenie",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "schizophrenie.qc.ca"
+  },
+  {
+   "name": "Croquarium",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "croquarium.ca"
+  },
+  {
+   "name": "Amherstburg Family Health Team",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "afht.ca"
+  },
+  {
+   "name": "Qqs (Eyes) Projects Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "qqsprojects.org"
+  },
+  {
+   "name": "Mcnally House Hospice",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mcnallyhousehospice.com"
+  },
+  {
+   "name": "Fondation Quebec Cinema / Quebec Cinema Foundation",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "quebeccinema.ca"
+  },
+  {
+   "name": "Faith Infant and Early Education Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "faitheducation.ca"
+  },
+  {
+   "name": "Ontario Land Trust Alliance Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "olta.ca"
+  },
+  {
+   "name": "Prince Edward Island Museum & Heritage Foundation",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "peimuseum.com"
+  },
+  {
+   "name": "Duncan Day Care Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "arcadianchildren.com"
+  },
+  {
+   "name": "Societe De Developpement De La Gorge De Coaticook Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "gorgedecoaticook.qc.ca"
+  },
+  {
+   "name": "Habitat For Humanity Thousand Islands",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "habitat1000islands.org"
+  },
+  {
+   "name": "Windreach Farm",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "windreachfarm.org"
+  },
+  {
+   "name": "Big Brothers Big Sisters of South - West Durham and Northumberland",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bbandsofap.com"
+  },
+  {
+   "name": "Academie Zenith",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "academiezenith.com"
+  },
+  {
+   "name": "Le Centre Recreatif St-Francois D'Assise Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "ccjgd.ca"
+  },
+  {
+   "name": "Escouade pour l'enfance",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "escouade.org"
+  },
+  {
+   "name": "Milieu d'Intervention et de Therapie en Agression Sexuelle (MITAS)",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "parentsunis.org"
+  },
+  {
+   "name": "La maison de Marthe",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "maisondemarthe.com"
+  },
+  {
+   "name": "Stella L'Amie De Maimie",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "chezstella.org"
+  },
+  {
+   "name": "The Salvation Army Community And Family Services - Hamilton/Wentworth",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sacommunityservices.org"
+  },
+  {
+   "name": "Halton Community Legal Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "haltonlegal.ca"
+  },
+  {
+   "name": "Victoria Symphony Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "victoriasymphony.ca"
+  },
+  {
+   "name": "Prairie Crossroads School Inc.",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "prairiecrossroads.ca"
+  },
+  {
+   "name": "Theatre La Seizieme",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "seizieme.ca"
+  },
+  {
+   "name": "Powell River Christian School Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "prcschool.net"
+  },
+  {
+   "name": "Valley Christian School Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "valleychristianschool.ca"
+  },
+  {
+   "name": "Green Bay Bible Camp",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "greenbay.bc.ca"
+  },
+  {
+   "name": "The Able Network Corporation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "theablenetwork.ca"
+  },
+  {
+   "name": "Amyotrophic Lateral Sclerosis Society Of British Columbia",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "alsbc.ca"
+  },
+  {
+   "name": "Alberta Recreation And Parks Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "arpaonline.ca"
+  },
+  {
+   "name": "Immigrants Integration Support Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "stepstonehouse.ca"
+  },
+  {
+   "name": "Association canadienne pour la sante mentale - Division du Quebec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "quebec.acsm.ca"
+  },
+  {
+   "name": "Nipawin Oasis Community Centre Co-Operative Ltd.",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "nipawinoasis.com"
+  },
+  {
+   "name": "Vision Inter-Cultures",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "visionintercultures.com"
+  },
+  {
+   "name": "Ressources Troisieme Age Lachine Inc./ Lachine Senior Citizens Resources Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "theteapot.org"
+  },
+  {
+   "name": "Carrefour D'Entraide Lachine Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "carrefourdentraide.org"
+  },
+  {
+   "name": "Chebucto Community Development Association",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "chebuctoconnections.ca"
+  },
+  {
+   "name": "Open Sky Co-operative Ltd.",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "openskyco-op.ca"
+  },
+  {
+   "name": "L'Envol S.R.T. Service De Retour Au Travail",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "envolsrt.org"
+  },
+  {
+   "name": "The Black Business And Professional Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bbpa.org"
+  },
+  {
+   "name": "Service D'Accompagnement Pour Jeunes Mere 'La Nichee'",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lanichee.org"
+  },
+  {
+   "name": "OYA Black Arts Coalition",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oyablackarts.org"
+  },
+  {
+   "name": "The Pontifical Institute Of Mediaeval Studies",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pims.ca"
+  },
+  {
+   "name": "Canadian Accredited Independent Schools Ecoles Independantes Canadiennes Accreditees",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cais.ca"
+  },
+  {
+   "name": "Kelowna Visual And Performing Arts Centre Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "rotarycentreforthearts.com"
+  },
+  {
+   "name": "Young Adult Cancer Canada Inc.",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "youngadultcancer.ca"
+  },
+  {
+   "name": "Lake Bonavista Community Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "lakebonavistacommunity.com"
+  },
+  {
+   "name": "Medical Ministry International",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mmi.org"
+  },
+  {
+   "name": "Workers' Resource Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "helpwrc.org"
+  },
+  {
+   "name": "Amref Health Africa in Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "amrefcanada.org"
+  },
+  {
+   "name": "ReForest London",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "reforestlondon.ca"
+  },
+  {
+   "name": "Girlsincorporated Of Northern Alberta Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "girlsincofnorthernalberta.org"
+  },
+  {
+   "name": "Autism Calgary Association",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "autismcalgary.com"
+  }
+ ]
+}
