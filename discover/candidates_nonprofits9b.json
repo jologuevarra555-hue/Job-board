@@ -1,0 +1,641 @@
+{
+ "note": "Chat 3, list 9b: charities not looked at before (docs/NONPROFITS.md), 2026-12-24. Run: only = list:nonprofits9b",
+ "candidates": [
+  {
+   "name": "Adoption Council of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "adoption.ca"
+  },
+  {
+   "name": "Agape Centre Cornwall",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "agapecentre.ca"
+  },
+  {
+   "name": "AGE-WELL",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "agewell-nce.ca"
+  },
+  {
+   "name": "Alberta Ecotrust",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "albertaecotrust.com"
+  },
+  {
+   "name": "Amethyst Women's Addiction Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "amethyst-ottawa.org"
+  },
+  {
+   "name": "Atlantic Salmon Federation",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "asf.ca"
+  },
+  {
+   "name": "Avalon Recovery Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "avalonrecoverysociety.org"
+  },
+  {
+   "name": "BC Council for Families",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bccf.ca"
+  },
+  {
+   "name": "BC Schizophrenia Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcss.org"
+  },
+  {
+   "name": "BC Women's Health Foundation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bcwomensfoundation.org"
+  },
+  {
+   "name": "Calgary Drop-In Centre",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "thedi.ca"
+  },
+  {
+   "name": "Calgary Public Library Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "libraryfoundation.ca"
+  },
+  {
+   "name": "Campfire Circle",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ooch.org"
+  },
+  {
+   "name": "Canada Learning Code",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "canadalearningcode.ca"
+  },
+  {
+   "name": "Canada World Youth",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "canadaworldyouth.org"
+  },
+  {
+   "name": "Canadian Lung Association BC Lung",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "bclung.ca"
+  },
+  {
+   "name": "Casey House",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "caseyhouse.ca"
+  },
+  {
+   "name": "Catholic Charities Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "catholiccharitiestor.org"
+  },
+  {
+   "name": "Catholic Family Development Centre Thunder Bay",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cfdc.on.ca"
+  },
+  {
+   "name": "Centraide Québec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "centraide-quebec.com"
+  },
+  {
+   "name": "Centre de Santé Communautaire Hamilton Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "cschn.ca"
+  },
+  {
+   "name": "Community Action Initiative",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "communityactioninitiative.ca"
+  },
+  {
+   "name": "Community Care Durham",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "communitycaredurham.on.ca"
+  },
+  {
+   "name": "Community Care City of Kawartha Lakes",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ccckl.ca"
+  },
+  {
+   "name": "Community Care Peterborough",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "commcareptbo.org"
+  },
+  {
+   "name": "Community Care Northumberland",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "commcare.ca"
+  },
+  {
+   "name": "Community Living Atikokan",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "clatikokan.ca"
+  },
+  {
+   "name": "Haldimand Norfolk REACH",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hnreach.on.ca"
+  },
+  {
+   "name": "Connexion Family Health",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "connexfm.org"
+  },
+  {
+   "name": "Dietitians Dr. Jay Children's Grief Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "drjaychildrensgriefcentre.ca"
+  },
+  {
+   "name": "Eden Food for Change",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "edenffc.org"
+  },
+  {
+   "name": "Edmonton Folk Festival",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmontonfolkfest.org"
+  },
+  {
+   "name": "Ernestine's Women's Shelter",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ernestines.ca"
+  },
+  {
+   "name": "Evangel Hall Mission",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "evangelhall.ca"
+  },
+  {
+   "name": "Family Futures",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "familyfutures.ca"
+  },
+  {
+   "name": "FCJ Refugee Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fcjrefugeecentre.org"
+  },
+  {
+   "name": "Flemingdon Health Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fhc-chc.com"
+  },
+  {
+   "name": "Food Banks BC",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "foodbanksbc.com"
+  },
+  {
+   "name": "Fort York Food Bank",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fyfb.com"
+  },
+  {
+   "name": "Fusion Youth Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fusionyouthcentre.ca"
+  },
+  {
+   "name": "Good Food Box Growing Chefs",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "growingchefs.ca"
+  },
+  {
+   "name": "Good Neighbours' Club",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "goodneighboursclub.org"
+  },
+  {
+   "name": "Grand Bend Area Community Health",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "gbachc.ca"
+  },
+  {
+   "name": "Green Calgary",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "greencalgary.org"
+  },
+  {
+   "name": "Haven Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "haventoronto.ca"
+  },
+  {
+   "name": "Heart House Hospice",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hearthousehospice.com"
+  },
+  {
+   "name": "Hope Air",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hopeair.ca"
+  },
+  {
+   "name": "Hospice Simcoe",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hospicesimcoe.ca"
+  },
+  {
+   "name": "Hospice Waterloo Region",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hospicewaterloo.ca"
+  },
+  {
+   "name": "Hospice Wellington",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hospicewellington.org"
+  },
+  {
+   "name": "Hospice Niagara",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hospiceniagara.ca"
+  },
+  {
+   "name": "Hospice Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hospicetoronto.ca"
+  },
+  {
+   "name": "Huntington Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "huntingtonsociety.ca"
+  },
+  {
+   "name": "Impact North Shore",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "impactnorthshore.ca"
+  },
+  {
+   "name": "Independent Living Centre Kingston",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ilckingston.com"
+  },
+  {
+   "name": "Iris Kirby House",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "iriskirbyhouse.ca"
+  },
+  {
+   "name": "Jane Goodall Institute of Canada",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "janegoodall.ca"
+  },
+  {
+   "name": "Jean Tweed Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "jeantweed.com"
+  },
+  {
+   "name": "JUMP Math",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "jumpmath.org"
+  },
+  {
+   "name": "Kids Up Front",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "kidsupfront.com"
+  },
+  {
+   "name": "Living Rock Ministries",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "livingrock.ca"
+  },
+  {
+   "name": "London Cares",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "londoncares.ca"
+  },
+  {
+   "name": "Looking Glass Foundation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "lookingglassbc.com"
+  },
+  {
+   "name": "MAB-Mackay",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "mabmackay.ca"
+  },
+  {
+   "name": "Mid-Toronto Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "midtoronto.com"
+  },
+  {
+   "name": "Mood Disorders Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "mdsc.ca"
+  },
+  {
+   "name": "Muttart Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "muttart.org"
+  },
+  {
+   "name": "NEED2 Suicide Prevention",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "need2.ca"
+  },
+  {
+   "name": "Oasis Centre des femmes",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "oasisfemmes.org"
+  },
+  {
+   "name": "Options for Homes",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "optionsforhomes.ca"
+  },
+  {
+   "name": "Options for Sexual Health",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "optionsforsexualhealth.org"
+  },
+  {
+   "name": "Peace Arch Hospital Foundation",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pahfoundation.ca"
+  },
+  {
+   "name": "People for Education",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "peopleforeducation.ca"
+  },
+  {
+   "name": "Philip Aziz Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "philipazizcentre.ca"
+  },
+  {
+   "name": "Pivot Legal Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "pivotlegal.org"
+  },
+  {
+   "name": "Pollution Probe",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pollutionprobe.org"
+  },
+  {
+   "name": "Project READ",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "projectread.ca"
+  },
+  {
+   "name": "Quinte Children's Homes",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "qch.on.ca"
+  },
+  {
+   "name": "Ray-Cam",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "raycam.com"
+  },
+  {
+   "name": "Reach Community Health Centre",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "reachcentre.bc.ca"
+  },
+  {
+   "name": "Sanctuary Toronto",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sanctuarytoronto.ca"
+  },
+  {
+   "name": "Saskatoon Friendship Inn",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "friendshipinn.ca"
+  },
+  {
+   "name": "Scadding Court Community Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "scaddingcourt.org"
+  },
+  {
+   "name": "Settlement Assistance and Family Support",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "safss.com"
+  },
+  {
+   "name": "Shelter Movers",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sheltermovers.com"
+  },
+  {
+   "name": "Sojourn House",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sojournhouse.org"
+  },
+  {
+   "name": "South Asian Women's Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "sawc.org"
+  },
+  {
+   "name": "The Bloom Group",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "thebloomgroup.org"
+  },
+  {
+   "name": "St. John's Status of Women",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "sjwomenscentre.ca"
+  },
+  {
+   "name": "Street Health",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "streethealth.ca"
+  },
+  {
+   "name": "Streetohome",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "streetohome.org"
+  },
+  {
+   "name": "Sun Youth",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "sunyouthorg.com"
+  },
+  {
+   "name": "Toronto Arts Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "torontoartsfoundation.org"
+  },
+  {
+   "name": "Tropicana Community Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "tropicanacommunity.org"
+  },
+  {
+   "name": "USC Canada SeedChange",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "weseedchange.org"
+  },
+  {
+   "name": "Vancouver Food Runners",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vancouverfoodrunners.com"
+  },
+  {
+   "name": "Vancouver Rape Relief",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "rapereliefshelter.bc.ca"
+  },
+  {
+   "name": "Water Rangers",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "waterrangers.com"
+  },
+  {
+   "name": "Wellspring Cancer Support",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wellspring.ca"
+  },
+  {
+   "name": "Wigwamen",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wigwamen.com"
+  },
+  {
+   "name": "Willowdale Community Legal",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wcls.org"
+  },
+  {
+   "name": "Wings of Providence",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "wingsofprovidence.ca"
+  },
+  {
+   "name": "Women's Habitat",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "womenshabitat.ca"
+  },
+  {
+   "name": "WISH Drop-In Centre",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "wish-vancouver.net"
+  },
+  {
+   "name": "YWCA Winnipeg",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "ywcawinnipeg.ca"
+  },
+  {
+   "name": "Zoocheck",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "zoocheck.com"
+  }
+ ]
+}

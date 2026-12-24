@@ -1,0 +1,479 @@
+{
+ "note": "Chat 3, list 9a: charities not looked at before (docs/NONPROFITS.md), 2026-12-24. Run: only = list:nonprofits9a",
+ "candidates": [
+  {
+   "name": "Access Independent Living Services",
+   "domain": "accessind.com",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "AIDS Community Care Montreal",
+   "domain": "accmontreal.org",
+   "kind": "nonprofit",
+   "province": "QC"
+  },
+  {
+   "name": "Autism Yukon",
+   "domain": "autismyukon.org",
+   "kind": "nonprofit",
+   "province": "YT"
+  },
+  {
+   "name": "Better Beginnings Better Futures",
+   "domain": "betterbeginningssudbury.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Birchmount Bluffs Neighbourhood Centre",
+   "domain": "bbnc.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Bridges Family Programs",
+   "domain": "bridgesfamilyprograms.com",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Bruce Peninsula Hospice",
+   "domain": "bphospice.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Catholic Children's Aid Society of Hamilton",
+   "domain": "hamiltonccas.on.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Catholic Family Services of Simcoe County",
+   "domain": "cfssc.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Centre 454",
+   "domain": "centre454.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Centre for Affordable Water",
+   "domain": "cawst.org",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Centre for Sexuality",
+   "domain": "centreforsexuality.ca",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Child Development Centre Yukon",
+   "domain": "cdcyukon.com",
+   "kind": "nonprofit",
+   "province": "YT"
+  },
+  {
+   "name": "Christian Horizons",
+   "domain": "christianhorizons.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Christie Refugee Welcome Centre",
+   "domain": "christierefugee.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "CityKidz",
+   "domain": "citykidz.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Guelph Wellington",
+   "domain": "clgw.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Welland Pelham",
+   "domain": "cl-wellandpelham.com",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Fort Erie",
+   "domain": "clfe.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Tillsonburg",
+   "domain": "communitylivingtillsonburg.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Haldimand",
+   "domain": "clnad.com",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Windsor",
+   "domain": "clwindsor.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Parry Sound",
+   "domain": "clps.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Dryden",
+   "domain": "communitylivingdryden.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Kawartha Lakes",
+   "domain": "clkawarthalakes.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Community Living Victoria",
+   "domain": "clvic.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Community Futures Manitoba",
+   "domain": "cfmanitoba.ca",
+   "kind": "nonprofit",
+   "province": "MB"
+  },
+  {
+   "name": "Contact Hamilton",
+   "domain": "contacthamilton.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Creative Spirit Art Centre",
+   "domain": "creativespirit.on.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "CultureWorks",
+   "domain": "cultureworks.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Dalhousie Parents Daycare",
+   "domain": "dpdc.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Elizabeth Fry Society of Greater Vancouver",
+   "domain": "elizabethfry.com",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Elizabeth Fry Calgary",
+   "domain": "elizabethfrycalgary.ca",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Family Services Windsor-Essex",
+   "domain": "familyserviceswe.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Fondation du Grand Montréal",
+   "domain": "fgmtl.org",
+   "kind": "nonprofit",
+   "province": "QC"
+  },
+  {
+   "name": "Fred Hollows Orbis Canada",
+   "domain": "orbiscanada.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Heartwood Centre",
+   "domain": "heartwood.ns.ca",
+   "kind": "nonprofit",
+   "province": "NS"
+  },
+  {
+   "name": "Hospice Peterborough",
+   "domain": "hospicepeterborough.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Horizon Housing",
+   "domain": "horizonhousing.ab.ca",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "International Development and Relief Foundation",
+   "domain": "idrf.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Jewish Family Services Vancouver",
+   "domain": "jfsvancouver.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "JobStart",
+   "domain": "jobstart-cawl.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "John Howard Society Lower Mainland",
+   "domain": "jhslmbc.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "John Howard Society Pacific",
+   "domain": "johnhowardpacific.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "John Howard Society Calgary",
+   "domain": "cjhs.ca",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "John Howard Society Edmonton",
+   "domain": "johnhoward.org",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Journey Home Hospice",
+   "domain": "journeyhomehospice.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "L'Arche Toronto",
+   "domain": "larchetoronto.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "L'Arche Daybreak",
+   "domain": "larchedaybreak.com",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "L'Arche Calgary",
+   "domain": "larchecalgary.org",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Learning Disabilities Association of Ontario",
+   "domain": "ldao.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "London Food Bank",
+   "domain": "londonfoodbank.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Macaulay Child Development Centre",
+   "domain": "macaulaycentre.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Meals on Wheels Ottawa",
+   "domain": "mealsonwheels-ottawa.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Mennonite Disaster Service",
+   "domain": "mds.org",
+   "kind": "nonprofit",
+   "province": "MB"
+  },
+  {
+   "name": "Native Women's Resource Centre",
+   "domain": "nwrct.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Neighbourhood Group",
+   "domain": "theneighbourhoodgroup.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "New Circles",
+   "domain": "newcircles.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Nova Scotia Nature Trust",
+   "domain": "nsnt.ca",
+   "kind": "nonprofit",
+   "province": "NS"
+  },
+  {
+   "name": "Oak Bay Volunteer Services",
+   "domain": "oakbayvolunteers.org",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Ontario Federation of Indigenous Friendship Centres",
+   "domain": "ofifc.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Pacific Immigrant Resources Society",
+   "domain": "pirs.bc.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Prairie Women's Health",
+   "domain": "pwhce.ca",
+   "kind": "nonprofit",
+   "province": "MB"
+  },
+  {
+   "name": "Quest Outreach",
+   "domain": "questoutreach.org",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Raising the Roof",
+   "domain": "raisingtheroof.org",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Regesh Family Services",
+   "domain": "regesh.com",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "SHARE Family and Community Services",
+   "domain": "sharesociety.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Sherbourne Health",
+   "domain": "sherbourne.on.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Simon House Recovery",
+   "domain": "simonhouse.com",
+   "kind": "nonprofit",
+   "province": "AB"
+  },
+  {
+   "name": "Society of Saint Vincent de Paul Toronto",
+   "domain": "ssvptoronto.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "St. Clare's Multifaith Housing",
+   "domain": "stclares.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "St. Leonard's Society of Canada",
+   "domain": "stleonards.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Surrey Women's Centre",
+   "domain": "surreywomenscentre.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "SWAN Vancouver",
+   "domain": "swanvancouver.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Therapeutic Riding CARD",
+   "domain": "card.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "Vancouver Island Crisis Society",
+   "domain": "vicrisis.ca",
+   "kind": "nonprofit",
+   "province": "BC"
+  },
+  {
+   "name": "Women's Shelters Canada",
+   "domain": "endvaw.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "York Support Services Network",
+   "domain": "yssn.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  },
+  {
+   "name": "YouthLink",
+   "domain": "youthlink.ca",
+   "kind": "nonprofit",
+   "province": "ON"
+  }
+ ]
+}
