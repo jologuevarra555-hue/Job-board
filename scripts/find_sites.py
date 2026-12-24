@@ -31,7 +31,7 @@ from urllib.parse import quote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline.fetch import Fetched, FetchError, cookie_session, crawl_delay, fetch, robots_allows  # noqa: E402
+from pipeline.fetch import Fetched, FetchError, crawl_delay, fetch, robots_allows  # noqa: E402
 
 MAX_REQUESTS = 8
 URL = r"""[^\s"'<>\\)]*"""
@@ -471,6 +471,13 @@ def pressed_in_browser(url: str, title: str):
     return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
 
 
+def answers_in_browser(url: str, part: str):
+    from pipeline import browser
+    with browser.visit() as v:
+        got = v.answers(url, part)
+    return Fetched(url, url, 200, "text/plain", NEXT_FRAME.join(f"{a}\n{text}" for a, text in got).encode("utf-8"), "", "")
+
+
 def dump_pages(listfile: Path):
     """Sample pages for building a new reader: each address in discover/dump_urls.txt (one per line) is read politely and
     written to the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. "<address> => <pattern>" also reads the
@@ -479,18 +486,20 @@ def dump_pages(listfile: Path):
     "BROWSER <address>" opens the page in a real browser (pipeline/browser.py), for a list that is filled in by script: the page as it
     stands then, and a DUMP-ASKED line for each address it asked for its data. Nothing is typed or pressed.
     "FRAMES <address>" does the same and also prints the frames in the page, for a posting whose text stands in them.
-    "VISIT <address>" reads it plainly but keeps the guest cookies from one VISIT line to the next, as one visitor's visit does: for a job
-    list that is only given to a visitor who opened the page before it.
+    "ANSWERS <address> => <part>" opens the page in the real browser and prints the data it asks its own site for while it opens, for the
+    addresses that contain <part>: the job list behind a page that is filled in by script.
     "PRESS <address> => <CSS selector>" presses the first item that fits and prints what then shows, frames included; it works only on
     the sites where the owner allowed pressing a job's title (MAY_PRESS in pipeline/browser.py).
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
-    done, seen_hosts, nonce, visit = set(), set(), "", cookie_session()
+    done, seen_hosts, nonce = set(), set(), ""
     while queue:
         line, form = queue.pop(0), None
         url, _, pattern = (x.strip() for x in line.partition(" => "))
-        in_browser = next((w for w in ("BROWSER", "FRAMES", "VISIT") if url.startswith(w + " ")), "")
+        in_browser = next((w for w in ("BROWSER", "FRAMES", "ANSWERS") if url.startswith(w + " ")), "")
         url = url.removeprefix(in_browser).strip()
+        part = pattern if in_browser == "ANSWERS" else ""
+        pattern = "" if part else pattern
         press = pattern if url.startswith("PRESS ") else ""
         if press:
             url, pattern, in_browser = url.removeprefix("PRESS ").strip(), "", press
@@ -513,8 +522,8 @@ def dump_pages(listfile: Path):
                 page = post_form(url.split("#")[0], form.replace("{nonce}", nonce))
             elif press:
                 page = pressed_in_browser(url, press)
-            elif in_browser == "VISIT":
-                page = visit(url, timeout=30, retries=1)
+            elif part:
+                page = answers_in_browser(url, part)
             elif in_browser:
                 page = opened_in_browser(url, frames=in_browser == "FRAMES")
             else:
