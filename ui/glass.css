@@ -115,7 +115,7 @@ nav a[aria-current]::after { bottom: 8px; left: 50%; width: 5px; height: 5px; bo
 }
 
 /* Hero: no panel of its own, it sits in the open sky */
-.hero { background: none; overflow: visible; }
+.hero { background: none; overflow: visible; overflow-x: clip; }   /* the glow behind the headline must not widen the page on a phone */
 .hero::before, .hero::after, :root.dark .hero::after { display: none; }
 .intro { padding: 58px 0 92px; position: relative; }
 /* a breath of sky behind the headline keeps it legible over the drawn range */
@@ -194,7 +194,7 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 /* Reading pane: densest glass, for long text */
 .pane { background: var(--glass-strong); top: 92px; max-height: calc(100dvh - 108px); }
 .post .star, .copy { border-color: var(--glass-rim); background: var(--glass-soft); }
-.notice, #types label, .tk-editor { background: light-dark(rgb(255 255 255 / .55), rgb(255 255 255 / .04));
+.notice, .tk-editor { background: light-dark(rgb(255 255 255 / .55), rgb(255 255 255 / .04));
   border: 1px solid var(--glass-line); }
 .text { color: light-dark(#28403f, #d3e1de); }
 

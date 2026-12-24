@@ -166,6 +166,8 @@ def main(argv):
           f"search in {fit['searchFiles']}{', all packed' if fit['packed'] else ''} ({fit['splitWords']} large groups of words split up). "
           f"{fit['size'] // 10**6} MB of the {fit['limit'] // 10**6} MB GitHub allows; room for about {int(fit['roomFor']):,} jobs. "
           f"Took {took:.0f} seconds.")
+    if data["unsorted"]:
+        print("Shown as private in Job Lens, but on no list that says so (pipeline/categories.py): " + ", ".join(data["unsorted"]))
     for note in [n["why"] for n in advice(fit)] + ([f"Building the site took {took / 60:.0f} of the 10 minutes this workflow "
                                                     "gets (publish-site.yml, timeout-minutes)."] if took > TIME_ALLOWED * .6 else []):
         print(f"::warning title=The site is outgrowing its limits::{note}")
