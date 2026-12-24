@@ -9,7 +9,8 @@
   const PAGE = 60;
   const STORE = "jf-board";
   const $ = id => document.getElementById(id);
-  const defaults = {include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: ""};
+  // Employers: `sectors` are whole categories, `include` single employers besides them, `exclude` those left out.
+  const defaults = {sectors: [], include: [], exclude: [], types: [], province: "", place: "", edu: "", period: "year", low: "", high: ""};
   // The jobs come in parts (load, below). `at`: all of them by their number in the published list; `whole`: they are all here.
   const state = {data: null, names: new Map(), byKey: new Map(), at: [], whole: false, q: "", filters: {...defaults}, sort: "closing", shown: PAGE};
   const SLICE = 8;                             // thousandths of a second
@@ -63,6 +64,9 @@
     pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
     sliders: "M3 7h4m5 0h9M3 17h10m5 0h3M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm6 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
     down: "m6 9 6 6 6-6",
+    next: "m9 6 6 6-6 6",
+    public: "M3 21h18M12 3 3.5 8v2h17V8ZM6.5 10v8m5.5-8v8m5.5-8v8M4.5 18h15",
+    nonprofit: "M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.2-8.5 11.2-8.5 11.2Z",
     sort: "M8 20V4L4 8m12-4v16l4-4",
     moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
     sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5",
@@ -140,6 +144,9 @@
     return {text: `Closes ${fmt(j.closing_date)} · ${left}`, cls: n <= 3 ? "soon" : ""};
   }
   const isNew = j => j.first_seen && todayNum() - dayNum(j.first_seen) <= 2;
+  // The owner's three categories of employers (pipeline/categories.py), in the order Job Lens shows them.
+  const SECTORS = [{id: "public", name: "Public", icon: "public"}, {id: "private", name: "Private", icon: "job"},
+    {id: "nonprofit", name: "Non-profit", icon: "nonprofit"}];
   const nameOf = id => state.names.get(id) || id;
   const employerOf = j => j.employer || nameOf(j.source);
 
@@ -257,13 +264,20 @@
       if (!s.done && s.i > before) goOn();     // otherwise the next part of the list is awaited (add)
     });
   }
+  // The employers asked for, by id; null for all of them.
+  function wantedEmployers(f) {
+    const {sectors, include, exclude} = f, some = sectors.length || include.length;
+    if (!some && !exclude.length) return null;
+    return new Set(state.data.sources.filter(s =>
+      !exclude.includes(s.id) && (!some || sectors.includes(s.category)) || include.includes(s.id)).map(s => s.id));
+  }
   // A quick yes or no for one job after another.
   function test(f) {
-    const day = todayIso(), include = f.include.length ? new Set(f.include) : null, exclude = new Set(f.exclude);
+    const day = todayIso(), wanted = wantedEmployers(f);
     const low = Number(f.low), high = Number(f.high), pay = !!(f.low || f.high), anywhere = !f.place && !f.province;
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean).map(word => ({word, inText: wordInText(word)}));
     return j => (!j.closing_date || j.closing_date >= day) &&
-      (!include || include.has(j.source)) && !exclude.has(j.source) &&
+      (!wanted || wanted.has(j.source)) &&
       (anywhere || localMatch(j, f) || j.unresolved) && (!f.edu || f.edu === j.edu) &&
       (!f.types.length || f.types.some(t => j.types.includes(t))) &&
       (!pay || payOf(j.salary).some(([unit, lo, hi]) => unit === f.period && hi >= low && (!f.high || lo <= high))) &&
@@ -419,7 +433,7 @@
       value = matching.length === 1 ? matching[0] : "";
     }
     if (!choices.includes(value)) value = "";
-    const list = (ids, picked) => fillSelect($("place"), "All cities and towns", ids.map(id =>
+    const list = (ids, picked) => fillSelect($("place"), "Any town", ids.map(id =>
       [id, id.slice(3) + (code ? "" : ", " + id.slice(0, 2))]), picked);
     if (towns.of === code && !towns.fill) $("place").value = value;
     else if (choices.length <= FEW_TOWNS) { towns = {of: code, fill: null}; list(choices, value); }
@@ -430,81 +444,184 @@
   }
   for (const turned of ["pointerdown", "focus", "keydown"]) $("place").addEventListener(turned, () => towns.fill?.());
 
-  const fields = ["province", "place", "edu", "period", "low", "high"];
+  const fields = ["province", "place", "edu", "low", "high"];
   function draft() {
     const f = Object.fromEntries(fields.map(id => [id, $(id).value]));
+    f.period = document.querySelector("#period :checked").value;
     f.types = Array.from($("types").querySelectorAll(":checked"), n => n.value);
-    f.include = [];
-    f.exclude = [];
-    for (const {id} of state.data.sources) if (wanted.has(id)) f[wanted.get(id)].push(id);
+    const all = picked.sectors.size === SECTORS.length && !picked.exclude.size;          // every employer: nothing to filter by
+    for (const k of ["sectors", "include", "exclude"]) f[k] = all ? [] : [...picked[k]];
     return f;
   }
 
-  // The employer list in Job Lens, over a thousand long: made once, when it is first opened.
-  const wanted = new Map();                    // employer id -> "include" or "exclude", as the open Job Lens has it
-  let employers = null;
-  function showEmployers() {
-    if (!employers) {
-      const choice = el("select", null, el("option", {value: ""}, "Any"), el("option", {value: "include"}, "Include"),
-        el("option", {value: "exclude"}, "Exclude"));
-      employers = state.data.sources.map(s => {
-        const select = choice.cloneNode(true), label = el("label", {class: "spread"}, s.name + " (" + s.count + ")", select);
-        select.dataset.id = s.id;
-        return {id: s.id, label, select, name: label.firstChild.textContent.toLowerCase()};
-      });
-      $("companies").append(...employers.map(e => e.label));
+  // Employers in Job Lens. A category that is chosen counts for all its employers, also those added later, except the ones
+  // unticked; an employer can be ticked on its own as well. Nothing chosen means everyone. One employer can have several feeds
+  // (ids) and is shown once.
+  const picked = {sectors: new Set(), include: new Set(), exclude: new Set()};
+  let employers = null, sectorTab = "private";
+  function employerList() {
+    if (employers) return employers;
+    const byEmployer = new Map();
+    for (const s of state.data.sources) {
+      const e = byEmployer.get(s.name);
+      if (e) { e.ids.push(s.id); e.count += s.count; }
+      else byEmployer.set(s.name, {name: s.name, plain: plain(s.name), sector: s.category, ids: [s.id], count: s.count});
     }
-    const q = $("lookup").value.trim().toLowerCase();
-    for (const e of employers) {
-      e.select.value = wanted.get(e.id) || "";
-      e.label.hidden = !e.name.includes(q);
+    return employers = [...byEmployer.values()].filter(e => e.count || e.ids.some(id => state.filters.include.includes(id))).sort((a, b) => b.count - a.count || byName.compare(a.name, b.name));
+  }
+  const plain = text => text.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase();
+  const inSector = id => employerList().filter(e => e.sector === id);
+  const isPicked = e => picked.sectors.has(e.sector) ? !e.ids.every(id => picked.exclude.has(id)) : e.ids.some(id => picked.include.has(id));
+  const chosen = kind => employerList().filter(e => e.ids.some(id => picked[kind].has(id)));
+  // The category's tick: "all", "some" or "none" of its employers
+  function sectorState(id) {
+    const some = chosen(picked.sectors.has(id) ? "exclude" : "include").some(e => e.sector === id);
+    return some ? "some" : picked.sectors.has(id) ? "all" : "none";
+  }
+  function pickSector(id, on) {
+    for (const s of state.data.sources) if (s.category === id) { picked.include.delete(s.id); picked.exclude.delete(s.id); }
+    if (on) picked.sectors.add(id); else picked.sectors.delete(id);
+  }
+  function pickEmployer(e) {
+    const whole = picked.sectors.has(e.sector), set = whole ? picked.exclude : picked.include, on = e.ids.some(id => set.has(id));
+    for (const id of e.ids) if (on) set.delete(id); else set.add(id);
+    if (whole && !inSector(e.sector).some(isPicked)) pickSector(e.sector, false);          // the last one was unticked
+  }
+  function pickedText() {
+    const {sectors} = picked, plus = chosen("include"), except = chosen("exclude");
+    if (!sectors.size && !plus.length || sectors.size === SECTORS.length && !except.length) return `All ${number(employerList().length)} employers`;
+    const list = some => some.length > 2 ? some.length + " employers" : some.map(e => e.name).join(" and ");
+    const whole = sectors.size === SECTORS.length ? "Everyone" :
+      SECTORS.filter(s => sectors.has(s.id)).map(s => "All " + s.name.toLowerCase()).join(", ");
+    return whole + (except.length ? " except " + list(except) : "") + (plus.length ? (whole ? ", plus " : "") + list(plus) : "");
+  }
+  const number = n => n.toLocaleString("en-CA");
+  const sectorJobs = id => inSector(id).reduce((n, e) => n + e.count, 0);
+  function tick(box, how) { box.checked = how === "all"; box.indeterminate = how === "some"; }
+  const sectorBox = id => el("input", {type: "checkbox", "data-sector": id});
+  function showSectors() {
+    if (!$("sectors").children.length) {
+      $("sectors").replaceChildren(...SECTORS.map(s => el("label", {class: "sector"}, icon(s.icon), el("b", null, s.name), el("small"), sectorBox(s.id))));
+      $("sectorTabs").replaceChildren(...SECTORS.map(s => el("button", {type: "button", "data-tab": s.id}, s.name)));
+    }
+    SECTORS.forEach((s, n) => {
+      const label = $("sectors").children[n], how = sectorState(s.id), whole = picked.sectors.has(s.id);
+      tick(label.lastChild, how);
+      const some = chosen(whole ? "exclude" : "include").filter(e => e.sector === s.id).length;
+      label.children[2].textContent = how !== "some" ? number(sectorJobs(s.id)) + " jobs" : whole ? "All but " + some : some + " chosen";
+    });
+    $("summary").textContent = pickedText();
+    $("pickAll").textContent = picked.sectors.size || picked.include.size ? "Clear" : "Select all";
+  }
+  // The list on the employers' own screen: over a thousand long, so a row is made when its category is first looked at.
+  const employerRow = e => e.row ??= el("label", {class: "employer"}, el("span", null, e.name),
+    el("small", {"aria-label": e.count === 1 ? "1 job" : number(e.count) + " jobs"}, number(e.count)), el("input", {type: "checkbox", "data-employer": e.ids[0]}));
+  function showEmployers() {
+    const q = plain($("lookup").value.trim());
+    $("sectorTabs").hidden = !!q;
+    for (const b of $("sectorTabs").children) b.setAttribute("aria-pressed", String(b.dataset.tab === sectorTab));
+    if (q) {
+      const found = SECTORS.map(s => [s, inSector(s.id).filter(e => e.plain.includes(q))]).filter(([, some]) => some.length);
+      $("companies").replaceChildren(...found.flatMap(([s, some]) => [el("h3", null, s.name), ...some.map(employerRow)]));
+      if (!found.length) $("companies").append(el("p", {class: "nobody"}, "No employer by that name has open jobs. Try a shorter word."));
+    } else {
+      const s = SECTORS.find(s => s.id === sectorTab), all = inSector(s.id);
+      $("companies").replaceChildren(el("label", {class: "employer whole"}, el("span", null, `All ${number(all.length)} ${s.name.toLowerCase()} employers`),
+        el("small", {"aria-label": number(sectorJobs(s.id)) + " jobs"}, number(sectorJobs(s.id))), sectorBox(s.id)), ...all.map(employerRow));
+    }
+    tickEmployers();
+  }
+  function tickEmployers() {
+    const first = new Map(employerList().map(e => [e.ids[0], e]));
+    for (const box of $("companies").querySelectorAll("input")) {
+      tick(box, box.dataset.sector ? sectorState(box.dataset.sector) : isPicked(first.get(box.dataset.employer)) ? "all" : "none");
     }
   }
-  $("employers").addEventListener("toggle", () => { if ($("employers").open) showEmployers(); });
+  function pickScreen(open) {
+    $("lensMain").hidden = open;
+    $("lensPick").hidden = !open;
+    if (open) {
+      $("lookup").value = "";
+      sectorTab = (SECTORS.find(s => sectorState(s.id) !== "none") || {id: sectorTab}).id;
+      showEmployers();
+      $("companies").scrollTop = 0;
+    }
+    $(open ? "pickBack" : "choose").focus({preventScroll: true});
+  }
+  $("choose").onclick = () => pickScreen(true);
+  $("pickBack").onclick = $("pickDone").onclick = () => pickScreen(false);
+  $("sectorTabs").onclick = e => {
+    if (!e.target.dataset.tab) return;
+    sectorTab = e.target.dataset.tab;
+    showEmployers();
+    $("companies").scrollTop = 0;
+  };
+  $("pickAll").onclick = () => {
+    const on = !picked.sectors.size && !picked.include.size;
+    for (const s of SECTORS) pickSector(s.id, on);
+    tickEmployers();
+    preview();
+  };
+  $("lookup").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } };          // it would send the form
+
+  // The usual job types; the others wait behind "More types", unless one of them is chosen.
+  const USUAL_TYPES = ["Full-time", "Part-time", "Permanent", "Temporary", "Casual"];
+  function showTypes(all) {
+    for (const label of $("types").children) label.hidden = !all && !USUAL_TYPES.includes(label.lastChild.data) && !label.firstChild.checked;
+    $("moreTypes").setAttribute("aria-expanded", String(all));
+    $("moreTypes").textContent = all ? "Fewer types" : "More types";
+  }
+  $("moreTypes").onclick = () => showTypes($("moreTypes").getAttribute("aria-expanded") !== "true");
 
   function preview() {
     const f = draft();
-    $("summary").textContent = f.include.length || f.exclude.length ?
-      "· " + f.include.length + " included, " + f.exclude.length + " excluded" : "· All";
+    showSectors();
+    const say = text => { $("apply").textContent = $("applyPicked").textContent = text; };
     const invalid = f.high && Number(f.high) < Number(f.low);
     $("high").setCustomValidity(invalid ? "Maximum must be at least the minimum." : "");
     const fits = test(f), jobs = state.data.jobs, turn = preview.turn = (preview.turn || 0) + 1;
     let i = 0, n = 0;
     clearTimeout(preview.slow);
-    preview.slow = setTimeout(() => { $("apply").textContent = "Show jobs"; }, 150);     // the old number must not stand for the new
+    preview.slow = setTimeout(() => say("Show jobs"), 150);     // the old number must not stand for the new
     (function count() {
       const until = performance.now() + SLICE;
       while (i < jobs.length && performance.now() < until) for (const end = Math.min(i + 100, jobs.length); i < end; i++) if (fits(jobs[i])) n++;
       if (i < jobs.length) return soon(() => { if (turn === preview.turn) count(); });
       clearTimeout(preview.slow);
-      $("apply").textContent = !state.whole ? "Show jobs" : "Show " + n + (n === 1 ? " job" : " jobs");
+      say(!state.whole ? "Show jobs" : "Show " + number(n) + (n === 1 ? " job" : " jobs"));
     })();
   }
 
   function populate(f) {
     cityOptions(f.province, f.place);
     for (const id of fields) $(id).value = f[id];
-    $("lookup").value = "";
-    wanted.clear();
-    for (const k of ["include", "exclude"]) for (const id of f[k]) wanted.set(id, k);
-    if (employers) showEmployers();
+    for (const radio of $("period").querySelectorAll("input")) radio.checked = radio.value === f.period;
+    for (const k of ["sectors", "include", "exclude"]) picked[k] = new Set(f[k]);
     $("types").replaceChildren(...state.data.types.map(t =>
       el("label", null, el("input", {type: "checkbox", checked: f.types.includes(t), value: t}), t)));
+    const order = t => (USUAL_TYPES.indexOf(t) + 1 || 99);
+    $("types").append(...[...$("types").children].sort((a, b) => order(a.lastChild.data) - order(b.lastChild.data)));
+    showTypes(false);
     preview();
   }
 
   $("lens").onclick = () => {
     populate(state.filters);
-    $("employers").open = false;
+    $("lensMain").hidden = false;
+    $("lensPick").hidden = true;
     $("filters").showModal();
-    document.querySelector(".fields").scrollTop = 0;
+    document.querySelector("#lensMain .lens-body").scrollTop = 0;
   };
   $("cancel").onclick = () => $("filters").close();
+  $("filters").oncancel = e => { if (e.target === $("filters") && !$("lensPick").hidden) { e.preventDefault(); pickScreen(false); } };   // Escape, or a phone's Back
   $("clear").onclick = () => populate(defaults);
   $("criteria").oninput = e => {
     if (e.target === $("province")) cityOptions(e.target.value, $("place").value);
     if (e.target === $("lookup")) return showEmployers();
-    if (e.target.dataset.id) { if (e.target.value) wanted.set(e.target.dataset.id, e.target.value); else wanted.delete(e.target.dataset.id); }
+const {sector, employer} = e.target.dataset;
+    if (sector) pickSector(sector, !picked.sectors.has(sector));
+    if (employer) pickEmployer(employerList().find(one => one.ids[0] === employer));
+    if ((sector || employer) && !$("lensPick").hidden) tickEmployers();
     preview();
   };
   $("criteria").onsubmit = e => {
@@ -708,7 +825,7 @@
   }
 
   function applyFilters(f) {
-    state.filters = f;
+    state.filters = f.sectors.length === SECTORS.length && !f.exclude.length ? {...f, sectors: [], include: []} : f;
     state.shown = PAGE;
     save();
     draw();
@@ -730,10 +847,14 @@
     add(f.edu, {edu: ""});
     if (f.low || f.high) add((f.low ? "$" + f.low : "$0") + (f.high ? "–$" + f.high : "+") +
       (f.period === "hour" ? "/hr" : "/yr"), {low: "", high: ""});
-    for (const k of ["include", "exclude", "types"]) {
-      for (const id of f[k]) add(k === "types" ? id : (k === "exclude" ? "Except " : "") + nameOf(id),
-        {[k]: f[k].filter(item => item !== id)});
+    const sectorOf = new Map(f.sectors.length ? state.data.sources.map(s => [s.id, s.category]) : []);
+    if (f.sectors.length < SECTORS.length) for (const s of SECTORS) {          // all three: everyone, except the ones named below
+      if (f.sectors.includes(s.id)) add(s.name + " employers", {sectors: f.sectors.filter(id => id !== s.id), exclude: f.exclude.filter(id => sectorOf.get(id) !== s.id)});
     }
+    for (const k of ["include", "exclude"]) {      // an employer with several feeds is one chip
+      for (const name of new Set(f[k].map(nameOf))) add((k === "exclude" ? "Except " : "") + name, {[k]: f[k].filter(id => nameOf(id) !== name)});
+    }
+    for (const type of f.types) add(type, {types: f.types.filter(t => t !== type)});
     $("chips").hidden = !chips.length || starred();
     $("chips").replaceChildren(...chips, el("button", {class: "reset", onclick: () => {
       applyFilters({...defaults});
@@ -765,7 +886,7 @@
     document.querySelector(".controls").hidden = starred();
     $("calendar").hidden = !starred();
     const f = state.filters;
-    const n = [f.include.length || f.exclude.length, f.province || f.place, f.edu, f.low || f.high, f.types.length].filter(Boolean).length;
+    const n = [f.sectors.length || f.include.length || f.exclude.length, f.province || f.place, f.edu, f.low || f.high, f.types.length].filter(Boolean).length;
     $("region").value = f.province;
     showFilters(f);
     $("lensLabel").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
@@ -1641,7 +1762,7 @@
       complete(board);
       show(board);
       employers = towns.of = null;
-      $("companies").replaceChildren();
+      if ($("filters").open) { showSectors(); if (!$("lensPick").hidden) showEmployers(); }
     })().catch(() => { hits.files.clear(); }).finally(() => { renew.on = false; hits.version++; draw(); });
     return true;
   }
@@ -1654,7 +1775,10 @@
     const active = id => state.names.has(id);
     f.include = f.include.filter(active);
     f.exclude = f.exclude.filter(active);
-    fillSelect($("province"), "All provinces and territories", Object.entries(data.provinces), f.province);
+    f.sectors = f.sectors.filter(id => SECTORS.some(s => s.id === id));
+    // Filters kept from before there were categories: "everyone except these" ticks all three, and "only these" needs no exceptions.
+    if (f.exclude.length && !f.sectors.length) { if (f.include.length) f.exclude = []; else f.sectors = SECTORS.map(s => s.id); }
+    fillSelect($("province"), "All of Canada", Object.entries(data.provinces), f.province);
     f.province = $("province").value;
     fillSelect($("region"), "All locations", Object.entries(data.provinces), f.province);
     $("region").disabled = false;

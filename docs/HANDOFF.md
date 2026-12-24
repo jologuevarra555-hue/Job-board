@@ -22,7 +22,12 @@ The owner sorts every employer into one of three categories. Use these names whe
 - **In-between cases:** hospitals, universities and Crown corporations count as **public** (the owner decided this on 2026-12-22).
   Chat 3 treats the same way, not asked yet: police, school boards, public colleges and health authorities as public; credit
   unions and co-ops as private.
-- The categories are a plan for the chats. They are not in `sources.json` and the board has no filter for them (not asked for yet).
+- **Decided by the owner on 2026-12-24:** Canadian Blood Services is public; Hydro One and Purolator are private.
+- **On the board (2026-12-24):** Job Lens has a section for each category. `pipeline/categories.py` works out an employer's category from the
+  `discover/candidates*.json` list it is on, so a new employer needs nothing more. One that is on no list is shown as private and named in the
+  site build's log; put it right with `"category": "public"`, `"private"` or `"nonprofit"` in its entry in `sources.json`.
+- **Job Lens's employers** are ticks: a whole category (`sectors`, also counts employers added later), single employers besides it (`include`),
+  and the ones unticked in a chosen category (`exclude`). Nothing ticked means everyone. The owner approved this design from a draft.
 
 ## What chat 2 left, by category (2026-12-23, the owner closed chat 2)
 **Private chat**

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from .categories import category, read_lists
 from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
 from .french import language, pay as french_pay
@@ -217,11 +218,15 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None, workers=1) -> dic
     sources = read_json(Path(root) / "sources.json", default=None) or {}
     enabled = [s["id"] for s in sources.get("sources", []) if s.get("enabled")]
     ids = enabled + sorted(set(counts) - set(enabled))
+    lists = read_lists(root)
+    kinds = {s: category(srcs.get(s, {}), lists) for s in ids}
     return {
         "kind": "board", "made": datetime.now(ZoneInfo(DISPLAY_ZONE)).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
         "count": len(out), "with_text": sum(1 for x in out if x["description"]),
-        "sources": [{"id": s, "name": NAMES.get(s) or srcs.get(s, {}).get("company") or s, "count": counts.get(s, 0)}
+        "sources": [{"id": s, "name": NAMES.get(s) or srcs.get(s, {}).get("company") or s, "count": counts.get(s, 0),
+                     "category": kinds[s] or "private"}
                     for s in ids],
+        "unsorted": [s for s in ids if not kinds[s]],          # employers whose category nobody has said yet
         "provinces": PROVINCE_NAMES,
         "locations": sorted({p for x in out for p in x["places"]}, key=lambda p: (p == VARIOUS, p)),
         "jobs": out,

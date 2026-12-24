@@ -93,36 +93,57 @@
 </main>
     <dialog id="filters" aria-labelledby="lensTitle">
       <form id="criteria">
-        <div class="spread"><h2 id="lensTitle"><span data-icon="sliders"></span> Job Lens</h2>
-          <button type="button" id="cancel" aria-label="Close filters">×</button></div>
-        <div class="fields">
-          <details id="employers">
-            <summary>Employers <span id="summary"></span></summary>
-            <input id="lookup" type="search" placeholder="Search employers" aria-label="Search employers">
-            <div id="companies"></div>
-          </details>
-          <fieldset class="location">
-            <legend>Location</legend>
-            <label>Province or territory<select id="province"></select></label>
-            <label>City, town or municipality<select id="place"></select></label>
-            <small>Choose either field. Unconfirmed multi-site jobs appear after local matches.
-              Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
+        <div class="lens-view" id="lensMain">
+          <header><h2 id="lensTitle" tabindex="-1" autofocus>Job Lens</h2>
+            <button type="button" id="cancel" class="round" aria-label="Close filters"><span data-icon="close"></span></button></header>
+          <div class="lens-body">
+            <fieldset>
+              <legend>Employers</legend>
+              <div class="sectors" id="sectors"></div>
+              <button type="button" class="choose" id="choose"><span><b>Choose specific employers</b><small id="summary"></small></span>
+                <span data-icon="next"></span></button>
+            </fieldset>
+            <fieldset>
+              <legend>Location</legend>
+              <div class="pair places-pair">
+                <div class="box"><select id="province" aria-label="Province or territory"></select><span data-icon="down"></span></div>
+                <div class="box"><select id="place" aria-label="City, town or municipality"></select><span data-icon="down"></span></div>
+              </div>
+            </fieldset>
+            <fieldset><legend>Job type</legend><div class="types"><div id="types"></div>
+              <button type="button" id="moreTypes" aria-expanded="false">More types</button></div></fieldset>
+            <fieldset>
+              <legend>Pay</legend>
+              <div class="seg" id="period" role="radiogroup" aria-label="Pay period">
+                <label><input type="radio" name="period" value="year">Yearly</label>
+                <label><input type="radio" name="period" value="hour">Hourly</label>
+              </div>
+              <div class="pair">
+                <div class="box money"><input id="low" aria-label="Lowest pay" type="number" inputmode="decimal" min="0" step="any" placeholder="Lowest"></div>
+                <div class="box money"><input id="high" aria-label="Highest pay" type="number" inputmode="decimal" min="0" step="any" placeholder="Highest"></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Education</legend>
+              <div class="box"><select id="edu" aria-label="Minimum education"></select><span data-icon="down"></span></div>
+            </fieldset>
+            <small>Education is estimated from the posting, so check it before you apply. Jobs whose place is not confirmed come after the
+              local ones. Place names from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
               (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</small>
-          </fieldset>
-          <label>Minimum education<select id="edu"></select>
-            <small>Estimated from posting text. Check the requirements before applying.</small></label>
-          <fieldset><legend>Salary range ($)</legend>
-            <select id="period" aria-label="Pay period"><option value="year">Annual</option><option value="hour">Hourly</option></select>
-            <div class="pair">
-              <input id="low" aria-label="Minimum pay" type="number" min="0" step="any" placeholder="Min">
-              <input id="high" aria-label="Maximum pay" type="number" min="0" step="any" placeholder="Max">
-            </div>
-            <small>Shows overlapping pay ranges in the selected period.</small>
-          </fieldset>
-          <fieldset><legend>Job type</legend><div class="pair" id="types"></div></fieldset>
+          </div>
+          <footer><button type="button" id="clear">Clear all</button><button class="btn primary show" id="apply">Show jobs</button></footer>
         </div>
-        <footer class="spread"><button type="button" id="clear">Clear all</button>
-          <button class="btn primary" id="apply">Show jobs</button></footer>
+        <div class="lens-view" id="lensPick" hidden>
+          <header><button type="button" id="pickBack" class="round" aria-label="Back to Job Lens"><span data-icon="back"></span></button>
+            <h2>Employers</h2><button type="button" id="pickAll">Select all</button></header>
+          <div class="lens-find">
+            <div class="box find"><span data-icon="search"></span>
+              <input id="lookup" type="search" placeholder="Search all employers" aria-label="Search all employers" autocomplete="off" enterkeyhint="search"></div>
+            <div class="seg" id="sectorTabs" role="group" aria-label="Kind of employer"></div>
+          </div>
+          <div class="lens-body" id="companies"></div>
+          <footer><button type="button" id="pickDone">Back</button><button class="btn primary show" id="applyPicked">Show jobs</button></footer>
+        </div>
       </form>
     </dialog>
 <dialog id="preferences" aria-labelledby="prefsTitle">
