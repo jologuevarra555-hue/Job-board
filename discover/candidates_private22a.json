@@ -1,0 +1,770 @@
+{
+ "note": "The Private chat's twenty-second list, part a: technology company names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Akamai Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "akamai.com",
+   "start": [
+    "https://www.akamai.com/careers"
+   ]
+  },
+  {
+   "name": "Amdocs Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "amdocs.com",
+   "start": [
+    "https://www.amdocs.com/careers"
+   ]
+  },
+  {
+   "name": "Arm Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arm.com",
+   "start": [
+    "https://www.arm.com/careers"
+   ]
+  },
+  {
+   "name": "DigitalOcean Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "digitalocean.com",
+   "start": [
+    "https://www.digitalocean.com/careers"
+   ]
+  },
+  {
+   "name": "Docker Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "docker.com",
+   "start": [
+    "https://www.docker.com/careers"
+   ]
+  },
+  {
+   "name": "Docusign Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "docusign.com",
+   "start": [
+    "https://www.docusign.com/careers"
+   ]
+  },
+  {
+   "name": "F5 Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "f5.com",
+   "start": [
+    "https://www.f5.com/careers"
+   ]
+  },
+  {
+   "name": "GoDaddy Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "godaddy.com",
+   "start": [
+    "https://www.godaddy.com/careers"
+   ]
+  },
+  {
+   "name": "Nutanix Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "nutanix.com",
+   "start": [
+    "https://www.nutanix.com/careers"
+   ]
+  },
+  {
+   "name": "Rapid7 Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "rapid7.com",
+   "start": [
+    "https://www.rapid7.com/careers"
+   ]
+  },
+  {
+   "name": "Tenable Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tenable.com",
+   "start": [
+    "https://www.tenable.com/careers"
+   ]
+  },
+  {
+   "name": "Teradata Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "teradata.com",
+   "start": [
+    "https://www.teradata.com/careers"
+   ]
+  },
+  {
+   "name": "Veeam Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "veeam.com",
+   "start": [
+    "https://www.veeam.com/careers"
+   ]
+  },
+  {
+   "name": "Verint Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "verint.com",
+   "start": [
+    "https://www.verint.com/careers"
+   ]
+  },
+  {
+   "name": "Zillow Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "zillow.com",
+   "start": [
+    "https://www.zillow.com/careers"
+   ]
+  },
+  {
+   "name": "Alida",
+   "kind": "private",
+   "province": "ON",
+   "domain": "alida.com",
+   "start": [
+    "https://www.alida.com/careers"
+   ]
+  },
+  {
+   "name": "Bench Accounting",
+   "kind": "private",
+   "province": "BC",
+   "domain": "bench.co",
+   "start": [
+    "https://www.bench.co/careers"
+   ]
+  },
+  {
+   "name": "BlueCat Networks",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bluecatnetworks.com",
+   "start": [
+    "https://www.bluecatnetworks.com/careers"
+   ]
+  },
+  {
+   "name": "Cision Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cision.ca",
+   "start": [
+    "https://www.cision.ca/careers"
+   ]
+  },
+  {
+   "name": "GeoComply",
+   "kind": "private",
+   "province": "BC",
+   "domain": "geocomply.com",
+   "start": [
+    "https://www.geocomply.com/careers"
+   ]
+  },
+  {
+   "name": "Ground News",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ground.news",
+   "start": [
+    "https://www.ground.news/careers"
+   ]
+  },
+  {
+   "name": "Igloo Software",
+   "kind": "private",
+   "province": "ON",
+   "domain": "igloosoftware.com",
+   "start": [
+    "https://www.igloosoftware.com/careers"
+   ]
+  },
+  {
+   "name": "Influitive",
+   "kind": "private",
+   "province": "ON",
+   "domain": "influitive.com",
+   "start": [
+    "https://www.influitive.com/careers"
+   ]
+  },
+  {
+   "name": "Ivanti Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ivanti.com",
+   "start": [
+    "https://www.ivanti.com/careers"
+   ]
+  },
+  {
+   "name": "Maropost",
+   "kind": "private",
+   "province": "ON",
+   "domain": "maropost.com",
+   "start": [
+    "https://www.maropost.com/careers"
+   ]
+  },
+  {
+   "name": "Q4 Inc.",
+   "kind": "private",
+   "province": "ON",
+   "domain": "q4inc.com",
+   "start": [
+    "https://www.q4inc.com/careers"
+   ]
+  },
+  {
+   "name": "SMART Technologies",
+   "kind": "private",
+   "province": "AB",
+   "domain": "smarttech.com",
+   "start": [
+    "https://www.smarttech.com/careers"
+   ]
+  },
+  {
+   "name": "SurveyMonkey Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "surveymonkey.com",
+   "start": [
+    "https://www.surveymonkey.com/careers"
+   ]
+  },
+  {
+   "name": "Symend",
+   "kind": "private",
+   "province": "AB",
+   "domain": "symend.com",
+   "start": [
+    "https://www.symend.com/careers"
+   ]
+  },
+  {
+   "name": "TextNow",
+   "kind": "private",
+   "province": "ON",
+   "domain": "textnow.com",
+   "start": [
+    "https://www.textnow.com/careers"
+   ]
+  },
+  {
+   "name": "Tealbook",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tealbook.com",
+   "start": [
+    "https://www.tealbook.com/careers"
+   ]
+  },
+  {
+   "name": "Uberflip",
+   "kind": "private",
+   "province": "ON",
+   "domain": "uberflip.com",
+   "start": [
+    "https://www.uberflip.com/careers"
+   ]
+  },
+  {
+   "name": "Vendasta",
+   "kind": "private",
+   "province": "SK",
+   "domain": "vendasta.com",
+   "start": [
+    "https://www.vendasta.com/careers"
+   ]
+  },
+  {
+   "name": "7shifts",
+   "kind": "private",
+   "province": "SK",
+   "domain": "7shifts.com",
+   "start": [
+    "https://www.7shifts.com/careers"
+   ]
+  },
+  {
+   "name": "ACTO",
+   "kind": "private",
+   "province": "ON",
+   "domain": "acto.com",
+   "start": [
+    "https://www.acto.com/careers"
+   ]
+  },
+  {
+   "name": "Applied Systems Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "appliedsystems.com",
+   "start": [
+    "https://www.appliedsystems.com/careers"
+   ]
+  },
+  {
+   "name": "BioRender",
+   "kind": "private",
+   "province": "ON",
+   "domain": "biorender.com",
+   "start": [
+    "https://www.biorender.com/careers"
+   ]
+  },
+  {
+   "name": "BlueDot",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bluedot.global",
+   "start": [
+    "https://www.bluedot.global/careers"
+   ]
+  },
+  {
+   "name": "Boast AI",
+   "kind": "private",
+   "province": "AB",
+   "domain": "boast.ai",
+   "start": [
+    "https://www.boast.ai/careers"
+   ]
+  },
+  {
+   "name": "Certn",
+   "kind": "private",
+   "province": "BC",
+   "domain": "certn.co",
+   "start": [
+    "https://www.certn.co/careers"
+   ]
+  },
+  {
+   "name": "Checkfront",
+   "kind": "private",
+   "province": "BC",
+   "domain": "checkfront.com",
+   "start": [
+    "https://www.checkfront.com/careers"
+   ]
+  },
+  {
+   "name": "Cinchy",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cinchy.com",
+   "start": [
+    "https://www.cinchy.com/careers"
+   ]
+  },
+  {
+   "name": "ContactMonkey",
+   "kind": "private",
+   "province": "ON",
+   "domain": "contactmonkey.com",
+   "start": [
+    "https://www.contactmonkey.com/careers"
+   ]
+  },
+  {
+   "name": "Cority",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cority.com",
+   "start": [
+    "https://www.cority.com/careers"
+   ]
+  },
+  {
+   "name": "Cymax Group",
+   "kind": "private",
+   "province": "BC",
+   "domain": "cymaxgroup.com",
+   "start": [
+    "https://www.cymaxgroup.com/careers"
+   ]
+  },
+  {
+   "name": "DOZR",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dozr.com",
+   "start": [
+    "https://www.dozr.com/careers"
+   ]
+  },
+  {
+   "name": "Eddyfi Technologies",
+   "kind": "private",
+   "province": "QC",
+   "domain": "eddyfi.com",
+   "start": [
+    "https://www.eddyfi.com/careers"
+   ]
+  },
+  {
+   "name": "Flinks",
+   "kind": "private",
+   "province": "QC",
+   "domain": "flinks.com",
+   "start": [
+    "https://www.flinks.com/careers"
+   ]
+  },
+  {
+   "name": "Flybits",
+   "kind": "private",
+   "province": "ON",
+   "domain": "flybits.com",
+   "start": [
+    "https://www.flybits.com/careers"
+   ]
+  },
+  {
+   "name": "Function Point",
+   "kind": "private",
+   "province": "BC",
+   "domain": "functionpoint.com",
+   "start": [
+    "https://www.functionpoint.com/careers"
+   ]
+  },
+  {
+   "name": "HostPapa",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hostpapa.ca",
+   "start": [
+    "https://www.hostpapa.ca/careers"
+   ]
+  },
+  {
+   "name": "InvestorCOM",
+   "kind": "private",
+   "province": "ON",
+   "domain": "investorcom.com",
+   "start": [
+    "https://www.investorcom.com/careers"
+   ]
+  },
+  {
+   "name": "iQmetrix",
+   "kind": "private",
+   "province": "SK",
+   "domain": "iqmetrix.com",
+   "start": [
+    "https://www.iqmetrix.com/careers"
+   ]
+  },
+  {
+   "name": "Perseus Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "csiperseus.com",
+   "start": [
+    "https://www.csiperseus.com/careers"
+   ]
+  },
+  {
+   "name": "Vela Software",
+   "kind": "private",
+   "province": "ON",
+   "domain": "velasoftwaregroup.com",
+   "start": [
+    "https://www.velasoftwaregroup.com/careers"
+   ]
+  },
+  {
+   "name": "Lumine Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "luminegroup.com",
+   "start": [
+    "https://www.luminegroup.com/careers"
+   ]
+  },
+  {
+   "name": "Kaseya Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "kaseya.com",
+   "start": [
+    "https://www.kaseya.com/careers"
+   ]
+  },
+  {
+   "name": "Knak",
+   "kind": "private",
+   "province": "ON",
+   "domain": "knak.com",
+   "start": [
+    "https://www.knak.com/careers"
+   ]
+  },
+  {
+   "name": "Mappedin",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mappedin.com",
+   "start": [
+    "https://www.mappedin.com/careers"
+   ]
+  },
+  {
+   "name": "Martello Technologies",
+   "kind": "private",
+   "province": "ON",
+   "domain": "martellotech.com",
+   "start": [
+    "https://www.martellotech.com/careers"
+   ]
+  },
+  {
+   "name": "MindBridge",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mindbridge.ai",
+   "start": [
+    "https://www.mindbridge.ai/careers"
+   ]
+  },
+  {
+   "name": "Nakisa",
+   "kind": "private",
+   "province": "QC",
+   "domain": "nakisa.com",
+   "start": [
+    "https://www.nakisa.com/careers"
+   ]
+  },
+  {
+   "name": "Nanoleaf",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nanoleaf.me",
+   "start": [
+    "https://www.nanoleaf.me/careers"
+   ]
+  },
+  {
+   "name": "Opencare",
+   "kind": "private",
+   "province": "ON",
+   "domain": "opencare.com",
+   "start": [
+    "https://www.opencare.com/careers"
+   ]
+  },
+  {
+   "name": "PartnerStack",
+   "kind": "private",
+   "province": "ON",
+   "domain": "partnerstack.com",
+   "start": [
+    "https://www.partnerstack.com/careers"
+   ]
+  },
+  {
+   "name": "Peak Power",
+   "kind": "private",
+   "province": "ON",
+   "domain": "peakpowerenergy.com",
+   "start": [
+    "https://www.peakpowerenergy.com/careers"
+   ]
+  },
+  {
+   "name": "ProNavigator",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pronavigator.ai",
+   "start": [
+    "https://www.pronavigator.ai/careers"
+   ]
+  },
+  {
+   "name": "PureFacts Financial Solutions",
+   "kind": "private",
+   "province": "ON",
+   "domain": "purefacts.com",
+   "start": [
+    "https://www.purefacts.com/careers"
+   ]
+  },
+  {
+   "name": "Reliq Health Technologies",
+   "kind": "private",
+   "province": "ON",
+   "domain": "reliqhealth.com",
+   "start": [
+    "https://www.reliqhealth.com/careers"
+   ]
+  },
+  {
+   "name": "Resolver",
+   "kind": "private",
+   "province": "ON",
+   "domain": "resolver.com",
+   "start": [
+    "https://www.resolver.com/careers"
+   ]
+  },
+  {
+   "name": "Ritual",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ritual.co",
+   "start": [
+    "https://www.ritual.co/careers"
+   ]
+  },
+  {
+   "name": "Statflo",
+   "kind": "private",
+   "province": "ON",
+   "domain": "statflo.com",
+   "start": [
+    "https://www.statflo.com/careers"
+   ]
+  },
+  {
+   "name": "Swept",
+   "kind": "private",
+   "province": "NS",
+   "domain": "sweptworks.com",
+   "start": [
+    "https://www.sweptworks.com/careers"
+   ]
+  },
+  {
+   "name": "Varicent",
+   "kind": "private",
+   "province": "ON",
+   "domain": "varicent.com",
+   "start": [
+    "https://www.varicent.com/careers"
+   ]
+  },
+  {
+   "name": "Viafoura",
+   "kind": "private",
+   "province": "ON",
+   "domain": "viafoura.com",
+   "start": [
+    "https://www.viafoura.com/careers"
+   ]
+  },
+  {
+   "name": "Vubiquity Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "vubiquity.com",
+   "start": [
+    "https://www.vubiquity.com/careers"
+   ]
+  },
+  {
+   "name": "Voices",
+   "kind": "private",
+   "province": "ON",
+   "domain": "voices.com",
+   "start": [
+    "https://www.voices.com/careers"
+   ]
+  },
+  {
+   "name": "WorkJam",
+   "kind": "private",
+   "province": "QC",
+   "domain": "workjam.com",
+   "start": [
+    "https://www.workjam.com/careers"
+   ]
+  },
+  {
+   "name": "Zoocasa",
+   "kind": "private",
+   "province": "ON",
+   "domain": "zoocasa.com",
+   "start": [
+    "https://www.zoocasa.com/careers"
+   ]
+  },
+  {
+   "name": "Zafin",
+   "kind": "private",
+   "province": "BC",
+   "domain": "zafin.com",
+   "start": [
+    "https://www.zafin.com/careers"
+   ]
+  },
+  {
+   "name": "Super.com",
+   "kind": "private",
+   "province": "ON",
+   "domain": "super.com",
+   "start": [
+    "https://www.super.com/careers"
+   ]
+  },
+  {
+   "name": "Prodigy Education",
+   "kind": "private",
+   "province": "ON",
+   "domain": "prodigygame.com",
+   "start": [
+    "https://www.prodigygame.com/careers"
+   ]
+  },
+  {
+   "name": "Kira (Litera Canada)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "litera.com",
+   "start": [
+    "https://www.litera.com/careers"
+   ]
+  },
+  {
+   "name": "Humi (Employment Hero Canada)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "humi.ca",
+   "start": [
+    "https://www.humi.ca/careers"
+   ]
+  },
+  {
+   "name": "Moka",
+   "kind": "private",
+   "province": "QC",
+   "domain": "moka.ai",
+   "start": [
+    "https://www.moka.ai/careers"
+   ]
+  }
+ ]
+}

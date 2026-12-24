@@ -79,6 +79,8 @@ class PlaceInTheAddress(unittest.TestCase):
                 ("St_-John-apos-s-Planner-NL-A1B-3Z9/5/", "Planner", "St. John's, NL"),
                 ("Toronto-ON-Tax-Manager-ON-M5H-0A9/1/", "Tax Manager", "Toronto, ON"),
                 ("RICHMOND-HILL-Planner-ON-L4C-4Y5/2/", "Planner", "Richmond Hill, ON"),
+                # Mohawk writes the postal code without a dash
+                ("Concord-ARCHITECTURAL-REP-II-CANADA-Onta-L4K5M8/1446838900/", "ARCHITECTURAL REP II - CANADA", "Concord, ON"),
                 # Olymel's addresses drop or change the signs of the title
                 ("Boucherville-CaristeManoeuvre-Nuit-Qu%C3%A9b-J4B-8P4/6/", "Cariste/Manoeuvre - Nuit", "Boucherville, QC"),
                 ("Boucherville-Directeur_trice-comptabilit%C3%A9-Qu%C3%A9b-J4B-5Y1/7/", "Directeur.trice comptabilité", "Boucherville, QC"),
@@ -93,6 +95,30 @@ class PlaceInTheAddress(unittest.TestCase):
                             ("Fremont%2C-CA-PTPE-Engineer%2C-Onsite%2C-Fremont-CA-Unit/1/", "PTPE Engineer, Onsite, Fremont CA"),      # California
                             ("Planner/4/", "Planner")):
             self.assertIsNone(sf_rmk._place_in_address(self.SITE + slug, title))
+
+
+class PageOfParts(unittest.TestCase):
+    """ENGIE's and Louisiana-Pacific's pages (read 2026-12-24) name no part as the description: every line and text is one ".joblayouttoken"."""
+    PART = '<div class="joblayouttoken displayDTM"><div class="inner"><div class="row"><span class="{}">{}</span><span>{}</span></div></div></div>'
+
+    def page(self, *parts):
+        return ('<html><head><meta property="og:title" content="Senior Electrical Engineer"></head><body><h1></h1><div class="job">'
+                + "".join(self.PART.format("joblayouttoken-label" if label else "", label, value) for label, value in parts) + "</div></body></html>")
+
+    def test_the_long_parts_are_the_posting(self):
+        duties = "<p>" + "You will look after the wind farms of the region. " * 8 + "</p>"
+        r = sf_rmk.parse_job_page(self.page(("", "<h1>Senior Electrical Engineer</h1>"), ("Posting Start Date:", "11/18/26"),
+                                            ("", '<span itemprop="description"></span>'), ("", duties), ("Pay Basis:", "Annual"),
+                                            ("Minimum Base Salary:", "90,000")),
+                                  "https://jobs.engie.com/job/ESSEX-Senior-Electrical-Engineer-ON-N0R-1G0/1377414555/")
+        self.assertEqual((r["title"], r["location"]), ("Senior Electrical Engineer", "Essex, ON"))
+        self.assertTrue(r["text"].startswith("You will look after the wind farms"))
+        self.assertTrue(r["text"].endswith("90,000"))
+        self.assertNotIn("Annual", r["text"])
+
+    def test_a_page_without_a_long_part_is_an_error(self):
+        with self.assertRaises(sf_rmk.ParseError):
+            sf_rmk.parse_job_page(self.page(("", "<h1>Welder</h1>"), ("Requisition ID:", "74546")), "https://jobs.engie.com/job/x/1/")
 
 
 class Sitemap(unittest.TestCase):

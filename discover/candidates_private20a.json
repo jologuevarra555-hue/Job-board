@@ -1,0 +1,815 @@
+{
+ "note": "The Private chat's twentieth list, part a: drug, medical device, optical, dental, household and engineering software names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Bracco Imaging Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bracco.com",
+   "start": [
+    "https://www.bracco.com/careers"
+   ]
+  },
+  {
+   "name": "CSL Behring Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cslbehring.ca",
+   "start": [
+    "https://www.cslbehring.ca/careers"
+   ]
+  },
+  {
+   "name": "Danaher Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "danaher.com",
+   "start": [
+    "https://www.danaher.com/careers"
+   ]
+  },
+  {
+   "name": "Eisai Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "eisai.ca",
+   "start": [
+    "https://www.eisai.ca/careers"
+   ]
+  },
+  {
+   "name": "EMD Serono Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "emdgroup.com",
+   "start": [
+    "https://www.emdgroup.com/careers"
+   ]
+  },
+  {
+   "name": "Endo (Paladin Pharma)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "endo.com",
+   "start": [
+    "https://www.endo.com/careers"
+   ]
+  },
+  {
+   "name": "Ferring Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ferring.ca",
+   "start": [
+    "https://www.ferring.ca/careers"
+   ]
+  },
+  {
+   "name": "Galderma Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "galderma.com",
+   "start": [
+    "https://www.galderma.com/careers"
+   ]
+  },
+  {
+   "name": "Grifols Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "grifols.com",
+   "start": [
+    "https://www.grifols.com/careers"
+   ]
+  },
+  {
+   "name": "Incyte Biosciences Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "incyte.com",
+   "start": [
+    "https://www.incyte.com/careers"
+   ]
+  },
+  {
+   "name": "Innomar Strategies",
+   "kind": "private",
+   "province": "ON",
+   "domain": "innomar-strategies.com",
+   "start": [
+    "https://www.innomar-strategies.com/careers"
+   ]
+  },
+  {
+   "name": "Intuitive Surgical Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "intuitive.com",
+   "start": [
+    "https://www.intuitive.com/careers"
+   ]
+  },
+  {
+   "name": "Lantheus Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lantheus.com",
+   "start": [
+    "https://www.lantheus.com/careers"
+   ]
+  },
+  {
+   "name": "LEO Pharma Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "leo-pharma.ca",
+   "start": [
+    "https://www.leo-pharma.ca/careers"
+   ]
+  },
+  {
+   "name": "Merz Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "merz.com",
+   "start": [
+    "https://www.merz.com/careers"
+   ]
+  },
+  {
+   "name": "Mitsubishi Tanabe Pharma Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mt-pharma.ca",
+   "start": [
+    "https://www.mt-pharma.ca/careers"
+   ]
+  },
+  {
+   "name": "Organon Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "organon.com",
+   "start": [
+    "https://www.organon.com/careers"
+   ]
+  },
+  {
+   "name": "Sun Pharma Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sunpharma.com",
+   "start": [
+    "https://www.sunpharma.com/careers"
+   ]
+  },
+  {
+   "name": "UCB Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ucb-canada.ca",
+   "start": [
+    "https://www.ucb-canada.ca/careers"
+   ]
+  },
+  {
+   "name": "Valneva Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "valneva.com",
+   "start": [
+    "https://www.valneva.com/careers"
+   ]
+  },
+  {
+   "name": "ViiV Healthcare Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "viivhealthcare.com",
+   "start": [
+    "https://www.viivhealthcare.com/careers"
+   ]
+  },
+  {
+   "name": "ZOLL Medical Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "zoll.com",
+   "start": [
+    "https://www.zoll.com/careers"
+   ]
+  },
+  {
+   "name": "QuidelOrtho Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "quidelortho.com",
+   "start": [
+    "https://www.quidelortho.com/careers"
+   ]
+  },
+  {
+   "name": "Sysmex Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sysmex.com",
+   "start": [
+    "https://www.sysmex.com/careers"
+   ]
+  },
+  {
+   "name": "Beckman Coulter Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "beckmancoulter.com",
+   "start": [
+    "https://www.beckmancoulter.com/careers"
+   ]
+  },
+  {
+   "name": "Illumina Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "illumina.com",
+   "start": [
+    "https://www.illumina.com/careers"
+   ]
+  },
+  {
+   "name": "QIAGEN Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "qiagen.com",
+   "start": [
+    "https://www.qiagen.com/careers"
+   ]
+  },
+  {
+   "name": "Bio-Rad Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bio-rad.com",
+   "start": [
+    "https://www.bio-rad.com/careers"
+   ]
+  },
+  {
+   "name": "Repare Therapeutics",
+   "kind": "private",
+   "province": "QC",
+   "domain": "reparerx.com",
+   "start": [
+    "https://www.reparerx.com/careers"
+   ]
+  },
+  {
+   "name": "Altasciences",
+   "kind": "private",
+   "province": "QC",
+   "domain": "altasciences.com",
+   "start": [
+    "https://www.altasciences.com/careers"
+   ]
+  },
+  {
+   "name": "Medpace Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "medpace.com",
+   "start": [
+    "https://www.medpace.com/careers"
+   ]
+  },
+  {
+   "name": "Alimentiv",
+   "kind": "private",
+   "province": "ON",
+   "domain": "alimentiv.com",
+   "start": [
+    "https://www.alimentiv.com/careers"
+   ]
+  },
+  {
+   "name": "Clarivate Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "clarivate.com",
+   "start": [
+    "https://www.clarivate.com/careers"
+   ]
+  },
+  {
+   "name": "Dalton Pharma Services",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dalton.com",
+   "start": [
+    "https://www.dalton.com/careers"
+   ]
+  },
+  {
+   "name": "Piramal Pharma Solutions Aurora",
+   "kind": "private",
+   "province": "ON",
+   "domain": "piramalpharmasolutions.com",
+   "start": [
+    "https://www.piramalpharmasolutions.com/careers"
+   ]
+  },
+  {
+   "name": "Delpharm Boucherville",
+   "kind": "private",
+   "province": "QC",
+   "domain": "delpharm.com",
+   "start": [
+    "https://www.delpharm.com/careers"
+   ]
+  },
+  {
+   "name": "Contract Pharmaceuticals Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cplltd.com",
+   "start": [
+    "https://www.cplltd.com/careers"
+   ]
+  },
+  {
+   "name": "Synaptive Medical",
+   "kind": "private",
+   "province": "ON",
+   "domain": "synaptivemedical.com",
+   "start": [
+    "https://www.synaptivemedical.com/careers"
+   ]
+  },
+  {
+   "name": "Conavi Medical",
+   "kind": "private",
+   "province": "ON",
+   "domain": "conavi.com",
+   "start": [
+    "https://www.conavi.com/careers"
+   ]
+  },
+  {
+   "name": "Profound Medical",
+   "kind": "private",
+   "province": "ON",
+   "domain": "profoundmedical.com",
+   "start": [
+    "https://www.profoundmedical.com/careers"
+   ]
+  },
+  {
+   "name": "Kardium",
+   "kind": "private",
+   "province": "BC",
+   "domain": "kardium.com",
+   "start": [
+    "https://www.kardium.com/careers"
+   ]
+  },
+  {
+   "name": "StarFish Medical",
+   "kind": "private",
+   "province": "BC",
+   "domain": "starfishmedical.com",
+   "start": [
+    "https://www.starfishmedical.com/careers"
+   ]
+  },
+  {
+   "name": "Verathon Medical Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "verathon.com",
+   "start": [
+    "https://www.verathon.com/careers"
+   ]
+  },
+  {
+   "name": "Arjo Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "arjo.com",
+   "start": [
+    "https://www.arjo.com/careers"
+   ]
+  },
+  {
+   "name": "Invacare Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "invacare.com",
+   "start": [
+    "https://www.invacare.com/careers"
+   ]
+  },
+  {
+   "name": "Permobil Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "permobil.com",
+   "start": [
+    "https://www.permobil.com/careers"
+   ]
+  },
+  {
+   "name": "Ottobock Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ottobock.com",
+   "start": [
+    "https://www.ottobock.com/careers"
+   ]
+  },
+  {
+   "name": "Össur Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ossur.com",
+   "start": [
+    "https://www.ossur.com/careers"
+   ]
+  },
+  {
+   "name": "Amylior",
+   "kind": "private",
+   "province": "QC",
+   "domain": "amylior.com",
+   "start": [
+    "https://www.amylior.com/careers"
+   ]
+  },
+  {
+   "name": "Handicare Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "handicare.com",
+   "start": [
+    "https://www.handicare.com/careers"
+   ]
+  },
+  {
+   "name": "Solventum Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "solventum.com",
+   "start": [
+    "https://www.solventum.com/careers"
+   ]
+  },
+  {
+   "name": "Essity Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "essity.com",
+   "start": [
+    "https://www.essity.com/careers"
+   ]
+  },
+  {
+   "name": "Convatec Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "convatec.com",
+   "start": [
+    "https://www.convatec.com/careers"
+   ]
+  },
+  {
+   "name": "Hollister Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hollister.com",
+   "start": [
+    "https://www.hollister.com/careers"
+   ]
+  },
+  {
+   "name": "Mölnlycke Health Care Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "molnlycke.com",
+   "start": [
+    "https://www.molnlycke.com/careers"
+   ]
+  },
+  {
+   "name": "Teleflex Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "teleflex.com",
+   "start": [
+    "https://www.teleflex.com/careers"
+   ]
+  },
+  {
+   "name": "ICU Medical Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "icumed.com",
+   "start": [
+    "https://www.icumed.com/careers"
+   ]
+  },
+  {
+   "name": "B. Braun of Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bbraun.com",
+   "start": [
+    "https://www.bbraun.com/careers"
+   ]
+  },
+  {
+   "name": "Terumo Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "terumo.com",
+   "start": [
+    "https://www.terumo.com/careers"
+   ]
+  },
+  {
+   "name": "W. L. Gore Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gore.com",
+   "start": [
+    "https://www.gore.com/careers"
+   ]
+  },
+  {
+   "name": "Masimo Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "masimo.com",
+   "start": [
+    "https://www.masimo.com/careers"
+   ]
+  },
+  {
+   "name": "Fisher & Paykel Healthcare Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "fphcare.com",
+   "start": [
+    "https://www.fphcare.com/careers"
+   ]
+  },
+  {
+   "name": "VitalAire Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "vitalaire.ca",
+   "start": [
+    "https://www.vitalaire.ca/careers"
+   ]
+  },
+  {
+   "name": "Medigas (Linde)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "medigas.com",
+   "start": [
+    "https://www.medigas.com/careers"
+   ]
+  },
+  {
+   "name": "Respiron Care-Plus",
+   "kind": "private",
+   "province": "ON",
+   "domain": "respiron.ca",
+   "start": [
+    "https://www.respiron.ca/careers"
+   ]
+  },
+  {
+   "name": "Qualicare",
+   "kind": "private",
+   "province": "ON",
+   "domain": "qualicare.com",
+   "start": [
+    "https://www.qualicare.com/careers"
+   ]
+  },
+  {
+   "name": "TLC Laser Eye Centers",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tlcvision.com",
+   "start": [
+    "https://www.tlcvision.com/careers"
+   ]
+  },
+  {
+   "name": "Herzig Eye Institute",
+   "kind": "private",
+   "province": "ON",
+   "domain": "herzig-eye.com",
+   "start": [
+    "https://www.herzig-eye.com/careers"
+   ]
+  },
+  {
+   "name": "BonLook",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bonlook.com",
+   "start": [
+    "https://www.bonlook.com/careers"
+   ]
+  },
+  {
+   "name": "Bailey Nelson Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "baileynelson.ca",
+   "start": [
+    "https://www.baileynelson.ca/careers"
+   ]
+  },
+  {
+   "name": "Warby Parker Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "warbyparker.com",
+   "start": [
+    "https://www.warbyparker.com/careers"
+   ]
+  },
+  {
+   "name": "Lobe Santé auditive",
+   "kind": "private",
+   "province": "QC",
+   "domain": "lobe.ca",
+   "start": [
+    "https://www.lobe.ca/careers"
+   ]
+  },
+  {
+   "name": "Groupe Lapointe (Centres dentaires Lapointe)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "centresdentaireslapointe.com",
+   "start": [
+    "https://www.centresdentaireslapointe.com/careers"
+   ]
+  },
+  {
+   "name": "Envista Canada (Nobel Biocare, Kerr)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "envistaco.com",
+   "start": [
+    "https://www.envistaco.com/careers"
+   ]
+  },
+  {
+   "name": "Sinclair Dental",
+   "kind": "private",
+   "province": "BC",
+   "domain": "sinclairdental.com",
+   "start": [
+    "https://www.sinclairdental.com/careers"
+   ]
+  },
+  {
+   "name": "Energizer Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "energizerholdings.com",
+   "start": [
+    "https://www.energizerholdings.com/careers"
+   ]
+  },
+  {
+   "name": "Duracell Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "duracell.ca",
+   "start": [
+    "https://www.duracell.ca/careers"
+   ]
+  },
+  {
+   "name": "Spectrum Brands Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "spectrumbrands.com",
+   "start": [
+    "https://www.spectrumbrands.com/careers"
+   ]
+  },
+  {
+   "name": "BIC Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bic.com",
+   "start": [
+    "https://www.bic.com/careers"
+   ]
+  },
+  {
+   "name": "Kao Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kao.com",
+   "start": [
+    "https://www.kao.com/careers"
+   ]
+  },
+  {
+   "name": "Perrigo Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "perrigo.com",
+   "start": [
+    "https://www.perrigo.com/careers"
+   ]
+  },
+  {
+   "name": "Hisense Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hisense-canada.com",
+   "start": [
+    "https://www.hisense-canada.com/careers"
+   ]
+  },
+  {
+   "name": "Acer Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "acer.com",
+   "start": [
+    "https://www.acer.com/careers"
+   ]
+  },
+  {
+   "name": "ASUS Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "asus.com",
+   "start": [
+    "https://www.asus.com/careers"
+   ]
+  },
+  {
+   "name": "NEC Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "nec.com",
+   "start": [
+    "https://www.nec.com/careers"
+   ]
+  },
+  {
+   "name": "Bentley Systems Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bentley.com",
+   "start": [
+    "https://www.bentley.com/careers"
+   ]
+  },
+  {
+   "name": "Dassault Systèmes Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "3ds.com",
+   "start": [
+    "https://www.3ds.com/careers"
+   ]
+  },
+  {
+   "name": "PTC Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ptc.com",
+   "start": [
+    "https://www.ptc.com/careers"
+   ]
+  },
+  {
+   "name": "Ansys Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ansys.com",
+   "start": [
+    "https://www.ansys.com/careers"
+   ]
+  },
+  {
+   "name": "Altair Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "altair.com",
+   "start": [
+    "https://www.altair.com/careers"
+   ]
+  }
+ ]
+}

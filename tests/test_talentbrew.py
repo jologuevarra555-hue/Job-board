@@ -47,6 +47,15 @@ class TalentBrew(unittest.TestCase):
                  (base % ("new-brunswick-canada", "1/3"), None), ("https://x.example/en/location/ontario-california-united-states-jobs/1/6252001-5/4", None)]
         self.assertEqual(T.towns(pages), {"canada", "moose-jaw", "st-johns", "new-brunswick"})
 
+    def test_a_site_in_french_only(self):                                 # jobs.unifirst.ca, 2026-12-24
+        base = "https://jobs.unifirst.ca/"
+        pages = [(base + "lieu/offresdemploi-kelowna-colombie-britannique-canada/22524/6251999-5909050-5990579/4", None),
+                 (base + "lieu/offresdemploi-louisville-kentucky-etats-unis/22524/6252001-6254925-4299276/4", None),
+                 (base + "emploi/kelowna/production-generale-unifirst-canada/22524/104984982960", None),
+                 (base + "emploi/louisville/production-team-partner-unifirst/22524/104971154720", None)]
+        self.assertEqual(T.towns(pages), {"canada", "kelowna"})
+        self.assertEqual([r["job_id"] for r in T.job_rows(pages, base)], ["104984982960"])
+
     def test_saves_jobs_in_canada(self):
         r, saved, opened = self.run_it(lambda u: SITEMAP if "sitemap" in u else page(more=[("Ulm", "Baden", "Germany"), ("Vaughan", "Ontario", "CA")]))
         self.assertEqual((r.status, len(saved["postings"]), len(opened)), ("ok", 2, 3))

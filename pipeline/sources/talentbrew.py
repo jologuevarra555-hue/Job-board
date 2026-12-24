@@ -18,10 +18,12 @@ from ..urls import canonical, same_site
 from . import listed_jobs, schema_jobs
 from .schema_jobs import ParseError
 
-CANADA = re.compile(r"/location/([^/]+)-jobs/\d+/6251999(?:-[\d-]+)?/\d+/?$")
-JOB = re.compile(r"/job/([^/]+)/([^/]+)/\d+/(\d+)/?$")
+# UniFirst's Canadian site is in French only: ".../lieu/offresdemploi-calgary-alberta-canada/...", ".../emploi/calgary/<title>/..." (2026-12-24)
+CANADA = re.compile(r"/(?:location/([^/]+)-jobs|lieu/offresdemploi-([^/]+))/\d+/6251999(?:-[\d-]+)?/\d+/?$")
+JOB = re.compile(r"/(?:job|emploi)/([^/]+)/([^/]+)/\d+/(\d+)/?$")
 PROVINCES = ("newfoundland-and-labrador", "prince-edward-island", "northwest-territories", "british-columbia", "new-brunswick",
-             "nova-scotia", "saskatchewan", "manitoba", "ontario", "alberta", "nunavut", "quebec", "yukon")
+             "nova-scotia", "saskatchewan", "manitoba", "ontario", "alberta", "nunavut", "quebec", "yukon",
+             "colombie-britannique", "nouveau-brunswick", "nouvelle-ecosse")
 COUNTRY = {"ca": "Canada", "can": "Canada"}
 
 
@@ -32,7 +34,7 @@ def towns(pages) -> set:
         m = CANADA.search(urlsplit(url).path)
         if not m:
             continue
-        name = re.sub(r"-?canada$", "", unquote(m.group(1)).lower())
+        name = re.sub(r"-?canada$", "", unquote(m.group(1) or m.group(2)).lower())
         for p in PROVINCES:
             if name != p and name.endswith("-" + p):
                 name = name[:-len(p) - 1]

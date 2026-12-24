@@ -32,7 +32,8 @@ def _label(text, name):
 def _place(*said):
     """The first of these that names a town. Reena's "Location" is often a program ("Battle Centre/Day Services") and its
     address stands under "Department"; when neither names a town, the place in sources.json is used."""
-    return next((s for s in said if s and resolve("", s, "")[0]), None)
+    return next((s for s in said if s and resolve("", s, "")[0]), None) or \
+        next((s for s in said if re.match(r"Canada-", s or "")), None)       # Align: "Canada-Ontario-Field based"
 
 
 def _coded(label, codes):

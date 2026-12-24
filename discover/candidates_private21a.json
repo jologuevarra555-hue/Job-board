@@ -1,0 +1,554 @@
+{
+ "note": "The Private chat's twenty-first list, part a: trucking, storage, hotel, ski, leisure, air, bus and building service names that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-24. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Kindersley Transport",
+   "kind": "private",
+   "province": "SK",
+   "domain": "kindersleytransport.com",
+   "start": [
+    "https://www.kindersleytransport.com/careers"
+   ]
+  },
+  {
+   "name": "Titanium Transportation Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "ttgi.com",
+   "start": [
+    "https://www.ttgi.com/careers"
+   ]
+  },
+  {
+   "name": "Highlight Motor Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "highlightmotor.com",
+   "start": [
+    "https://www.highlightmotor.com/careers"
+   ]
+  },
+  {
+   "name": "Musket Transport",
+   "kind": "private",
+   "province": "ON",
+   "domain": "musket.ca",
+   "start": [
+    "https://www.musket.ca/careers"
+   ]
+  },
+  {
+   "name": "Polaris Transportation Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "polaristransport.com",
+   "start": [
+    "https://www.polaristransport.com/careers"
+   ]
+  },
+  {
+   "name": "Fuel Transport",
+   "kind": "private",
+   "province": "QC",
+   "domain": "fueltransport.com",
+   "start": [
+    "https://www.fueltransport.com/careers"
+   ]
+  },
+  {
+   "name": "OmniTRAX Canada",
+   "kind": "private",
+   "province": "MB",
+   "domain": "omnitrax.com",
+   "start": [
+    "https://www.omnitrax.com/careers"
+   ]
+  },
+  {
+   "name": "Landtran Systems",
+   "kind": "private",
+   "province": "AB",
+   "domain": "landtran.com",
+   "start": [
+    "https://www.landtran.com/careers"
+   ]
+  },
+  {
+   "name": "Clark Freightways",
+   "kind": "private",
+   "province": "BC",
+   "domain": "clarkfreightways.com",
+   "start": [
+    "https://www.clarkfreightways.com/careers"
+   ]
+  },
+  {
+   "name": "Hercules SLR",
+   "kind": "private",
+   "province": "NS",
+   "domain": "herculesslr.com",
+   "start": [
+    "https://www.herculesslr.com/careers"
+   ]
+  },
+  {
+   "name": "Overland West Freight Lines",
+   "kind": "private",
+   "province": "BC",
+   "domain": "overlandwest.ca",
+   "start": [
+    "https://www.overlandwest.ca/careers"
+   ]
+  },
+  {
+   "name": "Hapag-Lloyd Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "hapag-lloyd.com",
+   "start": [
+    "https://www.hapag-lloyd.com/careers"
+   ]
+  },
+  {
+   "name": "Cole International",
+   "kind": "private",
+   "province": "AB",
+   "domain": "cole.ca",
+   "start": [
+    "https://www.cole.ca/careers"
+   ]
+  },
+  {
+   "name": "Trenton Cold Storage",
+   "kind": "private",
+   "province": "ON",
+   "domain": "trentoncoldstorage.com",
+   "start": [
+    "https://www.trentoncoldstorage.com/careers"
+   ]
+  },
+  {
+   "name": "NRI 3PL",
+   "kind": "private",
+   "province": "BC",
+   "domain": "nri3pl.com",
+   "start": [
+    "https://www.nri3pl.com/careers"
+   ]
+  },
+  {
+   "name": "ShipBob Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "shipbob.com",
+   "start": [
+    "https://www.shipbob.com/careers"
+   ]
+  },
+  {
+   "name": "Flexport Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "flexport.com",
+   "start": [
+    "https://www.flexport.com/careers"
+   ]
+  },
+  {
+   "name": "Freightcom",
+   "kind": "private",
+   "province": "ON",
+   "domain": "freightcom.com",
+   "start": [
+    "https://www.freightcom.com/careers"
+   ]
+  },
+  {
+   "name": "UniUni",
+   "kind": "private",
+   "province": "BC",
+   "domain": "uniuni.com",
+   "start": [
+    "https://www.uniuni.com/careers"
+   ]
+  },
+  {
+   "name": "Flashfood",
+   "kind": "private",
+   "province": "ON",
+   "domain": "flashfood.com",
+   "start": [
+    "https://www.flashfood.com/careers"
+   ]
+  },
+  {
+   "name": "WeCook",
+   "kind": "private",
+   "province": "QC",
+   "domain": "wecookmeals.ca",
+   "start": [
+    "https://www.wecookmeals.ca/careers"
+   ]
+  },
+  {
+   "name": "Prestige Hotels & Resorts",
+   "kind": "private",
+   "province": "BC",
+   "domain": "prestigehotelsandresorts.com",
+   "start": [
+    "https://www.prestigehotelsandresorts.com/careers"
+   ]
+  },
+  {
+   "name": "Aimbridge Hospitality Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "aimbridgehospitality.com",
+   "start": [
+    "https://www.aimbridgehospitality.com/careers"
+   ]
+  },
+  {
+   "name": "Hôtels Villegia",
+   "kind": "private",
+   "province": "QC",
+   "domain": "hotelsvillegia.com",
+   "start": [
+    "https://www.hotelsvillegia.com/careers"
+   ]
+  },
+  {
+   "name": "Estérel Resort",
+   "kind": "private",
+   "province": "QC",
+   "domain": "esterel.com",
+   "start": [
+    "https://www.esterel.com/careers"
+   ]
+  },
+  {
+   "name": "Manoir Hovey",
+   "kind": "private",
+   "province": "QC",
+   "domain": "manoirhovey.com",
+   "start": [
+    "https://www.manoirhovey.com/careers"
+   ]
+  },
+  {
+   "name": "Vintage Hotels",
+   "kind": "private",
+   "province": "ON",
+   "domain": "vintage-hotels.com",
+   "start": [
+    "https://www.vintage-hotels.com/careers"
+   ]
+  },
+  {
+   "name": "Lais Hotel Properties",
+   "kind": "private",
+   "province": "ON",
+   "domain": "laishotelproperties.com",
+   "start": [
+    "https://www.laishotelproperties.com/careers"
+   ]
+  },
+  {
+   "name": "Canadian Niagara Hotels",
+   "kind": "private",
+   "province": "ON",
+   "domain": "canadianniagarahotels.com",
+   "start": [
+    "https://www.canadianniagarahotels.com/careers"
+   ]
+  },
+  {
+   "name": "HOCO Limited",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cliftonhill.com",
+   "start": [
+    "https://www.cliftonhill.com/careers"
+   ]
+  },
+  {
+   "name": "Alterra Mountain Company Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "alterramtn.co",
+   "start": [
+    "https://www.alterramtn.co/careers"
+   ]
+  },
+  {
+   "name": "Panorama Mountain Resort",
+   "kind": "private",
+   "province": "BC",
+   "domain": "panoramaresort.com",
+   "start": [
+    "https://www.panoramaresort.com/careers"
+   ]
+  },
+  {
+   "name": "Mt Seymour",
+   "kind": "private",
+   "province": "BC",
+   "domain": "mtseymour.ca",
+   "start": [
+    "https://www.mtseymour.ca/careers"
+   ]
+  },
+  {
+   "name": "Bromont, montagne d'expériences",
+   "kind": "private",
+   "province": "QC",
+   "domain": "bromontmontagne.com",
+   "start": [
+    "https://www.bromontmontagne.com/careers"
+   ]
+  },
+  {
+   "name": "Owl's Head",
+   "kind": "private",
+   "province": "QC",
+   "domain": "owlshead.com",
+   "start": [
+    "https://www.owlshead.com/careers"
+   ]
+  },
+  {
+   "name": "Mount St. Louis Moonstone",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mountstlouis.com",
+   "start": [
+    "https://www.mountstlouis.com/careers"
+   ]
+  },
+  {
+   "name": "Caesars Windsor",
+   "kind": "private",
+   "province": "ON",
+   "domain": "caesarswindsor.com",
+   "start": [
+    "https://www.caesarswindsor.com/careers"
+   ]
+  },
+  {
+   "name": "Econofitness",
+   "kind": "private",
+   "province": "QC",
+   "domain": "econofitness.ca",
+   "start": [
+    "https://www.econofitness.ca/careers"
+   ]
+  },
+  {
+   "name": "Snap Fitness Canada",
+   "kind": "private",
+   "province": "AB",
+   "domain": "snapfitness.com",
+   "start": [
+    "https://www.snapfitness.com/careers"
+   ]
+  },
+  {
+   "name": "Massage Addict",
+   "kind": "private",
+   "province": "ON",
+   "domain": "massageaddict.ca",
+   "start": [
+    "https://www.massageaddict.ca/careers"
+   ]
+  },
+  {
+   "name": "Hand & Stone Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "handandstone.ca",
+   "start": [
+    "https://www.handandstone.ca/careers"
+   ]
+  },
+  {
+   "name": "Great Clips Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "greatclips.com",
+   "start": [
+    "https://www.greatclips.com/careers"
+   ]
+  },
+  {
+   "name": "Regis Canada (First Choice Haircutters)",
+   "kind": "private",
+   "province": "ON",
+   "domain": "firstchoice.com",
+   "start": [
+    "https://www.firstchoice.com/careers"
+   ]
+  },
+  {
+   "name": "Chatters Hair Salon",
+   "kind": "private",
+   "province": "AB",
+   "domain": "chatters.ca",
+   "start": [
+    "https://www.chatters.ca/careers"
+   ]
+  },
+  {
+   "name": "Tommy Gun's",
+   "kind": "private",
+   "province": "AB",
+   "domain": "tommyguns.com",
+   "start": [
+    "https://www.tommyguns.com/careers"
+   ]
+  },
+  {
+   "name": "Cougar Helicopters",
+   "kind": "private",
+   "province": "NL",
+   "domain": "cougar.ca",
+   "start": [
+    "https://www.cougar.ca/careers"
+   ]
+  },
+  {
+   "name": "Kenn Borek Air",
+   "kind": "private",
+   "province": "AB",
+   "domain": "borekair.com",
+   "start": [
+    "https://www.borekair.com/careers"
+   ]
+  },
+  {
+   "name": "Flying Colours",
+   "kind": "private",
+   "province": "ON",
+   "domain": "flyingcolourscorp.com",
+   "start": [
+    "https://www.flyingcolourscorp.com/careers"
+   ]
+  },
+  {
+   "name": "Chartright Air Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "chartright.com",
+   "start": [
+    "https://www.chartright.com/careers"
+   ]
+  },
+  {
+   "name": "Neptune Security Services",
+   "kind": "private",
+   "province": "ON",
+   "domain": "neptunesecurity.com",
+   "start": [
+    "https://www.neptunesecurity.com/careers"
+   ]
+  },
+  {
+   "name": "Vipond",
+   "kind": "private",
+   "province": "ON",
+   "domain": "vipond.ca",
+   "start": [
+    "https://www.vipond.ca/careers"
+   ]
+  },
+  {
+   "name": "SBM Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "sbmmanagement.com",
+   "start": [
+    "https://www.sbmmanagement.com/careers"
+   ]
+  },
+  {
+   "name": "Jani-King Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "janiking.ca",
+   "start": [
+    "https://www.janiking.ca/careers"
+   ]
+  },
+  {
+   "name": "Alsco Uniforms Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "alsco.ca",
+   "start": [
+    "https://www.alsco.ca/careers"
+   ]
+  },
+  {
+   "name": "Davey Tree Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "davey.com",
+   "start": [
+    "https://www.davey.com/careers"
+   ]
+  },
+  {
+   "name": "Bartlett Tree Experts Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bartlett.com",
+   "start": [
+    "https://www.bartlett.com/careers"
+   ]
+  },
+  {
+   "name": "Asplundh Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "asplundh.com",
+   "start": [
+    "https://www.asplundh.com/careers"
+   ]
+  },
+  {
+   "name": "Clintar",
+   "kind": "private",
+   "province": "ON",
+   "domain": "clintar.com",
+   "start": [
+    "https://www.clintar.com/careers"
+   ]
+  },
+  {
+   "name": "Voyago",
+   "kind": "private",
+   "province": "ON",
+   "domain": "voyago.ca",
+   "start": [
+    "https://www.voyago.ca/careers"
+   ]
+  },
+  {
+   "name": "Autobus Transco (First Student)",
+   "kind": "private",
+   "province": "QC",
+   "domain": "transco-inc.ca",
+   "start": [
+    "https://www.transco-inc.ca/careers"
+   ]
+  },
+  {
+   "name": "Ebus",
+   "kind": "private",
+   "province": "BC",
+   "domain": "myebus.ca",
+   "start": [
+    "https://www.myebus.ca/careers"
+   ]
+  }
+ ]
+}

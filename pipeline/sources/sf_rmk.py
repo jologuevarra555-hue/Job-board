@@ -214,7 +214,7 @@ def _place_in_address(url: str, title: str):
     """These sites build a job's address as town, title, province, postal code: ".../job/Saanichton-Member-Services-
     Representative-Brit-V8M-2H8/1459783700/" -> "Saanichton, BC". For employers that show the town nowhere else (Coast
     Capital). Only with a Canadian postal code at the end and the page's own title after the town; else None."""
-    m = re.search(r"/job/([^/]+)-([ABCEGHJ-NPRSTVY])\d[A-Z]-\d[A-Z]\d/\d+/?$", unquote(url or "")) or \
+    m = re.search(r"/job/([^/]+)-([ABCEGHJ-NPRSTVY])\d[A-Z]-?\d[A-Z]\d/\d+/?$", unquote(url or "")) or \
         IN_CANADA.search(unquote(url or ""))
     words = lambda s: re.sub(r"[^\w]+", "-", s or "").strip("-").lower()
     at = f"-{words(title)}-"
@@ -242,6 +242,9 @@ def parse_job_page(html: str, url: str, date_order: str = "") -> dict:
     # some layouts cut the posting into several description blocks, and Teck's repeats them all (wide and narrow screens)
     blocks = soup.select(".jobdescription")[:1] or [
         d for d in soup.select("[itemprop=description]") if not d.find_parent(attrs={"itemprop": "description"})]
+    if not any(_t(b) for b in blocks):       # ENGIE and Louisiana-Pacific (2026-12-24): no part is called the description; the page is a
+        parts = [d for d in soup.select(".joblayouttoken") if not d.select_one("h1")]      # row of parts, the long ones are the posting
+        blocks = [d for d in parts if len(_t(d)) > 200] + [d for d in parts if len(_t(d)) <= 200 and re.search(r"(?i)\b(?:salary|pay)\b.*\d", _t(d))]
     desc = blocks[0] if blocks else None
     title = _t(soup.select_one("#job-title") or soup.select_one("[itemprop=title]") or soup.select_one("h1"))
     if not title and desc is not None:       # Saskatoon's pages have no heading, only the page's own og:title
