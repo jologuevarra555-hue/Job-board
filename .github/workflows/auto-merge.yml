@@ -23,7 +23,7 @@ concurrency:
 jobs:
   merge:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45      # one run took 14.8 of its 20 (2026-12-23)
     steps:
       # Always run the script and checks from main, never from the chat branch that
       # triggered this run, so a branch cannot rewrite the rules it is checked by.
@@ -40,6 +40,7 @@ jobs:
         run: bash scripts/auto-merge.sh
         env:
           GH_TOKEN: ${{ github.token }}
+          TIME_LIMIT: "1200"       # seconds: no new test run starts later than this (see scripts/auto-merge.sh)
           # Signs the list of held branches the dashboard shows (Code review). Branch code never sees it: tests run
           # in a sealed Docker container.
           REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
