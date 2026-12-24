@@ -31,7 +31,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -61,8 +61,10 @@ jobs:
           # City of Grande Prairie postings are read through Firecrawl (pipeline/firecrawl.py). Without this secret
           # those jobs keep the City's table details only. Given to this step alone, not to the tests.
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
-        # Leave room in the 90 minute job for backup, normalization and saving, even on a hung read.
-        run: timeout --kill-after=30s 64m python -m pipeline.cli fetch-enabled --summary "$RUNNER_TEMP/fetch-summary.md"
+          # Seconds it may start reading employers. Most runs need about 40 minutes; this is room for more employers.
+          JF_FETCH_BUDGET: "5400"
+        # Leave room in the 120 minute job for backup, normalization and saving, even on a hung read.
+        run: timeout --kill-after=30s 94m python -m pipeline.cli fetch-enabled --summary "$RUNNER_TEMP/fetch-summary.md"
 
       # The free backup reader for City of Grande Prairie postings (pipeline/scrapling_fetch.py): when Firecrawl could not
       # read one (no key, no credits left, or it failed), install Scrapling and its browser and read that employer again.
