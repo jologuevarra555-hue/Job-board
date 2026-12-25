@@ -145,6 +145,12 @@ class OwnPages(unittest.TestCase):
         with self.assertRaises(own_pages.ParseError):
             own_pages.parse_job_page("<main>Page moved</main>", self.HOME, self.SRC)
 
+    def test_centres_whose_postings_do_not_name_their_town(self):
+        page = "<h1>Cook - Saskatchewan Men's Centre</h1><main><h1>Cook</h1><p>" + "Cooks for the residents of the centre. " * 20 + "</p></main>"
+        towns = {"places": {"Saskatchewan Men's": "Allan, SK", "Ontario": "London, ON"}}
+        self.assertEqual(own_pages.parse_job_page(page, "https://example.org/career/cook", towns)["location"], "Allan, SK")
+        self.assertIsNone(own_pages.parse_job_page(page.replace("Saskatchewan", "Quebec"), "https://example.org/career/cook", towns)["location"])
+
     def test_words_around_the_title_are_cut_where_the_site_is_known_for_them(self):
         title = lambda h1, **more: own_pages.parse_job_page(f"<h1>{h1}</h1>" + self.AIDE, self.HOME, {**self.SRC, **more})["title"]
         end = {"title_suffix": r"\s*Internal/External Job Posting\b.*"}
@@ -413,6 +419,9 @@ class PdfList(unittest.TestCase):
         self.assertEqual(pdf_list.parse_document(pdf(*self.DUTIES), rows[3])["closing_date"], "2026-10-01")
         with self.assertRaises(pdf_list.ParseError):
             pdf_list.parse_document(pdf(*self.DUTIES), rows[0])
+        named = pdf_list.parse_document(pdf("APPLICATIONS ARE INVITED FOR THE POSITION OF", "Nutrition Officer", *self.DUTIES), rows[0],
+                                        title_pattern=r"POSITION OF\s+(.+?)\n")
+        self.assertEqual(named["title"], "Nutrition Officer")
 
     def test_a_title_is_only_the_jobs_name(self):
         for shown, name in (("Position: Counselor – Adult", "Counselor – Adult"), ("Cook (Internal/External)", "Cook"),

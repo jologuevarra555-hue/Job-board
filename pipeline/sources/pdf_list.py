@@ -11,6 +11,8 @@ reader for all of them; what differs is said in sources.json:
    such element above the link. When the link names the job, the link's own words are the title.
  * "title_from": "file" when the document's name says the job better than the page does ("2026-Warming-Centre-Cleaner.pdf" under a
    button "How to Apply"), or "document" when only the document itself names it ("Position: ...").
+ * "title_pattern", with "title_from": "document": a pattern whose first group is the job's name in the document, when no "Position:"
+   line gives it (Angel Foundation for Learning: "APPLICATIONS ARE INVITED FOR THE POSITION OF", the name on the next line).
  * "job_selector" (CSS): for a page of cards, where the title may stand below the link: each card is read by itself. A card
    can also be one big link with the title, town and hours in it (Water First).
  * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
@@ -220,11 +222,13 @@ def parse_listing(html: str, url: str, source) -> list:
     return out
 
 
-def parse_document(body: bytes, row: dict, places=None, employer="") -> dict:
+def parse_document(body: bytes, row: dict, places=None, employer="", title_pattern=None) -> dict:
     text = document_text(body)
     branch = next((place for name, place in (places or {}).items() if re.search(name, text[:400], re.I)), None)
     found, _ = extract_fields(text)
-    title = row.get("title") or tidy_title(_value(_said(text, "Position Title", "Job Title", "Position", "Title")))
+    named = title_pattern and re.search(title_pattern, text[:2000], re.S)
+    title = row.get("title") or (re.sub(r"\s+", " ", named[1]).strip() if named else "") or \
+        tidy_title(_value(_said(text, "Position Title", "Job Title", "Position", "Title")))
     if not found.get("closing_date") and row.get("closing_text"):
         found.update({k: v for k, v in extract_fields(f"Closing date: {row['closing_text']}")[0].items() if k.startswith("closing_date")})
     if not title or VAGUE.fullmatch(title):
@@ -261,7 +265,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "Saved postings were kept unchanged.")
 
     def read(row):
-        return parse_document(get(row["url"]).body, row, source.get("places"), source["id"])
+        return parse_document(get(row["url"]).body, row, source.get("places"), source["id"], source.get("title_pattern"))
 
     return listed_jobs.save(source, out_root, list(rows.values()), read=read,
                             listing_sha=sha, complete=not unread, limit=limit, note="".join(f" {e}." for e in unread))
