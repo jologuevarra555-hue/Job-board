@@ -48051,7 +48051,9 @@
       "default_location": "London, ON",
       "home": "London ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_selector": ".text-start.fs-5 span.fs-3",
+      "text_selector": ".text-start.fs-5 .row:not(.mt-3):not(.d-inline)"
     },
     {
       "id": "nbpsdhu",
@@ -48063,7 +48065,7 @@
       "title_suffix": "\\s*-\\s*(?:ONA|OPSEU)\\b.*",
       "official_domain": "myhealthunit.ca",
       "found_on": "https://www.myhealthunit.ca/about-us/careers-and-placements/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "North Bay, ON",
       "home": "North Bay ON",
       "category": "public",
@@ -48077,7 +48079,7 @@
       "job_path": "(?i)^/careers/currentopportunities/career/\\d+/?$",
       "official_domain": "nhh.ca",
       "found_on": "https://nhh.ca/Careers/CurrentOpportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cobourg, ON",
       "home": "Cobourg ON",
       "category": "public",
