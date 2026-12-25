@@ -1,6 +1,7 @@
 """Employers whose own job site refuses automatic readers and which the owner allowed to be read anyway ("read_anyway" in sources.json)."""
 import functools
 import unittest
+from http.client import IncompleteRead
 from unittest import mock
 from urllib.error import HTTPError, URLError
 
@@ -72,6 +73,14 @@ class ReadAnyway(unittest.TestCase):
         with mock.patch.object(fetch, "urlopen", answers(JOBS)), mock.patch.object(sf, "backup_fetch") as b:
             self.assertEqual(self.fetch(OURS["url"], expect="html").body, JOBS)
         b.assert_not_called()
+
+    def test_a_page_cut_off_on_its_way_is_asked_again(self):
+        cut = mock.Mock(side_effect=[IncompleteRead(b"<html>"), answers(JOBS)(None, 20)])
+        with mock.patch.object(fetch, "urlopen", cut), mock.patch.object(fetch.time, "sleep"):
+            self.assertEqual(self.fetch(OURS["url"]).body, JOBS)
+        with mock.patch.object(fetch, "urlopen", side_effect=IncompleteRead(b"<html>")), mock.patch.object(fetch.time, "sleep"), \
+                self.assertRaises(fetch.FetchError):
+            fetch.fetch(OURS["url"])
 
     def test_a_refusal_or_a_check_goes_to_scrapling(self):
         sf.reset_backup(on=True)

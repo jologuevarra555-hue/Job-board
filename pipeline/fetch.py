@@ -6,6 +6,7 @@ import time
 import zlib
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from http.client import HTTPException
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
@@ -133,7 +134,7 @@ def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, 
                 time.sleep(wait_after(e, backoff, attempt))
                 continue
             raise FetchError(f"{url}: HTTP {e.code}", status=e.code) from e
-        except (URLError, TimeoutError, ConnectionError) as e:
+        except (URLError, TimeoutError, ConnectionError, HTTPException) as e:      # HTTPException: the page was cut off on its way (Caledon)
             if attempt < retries:
                 time.sleep(backoff * (attempt + 1))
                 continue
