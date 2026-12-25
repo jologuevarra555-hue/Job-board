@@ -38,14 +38,20 @@ def _place(at) -> str:
     return ", ".join(x.strip() for x in (at.get("city"), at.get("province_or_state_code") or at.get("country_code")) if (x or "").strip())
 
 
+def _said(j, key) -> str:
+    """The English words, or the French ones of a job posted in French only (its "title" and "description" are then empty)."""
+    every = j.get("translations") if isinstance(j.get("translations"), dict) else {}
+    return next((x for x in (j.get(key), *((every.get(lang) or {}).get(key) for lang in ("en", "fr", *every))) if (x or "").strip()), "")
+
+
 def _job(j) -> dict:
-    number, title = j.get("id"), " ".join((j.get("title") or "").split())
+    number, title = j.get("id"), " ".join(_said(j, "title").split())
     if not number or not title:
         raise ParseError("a job in the list has no number or title: the site may have changed")
-    text = html_to_text(j.get("description") or "").strip()
+    text = html_to_text(_said(j, "description")).strip()
     kinds = [t.get("name") for t in j.get("types") or [] if t.get("name")]
     closes = last_day((j.get("external_expiry_date") or "").replace(" ", "T") + "Z")
-    return {"url": f"{SITE}/work/{number}/{j.get('url') or ''}".rstrip("/"), "job_id": str(number),
+    return {"url": f"{SITE}/work/{number}/{_said(j, 'url')}".rstrip("/"), "job_id": str(number),
             "title": re.sub(r"\s*\{[^{}]*\}$", "", title) or title,                    # "Manager {NU CS-26-072}": union and file number
             "location": "; ".join(dict.fromkeys(filter(None, map(_place, j.get("locations") or [])))) or None,
             "countries": {at.get("country_code") for at in j.get("locations") or []},

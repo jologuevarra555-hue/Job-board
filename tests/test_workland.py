@@ -32,6 +32,13 @@ class Workland(unittest.TestCase):
             "countries": {"CA"}, "employment_status": "Temporary", "posted_date": "2026-12-10", "closing_date": "2026-12-30", "closing_text": "2026-12-30",
             "text": "Department: Emergency Department\nMedical Terminology Certificate"}]))
 
+    def test_a_job_in_french_only(self):
+        """Montreal Heart Institute: "No English title available"."""
+        fr = {"title": "Technicien(ne) en pharmacie", "description": "<p>Poste permanent temps complet</p>", "url": "technicienne-en-pharmacie"}
+        rows, _ = workland.parse_list(answer(1, 1, job(99116, None, description=None, url=None, translations={"fr": fr})), 1)
+        self.assertEqual((rows[0]["title"], rows[0]["text"], rows[0]["url"]),
+                         ("Technicien(ne) en pharmacie", "Poste permanent temps complet", "https://atlas.workland.com/work/99116/technicienne-en-pharmacie"))
+
     def test_what_is_not_for_the_public(self):
         rows, _ = workland.parse_list(answer(1, 1, job(1, "Cook"), job(2, "Clerk", published_external=False), job(3, "Nurse", is_cancelled_externally=1)), 1)
         self.assertEqual([r["title"] for r in rows], ["Cook"])

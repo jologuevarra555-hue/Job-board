@@ -46619,6 +46619,42 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "wrh",
+      "company": "Windsor Regional Hospital",
+      "adapter": "talentpool",
+      "url": "https://wrh.talentpoolbuilder.com/",
+      "official_domain": "wrh.on.ca",
+      "found_on": "https://www.wrh.on.ca/Careers",
+      "also_official": [
+        "wrh.talentpoolbuilder.com"
+      ],
+      "also_official_note": "The hiring system wrh.on.ca/Careers links to (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Windsor, ON",
+      "home": "Windsor ON",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sjcg",
+      "company": "St. Joseph's Care Group (Thunder Bay)",
+      "adapter": "talentpool",
+      "url": "https://sjcg.talentpoolbuilder.com/",
+      "official_domain": "sjcg.net",
+      "found_on": "https://sjcg.net/careers/careers.aspx",
+      "also_official": [
+        "sjcg.talentpoolbuilder.com"
+      ],
+      "also_official_note": "The hiring system sjcg.net/careers links to (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Thunder Bay, ON",
+      "home": "Thunder Bay ON",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
       "id": "chum",
       "company": "CHUM (Centre hospitalier de l'Université de Montréal)",
       "adapter": "wp_job_feed",
@@ -47892,7 +47928,7 @@
       "url": "https://atlas.workland.com/careers/nbrhc",
       "official_domain": "nbrhc.on.ca",
       "found_on": "https://nbrhc.on.ca/join-our-team/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "North Bay, ON",
       "home": "ON",
       "category": "public",
