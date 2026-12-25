@@ -48,9 +48,9 @@ MAX_TITLE = 150                      # a longer text above a link describes the 
 MAX_UNPACKED = 20_000_000            # a Word file is a zip: never unpack more than this
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _ACTION = (r"(?:please )?(?:click|tap)?(?: ?here)?(?: ?(?:to|for))? ?(?:view|see|read|learn|find out|download|open|get)?"
-           r"(?: ?(?:the|this|our|of|a|an|full|complete|more|about|(?:and|&|\+|to) apply|job|position|opportunity|posting|description|(?:for )?details?|information|"
+           r"(?: ?(?:the|this|our|of|a|an|full|complete|more|further|about|(?:and|&|\+|to) apply|job|position|opportunity|posting|offer|description|(?:for )?details?|information|"
            r"info|role|\(?pdf\)?|\(?docx?\)?|word|version|here|file|in|english))*")
-_FRENCH = r"(?:cliquez ici|voir|lire|télécharger|consulter|en savoir plus)(?: (?:plus|le|la|l['’]offre|poste|offre|pdf|description|complète|du|d['’]emploi))*"
+_FRENCH = r"(?:cliquez ici|voir|lire|télécharge[rz]|consulte[rz]|en savoir plus)(?: (?:plus|ici|le|la|l['’](?:offre|annonce)|poste|offre|annonce|pdf|description|complète|du|d['’]emploi))*"
 _SECTION = (r"(?:(?:our|current(?:ly)?|open|available|job|employment|career|staff|work|join|at|the|team|hiring) ?)*"
             r"(?:positions?|openings?|offers?|opportunit(?:y|ies)|listings?|careers?|jobs?|postings?|vacanc(?:y|ies))(?: available)?|about (?:this|the) (?:role|job|position)")
 _WHEN = r"(?:closing|application|posting|posted|deadline)(?: (?:date|deadline|closes|on|by))*\s*:?.{0,30}"
