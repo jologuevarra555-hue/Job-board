@@ -48039,6 +48039,34 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "peterboroughpolice",
+      "company": "Peterborough Police Service",
+      "adapter": "njoyn",
+      "url": "https://clients.njoyn.com/CL/xweb/xweb.asp?page=joblisting&CLID=124032&lang=1",
+      "max_pages_per_run": 300,
+      "official_domain": "peterboroughpolice.com",
+      "found_on": "https://www.peterboroughpolice.com/recruitment/find-your-civilian-career/",
+      "enabled": false,
+      "default_location": "Peterborough, ON",
+      "home": "Peterborough ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "torontoport",
+      "company": "Toronto Port Authority (Billy Bishop Airport)",
+      "adapter": "pdf_list",
+      "url": "https://www.torontoportauthority.com/portstoronto/careers/",
+      "doc_path": "^/wp-content/uploads/",
+      "official_domain": "torontoportauthority.com",
+      "found_on": "https://www.portstoronto.com/portstoronto/careers/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -49974,7 +50002,8 @@
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Workday answered \"too many requests\" (HTTP 429) at every trial on 2026-12-25. Try again, then switch on."
     },
     {
       "id": "stogatineau",
@@ -50060,7 +50089,8 @@
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Workday answered \"too many requests\" (HTTP 429) at every trial on 2026-12-25. Try again, then switch on."
     },
     {
       "id": "optrust",
@@ -50077,7 +50107,8 @@
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Workday answered \"too many requests\" (HTTP 429) at every trial on 2026-12-25. Try again, then switch on."
     },
     {
       "id": "lacaisse",
@@ -50211,7 +50242,8 @@
       "default_location": "Ottawa, ON",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its own list mixes in postings for its own staff (\"Who Can Apply?: Internal\"); its public ones are on the board through GC Jobs (25 on 2026-12-25)."
     },
     {
       "id": "ncc",
@@ -50381,12 +50413,12 @@
       "also_official_note": "enwin.com links to enwin.applicantpro.com (ApplicantPro), its hiring site, checked 2026-12-25.",
       "official_domain": "enwin.com",
       "found_on": "https://enwin.com/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Windsor, ON",
       "home": "Windsor ON",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Its list is filled by a script and came back empty (2026-12-25)."
+      "note": "No openings on 2026-12-25; the list says so and is read again each week."
     },
     {
       "id": "londonhydro",
@@ -50442,8 +50474,8 @@
     {
       "id": "primarycarealberta",
       "company": "Primary Care Alberta",
-      "adapter": "taleo_classic",
-      "url": "https://aa340.taleo.net/careersection/pca_external_career_site/jobsearch.ftl?lang=en",
+      "adapter": "ahs_careers",
+      "url": "https://careers.primarycarealberta.ca/jobs/search",
       "max_pages_per_run": 200,
       "official_domain": "primarycarealberta.ca",
       "found_on": "https://www.primarycarealberta.ca/",
@@ -50451,10 +50483,7 @@
       "default_location": "Alberta",
       "home": "AB",
       "category": "public",
-      "refresh_hours": 168,
-      "host": "aa340.taleo.net",
-      "section": "pca_external_career_site",
-      "off_note": "Its Taleo list shows no jobs (2026-12-25); its jobs may be in AHS's list."
+      "refresh_hours": 168
     },
     {
       "id": "congresmtl",
@@ -50603,7 +50632,8 @@
       "default_location": "Ottawa, ON",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its job pages answer with a robot check (2026-12-25): asked the owner first."
     },
     {
       "id": "synergynorth",
@@ -50631,7 +50661,8 @@
       "default_location": "Timmins, ON",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": "article.article-page-content"
     },
     {
       "id": "sttr",
@@ -50659,7 +50690,10 @@
       "default_location": "Lévis, QC",
       "home": "Lévis QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".my-10, .container:has(> .my-10)",
+      "title_prefix": "Personnel\\s*-\\s*",
+      "title_suffix": "\\s*Voir l.offre d.emploi.*|\\s+Temps (?:plein|partiel).*"
     },
     {
       "id": "investnovascotia",
@@ -50687,7 +50721,8 @@
       "default_location": "Bradford, ON",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its job pages answer with a robot check (2026-12-25): asked the owner first."
     },
     {
       "id": "edmontonpolice",
@@ -50715,7 +50750,7 @@
       "title_prefix": "Voir le poste ",
       "official_domain": "sts.qc.ca",
       "found_on": "https://www.sts.qc.ca/carrieres/emplois-disponibles/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sherbrooke, QC",
       "home": "Sherbrooke QC",
       "category": "public",
@@ -50730,7 +50765,7 @@
       "title_suffix": "\\s*\\d{1,2} \\S+ 20\\d\\d.*",
       "official_domain": "parcjeandrapeau.com",
       "found_on": "https://www.parcjeandrapeau.com/fr/emplois/offres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "home": "Montréal QC",
       "category": "public",
@@ -50746,10 +50781,19 @@
       "official_domain": "parks.on.ca",
       "found_on": "https://www.parks.on.ca/about/careers/",
       "enabled": false,
-      "default_location": "Morrisburg, ON",
+      "default_location": "ON",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": "td.MainBodyText:has(b)",
+      "title_selector": "#CRCareers1_tblJobDescrDetail td.HeaderStyle",
+      "place_pattern": "(?<=LOCATION:)\\s*\\S[^\\n]*",
+      "places": {
+        "Fort Henry|Kingston Pen": "Kingston, ON",
+        "Upper Canada|Crysler|Corporate Services|Queen Elizabeth": "Morrisburg, ON"
+      },
+      "skip_text": "AREA OF SEARCH:\\s*(?:Restricted|Internal)",
+      "note": "Fort Henry and the Kingston Penitentiary tours are in Kingston; Upper Canada Village, its golf course and the head office are in Morrisburg. Other places are shown as the posting names them."
     }
   ]
 }
