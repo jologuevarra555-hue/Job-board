@@ -47821,7 +47821,11 @@
       "default_location": "North Bay, ON",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system nbrhc.on.ca/join-our-team/careers links to (checked 2026-12-25)."
     },
     {
       "id": "icmmhi",
@@ -47829,12 +47833,16 @@
       "adapter": "workland",
       "url": "https://atlas.workland.com/careers/icm-mhi",
       "official_domain": "icm-mhi.org",
-      "found_on": "https://www.icm-mhi.org/fr/carrieres",
+      "found_on": "https://icm-mhi.org/carrieres/nos-offres-demploi/",
       "enabled": false,
       "default_location": "Montréal, QC",
       "home": "Montréal QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system icm-mhi.org/carrieres/nos-offres-demploi links to (checked 2026-12-25)."
     },
     {
       "id": "francosud",
@@ -47847,7 +47855,11 @@
       "default_location": "Calgary, AB",
       "home": "AB",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system francosud.ca links to (checked 2026-12-25)."
     },
     {
       "id": "sqcotenord",
@@ -47860,7 +47872,11 @@
       "default_location": "QC",
       "home": "QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system cisss-cotenord.gouv.qc.ca links to (checked 2026-12-25)."
     },
     {
       "id": "norfolkgeneral",
