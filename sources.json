@@ -39499,6 +39499,32 @@
       "refresh_hours": 168
     },
     {
+      "id": "talmudtorah",
+      "company": "Vancouver Talmud Torah",
+      "adapter": "bamboohr",
+      "url": "https://vtt.bamboohr.com/careers",
+      "official_domain": "talmudtorah.com",
+      "found_on": "https://talmudtorah.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vancouver, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "windmillmicrolending",
+      "company": "Windmill Microlending",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7b15a7bb-95d8-47a7-a74e-027041914711&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "7b15a7bb-95d8-47a7-a74e-027041914711",
+      "ccId": "19000101_000001",
+      "official_domain": "windmillmicrolending.org",
+      "found_on": "https://windmillmicrolending.org/careers-at-windmill",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168
+    },
+    {
       "id": "lifesjourney",
       "company": "Life's Journey",
       "adapter": "easyapply",
@@ -39707,9 +39733,7 @@
       "skip_talent_pools": true,
       "default_location": "Guelph, ON",
       "refresh_hours": 168,
-      "skip_titles": [
-        "(?i)general and future"
-      ]
+      "skip_titles": "(?i)general and future"
     },
     {
       "id": "skhc",
@@ -39742,9 +39766,7 @@
       "skip_talent_pools": true,
       "default_location": "Mississauga, ON",
       "refresh_hours": 168,
-      "skip_titles": [
-        "(?i)evergreen"
-      ]
+      "skip_titles": "(?i)evergreen"
     },
     {
       "id": "womenbuildingfutures",
@@ -39855,9 +39877,7 @@
       "default_location": "Mississauga, ON",
       "refresh_hours": 168,
       "job_path": "^/[a-z-]*(?:manager|coordinator|director|officer|assistant|worker|associate|specialist|administrator|representative|chaplain|lead|supervisor)[a-z-]*/$",
-      "skip_titles": [
-        "(?i)volunteer"
-      ]
+      "skip_titles": "(?i)volunteer"
     },
     {
       "id": "chathamkenthospice",
@@ -39913,9 +39933,7 @@
       "refresh_hours": 168,
       "default_location": "Burlington, ON",
       "job_path": "^/(?!careers)[a-z0-9-]*(?:teach|assistant|worker|principal|coordinator|custodian|administrat|manager|bookkeeper|director)[a-z0-9-]*/$",
-      "skip_titles": [
-        "(?i)supply"
-      ]
+      "skip_titles": "(?i)supply"
     },
     {
       "id": "adaptavie",
@@ -40705,6 +40723,224 @@
       "also_official_note": "The society's own careers page leads to southislandprimarycaresociety-careers.getsub.page, its own hiring site, checked 2026-12-25."
     },
     {
+      "id": "schoolhouseplaycare",
+      "company": "Schoolhouse Playcare Centres",
+      "adapter": "own_pages",
+      "url": "https://www.schoolhouseplaycare.ca/join-our-team",
+      "official_domain": "schoolhouseplaycare.ca",
+      "found_on": "https://www.schoolhouseplaycare.ca/join-our-team",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Whitby, ON",
+      "refresh_hours": 168,
+      "job_path": "^/(?:rece-|child-care-|copy-of-)[^/]+$"
+    },
+    {
+      "id": "niwasa",
+      "company": "Niwasa Kendaaswin Teg",
+      "adapter": "own_pages",
+      "url": "https://niwasa.ca/careers/",
+      "official_domain": "niwasa.ca",
+      "found_on": "https://niwasa.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ohsweken, ON",
+      "refresh_hours": 168,
+      "job_path": "^/careers/[^/]+/$"
+    },
+    {
+      "id": "lappui",
+      "company": "L'Appui pour les proches aidants",
+      "adapter": "own_pages",
+      "url": "https://www.lappui.org/fr/nous-sommes/offres-d-emploi/",
+      "official_domain": "lappui.org",
+      "found_on": "https://www.lappui.org/fr/nous-sommes/offres-d-emploi/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Montreal, QC",
+      "refresh_hours": 168,
+      "job_path": "^/fr/nous-sommes/offres-d-emploi/[^/]+/$"
+    },
+    {
+      "id": "boundaryfamily",
+      "company": "Boundary Family Services",
+      "adapter": "one_page",
+      "url": "https://www.boundaryfamily.org/careers/",
+      "official_domain": "boundaryfamily.org",
+      "found_on": "https://www.boundaryfamily.org/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Grand Forks, BC",
+      "refresh_hours": 168,
+      "heading_selector": "h4",
+      "job_pattern": "(?i)worker|coordinator|counsellor|manager|assistant|educator|director|clinician|therapist"
+    },
+    {
+      "id": "patrolaval",
+      "company": "Patro Laval",
+      "adapter": "one_page",
+      "url": "https://patrolaval.ca/emplois/",
+      "official_domain": "patrolaval.ca",
+      "found_on": "https://patrolaval.ca/emplois/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Quebec, QC",
+      "refresh_hours": 168,
+      "job_selector": ".card--job",
+      "title_selector": "h3"
+    },
+    {
+      "id": "residencesoinspalliatifs",
+      "company": "Résidence de soins palliatifs Teresa-Dellar",
+      "adapter": "pdf_list",
+      "url": "https://residencesoinspalliatifs.ca/carrieres/",
+      "official_domain": "residencesoinspalliatifs.ca",
+      "found_on": "https://residencesoinspalliatifs.ca/carrieres/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Kirkland, QC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "enagbiya",
+      "company": "ENAGB Indigenous Youth Agency",
+      "adapter": "pdf_list",
+      "url": "https://enagb-iya.ca/careers/",
+      "official_domain": "enagb-iya.ca",
+      "found_on": "https://enagb-iya.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168,
+      "title_selector": "h5.careers-block__title",
+      "places": {
+        "Thunder Bay": "Thunder Bay, ON"
+      }
+    },
+    {
+      "id": "echenhealing",
+      "company": "Echen Healing Society",
+      "adapter": "one_page",
+      "url": "https://www.echenhealing.ca/employment",
+      "official_domain": "echenhealing.ca",
+      "found_on": "https://www.echenhealing.ca/employment",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Quesnel, BC",
+      "refresh_hours": 168,
+      "heading_selector": "p:-soup-contains('Position Title')",
+      "title_prefix": "(?i:position title\\s*:\\s*)",
+      "title_suffix": "(?i:\\s*classification.*)"
+    },
+    {
+      "id": "ppforum",
+      "company": "Public Policy Forum",
+      "adapter": "own_pages",
+      "url": "https://ppforum.ca/about/careers/",
+      "official_domain": "ppforum.ca",
+      "found_on": "https://ppforum.ca/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168,
+      "job_path": "^/careers/[^/]+/$"
+    },
+    {
+      "id": "ssfrancois",
+      "company": "Séminaire Saint-François",
+      "adapter": "own_pages",
+      "url": "https://www.ss-f.com/carrieres",
+      "official_domain": "ss-f.com",
+      "found_on": "https://www.ss-f.com/carrieres",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Saint-Augustin-De-Desmaures, QC",
+      "refresh_hours": 168,
+      "job_path": "^/carrieres/(?!candidature)[^/]+$"
+    },
+    {
+      "id": "pgefry",
+      "company": "Prince George and District Elizabeth Fry Society",
+      "adapter": "pdf_list",
+      "url": "https://pgefry.bc.ca/about/careers/",
+      "official_domain": "pgefry.bc.ca",
+      "found_on": "https://pgefry.bc.ca/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Prince George, BC",
+      "refresh_hours": 168,
+      "places": {
+        "Burns Lake": "Burns Lake, BC",
+        "Quesnel": "Quesnel, BC"
+      }
+    },
+    {
+      "id": "stannecentre",
+      "company": "St. Anne Community and Nursing Care Centre",
+      "adapter": "pdf_list",
+      "url": "https://www.stannecentre.ca/careers.php",
+      "official_domain": "stannecentre.ca",
+      "found_on": "https://www.stannecentre.ca/careers.php",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Arichat, NS",
+      "refresh_hours": 168
+    },
+    {
+      "id": "thamesviewfht",
+      "company": "Thamesview Family Health Team",
+      "adapter": "pdf_list",
+      "url": "https://thamesviewfht.ca/about-us/careers/",
+      "official_domain": "thamesviewfht.ca",
+      "found_on": "https://thamesviewfht.ca/about-us/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Chatham, ON",
+      "refresh_hours": 168,
+      "skip_links": "(?i)director-recruit",
+      "title_selector": ".am-download__label"
+    },
+    {
+      "id": "pediatrielevis",
+      "company": "Centre de pédiatrie sociale en communauté de Lévis",
+      "adapter": "pdf_list",
+      "url": "https://www.pediatriesocialelevis.com/emplois",
+      "official_domain": "pediatriesocialelevis.com",
+      "found_on": "https://www.pediatriesocialelevis.com/emplois",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Levis, QC",
+      "refresh_hours": 168,
+      "title_selector": "button"
+    },
+    {
+      "id": "windigo",
+      "company": "Windigo First Nations Council",
+      "adapter": "own_pages",
+      "url": "https://www.windigo.on.ca/careers",
+      "official_domain": "windigo.on.ca",
+      "found_on": "https://www.windigo.on.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Sioux Lookout, ON",
+      "refresh_hours": 168,
+      "job_path": "^/(?:live-in-|student-|emergency-|on-call-)[a-z-]+$",
+      "job_pattern": "(?i)parent|worker|advisor|manager|coordinator|assistant|nurse|driver|officer|teacher|clerk"
+    },
+    {
+      "id": "hcrsweb",
+      "company": "Highland Community Residential Services",
+      "adapter": "own_pages",
+      "url": "https://www.hcrsweb.ca/jobs",
+      "official_domain": "hcrsweb.ca",
+      "found_on": "https://www.hcrsweb.ca/jobs",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "New Glasgow, NS",
+      "refresh_hours": 168,
+      "job_path": "^/jobs/[^/]+$"
+    },
+    {
       "id": "michifcfs",
       "company": "Michif Child and Family Services",
       "adapter": "bamboohr",
@@ -40729,9 +40965,7 @@
       "skip_talent_pools": true,
       "default_location": "Chilliwack, BC",
       "refresh_hours": 168,
-      "skip_titles": [
-        "(?i)family preservation counsellor.*1978"
-      ]
+      "skip_titles": "(?i)family preservation counsellor.*1978"
     },
     {
       "id": "frontenacyouth",
@@ -40796,9 +41030,7 @@
       "skip_talent_pools": true,
       "default_location": "Brampton, ON",
       "refresh_hours": 168,
-      "skip_titles": [
-        "(?i)mentor|volunteer|board"
-      ],
+      "skip_titles": "(?i)mentor|volunteer|board",
       "note": "All its postings are volunteer roles (2026-12-25): switch on when it shows a paid one."
     },
     {
@@ -40812,9 +41044,7 @@
       "skip_talent_pools": true,
       "default_location": "North Bay, ON",
       "refresh_hours": 168,
-      "skip_titles": [
-        "(?i)internal"
-      ]
+      "skip_titles": "(?i)internal"
     },
     {
       "id": "ksacc",
@@ -41016,9 +41246,7 @@
       "places": {
         "Winnipeg": "Winnipeg, MB"
       },
-      "skip_titles": [
-        "(?i)micro-credential"
-      ]
+      "skip_titles": "(?i)micro-credential"
     },
     {
       "id": "summitschool",
@@ -41087,9 +41315,7 @@
       "refresh_hours": 168,
       "heading_selector": "h5.ct-headline",
       "until": "h3.footer-title",
-      "skip_titles": [
-        "(?i)contrat d.été"
-      ]
+      "skip_titles": "(?i)contrat d.été"
     },
     {
       "id": "saintjohntheatre",
@@ -41608,7 +41834,7 @@
       "url": "https://www.charlesbruneau.qc.ca/fr/carrieres/",
       "official_domain": "charlesbruneau.qc.ca",
       "found_on": "https://www.charlesbruneau.qc.ca/fr/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
@@ -41625,7 +41851,7 @@
       "skip_talent_pools": true,
       "default_location": "Lindell Beach, BC",
       "refresh_hours": 168,
-      "title_selector": "h3"
+      "title_from": "document"
     },
     {
       "id": "rainbowyouth",
@@ -41646,7 +41872,7 @@
       "url": "https://www.vision74.com/be-involved/career-opportunities",
       "official_domain": "vision74.com",
       "found_on": "https://www.vision74.com/be-involved/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Sarnia, ON",
       "refresh_hours": 168,
@@ -41663,8 +41889,9 @@
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
-      "title_from": "file",
-      "skip_links": "(?i)trainee"
+      "title_from": "document",
+      "skip_links": "(?i)trainee",
+      "crawl_delay": 5
     },
     {
       "id": "sotcs",
@@ -41673,7 +41900,7 @@
       "url": "https://sotcs.ca/contact-us/careers/",
       "official_domain": "sotcs.ca",
       "found_on": "https://sotcs.ca/contact-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "New Westminster, BC",
       "refresh_hours": 168,
@@ -41686,7 +41913,7 @@
       "url": "https://www.shekinahhomes.org/careers/",
       "official_domain": "shekinahhomes.org",
       "found_on": "https://www.shekinahhomes.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
@@ -41704,7 +41931,7 @@
       "also_official_note": "lacantinepourtous.org's careers page links to glowinthecloud.com (GlowInTheCloud), its own hiring site, checked 2026-12-24.",
       "official_domain": "lacantinepourtous.org",
       "found_on": "https://lacantinepourtous.org/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168
@@ -41716,7 +41943,7 @@
       "url": "https://torontobiennial.org/opportunities/",
       "official_domain": "torontobiennial.org",
       "found_on": "https://torontobiennial.org/opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -41730,7 +41957,7 @@
       "url": "https://www.iffht.com/employment-opportunities/",
       "official_domain": "iffht.com",
       "found_on": "https://www.iffht.com/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Iroquois Falls, ON",
       "refresh_hours": 168,
@@ -41747,7 +41974,8 @@
       "skip_talent_pools": true,
       "default_location": "Matagami, QC",
       "refresh_hours": 168,
-      "job_path": "^/(?:offre-)?(?:d?emploi)-[^/]+/$"
+      "job_path": "^/offre-d?emploi-[^/]+/$",
+      "title_selector": "h2"
     },
     {
       "id": "partageonslespoir",
@@ -41786,7 +42014,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "Off on 2026-12-25: its job files stand on a file store whose robots.txt answers 403: for the owner's own reader."
     },
     {
       "id": "checkhimout",
@@ -41795,7 +42024,7 @@
       "url": "https://checkhimout.ca/get-involved/work/",
       "official_domain": "checkhimout.ca",
       "found_on": "https://checkhimout.ca/get-involved/work/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168
@@ -41807,7 +42036,7 @@
       "url": "https://www.londonchildrensmuseum.ca/careers",
       "official_domain": "londonchildrensmuseum.ca",
       "found_on": "https://www.londonchildrensmuseum.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "London, ON",
       "refresh_hours": 168
@@ -41823,7 +42052,8 @@
       "skip_talent_pools": true,
       "default_location": "Laval, QC",
       "refresh_hours": 168,
-      "skip_links": "(?i)confidentialite"
+      "skip_links": "(?i)confidentialite",
+      "note": "Off on 2026-12-25: its three postings are dated June 2024."
     },
     {
       "id": "chsbrandon",
@@ -41832,7 +42062,7 @@
       "url": "https://www.chsbrandon.ca/employment",
       "official_domain": "chsbrandon.ca",
       "found_on": "https://www.chsbrandon.ca/employment",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Brandon, MB",
       "refresh_hours": 168
@@ -41844,12 +42074,13 @@
       "url": "https://www.kackaamin.org/jobs",
       "official_domain": "kackaamin.org",
       "found_on": "https://www.kackaamin.org/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Port Alberni, BC",
       "refresh_hours": 168,
       "title_from": "file",
-      "skip_links": "(?i)recruitment"
+      "skip_links": "(?i)recruitment",
+      "title_prefix": "(?i:employment opportunity )"
     },
     {
       "id": "dotrust",
@@ -41858,7 +42089,7 @@
       "url": "https://dotrust.org/careers/",
       "official_domain": "dotrust.org",
       "found_on": "https://dotrust.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Ottawa, ON",
       "refresh_hours": 168,
@@ -41871,7 +42102,7 @@
       "url": "https://ldas.org/contact-us/careers/",
       "official_domain": "ldas.org",
       "found_on": "https://ldas.org/contact-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Saskatoon, SK",
       "refresh_hours": 168
@@ -41883,7 +42114,7 @@
       "url": "https://trails.ca/about/work-at-trails/",
       "official_domain": "trails.ca",
       "found_on": "https://trails.ca/about/work-at-trails/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Stouffville, ON",
       "refresh_hours": 168,
@@ -41897,7 +42128,7 @@
       "url": "https://bandagedpaws.org/careers",
       "official_domain": "bandagedpaws.org",
       "found_on": "https://bandagedpaws.org/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Grande Prairie, AB",
       "refresh_hours": 168,
@@ -41910,7 +42141,7 @@
       "url": "https://www.valleychristianschool.ca/careers",
       "official_domain": "valleychristianschool.ca",
       "found_on": "https://www.valleychristianschool.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Mission, BC",
       "refresh_hours": 168,
@@ -41924,7 +42155,7 @@
       "url": "https://victoriasymphony.ca/careers/",
       "official_domain": "victoriasymphony.ca",
       "found_on": "https://victoriasymphony.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
@@ -41937,7 +42168,7 @@
       "url": "https://theteapot.org/join-our-team/",
       "official_domain": "theteapot.org",
       "found_on": "https://theteapot.org/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Lachine, QC",
       "refresh_hours": 168,
@@ -41951,7 +42182,7 @@
       "url": "https://www.maisondemarthe.com/offres-demploi/",
       "official_domain": "maisondemarthe.com",
       "found_on": "https://www.maisondemarthe.com/offres-demploi/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Quebec, QC",
       "refresh_hours": 168,
@@ -41965,7 +42196,7 @@
       "url": "https://www.mmi.org/career-opportunities-2",
       "official_domain": "mmi.org",
       "found_on": "https://www.mmi.org/career-opportunities-2",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168
@@ -41977,7 +42208,7 @@
       "url": "https://tearfund.ca/careers/",
       "official_domain": "tearfund.ca",
       "found_on": "https://tearfund.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Scarborough, ON",
       "refresh_hours": 168,
@@ -43070,12 +43301,21 @@
       "url": "https://www.teenchallenge.ca/careers",
       "official_domain": "teenchallenge.ca",
       "found_on": "https://www.teenchallenge.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "London, ON",
       "refresh_hours": 168,
       "job_path": "^/career/[^/]+/?$",
-      "skip_titles": "(?i)general (interest )?application"
+      "skip_titles": "(?i)general (interest )?application|current (?:&|and) future",
+      "places": {
+        "Atlantic Hope Women's": "St. John's, NL",
+        "Eastern Ontario Men's": "Renfrew, ON",
+        "Ontario Men's": "London, ON",
+        "Ontario Women's": "King City, ON",
+        "Saskatchewan Men's": "Allan, SK",
+        "Atlantic Men's": "Memramcook, NB",
+        "National Office": "London, ON"
+      }
     },
     {
       "id": "sanctumcare",
