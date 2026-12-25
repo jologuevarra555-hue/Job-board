@@ -16,7 +16,8 @@ How it works, read-only, the same public pages a search engine reads:
    site's own list with its Country filter, <search_url>?qcountry=Canada&size=100&from=0, 100, ..., is read in place of the
    sitemap. The list carries its jobs in the same "phApp.ddo" block. Nearly every job of a filtered list names Canada: a page
    where most do not means the site ignored the filter, and is not used. "job_number": "jobSeqNo" for a site whose
-   job addresses use its longer number (Cisco, Roche, DHL) in place of "jobId".
+   job addresses use its longer number (Cisco, Roche, DHL) in place of "jobId". "country_word": "CAN" for a site that writes
+   the country so (OpenText: 0 jobs under "Canada", 109 under "CAN"); "countries" then needs that word too.
 Never requested: apply, job cart or sign-in pages. robots.txt is honoured. No HTTP happens in the parse functions."""
 import re
 import time
@@ -93,12 +94,12 @@ def parse_search(html: str, base: str, number: str = "jobId", country: str = "Ca
 
 def read_search(source, get):
     """(rows, whether the whole list was read, checksum of the first page). Raises when the first page cannot be used."""
-    base = source["search_url"].rsplit("/", 1)[0]
+    base, country = source["search_url"].rsplit("/", 1)[0], source.get("country_word", "Canada")
     rows, total, sha, start = {}, None, None, 0
     while start < int(source.get("max_jobs", MAX_JOBS)):
         try:
-            got = get(f"{source['search_url']}?qcountry=Canada&size={SEARCH_PAGE}&from={start}", expect="html")
-            page, stated = parse_search(got.body.decode("utf-8", errors="replace"), base, source.get("job_number", "jobId"))
+            got = get(f"{source['search_url']}?qcountry={quote(country)}&size={SEARCH_PAGE}&from={start}", expect="html")
+            page, stated = parse_search(got.body.decode("utf-8", errors="replace"), base, source.get("job_number", "jobId"), country)
         except (FetchError, ParseError):
             if not rows:
                 raise

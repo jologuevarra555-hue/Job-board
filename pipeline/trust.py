@@ -25,7 +25,7 @@ HIRING_SYSTEMS = (   # domains of hiring systems employers use for their own job
     "ultipro.ca", "smartrecruiters.com", "smrtr.io", "greenhouse.io", "lever.co", "ashbyhq.com", "bamboohr.com",
     "workable.com", "applytojob.com", "adp.com", "applytoeducation.com", "csod.com", "pageuppeople.com",
     "brassring.com", "jobvite.com", "peopleadmin.com", "peopleadmin.ca", "recruitee.com", "startdate.ca",
-    "phenompeople.com", "myavanti.ca",
+    "phenompeople.com", "myavanti.ca", "gem.com",
 )
 PUBLIC_SECTOR = (".gc.ca", "canada.ca", ".gov.ab.ca", "alberta.ca", ".gov.bc.ca", ".gov.on.ca", "ontario.ca",
                  ".gouv.qc.ca", ".gov.sk.ca", ".gov.mb.ca", ".gov.ns.ca", ".gnb.ca", ".gov.nl.ca", ".gov.pe.ca")
