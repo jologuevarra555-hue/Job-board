@@ -8,6 +8,11 @@ name: Publish site
 # Needs Settings > Pages > Source set to "GitHub Actions".
 on:
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Rebuild job data even if a matching copy is available
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["Collect jobs"]
     types: [completed]
@@ -17,6 +22,7 @@ on:
       - "pipeline/**"
       - "ui/**"
       - "scripts/build_site.py"
+      - "scripts/site_cache.py"
       - "scripts/site_changed.py"
       - "filters.toml"
       - ".github/workflows/publish-site.yml"
@@ -35,21 +41,56 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30      # about 2 now; it grows with the number of jobs (free: GitHub allows up to 360)
     steps:
-      - name: Get the code (with the newest job data)
+      - name: Get the interface and build code
         uses: actions/checkout@v7
         with:
           ref: main
+          sparse-checkout: |
+            .github
+            pipeline
+            scripts
+            ui
 
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
+      - name: Identify job data and processing rules
+        id: jobs
+        run: python scripts/site_cache.py key >> "$GITHUB_OUTPUT"
+
+      # Save only generated data on a miss. Never reuse HTML, scripts or account settings.
+      - name: Restore matching job files
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        continue-on-error: true
+        with:
+          key: ${{ steps.jobs.outputs.key }}
+          path: |
+            jobs.digest
+            _site/*.json
+            _site/board
+            _site/text
+            _site/search
+
+      - name: Verify job files and render the current interface
+        id: interface
+        if: steps.cache.outputs.cache-hit == 'true' && !inputs.rebuild && github.event_name != 'workflow_run'
+        env:
+          FIREBASE_WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
+        run: python scripts/site_cache.py restore >> "$GITHUB_OUTPUT"
+
       - name: Build the job board
+        if: steps.interface.outputs.reused != 'true'
+        shell: bash
         env:
           FIREBASE_WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY }}
           PROJECT_KB: ${{ github.event.repository.size }}      # for the dashboard's early warning
-        run: python scripts/build_site.py _site | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          git sparse-checkout add data
+          python scripts/build_site.py _site | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/site_cache.py save
 
       - name: Compare with the public site
         id: compare

@@ -175,6 +175,18 @@ publish_merge() {
   return 1
 }
 
+# Token pushes don't trigger Pages. Dispatch after the tested commit reaches main,
+# while the remaining branches are still waiting. Pages serializes deployments.
+request_site() {
+  if gh workflow run publish-site.yml --ref main; then
+    NEED_SITE=""
+    echo "Asked Publish site to run."
+  else
+    NEED_SITE=1
+    echo "::warning::Could not start Publish site."
+  fi
+}
+NEED_SITE=""
 MAIN_RED=""; MERGED=""; KEPT=""; FIRST=""; GAVE_UP=""; tries=0
 TIME_LIMIT=${TIME_LIMIT:-720}      # seconds; GitHub stops this job after 20 minutes, so no new test run starts after 12
 while :; do
@@ -242,6 +254,9 @@ while :; do
     fi
     publish_merge || { MOVED=1; break; }
     MERGED="$MERGED $b=$N"; tries=0; echo "Merged $b as Build $N"
+    if command -v gh >/dev/null && ! git diff --quiet "$PREV" HEAD -- pipeline/ ui/ scripts/build_site.py scripts/site_cache.py scripts/site_changed.py filters.toml; then
+      request_site
+    fi
     for o in $b $OLDER; do remove_branch "$o"; done
   done
   [ -n "$MOVED" ] || break
@@ -259,12 +274,8 @@ if [ -n "$LATER" ]; then
   fi
 fi
 
-# Pushes made with the Actions token don't start other workflows, so ask "Publish site" to run
-# when the merged work touches the published page.
-if [ -n "$MERGED" ] && command -v gh >/dev/null \
-   && git diff --name-only "$FIRST" HEAD | grep -qE '^(pipeline/|ui/|scripts/build_site\.py|filters\.toml)'; then
-  gh workflow run publish-site.yml --ref main >/dev/null 2>&1 && echo "Asked Publish site to run." || echo "Could not start Publish site (run it from the Actions tab)."
-fi
+# Retry a failed dispatch once. A later successful dispatch already covers earlier builds.
+if [ -n "$NEED_SITE" ]; then request_site; fi
 # The browser checks (Chromium, Firefox, WebKit; checks.yml) take too long to hold up every chat, so they run after the
 # merge instead: a red "Checks" run on main is a warning to fix in a chat, not a block.
 if [ -n "$MERGED" ] && command -v gh >/dev/null \
