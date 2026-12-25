@@ -85,12 +85,14 @@ working on that name).
   staff and a website of its own: 10,138. Public bodies (schools, hospitals, universities) went to the Public chat as `discover/candidates_public_cra.json`; 3,501 non-profits were new to us. Being on this list also shows that a charity is
   real: only its own site and the hiring system linked there are read.
 - **Looked up:** the 1,610 with 25 staff or more (`candidates_nonprofits10_01.json` to `10_10.json`, pages in `discover/dump_urls_chat3ba.txt` to `3bs.txt`) and, of the 1,890 with 10 to 24 staff,
-  `candidates_nonprofits11_01.json` to `11_05.json` (pages in `3bt` to `3bv`). **Still to look up: `11_06` to `11_12`** (start them five or six at a time: GitHub runs 20 jobs at once, and the robot that merges needs one).
+  `candidates_nonprofits11_01.json` to `11_05.json` (pages in `3bt` to `3bv`). **All of `11_01` to `11_12` are looked up or running on 2026-12-25** (pages of `11_06` to `11_09` in `3ca`, `3cc`, `3cd`). Start such runs five or six at a time: GitHub runs 20 jobs at once, and the robot that merges needs one.
   About one in nine of the larger ones has a hiring system, of the smaller ones one in thirty; half have a careers page.
 - **The charities without a website in the government's list:** 3,269 with 10 full-time staff or more, large ones among them. Take out public bodies, daycares and names we know, and 2,375 are left, in `discover/names_nonprofits12_01.json` to `12_09.json`, each with
   its registered town and postal code and with addresses to try. `only` = `names:nonprofits12_01` opens those addresses and accepts one only when **the page itself shows the charity's name and its registered postal code or town**
   (`own_site` in `scripts/find_sites.py`); then it looks for the careers page as always. The log has a `FOUND {...}` line with `"proof"`, or `NOSITE "name"`. This is not guessing: an address without that proof is never used.
-- **On since this session:** 14 (morning), 154 (evening, Build 286: 132 of them showed 652 jobs right away, the other 22 have nothing open), 177 and 29 (night), each after a trial with its texts read. More entries are prepared, switched off, until
+  About one charity in five is found this way (59 of 264 in the first list). `NOSITE` lines also show addresses with only the name or only the postal code: a person must look at those. `names_nonprofits14_*` is a second pass with more shapes of address,
+  `names_nonprofits15_01` the larger ones with addresses known from general knowledge (the same proof is asked), `names_nonprofits13_01` child care organizations with 25 staff or more. A web search for the name rarely helps: it shows job boards.
+- **On since this session:** 14 (morning), 154 (evening, Build 286: 132 of them showed 652 jobs right away, the other 22 have nothing open), 177 (Build 291), 29 and 53 (night), each after a trial with its texts read. More entries are prepared, switched off, until
   their trial is read: those with `"enabled": false` near the end of the non-profit part of `sources.json`.
 - **Job lists built into a page** were missed by the earlier lookups: ADP's `<recruitment-current-openings cid=... ccid=...>` and Collage's `collageEmbed('name')`. The lookup sees them now. Pages downloaded before 2026-12-24 were searched for them again.
 - **New reader `wp_job_feed`** (WordPress sites with "WP Job Manager": one feed with all jobs). A feed with more than one employer in it is refused: that is a job board (cmho.org).
@@ -108,7 +110,8 @@ working on that name).
   Victoria Women's Transition House, St. Michaels University School, Weston Forest, Nelson Waldorf School.
 - **Left out of the postings:** `eafwr` "direct support" (described one person), `larchehomefires` "Core Member Specific Assistant" (same), volunteers, unpaid placements, board members and applicant pools.
 - **Prepared but off, with the reason:** `communitybuildersbc` (82 jobs; the host of its PDFs answers 403 to robots.txt, so it waits for the owner's own reader), `taborvillage` (its links are gone), `capeschool`, `oceanacanada` (worldwide list, nothing in Canada),
-  `bethany55` and `pads` (fine on the downloaded page, "list not found" in the trial), and those that show "One moment, please" on most visits: `ontariocaregiver`, `gths`, `brockchc`, `domlipa`, `vimhs`, `juvenatnotredame`, `eebeauce`, `oncoreseniors`.
+  `bethany55` and `pads` (fine on the downloaded page, "list not found" in the trial), `scoutsducanada` (keeps postings of 2025 and spring 2026, half without a closing date),
+  `miniyowe` (weekly honorarium, not a wage), `lrca` (unpaid placement), and those that show "One moment, please" on most visits: `ontariocaregiver`, `gths`, `vimhs`, `juvenatnotredame`, `eebeauce`, `oncoreseniors`.
 - **Not used:** jewishwinnipeg.org (jobs of several organizations), cjeb-s.ca and cfim.ca (jobs of local businesses), lestacade.ca (describes every position it has, open or not), rowanhouse.ca (files on a private SharePoint),
   care4nurses.org, employmenthelp.org, nbbi.ca (job boards for others).
 - **Nothing open, look again:** the groups of the second look; hopeandhealing.org, hivaidsconnection.ca, secc.on.ca, burnabyfamilylife.org, gersteincentre.org, belvedereheights.com. Pages without a reader: neofacs.org,
