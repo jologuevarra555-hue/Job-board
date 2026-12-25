@@ -139,15 +139,8 @@ def history(kilobytes: str) -> list:
                     "be worked out again at any time."}]
 
 
-def build(out: Path) -> dict:
-    began = time.monotonic()
-    try:
-        data = build_board(ROOT, workers=None)
-    except Refusal as e:
-        raise SystemExit(f"build_site: {e}")
-
-    if out.exists():
-        shutil.rmtree(out)
+def write_interface(out: Path):
+    """Render the current pages and assets alongside the generated job files."""
     (out / "ui").mkdir(parents=True)
     for name, src in PAGES.items():
         (out / name).write_text(page(src), encoding="utf-8")
@@ -170,6 +163,18 @@ def build(out: Path) -> dict:
             raise SystemExit(f"build_site: {f.relative_to(out)} still links to {bad.group(0)!r}, which breaks on GitHub Pages")
     (out / ".nojekyll").write_text("")
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+
+
+def build(out: Path) -> dict:
+    began = time.monotonic()
+    try:
+        data = build_board(ROOT, workers=None)
+    except Refusal as e:
+        raise SystemExit(f"build_site: {e}")
+
+    if out.exists():
+        shutil.rmtree(out)
+    write_interface(out)
     labour = ROOT / "data" / "labour.json"      # Statistics Canada figures (pipeline/labour.py), when saved
     if labour.is_file():
         shutil.copyfile(labour, out / "labour.json")
