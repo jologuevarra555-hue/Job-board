@@ -33907,7 +33907,8 @@
       "found_on": "https://www.unitedway.ca/careers/",
       "enabled": false,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "sja",
@@ -34835,7 +34836,8 @@
       "found_on": "https://www.workingwomencc.org/jobs",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "northyorkharvest",
@@ -34867,7 +34869,8 @@
       "official_domain": "ncsa.ca",
       "found_on": "https://www.ncsa.ca/careers",
       "enabled": false,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "habitatedmonton",
@@ -34903,7 +34906,8 @@
       "found_on": "https://www.specialolympics.ca/work-with-us/",
       "enabled": false,
       "refresh_hours": 168,
-      "note": "Switched off 2026-12-23: its site answered HTTP 403 in three reads in a row (two collections and a trial). A refusal is a no; worth one more look in January."
+      "note": "Switched off 2026-12-23: its site answered HTTP 403 in three reads in a row (two collections and a trial). A refusal is a no; worth one more look in January.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "terryfox",
@@ -35205,7 +35209,8 @@
       "found_on": "https://wso.ca/auditions-careers/",
       "enabled": false,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "jcfswinnipeg",
@@ -35330,7 +35335,8 @@
       "found_on": "https://www.lfsfamily.ca/careers",
       "enabled": false,
       "default_location": "Lethbridge, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "collingwoodnh",
@@ -36311,7 +36317,8 @@
       "enabled": false,
       "default_location": "Burnaby, BC",
       "lane": "dayforce",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "cpsbc",
@@ -36545,7 +36552,8 @@
       "found_on": "https://www.youthdale.ca/careers",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "afn",
@@ -37290,7 +37298,8 @@
       "enabled": false,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
-      "home": "ON"
+      "home": "ON",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "symewoolner",
@@ -37646,7 +37655,8 @@
       "found_on": "https://www.mcconnellfoundation.ca/about/careers/",
       "enabled": false,
       "default_location": "Montréal, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "stmichaelshomes",
@@ -40873,7 +40883,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "2026-12-23: the reader did not find a job list on the page."
+      "note": "2026-12-23: the reader did not find a job list on the page.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ecomm911",
@@ -40890,7 +40901,8 @@
       "skip_talent_pools": true,
       "home": "BC",
       "refresh_hours": 168,
-      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read."
+      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "valoris",
@@ -40907,7 +40919,8 @@
       "skip_talent_pools": true,
       "home": "ON",
       "refresh_hours": 168,
-      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read."
+      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "dixonhall",
@@ -41989,7 +42002,8 @@
       "skip_talent_pools": true,
       "default_location": "Wallaceburg, ON",
       "note": "Off: its postings are PDFs that its robots.txt forbids, and the readers on GitHub still stop there. For the new scraper (docs/SCRAPER_PLAN.md).",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "yellowbrickhouse",
@@ -42603,7 +42617,7 @@
       "url": "https://youthlink.ca/join-us/employment/",
       "official_domain": "youthlink.ca",
       "found_on": "https://youthlink.ca/join-us/employment/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "refresh_hours": 168,
       "adapter": "own_pages",
@@ -42618,7 +42632,7 @@
       "url": "https://rcbc.ca/careers/",
       "official_domain": "rcbc.ca",
       "found_on": "https://rcbc.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168,
@@ -42633,7 +42647,7 @@
       "url": "https://www.honens.com/careers",
       "official_domain": "honens.com",
       "found_on": "https://www.honens.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
@@ -42646,7 +42660,7 @@
       "url": "https://www.societyforchristianeducation.org/employment-opportunities",
       "official_domain": "societyforchristianeducation.org",
       "found_on": "https://www.societyforchristianeducation.org/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Lethbridge, AB",
       "refresh_hours": 168,
@@ -42664,7 +42678,8 @@
       "default_location": "Fenelon Falls, ON",
       "refresh_hours": 168,
       "heading_selector": "button",
-      "skip_titles": "^open menu"
+      "skip_titles": "^open menu",
+      "note": "Off: its postings are of 2024 (read 2026-12-25); look again later."
     },
     {
       "id": "ressourcesnaissances",
@@ -42673,7 +42688,7 @@
       "url": "https://www.ressources-naissances.com/emploi",
       "official_domain": "ressources-naissances.com",
       "found_on": "https://www.ressources-naissances.com/emploi",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Levis, QC",
       "refresh_hours": 168
@@ -42685,7 +42700,7 @@
       "url": "https://www.hamiltonchildrenschoir.com/careers",
       "official_domain": "hamiltonchildrenschoir.com",
       "found_on": "https://www.hamiltonchildrenschoir.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168
@@ -42697,7 +42712,7 @@
       "url": "https://diversite02.ca/fr/offres-d-emploi",
       "official_domain": "diversite02.ca",
       "found_on": "https://diversite02.ca/fr/offres-d-emploi",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Chicoutimi, QC",
       "refresh_hours": 168,
@@ -42714,7 +42729,8 @@
       "skip_talent_pools": true,
       "default_location": "Brockville, ON",
       "refresh_hours": 168,
-      "title_selector": "strong"
+      "title_selector": "strong",
+      "note": "Off: its postings are of February 2026 (read 2026-12-25); look again later."
     },
     {
       "id": "edgehillschool",
@@ -42723,7 +42739,7 @@
       "url": "https://edgehillschool.org/careers",
       "official_domain": "edgehillschool.org",
       "found_on": "https://edgehillschool.org/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Durham, ON",
       "refresh_hours": 168,
@@ -42749,7 +42765,7 @@
       "url": "https://eaglesnestwaterdown.ca/careers",
       "official_domain": "eaglesnestwaterdown.ca",
       "found_on": "https://eaglesnestwaterdown.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "refresh_hours": 168,
       "default_location": "Waterdown, ON"
@@ -42761,7 +42777,7 @@
       "url": "https://lelivart.com/emplois-et-stages/",
       "official_domain": "lelivart.com",
       "found_on": "https://lelivart.com/emplois-et-stages/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
@@ -42789,7 +42805,7 @@
       "url": "https://www.hwcccc.ca/careers",
       "official_domain": "hwcccc.ca",
       "found_on": "https://www.hwcccc.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168
@@ -42801,7 +42817,7 @@
       "url": "https://cpebambouli.ca/carrieres",
       "official_domain": "cpebambouli.ca",
       "found_on": "https://cpebambouli.ca/carrieres",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Val David, QC",
       "refresh_hours": 168,
@@ -42815,7 +42831,7 @@
       "url": "https://www.cperosamie.com/carri%C3%A8res",
       "official_domain": "cperosamie.com",
       "found_on": "https://www.cperosamie.com/carri%C3%A8res",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Laval, QC",
       "refresh_hours": 168,
@@ -42828,7 +42844,7 @@
       "url": "https://sombratownshipchildcare.ca/careers/",
       "official_domain": "sombratownshipchildcare.ca",
       "found_on": "https://sombratownshipchildcare.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Port Lambton, ON",
       "refresh_hours": 168
@@ -42840,7 +42856,7 @@
       "url": "https://daycareconnection.net/about-us/careers/",
       "official_domain": "daycareconnection.net",
       "found_on": "https://daycareconnection.net/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -42855,7 +42871,7 @@
       "url": "https://kidsfirstdaycare.ca/careers/",
       "official_domain": "kidsfirstdaycare.ca",
       "found_on": "https://kidsfirstdaycare.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Regina, SK",
       "refresh_hours": 168,
@@ -42872,7 +42888,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "St Catharines, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "Off: its postings are for the season of 2026 (read 2026-12-25); look again in spring."
     },
     {
       "id": "charityintelligence",
@@ -42881,7 +42898,7 @@
       "url": "https://www.charityintelligence.ca/about-us/jobs",
       "official_domain": "charityintelligence.ca",
       "found_on": "https://www.charityintelligence.ca/about-us/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -42908,7 +42925,7 @@
       "url": "https://vernonpublicartgallery.com/support-vpag/employment",
       "official_domain": "vernonpublicartgallery.com",
       "found_on": "https://vernonpublicartgallery.com/support-vpag/employment",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vernon, BC",
       "refresh_hours": 168,
@@ -42921,7 +42938,7 @@
       "url": "https://www.canadascores.org/careers",
       "official_domain": "canadascores.org",
       "found_on": "https://www.canadascores.org/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Burnaby, BC",
       "refresh_hours": 168
@@ -42933,7 +42950,7 @@
       "url": "https://www.chestermerecrca.com/about-us/careers/",
       "official_domain": "chestermerecrca.com",
       "found_on": "https://www.chestermerecrca.com/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Chestermere, AB",
       "refresh_hours": 168,
@@ -42946,7 +42963,7 @@
       "url": "https://cradultcare.com/employment-opportunities/",
       "official_domain": "cradultcare.com",
       "found_on": "https://cradultcare.com/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Campbell River, BC",
       "refresh_hours": 168
@@ -42963,7 +42980,8 @@
       "default_location": "Ottawa, ON",
       "refresh_hours": 168,
       "heading_selector": "h2",
-      "skip_titles": "^(?!.*(coordinator|leader|agent|manager|director|officer|assistant))"
+      "skip_titles": "^(?!.*(coordinator|leader|agent|manager|director|officer|assistant))",
+      "note": "Off: its postings pay an honorarium and are of 2026 (read 2026-12-25); look again later."
     },
     {
       "id": "m2w2",
@@ -42972,7 +42990,7 @@
       "url": "https://m2w2.com/join-our-team",
       "official_domain": "m2w2.com",
       "found_on": "https://m2w2.com/join-our-team",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Abbotsford, BC",
       "refresh_hours": 168,
@@ -42985,7 +43003,7 @@
       "url": "https://canfar.com/about-us/careers/",
       "official_domain": "canfar.com",
       "found_on": "https://canfar.com/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -42998,7 +43016,7 @@
       "url": "https://www.hpo.org/about-us/employment-opportunities/",
       "official_domain": "hpo.org",
       "found_on": "https://www.hpo.org/about-us/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168,
@@ -43012,7 +43030,7 @@
       "url": "https://www.afmanitoba.ca/en/about/get-involved/apply-for-a-job/",
       "official_domain": "afmanitoba.ca",
       "found_on": "https://www.afmanitoba.ca/en/about/get-involved/apply-for-a-job/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168,
@@ -43026,7 +43044,7 @@
       "url": "https://www.oakvillegalleries.com/jobs",
       "official_domain": "oakvillegalleries.com",
       "found_on": "https://www.oakvillegalleries.com/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Oakville, ON",
       "refresh_hours": 168,
@@ -43039,11 +43057,11 @@
       "url": "https://www.ealt.ca/job-openings",
       "official_domain": "ealt.ca",
       "found_on": "https://www.ealt.ca/job-openings",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168,
-      "title_suffix": "\\s*[-–]\\s*"
+      "title_suffix": "\\s*[-–]\\s*(?i:job posting)?"
     },
     {
       "id": "fapeel",
@@ -43052,7 +43070,7 @@
       "url": "https://www.fapeel.org/careers",
       "official_domain": "fapeel.org",
       "found_on": "https://www.fapeel.org/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Mississauga, ON",
       "refresh_hours": 168,
@@ -43065,7 +43083,7 @@
       "url": "https://www.theatrelarubrique.com/theatre/emploi/",
       "official_domain": "theatrelarubrique.com",
       "found_on": "https://www.theatrelarubrique.com/theatre/emploi/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Jonquiere, QC",
       "refresh_hours": 168,
@@ -43079,7 +43097,7 @@
       "url": "https://www.lifeafterfifty.ca/support/employment",
       "official_domain": "lifeafterfifty.ca",
       "found_on": "https://www.lifeafterfifty.ca/support/employment",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Windsor, ON",
       "refresh_hours": 168,
@@ -43096,7 +43114,8 @@
       "skip_talent_pools": true,
       "default_location": "Pierrefonds, QC",
       "refresh_hours": 168,
-      "skip_titles": "^volunteer"
+      "skip_titles": "^volunteer",
+      "note": "Off: its postings are of June 2026 (read 2026-12-25); look again later."
     },
     {
       "id": "atlanticfilmfestival",
@@ -43105,7 +43124,7 @@
       "url": "https://atlanticfilmfestival.ca/employment-2026-winter",
       "official_domain": "atlanticfilmfestival.ca",
       "found_on": "https://atlanticfilmfestival.ca/employment-2026-winter",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Halifax, NS",
       "refresh_hours": 168,
@@ -43119,10 +43138,11 @@
       "url": "https://agassizchristianschool.com/job-opportunities/",
       "official_domain": "agassizchristianschool.com",
       "found_on": "https://agassizchristianschool.com/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Agassiz, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "E\\.C\\.E\\.A"
     },
     {
       "id": "healthcarefoundation",
@@ -43131,7 +43151,7 @@
       "url": "https://healthcarefoundation.ca/about-us/careers/",
       "official_domain": "healthcarefoundation.ca",
       "found_on": "https://healthcarefoundation.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "St. John's, NL",
       "refresh_hours": 168
@@ -43143,7 +43163,7 @@
       "url": "https://www.jccf.ca/careers/",
       "official_domain": "jccf.ca",
       "found_on": "https://www.jccf.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
@@ -43156,7 +43176,7 @@
       "url": "https://uwaytbay.ca/join-our-team/",
       "official_domain": "uwaytbay.ca",
       "found_on": "https://uwaytbay.ca/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Thunder Bay, ON",
       "refresh_hours": 168
@@ -43168,7 +43188,7 @@
       "url": "https://vibearts.ca/get-involved/jobs/",
       "official_domain": "vibearts.ca",
       "found_on": "https://vibearts.ca/get-involved/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -43182,7 +43202,7 @@
       "url": "https://semiahmooarts.com/join-our-team/",
       "official_domain": "semiahmooarts.com",
       "found_on": "https://semiahmooarts.com/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Surrey, BC",
       "refresh_hours": 168,
@@ -43195,7 +43215,7 @@
       "url": "https://www.matthewhousewindsor.org/home/opportunities/",
       "official_domain": "matthewhousewindsor.org",
       "found_on": "https://www.matthewhousewindsor.org/home/opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Windsor, ON",
       "refresh_hours": 168,
@@ -43209,7 +43229,7 @@
       "url": "https://charteradvocates.ca/careers/",
       "official_domain": "charteradvocates.ca",
       "found_on": "https://charteradvocates.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -43237,7 +43257,7 @@
       "url": "https://trulyalivefoundation.org/jobs/",
       "official_domain": "trulyalivefoundation.org",
       "found_on": "https://trulyalivefoundation.org/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Saskatoon, SK",
       "refresh_hours": 168,
@@ -43266,7 +43286,7 @@
       "url": "https://www.kitikmeotheritage.ca/jobs",
       "official_domain": "kitikmeotheritage.ca",
       "found_on": "https://www.kitikmeotheritage.ca/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Cambridge Bay, NU",
       "refresh_hours": 168,
@@ -43280,7 +43300,7 @@
       "url": "https://chineseacademy.ca/join-us/careers/",
       "official_domain": "chineseacademy.ca",
       "found_on": "https://chineseacademy.ca/join-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
@@ -43294,7 +43314,7 @@
       "url": "https://cssagency.ca/employment-opportunity/",
       "official_domain": "cssagency.ca",
       "found_on": "https://cssagency.ca/employment-opportunity/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Arnprior, ON",
       "refresh_hours": 168,
@@ -43308,7 +43328,7 @@
       "url": "https://www.youthsingers.org/careers/",
       "official_domain": "youthsingers.org",
       "found_on": "https://www.youthsingers.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Calgary, AB",
       "refresh_hours": 168
@@ -43320,7 +43340,7 @@
       "url": "https://jsabc.ca/join-our-team/",
       "official_domain": "jsabc.ca",
       "found_on": "https://jsabc.ca/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168,
@@ -43333,7 +43353,7 @@
       "url": "https://www.entraidelerelais.org/emploi",
       "official_domain": "entraidelerelais.org",
       "found_on": "https://www.entraidelerelais.org/emploi",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Boisbriand, QC",
       "refresh_hours": 168,
@@ -43352,7 +43372,10 @@
       "skip_talent_pools": true,
       "default_location": "Val D'Or, QC",
       "refresh_hours": 168,
-      "job_path": "^/emploi/[^/]+/$"
+      "job_path": "^/emploi/[^/]+/$",
+      "text_selector": ".elementor-location-single",
+      "title_selector": ".elementor-location-single h1",
+      "place_pattern": "(?<=Lieu du poste\\n).+|Rouyn-Noranda|Val-d.Or|Amos|La Sarre|Ville-Marie"
     },
     {
       "id": "jewishcalgary",
@@ -43576,7 +43599,8 @@
       "skip_talent_pools": true,
       "refresh_hours": 168,
       "job_path": "^/job(?:-\\d+)?$",
-      "default_location": "Kitchener, ON"
+      "default_location": "Kitchener, ON",
+      "title_selector": "main h2"
     },
     {
       "id": "edss",
@@ -43854,7 +43878,10 @@
       "skip_talent_pools": true,
       "default_location": "Trois Rivieres, QC",
       "refresh_hours": 168,
-      "job_path": "^/emploi/[^/]+/$"
+      "job_path": "^/emploi/[^/]+/$",
+      "text_selector": ".elementor-location-single",
+      "title_selector": ".elementor-location-single h1",
+      "skip_titles": "bénévole|moniteur"
     },
     {
       "id": "muslimfoodbank",
@@ -43877,7 +43904,7 @@
       "url": "https://www.hospicehuntsville.com/about-us/employment/",
       "official_domain": "hospicehuntsville.com",
       "found_on": "https://www.hospicehuntsville.com/about-us/employment/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Huntsville, ON",
       "refresh_hours": 168,
@@ -44102,7 +44129,10 @@
       "refresh_hours": 168,
       "default_location": "Montréal, QC",
       "job_path": "^/carrieres/[^/]+/$",
-      "skip_titles": "bénévole|benevole"
+      "skip_titles": "bénévole|benevole",
+      "text_selector": ".elementor-location-single",
+      "title_selector": "title",
+      "title_suffix": " ?\\| ?FQC"
     },
     {
       "id": "nchcedmonton",
@@ -44210,7 +44240,9 @@
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
-      "job_path": "^/carriere/[^/]+/$"
+      "job_path": "^/carriere/[^/]+/$",
+      "text_selector": ".elementor-location-single",
+      "title_selector": ".elementor-location-single h1"
     },
     {
       "id": "brocktonschool",
@@ -44375,7 +44407,7 @@
       "url": "https://psfc.ca/job-post/",
       "official_domain": "psfc.ca",
       "found_on": "https://psfc.ca/job-post/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Parry Sound, ON",
       "refresh_hours": 168,
@@ -44388,7 +44420,7 @@
       "url": "https://relais-communautaire.org/page/offres-demploi/",
       "official_domain": "relais-communautaire.org",
       "found_on": "https://relais-communautaire.org/page/offres-demploi/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Laval, QC",
       "refresh_hours": 168,
@@ -44416,7 +44448,7 @@
       "url": "https://santesudbury.ca/emplois/",
       "official_domain": "santesudbury.ca",
       "found_on": "https://santesudbury.ca/emplois/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Sudbury, ON",
       "refresh_hours": 168,
@@ -44429,7 +44461,7 @@
       "url": "https://slnrc.org/get-involved/careers/",
       "official_domain": "slnrc.org",
       "found_on": "https://slnrc.org/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "London, ON",
       "refresh_hours": 168
@@ -44441,7 +44473,7 @@
       "url": "https://www.centredomremy.com/emplois-2/",
       "official_domain": "centredomremy.com",
       "found_on": "https://www.centredomremy.com/emplois-2/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Thetford Mines, QC",
       "refresh_hours": 168
@@ -44453,7 +44485,7 @@
       "url": "https://www.gitejeunesse.org/carrieres/",
       "official_domain": "gitejeunesse.org",
       "found_on": "https://www.gitejeunesse.org/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Beauport, QC",
       "refresh_hours": 168,
@@ -44468,7 +44500,7 @@
       "url": "https://www.legrandchemin.qc.ca/emploi/",
       "official_domain": "legrandchemin.qc.ca",
       "found_on": "https://www.legrandchemin.qc.ca/emploi/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168
@@ -44480,11 +44512,12 @@
       "url": "https://www.nqnh.ca/employment",
       "official_domain": "nqnh.ca",
       "found_on": "https://www.nqnh.ca/employment",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Caledonia, NS",
       "refresh_hours": 168,
-      "title_suffix": "(?i: job posting| permanent| temporary| casual)? ·.*"
+      "title_suffix": "(?i: job posting| permanent| temporary| casual)? ·.*",
+      "skip_links": "\\.doc$"
     },
     {
       "id": "thundercreek",
@@ -44506,7 +44539,7 @@
       "url": "https://www.transitions-ab.org/get-involved/careers/",
       "official_domain": "transitions-ab.org",
       "found_on": "https://www.transitions-ab.org/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "St. Albert, AB",
       "refresh_hours": 168,
@@ -44519,7 +44552,7 @@
       "url": "https://cardstonsupportservices.ca/jobs/",
       "official_domain": "cardstonsupportservices.ca",
       "found_on": "https://cardstonsupportservices.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Cardston, AB",
       "refresh_hours": 168,
@@ -44532,7 +44565,7 @@
       "url": "https://www.mcsed.ca/careers/",
       "official_domain": "mcsed.ca",
       "found_on": "https://www.mcsed.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Dawson Creek, BC",
       "refresh_hours": 168,
@@ -44545,7 +44578,7 @@
       "url": "https://marianhill.ca/jobs/",
       "official_domain": "marianhill.ca",
       "found_on": "https://marianhill.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Pembroke, ON",
       "refresh_hours": 168,
@@ -44559,7 +44592,7 @@
       "url": "https://ats.rippling.com/foodshare-careers/jobs",
       "official_domain": "foodshare.net",
       "found_on": "https://foodshare.net/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "ats.rippling.com"
@@ -44567,7 +44600,8 @@
       "also_official_note": "foodshare.net's careers page leads to ats.rippling.com/foodshare-careers, its own hiring site, checked 2026-12-25.",
       "crawl_delay": 3,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^student placement"
     },
     {
       "id": "ymcalethbridge",
@@ -44576,7 +44610,7 @@
       "url": "https://ats.rippling.com/ymca-of-lethbridge/jobs",
       "official_domain": "lethbridgeymca.ca",
       "found_on": "https://lethbridgeymca.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "ats.rippling.com"
@@ -44584,7 +44618,8 @@
       "also_official_note": "lethbridgeymca.ca's careers page leads to ats.rippling.com/ymca-of-lethbridge, its own hiring site, checked 2026-12-25.",
       "crawl_delay": 3,
       "default_location": "Lethbridge, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^volunteer"
     },
     {
       "id": "teachforcanada",
@@ -44593,7 +44628,7 @@
       "url": "https://ats.rippling.com/gakinoamaagetfc/jobs",
       "official_domain": "teachforcanada.ca",
       "found_on": "https://teachforcanada.ca/en/get-involved/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "ats.rippling.com"
@@ -44610,7 +44645,7 @@
       "url": "https://cleanfoundation.careers.hibob.com/jobs",
       "official_domain": "cleanfoundation.ca",
       "found_on": "https://cleanfoundation.ca/green-jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "cleanfoundation.careers.hibob.com"
@@ -44626,7 +44661,7 @@
       "url": "https://employmenthero.com/en-ca/jobs/organisations/betweenfriends/",
       "official_domain": "betweenfriends.ab.ca",
       "found_on": "https://betweenfriends.ab.ca/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "employmenthero.com"
@@ -44644,7 +44679,7 @@
       "url": "https://work.doctorswithoutborders.ca/jobs",
       "official_domain": "doctorswithoutborders.ca",
       "found_on": "https://work.doctorswithoutborders.ca/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "refresh_hours": 168
     },
@@ -44655,7 +44690,7 @@
       "url": "https://careers.movember.com/jobs",
       "official_domain": "movember.com",
       "found_on": "https://careers.movember.com/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "refresh_hours": 168
     },
@@ -44678,7 +44713,8 @@
       "place_selector": ".loc-container .location",
       "job_id_pattern": "/posting/(\\d+)",
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "Off: nothing open on 2026-12-25, and the reader cannot tell that from a changed page."
     },
     {
       "id": "eorla",
@@ -44687,7 +44723,7 @@
       "url": "https://eorla.njoyn.com/CL4/xweb/xweb.asp?page=joblisting&CLID=74950&lang=1",
       "official_domain": "eorla.ca",
       "found_on": "https://www.eorla.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "max_pages_per_run": 300,
       "default_location": "Ottawa, ON",
@@ -44763,7 +44799,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "atira",
@@ -44775,7 +44812,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "bccnm",
@@ -44787,7 +44825,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "calgarystampede",
@@ -44799,7 +44838,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "cma",
@@ -44811,7 +44851,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "cmhaww",
@@ -44823,7 +44864,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "communitylivingsociety",
@@ -44835,7 +44877,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "cpaalberta",
@@ -44847,7 +44890,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "cpso",
@@ -44859,7 +44903,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "doctorsofbc",
@@ -44871,7 +44916,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ehrlo",
@@ -44883,7 +44929,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "elmiradcl",
@@ -44895,7 +44942,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "excelsociety",
@@ -44907,7 +44955,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "goodwillab",
@@ -44919,7 +44968,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "helpinghandsorillia",
@@ -44931,7 +44981,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "hopewellsupport",
@@ -44943,7 +44994,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "humbermeadows",
@@ -44955,7 +45007,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "idsbc",
@@ -44967,7 +45020,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "karis",
@@ -44979,7 +45033,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "larchecalgary",
@@ -44991,7 +45046,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "lawsocietyab",
@@ -45003,7 +45059,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "millcreekcare",
@@ -45015,7 +45072,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "mnbc",
@@ -45027,7 +45085,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "unitedwayacr",
@@ -45039,7 +45098,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "cmhaniagara",
@@ -45051,7 +45111,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ymcanab",
@@ -45063,7 +45124,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "oceanwise",
@@ -45075,7 +45137,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ofifc",
@@ -45087,7 +45150,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ona",
@@ -45099,7 +45163,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "pathwaysind",
@@ -45111,7 +45176,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "pcrs",
@@ -45123,7 +45189,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "sickkidsfoundation",
@@ -45135,7 +45202,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "sjccc",
@@ -45147,7 +45215,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "skbluecross",
@@ -45159,7 +45228,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "striveliving",
@@ -45171,7 +45241,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "handsfhn",
@@ -45183,7 +45254,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "mustardseed",
@@ -45195,7 +45267,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ugmvancouver",
@@ -45207,7 +45280,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "winhouse",
@@ -45219,7 +45293,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "winsport",
@@ -45231,7 +45306,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ymcagta",
@@ -45243,7 +45319,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ymcaniagara",
@@ -45255,7 +45332,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ymcancr",
@@ -45267,7 +45345,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ywcabanff",
@@ -45279,7 +45358,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "ywinnipeg",
@@ -45291,7 +45371,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "providenceliving",
@@ -45923,7 +46004,7 @@
       "url": "https://www.charlottecca.ca/career-opportunities",
       "official_domain": "charlottecca.ca",
       "found_on": "https://www.charlottecca.ca/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "St George, NB",
       "refresh_hours": 168,
@@ -47041,7 +47122,7 @@
       "url": "https://torontowaldorfschool.com/about-us/career-opportunities/",
       "official_domain": "torontowaldorfschool.com",
       "found_on": "https://torontowaldorfschool.com/about-us/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Thornhill, ON",
       "refresh_hours": 168,
@@ -47084,7 +47165,7 @@
       "url": "https://shorelinemedical.ca/careers/",
       "official_domain": "shorelinemedical.ca",
       "found_on": "https://shorelinemedical.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Sidney, BC",
       "refresh_hours": 168,
@@ -47152,7 +47233,7 @@
       "url": "https://nanlegal.on.ca/jobs/",
       "official_domain": "nanlegal.on.ca",
       "found_on": "https://nanlegal.on.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Fort William First Nation, ON",
       "refresh_hours": 168,
@@ -47168,7 +47249,7 @@
       "url": "https://www.grandespirit.org/opportunities/",
       "official_domain": "grandespirit.org",
       "found_on": "https://www.grandespirit.org/opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Grande Prairie, AB",
       "refresh_hours": 168,
@@ -47196,7 +47277,7 @@
       "url": "https://ptp.ca/careers-at-ptp/",
       "official_domain": "ptp.ca",
       "found_on": "https://ptp.ca/careers-at-ptp/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -47357,7 +47438,7 @@
       "url": "https://www.valleymanor.org/careers/",
       "official_domain": "valleymanor.org",
       "found_on": "https://www.valleymanor.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Barry'S Bay, ON",
       "refresh_hours": 168,
@@ -47481,7 +47562,7 @@
       "url": "https://www.hebergementmirabel.ca/emploi-page/",
       "official_domain": "hebergementmirabel.ca",
       "found_on": "https://www.hebergementmirabel.ca/emploi-page/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Mirabel, QC",
       "refresh_hours": 168,
@@ -47522,7 +47603,7 @@
       "url": "https://vivreenville.org/a-propos/emplois.aspx",
       "official_domain": "vivreenville.org",
       "found_on": "https://vivreenville.org/a-propos/emplois.aspx",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Quebec, QC",
       "refresh_hours": 168,
@@ -47563,13 +47644,13 @@
       "url": "https://equitas.org/work-with-us/",
       "official_domain": "equitas.org",
       "found_on": "https://equitas.org/work-with-us/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
       "job_path": "^/(?:job|employment)-opportunity-[^/]+/$",
       "text_selector": ".elementor-widget-theme-post-content",
-      "title_prefix": "(?i:(?:job|employment) opportunity:?) "
+      "title_prefix": "(?i:(?:job|employment) opportunity)? ?[–:-]? "
     },
     {
       "id": "usinec",
@@ -47578,7 +47659,7 @@
       "url": "https://usine-c.com/emplois",
       "official_domain": "usine-c.com",
       "found_on": "https://usine-c.com/emplois",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
@@ -48845,7 +48926,8 @@
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
-      "note": "Off on 2026-12-25: its job files stand on a file store whose robots.txt answers 403: for the owner's own reader."
+      "note": "Off on 2026-12-25: its job files stand on a file store whose robots.txt answers 403: for the owner's own reader.",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "checkhimout",
@@ -50914,7 +50996,7 @@
       "url": "https://ontariocaregiver.ca/join-our-team/careers/",
       "official_domain": "ontariocaregiver.ca",
       "found_on": "https://ontariocaregiver.ca/join-our-team/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -52426,7 +52508,8 @@
       "skip_talent_pools": true,
       "default_location": "Goderich, ON",
       "refresh_hours": 168,
-      "title_from": "file"
+      "title_from": "file",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "mothercraftottawa",
@@ -52465,7 +52548,8 @@
       "skip_talent_pools": true,
       "default_location": "Saint-Georges, QC",
       "refresh_hours": 168,
-      "job_path": "^/carriere/[^/]+/?$"
+      "job_path": "^/carriere/[^/]+/?$",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "calgaryjcc",
@@ -52686,7 +52770,8 @@
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
       "job_path": "^/[a-z0-9-]*worker[a-z0-9-]*/?$",
-      "text_selector": "[data-elementor-type=\"wp-page\"]"
+      "text_selector": "[data-elementor-type=\"wp-page\"]",
+      "note": "Off: each posting describes the one person supported (read 2026-12-25)."
     },
     {
       "id": "communitybuildersbc",
@@ -52703,7 +52788,8 @@
       "title_prefix": "#\\d+\\s*",
       "pdf_on_page": true,
       "text_selector": ".job-details_component",
-      "pdf_host": "cdn.prod.website-files.com"
+      "pdf_host": "cdn.prod.website-files.com",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "aimhi",
@@ -52837,7 +52923,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Breslau, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "foothillsacademy",
@@ -52991,7 +53078,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Castlegar, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "smls",
@@ -53003,7 +53091,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Oakville, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "stzuminus",
@@ -53068,7 +53157,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Regina, SK",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "assadiqschool",
@@ -53224,7 +53314,8 @@
       "skip_talent_pools": true,
       "refresh_hours": 168,
       "job_path": "^/fr/emploi/[^/]+/?$",
-      "default_location": "Lévis, QC"
+      "default_location": "Lévis, QC",
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "krrcfs",
@@ -53404,7 +53495,7 @@
       "url": "https://seawayvalleychc.ca/employment-opportunities/",
       "official_domain": "seawayvalleychc.ca",
       "found_on": "https://seawayvalleychc.ca/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Cornwall, ON",
       "refresh_hours": 168,
@@ -53463,7 +53554,7 @@
       "url": "https://oncoreseniorssociety.ca/careers/",
       "official_domain": "oncoreseniorssociety.ca",
       "found_on": "https://oncoreseniorssociety.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Kamloops, BC",
       "refresh_hours": 168,
@@ -53491,7 +53582,7 @@
       "url": "https://metis.ca/contact-us/volunteer-employment-opportunities/",
       "official_domain": "metis.ca",
       "found_on": "https://metis.ca/contact-us/volunteer-employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
@@ -53575,7 +53666,7 @@
       "url": "https://connectsociety.org/jobs",
       "official_domain": "connectsociety.org",
       "found_on": "https://connectsociety.org/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Edmonton, AB",
       "refresh_hours": 168,
@@ -53905,7 +53996,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "London, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "irsss",
@@ -54259,7 +54351,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "North York, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "vsocc",
