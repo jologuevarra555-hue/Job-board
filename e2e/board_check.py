@@ -11,10 +11,12 @@ import functools
 import http.server
 import importlib.util
 import os
+import re
 import shutil
 import sys
 import tempfile
 import threading
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -125,7 +127,10 @@ def main():
     shown = [j for j in data["jobs"] if not j["closing_date"] or j["closing_date"] >= today]
     with_text = next(j for j in shown if len(j["description"]) > 400 and (j["closing_date"] or "9") > today)
     without = next((j for j in shown if not j["description"]), None)
-    word = with_text["title"].split()[0].lower()
+    # the word of its title that the fewest titles have: with a common one ("account") the job stands below the rows that are drawn at first
+    words = lambda job: set(re.findall(r"[^\W\d_]{4,}", job["title"].lower())) or {job["title"].split()[0].lower()}
+    common = Counter(w for j in shown for w in words(j))
+    word = min(sorted(words(with_text)), key=common.__getitem__)
     with sync_playwright() as p:
         browser = p.chromium.launch(**({"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}))
 
