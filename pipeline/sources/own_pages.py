@@ -30,6 +30,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
    for its own staff). Such a page is not saved.
  * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
+ * "places": {"Saskatchewan Men's": "Allan, SK"}, for an organization with centres in several towns whose postings name the centre
+   and not the town: the town of the first centre (a pattern) that the title, or the start of the text, names (as in pdf_list.py).
  * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
    A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
@@ -260,6 +262,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
         raise html_pages.LeftOut(title)
     named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
     named = named[0].strip() if named else None
+    centres = (source.get("places") or {}).items()
+    centre = next((town for part in (title, text[:400]) for name, town in centres if re.search(name, part or "", re.I)), None)
     found, _ = extract_fields(text)
     if source.get("day_first") and not found.get("closing_date") and (
             m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline", "Date limite pour postuler",
@@ -273,7 +277,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
-            "department": _said(text, "Department"), "classification": None, "location": _place(text, place or named),
+            "department": _said(text, "Department"), "classification": None, "location": centre or _place(text, place or named),
             "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
             "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}
