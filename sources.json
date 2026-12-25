@@ -39766,6 +39766,20 @@
       "default_location": "Toronto, ON"
     },
     {
+      "id": "mwikwedong",
+      "company": "M'Wikwedong Indigenous Friendship Centre",
+      "adapter": "one_page",
+      "url": "https://mwikwedong.com/home/employment-opportunities/",
+      "official_domain": "mwikwedong.com",
+      "found_on": "https://mwikwedong.com/home/employment-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Owen Sound, ON",
+      "refresh_hours": 168,
+      "heading_selector": "p:-soup-contains(\"accepting applications\") strong",
+      "title_suffix": "\\."
+    },
+    {
       "id": "communitysupportconnections",
       "company": "Community Support Connections – Meals on Wheels and More",
       "adapter": "beaumont_jazzhr",
