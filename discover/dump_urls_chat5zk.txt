@@ -1,0 +1,19 @@
+# Chat 5, 2026-12-25: how the careers system of Quebec's health network lists its jobs
+https://chum.carrieresante.gouv.qc.ca/robots.txt
+https://chum.carrieresante.gouv.qc.ca/sitemap_index.xml
+https://chum.carrieresante.gouv.qc.ca/wp-sitemap.xml
+https://chum.carrieresante.gouv.qc.ca/ => /poste/
+https://chum.carrieresante.gouv.qc.ca/?feed=job_feed
+https://chum.carrieresante.gouv.qc.ca/wp-json/wp/v2/job-listings?per_page=3
+https://santequebec-ouestmtl.carrieresante.gouv.qc.ca/sitemap_index.xml
+https://santequebec-ouestmtl.carrieresante.gouv.qc.ca/wp-json/wp/v2/job-listings?per_page=3
+https://santequebec-ouestmtl.carrieresante.gouv.qc.ca/ => /poste/
+ANSWERS https://santequebec-ouestmtl.carrieresante.gouv.qc.ca/tous-les-emplois/ => algolia
+ANSWERS https://chudequebec.carrieresante.gouv.qc.ca/liste-des-offres-demplois => admin-ajax
+https://carriere.plusfortavecvous.ca/?feed=job_feed
+https://chudequebec.carrieresante.gouv.qc.ca/liste-des-offres-demplois => /poste/
+https://cn.carrieresante.gouv.qc.ca/
+FRAMES https://www.theroyal.ca/jobs/?p=jobs&nl=1
+https://jobs.jobvite.com/theroyal/jobs?nl=1&fr=false
+https://www.brightshores.ca/awsm_job_openings-sitemap.xml
+https://www.brightshores.ca/careers/ => /job-openings/
