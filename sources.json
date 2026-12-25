@@ -39499,6 +39499,76 @@
       "refresh_hours": 168
     },
     {
+      "id": "turningleafservices",
+      "company": "Turning Leaf Community Support Services Incorporated",
+      "adapter": "easyapply",
+      "url": "https://turningleafsupportserv.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "turningleafservices.ca's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "turningleafservices.ca",
+      "found_on": "https://turningleafservices.ca/join-our-team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "grandviewmanor",
+      "company": "Grand View Manor",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=e8d43e97-d93e-42e8-9137-aa945a354f23&ccId=19000101_000001&type=MP&lang=en_CA",
+      "cid": "e8d43e97-d93e-42e8-9137-aa945a354f23",
+      "ccId": "19000101_000001",
+      "official_domain": "grandviewmanor.org",
+      "found_on": "https://grandviewmanor.org/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Berwick, NS",
+      "refresh_hours": 168
+    },
+    {
+      "id": "fnti",
+      "company": "First Nations Technical Institute",
+      "adapter": "bamboohr",
+      "url": "https://firstnationstechnicalinstitute.bamboohr.com/careers",
+      "official_domain": "fnti.net",
+      "found_on": "https://www.fnti.net/fnti-careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Deseronto, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "fsjacl",
+      "company": "Fort St. John Association for Community Living",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://fortstjohnassociationforcommunityliving.applytojob.com/apply",
+      "official_domain": "fsjacl.com",
+      "found_on": "https://fsjacl.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Fort St. John, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "sowins",
+      "company": "South Okanagan Women in Need Society",
+      "adapter": "easyapply",
+      "url": "https://southokanaganwomeninneedsociety.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "sowins.com's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "sowins.com",
+      "found_on": "https://sowins.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Penticton, BC",
+      "refresh_hours": 168
+    },
+    {
       "id": "policywise",
       "company": "PolicyWise for Children & Families",
       "adapter": "schema_jobs",
