@@ -76,5 +76,16 @@ class Gaspesie(unittest.TestCase):
         self.assertEqual(saved[0]["structured"]["location"], "Haute-Gaspésie")
 
 
+class TableOfFacts(unittest.TestCase):
+    """2026-12-25, Northumberland Hills Hospital: a table with the posting's facts above the text."""
+
+    def test_label_and_value_stay_apart(self):
+        page = ("<h1>Nurses: Registered Nurse</h1><div class='job-detail'><table><tr><td><b>Term</b></td><td>Full-Time</td></tr>"
+                "<tr><td><b>Pay</b></td><td>$76,583 to $78,880 annually</td></tr></table><p>" + "Care for patients. " * 20 + "</p></div>")
+        j = own_pages.parse_job_page(page, "https://nhh.ca/x", {"company": "NHH", "text_selector": ".job-detail", "title_prefix": r"Nurses:\s*"})
+        self.assertEqual(j["title"], "Registered Nurse")
+        self.assertIn("Term Full-Time\nPay $76,583 to $78,880 annually\n", j["text"])
+
+
 if __name__ == "__main__":
     unittest.main()
