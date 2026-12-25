@@ -145,5 +145,19 @@ class ThroughNormalize(unittest.TestCase):
         self.assertEqual(closing(None, "2030-12-29")[0], "2030-12-29")                          # a GC Jobs inventory
 
 
+class InternalDeadline(unittest.TestCase):
+    """2026-12-25: the last day for the employer's own staff was shown as the last day for everyone (AgeCare, Paladin, Vernon, Baycrest)."""
+
+    def test_only_the_public_closing_date_counts(self):
+        from pipeline.extract import extract_fields
+        for text, day in (("Internal Closing Date: December 30, 2026\nAbout Us", None),
+                          ("Internal Closing Date: December 29, 2026\nExternal Closing Date: January 31, 2027\nAbout Us", "2027-01-31"),
+                          ("INTERNAL CLOSING DATE: Dec 30, 2026", None),
+                          ("Internal Deadline: December 31, 2026\nExternal Deadline: January 4, 2027", "2027-01-04"),
+                          ("Internal/External Closing Date: December 30, 2026", "2026-12-30"),
+                          ("Closing Date: December 30, 2026", "2026-12-30")):
+            self.assertEqual(extract_fields(text)[0]["closing_date"], day, text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

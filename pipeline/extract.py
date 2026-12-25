@@ -8,8 +8,9 @@ from datetime import date
 
 # Labels we use. Anything else written as "ALL CAPS:" is still recognised as a label, but only as a
 # boundary, so an unknown label (DURATION, SHIFT, ...) can never leak into the field before it.
-KNOWN_NAMES = (r"COMP(?:ETITION)?\.?\s*END\s*DATE|CLOSING\s*DATE|(?:(?:INTERNAL|EXTERNAL)\s+)?COMPETITION|TITLE|CLASSIFICATION|DEPARTMENT|"
+KNOWN_NAMES = (r"COMP(?:ETITION)?\.?\s*END\s*DATE|(?<!INTERNAL\s)CLOSING\s*DATE|(?:(?:INTERNAL|EXTERNAL)\s+)?COMPETITION|TITLE|CLASSIFICATION|DEPARTMENT|"
                r"DIVISION|SECTION|STATUS|HOURS\s+OF\s+WORK|SALARY|LOCATION|DURATION")
+# "Internal Closing Date" (Baycrest) is the last day for the employer's own staff, not for the public, so it is not read as the closing date.
 # A label may follow a letter only when it starts with a capital ("...AnalystCOMPETITION:"), which is how
 # some extractors run lines together. "Relocation:" or "Subtitle:" therefore do not count as labels.
 _START = r"(?:(?<![A-Za-z])|(?<=[a-z])(?=[A-Z]))"
@@ -98,7 +99,7 @@ def find_date(s: str):
 
 
 CLOSE_LABELS = ("COMP END DATE", "CLOSING DATE")
-CLOSE_WORDS = re.compile(r"(closing\s+(?:date|on)|posting\s+closes?|closes?(?:\s+on)?|deadline|no\s+later\s+than|"
+CLOSE_WORDS = re.compile(r"((?<!internal\s)closing\s+(?:date|on)|posting\s+closes?|closes?(?:\s+on)?|(?<!internal\s)deadline|no\s+later\s+than|"
                          r"received\s+by|submit[^\n]{0,100}?\bby\b)", re.I)
 OPEN_RE = re.compile(r"(open\s+until\s+filled|until\s+filled|continuous(?:ly)?\s+(?:posting|recruitment))", re.I)
 # right after "Closing date:", so that a later date (the first interviews, the end of a contract) is not taken for the deadline
