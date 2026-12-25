@@ -48047,7 +48047,7 @@
       "ccId": "9200720039346_3",
       "official_domain": "caseyhouse.ca",
       "found_on": "https://caseyhouse.ca/join-our-team/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
@@ -48064,7 +48064,7 @@
         "gbgh.talentpoolbuilder.com"
       ],
       "also_official_note": "The hiring system the hospital's careers page links to (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Midland, ON",
       "home": "Midland ON",
       "category": "public",
@@ -48082,7 +48082,7 @@
         "providencecare.talentpoolbuilder.com"
       ],
       "also_official_note": "The hiring system the hospital's careers page links to (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kingston, ON",
       "home": "Kingston ON",
       "category": "public",
@@ -48096,11 +48096,13 @@
       "url": "https://seabirdisland.bamboohr.com/careers",
       "official_domain": "seabirdisland.ca",
       "found_on": "https://www.seabirdisland.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Agassiz, BC",
       "home": "BC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^labour pool$",
+      "skip_titles_note": "A list of people for later work, not a job."
     },
     {
       "id": "chum",
@@ -49487,6 +49489,74 @@
       "category": "public",
       "refresh_hours": 168,
       "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first."
+    },
+    {
+      "id": "guelphgeneral",
+      "company": "Guelph General Hospital",
+      "adapter": "talentpool",
+      "url": "https://guelphgeneralhospital.talentpoolbuilder.com/",
+      "official_domain": "gghorg.ca",
+      "found_on": "https://www.gghorg.ca/careers/",
+      "also_official": [
+        "guelphgeneralhospital.talentpoolbuilder.com"
+      ],
+      "also_official_note": "\"All Openings\" on the hospital's careers page (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Guelph, ON",
+      "home": "Guelph ON",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
+      "id": "baycrest",
+      "company": "Baycrest",
+      "adapter": "own_pages",
+      "url": "https://jobs-ca.silkroad.com/Baycrest/Careers",
+      "job_path": "^/Baycrest/Careers/jobs/\\d+$",
+      "more_pages": "https://jobs-ca.silkroad.com/Baycrest/Careers?page={page}",
+      "text_selector": ".sr-job-detail__description",
+      "official_domain": "baycrest.org",
+      "found_on": "https://www.baycrest.org/",
+      "also_official": [
+        "jobs-ca.silkroad.com"
+      ],
+      "also_official_note": "SilkRoad, the hiring system baycrest.org links to.",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "chapleauhealth",
+      "company": "Chapleau Health Services",
+      "adapter": "own_pages",
+      "url": "https://sschs.ca/careers/postings/",
+      "job_path": "^/careers/postings/(?!feed)[a-z0-9-]+/?$",
+      "pdf_on_page": true,
+      "official_domain": "sschs.ca",
+      "found_on": "https://sschs.ca/careers/postings/",
+      "enabled": false,
+      "default_location": "Chapleau, ON",
+      "home": "Chapleau ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "maplecreek",
+      "company": "Town of Maple Creek",
+      "adapter": "one_page",
+      "url": "https://www.maplecreek.ca/your-municipality/career-opportunities",
+      "job_selector": "article.accordion-article",
+      "title_selector": ".expandable__title",
+      "official_domain": "maplecreek.ca",
+      "found_on": "https://www.maplecreek.ca/your-municipality/career-opportunities",
+      "enabled": false,
+      "default_location": "Maple Creek, SK",
+      "home": "Maple Creek SK",
+      "category": "public",
+      "refresh_hours": 168
     }
   ]
 }
