@@ -58,6 +58,19 @@ class OfferList(unittest.TestCase):
             self.assertEqual((r.status, len(r.postings)), ("ok", 2), r.message)
             self.assertEqual(offer_list.fetch_source(SOURCE, tmp, fetch_fn=fetch, robots_fn=lambda u: False).status, "blocked_by_robots")
 
+    def test_worksafebc_names_pay_and_the_posting_period(self):
+        page = """<div id="divDrawJobPostingHeader"><ul>
+            <li id="djphREGION"><label>Job location</label><div>Richmond</div></li>
+            <li id="djphCONTRACT_TYPE"><label>Full-time / part-time</label><div>Full-time</div></li>
+            <li id="djphRJP_DIREXE"><label>Salary</label><div>$55.54 - $57.72/hourly</div></li>
+            <li id="djphAFF_EXT"><label>Posting period</label><div>From 12/04/2026 to 12/31/2026</div></li></ul></div>
+            <div id="reJobPostingDescriptionContent"><p>""" + "Helps people hurt at work. " * 10 + "</p></div>"
+        job = offer_list.parse_job(page)
+        self.assertEqual((job["location"], job["employment_status"], job["salary_text"], job["closing_date"]),
+                         ("Richmond", "Full-time", "$55.54 - $57.72/hour", "2026-12-31"))
+        job = offer_list.parse_job(page.replace("$55.54 - $57.72/hourly", "Please refer to the posting").replace("From 12/04/2026 to 12/31/2026", "Ongoing"))
+        self.assertEqual((job["salary_text"], job["closing_date"]), (None, None))
+
 
 if __name__ == "__main__":
     unittest.main()

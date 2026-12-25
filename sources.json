@@ -38356,7 +38356,8 @@
       "found_on": "https://www.collingwood.ca/governance-engagement/careers-employment",
       "enabled": false,
       "default_location": "Collingwood, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "oxfordcounty",
@@ -38382,7 +38383,8 @@
       "enabled": false,
       "default_location": "Niagara-on-the-Lake, ON",
       "refresh_hours": 168,
-      "text_selector": "article.node--type-job-posting"
+      "text_selector": "article.node--type-job-posting",
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "princeedwardcounty",
@@ -38394,7 +38396,8 @@
       "found_on": "https://www.thecounty.ca/residents/employment/",
       "enabled": false,
       "default_location": "Picton, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "trail",
@@ -38915,7 +38918,8 @@
       "found_on": "https://oromocto.ca/government/career-opportunities/",
       "enabled": false,
       "default_location": "Oromocto, NB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "torbay",
@@ -39253,7 +39257,8 @@
       "found_on": "https://county.camrose.ab.ca/careers/employment-opportunities/",
       "enabled": false,
       "default_location": "Camrose, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "westlock",
@@ -39439,7 +39444,8 @@
       "found_on": "https://www.muskoka.on.ca/careers/job-opportunities",
       "enabled": false,
       "default_location": "Bracebridge, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "merritt",
@@ -53018,6 +53024,79 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "worksafebc",
+      "company": "WorkSafeBC",
+      "adapter": "offer_list",
+      "url": "https://careers.worksafebc.com/?offerlist",
+      "job_url": "https://careers.worksafebc.com/index.cfm?offerId={id}&language=E",
+      "official_domain": "worksafebc.com",
+      "found_on": "https://www.worksafebc.com/en/about-us/careers",
+      "default_location": "Richmond, BC",
+      "home": "BC",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "slmhc",
+      "company": "Sioux Lookout Meno Ya Win Health Centre",
+      "adapter": "wp_job_feed",
+      "url": "https://slmhc.on.ca/",
+      "official_domain": "slmhc.on.ca",
+      "found_on": "https://slmhc.on.ca/careers/",
+      "default_location": "Sioux Lookout, ON",
+      "home": "Sioux Lookout ON",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "phsa",
+      "company": "Provincial Health Services Authority",
+      "adapter": "schema_jobs",
+      "url": "https://jobs.phsa.ca/jobs",
+      "sitemap_url": "https://jobs.phsa.ca/sitemap.xml",
+      "job_path": "/job/",
+      "max_jobs": 3000,
+      "max_pages_per_run": 250,
+      "official_domain": "phsa.ca",
+      "found_on": "http://www.phsa.ca/careers",
+      "default_location": "Vancouver, BC",
+      "home": "BC",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "torontopolice",
+      "company": "Toronto Police Service",
+      "adapter": "peoplesoft_cg",
+      "url": "https://careers.torontopolice.on.ca/psc/ERCRT92/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&SiteID=2000&Page=HRS_APP_SCHJOB_FL&Action=U",
+      "host": "careers.torontopolice.on.ca",
+      "site": "ERCRT92",
+      "node": "HRMS",
+      "site_id": "2000",
+      "official_domain": "tps.ca",
+      "also_official": [
+        "torontopolice.on.ca"
+      ],
+      "also_official_note": "tps.ca/careers links there: the Toronto Police Service's former address, checked 2026-12-25.",
+      "found_on": "https://www.tps.ca/careers/",
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -55791,12 +55870,11 @@
       "official_domain": "agricorp.com",
       "found_on": "https://www.agricorp.com/",
       "default_location": "Guelph, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "mtcc",
@@ -55806,12 +55884,11 @@
       "official_domain": "mtccc.com",
       "found_on": "https://www.mtccc.com/",
       "default_location": "Toronto, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "ontarioshores",
@@ -55821,12 +55898,11 @@
       "official_domain": "ontarioshores.ca",
       "found_on": "https://www.ontarioshores.ca/",
       "default_location": "Whitby, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "rupertport",
@@ -55836,12 +55912,11 @@
       "official_domain": "rupertport.com",
       "found_on": "https://www.rupertport.com/careers/",
       "default_location": "Prince Rupert, BC",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "hpha",
@@ -55851,12 +55926,11 @@
       "official_domain": "hpha.ca",
       "found_on": "https://www.hpha.ca/",
       "default_location": "Stratford, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "technicalsafetybc",
@@ -55866,12 +55940,11 @@
       "official_domain": "technicalsafetybc.ca",
       "found_on": "https://www.technicalsafetybc.ca/",
       "default_location": "Vancouver, BC",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "tssa",
@@ -55881,12 +55954,11 @@
       "official_domain": "tssa.org",
       "found_on": "https://www.tssa.org/",
       "default_location": "Toronto, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "enovapower",
@@ -55896,12 +55968,11 @@
       "official_domain": "enovapower.com",
       "found_on": "https://enovapower.com/",
       "default_location": "Kitchener, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "bruyere",
@@ -55911,12 +55982,11 @@
       "official_domain": "bruyere.org",
       "found_on": "https://www.bruyere.org/en/job-opportunities",
       "default_location": "Ottawa, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "yukonhospitals",
@@ -55926,12 +55996,11 @@
       "official_domain": "yukonhospitals.ca",
       "found_on": "https://yukonhospitals.ca/",
       "default_location": "Whitehorse, YT",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "max_pages_per_run": 150,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "max_pages_per_run": 150
     },
     {
       "id": "simcoecounty",
@@ -55944,10 +56013,9 @@
         "simcoe.hua.hrsmart.com"
       ],
       "default_location": "Midhurst, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -55961,10 +56029,9 @@
         "innisfil.hua.hrsmart.com"
       ],
       "default_location": "Innisfil, ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -55976,10 +56043,9 @@
       "found_on": "https://www.lambtononline.ca/",
       "default_location": "Wyoming, ON",
       "home": "ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -55992,10 +56058,9 @@
       "default_location": "Port Hope, ON",
       "cid": "f0842674-72cd-4dbb-bccd-92df2a8d79ba",
       "ccId": "9202134798958_4",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "lloydminster",

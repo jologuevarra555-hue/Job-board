@@ -1,5 +1,5 @@
 """Employers whose job site is the "offerlist" system (jobs.cfm?offerlist, job pages with ?offerId=<number>): Surrey Police Service and the
-Société québécoise des infrastructures (SQI), checked against their real pages on 2026-12-25. Both sites refuse automatic readers, so they
+Société québécoise des infrastructures (SQI) and WorkSafeBC, checked against their real pages on 2026-12-25. The sites refuse automatic readers, so they
 are read only with "read_anyway" (the owner's yes, pipeline/anyway.py).
 
  * the list ("url" in sources.json) links every job; the links hold a long code that changes at every visit, so only the job's number
@@ -71,9 +71,11 @@ def parse_job(html: str, day_first=False) -> dict:
             if li.get("id") not in ("djphJOB_TITLE", "djphEXT_END_DATE"):
                 lines.append(f"{label}: {value}")
     found, _ = extract_fields(text)
-    closes = facts.get("EXT_END_DATE")
+    closes = facts.get("EXT_END_DATE") or (re.search(r"\bto (\S+)$", facts.get("AFF_EXT", "")) or ["", None])[1]     # "From 12/04/2026 to 12/31/2026"
+    pay = facts.get("RJP_DIREXE", "")
     job = {"text": ("\n".join(lines) + "\n\n" + text).strip()[:listed_jobs.MAX_CHARS], "location": _place(facts.get("REGION")),
-           "department": facts.get("ENTREPRISE_NAME"), "salary_text": found.get("salary_text"),
+           "department": facts.get("ENTREPRISE_NAME"), "salary_text": re.sub(r"/hourly$", "/hour", pay) if "$" in pay else found.get("salary_text"),
+           "employment_status": facts.get("CONTRACT_TYPE"),
            "closing_date": _day(closes, day_first) or found.get("closing_date"), "closing_date_text": closes or found.get("closing_date_text")}
     return job
 
