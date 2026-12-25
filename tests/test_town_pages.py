@@ -78,6 +78,22 @@ class PdfPostings(unittest.TestCase):
         self.assertEqual((job["title"], asked[-1]), ("Project Manager", "https://www.town.ca/up/manager-ad.pdf"))
         self.assertIn("the new water plant", job["document_text"])
 
+    def test_a_pdf_that_the_website_provider_keeps(self):
+        """Community Builders: "Download PDF" leads to cdn.prod.website-files.com. Only the host named in sources.json is opened."""
+        said = '<div class="job">Apply by December 17, 2026 <a href="https://%s/cook.pdf">Download PDF</a></div>'
+        for host, read in (("files.example", True), ("elsewhere.example", False)):
+            source = {"id": "town", "company": "Town", "url": HOME, "job_path": "^/job/[0-9]+$", "pdf_on_page": True,
+                      "pdf_host": "files.example", "text_selector": ".job"}
+
+            def fetch(url, **kw):
+                body = (pdf(*["You will cook for the people of the house."] * 8) if url.endswith(".pdf")
+                        else (f"<h1>Cook</h1>{said % host}").encode() if url != HOME else b'<main><a href="/job/7">Cook</a></main>' + b"<p>Town</p>" * 60)
+                return Fetched(url, url, 200, "text/html", body, "sha", NOW)
+            with tempfile.TemporaryDirectory() as tmp:
+                own_pages.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+                job = json.loads((Path(tmp) / "raw" / "town" / "postings.json").read_text(encoding="utf-8"))["postings"][0]
+            self.assertEqual("cook for the people" in (job["document_text"] or ""), read)
+
     def test_a_posting_whose_document_address_does_not_end_in_pdf(self):
         """Taber: "To view the full posting please click on the link below", to /home/showpublisheddocument/15851/639312."""
         source = {"id": "town", "company": "Town", "url": HOME, "job_path": "^/job/[0-9]+$", "pdf_on_page": "/showpublisheddocument/"}

@@ -126,6 +126,50 @@ class FindSites(unittest.TestCase):
         self.assertIn("https://www.town.ca/jobs/open%20jobs.html", opened)
         self.assertEqual(log.getvalue().count("FOUND {"), 2)
 
+    WHO = {"name": "Hospice Exemple", "names": ["Hospice Exemple", "Hospice Exemple Niagara"], "kind": "nonprofit", "province": "ON",
+           "city": "St. Catharines", "postal": "L2N1L5"}
+
+    def test_a_page_proves_whose_it_is(self):
+        """A charity without a website in the government's list: the page has to show its name and its registered place."""
+        who = self.WHO
+        self.assertEqual(fs.shows_who("<title>Hospice Exemple</title><footer>403 Ontario St., L2N&nbsp;1L5</footer>", who), "postal")
+        self.assertEqual(fs.shows_who("<h1>HOSPICE EXEMPLE NIAGARA</h1><p>in St. Catharines</p>", who), "town")
+        self.assertEqual(fs.shows_who("<h1>Hospice Exemple</h1><p>in St. Catharines</p>", who), "name")      # two words are too common
+        self.assertEqual(fs.shows_who("<h1>Hospice Exemple Niagara</h1>", who), "name")
+        self.assertEqual(fs.shows_who('<meta name="description" content="Hospice Exemple Niagara, St. Catharines">', who), "town")
+        self.assertEqual(fs.shows_who("<p>L2N 1L5</p><script>'Hospice Exemple'</script>", who), "")
+        self.assertEqual(fs.shows_who("<title>hospiceexemple.ca is for sale</title>L2N 1L5", who), "")
+        self.assertEqual(fs.plain_words("L'Atelier La Flèche & Fils"), "l atelier la fleche and fils")
+
+    def test_a_website_found_by_name_needs_proof(self):
+        import contextlib
+        import io
+        from types import SimpleNamespace
+        from unittest import mock
+        pages = {"https://parked.ca/": ("https://parked.ca/", "<title>Hospice Exemple</title> Buy this domain"),
+                 "https://social.ca/": ("https://www.facebook.com/x", "Hospice Exemple L2N 1L5"),
+                 "https://hospice.org/": ("https://www.hospice-exemple.org/", 'Hospice Exemple <a href="/contact/">Contact us</a>'),
+                 "https://www.hospice-exemple.org/contact/": ("", "403 Ontario St, L2N 1L5"),
+                 "https://www.hospice-exemple.org/": ("https://www.hospice-exemple.org/", '<a href="/careers">Careers</a>'),
+                 "https://www.hospice-exemple.org/careers": ("https://www.hospice-exemple.org/careers", "Cook")}
+
+        def fetch(url, **k):
+            if url not in pages:
+                raise fs.FetchError("404")
+            return SimpleNamespace(final_url=pages[url][0], body=pages[url][1].encode())
+
+        def lookup(host, *a, **k):
+            if host == "nothing.ca":
+                raise OSError("no such name")
+        with mock.patch.object(fs, "fetch", fetch), mock.patch.object(fs, "robots_allows", return_value=True), \
+                mock.patch.object(fs.socket, "getaddrinfo", lookup), contextlib.redirect_stderr(io.StringIO()) as log:
+            got = fs.find_by_name(self.WHO | {"try": ["nothing.ca", "parked.ca", "social.ca", "hospice.org"]})
+            self.assertIsNone(fs.find_by_name(self.WHO | {"try": ["nothing.ca", "parked.ca", "social.ca"]}))
+        self.assertEqual((got["domain"], got["proof"], got["careers_url"]),
+                         ("hospice-exemple.org", "postal", "https://www.hospice-exemple.org/careers"))
+        self.assertIn('"proof": "postal"', log.getvalue())
+        self.assertIn('NOSITE "Hospice Exemple"', log.getvalue())
+
     def test_dump_follows_only_matching_links_on_the_same_site(self):
         html = ('<a href="/view?rid=1&amp;x=2">A</a><a href="/about">B</a><a href="https://other.example/view?rid=9">C</a>'
                 '<a href="/view?rid=2">D</a><a href="/view?rid=3">E</a>')
@@ -177,6 +221,15 @@ class FindSites(unittest.TestCase):
         finally:
             fs.fetch, fs.robots_allows = old
         self.assertEqual((found["status"], found["careers_url"], found["platforms"][0]["platform"]), ("found", "https://x.ca/about/join-our-team/", "bamboohr"))
+
+    def test_job_lists_built_into_the_page(self):
+        """Hospice Niagara (ADP) and Kitchener-Waterloo Multicultural Centre (Collage): no link leads to the list."""
+        page = ("<script src='https://workforcenow.adp.com/mascsr/default/mdf/recwebcomponents/recruitment/main-config/recruitment.js'></script>"
+                "<recruitment-current-openings cid='50fd4c2d-25ec' ccid='19000101_000003' host='DP'></recruitment-current-openings>")
+        got = fs.detect(page, "https://hospice.example/careers")
+        self.assertEqual([f["platform"] for f in got], ["adp"])
+        self.assertIn("cid='50fd4c2d-25ec' ccid='19000101_000003'", got[0]["evidence"])
+        self.assertEqual(fs.detect("<script>collageEmbed('kwmc', 'en')</script>", "https://c.example/")[0]["evidence"], "collageEmbed('kwmc")
 
     def test_a_list_that_a_script_puts_into_the_page(self):
         seen = lambda html: [(p["platform"], p["evidence"]) for p in fs.detect(html, "https://x.ca/careers/")]
