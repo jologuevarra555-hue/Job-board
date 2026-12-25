@@ -24,6 +24,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
+from .municipal_network import _day as french_date
 from .sf_rmk import parse_date as long_date
 
 KEEP = ("ntkn", "clid", "page", "jobid", "brid", "lang")       # the parts of a job address that matter (no session token)
@@ -31,11 +32,17 @@ MAX_LIST_PAGES = 60
 LABELS = ("Job Number", "Job Title", "Position ID", "Competition Number", "Position Title", "Min Salary", "Max Salary",
           "Job Type", "Job Category", "Department", "Number of Positions",
           "Number Of Positions", "Date Posted", "Closing Date", "Salary", "Hours of work", "Union", "Physical Location",
-          "Location", "Subgroup", "City", "Posting Date", "Employment Type")
+          "Location", "Subgroup", "City", "Posting Date", "Employment Type",
+          # the French pages of CECCE, Ottawa's French Catholic school board, 2026-12-25
+          "No. de concours", "Titre du poste", "Type de poste", "Unité administrative", "Emplacement du poste", "Date d'affichage",
+          "Date de fin d'affichage", "Salaire")
 # Employers name the same lines differently ("Job Number", "Position ID", "Competition number"), in any letter case.
 LABEL_RE = re.compile(r"(?mi)^\s*(" + "|".join(re.escape(x) for x in LABELS) + r")\s*:\s*(.+?)\s*$")
 SAME = {"position id": "job number", "competition number": "job number", "position title": "job title",
-        "posting date": "date posted", "employment type": "job type"}
+        "posting date": "date posted", "employment type": "job type",
+        "no. de concours": "job number", "titre du poste": "job title", "type de poste": "job type", "unité administrative": "department",
+        "emplacement du poste": "physical location", "date d'affichage": "date posted", "date de fin d'affichage": "closing date",
+        "salaire": "salary"}
 
 
 def _t(el):
@@ -63,7 +70,7 @@ def njoyn_date(s):
             return datetime(y, mo, d).date().isoformat()
         except ValueError:
             return None
-    return long_date(s)
+    return long_date(s) or french_date(s)
 
 
 def job_url(href: str, list_url: str) -> str:
@@ -82,14 +89,16 @@ def job_url(href: str, list_url: str) -> str:
 def parse_listing(html: str, list_url: str) -> list:
     soup = BeautifulSoup(html, "html.parser")
     table = soup.select_one("#searchtable") or soup.select_one("table.table-result-search")
+    if table is None and re.search(r"There are currently no positions posted", soup.get_text(" ")):
+        return []                       # Wellington-Dufferin-Guelph Public Health: no table at all when nothing is open
     if table is None:
         raise ParseError("the Njoyn job table (#searchtable) was not found: the site layout may have changed")
     heads = [_t(th).lower() for th in table.select("thead th")]
 
     def col(*names):
         return next((i for i, h in enumerate(heads) if any(n in h for n in names)), None)
-    c_title, c_cat, c_type = col("title"), col("category"), col("job type")
-    c_dept, c_post, c_close = col("department"), col("posted", "posting"), col("closing")
+    c_title, c_cat, c_type = col("title", "titre"), col("category", "catégorie"), col("job type")
+    c_dept, c_post, c_close = col("department"), col("posted", "posting"), col("closing", "clôture")
     c_city, c_country = (next((i for i, h in enumerate(heads) if h == n), None) for n in ("city", "country"))
     rows = []
     for tr in table.select("tbody tr"):
@@ -159,7 +168,7 @@ def parse_job_page(html: str, url: str) -> dict:
     text = html_to_text(str(box))
     text = re.sub(r"(?m)^\s*To display this page you need a browser with JavaScript support\.\s*$\n?", "", text).strip()
     labels = {}
-    for k, v in LABEL_RE.findall(text):
+    for k, v in LABEL_RE.findall(text.replace("\u2019", "'")):
         k = SAME.get(k.lower(), k.lower())
         labels.setdefault(k, v)
     if not labels.get("salary") and labels.get("min salary"):
@@ -172,7 +181,7 @@ def parse_job_page(html: str, url: str) -> dict:
         "employment_status": _kind(labels.get("job type")),
         "category": labels.get("job category"),
         "department": labels.get("department"),
-        "salary_text": labels.get("salary"),
+        "salary_text": labels["salary"] if re.search(r"\d", labels.get("salary") or "") else None,      # "- /heure": nothing filled in
         "location": labels.get("physical location") or labels.get("location") or labels.get("city"),
         "posted_date": njoyn_date(labels.get("date posted")),
         "closing_date": njoyn_date(closing),

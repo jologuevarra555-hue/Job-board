@@ -17,7 +17,8 @@ A site module provides:
                                     "location", "salary_text", "closing_date", "closing_date_text", "text", ...}
   ParseError
 and sets JOB_PAGES = False when the site has no readable job pages (the listing row is then all there is), and
-DROP_MISSING = True to leave out a new job whose page does not exist (HTTP 404 or 410)."""
+DROP_MISSING = True to leave out a new job whose page does not exist (HTTP 404 or 410). parse_job_page may raise LeftOut for a
+posting that is not for the public."""
 import hashlib
 import time
 from datetime import datetime, timedelta
@@ -26,6 +27,11 @@ from pathlib import Path
 from ..fetch import DEFAULT_REFRESH_HOURS, FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..left_out import left_out
 from ..storage import read_json, write_bytes_atomic, write_json_atomic
+
+
+class LeftOut(Exception):
+    """The posting says it is not for the public (own_pages' "skip_text"): it is not saved, and a saved copy is taken out."""
+
 
 MAX_JOBS = 500          # more rows than that means the page changed: stop rather than download hundreds of pages
 MAX_CHARS = 60_000
@@ -94,7 +100,7 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
     todo = rows[:limit] if limit else rows
 
     # 2. job pages
-    records, fetched_n = {}, 0
+    records, fetched_n, not_public = {}, 0, set()
     for r in todo:
         url = r["url"]
         prior = old.get(url, {})
@@ -128,6 +134,9 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
                     if getattr(site, "DROP_MISSING", False) and e.status in (404, 410) and not prior:
                         continue                        # a dead link on the careers page
                     rec["retrieval_error"] = str(e)     # previous text, if any, is kept above
+                except LeftOut:
+                    not_public.add(url)
+                    continue
                 except site.ParseError as e:
                     rec["retrieval_error"] = str(e)
                     if job_page is not None:
@@ -150,7 +159,7 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
     # 3. jobs we knew that are not on this run's listing
     kept = []
     for url, prior in old.items():
-        if url in records or left_out(source, prior.get("title")):
+        if url in records or url in not_public or left_out(source, prior.get("title")):
             continue
         prior = dict(prior)
         if trusted and not limit and url not in listed:
@@ -168,4 +177,5 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
                                "last time, so nothing was marked as no longer listed this time.")
     pages = f" ({fetched_n} job pages downloaded)" if job_pages else " (listing only: this site has no readable job pages)"
     return RunResult("ok", f"{len(records)} postings processed{pages}, {errors} with retrieval problems, "
-                           f"{sum(1 for p in postings if not p['listed_now'])} no longer listed.{note}", postings)
+                           f"{sum(1 for p in postings if not p['listed_now'])} no longer listed."
+                           + (f" {len(not_public)} not for the public were left out." if not_public else "") + note, postings)

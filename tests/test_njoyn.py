@@ -94,6 +94,33 @@ class OtherLabels(unittest.TestCase):
         self.assertEqual((d["title"], d["posted_date"], d["closing_date"]), ("Hub Coordinator", "2026-12-15", "2027-01-11"))
 
 
+class French(unittest.TestCase):
+    """CECCE, Ottawa's French Catholic school board (list and job page of 2026-12-25, shortened)."""
+    URL = "https://cecce.njoyn.com/cl4/xweb/xweb.asp?page=joblisting&CLID=67536&lang=2"
+
+    def test_list(self):
+        page = ('<table id="searchtable"><thead><tr><th>Numéro de concours</th><th>Titre du poste</th><th>Lieu de travail</th><th>Ville</th>'
+                '<th>Catégorie</th><th>Date de clôture</th></tr></thead><tbody><tr><td>179/26-27</td><td><a href="xweb.asp?page=JobDetails&'
+                'Jobid=J1226-0639&brid=467367&clid=67536&lang=2">Concierge</a></td><td>École Notre-Dame-des-Champs</td><td>Ottawa</td>'
+                '<td>Conciergerie</td><td>Le 3 janvier 2027</td></tr></tbody></table>')
+        row = njoyn.parse_listing(page, self.URL)[0]
+        self.assertEqual((row["title"], row["category"], row["closing_date"]), ("Concierge", "Conciergerie", "2027-01-03"))
+
+    def test_job_page(self):
+        lines = ("Concierge", "Unité administrative :", "École élémentaire catholique Notre-Dame-des-Champs", "Emplacement du poste :",
+                 "6280, chemin Renaud, Ottawa (Ontario)", "No. de concours :", "179/26-27", "Type de poste :", "Régulier, temps plein",
+                 "Date d'affichage :", "Le 23 décembre 2026", "Date de fin d\u2019affichage :", "Le 3 janvier 2027", "Salaire :", "- /heure",
+                 "Le CECCE est le plus grand réseau canadien d'écoles de langue française à l'extérieur du Québec.")
+        job = njoyn.parse_job_page('<div class="njnPageSection">' + "".join(f"<p>{x}</p>" for x in lines) + "</div>", self.URL)
+        self.assertEqual((job["location"], job["employment_status"], job["posted_date"], job["closing_date"], job["salary_text"]),
+                         ("6280, chemin Renaud, Ottawa (Ontario)", "Régulier, temps plein", "2026-12-23", "2027-01-03", None))
+        self.assertEqual(job["department"], "École élémentaire catholique Notre-Dame-des-Champs")
+
+    def test_nothing_open_and_no_table(self):
+        page = "<div>Job ID:</div><p>There are currently no positions posted which meet your search criteria.</p>"
+        self.assertEqual(njoyn.parse_listing(page, self.URL), [])
+
+
 class Cgi(unittest.TestCase):
     """CGI's own frame: a list in pages of 50, with town and country, and a job page with its own head."""
     URL = "https://cgi.njoyn.com/CORP/xweb/xweb.asp?page=joblisting&CLID=21001&CountryID=CA&lang=1"

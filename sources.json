@@ -48358,7 +48358,7 @@
       "text_selector": ".awsm-job-content",
       "official_domain": "brightshores.ca",
       "found_on": "https://www.brightshores.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Owen Sound, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -48372,7 +48372,7 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "tadh.com",
       "found_on": "https://tadh.com/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Timmins, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -48900,12 +48900,13 @@
       "url": "https://jobs.jobvite.com/theroyal/jobs",
       "official_domain": "theroyal.ca",
       "found_on": "https://www.theroyal.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
       "refresh_hours": 168,
       "list_path": "/jobs?nl=1&fr=false",
-      "page_query": "?nl=1&fr=false"
+      "page_query": "?nl=1&fr=false",
+      "home": "ON"
     },
     {
       "id": "idrc",
@@ -49152,11 +49153,12 @@
       "max_pages_per_run": 300,
       "official_domain": "ecolecatholique.ca",
       "found_on": "https://www.ecolecatholique.ca/offres-demploi",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
       "refresh_hours": 168,
-      "skip_titles": "bénévole"
+      "skip_titles": "bénévole",
+      "home": "ON"
     },
     {
       "id": "erieshores",
@@ -49244,7 +49246,7 @@
       "max_pages_per_run": 150,
       "official_domain": "lakeridgehealth.on.ca",
       "found_on": "https://www.lh.ca/careers-volunteering/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Oshawa, ON",
       "category": "public",
       "refresh_hours": 168
@@ -49256,7 +49258,7 @@
       "url": "https://jobs.tbrhsc.net/",
       "official_domain": "tbrhsc.net",
       "found_on": "https://tbrhsc.net/join-our-team/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thunder Bay, ON",
       "category": "public",
       "refresh_hours": 168
@@ -49276,7 +49278,7 @@
       },
       "official_domain": "niagarahealth.on.ca",
       "found_on": "https://www.niagarahealth.on.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. Catharines, ON",
       "category": "public",
       "refresh_hours": 168
@@ -49287,7 +49289,7 @@
       "adapter": "own_pages",
       "url": "https://cisss-gaspesie.gouv.qc.ca/emplois/",
       "job_path": "^/recrutement/[a-z0-9-]+/?$",
-      "text_selector": ".elementor-widget-theme-post-content",
+      "text_selector": ".elementor-location-single",
       "more_pages": "https://cisss-gaspesie.gouv.qc.ca/emplois/?jsf=epro-posts:generaux&pagenum={page}",
       "home": "QC",
       "official_domain": "cisss-gaspesie.gouv.qc.ca",
@@ -49298,7 +49300,129 @@
       "refresh_hours": 168,
       "title_suffix": "\\s+[-–] Santé Québec Gaspésie",
       "row_selector": "article.type-recrutement",
-      "row_location": ".elementor-widget-heading h3"
+      "row_location": ".elementor-widget-heading h3",
+      "skip_text": "\\nConcours réservé\\s*\\n\\s*Concours réservé à l.ensemble du personnel",
+      "skip_text_note": "Only for people who already work for Santé Québec. A page with that line for one position among several stays.",
+      "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first."
+    },
+    {
+      "id": "wrh",
+      "company": "Windsor Regional Hospital",
+      "adapter": "talentpool",
+      "url": "https://wrh.talentpoolbuilder.com/",
+      "official_domain": "wrh.on.ca",
+      "found_on": "https://www.wrh.on.ca/Careers",
+      "also_official": [
+        "wrh.talentpoolbuilder.com"
+      ],
+      "also_official_note": "The hiring system wrh.on.ca/Careers links to (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Windsor, ON",
+      "home": "Windsor ON",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
+      "id": "sjcg",
+      "company": "St. Joseph's Care Group (Thunder Bay)",
+      "adapter": "talentpool",
+      "url": "https://sjcg.talentpoolbuilder.com/",
+      "official_domain": "sjcg.net",
+      "found_on": "https://sjcg.net/careers/careers.aspx",
+      "also_official": [
+        "sjcg.talentpoolbuilder.com"
+      ],
+      "also_official_note": "The hiring system sjcg.net/careers links to (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Thunder Bay, ON",
+      "home": "Thunder Bay ON",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
+      "id": "nbrhc",
+      "company": "North Bay Regional Health Centre",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/nbrhc",
+      "official_domain": "nbrhc.on.ca",
+      "found_on": "https://nbrhc.on.ca/join-our-team/careers/",
+      "enabled": true,
+      "default_location": "North Bay, ON",
+      "home": "ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system nbrhc.on.ca/join-our-team/careers links to (checked 2026-12-25)."
+    },
+    {
+      "id": "icmmhi",
+      "company": "Institut de cardiologie de Montréal",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/icm-mhi",
+      "official_domain": "icm-mhi.org",
+      "found_on": "https://icm-mhi.org/carrieres/nos-offres-demploi/",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "home": "Montréal QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system icm-mhi.org/carrieres/nos-offres-demploi links to (checked 2026-12-25)."
+    },
+    {
+      "id": "francosud",
+      "company": "Conseil scolaire FrancoSud",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/francosud",
+      "official_domain": "francosud.ca",
+      "found_on": "https://francosud.ca/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "home": "AB",
+      "category": "public",
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system francosud.ca links to (checked 2026-12-25)."
+    },
+    {
+      "id": "sqcotenord",
+      "company": "Santé Québec Côte-Nord (CISSS)",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/cisss",
+      "official_domain": "cisss-cotenord.gouv.qc.ca",
+      "found_on": "https://www.cisss-cotenord.gouv.qc.ca/",
+      "enabled": false,
+      "default_location": "QC",
+      "home": "QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "also_official": [
+        "atlas.workland.com"
+      ],
+      "also_official_note": "Workland, the hiring system cisss-cotenord.gouv.qc.ca links to (checked 2026-12-25)."
+    },
+    {
+      "id": "norfolkgeneral",
+      "company": "Norfolk General Hospital",
+      "adapter": "pdf_list",
+      "url": "https://www.ngh.on.ca/careers/",
+      "doc_path": "^/wp-content/uploads/20\\d\\d/\\d\\d/(?:20)?\\d\\d-[^/]+\\.pdf$",
+      "official_domain": "ngh.on.ca",
+      "found_on": "https://www.ngh.on.ca/careers/",
+      "enabled": false,
+      "default_location": "Simcoe, ON",
+      "home": "Simcoe ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first."
     }
   ]
 }
