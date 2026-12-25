@@ -8,7 +8,7 @@ Chat 4 collects category 2 of the owner's plan (see "The three categories" in `d
 the ones the owner named: BMO, McDonald's, Costco, Walmart, Puma, Nike, Amazon and Apple. Its state is kept on this page,
 not in HANDOFF.md, so its saves do not collide with chats 1 and 2.
 
-## Start here (handoff for a new session, 2026-12-23, last updated after Version 280)
+## Start here (handoff for a new session, 2026-12-23, last updated 2026-12-25 after Version 290)
 The owner wants **more private employers** and continues in a fresh session. This part is enough to begin; the rest of the page is for looking things up.
 
 **Where it stands** (data of 2026-12-23, 21:20 UTC)
@@ -20,7 +20,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
   BBA ("3 Locations Available", 144 jobs): the reader takes the towns its job pages name since 2026-12-24.
   Still without a town: about 15 jobs of care homes whose own ads name no address.
 - **Talent pool ads are off** (the owner's decision of 2026-12-23, for this list): see "Good to know".
-- Nothing of this chat is waiting to be saved. The old `chat/1221-...` and `chat/1222-...` branches on GitHub are held for the owner's review: leave them.
+- A change to a safety file (`pipeline/trust.py` and others, see `SECURITY_FILES` in `scripts/review_check.py`) holds the whole save for the owner: put it in a save of its own and tell the owner, so that the rest does not wait. The old `chat/1221-...` and `chat/1222-...` branches on GitHub are held for the owner's review: leave them.
 
 **First steps**
 1. A fresh checkout of `main`, then `CLAUDE.md`, `AGENTS.md`, `docs/HANDOFF.md` and this page, then `bash scripts/session-start.sh`.
@@ -155,17 +155,46 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    **List 26a** (shops, clothing makers, grocers, fuel and cars), looked up on 2026-12-24. **UKG:** Voyageur Aviation, Allnorth. **No reader:** Budget Propane (mynjobs). Only on Indeed: Hart, Quartz Co. Refused (403 or robots.txt, for the new reader): Rossy, Helly Hansen, Interactive Brokers, H Mart.
    Nothing open that day at Marlin Spring, Trafalgar School, Dairy Farmers of Canada. Truman posts only on LinkedIn, Tribute only on Indeed; Byrnecut's pages are Australian programs.
    `dump_private45` (read): no list or nothing open at Baffin, Kamik, Phillips, Garneau, Fabricville, Boathouse, Tilley, Canada Drives, Shouldice; standing store ads only at Nations, Fairway, Rabba, Quickie; AltaSteel names its jobs without a page for each; Melcor draws its list by script.
-   **Next:** `only` = `dump:dump_private46` (Uniprix, MacEwen, Point Zero, one MacLean page); a new list would be `27a`.
+   `dump_private46` (read): Uniprix has about 65 jobs (`uniprix`); MacEwen and Point Zero only have a form or a general manager ad. **On after their trial (2026-12-25):** `weins`, `vigisante`, `centrecourt`, `richcraft`, `magnotta`, `pusateris`.
+   **Names on our old lists that never got an entry (looked through on 2026-12-25).** About 2,130 of the 3,670 private names looked up since list 1 were not in `sources.json`. By what the look-ups found:
+   - **UKG, 124 employers, prepared and off** (`"adapter": "ukg_jobs"` with a `recruiting.ultipro` address): MDA Space, Tolko, Wajax, Brandt, High Liner, Russel Metals, Cargojet, Winpak, Alamos Gold, Rocky Mountaineer, Groupe Robert, Steele Auto, Canucks,
+     FYidoctors, Dream and others. `ukg_jobs` now also reads a board's own list, but UKG's robots.txt forbids that service and the code on GitHub still obeys it, so **they wait for the owner's own scraper** (step 6 of
+     `docs/SCRAPER_PLAN.md`; there run `trial:<ids>` and switch on what lists jobs in Canada). `mnp` (303 jobs) and `mnpcampus` (44) are among them. Ardene and the UKG boards of non-profits still need an entry.
+   - **On, seen in their own Workday list:** `levistrauss` (73 jobs in Canada), `brookfieldproperties` (16), `biovectra` (13), `alpineaerotech` (13), `bdcanada` (9).
+   - **Two new readers:** `rippling` (nesto, Booster Juice, D-Wave, Kraken Robotics, Pythian and nine more; its "forbidden" answer goes to the backup reader) and `hibob` (Xanadu, 69 jobs, Helcim, Communauto, General Fusion, CMiC). Off until their trial.
+   - **Tried on 2026-12-25. On:** `lifemark` (361 jobs), `opentext` (109), `sysco` (92), `macleanengineering` (87), `cleanharbors` (83), `asana` (31), `newflyer` (29), `stryker` (26), `pg` (23), `drax`, `ipsos` (13 each),
+     `adidas` (12), `miracleear` (11), `tristan` (10), `mascocanada` (8), `campari`, `wkkellogg`, `laronde` (3 each), `scor` (2), `visier`. **Off, with the reason in `sources.json`:** `hdr`, `lockton`, `hok`, `stellajones`, `maximus`, `smurfitwestrock`, `msc`, `swagelok`, `rolandberger`, `basf`, `sick`,
+     `mondelez`, `globant`, `jpmorgan`, `morguard`, `labcorp`, `raymondjames`, `xplore`. `uniprix`: 71 jobs listed but no text found, its page selectors need another look.
+   - **Trials now read like "Collect jobs":** with the backup reader after a refusal (`scripts/find_sites.py`). Try again: `fluor`, `teva`, `valebasemetals`, `bathbodyworks`, and the 14 Rippling employers (`ats.rippling.com` answers 403 to a plain download).
+   - **HiBob** (`xanadu`, `helcim`, `communauto`, `generalfusion`, `cmic`): the reader now names the company as the page itself does; without that it got HTTP 401. Try again.
+   - **Breezy and Recruitee** are new platforms of `job_board_api`. **Prepared on 2026-12-25, off until their trial:** `eq3`, `nandos`, `scandinavian`, `framestore`, `zeifmans`, `tatasteel`, `westcanbulk`, `kaneff`, `amirqualitymeats`, `iris`,
+     `ropergreyell`, `millards`, `shipenergy`, `bgcengineering`, `rcsconstruction`, `marant`, `originaljoes`, `stateandmain`, `darefoods`, `delproperty`, `glaciermedia`, `kbl`, `visiongroup`, `fortigo`, `lush`.
+   - **Same list under another name, do not add:** Garaventa Lift (`savaria`), eQ Homes (`regionalgroup`), Equipment Sales & Service (`essltd`), Petal Health (`petal`). Compare the list's address (ADP `cid`, board name), not only the employer's name.
+   - **Systems without a reader, by number of employers** (page scan of 2026-12-25): applytojobs.ca (13), TalentNest, CareerPlug (7 each), CATS, Rise People, TTC Portals, HRMDirect, mynjobs, Collage (5 or 6 each), The Applicant Manager, CareerBeacon (4 each).
+   - **Own job sites still to look at:** Schneider Electric, SLB, Mercedes-Benz, ZF, Akamai, Transdev Canada, Capgemini, TELUS Digital, La Vie en Rose, Moment Factory, Porsche, DraftKings, Reckitt, Rheem, dsm-firmenich, Teradata, Ricoh, Swissport, Coty, Englobe, Solotech, Calfrac, Volvo Group (Mack), Grifols, Sanmina, Konica Minolta.
+   - **Jobs on their own pages** (`own_pages`, sample pages needed): Canam Group, CIMA+, Rexel, OK Tire, Pharmasave, Starlight, PTI Transformers, Cox & Palmer, Leith Wheeler, Nations Fresh Foods, Cora, Orkin, Teine Energy, K-Line, PLASP, Zeidler, Neptune Terminals, Ocean Choice.
+   - **No reader yet:** older SuccessFactors lists, whose robots.txt says no (Hudbay, Gerdau, UFA, B2Gold, IG Wealth, Swiss Re, Metso, TK Elevator, Charles River; for the own scraper), iCIMS (39 names; its addresses still did not exist on 2026-12-25), Kyndryl (Avature: it needs the number of "Canada" in its country filter, field 12093), mynjobs (5), CareerPlug (4), BrassRing without a filter for Canada (Infosys, ADM, TC Transcontinental).
+   - **Gem** is a new platform of `job_board_api`: `indexexchange` (13 jobs in Canada), `axonify`, `bluej`, `groq`. Their entries wait: they need `gem.com` in `pipeline/trust.py` (the owner decides), and api.gem.com refuses GitHub its robots.txt (403), so they are for the own scraper.
+   **Switched-off names looked at again on 2026-12-25.** Many big names were off for a reason that no longer holds:
+   - **On, seen in their own Workday list:** `johnsoncontrols` (about 185 jobs in Canada), `magna` (177), `riotinto` (50), `jnj` (12), `diligent` (7), `trapeze` (4), `bms`, `ribbon`. Magna, Rio Tinto and Trapeze were off because
+     wd3.myworkdaysite.com does not answer for its robots.txt; the same lists stand at the employer's regular address (magna.wd3.myworkdayjobs.com/Magna). A site without a filter for Canada gets a `facet_pattern`.
+   - **A Phenom site may write the country as "CAN":** then our search for "Canada" finds nothing. `"country_word": "CAN"` asks the right way: `opentext` (109 jobs), `wkkellogg` (3), `campari` (3). The page's own data shows the words it uses (`"field":"country"`).
+     `pg` (23 jobs) works at its worldwide address, `mascocanada` (8) by its list. All on since their trial.
+   - **`sysco`** now points to Sysco's own Canadian site, careers.sysco.ca (92 jobs). On since its trial.
+   - Really empty in Canada that day: Atlas Copco, Lundin Mining, Holcim, ISS, Bose, Givaudan, BAE Systems, Conduent, DuPont, MSD (Merck), Northern Trust, Smucker, La-Z-Boy, Pitney Bowes, Viatris, Autodesk, CDK, Bristow, Zipcar.
+   **List 27a** (`candidates_private27a.json`, 82 names: law and accounting firms, restaurants, builders, property managers, carriers) was looked up on 2026-12-25.
+   **`dump_private50a` to `50e`:** the careers pages of about 1,000 names on old lists where no hiring system was found (Giant Tiger, Farm Boy, Structube, Meridian, Labatt, Honda Canada and others), read on 2026-12-25: the finds stand above.
+   **Next:** sample pages of the own job sites above in `dump_private51`; a new list would be `28a`.
    Town wordings for about 40 employers (`place_wording`) gave 230 jobs their town on 2026-12-24, the Extendicare homes from its own list of homes. Supremex's plants in Illinois and Massachusetts go off by themselves: `own_pages.py` now keeps a place abroad that `place_pattern` finds.
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
 
 **How to add an employer**
-1. *Which hiring system?* Put the names in a new `discover/candidates_private27a.json` (copy the layout of 8a: name, kind, province, domain, start;
+1. *Which hiring system?* Put the names in a new `discover/candidates_private28a.json` (copy the layout of 8a: name, kind, province, domain, start;
    a name may stand on one list only), save, then start **Find job sites** on `main` with
-   `only` = `list:private27a`. About 90 names fit in one run (30 minutes at most):
+   `only` = `list:private28a`. About 90 names fit in one run (30 minutes at most):
    ```bash
-   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private27a"
+   gh api -X POST repos/jologuevarra555-hue/job-board/actions/workflows/find-sites.yml/dispatches -f ref=main -f "inputs[only]=list:private28a"
    ```
    Each employer is one `FOUND {...}` line in the run's log: hiring system, address, problems.
 2. *Entry:* add it to `sources.json` with `"enabled": false` and a note "Prepared ...". Copy the options of an employer that uses the same reader and is on,
@@ -174,7 +203,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private47.txt` and run `only` = `dump:dump_private47`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private51.txt` and run `only` = `dump:dump_private51`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**

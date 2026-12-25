@@ -1,0 +1,825 @@
+{
+ "note": "The Private chat's twenty-seventh list, part a: law and accounting firms, restaurants, builders, property managers, carriers and makers that no other list has (category 2 of the owner's plan, see docs/PRIVATE.md), started 2026-12-25. Same format as candidates.json.",
+ "candidates": [
+  {
+   "name": "Langlois Lawyers",
+   "kind": "private",
+   "province": "QC",
+   "domain": "langlois.ca",
+   "start": [
+    "https://www.langlois.ca/en/careers",
+    "https://www.langlois.ca/"
+   ]
+  },
+  {
+   "name": "Cain Lamarre",
+   "kind": "private",
+   "province": "QC",
+   "domain": "cainlamarre.ca",
+   "start": [
+    "https://www.cainlamarre.ca/carrieres",
+    "https://www.cainlamarre.ca/"
+   ]
+  },
+  {
+   "name": "Dunton Rainville",
+   "kind": "private",
+   "province": "QC",
+   "domain": "duntonrainville.com",
+   "start": [
+    "https://www.duntonrainville.com/carrieres",
+    "https://www.duntonrainville.com/"
+   ]
+  },
+  {
+   "name": "Bereskin & Parr",
+   "kind": "private",
+   "province": "ON",
+   "domain": "bereskinparr.com",
+   "start": [
+    "https://www.bereskinparr.com/careers",
+    "https://www.bereskinparr.com/"
+   ]
+  },
+  {
+   "name": "Marks & Clerk Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "marks-clerk.com",
+   "start": [
+    "https://www.marks-clerk.com/careers",
+    "https://www.marks-clerk.com/"
+   ]
+  },
+  {
+   "name": "Parlee McLaws",
+   "kind": "private",
+   "province": "AB",
+   "domain": "parlee.com",
+   "start": [
+    "https://www.parlee.com/careers",
+    "https://www.parlee.com/"
+   ]
+  },
+  {
+   "name": "Pitblado Law",
+   "kind": "private",
+   "province": "MB",
+   "domain": "pitblado.com",
+   "start": [
+    "https://www.pitblado.com/careers",
+    "https://www.pitblado.com/"
+   ]
+  },
+  {
+   "name": "Alexander Holburn",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ahbl.ca",
+   "start": [
+    "https://www.ahbl.ca/careers",
+    "https://www.ahbl.ca/"
+   ]
+  },
+  {
+   "name": "Roper Greyell",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ropergreyell.com",
+   "start": [
+    "https://www.ropergreyell.com/careers",
+    "https://www.ropergreyell.com/"
+   ]
+  },
+  {
+   "name": "Filion Wakely Thorup Angeletti",
+   "kind": "private",
+   "province": "ON",
+   "domain": "filion.on.ca",
+   "start": [
+    "https://www.filion.on.ca/careers",
+    "https://www.filion.on.ca/"
+   ]
+  },
+  {
+   "name": "Minden Gross",
+   "kind": "private",
+   "province": "ON",
+   "domain": "mindengross.com",
+   "start": [
+    "https://www.mindengross.com/careers",
+    "https://www.mindengross.com/"
+   ]
+  },
+  {
+   "name": "Davis Martindale",
+   "kind": "private",
+   "province": "ON",
+   "domain": "davismartindale.com",
+   "start": [
+    "https://www.davismartindale.com/careers",
+    "https://www.davismartindale.com/"
+   ]
+  },
+  {
+   "name": "Smythe CPA",
+   "kind": "private",
+   "province": "BC",
+   "domain": "smythecpa.com",
+   "start": [
+    "https://www.smythecpa.com/careers",
+    "https://www.smythecpa.com/"
+   ]
+  },
+  {
+   "name": "DMCL",
+   "kind": "private",
+   "province": "BC",
+   "domain": "dmcl.ca",
+   "start": [
+    "https://www.dmcl.ca/careers",
+    "https://www.dmcl.ca/"
+   ]
+  },
+  {
+   "name": "SB Partners",
+   "kind": "private",
+   "province": "ON",
+   "domain": "sbpartners.ca",
+   "start": [
+    "https://www.sbpartners.ca/careers",
+    "https://www.sbpartners.ca/"
+   ]
+  },
+  {
+   "name": "Zeifmans",
+   "kind": "private",
+   "province": "ON",
+   "domain": "zeifmans.ca",
+   "start": [
+    "https://www.zeifmans.ca/careers",
+    "https://www.zeifmans.ca/"
+   ]
+  },
+  {
+   "name": "MacKay LLP",
+   "kind": "private",
+   "province": "BC",
+   "domain": "mackay.ca",
+   "start": [
+    "https://www.mackay.ca/careers",
+    "https://www.mackay.ca/"
+   ]
+  },
+  {
+   "name": "Kenway Mack Slusarchuk Stewart",
+   "kind": "private",
+   "province": "AB",
+   "domain": "kmss.ca",
+   "start": [
+    "https://www.kmss.ca/careers",
+    "https://www.kmss.ca/"
+   ]
+  },
+  {
+   "name": "Hendry Warren",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hwllp.ca",
+   "start": [
+    "https://www.hwllp.ca/careers",
+    "https://www.hwllp.ca/"
+   ]
+  },
+  {
+   "name": "Millards",
+   "kind": "private",
+   "province": "ON",
+   "domain": "millards.com",
+   "start": [
+    "https://www.millards.com/careers",
+    "https://www.millards.com/"
+   ]
+  },
+  {
+   "name": "Alberici Constructors",
+   "kind": "private",
+   "province": "ON",
+   "domain": "alberici.com",
+   "start": [
+    "https://www.alberici.com/careers",
+    "https://www.alberici.com/"
+   ]
+  },
+  {
+   "name": "Sutherland-Schultz",
+   "kind": "private",
+   "province": "ON",
+   "domain": "s-s.com",
+   "start": [
+    "https://www.s-s.com/careers",
+    "https://www.s-s.com/"
+   ]
+  },
+  {
+   "name": "Tata Steel Minerals Canada",
+   "kind": "private",
+   "province": "QC",
+   "domain": "tatasteelcanada.com",
+   "start": [
+    "https://www.tatasteelcanada.com/careers",
+    "https://www.tatasteelcanada.com/"
+   ]
+  },
+  {
+   "name": "Digital Realty",
+   "kind": "private",
+   "province": "ON",
+   "domain": "digitalrealty.com",
+   "start": [
+    "https://www.digitalrealty.com/about/careers",
+    "https://www.digitalrealty.com/"
+   ]
+  },
+  {
+   "name": "Tucows",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tucows.com",
+   "start": [
+    "https://www.tucows.com/careers",
+    "https://www.tucows.com/"
+   ]
+  },
+  {
+   "name": "Duchesnay",
+   "kind": "private",
+   "province": "QC",
+   "domain": "duchesnay.com",
+   "start": [
+    "https://www.duchesnay.com/en/careers",
+    "https://www.duchesnay.com/"
+   ]
+  },
+  {
+   "name": "Medisca",
+   "kind": "private",
+   "province": "QC",
+   "domain": "medisca.com",
+   "start": [
+    "https://www.medisca.com/pages/careers",
+    "https://www.medisca.com/"
+   ]
+  },
+  {
+   "name": "HLS Therapeutics",
+   "kind": "private",
+   "province": "ON",
+   "domain": "hlstherapeutics.com",
+   "start": [
+    "https://www.hlstherapeutics.com/careers",
+    "https://www.hlstherapeutics.com/"
+   ]
+  },
+  {
+   "name": "Medicine Shoppe Pharmacy",
+   "kind": "private",
+   "province": "AB",
+   "domain": "medicineshoppe.ca",
+   "start": [
+    "https://www.medicineshoppe.ca/careers",
+    "https://www.medicineshoppe.ca/"
+   ]
+  },
+  {
+   "name": "Remedy'sRx",
+   "kind": "private",
+   "province": "ON",
+   "domain": "remedys.ca",
+   "start": [
+    "https://www.remedys.ca/careers",
+    "https://www.remedys.ca/"
+   ]
+  },
+  {
+   "name": "Just for Laughs",
+   "kind": "private",
+   "province": "QC",
+   "domain": "hahaha.com",
+   "start": [
+    "https://www.hahaha.com/en/careers",
+    "https://www.hahaha.com/"
+   ]
+  },
+  {
+   "name": "Chatime Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "chatime.ca",
+   "start": [
+    "https://www.chatime.ca/careers",
+    "https://www.chatime.ca/"
+   ]
+  },
+  {
+   "name": "Gong cha Canada",
+   "kind": "private",
+   "province": "ON",
+   "domain": "gongchacanada.com",
+   "start": [
+    "https://www.gongchacanada.com/careers",
+    "https://www.gongchacanada.com/"
+   ]
+  },
+  {
+   "name": "Pita Pit",
+   "kind": "private",
+   "province": "ON",
+   "domain": "pitapit.ca",
+   "start": [
+    "https://www.pitapit.ca/careers",
+    "https://www.pitapit.ca/"
+   ]
+  },
+  {
+   "name": "barBURRITO",
+   "kind": "private",
+   "province": "ON",
+   "domain": "barburrito.ca",
+   "start": [
+    "https://www.barburrito.ca/careers",
+    "https://www.barburrito.ca/"
+   ]
+  },
+  {
+   "name": "Tokyo Smoke",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tokyosmoke.com",
+   "start": [
+    "https://www.tokyosmoke.com/careers",
+    "https://www.tokyosmoke.com/"
+   ]
+  },
+  {
+   "name": "Original Joe's",
+   "kind": "private",
+   "province": "AB",
+   "domain": "originaljoes.ca",
+   "start": [
+    "https://www.originaljoes.ca/careers",
+    "https://www.originaljoes.ca/"
+   ]
+  },
+  {
+   "name": "Chop Steakhouse & Bar",
+   "kind": "private",
+   "province": "BC",
+   "domain": "chopsteakhouse.com",
+   "start": [
+    "https://www.chopsteakhouse.com/careers",
+    "https://www.chopsteakhouse.com/"
+   ]
+  },
+  {
+   "name": "Pacini",
+   "kind": "private",
+   "province": "QC",
+   "domain": "pacini.com",
+   "start": [
+    "https://www.pacini.com/fr/carrieres",
+    "https://www.pacini.com/"
+   ]
+  },
+  {
+   "name": "Ben & Florentine",
+   "kind": "private",
+   "province": "QC",
+   "domain": "benandflorentine.com",
+   "start": [
+    "https://www.benandflorentine.com/en/careers",
+    "https://www.benandflorentine.com/"
+   ]
+  },
+  {
+   "name": "Allô! Mon Coco",
+   "kind": "private",
+   "province": "QC",
+   "domain": "allomoncoco.com",
+   "start": [
+    "https://www.allomoncoco.com/carrieres",
+    "https://www.allomoncoco.com/"
+   ]
+  },
+  {
+   "name": "Copper Branch",
+   "kind": "private",
+   "province": "QC",
+   "domain": "copperbranch.ca",
+   "start": [
+    "https://www.copperbranch.ca/careers",
+    "https://www.copperbranch.ca/"
+   ]
+  },
+  {
+   "name": "Ricky's Family Restaurants",
+   "kind": "private",
+   "province": "BC",
+   "domain": "rickysrestaurants.ca",
+   "start": [
+    "https://www.rickysrestaurants.ca/careers",
+    "https://www.rickysrestaurants.ca/"
+   ]
+  },
+  {
+   "name": "Humpty's Restaurants",
+   "kind": "private",
+   "province": "AB",
+   "domain": "humptys.com",
+   "start": [
+    "https://www.humptys.com/careers",
+    "https://www.humptys.com/"
+   ]
+  },
+  {
+   "name": "Sequoia Company of Restaurants",
+   "kind": "private",
+   "province": "BC",
+   "domain": "vancouverdine.com",
+   "start": [
+    "https://www.vancouverdine.com/careers",
+    "https://www.vancouverdine.com/"
+   ]
+  },
+  {
+   "name": "Peel Mutual Insurance",
+   "kind": "private",
+   "province": "ON",
+   "domain": "peelmutual.com",
+   "start": [
+    "https://www.peelmutual.com/careers",
+    "https://www.peelmutual.com/"
+   ]
+  },
+  {
+   "name": "Purves Redmond",
+   "kind": "private",
+   "province": "ON",
+   "domain": "purvesredmond.com",
+   "start": [
+    "https://www.purvesredmond.com/careers",
+    "https://www.purvesredmond.com/"
+   ]
+  },
+  {
+   "name": "Vitran Express",
+   "kind": "private",
+   "province": "ON",
+   "domain": "vitran.com",
+   "start": [
+    "https://www.vitran.com/careers",
+    "https://www.vitran.com/"
+   ]
+  },
+  {
+   "name": "Apex Motor Express",
+   "kind": "private",
+   "province": "ON",
+   "domain": "apexltl.com",
+   "start": [
+    "https://www.apexltl.com/careers",
+    "https://www.apexltl.com/"
+   ]
+  },
+  {
+   "name": "SGT 2000",
+   "kind": "private",
+   "province": "QC",
+   "domain": "sgt2000.com",
+   "start": [
+    "https://www.sgt2000.com/en/careers",
+    "https://www.sgt2000.com/"
+   ]
+  },
+  {
+   "name": "MSM Transportation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "shipmsm.com",
+   "start": [
+    "https://www.shipmsm.com/careers",
+    "https://www.shipmsm.com/"
+   ]
+  },
+  {
+   "name": "Edge Transportation Systems",
+   "kind": "private",
+   "province": "SK",
+   "domain": "edgetransport.com",
+   "start": [
+    "https://www.edgetransport.com/careers",
+    "https://www.edgetransport.com/"
+   ]
+  },
+  {
+   "name": "Westcan Bulk Transport (KAG Canada)",
+   "kind": "private",
+   "province": "AB",
+   "domain": "westcanbulk.ca",
+   "start": [
+    "https://www.westcanbulk.ca/careers",
+    "https://www.westcanbulk.ca/"
+   ]
+  },
+  {
+   "name": "Cyclone Manufacturing",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cyclonemfg.com",
+   "start": [
+    "https://www.cyclonemfg.com/careers",
+    "https://www.cyclonemfg.com/"
+   ]
+  },
+  {
+   "name": "Shellcast Foundries",
+   "kind": "private",
+   "province": "QC",
+   "domain": "shellcast.ca",
+   "start": [
+    "https://www.shellcast.ca/careers",
+    "https://www.shellcast.ca/"
+   ]
+  },
+  {
+   "name": "Schulte Industries",
+   "kind": "private",
+   "province": "SK",
+   "domain": "schulte.ca",
+   "start": [
+    "https://www.schulte.ca/careers",
+    "https://www.schulte.ca/"
+   ]
+  },
+  {
+   "name": "Degelman Industries",
+   "kind": "private",
+   "province": "SK",
+   "domain": "degelman.com",
+   "start": [
+    "https://www.degelman.com/careers",
+    "https://www.degelman.com/"
+   ]
+  },
+  {
+   "name": "Unirope Slingmax",
+   "kind": "private",
+   "province": "ON",
+   "domain": "unirope.com",
+   "start": [
+    "https://www.unirope.com/careers",
+    "https://www.unirope.com/"
+   ]
+  },
+  {
+   "name": "EECOL Electric",
+   "kind": "private",
+   "province": "AB",
+   "domain": "eecol.com",
+   "start": [
+    "https://www.eecol.com/careers",
+    "https://www.eecol.com/"
+   ]
+  },
+  {
+   "name": "Andrew Sheret",
+   "kind": "private",
+   "province": "BC",
+   "domain": "sheret.com",
+   "start": [
+    "https://www.sheret.com/careers",
+    "https://www.sheret.com/"
+   ]
+  },
+  {
+   "name": "Superior Lodging",
+   "kind": "private",
+   "province": "AB",
+   "domain": "superiorlodging.com",
+   "start": [
+    "https://www.superiorlodging.com/careers",
+    "https://www.superiorlodging.com/"
+   ]
+  },
+  {
+   "name": "SilverBirch Hotels & Resorts",
+   "kind": "private",
+   "province": "BC",
+   "domain": "silverbirchhotels.com",
+   "start": [
+    "https://www.silverbirchhotels.com/careers",
+    "https://www.silverbirchhotels.com/"
+   ]
+  },
+  {
+   "name": "Kaneff Group",
+   "kind": "private",
+   "province": "ON",
+   "domain": "kaneff.com",
+   "start": [
+    "https://www.kaneff.com/careers",
+    "https://www.kaneff.com/"
+   ]
+  },
+  {
+   "name": "Fitness World Canada",
+   "kind": "private",
+   "province": "BC",
+   "domain": "fitnessworld.ca",
+   "start": [
+    "https://www.fitnessworld.ca/careers",
+    "https://www.fitnessworld.ca/"
+   ]
+  },
+  {
+   "name": "Énergie Cardio",
+   "kind": "private",
+   "province": "QC",
+   "domain": "energiecardio.com",
+   "start": [
+    "https://www.energiecardio.com/carrieres",
+    "https://www.energiecardio.com/"
+   ]
+  },
+  {
+   "name": "Canlan Sports",
+   "kind": "private",
+   "province": "BC",
+   "domain": "canlansports.com",
+   "start": [
+    "https://www.canlansports.com/careers",
+    "https://www.canlansports.com/"
+   ]
+  },
+  {
+   "name": "Slate Asset Management",
+   "kind": "private",
+   "province": "ON",
+   "domain": "slateam.com",
+   "start": [
+    "https://www.slateam.com/careers",
+    "https://www.slateam.com/"
+   ]
+  },
+  {
+   "name": "Medallion Corporation",
+   "kind": "private",
+   "province": "ON",
+   "domain": "medallioncorp.com",
+   "start": [
+    "https://www.medallioncorp.com/careers",
+    "https://www.medallioncorp.com/"
+   ]
+  },
+  {
+   "name": "Timbercreek",
+   "kind": "private",
+   "province": "ON",
+   "domain": "timbercreek.com",
+   "start": [
+    "https://www.timbercreek.com/careers",
+    "https://www.timbercreek.com/"
+   ]
+  },
+  {
+   "name": "First Onsite Property Restoration",
+   "kind": "private",
+   "province": "ON",
+   "domain": "firstonsite.ca",
+   "start": [
+    "https://www.firstonsite.ca/careers",
+    "https://www.firstonsite.ca/"
+   ]
+  },
+  {
+   "name": "DEL Property Management",
+   "kind": "private",
+   "province": "ON",
+   "domain": "delpropertymanagement.com",
+   "start": [
+    "https://www.delpropertymanagement.com/careers",
+    "https://www.delpropertymanagement.com/"
+   ]
+  },
+  {
+   "name": "Duka Property Management",
+   "kind": "private",
+   "province": "ON",
+   "domain": "dukaman.com",
+   "start": [
+    "https://www.dukaman.com/careers",
+    "https://www.dukaman.com/"
+   ]
+  },
+  {
+   "name": "Fieldgate Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "fieldgatehomes.com",
+   "start": [
+    "https://www.fieldgatehomes.com/careers",
+    "https://www.fieldgatehomes.com/"
+   ]
+  },
+  {
+   "name": "Paradise Developments",
+   "kind": "private",
+   "province": "ON",
+   "domain": "paradisedevelopments.com",
+   "start": [
+    "https://www.paradisedevelopments.com/careers",
+    "https://www.paradisedevelopments.com/"
+   ]
+  },
+  {
+   "name": "Branthaven Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "branthaven.com",
+   "start": [
+    "https://www.branthaven.com/careers",
+    "https://www.branthaven.com/"
+   ]
+  },
+  {
+   "name": "Cachet Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "cachethomes.ca",
+   "start": [
+    "https://www.cachethomes.ca/careers",
+    "https://www.cachethomes.ca/"
+   ]
+  },
+  {
+   "name": "DECO Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "decohomes.ca",
+   "start": [
+    "https://www.decohomes.ca/careers",
+    "https://www.decohomes.ca/"
+   ]
+  },
+  {
+   "name": "Tamarack Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "tamarackhomes.com",
+   "start": [
+    "https://www.tamarackhomes.com/careers",
+    "https://www.tamarackhomes.com/"
+   ]
+  },
+  {
+   "name": "eQ Homes",
+   "kind": "private",
+   "province": "ON",
+   "domain": "eqhomes.ca",
+   "start": [
+    "https://www.eqhomes.ca/careers",
+    "https://www.eqhomes.ca/"
+   ]
+  },
+  {
+   "name": "Coventry Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "coventryhomes.ca",
+   "start": [
+    "https://www.coventryhomes.ca/careers",
+    "https://www.coventryhomes.ca/"
+   ]
+  },
+  {
+   "name": "Bedrock Homes",
+   "kind": "private",
+   "province": "AB",
+   "domain": "bedrockhomes.ca",
+   "start": [
+    "https://www.bedrockhomes.ca/careers",
+    "https://www.bedrockhomes.ca/"
+   ]
+  },
+  {
+   "name": "Ledingham McAllister",
+   "kind": "private",
+   "province": "BC",
+   "domain": "ledmac.com",
+   "start": [
+    "https://www.ledmac.com/careers",
+    "https://www.ledmac.com/"
+   ]
+  }
+ ]
+}
