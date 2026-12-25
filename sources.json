@@ -45367,78 +45367,6 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
-      "id": "lakeridgehealth",
-      "company": "Lakeridge Health",
-      "adapter": "erecruit",
-      "url": "https://careers.lakeridgehealth.on.ca/erecruit/",
-      "towns": {
-        "Oshawa": "Oshawa, ON",
-        "Ajax": "Ajax, ON",
-        "Whitby": "Whitby, ON",
-        "Bowmanville": "Bowmanville, ON",
-        "Port Perry": "Port Perry, ON",
-        "Coughlan": "Pickering, ON"
-      },
-      "max_pages_per_run": 150,
-      "official_domain": "lakeridgehealth.on.ca",
-      "found_on": "https://www.lh.ca/careers-volunteering/careers/",
-      "enabled": false,
-      "default_location": "Oshawa, ON",
-      "category": "public",
-      "refresh_hours": 168
-    },
-    {
-      "id": "tbrhsc",
-      "company": "Thunder Bay Regional Health Sciences Centre",
-      "adapter": "erecruit",
-      "url": "https://jobs.tbrhsc.net/",
-      "official_domain": "tbrhsc.net",
-      "found_on": "https://tbrhsc.net/join-our-team/careers/",
-      "enabled": false,
-      "default_location": "Thunder Bay, ON",
-      "category": "public",
-      "refresh_hours": 168
-    },
-    {
-      "id": "niagarahealth",
-      "company": "Niagara Health",
-      "adapter": "erecruit",
-      "url": "https://careers.niagarahealth.on.ca/eRecruit/",
-      "towns": {
-        "Catharines|Marotta": "St. Catharines, ON",
-        "Welland": "Welland, ON",
-        "Fort Erie": "Fort Erie, ON",
-        "Niagara Falls": "Niagara Falls, ON",
-        "Port Colborne": "Port Colborne, ON",
-        "Niagara-on-the-Lake": "Niagara-on-the-Lake, ON"
-      },
-      "official_domain": "niagarahealth.on.ca",
-      "found_on": "https://www.niagarahealth.on.ca/",
-      "enabled": false,
-      "default_location": "St. Catharines, ON",
-      "category": "public",
-      "refresh_hours": 168
-    },
-    {
-      "id": "sqgaspesie",
-      "company": "Santé Québec Gaspésie (CISSS)",
-      "adapter": "own_pages",
-      "url": "https://cisss-gaspesie.gouv.qc.ca/emplois/",
-      "job_path": "^/recrutement/[a-z0-9-]+/?$",
-      "text_selector": ".elementor-widget-theme-post-content",
-      "more_pages": "https://cisss-gaspesie.gouv.qc.ca/emplois/?jsf=epro-posts:generaux&pagenum={page}",
-      "home": "QC",
-      "official_domain": "cisss-gaspesie.gouv.qc.ca",
-      "found_on": "https://cisss-gaspesie.gouv.qc.ca/ma-carriere/",
-      "enabled": false,
-      "default_location": "QC",
-      "category": "public",
-      "refresh_hours": 168,
-      "title_suffix": "\\s+[-–] Santé Québec Gaspésie",
-      "row_selector": "article.type-recrutement",
-      "row_location": ".elementor-widget-heading h3"
-    },
-    {
       "id": "chum",
       "company": "CHUM (Centre hospitalier de l'Université de Montréal)",
       "adapter": "wp_job_feed",
@@ -46627,6 +46555,78 @@
       "default_location": "Ohsweken, ON",
       "category": "public",
       "refresh_hours": 168
+    },
+    {
+      "id": "lakeridgehealth",
+      "company": "Lakeridge Health",
+      "adapter": "erecruit",
+      "url": "https://careers.lakeridgehealth.on.ca/erecruit/",
+      "towns": {
+        "Oshawa": "Oshawa, ON",
+        "Ajax": "Ajax, ON",
+        "Whitby": "Whitby, ON",
+        "Bowmanville": "Bowmanville, ON",
+        "Port Perry": "Port Perry, ON",
+        "Coughlan": "Pickering, ON"
+      },
+      "max_pages_per_run": 150,
+      "official_domain": "lakeridgehealth.on.ca",
+      "found_on": "https://www.lh.ca/careers-volunteering/careers/",
+      "enabled": false,
+      "default_location": "Oshawa, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tbrhsc",
+      "company": "Thunder Bay Regional Health Sciences Centre",
+      "adapter": "erecruit",
+      "url": "https://jobs.tbrhsc.net/",
+      "official_domain": "tbrhsc.net",
+      "found_on": "https://tbrhsc.net/join-our-team/careers/",
+      "enabled": false,
+      "default_location": "Thunder Bay, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "niagarahealth",
+      "company": "Niagara Health",
+      "adapter": "erecruit",
+      "url": "https://careers.niagarahealth.on.ca/eRecruit/",
+      "towns": {
+        "Catharines|Marotta": "St. Catharines, ON",
+        "Welland": "Welland, ON",
+        "Fort Erie": "Fort Erie, ON",
+        "Niagara Falls": "Niagara Falls, ON",
+        "Port Colborne": "Port Colborne, ON",
+        "Niagara-on-the-Lake": "Niagara-on-the-Lake, ON"
+      },
+      "official_domain": "niagarahealth.on.ca",
+      "found_on": "https://www.niagarahealth.on.ca/",
+      "enabled": false,
+      "default_location": "St. Catharines, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "sqgaspesie",
+      "company": "Santé Québec Gaspésie (CISSS)",
+      "adapter": "own_pages",
+      "url": "https://cisss-gaspesie.gouv.qc.ca/emplois/",
+      "job_path": "^/recrutement/[a-z0-9-]+/?$",
+      "text_selector": ".elementor-widget-theme-post-content",
+      "more_pages": "https://cisss-gaspesie.gouv.qc.ca/emplois/?jsf=epro-posts:generaux&pagenum={page}",
+      "home": "QC",
+      "official_domain": "cisss-gaspesie.gouv.qc.ca",
+      "found_on": "https://cisss-gaspesie.gouv.qc.ca/ma-carriere/",
+      "enabled": false,
+      "default_location": "QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "title_suffix": "\\s+[-–] Santé Québec Gaspésie",
+      "row_selector": "article.type-recrutement",
+      "row_location": ".elementor-widget-heading h3"
     }
   ]
 }
