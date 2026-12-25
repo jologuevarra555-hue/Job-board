@@ -109,6 +109,19 @@
                 <div class="box"><select id="province" aria-label="Province or territory"></select><span data-icon="down"></span></div>
                 <div class="box"><select id="place" aria-label="City, town or municipality"></select><span data-icon="down"></span></div>
               </div>
+              <div class="pair places-pair">
+                <button class="btn" type="button" id="locate">Use my location</button>
+                <div class="box"><select id="radius" aria-label="Search radius">
+                  <option value="5">Within 5 km</option>
+                  <option value="10">Within 10 km</option>
+                  <option value="25" selected>Within 25 km</option>
+                  <option value="50">Within 50 km</option>
+                  <option value="100">Within 100 km</option>
+                  <option value="250">Within 250 km</option>
+                </select><span data-icon="down"></span></div>
+              </div>
+              <p class="hint" role="status" id="nearStatus"></p>
+              <small>Uses straight-line distance to the nearest listed town centre. Jobs without a known town are excluded. Your location stays on this device.</small>
             </fieldset>
             <fieldset>
               <legend>Education</legend>
