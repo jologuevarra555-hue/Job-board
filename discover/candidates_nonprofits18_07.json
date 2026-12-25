@@ -1,0 +1,647 @@
+{
+ "note": "Chat 3, list 18_07: smaller registered charities (2 or more full-time staff, or 8 or more part-time, with at least $200,000 in pay or a larger team) that were not looked at before, from the Canada Revenue Agency's public list of charities (open.canada.ca, Open Government Licence - Canada, returns of 2024 and 2025), 2026-12-25; the highest payroll first. Names and addresses are the charities' own; only the names found this way are used, no jobs. Run: only = list:nonprofits18_07",
+ "candidates": [
+  {
+   "name": "Canadian Armenian Community Services Centre",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "barevcentre.com"
+  },
+  {
+   "name": "Tsiopa Palijiw Ukrainian School Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "ukrainianschool.ca"
+  },
+  {
+   "name": "Fitzroy Harbour Community Association",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fitzroyharbour.com"
+  },
+  {
+   "name": "Creating Opportunities for Guatemalans",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "creatingopportunitiesforguatemalans.org"
+  },
+  {
+   "name": "Movement Dance Productions Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "joshuabeamish.com"
+  },
+  {
+   "name": "The Calgary Korean School",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "calgarykoreanschool.com"
+  },
+  {
+   "name": "Edmonton Metropolitan Chorus Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmetrochorus.ca"
+  },
+  {
+   "name": "Surrey German Language School Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "surreygermanschool.com"
+  },
+  {
+   "name": "Parkdale Community Food Bank",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pcfb.ca"
+  },
+  {
+   "name": "Abbeyfield Houses Society Of Saskatoon Inc",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "saskatoonabbeyfield.ca"
+  },
+  {
+   "name": "The Richmond Art Gallery Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "richmondartgallery.org"
+  },
+  {
+   "name": "J M Curtain Razors Inc.",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "curtainrazors.com"
+  },
+  {
+   "name": "Camp Banting",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "campbanting.ca"
+  },
+  {
+   "name": "One! International Poverty Relief",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "one-international.com"
+  },
+  {
+   "name": "Friends Of Fort Malden",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "fortmalden.ca"
+  },
+  {
+   "name": "Dry Cold Production Inc.",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "drycoldproductions.ca"
+  },
+  {
+   "name": "Nova Scotia - Gambia Association",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "novascotiagambia.ca"
+  },
+  {
+   "name": "Toy Guns Dance Theatre Ltd.",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "toygunstheatre.com"
+  },
+  {
+   "name": "Amelioration Jeunesse Internationale / Youth Upliftment International",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "youthupliftment.org"
+  },
+  {
+   "name": "Projet Jeunesse St-michel Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "st-michel.qc.ca"
+  },
+  {
+   "name": "Zafar Sultan Memorial Trust Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "zmstrust.com"
+  },
+  {
+   "name": "Le Petit Peuple",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lepetitpeuple.org"
+  },
+  {
+   "name": "Historic Joy Kogawa House Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "kogawahouse.com"
+  },
+  {
+   "name": "Wings of Hope for Africa Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "wingsofhopeforafrica.ca"
+  },
+  {
+   "name": "Ready to Rent BC Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "readytorentbc.org"
+  },
+  {
+   "name": "The Queen Charlotte City Child Center Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "gcchildcenter.org"
+  },
+  {
+   "name": "Springboard Performance Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "springboardperformance.com"
+  },
+  {
+   "name": "Lower Fort Garry Volunteer Association Inc.",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "folfg.com"
+  },
+  {
+   "name": "Hornby Island Educational Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "hornbyeducation.com"
+  },
+  {
+   "name": "GRAMEN: Groupe d'amitie et d'entrepreneuriat",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "gramen.org"
+  },
+  {
+   "name": "Council of Canadians of African and Caribbean Heritage",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "ccach.org"
+  },
+  {
+   "name": "Centre D'education De Services Professionnels Et D'orientation Pour Les Immigrants Et Residents Du Quebec",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "espoir-qc.ca"
+  },
+  {
+   "name": "London Heritage Farm Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "londonheritagefarm.ca"
+  },
+  {
+   "name": "Garderie Francophone De St-catharines Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "vaxxine.com"
+  },
+  {
+   "name": "Don't Mess with the Don",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "dontmesswiththedon.ca"
+  },
+  {
+   "name": "School Time Charity Organization",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "schooltimecharity.com"
+  },
+  {
+   "name": "Kitchener-waterloo Chamber Orchestra",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kwchamberorchestra.ca"
+  },
+  {
+   "name": "Rays of Hope for Uganda Inc.",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "raysofhopeuganda.org"
+  },
+  {
+   "name": "Les Amis Du Parc De La Gatineau/the Friends Of Gatineau Park",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "amisduparcdelagatineau.com"
+  },
+  {
+   "name": "Yarmouth County Agricultural Society",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "wnse.ca"
+  },
+  {
+   "name": "Rosamunde Summer Music Academy Inc.",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "rosamunde.ca"
+  },
+  {
+   "name": "Foundation For Enriching Education Perth Huron",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "foundationforeducation.on.ca"
+  },
+  {
+   "name": "German Language School London",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "germanschoollondon.com"
+  },
+  {
+   "name": "Laudate Singers Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "laudatesingers.com"
+  },
+  {
+   "name": "Chase and Area Family Services Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "chasefamilyservices.com"
+  },
+  {
+   "name": "Camp Keir",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "campkeir.ca"
+  },
+  {
+   "name": "Mercy and Caring Children's Homes",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "mercyandcaringhomes.org"
+  },
+  {
+   "name": "Play Forever",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "playforever.ca"
+  },
+  {
+   "name": "Summer Music Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "summermusic.com"
+  },
+  {
+   "name": "Media Arts Community Centre and Museum",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "chimuseum.com"
+  },
+  {
+   "name": "Entreaide Globale - Deved/global Interaid - Deved",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "eggi.ca"
+  },
+  {
+   "name": "Starthrower Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "starthrowerfoundation.org"
+  },
+  {
+   "name": "Hands in Poor Places Organization",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hippoafrica.com"
+  },
+  {
+   "name": "Brad's Place Addiction Treatment of Southern Georgian Bay",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "bradsplace.org"
+  },
+  {
+   "name": "Oneness Education Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "onenessedu.org"
+  },
+  {
+   "name": "Ottawa Modern Jewish School",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "omjs.ca"
+  },
+  {
+   "name": "2nd Chance International",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "2ndchanceinternational.com"
+  },
+  {
+   "name": "Centre Educatif Pomme d'Api Inc.",
+   "kind": "nonprofit",
+   "province": "SK",
+   "domain": "centrepommedapi.ca"
+  },
+  {
+   "name": "Theatre Aezir",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "theatreaezir.com"
+  },
+  {
+   "name": "Winnipeg Boys' Choir",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "winnipegboyschoir.ca"
+  },
+  {
+   "name": "HealingAsOne",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "healingasone.ca"
+  },
+  {
+   "name": "Skookumchuck Heritage Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "egmontheritagecentre.com"
+  },
+  {
+   "name": "India School Of Dance Music And Theatre Inc",
+   "kind": "nonprofit",
+   "province": "MB",
+   "domain": "indiaschool.ca"
+  },
+  {
+   "name": "Willing Hearts International Society - Canada",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "whisca.org"
+  },
+  {
+   "name": "We Care International",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "wecare-int.org"
+  },
+  {
+   "name": "Comite d'accompagnement La Source Inc.",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "accompagnementlasource.com"
+  },
+  {
+   "name": "Teach to Grow Canada Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "teachtogrow.org"
+  },
+  {
+   "name": "The London Community Orchestra",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "lco-on.ca"
+  },
+  {
+   "name": "Shifting Ground Collective",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "shiftinggroundcollective.com"
+  },
+  {
+   "name": "Parksville & District Musical Association",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "musicinoceanside.ca"
+  },
+  {
+   "name": "West Coast Chamber Music",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "westcoastchambermusic.com"
+  },
+  {
+   "name": "Orchestra Kingston Incorporated",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "orchestrakingston.ca"
+  },
+  {
+   "name": "Generis International for Sustainable Development",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "generisinternational.ca"
+  },
+  {
+   "name": "Hope of St. Joseph Shelter Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "hopeislife.ca"
+  },
+  {
+   "name": "Copa Flight Safety Foundation",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "copanational.org"
+  },
+  {
+   "name": "KARE Malawi Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "karemw.com"
+  },
+  {
+   "name": "Dartmouth and District Pipe Band Association",
+   "kind": "nonprofit",
+   "province": "NS",
+   "domain": "dartmouthpipeband.com"
+  },
+  {
+   "name": "Banff International Affairs Summer School",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "sunia.ca"
+  },
+  {
+   "name": "Can Man Dan Foundation",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "canmandan.org"
+  },
+  {
+   "name": "E3 (educate Enable Empower) Community Services Inc.",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "e3.ca"
+  },
+  {
+   "name": "Rivercity Inclusion Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "rivercityinclusion.ca"
+  },
+  {
+   "name": "Ecole Secondaire Marcellin-champagnat",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "esmc.qc.ca"
+  },
+  {
+   "name": "Corporation Notre-dame De Bon-secours",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lachampenoise.qc.ca"
+  },
+  {
+   "name": "L Arche Greater Vancouver",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "larchevancouver.org"
+  },
+  {
+   "name": "Externat Saint-coeur De Marie",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "externat-scm.ca"
+  },
+  {
+   "name": "Centre De Benevolat De La Peninsule Acadienne (cbpa) Inc.",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "cbpa.ca"
+  },
+  {
+   "name": "Les Pretres De Saint-sulpice De Montreal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "sulpc.org"
+  },
+  {
+   "name": "Phare Providence",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "residencesdelaprovidence.com"
+  },
+  {
+   "name": "On Campus Day Care Society",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "bbdaycare.ca"
+  },
+  {
+   "name": "Kingston Day Care Incorporated",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "kingstondaycare.org"
+  },
+  {
+   "name": "United Way Of Greater Moncton And Southeastern New Brunswick Region Inc.\\centraide De La Region Du Grand Moncton Et Du Sud Est Du Nouveau-new Brunswick Inc.",
+   "kind": "nonprofit",
+   "province": "NB",
+   "domain": "gmsenbunitedway.ca"
+  },
+  {
+   "name": "P.a.t.h. Employment Services",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "pathemployment.com"
+  },
+  {
+   "name": "Ontario Muslim Academy",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "omacademy.ca"
+  },
+  {
+   "name": "La maison de repit La Ressource",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "repitlaressource.org"
+  },
+  {
+   "name": "La Maison Des Familles De Mercier-est",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "maisondesfamilles.ca"
+  },
+  {
+   "name": "The Help and Legal Centre of Northumberland",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "thehelpcentre.ca"
+  },
+  {
+   "name": "The Thunder Bay Historical Museum Society",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "thunderbaymuseum.com"
+  },
+  {
+   "name": "Guilde Canadienne Des Metiers D'art/canadian Guild Of Crafts",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "canadianguild.com"
+  },
+  {
+   "name": "Farmers Helping Farmers Inc.",
+   "kind": "nonprofit",
+   "province": "PE",
+   "domain": "farmershelpingfarmers.ca"
+  },
+  {
+   "name": "Association De Montreal Pour La Deficience Intellectuelle - Montreal Association For The Intellectually Handicapped",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "amdi.info"
+  },
+  {
+   "name": "'la Maison Des Enfants' De L'ile De Montreal",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "lamaisondesenfants.qc.ca"
+  },
+  {
+   "name": "Centraide Richelieu-yamaska Inc",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "centraidery.org"
+  },
+  {
+   "name": "Edmonton Social Planning Council",
+   "kind": "nonprofit",
+   "province": "AB",
+   "domain": "edmontonsocialplanning.ca"
+  },
+  {
+   "name": "Macmorran Community Centre",
+   "kind": "nonprofit",
+   "province": "NL",
+   "domain": "macmorran.ca"
+  },
+  {
+   "name": "Animatch Inc",
+   "kind": "nonprofit",
+   "province": "QC",
+   "domain": "animatch.ca"
+  },
+  {
+   "name": "Forest City Gallery",
+   "kind": "nonprofit",
+   "province": "ON",
+   "domain": "forestcitygallery.com"
+  },
+  {
+   "name": "The Vancouver Inter-cultural Orchestra Society",
+   "kind": "nonprofit",
+   "province": "BC",
+   "domain": "vi-co.org"
+  }
+ ]
+}
