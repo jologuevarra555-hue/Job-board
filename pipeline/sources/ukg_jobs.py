@@ -2,11 +2,9 @@
 Muskoka. Written from its real pages of 2026-12-22.
 
 UKG's robots.txt allows the job pages (/<company>/JobBoard/<board>/OpportunityDetail?opportunityId=<id>) but forbids
-JobBoardView, the service that fills in the board's list. So an employer that only links to its board is read only when its entry
-has "read_anyway" (the owner's yes, pipeline/anyway.py); without it the run says "blocked by robots.txt".
- * the list: "url" in sources.json, one of two:
-   - a page of the employer's own website: every link to a UKG job page, with the job's title;
-   - its board (https://recruiting.ultipro.ca/<company>/JobBoard/<board>/): the list the board itself asks for, 50 jobs at a time;
+JobBoardView, the service that fills in the board's list. So an employer that only links to its board cannot be read, and this
+reader never opens a board: the list is the employer's own page.
+ * the list: "url" in sources.json, on the employer's website: every link to a UKG job page, with the job's title;
  * one job: the page holds the whole posting as data (CandidateOpportunityDetail): title, text, place, pay, posted date. The
    supervisor's name in that data is not read.
 Jobs outside Canada are left off. robots.txt is honoured for both sites. No HTTP happens in the parse functions."""
@@ -23,11 +21,8 @@ from ..htmltext import html_to_text
 from ..urls import canonical
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .workday import post_json
 
 JOB = re.compile(r"^https://recruiting\d*\.ultipro\.(?:ca|com)/\w+/JobBoard/[0-9a-f-]{36}/OpportunityDetail\?opportunityId=([0-9a-f-]{36})$", re.I)
-BOARD = re.compile(r"^(https://recruiting\d*\.ultipro\.(?:ca|com)/\w+/JobBoard/[0-9a-f-]{36})/?(?:\?.*)?$", re.I)
-PAGE = 50
 DATA = re.compile(r"new US\.Opportunity\.CandidateOpportunityDetail\(")
 
 
@@ -46,42 +41,6 @@ def parse_listing(html: str, base_url: str) -> list:
             row = rows.setdefault(url, {"url": url, "job_id": m[1], "title": title})
             row["title"] = max(row["title"], title, key=len)
     return [r for r in rows.values() if r["title"]]
-
-
-def question(skip: int) -> dict:
-    """What a board's own page asks its service for: every job, the newest first."""
-    return {"opportunitySearch": {"Top": PAGE, "Skip": skip, "QueryString": "", "Filters": [],
-                                  "OrderBy": [{"Value": "postedDateDesc", "PropertyName": "PostedDate", "Ascending": False}]},
-            "matchCriteria": {"PreferredJobs": [], "Educations": [], "LicenseAndCertifications": [], "Skills": [],
-                              "hasNoLicenses": False, "SkippedSkills": []}}
-
-
-def parse_board(body: bytes, board: str) -> tuple:
-    """(rows, how many jobs the board has in all)"""
-    try:
-        d = json.loads(body)
-        return ([{"url": canonical(f"{board}/OpportunityDetail?opportunityId={o['Id']}"), "job_id": o["Id"], "title": " ".join(o["Title"].split())}
-                 for o in d["opportunities"]], int(d["totalCount"]))
-    except (ValueError, KeyError, TypeError, AttributeError) as e:
-        raise ParseError("the board's list could not be read: the site changed, or it asked for something else first") from e
-
-
-def read_board(board: str, robots_fn, sleep, delay, post) -> tuple:
-    rows, sha = {}, None
-    service = f"{board}/JobBoardView/LoadSearchResults"
-    if not robots_fn(service):
-        raise FetchError(f"{service}: blocked by robots.txt")
-    while True:
-        got = post(service, question(len(rows)))
-        found, total = parse_board(got.body, board)
-        sha = sha or got.sha256
-        before = len(rows)
-        rows.update({r["url"]: r for r in found})
-        if len(rows) >= total or len(rows) == before:
-            if len(rows) < total:
-                raise ParseError(f"the board gave {len(rows)} of its {total} jobs")
-            return list(rows.values()), sha
-        sleep(delay)
 
 
 def _pay(d):
@@ -122,17 +81,12 @@ def parse_job(html: str) -> dict:
             "closing_date_text": found.get("closing_date_text")}
 
 
-def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None, delay=1.0,
-                 post=post_json):
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None, delay=1.0):
     from ..run import RunResult      # imported here to avoid a circular import
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
-    board = BOARD.match(source["url"])
     try:
-        if board:
-            rows, sha = read_board(board[1], robots_fn, sleep, max(delay, 1), post)
-        else:
-            page = get(source["url"], expect="html")
-            rows, sha = parse_listing(page.body.decode("utf-8", errors="replace"), source["url"]), page.sha256
+        page = get(source["url"], expect="html")
+        rows = parse_listing(page.body.decode("utf-8", errors="replace"), source["url"])
     except (FetchError, ParseError) as e:
         kind = "parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
@@ -140,5 +94,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         return RunResult("no_postings_found", "The careers page shows no jobs. Not treating that as 'all closed'. "
                                               "Saved postings were kept unchanged.")
     return listed_jobs.save_in_countries(
-        source, out_root, rows, wanted=["Canada"], listing_sha=sha, limit=limit, parse_errors=(ParseError,),
+        source, out_root, rows, wanted=["Canada"], listing_sha=page.sha256, limit=limit, parse_errors=(ParseError,),
         read=lambda row: parse_job(get(row["url"], expect="html").body.decode("utf-8", errors="replace")))
