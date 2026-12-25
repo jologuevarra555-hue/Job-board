@@ -71,6 +71,11 @@ class OfferList(unittest.TestCase):
         job = offer_list.parse_job(page.replace("$55.54 - $57.72/hourly", "Please refer to the posting").replace("From 12/04/2026 to 12/31/2026", "Ongoing"))
         self.assertEqual((job["salary_text"], job["closing_date"]), (None, None))
 
+    def test_revenu_quebec_writes_regions_without_a_space(self):
+        self.assertEqual(offer_list._place("Canada / - 03-Capitale-Nationale - 06-Montréal"), "Capitale-Nationale; Montréal")
+        self.assertEqual(offer_list._place("Canada / 06-Montréal"), "Montréal")
+        self.assertEqual(offer_list._place("Canada / - 01-Bas-Saint-Laurent - 02-Saguenay-Lac-St-Jean - 03-Capitale-Nationale - 04-Mauricie - 05-Estrie - 06-Montréal"), "QC")
+
 
 if __name__ == "__main__":
     unittest.main()

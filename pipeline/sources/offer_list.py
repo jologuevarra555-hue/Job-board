@@ -53,8 +53,9 @@ def _day(text, day_first):
 def _place(text):
     """"Canada / - 03 - Capitale-Nationale - 06 - Montréal" names regions with their numbers: "Capitale-Nationale; Montréal"."""
     rest = re.sub(r"^Canada\s*/?\s*", "", text or "")
-    parts = re.split(r"(?:^|\s)-?\s*\d\d - ", rest) if re.search(r"\b\d\d - ", rest) else rest.split(" / ")
-    return "; ".join(p.strip(" -/") for p in parts if p.strip(" -/")) or None
+    parts = re.split(r"(?:^|\s)-?\s*\d\d ?- ?", rest) if re.search(r"\b\d\d ?- ?", rest) else rest.split(" / ")
+    names = [p.strip(" -/") for p in parts if p.strip(" -/")]
+    return "QC" if len(names) > 5 else "; ".join(names) or None          # Revenu Québec names all 17 regions for a job anywhere in Quebec
 
 
 def parse_job(html: str, day_first=False) -> dict:

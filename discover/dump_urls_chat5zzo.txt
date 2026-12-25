@@ -1,0 +1,10 @@
+# Chat 5, 2026-12-25: three job sites whose list did not read as expected
+ANYWAY https://slmhc.on.ca/careers/ => job|career|posting
+ANYWAY https://slmhc.on.ca/?feed=job_feed
+ANYWAY https://slmhc.on.ca/wp-json/wp/v2/types
+ANYWAY https://careers.mynslc.com/ => job|search|career
+ANYWAY https://careers.mynslc.com/search/ => /job/
+ANYWAY https://www.mynslc.com/en/About-NSLC/Careers => job|career
+ANYWAY https://www.tps.ca/careers/ => careers.t|recruit|psc|job
+ANYWAY https://careers.tps.ca/ => psc|job
+ANYWAY https://careers.tps.ca/psc/ERCRT92/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2000 => JobOpeningId|JOB

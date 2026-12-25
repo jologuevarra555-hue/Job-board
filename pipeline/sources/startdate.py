@@ -48,14 +48,15 @@ def parse_list(answers, site: str) -> list:
             continue
         # a line break in the code is no new line
         at, about = j.get("location") or {}, j.get("description") or {}
-        text = html_to_text(re.sub(r"\s*\n\s*", " ", about.get("en") or about.get("fr") or "")).strip()[:listed_jobs.MAX_CHARS]
+        said = about.get("en") or about.get("fr") or ""
+        text = html_to_text(re.sub(r"\s*\n\s*", " ", said)).strip()[:listed_jobs.MAX_CHARS]
         page = f"https://{host}/#/career/info/public/{j['id']}?language=en"
         out[j["id"]] = {"url": page, "posting_url": page, "job_id": str(j["id"]), "title": title,
                         "location": ", ".join(x.strip() for x in (at.get("city"), at.get("province")) if x and x.strip()) or None,
                         "category": "; ".join(filter(None, (_said(c) for c in j.get("category_display") or []))) or None,
                         "employment_status": kind if (kind := _said(j.get("job_type"))) not in ("", "General") else None, "posted_date": (j.get("start_date") or "")[:10] or None,
                         "closing_date": last_day(j.get("end_date")), "closing_text": last_day(j.get("end_date")),
-                        "text": text if len(text) > 100 else None, "salary_text": extract_fields(text)[0].get("salary_text")}
+                        "text": text if len(text) > 100 else None, "salary_text": extract_fields(text)[0].get("salary_text") or extract_fields(html_to_text(said))[0].get("salary_text")}
     return list(out.values())
 
 

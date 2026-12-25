@@ -54144,6 +54144,46 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "horizonhealth",
+      "company": "Horizon Health Network",
+      "adapter": "itacit",
+      "url": "https://horizonnb.itacit.com/itacit-career-ui/postings?CLIENT=73224542677&SID=3",
+      "official_domain": "horizonnb.ca",
+      "found_on": "https://horizonnb.ca/careers/",
+      "also_official": [
+        "horizonnb.itacit.com"
+      ],
+      "also_official_note": "The hiring system horizonnb.ca's careers pages link to (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Fredericton, NB",
+      "home": "NB",
+      "category": "public",
+      "max_pages_per_run": 150,
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "montfort",
+      "company": "Hôpital Montfort",
+      "adapter": "talentpool",
+      "url": "https://montfort.talentpoolbuilder.com/",
+      "official_domain": "hopitalmontfort.com",
+      "found_on": "https://hopitalmontfort.com/en/section-joining-montfort",
+      "also_official": [
+        "montfort.talentpoolbuilder.com"
+      ],
+      "also_official_note": "hopitalmontfort.com's page for job seekers links to montfort.talentpoolbuilder.com, checked 2026-12-25.",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "home": "Ottawa ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "max_pages_per_run": 100,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -56799,12 +56839,11 @@
       "job_path": "^/careers/(?:police-constables-experienced|police-constable-recruit)/$",
       "official_domain": "southsimcoepolice.on.ca",
       "found_on": "https://southsimcoepolice.on.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Bradford, ON",
       "home": "ON",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Its job pages answer with a robot check (2026-12-25): asked the owner first.",
       "read_anyway": "2026-12-25",
       "text_selector": "div[data-elementor-type=\"wp-page\"]"
     },
@@ -56918,13 +56957,12 @@
       "skip_text": "\\bStatus\\W+(?:Filled|Closed|Screening|Interviewing|Cancelled|Final)",
       "official_domain": "colwood.ca",
       "found_on": "https://www.colwood.ca/employment-volunteering",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Colwood, BC",
       "home": "Colwood BC",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "cgmh",
@@ -56940,11 +56978,10 @@
         "cgmh.startdate.ca"
       ],
       "also_official_note": "cgmh.on.ca's careers page links there, checked 2026-12-25.",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "sjhcg",
@@ -56960,11 +56997,10 @@
         "sjhcg.startdate.ca"
       ],
       "also_official_note": "sjhcg.ca's careers page links there, checked 2026-12-25.",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "llbc",
@@ -56979,11 +57015,10 @@
         "llbc.startdate.ca"
       ],
       "also_official_note": "laclabichecounty.com's careers page links there, checked 2026-12-25.",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "lincoln",
@@ -56996,11 +57031,10 @@
       "found_on": "https://www.lincoln.ca/careers-volunteering",
       "default_location": "Beamsville, ON",
       "home": "Beamsville ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "caledon",
@@ -57011,10 +57045,9 @@
       "found_on": "https://www.caledon.ca/",
       "default_location": "Caledon, ON",
       "read_anyway": "2026-12-25",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "nslc",
@@ -57062,10 +57095,9 @@
       "default_location": "Saskatoon, SK",
       "cid": "90502d72-930c-42d9-bead-4e256ad04d0f",
       "ccId": "19000101_000001",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "missionbc",
@@ -57294,11 +57326,10 @@
       "found_on": "https://www.worksafebc.com/en/about-us/careers",
       "default_location": "Richmond, BC",
       "home": "BC",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "slmhc",
@@ -57328,11 +57359,10 @@
       "found_on": "http://www.phsa.ca/careers",
       "default_location": "Vancouver, BC",
       "home": "BC",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "torontopolice",
