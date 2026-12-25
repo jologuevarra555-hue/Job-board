@@ -136,7 +136,9 @@ def parse_page(html: str, url: str, source) -> list:
         named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
         rows.append({
             "url": f"{url}#{key}", "posting_url": url, "job_id": found.get("source_job_id") or key, "title": title, "text": text,
-            "application_url": next((u for u, words in links if u.startswith("https://") and APPLY.search(words)), None),
+            # "no_form_links": the form is on another company's site (Conservation Halton), so the job opens on the employer's own page.
+            "application_url": next((u for u, words in links if u.startswith("https://") and APPLY.search(words)
+                                     and not source.get("no_form_links")), None),
             "location": _place(text, named[0].strip() if named else None) or _place("", re.split(r" [-–—] ", title)[-1]), "department": _said(text, "Department"),
             "employment_status": found.get("employment_status") or _said(text, "Type", "Job Type", "Employment Type", "Position Type"),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
