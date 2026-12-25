@@ -50455,7 +50455,8 @@
       "default_location": "Alberta",
       "home": "AB",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its job site answers \"forbidden\" (HTTP 403), like Recovery Alberta's (2026-12-25): asked the owner first."
     },
     {
       "id": "congresmtl",
@@ -50658,14 +50659,15 @@
       "job_path": "^/offres-emplois/[^/]+/$",
       "official_domain": "stlevis.ca",
       "found_on": "https://carrieres.stlevis.ca/offres-emplois/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Lévis, QC",
       "home": "Lévis QC",
       "category": "public",
       "refresh_hours": 168,
       "text_selector": ".my-10, .container:has(> .my-10)",
-      "title_prefix": "Personnel\\s*-\\s*",
-      "title_suffix": "\\s*Voir l.offre d.emploi.*|\\s+Temps (?:plein|partiel).*"
+      "title_prefix": "Personnel\\s*-\\s*|Département de l.entretien\\s*-\\s*|Emploi aux finances.*",
+      "title_suffix": "\\s*\\(remplacement à durée indéterminée:.*|\\s*Voir l.offre d.emploi.*|\\s+Temps (?:plein|partiel).*",
+      "note": "The page of its accounting job is headed only \"Emploi aux finances\"; title_prefix cuts that whole, so the title of the list is kept."
     },
     {
       "id": "investnovascotia",
@@ -50759,7 +50761,7 @@
       "refresh_hours": 168,
       "text_selector": "td.MainBodyText:has(b)",
       "title_selector": "#CRCareers1_tblJobDescrDetail td.HeaderStyle",
-      "place_pattern": "(?<=LOCATION:)\\s*\\S[^\\n]*",
+      "place_pattern": "(?<=LOCATION:)[ \\t]*[^\\s(][^\\n(]{2,50}$",
       "places": {
         "Fort Henry|Kingston Pen": "Kingston, ON",
         "Upper Canada|Crysler|Corporate Services|Queen Elizabeth": "Morrisburg, ON"
@@ -50775,7 +50777,7 @@
       "max_pages_per_run": 300,
       "official_domain": "peterboroughpolice.com",
       "found_on": "https://www.peterboroughpolice.com/recruitment/find-your-civilian-career/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Peterborough, ON",
       "home": "Peterborough ON",
       "category": "public",
@@ -50789,7 +50791,7 @@
       "doc_path": "^/wp-content/uploads/",
       "official_domain": "torontoportauthority.com",
       "found_on": "https://www.portstoronto.com/portstoronto/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
