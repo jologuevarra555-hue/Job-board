@@ -53,7 +53,8 @@ class ITacit(unittest.TestCase):
                 start = int(url.split("START=")[1].split("&")[0])
                 body = {"count": len(jobs) if count is None else count, "data": jobs[start:start + page]}
             else:
-                body = {"JOB_POSTING_ID": "1", "JOB_POSTING_DESC_TX": "<p>Cares for patients.</p>" * 10, "DEADLINE_DTT": "2027-01-05 23:59:00"}
+                body = {"JOB_POSTING_ID": "1", "JOB_POSTING_DESC_TX": "<p>Cares for patients.</p>" * 10, "DEADLINE_DTT": "2027-01-05T23:59:00-04:00",
+                        "POSTED_DT": "24 Dec 2026"}
             return SimpleNamespace(body=json.dumps(body).encode(), sha256="x")
         with tempfile.TemporaryDirectory() as d:
             return itacit.fetch_source(SITE, Path(d), fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None), asked
@@ -61,7 +62,7 @@ class ITacit(unittest.TestCase):
     def test_every_page_of_the_list_is_read(self):
         done, asked = self.run_it([listed(n) for n in range(1, 6)])
         self.assertEqual((done.status, len(done.postings), sum("/job?" in u for u in asked)), ("ok", 5, 3))
-        self.assertEqual({p["structured"]["closing_date"] for p in done.postings}, {"2027-01-05"})
+        self.assertEqual({(p["structured"]["posted_date"], p["structured"]["closing_date"]) for p in done.postings}, {("2026-12-24", "2027-01-05")})
         self.assertIn("The list showed 5 of the 9 jobs", self.run_it([listed(n) for n in range(1, 6)], count=9)[0].message)
         self.assertEqual(self.run_it([])[0].status, "no_postings_found")
 

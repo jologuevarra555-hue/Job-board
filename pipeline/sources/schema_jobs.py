@@ -27,6 +27,7 @@ employer that also hires abroad (Uline: 'li:has(.jobLocation:-soup-contains(", C
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
 "linked_posting" (MD of Greenview): the text is a summary with "Click here to see the full posting": the first PDF it links to on
 the employer's own site is read too and added below it.
+"skip_text": a pattern for postings that say they are not for the public (Santé Québec Saguenay: "Concours réservé au personnel"): not saved.
 Loblaw, whose data has neither the pay nor the store: "salary_pattern" (regular expression: its groups are the pay, looked
 for in the posting's own text) and "department_selector" (CSS: the logo or the words that name the store; "department_names"
 corrects names the site shortens).
@@ -399,6 +400,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 if source.get("linked_posting"):
                     _add_document(job, html, url, fetch_fn, robots_fn, lambda: sleep(delay))
                 text = job.pop("text")
+                if source.get("skip_text") and re.search(source["skip_text"], text or ""):      # not for the public: a saved copy goes too
+                    old.pop(url, None)
+                    continue
                 rec.update(source_job_id=job["source_job_id"], title=job["title"], section=job["category"],
                            application_url=job["application_url"] or url, document_text=text,
                            document_fetched_at=page.fetched_at, sitemap_lastmod=lastmod, structured=job,

@@ -36,8 +36,10 @@ def parse_list(html: str, job_url: str) -> tuple:
     rows = {}
     for a in box.find_all("a", href=NUMBER):
         number, title = NUMBER.search(a["href"])[1], _words(a)
-        if title:
-            rows.setdefault(number, {"url": job_url.format(id=number), "job_id": number, "title": title})
+        if title and (number not in rows or re.fullmatch(r"[A-Z\d]+-\d+", rows[number]["title"])):      # Revenu Québec links "115E-26000489" before the title
+            first = _words(a.find_parent("tr").find("td")) if a.find_parent("tr") else ""
+            last = {"closing_date": first, "closing_text": first} if re.fullmatch(r"\d{4}-\d\d-\d\d", first) else {}      # its first column
+            rows[number] = {"url": job_url.format(id=number), "job_id": number, "title": title, **last}
     said = re.match(r"(\d+)\b", _words(box.select_one(".listheader")))
     return list(rows.values()), not said or int(said[1]) <= len(rows)
 

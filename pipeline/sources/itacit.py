@@ -10,6 +10,7 @@ goes, and "Miramichi Area" becomes the town. No HTTP happens in the parse functi
 import json
 import re
 import time
+from datetime import datetime
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 from ..extract import extract_fields
@@ -72,8 +73,12 @@ def _pay(j):
 
 
 def _day(v):
+    """"2027-01-06T23:59:00-04:00" (the province's own time) and "24 Dec 2026"."""
     m = re.match(r"\d{4}-\d\d-\d\d", _s(v))
-    return m[0] if m else None
+    try:
+        return m[0] if m else datetime.strptime(_s(v), "%d %b %Y").date().isoformat()
+    except ValueError:
+        return None
 
 
 def parse_job(body) -> dict:
