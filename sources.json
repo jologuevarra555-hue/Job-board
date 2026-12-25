@@ -49524,6 +49524,165 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "yorkregion",
+      "company": "York Region",
+      "adapter": "hrsmart",
+      "url": "https://york.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
+      "official_domain": "york.ca",
+      "found_on": "https://www.york.ca/york-region/careers",
+      "also_official": [
+        "york.hua.hrsmart.com"
+      ],
+      "enabled": false,
+      "default_location": "Newmarket, ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "whitehorse",
+      "company": "City of Whitehorse",
+      "adapter": "hrsmart",
+      "url": "https://whitehorse.mua.hrdepartment.com/hr/ats/JobSearch/viewAll",
+      "official_domain": "whitehorse.ca",
+      "found_on": "https://www.whitehorse.ca/",
+      "also_official": [
+        "whitehorse.mua.hrdepartment.com"
+      ],
+      "enabled": false,
+      "default_location": "Whitehorse, YT",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "rvh",
+      "company": "Royal Victoria Regional Health Centre",
+      "adapter": "hrsmart",
+      "url": "https://rvh.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
+      "official_domain": "rvh.on.ca",
+      "found_on": "https://www.rvh.on.ca/careers/",
+      "also_official": [
+        "rvh.hua.hrsmart.com"
+      ],
+      "enabled": false,
+      "default_location": "Barrie, ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "newmarket",
+      "company": "Town of Newmarket",
+      "adapter": "hrsmart",
+      "url": "https://newmarket.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
+      "official_domain": "newmarket.ca",
+      "found_on": "https://www.newmarket.ca/",
+      "also_official": [
+        "newmarket.hua.hrsmart.com"
+      ],
+      "enabled": false,
+      "default_location": "Newmarket, ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "nbpower",
+      "company": "NB Power",
+      "adapter": "peoplesoft_cg",
+      "url": "https://www.careers.nbpower.com/psc/prod/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=2",
+      "official_domain": "nbpower.com",
+      "found_on": "https://www.nbpower.com/en/about-us/careers",
+      "enabled": false,
+      "default_location": "Fredericton, NB",
+      "host": "www.careers.nbpower.com",
+      "site": "prod",
+      "node": "HRMS",
+      "site_id": "2",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "durhampolice",
+      "company": "Durham Regional Police Service",
+      "adapter": "peoplesoft_cg",
+      "url": "https://recruitdrps.durham.ca/psc/recruit_drps/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1",
+      "official_domain": "drps.ca",
+      "found_on": "https://www.drps.ca/join-drps/",
+      "also_official": [
+        "recruitdrps.durham.ca"
+      ],
+      "also_official_note": "Durham Region keeps the police service's job site; drps.ca links to it.",
+      "enabled": false,
+      "default_location": "Whitby, ON",
+      "host": "recruitdrps.durham.ca",
+      "site": "recruit_drps",
+      "node": "HRMS",
+      "site_id": "1",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "anbl",
+      "company": "Alcool NB Liquor (ANBL)",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ae38eeea-f1c7-4646-916a-647c4c9cb68a&ccId=1088166657_257&type=MP&lang=en_CA",
+      "official_domain": "anbl.com",
+      "found_on": "https://www.anbl.com/careers",
+      "enabled": false,
+      "default_location": "Fredericton, NB",
+      "cid": "ae38eeea-f1c7-4646-916a-647c4c9cb68a",
+      "ccId": "1088166657_257",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "lotoquebec",
+      "company": "Loto-Québec",
+      "adapter": "own_pages",
+      "url": "https://carrieres.lotoquebec.com/tous-les-emplois",
+      "job_path": "^/tous-les-emplois/\\d+/?$",
+      "official_domain": "lotoquebec.com",
+      "found_on": "https://carrieres.lotoquebec.com/accueil/",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "home": "QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "ciusssmcq",
+      "company": "CIUSSS de la Mauricie-et-du-Centre-du-Québec",
+      "adapter": "own_pages",
+      "url": "https://travaillerensante.com/emplois-disponibles/",
+      "job_path": "^/emplois/\\d+/[a-z0-9-]+/?$",
+      "official_domain": "ciusssmcq.ca",
+      "also_official": [
+        "travaillerensante.com"
+      ],
+      "found_on": "https://ciusssmcq.ca/carriere/",
+      "enabled": false,
+      "default_location": "Trois-Rivières, QC",
+      "home": "QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",

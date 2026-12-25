@@ -1,4 +1,5 @@
 """Employers whose own job site refuses automatic readers and which the owner allowed to be read anyway ("read_anyway" in sources.json)."""
+import functools
 import unittest
 from unittest import mock
 from urllib.error import HTTPError, URLError
@@ -31,7 +32,17 @@ class ReadAnyway(unittest.TestCase):
         for clean in (anyway.forget, fetch._robots_cache.clear, sf.reset_backup):
             clean()
             self.addCleanup(clean)
-        self.fetch, self.robots = anyway.reader(OURS)
+        self.guest = mock.Mock(open=lambda req, timeout: fetch.urlopen(req, timeout=timeout))       # the tests stand in for the network there
+        with mock.patch.object(anyway, "cookie_session", lambda: functools.partial(fetch.fetch, opener=self.guest)):
+            self.fetch, self.robots = anyway.reader(OURS)
+
+    def test_guest_cookies_are_kept_as_a_browser_does(self):
+        self.guest.open = mock.Mock(side_effect=answers(JOBS))
+        self.assertEqual(self.fetch(OURS["url"]).body, JOBS)
+        self.guest.open.assert_called_once()
+        one, two = (anyway.reader(OURS)[0].keywords["opener"] for _ in range(2))
+        self.assertTrue(any("Cookie" in type(h).__name__ for h in one.handlers))
+        self.assertIsNot(one, two)                                          # every employer has its own
 
     def test_only_the_marked_employers(self):
         seen = {}

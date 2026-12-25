@@ -98,6 +98,7 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("scout_talent", r"https?://[a-z0-9-]+\.scouterecruit\.net" + URL),
     ("avanti", r"https?://[a-z0-9-]+\.avanti\.ca" + URL),
     ("pinpoint", r"https?://(?!www\.)[a-z0-9-]+\.pinpointhq\.com" + URL),
+    ("hrsmart", r"https?://[a-z0-9-]+\.[a-z]+\.(?:hrsmart|hrdepartment)\.com" + URL),       # only with "read_anyway": robots.txt allows nobody
     # systems without a reader, or that may not be read (docs/NONPROFITS.md): named, so that nobody has to look again
     ("applytojobs", r"https?://(?!www\.)[a-z0-9-]+\.applytojobs\.ca\b" + URL),       # schema_jobs, where its robots.txt allows it
     ("no_reader", r"https?://[a-z0-9.-]*(?:risepeople\.com|ats\.rippling\.com|recruitingbypaycor\.com|recruiting\.paylocity\.com|ukgready\.(?:ca|com)|"

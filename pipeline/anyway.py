@@ -10,7 +10,7 @@ import functools
 from urllib.parse import urlsplit
 
 from . import own_scraper, scrapling_fetch
-from .fetch import BROWSER_UA, FetchError, _fetch_direct, fetch as ordinary_fetch, robots_allows
+from .fetch import BROWSER_UA, FetchError, _fetch_direct, cookie_session, fetch as ordinary_fetch, robots_allows
 from .trust import trusted_host
 
 _refuses: set = set()          # hosts that refused the plain download in this run and let Scrapling in: not asked the plain way again
@@ -89,7 +89,7 @@ def looking(host) -> bool:
 
 
 def reader(source) -> tuple:
-    """(fetch_fn, robots_fn) for an employer with "read_anyway"."""
+    """(fetch_fn, robots_fn) for an employer with "read_anyway". Guest cookies are kept for this run, as a browser does (PeopleSoft)."""
     def theirs(host):
         return trusted_host(host, source)
-    return functools.partial(read, theirs=theirs), functools.partial(may_read, theirs=theirs)
+    return functools.partial(read, theirs=theirs, opener=cookie_session().keywords["opener"]), functools.partial(may_read, theirs=theirs)
