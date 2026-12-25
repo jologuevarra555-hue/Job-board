@@ -1,5 +1,6 @@
 """Postings an employer's "skip_titles" leaves out, its own words for a place ("places"), and jobs abroad."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -196,6 +197,17 @@ class Abroad(unittest.TestCase):
         self.assertEqual(bamboohr._place({"city": "Ottawa", "state": "Ontario", "addressCountry": "Canada"}), "Ottawa, Ontario")
         self.assertEqual(bamboohr._place({"city": "Ottawa", "state": "Ontario"}), "Ottawa, Ontario")
         self.assertIsNone(bamboohr._place({"city": None, "state": None, "country": None}))
+
+    def test_the_patterns_of_every_employer_can_be_read(self):
+        """A list instead of a pattern, or a slip in one, would only show up when that employer is collected."""
+        names = ("skip_titles", "skip_links", "skip_text", "skip_rows", "skip_locations", "job_path", "job_pattern", "doc_path",
+                 "title_pattern", "title_prefix", "title_suffix", "place_pattern", "salary_pattern", "job_id_pattern")
+        for source in json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))["sources"]:
+            for name in names:
+                if name in source:
+                    with self.subTest(employer=source["id"], setting=name):
+                        self.assertIsInstance(source[name], str)
+                        re.compile(source[name] if name not in ("title_prefix", "title_suffix") else f"(?:{source[name]})")
 
 
 if __name__ == "__main__":
