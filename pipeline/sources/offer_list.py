@@ -1,0 +1,94 @@
+"""Employers whose job site is the "offerlist" system (jobs.cfm?offerlist, job pages with ?offerId=<number>): Surrey Police Service and the
+Société québécoise des infrastructures (SQI), checked against their real pages on 2026-12-25. Both sites refuse automatic readers, so they
+are read only with "read_anyway" (the owner's yes, pipeline/anyway.py).
+
+ * the list ("url" in sources.json) links every job; the links hold a long code that changes at every visit, so only the job's number
+   ("offerid=564") is taken from them, and the heading's own count ("10 Job Requisitions") is compared when there is one;
+ * one job: "job_url" in sources.json with {id}, the address the page itself calls its lasting one. Its facts stand in a list
+   (#divDrawJobPostingHeader: place, unit, reference number, last day) and its text in #reJobPostingDescriptionContent.
+"day_first": true when the last day is written 05/01/2027 for January 5 (SQI); without it the month comes first (Surrey: 01-15-2027).
+Nothing is signed in to or filled in. No HTTP happens in the parse functions."""
+import re
+import time
+from datetime import date
+
+from bs4 import BeautifulSoup
+
+from ..extract import extract_fields
+from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from ..htmltext import html_to_text
+from . import listed_jobs
+from .listed_jobs import ParseError
+
+NUMBER = re.compile(r"[?&]offerid=(\d+)", re.I)
+
+
+def _words(tag) -> str:
+    return " ".join(tag.get_text(" ").split()) if tag else ""
+
+
+def parse_list(html: str, job_url: str) -> tuple:
+    """(rows, whether the list is whole)"""
+    soup = BeautifulSoup(html, "html.parser")
+    box = soup.select_one("#CTG_JOB_RESULT, #CTG_JOB_LIST, #joblistresult")
+    if box is None:
+        raise ParseError("the job list was not found: the site layout may have changed")
+    rows = {}
+    for a in box.find_all("a", href=NUMBER):
+        number, title = NUMBER.search(a["href"])[1], _words(a)
+        if title:
+            rows.setdefault(number, {"url": job_url.format(id=number), "job_id": number, "title": title})
+    said = re.match(r"(\d+)\b", _words(box.select_one(".listheader")))
+    return list(rows.values()), not said or int(said[1]) <= len(rows)
+
+
+def _day(text, day_first):
+    m = re.fullmatch(r"(\d\d?)[-/](\d\d?)[-/](\d{4})", text or "")
+    try:
+        return date(int(m[3]), int(m[2 if day_first else 1]), int(m[1 if day_first else 2])).isoformat() if m else None
+    except ValueError:
+        return None
+
+
+def _place(text):
+    """"Canada / - 03 - Capitale-Nationale - 06 - Montréal" names regions with their numbers: "Capitale-Nationale; Montréal"."""
+    rest = re.sub(r"^Canada\s*/?\s*", "", text or "")
+    parts = re.split(r"(?:^|\s)-?\s*\d\d - ", rest) if re.search(r"\b\d\d - ", rest) else rest.split(" / ")
+    return "; ".join(p.strip(" -/") for p in parts if p.strip(" -/")) or None
+
+
+def parse_job(html: str, day_first=False) -> dict:
+    soup = BeautifulSoup(html, "html.parser")
+    body = soup.select_one("#reJobPostingDescriptionContent")
+    text = html_to_text(re.sub(r"\s*\n\s*", " ", str(body))).strip() if body else ""        # a line break in the code is no new line
+    if len(text) < 100:
+        raise ParseError("the job's text was not found in the page: it may have just closed, or the site layout changed")
+    facts, lines = {}, []
+    for li in soup.select("#divDrawJobPostingHeader li"):
+        label, value = _words(li.find("label")), _words((li.find_all("div") or [None])[-1])
+        if label and value and value != label:
+            facts[(li.get("id") or "").removeprefix("djph")] = value
+            if li.get("id") not in ("djphJOB_TITLE", "djphEXT_END_DATE"):
+                lines.append(f"{label}: {value}")
+    found, _ = extract_fields(text)
+    closes = facts.get("EXT_END_DATE")
+    job = {"text": ("\n".join(lines) + "\n\n" + text).strip()[:listed_jobs.MAX_CHARS], "location": _place(facts.get("REGION")),
+           "department": facts.get("ENTREPRISE_NAME"), "salary_text": found.get("salary_text"),
+           "closing_date": _day(closes, day_first) or found.get("closing_date"), "closing_date_text": closes or found.get("closing_date_text")}
+    return job
+
+
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, delay=1.0, limit=None):
+    from ..run import RunResult      # imported here to avoid a circular import
+    kept = "Saved postings were kept unchanged."
+    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, 2.0, float(source.get("crawl_delay", 0))))
+    try:
+        got = get(source["url"], expect="html")
+        rows, whole = parse_list(got.body.decode("utf-8", errors="replace"), source["job_url"])
+    except (FetchError, ParseError) as e:
+        kind = "parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
+        return RunResult(kind, f"{e}. {kept}")
+    if not rows:
+        return RunResult("no_postings_found", f"The list shows no jobs. Not treating that as 'all closed'. {kept}")
+    return listed_jobs.save(source, out_root, rows, listing_sha=got.sha256, limit=limit, complete=whole, read=lambda r: parse_job(
+        get(r["url"], expect="html").body.decode("utf-8", errors="replace"), bool(source.get("day_first"))))

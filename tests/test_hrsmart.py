@@ -6,11 +6,12 @@ from types import SimpleNamespace
 from pipeline.sources import hrsmart
 
 HOME = "https://york.hua.hrsmart.com/hr/ats/JobSearch/viewAll"
-SOURCE = {"id": "x", "company": "X", "adapter": "hrsmart", "url": HOME, "default_location": "Newmarket, ON"}
+SOURCE = {"id": "x", "company": "X", "adapter": "hrsmart", "url": HOME, "default_location": "Newmarket, ON",
+          "title_prefix": r"ADMN O \d+R - "}
 
 
-def listing(numbers, total, first=1):
-    rows = "".join(f'<tr><td>{n}</td><td><a href="/hr/ats/Posting/view/{n}"><i class="fas"></i> <span>Technician {n}</span></a></td>'
+def listing(numbers, total, first=1, prefix=""):
+    rows = "".join(f'<tr><td>{n}</td><td><a href="/hr/ats/Posting/view/{n}"><i class="fas"></i> <span>{prefix}Technician {n}</span></a></td>'
                    '<td>Permanent Full-Time</td><td> 145 Harry Walker Parkway, Newmarket, ON, CA L3Y 7B3<br/></td><td>August 25, 2026</td>'
                    '<td>January 29, 2027</td></tr>' for n in numbers)
     return ('<table id="jobSearchResultsGrid_table"><tr><th>Req. #</th><th>Job Title</th><th>Status</th><th>Location</th><th>Date Opened</th>'
@@ -42,6 +43,8 @@ class HRSmart(unittest.TestCase):
         self.assertIsNone(hrsmart._day("Open"))
         self.assertEqual(hrsmart._place("17250 Yonge Street, - Newmarket, ON L3Y 6Z1 CA (Primary) Hybrid work may apply - CA"), "Newmarket, ON")
         self.assertIsNone(hrsmart._place("Various"))
+        self.assertEqual(hrsmart._place("Colwood, BC V9C 1R1 CA Multiple Locations, BC CA (Primary) Victoria, BC V9B 6X2 CA"), "Colwood, BC; Victoria, BC")
+        self.assertEqual(hrsmart._place("Multiple Locations, BC CA (Primary)"), "BC")
 
     def test_one_job(self):
         job = hrsmart.parse_job(JOB)
@@ -64,11 +67,12 @@ class HRSmart(unittest.TestCase):
 
         def fetch(url, **kw):
             asked.append(url)
-            html = JOB if "Posting" in url else listing(range(100, 200), 120) if url.endswith("page:1") else listing(range(200, 220), 120, 101)
+            html = JOB if "Posting" in url else listing(range(100, 200), 120, prefix="ADMN O 18R - ") if url.endswith("page:1") else listing(range(200, 220), 120, 101)
             return SimpleNamespace(body=html.encode(), sha256="s", final_url=url, fetched_at="2026-12-25T00:00:00+00:00")
         with tempfile.TemporaryDirectory() as tmp:
             r = hrsmart.fetch_source(SOURCE, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None, limit=3)
             self.assertEqual((r.status, len(r.postings)), ("ok", 3), r.message)
+            self.assertEqual(r.postings[0]["title"], "Technician 100")
             self.assertEqual(sum("JobSearch" in u for u in asked), 2)
             r = hrsmart.fetch_source(SOURCE, tmp, fetch_fn=fetch, robots_fn=lambda u: False, sleep=lambda s: None)
             self.assertEqual(r.status, "blocked_by_robots")

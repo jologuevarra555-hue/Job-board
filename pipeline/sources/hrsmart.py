@@ -1,11 +1,11 @@
 """Employers whose job site is HRSmart, now Deltek Talent Management (<employer>.hua.hrsmart.com, or ...mua.hrdepartment.com): York Region,
-Whitehorse, Royal Victoria Regional Health Centre (Barrie). Written from their real pages of 2026-12-25. The sites' robots.txt allows nobody, so
+Whitehorse, the BC Public Service, Royal Victoria Regional Health Centre (Barrie). Written from their real pages of 2026-12-25. The sites' robots.txt allows nobody, so
 only employers with "read_anyway" (the owner's yes, pipeline/anyway.py) can be read.
 
  * the list, /hr/ats/JobSearch/viewAll: a plain table, up to 100 jobs a page here. Its columns differ from one employer to the next and are
    found by their names; "1 - 25 of 37" says how many jobs there are;
  * one job, /hr/ats/Posting/view/<number>: pairs of a label and a value, one of them the description.
-sources.json gives "url" (the list). Nothing is signed in to. No HTTP happens in the parse functions."""
+sources.json gives "url" (the list) and, optional, "title_prefix": a pattern cut from the start of titles (BC: "ADMN O 18R - "). Nothing is signed in to. No HTTP happens in the parse functions."""
 import re
 import time
 from datetime import datetime
@@ -52,7 +52,9 @@ def _day(text: str):
 def _place(text: str):
     """"145 Harry Walker Parkway, - Newmarket, ON L3Y 7B3 CA (Primary) Hybrid" -> "Newmarket, ON"."""
     towns = re.findall(r"([^,\d()]+), ([A-Z]{2})\b(?=,? (?:CA\b|[A-Z]\d[A-Z]))", text or "")
-    return "; ".join(dict.fromkeys(f"{town.strip(' -')}, {province}" for town, province in towns)) or None
+    names = dict.fromkeys(f"{re.sub(r'^CA ', '', town.strip(' -'))}, {province}" for town, province in towns)
+    some = [n for n in names if not n.startswith("Multiple Locations")]                    # BC: "Multiple Locations, BC CA (Primary)"
+    return "; ".join(some or [n.rpartition(", ")[2] for n in names]) or None
 
 
 def parse_list(html: str, base: str) -> tuple:
@@ -130,7 +132,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             got = get(page_address(source["url"], page), expect="html")
             found, total = parse_list(got.body.decode("utf-8", errors="replace"), source["url"])
             sha, before = sha or got.sha256, len(rows)
-            rows.update({r["url"]: r for r in found})
+            rows.update({r["url"]: {**r, "title": re.sub(f"^(?:{source['title_prefix']})", "", r["title"]) if source.get("title_prefix") else r["title"]}
+                         for r in found})
             if len(rows) == before:
                 break
             page += 1

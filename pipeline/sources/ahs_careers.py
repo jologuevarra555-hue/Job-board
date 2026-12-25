@@ -23,7 +23,8 @@ from . import listed_jobs
 from .listed_jobs import ParseError
 
 HOST = "careers.albertahealthservices.ca"
-HOSTS = {HOST, "careers.covenanthealth.ca"}     # Covenant Health's careers site is the same platform (2026-12-21)
+# the same platform: Covenant Health (2026-12-21), Recovery Alberta and Primary Care Alberta (2026-12-25)
+HOSTS = {HOST, "careers.covenanthealth.ca", "careers.recoveryalberta.ca", "careers.primarycarealberta.ca"}
 JOB_PATH = re.compile(r"^/jobs/([a-z0-9-]+)-(\d{4,})/?$")
 MAX_LIST_PAGES = 250
 
