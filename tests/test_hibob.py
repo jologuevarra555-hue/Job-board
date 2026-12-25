@@ -2,10 +2,12 @@
 import json
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 from urllib.error import HTTPError
 
 from pipeline.fetch import Fetched, FetchError
+from pipeline.run import run_source
 from pipeline.sources import hibob
 
 SRC = {"id": "x", "company": "X", "adapter": "hibob", "url": "https://x.careers.hibob.com/jobs"}
@@ -25,7 +27,7 @@ def run(body):
         return Fetched(url, url, 200, "application/json", body, "sha", "2026-12-25T00:00:00Z")
 
     with tempfile.TemporaryDirectory() as out:
-        r = hibob.fetch_source(SRC, out, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+        r = hibob.fetch_source(SRC, out, ads_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
         file = Path(out) / "raw" / "x" / "postings.json"
         return r, json.loads(file.read_text(encoding="utf-8"))["postings"] if file.exists() else [], asked
 
@@ -56,6 +58,15 @@ class HiBob(unittest.TestCase):
             hibob.download("https://xanadu.careers.hibob.com/api/job-ad", opener=opener, sleep=lambda s: None)
         self.assertEqual(e.exception.status, 401)
         self.assertEqual([h["companyidentifier"] for h in seen], ["xanadu"])          # a refusal is not asked again
+
+    def test_a_run_uses_that_download_and_not_the_plain_one(self):
+        def plain(url, **kw):
+            raise AssertionError("the plain download cannot name the company")
+
+        with tempfile.TemporaryDirectory() as out, unittest.mock.patch.dict(hibob.fetch_source.__kwdefaults__, ads_fn=lambda url, **kw: Fetched(
+                url, url, 200, "application/json", json.dumps({"jobAdDetails": [ad(1, "Toronto", "Canada")]}).encode(), "sha", "2026-12-25T00:00:00Z")):
+            r = run_source(dict(SRC, id="x"), out, fetch_fn=plain, robots_fn=lambda u: True, sleep=lambda s: None)
+        self.assertEqual(r.status, "ok", r.message)
 
     def test_an_empty_or_changed_answer_closes_nothing(self):
         self.assertEqual(run(b"<html>One moment</html>")[0].status, "parse_failed")
