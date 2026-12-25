@@ -42105,6 +42105,60 @@
       "refresh_hours": 168
     },
     {
+      "id": "treceducation",
+      "company": "Relay Education (TREC)",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/relayeducation",
+      "job_path": "^/jobs/relayeducation/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "treceducation.ca's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "treceducation.ca",
+      "found_on": "https://relayeducation.com/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "home": "ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nextcanada",
+      "company": "NEXT Canada",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/nextcanada",
+      "job_path": "^/jobs/nextcanada/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "nextcanada.com's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "nextcanada.com",
+      "found_on": "https://www.nextcanada.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "home": "ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "vanierinstitute",
+      "company": "The Vanier Institute of the Family",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/vanierinstitute",
+      "job_path": "^/jobs/vanierinstitute/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "vanierinstitute.ca's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "vanierinstitute.ca",
+      "found_on": "https://vanierinstitute.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "home": "ON",
+      "refresh_hours": 168
+    },
+    {
       "id": "forestcliff",
       "company": "Forest Cliff Camps",
       "adapter": "schema_jobs",
@@ -42366,6 +42420,40 @@
       ],
       "also_official_note": "youthlink.ca's careers page links to employmenthero.com (Employment Hero), its own hiring site, checked 2026-12-25.",
       "default_location": "Toronto, ON"
+    },
+    {
+      "id": "paarc",
+      "company": "Peel Addiction Assessment and Referral Centre",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/paarc-employment/jobs",
+      "official_domain": "paarc.com",
+      "found_on": "https://paarc.com/jobs-2/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "paarc.com's careers page leads to ats.rippling.com/paarc-employment, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "default_location": "Mississauga, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "visionsofscience",
+      "company": "Visions of Science",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/visions-of-science/jobs",
+      "official_domain": "visionsofscience.ca",
+      "found_on": "https://visionsofscience.ca/about-us/join-team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "visionsofscience.ca's careers page leads to ats.rippling.com/visions-of-science, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168
     },
     {
       "id": "mwikwedong",
