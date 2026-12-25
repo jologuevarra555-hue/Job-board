@@ -54145,6 +54145,21 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "canadalands",
+      "company": "Canada Lands Company",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8d16626f-48ae-43f6-b57e-79339726ccf4&ccId=165238626_2&lang=en_CA",
+      "cid": "8d16626f-48ae-43f6-b57e-79339726ccf4",
+      "ccId": "165238626_2",
+      "official_domain": "clc-sic.ca",
+      "found_on": "https://www.clc-sic.ca/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -57517,13 +57532,12 @@
       "url": "https://yukongovernment.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
       "official_domain": "yukon.ca",
       "found_on": "https://yukon.ca/en/view-all-current-job-postings",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Whitehorse, YT",
       "home": "YT",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "also_official": [
         "yukongovernment.hua.hrsmart.com"
       ],
@@ -57536,13 +57550,12 @@
       "url": "https://emplois.santesaglac.gouv.qc.ca/fr_CA/annonces",
       "official_domain": "santesaglac.gouv.qc.ca",
       "found_on": "https://santesaglac.gouv.qc.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saguenay, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "sitemap_url": "https://emplois.santesaglac.gouv.qc.ca/sitemap.xml",
       "job_path": "/fr_CA/annonce/",
       "max_jobs": 600,
@@ -57555,18 +57568,18 @@
       "adapter": "taleo_business",
       "url": "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=SEPAQ&cws=37",
       "official_domain": "sepaq.com",
-      "found_on": "https://www.sepaq.com/emplois/",
-      "enabled": false,
+      "found_on": "https://www.sepaq.com/fr/emplois",
+      "enabled": true,
       "default_location": "Québec, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "org": "SEPAQ",
       "cws": "37",
       "lane": "taleo_business",
-      "max_pages_per_run": 150
+      "max_pages_per_run": 150,
+      "skip_talent_pools": true
     },
     {
       "id": "horizonhealth",
@@ -57722,7 +57735,8 @@
       "enabled": false,
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "off_note": "Prepared on 2026-12-25, off until its trial.",
+      "list": "sitemap"
     },
     {
       "id": "revenuquebec",
