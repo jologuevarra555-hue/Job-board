@@ -128,6 +128,9 @@ class PdfPostings(unittest.TestCase):
         rows = one_page.parse_page(page, HOME, source)
         self.assertEqual([(r["title"], r["url"]) for r in rows],
                          [("Crossing Guard", HOME + "#crossing-guard"), ("Labourer", HOME + "#labourer")])
+        source = {"heading_selector": "h4", "title_suffix": r"\s*·.*"}
+        page = f"<main><h4>Registered Nurse · $41.42/hour based on experience</h4><p>{text}</p><h4>Cook</h4><p>{text}</p></main>"
+        self.assertEqual([r["title"] for r in one_page.parse_page(page, HOME, source)], ["Registered Nurse", "Cook"])
 
     def test_postings_for_the_towns_own_staff_only(self):
         """Frontenac writes "Internal Competition: <number>" in every posting: only the ones that never speak of outside applicants go."""

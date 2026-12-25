@@ -137,8 +137,8 @@ class FindSites(unittest.TestCase):
         self.assertEqual(fs.shows_who("<h1>Hospice Exemple</h1><p>in St. Catharines</p>", who), "name")      # two words are too common
         self.assertEqual(fs.shows_who("<h1>Hospice Exemple Niagara</h1>", who), "name")
         self.assertEqual(fs.shows_who('<meta name="description" content="Hospice Exemple Niagara, St. Catharines">', who), "town")
-        self.assertEqual(fs.shows_who("<p>L2N 1L5</p><script>'Hospice Exemple'</script>", who), "")
-        self.assertEqual(fs.shows_who("<title>hospiceexemple.ca is for sale</title>L2N 1L5", who), "")
+        self.assertEqual(fs.shows_who("<p>L2N 1L5</p><script>'Hospice Exemple'</script>", who), "address")   # not enough either
+        self.assertEqual(fs.shows_who("<title>hospiceexemple.ca is for sale</title>L2N 1L6", who), "")
         self.assertEqual(fs.plain_words("L'Atelier La Flèche & Fils"), "l atelier la fleche and fils")
 
     def test_a_website_found_by_name_needs_proof(self):
@@ -168,7 +168,7 @@ class FindSites(unittest.TestCase):
         self.assertEqual((got["domain"], got["proof"], got["careers_url"]),
                          ("hospice-exemple.org", "postal", "https://www.hospice-exemple.org/careers"))
         self.assertIn('"proof": "postal"', log.getvalue())
-        self.assertIn('NOSITE "Hospice Exemple"', log.getvalue())
+        self.assertIn('NOSITE "Hospice Exemple" ["parked.ca (name): Hospice Exemple"]', log.getvalue())      # for a person to look at
 
     def test_dump_follows_only_matching_links_on_the_same_site(self):
         html = ('<a href="/view?rid=1&amp;x=2">A</a><a href="/about">B</a><a href="https://other.example/view?rid=9">C</a>'
