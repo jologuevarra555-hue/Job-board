@@ -5,6 +5,8 @@ script, but the plugin also gives it as a feed, on every such site at the same a
 
  * "feed_url": the feed's address, when the site is not at the top of its domain ("https://example.org/en/?feed=job_feed").
  * "text_selector", "skip_titles", "skip_talent_pools": as in schema_jobs.py and listed_jobs.py.
+The feed comes 100 jobs at a time ("&paged=2"), until a page has fewer. Quebec's public health network ("Santé Québec") uses
+this plugin for all its hospitals and regions, each on its own address (chum.carrieresante.gouv.qc.ca), checked 2026-12-25.
 The feed names each job, its page, town and hours; the page's own JobPosting data gives the text and dates (schema_jobs.py).
 Some associations use the same plugin as a job board for their members (Children's Mental Health Ontario). A feed that names more
 than one employer is refused: we only collect from an employer's own site.
@@ -22,6 +24,7 @@ from . import listed_jobs, schema_jobs
 from .listed_jobs import ParseError
 
 AT_ONCE = 100               # the feed gives 10 jobs unless it is asked for more
+MOST_PAGES = 15             # of 100 jobs; Quebec's health regions have a few hundred each
 
 
 def _words(text) -> "str | None":
@@ -73,6 +76,16 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     try:
         got = get(feed_url(source))
         rows = parse_feed(got.body, source)
+        complete, seen = len(rows) < AT_ONCE, {r["url"] for r in rows}
+        for page in range(2, MOST_PAGES + 1):
+            if complete:
+                break
+            more = parse_feed(get(f"{feed_url(source)}&paged={page}").body, source)
+            new = [r for r in more if r["url"] not in seen]
+            if more and not new:                    # this site gives the same jobs again: the rest of the list stays unread
+                break
+            rows, complete = rows + new, len(more) < AT_ONCE
+            seen.update(r["url"] for r in new)
     except (FetchError, ParseError) as e:
         kind = "parse_failed" if isinstance(e, ParseError) else "blocked_by_robots" if "robots.txt" in str(e) else "fetch_failed"
         return RunResult(kind, f"{e}. Saved postings were kept unchanged.")
@@ -85,5 +98,5 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         job = schema_jobs.parse_job_page(page, source.get("text_selector"), "always" if source.get("deadline_unreliable") else None)
         return {**job, "title": row["title"], "application_url": None}
 
-    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=len(rows) < AT_ONCE, limit=limit,
+    return listed_jobs.save(source, out_root, rows, read=read, listing_sha=got.sha256, complete=complete, limit=limit,
                             parse_errors=(schema_jobs.ParseError,))
