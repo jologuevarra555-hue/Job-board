@@ -49819,7 +49819,7 @@
       "category": "public",
       "refresh_hours": 168,
       "text_selector": ".two-thirds .body",
-      "place_pattern": "(?<=based out of )(?:Mayo|Faro|Dawson City|Whitehorse)(?=\\W)"
+      "place_pattern": "(?<=based out of )(?:Mayo|Faro|Dawson City|Whitehorse)(?:, (?:Yukon|YT))?(?=\\W)"
     },
     {
       "id": "thunderbaypolice",
@@ -49888,7 +49888,8 @@
       "default_location": "Burlington, ON",
       "home": "Burlington ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "no_form_links": true
     },
     {
       "id": "exhibitionplace",

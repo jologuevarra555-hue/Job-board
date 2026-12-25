@@ -33,7 +33,6 @@ from bs4 import BeautifulSoup, Tag
 from ..extract import extract_fields, find_date
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
-from ..trust import host_of, trusted_host
 from ..urls import same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
@@ -137,9 +136,9 @@ def parse_page(html: str, url: str, source) -> list:
         named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
         rows.append({
             "url": f"{url}#{key}", "posting_url": url, "job_id": found.get("source_job_id") or key, "title": title, "text": text,
-            # A form on another company's site (Conservation Halton: Cognito Forms) is not offered: the job opens on the employer's page.
+            # "no_form_links": the form is on another company's site (Conservation Halton), so the job opens on the employer's own page.
             "application_url": next((u for u, words in links if u.startswith("https://") and APPLY.search(words)
-                                     and trusted_host(host_of(u), source)), None),
+                                     and not source.get("no_form_links")), None),
             "location": _place(text, named[0].strip() if named else None) or _place("", re.split(r" [-–—] ", title)[-1]), "department": _said(text, "Department"),
             "employment_status": found.get("employment_status") or _said(text, "Type", "Job Type", "Employment Type", "Position Type"),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
