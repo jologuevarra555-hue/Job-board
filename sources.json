@@ -39499,6 +39499,123 @@
       "refresh_hours": 168
     },
     {
+      "id": "makola",
+      "company": "M'akola Housing Society",
+      "adapter": "bamboohr",
+      "url": "https://makola.bamboohr.com/careers",
+      "official_domain": "makola.bc.ca",
+      "found_on": "https://makola.bc.ca/about/employment/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "acehsociety",
+      "company": "Aboriginal Coalition to End Homelessness",
+      "adapter": "easyapply",
+      "url": "https://aboriginalcoalitiontoendhomeles.easyapply.co/",
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "acehsociety.com's careers page links to easyapply.co (EasyApply), its own hiring site, checked 2026-12-24.",
+      "official_domain": "acehsociety.com",
+      "found_on": "https://acehsociety.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "phoenixctr",
+      "company": "The Phoenix Centre for Children and Families",
+      "adapter": "own_pages",
+      "url": "https://secure.collage.co/jobs/phoenixcentre",
+      "job_path": "^/jobs/phoenixcentre/\\d+/?$",
+      "also_official": [
+        "collage.co"
+      ],
+      "also_official_note": "phoenixctr.com's careers page links to collage.co (Collage), its own hiring site, checked 2026-12-24.",
+      "text_selector": ".ATS-position-header, .ATS-position-description",
+      "official_domain": "phoenixctr.com",
+      "found_on": "https://phoenixctr.com/about/join-us/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Pembroke, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "makonsag",
+      "company": "Makonsag Aboriginal Head Start",
+      "adapter": "bamboohr",
+      "url": "https://makonsag.bamboohr.com/careers",
+      "official_domain": "makonsag.ca",
+      "found_on": "https://www.makonsag.ca/team/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Ottawa, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "humanappeal",
+      "company": "Human Appeal Canada",
+      "adapter": "bamboohr",
+      "url": "https://humanappeal.bamboohr.com/careers",
+      "official_domain": "humanappeal.ca",
+      "found_on": "https://humanappeal.ca/work-with-us/vacancies",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Mississauga, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "teamrubicon",
+      "company": "Team Rubicon Canada",
+      "adapter": "job_board_api",
+      "platform": "greenhouse",
+      "board": "trcanada",
+      "url": "https://boards.greenhouse.io/trcanada",
+      "official_domain": "team-rubicon.ca",
+      "found_on": "https://team-rubicon.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Mississauga, ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "digitalmoment",
+      "company": "Digital Moment",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://digitalmoment.applytojob.com/apply",
+      "also_official": [
+        "digitalmoment.applytojob.com"
+      ],
+      "also_official_note": "digitalmoment.org's careers page shows the JazzHR job list \"digitalmoment\" (digitalmoment.applytojob.com), checked 2026-12-25.",
+      "official_domain": "digitalmoment.org",
+      "found_on": "https://www.digitalmoment.org/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Montreal, QC",
+      "refresh_hours": 168
+    },
+    {
+      "id": "jodin",
+      "company": "Les Résidences Jodin",
+      "adapter": "schema_jobs",
+      "url": "https://lesresidencesjodininc.recruitee.com/",
+      "job_path": "/o/",
+      "also_official": [
+        "lesresidencesjodininc.recruitee.com"
+      ],
+      "also_official_note": "jodin.ca links to lesresidencesjodininc.recruitee.com, its own hiring site, checked 2026-12-25.",
+      "official_domain": "jodin.ca",
+      "found_on": "https://jodin.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Edmundston, NB",
+      "refresh_hours": 168
+    },
+    {
       "id": "talmudtorah",
       "company": "Vancouver Talmud Torah",
       "adapter": "bamboohr",
