@@ -23,6 +23,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
  * "job_query": a pattern for the part after "?" of a job's address, for a site whose job pages all have the same path
    (St. Andrew's College: "/page/careers-detail?pk=1646016"). Without it an address with a "?" is not a job.
+ * "job_host": the address that keeps the postings, when it is another official one of the same employer than the list's own
+   (Newfoundland and Labrador Hydro: the list on nlhydro.com, the postings on www.nlh.nl.ca).
  * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
@@ -179,6 +181,15 @@ def _pdf_titles(rows, headings) -> list:
     return [{k: v for k, v in r.items() if k != "said"} for r in kept]
 
 
+def _cut(title: str, source) -> str:
+    """The title without what "title_prefix" and "title_suffix" name."""
+    if source.get("title_prefix"):
+        title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    if source.get("title_suffix"):
+        title = re.sub(rf"(?:{source['title_suffix']})$", "", title).strip(" -–—,") or title
+    return title
+
+
 def parse_listing(html: str, base_url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     path, skip = re.compile(source["job_path"]), re.compile(source.get("skip_titles") or r"(?!)", re.I)
@@ -193,7 +204,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         if url.startswith("http://") and base_url.startswith("https://") and same_site(url, base_url):
             url = "https" + url[4:]                                  # its own old-style links (Johnston Group)
         where = urlsplit(url)
-        if not url.startswith("https://") or not same_site(url, base_url):
+        if not url.startswith("https://") or not (where.hostname == source["job_host"] if source.get("job_host") else same_site(url, base_url)):
             continue
         if where.query and not (source.get("job_query") and re.search(source["job_query"], where.query)):
             continue
@@ -217,7 +228,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         raise ParseError(f'the careers page has no text ({says(soup)}): a robot check, or the site changed')
     for r in rows.values():                      # a link that says only "Learn more": the address names the job
         if r["url"] not in headings:
-            r["title"] = r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize()
+            r["title"] = _cut(r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize(), source)
     pages = [r for r in rows.values() if r["url"] not in headings]
     return [r for r in pages + _pdf_titles([r for r in rows.values() if r["url"] in headings], headings) if not skip.search(r["title"])]
 
@@ -242,10 +253,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
         re.split(rf" [|–] | - (?={re.escape(source.get('company') or '?')}$)", _text(soup.title))[0]
     shown = soup.select_one(source["location_selector"]) if source.get("location_selector") else None
     place = (shown.get(source["location_attribute"]) or "").strip() if shown and source.get("location_attribute") else _text(shown)
-    if source.get("title_prefix"):
-        title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
-    if source.get("title_suffix"):
-        title = re.sub(rf"(?:{source['title_suffix']})$", "", title).strip(" -–—,") or title
+    title = _cut(title, source)
     title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)
     if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
         place = next((_text(x) for x in soup.select(".ATS-commitment-and-location span") if any(resolve("", _text(x), "")[0].values())), None)

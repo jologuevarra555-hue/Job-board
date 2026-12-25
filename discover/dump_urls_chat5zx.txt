@@ -1,0 +1,13 @@
+# Chat 5, 2026-12-25: Northern Health's list, STM's and STO's job pages, Manitoba Liquor & Lotteries, TVO, IMCO
+https://jobs.northernhealth.ca/JobSearch/s-/0-0-0-0-0-false-0-0
+https://jobs.northernhealth.ca/JobSearch/s-/0-0-0-0-0-false-0-0 => (?i)jobdetail|/job/|/jobs?/|JobSearch/.*[?&]page
+https://www.stm.info/carrieres/domaines-emplois
+https://www.stm.info/fr/carrieres/domaines-emplois/exploitation-reseau
+https://www.stm.info/fr/carrieres/domaines-emplois/administration-corporatifs
+https://www.sto.ca/en/careers/job-offers/
+BROWSER https://gjobs.neogov.ca/careers/mbll
+ANSWERS https://gjobs.neogov.ca/careers/mbll => careers/home
+BROWSER https://www.tvo.org/careers
+BROWSER https://www.imcoinvest.com/careers
+https://careers.recoveryalberta.ca/jobs/search/
+https://ciusss.avature.net/fr_CA/careers/JobDetail/Technicien-ne-en-g-nie-biom-dical/8464
