@@ -7,7 +7,9 @@
 EPCOR also hires in the United States, and this board is for Canada: a job whose list place names a US state is left
 out without opening its page; a job with several places ("2 Locations") is opened first and kept only when one of its
 places is in Canada. A closing date is read from the posting text when the employer writes one. sources.json "url" is
-the job list; "list_path": "/search" for a board whose list stands there, in the newer layout (LASIK MD). robots.txt is honoured. No HTTP happens in the parse functions."""
+the job list; "list_path": "/search" for a board whose list stands there, in the newer layout (LASIK MD).
+"page_query": what to add to a job's address to read it, for an employer that shows this list inside its own website: without
+"?nl=1&fr=false" Jobvite sends every visitor there (The Royal). robots.txt is honoured. No HTTP happens in the parse functions."""
 import json
 import re
 import time
@@ -140,7 +142,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if len(rows) > MAX_JOBS:
         return RunResult("parse_failed", f"{len(rows)} jobs listed, more than the safety limit of {MAX_JOBS}. "
                                          "Saved postings were kept unchanged.")
-    opened, kept, abroad, complete = {}, [], 0, True
+    opened, kept, abroad, complete, query = {}, [], 0, True, source.get("page_query", "")
     for r in rows:
         w = where(r["location"] or "")
         if w == "abroad":
@@ -148,7 +150,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             continue
         if w is None:                          # several places: the job page says where
             try:
-                opened[r["url"]] = job = parse_job(get(r["url"], expect="html").body.decode("utf-8", errors="replace"))
+                opened[r["url"]] = job = parse_job(get(r["url"] + query, expect="html").body.decode("utf-8", errors="replace"))
             except (FetchError, ParseError):
                 complete = False               # cannot tell: keep nothing closed because of it
                 continue
@@ -159,7 +161,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         kept.append(r)
 
     def read(row):
-        job = opened.pop(row["url"], None) or parse_job(get(row["url"], expect="html").body.decode("utf-8",
+        job = opened.pop(row["url"], None) or parse_job(get(row["url"] + query, expect="html").body.decode("utf-8",
                                                                                                     errors="replace"))
         job.pop("in_canada", None)
         return job

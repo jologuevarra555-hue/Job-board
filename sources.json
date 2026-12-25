@@ -45367,6 +45367,78 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "lakeridgehealth",
+      "company": "Lakeridge Health",
+      "adapter": "erecruit",
+      "url": "https://careers.lakeridgehealth.on.ca/erecruit/",
+      "towns": {
+        "Oshawa": "Oshawa, ON",
+        "Ajax": "Ajax, ON",
+        "Whitby": "Whitby, ON",
+        "Bowmanville": "Bowmanville, ON",
+        "Port Perry": "Port Perry, ON",
+        "Coughlan": "Pickering, ON"
+      },
+      "max_pages_per_run": 150,
+      "official_domain": "lakeridgehealth.on.ca",
+      "found_on": "https://www.lh.ca/careers-volunteering/careers/",
+      "enabled": false,
+      "default_location": "Oshawa, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "tbrhsc",
+      "company": "Thunder Bay Regional Health Sciences Centre",
+      "adapter": "erecruit",
+      "url": "https://jobs.tbrhsc.net/",
+      "official_domain": "tbrhsc.net",
+      "found_on": "https://tbrhsc.net/join-our-team/careers/",
+      "enabled": false,
+      "default_location": "Thunder Bay, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "niagarahealth",
+      "company": "Niagara Health",
+      "adapter": "erecruit",
+      "url": "https://careers.niagarahealth.on.ca/eRecruit/",
+      "towns": {
+        "Catharines|Marotta": "St. Catharines, ON",
+        "Welland": "Welland, ON",
+        "Fort Erie": "Fort Erie, ON",
+        "Niagara Falls": "Niagara Falls, ON",
+        "Port Colborne": "Port Colborne, ON",
+        "Niagara-on-the-Lake": "Niagara-on-the-Lake, ON"
+      },
+      "official_domain": "niagarahealth.on.ca",
+      "found_on": "https://www.niagarahealth.on.ca/",
+      "enabled": false,
+      "default_location": "St. Catharines, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "sqgaspesie",
+      "company": "Santé Québec Gaspésie (CISSS)",
+      "adapter": "own_pages",
+      "url": "https://cisss-gaspesie.gouv.qc.ca/emplois/",
+      "job_path": "^/recrutement/[a-z0-9-]+/?$",
+      "text_selector": ".elementor-widget-theme-post-content",
+      "more_pages": "https://cisss-gaspesie.gouv.qc.ca/emplois/?jsf=epro-posts:generaux&pagenum={page}",
+      "home": "QC",
+      "official_domain": "cisss-gaspesie.gouv.qc.ca",
+      "found_on": "https://cisss-gaspesie.gouv.qc.ca/ma-carriere/",
+      "enabled": false,
+      "default_location": "QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "title_suffix": "\\s+[-–] Santé Québec Gaspésie",
+      "row_selector": "article.type-recrutement",
+      "row_location": ".elementor-widget-heading h3"
+    },
+    {
       "id": "chum",
       "company": "CHUM (Centre hospitalier de l'Université de Montréal)",
       "adapter": "wp_job_feed",
@@ -45378,10 +45450,12 @@
       "also_official_note": "chumontreal.qc.ca's careers page links to chum.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "chumontreal.qc.ca",
       "found_on": "https://www.chumontreal.qc.ca/le-chum-votre-hopital/carrieres-stages",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Montréal QC",
+      "skip_talent_pools": true
     },
     {
       "id": "crchum",
@@ -45395,10 +45469,12 @@
       "also_official_note": "chumontreal.qc.ca's careers page links to crchum.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "chumontreal.qc.ca",
       "found_on": "https://www.chumontreal.qc.ca/le-chum-votre-hopital/carrieres-stages",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Montréal QC",
+      "skip_talent_pools": true
     },
     {
       "id": "chudequebec",
@@ -45412,10 +45488,18 @@
       "also_official_note": "chudequebec.ca's careers page links to chudequebec.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "chudequebec.ca",
       "found_on": "https://www.chudequebec.ca/emplois.aspx",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Québec, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Québec QC",
+      "places": {
+        "Hôpital de Baie-St-Paul": "Baie-Saint-Paul, QC",
+        "Hôpital de La Malbaie": "La Malbaie, QC",
+        "Hôpital de Sainte-Anne-de-Beaupré": "Sainte-Anne-de-Beaupré, QC",
+        "Hôpital de l.Archipel": "Les Îles-de-la-Madeleine, QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqouestmtl",
@@ -45429,10 +45513,18 @@
       "also_official_note": "ciusss-ouestmtl.gouv.qc.ca's careers page links to santequebec-ouestmtl.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "ciusss-ouestmtl.gouv.qc.ca",
       "found_on": "https://www.ciusss-ouestmtl.gouv.qc.ca/carrieres",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "place_wording": {
+        "^Pierrefonds/Pointe Claire/Kirkland/Beaconsfield$": "Montréal, QC; Pointe-Claire, QC; Kirkland, QC; Beaconsfield, QC",
+        "^Dorval/Lachine/LaSalle$": "Dorval, QC; Montréal, QC",
+        "(?i)^(?:Verdun|Lasalle|Lachine|Pierrefonds-Roxborr?o|Côte-des-Neiges.*|L.[IÎ]le.Bizard.*)$": "Montréal, QC",
+        "^Ste-Anne-de-Bellevue$": "Sainte-Anne-de-Bellevue, QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqlaval",
@@ -45446,10 +45538,12 @@
       "also_official_note": "lavalensante.com's careers page links to cissslaval.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "lavalensante.com",
       "found_on": "https://www.lavalensante.com/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Laval, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "skip_talent_pools": true
     },
     {
       "id": "sqlaurentides",
@@ -45463,10 +45557,22 @@
       "also_official_note": "santelaurentides.gouv.qc.ca's careers page links to laurentides.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "santelaurentides.gouv.qc.ca",
       "found_on": "https://www.santelaurentides.gouv.qc.ca/carriere/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Saint-Jérôme, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "place_wording": {
+        "^St-Jér[oô]me / Prévost ?/ ?Ste-Sophie$": "Saint-Jérôme, QC; Prévost, QC; Sainte-Sophie, QC",
+        "^Ste-Agathe-des-Monts$": "Sainte-Agathe-des-Monts, QC",
+        "^St-Eustache / Mirabel.*$": "Saint-Eustache, QC; Mirabel, QC",
+        "^Tremblant / Labelle$": "Mont-Tremblant, QC; Labelle, QC",
+        "^Ste-Thérèse / Blainville / Rosemère / Ste-Anne-des-Plaines$": "Sainte-Thérèse, QC; Blainville, QC; Rosemère, QC; Sainte-Anne-des-Plaines, QC",
+        "^Lachute / Argenteuil$": "Lachute, QC",
+        "^Ste-Adèle / Piedmont$": "Sainte-Adèle, QC; Piedmont, QC",
+        "^(?:Ensemble du territoire|MRC d'Antoine-Labelle)$": "QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqlanaudiere",
@@ -45480,10 +45586,15 @@
       "also_official_note": "cisss-lanaudiere.gouv.qc.ca's careers page links to lanaudiere.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "cisss-lanaudiere.gouv.qc.ca",
       "found_on": "https://www.cisss-lanaudiere.gouv.qc.ca/carrieres/ta-carriere-dans-lanaudiere/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Joliette, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "place_wording": {
+        "^(?:Nord|Sud) de Lanaudière.*$|^MRC de Matawinie$|^Région de Lanaudière.*$": "QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqchaudiere",
@@ -45497,10 +45608,17 @@
       "also_official_note": "cisssca.com's careers page links to cisssca.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "cisssca.com",
       "found_on": "https://www.cisssca.com/mon-emploi-en-sante/accueil-emploi/nos-emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Lévis, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "place_wording": {
+        "^Thetford$": "Thetford Mines, QC",
+        "^Lévis \\(.*\\)$": "Lévis, QC",
+        "^(?:À déterminer|Beauce|Les Etchemins|Bellechasse|Lotbinière|La Nouvelle-Beauce|L'Islet)$": "QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqcapitale",
@@ -45514,10 +45632,17 @@
       "also_official_note": "ciusss-capitalenationale.gouv.qc.ca's careers page links to cn.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "ciusss-capitalenationale.gouv.qc.ca",
       "found_on": "https://www.ciusss-capitalenationale.gouv.qc.ca/emploisstages/offres-emploi",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Québec, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "place_wording": {
+        "^Québec-Métro$": "Québec, QC",
+        "^Beaupré - Ile d'Orléans$": "Beaupré, QC",
+        "^(?:Charlevoix|Portneuf|Ile d'Orléans)$": "QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqcentresud",
@@ -45531,10 +45656,15 @@
       "also_official_note": "ciusss-centresudmtl.gouv.qc.ca's careers page links to carriere.plusfortavecvous.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "ciusss-centresudmtl.gouv.qc.ca",
       "found_on": "https://ciusss-centresudmtl.gouv.qc.ca/emplois-et-stages",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Montréal QC",
+      "place_wording": {
+        "^.*$": "Montréal, QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "sqnordmtl",
@@ -45544,10 +45674,15 @@
       "max_pages_per_run": 200,
       "official_domain": "ciusssnordmtl.ca",
       "found_on": "https://www.ciusssnordmtl.ca/carriere",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Montréal QC",
+      "place_wording": {
+        "^.*$": "Montréal, QC"
+      },
+      "skip_talent_pools": true
     },
     {
       "id": "cusm",
@@ -45557,10 +45692,12 @@
       "max_pages_per_run": 200,
       "official_domain": "cusm.ca",
       "found_on": "https://cusm.ca/carrieres",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "QC",
+      "skip_talent_pools": true
     },
     {
       "id": "chusj",
@@ -45574,10 +45711,12 @@
       "also_official_note": "chusj.org's careers page links to chusj.carrieresante.gouv.qc.ca, the careers system of Quebec's public health network (checked 2026-12-25).",
       "official_domain": "chusj.org",
       "found_on": "https://www.chusj.org/Emplois-et-benevolat/Emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Montréal QC",
+      "skip_talent_pools": true
     },
     {
       "id": "renfrewhospital",
@@ -45590,7 +45729,7 @@
       "title_selector": "#Content_ctl01_pnlView h2:not(:-soup-contains(\"Back to\"))",
       "official_domain": "renfrewhosp.com",
       "found_on": "https://www.renfrewhosp.com/jobpostings",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Renfrew, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45604,7 +45743,7 @@
       "text_selector": "#main",
       "official_domain": "sah.on.ca",
       "found_on": "https://sah.on.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sault Ste. Marie, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -45613,19 +45752,17 @@
     {
       "id": "brightshores",
       "company": "Brightshores Health System",
-      "adapter": "own_pages",
+      "adapter": "schema_jobs",
       "url": "https://www.brightshores.ca/careers/",
-      "job_path": "^/job-openings/[a-z0-9-]+/?$",
-      "text_selector": ".awsm-job-content, .awsm-job-entry-content",
-      "more_urls": [
-        "https://www.brightshores.ca/job-openings/"
-      ],
+      "job_path": "/job-openings/",
+      "text_selector": ".awsm-job-content",
       "official_domain": "brightshores.ca",
       "found_on": "https://www.brightshores.ca/careers/",
       "enabled": false,
       "default_location": "Owen Sound, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "sitemap_url": "https://www.brightshores.ca/awsm_job_openings-sitemap.xml"
     },
     {
       "id": "tadh",
@@ -45639,7 +45776,8 @@
       "default_location": "Timmins, ON",
       "category": "public",
       "refresh_hours": 168,
-      "pdf_on_page": "/uploads/20\\d\\d/\\d\\d/(?!.*application)[^/]+\\.pdf$"
+      "pdf_on_page": "/uploads/20\\d\\d/\\d\\d/(?!.*application)[^/]+\\.pdf$",
+      "text_selector": ".elementor-location-single"
     },
     {
       "id": "tbdhu",
@@ -45649,7 +45787,7 @@
       "job_path": "^/careers/[a-z0-9-]+/?$",
       "official_domain": "tbdhu.com",
       "found_on": "https://www.tbdhu.com/about-us/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thunder Bay, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45662,7 +45800,7 @@
       "doc_path": "/hu-job-posting/",
       "official_domain": "simcoemuskokahealth.org",
       "found_on": "https://www.simcoemuskokahealth.org/HealthUnit/About/Employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Barrie, ON",
       "category": "public",
       "refresh_hours": 168
@@ -46121,7 +46259,7 @@
       ],
       "official_domain": "hhhs.ca",
       "found_on": "https://hhhs.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Haliburton, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -46165,7 +46303,9 @@
       "enabled": false,
       "default_location": "Ottawa, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "list_path": "/jobs?nl=1&fr=false",
+      "page_query": "?nl=1&fr=false"
     },
     {
       "id": "idrc",
@@ -46240,7 +46380,7 @@
       "skip_titles": "banque de candidatures",
       "official_domain": "csno.ab.ca",
       "found_on": "https://csno.ab.ca/emploi-au-csno/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. Isidore, AB",
       "category": "public",
       "refresh_hours": 168,
@@ -46255,7 +46395,7 @@
       "skip_titles": "volunteer",
       "official_domain": "mhalliance.on.ca",
       "found_on": "https://mhalliance.on.ca/opportunity/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Strathroy, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -46301,7 +46441,7 @@
       "job_path": "^/job/[a-z0-9-]+/?$",
       "official_domain": "nwhu.on.ca",
       "found_on": "https://www.nwhu.on.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kenora, ON",
       "category": "public",
       "refresh_hours": 168,
