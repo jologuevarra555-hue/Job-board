@@ -62,7 +62,7 @@ def unpacked(body: bytes, encoding, max_bytes: int, url: str) -> bytes:
     """The answer as text or a file. We never ask for compressed answers, but some servers (Rise People, 2026-12-22) send
     them anyway; read as they are, their robots.txt looked like a file without rules."""
     encoding = (encoding or "").strip().lower()
-    if encoding in ("", "identity"):
+    if encoding in ("", "identity", "none"):           # "none" is not a real name, but Grand Théâtre de Québec's server says it
         return body
     if encoding not in ("gzip", "x-gzip", "deflate"):
         raise FetchError(f"{url}: the site sent compressed content ({encoding}) that cannot be read")
