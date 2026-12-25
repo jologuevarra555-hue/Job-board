@@ -48039,6 +48039,60 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "stm",
+      "company": "Société de transport de Montréal",
+      "adapter": "own_pages",
+      "url": "https://www.stm.info/carrieres/domaines-emplois/exploitation-reseau",
+      "more_urls": [
+        "https://www.stm.info/carrieres/domaines-emplois/exploitation-reseau/chauffeurs",
+        "https://www.stm.info/carrieres/domaines-emplois/exploitation-reseau/entretien-metiers-specialises",
+        "https://www.stm.info/carrieres/domaines-emplois/exploitation-reseau/gestionnaires-operationnels",
+        "https://www.stm.info/carrieres/domaines-emplois/exploitation-reseau/surete-securite-incendie",
+        "https://www.stm.info/carrieres/domaines-emplois/ingenierie-construction",
+        "https://www.stm.info/carrieres/domaines-emplois/technologies-information",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/administration-finances-comptabilite",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/juridiques-gouvernance",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/approvisionnement-logistique",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/communication-marketing",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/ressources-humaines",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/service-clientele",
+        "https://www.stm.info/carrieres/domaines-emplois/administration-corporatifs/autres-opportunites",
+        "https://www.stm.info/carrieres/domaines-emplois/stage-emploi-etudiant"
+      ],
+      "job_path": "^/carrieres/domaines-emplois/.+-\\d{4,6}$",
+      "title_suffix": "\\s+No\\.\\s*\\d.*",
+      "text_selector": "main .max-content-width",
+      "official_domain": "stm.info",
+      "found_on": "https://www.stm.info/carrieres",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "home": "Montréal QC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "mbll",
+      "company": "Manitoba Liquor & Lotteries",
+      "adapter": "own_pages",
+      "url": "https://gjobs.neogov.ca/careers/home/index?agency=mbll&sort=PositionTitle&isDescendingSort=false",
+      "job_path": "^/careers/mbll/jobs/\\d+/",
+      "text_selector": ".term-container-new, #details-info",
+      "title_selector": "h2.entity-title",
+      "official_domain": "mbll.ca",
+      "also_official": [
+        "gjobs.neogov.ca"
+      ],
+      "also_official_note": "mbll.ca's careers page links to gjobs.neogov.ca/careers/mbll, its hiring site (checked 2026-12-25).",
+      "found_on": "https://www.mbll.ca/content/careers",
+      "enabled": false,
+      "default_location": "Winnipeg, MB",
+      "home": "Winnipeg MB",
+      "category": "public",
+      "refresh_hours": 168,
+      "month_first": true
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -49754,7 +49808,10 @@
       "default_location": "Québec, QC",
       "home": "Québec QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".enteteOffreEmploi > *:not(.telechargerEtPartager):not(h2), .contenuCorps",
+      "title_selector": "h2.emploiTitre",
+      "skip_text": "Offres d.emploi en mutation"
     },
     {
       "id": "yukonenergy",
@@ -49781,7 +49838,7 @@
       "title_selector": "#dm_content h1, #dm_content h2",
       "official_domain": "thunderbaypolice.ca",
       "found_on": "https://www.thunderbaypolice.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thunder Bay, ON",
       "home": "Thunder Bay ON",
       "category": "public",
@@ -49953,7 +50010,8 @@
       "default_location": "British Columbia",
       "home": "Prince George BC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "old_host": "expectmore.northernhealth.ca"
     },
     {
       "id": "imco",
@@ -49981,7 +50039,7 @@
       "title_prefix": "\\d{1,2} \\w+ 20\\d\\d\\s+",
       "official_domain": "sto.ca",
       "found_on": "https://www.sto.ca/en/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Gatineau, QC",
       "home": "Gatineau QC",
       "category": "public",

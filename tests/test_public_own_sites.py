@@ -1,7 +1,8 @@
 """Public employers added on 2026-12-25 whose own sites needed a small addition to a shared reader."""
 import unittest
+from types import SimpleNamespace
 
-from pipeline.sources import avature, one_page, own_pages, talcura
+from pipeline.sources import avature, one_page, own_pages, schema_jobs, talcura
 
 
 class Avature(unittest.TestCase):
@@ -44,6 +45,27 @@ class PostingEndDate(unittest.TestCase):
         rows = one_page.parse_page(page, "https://www.conservationhalton.ca/about-us/employment/",
                                    {"company": "CH", "job_selector": ".accordion-item", "title_selector": "h3"})
         self.assertEqual([(r["title"], r["closing_date"]) for r in rows], [("Snow School Instructor", "2027-03-06")])
+
+
+class MonthFirst(unittest.TestCase):
+    """Manitoba Liquor & Lotteries writes its closing date with the month before the day."""
+
+    def test_closing_date(self):
+        page = (f"<h2>PT Banquet Captain</h2><div class='t'><p>Closing Date: 01/05/2027 11:59 PM Eastern</p><p>{'Supervise event staff. ' * 30}</p></div>")
+        job = own_pages.parse_job_page(page, "https://gjobs.neogov.ca/careers/mbll/jobs/1/x", {"company": "MBLL", "text_selector": ".t", "month_first": True})
+        self.assertEqual(job["closing_date"], "2027-01-05")
+
+
+class OldHost(unittest.TestCase):
+    """Northern Health's site map still names the address the site had before."""
+
+    def test_the_sites_own_address_is_used(self):
+        site = "<urlset><url><loc>https://expectmore.northernhealth.ca/ViewJobPosting/5771830</loc><lastmod>2026-12-18</lastmod></url></urlset>"
+        source = {"url": "https://jobs.northernhealth.ca/", "sitemap_url": "https://jobs.northernhealth.ca/sitemap.xml",
+                  "job_path": "/ViewJobPosting/", "old_host": "expectmore.northernhealth.ca"}
+        page = SimpleNamespace(body=site.encode(), final_url=source["sitemap_url"])
+        rows, _ = schema_jobs.list_jobs(source, lambda url, **_: page, lambda url: True)
+        self.assertEqual([u for u, _ in rows], ["https://jobs.northernhealth.ca/ViewJobPosting/5771830"])
 
 
 if __name__ == "__main__":
