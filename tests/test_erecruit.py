@@ -68,7 +68,7 @@ class TheRoyal(unittest.TestCase):
             at + "/job/o34gBfwI" + more: '<h2 class="jv-header">Laboratory Assistant</h2><div class="jv-job-detail-description">'
                                          + "Takes samples and keeps the laboratory in order. " * 10 + "</div>"})
         self.assertEqual((r.status, len(saved)), ("ok", 1))
-        self.assertEqual(saved[0]["url"], at + "/job/o34gBfwI")            # what visitors open: the hospital's own page
+        self.assertEqual(saved[0]["posting_url"], at + "/job/o34gBfwI")            # what visitors open: the hospital's own page
         self.assertIn("Takes samples", saved[0]["document_text"])
 
 
