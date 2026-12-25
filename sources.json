@@ -49612,7 +49612,7 @@
       "job_query": "^posting=\\d+$",
       "official_domain": "sjhc.london.on.ca",
       "found_on": "https://www.sjhc.london.on.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "London, ON",
       "home": "London ON",
       "category": "public",
@@ -49656,6 +49656,90 @@
         "https://nhh.ca/Careers/CurrentOpportunities/physician-specialists"
       ],
       "title_prefix": "(?:Other Opportunities|Nurses|General Practitioners|Physician Specialists):\\s*"
+    },
+    {
+      "id": "haltonpolice",
+      "company": "Halton Regional Police Service",
+      "adapter": "talentpool",
+      "url": "https://haltonpolice.talentpoolbuilder.com/",
+      "official_domain": "haltonpolice.ca",
+      "found_on": "https://www.haltonpolice.ca/careers/",
+      "also_official": [
+        "haltonpolice.talentpoolbuilder.com"
+      ],
+      "also_official_note": "The hiring system haltonpolice.ca/careers links to (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Oakville, ON",
+      "home": "Oakville ON",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
+      "id": "bcldb",
+      "company": "BC Liquor Distribution Branch",
+      "adapter": "prevueaps",
+      "url": "https://bcliquorstores.prevueaps.ca/jobs/",
+      "official_domain": "bcldb.com",
+      "found_on": "https://www.bcldb.com/careers",
+      "also_official": [
+        "bcliquorstores.prevueaps.ca"
+      ],
+      "also_official_note": "bcldb.com/careers links to bcliquorstores.prevueaps.ca (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "BC",
+      "home": "BC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "cdic",
+      "company": "Canada Deposit Insurance Corporation",
+      "adapter": "talcura",
+      "url": "https://cdic.talcura.com/cands/jobs.aspx?view=1&reset=1&lang=en",
+      "page_url": "https://www.cdic.ca/about/careers/",
+      "official_domain": "cdic.ca",
+      "found_on": "https://www.cdic.ca/about/careers/",
+      "also_official": [
+        "cdic.talcura.com"
+      ],
+      "also_official_note": "cdic.ca's careers page links to cdic.talcura.com (checked 2026-12-25).",
+      "enabled": false,
+      "default_location": "Ottawa, ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "recoveryalberta",
+      "company": "Recovery Alberta",
+      "adapter": "taleo_classic",
+      "url": "https://aa340.taleo.net/careersection/ra_external_Career_Site/jobsearch.ftl?lang=en",
+      "host": "aa340.taleo.net",
+      "section": "ra_external_Career_Site",
+      "official_domain": "recoveryalberta.ca",
+      "found_on": "https://careers.recoveryalberta.ca/",
+      "enabled": false,
+      "home": "AB",
+      "category": "public",
+      "max_pages_per_run": 200,
+      "refresh_hours": 168
+    },
+    {
+      "id": "stjoeshamilton",
+      "company": "St. Joseph's Healthcare Hamilton",
+      "adapter": "workday",
+      "url": "https://stjoes.wd10.myworkdayjobs.com/STJOESHAM",
+      "host": "stjoes.wd10.myworkdayjobs.com",
+      "tenant": "stjoes",
+      "site": "STJOESHAM",
+      "max_pages_per_run": 200,
+      "official_domain": "stjoes.ca",
+      "found_on": "https://www.joinstjoes.ca/work-here-sjhh",
+      "enabled": true,
+      "default_location": "Hamilton, ON",
+      "home": "Hamilton ON",
+      "category": "public",
+      "refresh_hours": 168
     }
   ]
 }

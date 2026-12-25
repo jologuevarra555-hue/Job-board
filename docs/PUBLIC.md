@@ -48,7 +48,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
   - **Jobvite** (`jobvite`, "page_query"): The Royal, whose job pages send visitors to its website unless the address says otherwise.
   - Added on 2026-12-25 with readers we already had: Baycrest (SilkRoad pages, `own_pages`), Chapleau Health Services, Town of Maple Creek, Seabird
     Island Band, Casey House (no openings in late December), Hay River Health (one PDF per job, `pdf_list`; postings marked "(INTERNAL)" are left
-    out), Northumberland Hills, St. Joseph's Health Care London (its own site, `ats.sjhc.london.on.ca`), the North Bay health unit and Muskoka Algonquin (`schema_jobs`; the SilkRoad list it once had is empty).
+    out), Northumberland Hills, St. Joseph's Health Care London (its own site, `ats.sjhc.london.on.ca`), the North Bay health unit, St. Joseph's Healthcare Hamilton (Workday) and Muskoka Algonquin (`schema_jobs`; the SilkRoad list it once had is empty).
   - **Closing dates:** "Internal Closing Date" and "Internal Deadline" are the last day for the employer's own staff. They are no longer shown as the
     closing date (`pipeline/extract.py`); that corrected about 145 jobs of AgeCare, Paladin, Trillium Health Partners, Dynacare, Vernon and others.
   - Brightshores lists some postings that are years old. They are on the hospital's own list of open jobs, so they stay, with their posting date.
@@ -69,12 +69,12 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
      Health Sudbury & Districts, Holy Family Catholic schools, Standards Council of Canada; Fraser Valley Regional Library cuts the connection;
    - a robot check: Sioux Lookout Meno Ya Win, CISSS de l'Outaouais, Health PEI, Santé Québec Gaspésie (`sqgaspesie`, ready, 74 jobs) and Norfolk
      General Hospital (`norfolkgeneral`, ready, 10 jobs). The last two could be read a few hours before; both are off in `sources.json`;
-   - robots.txt says no: CIUSSS Mauricie, Royal Victoria in Barrie, and the UKG sites of Bruyère, Ontario Shores and Huron Perth.
+   - robots.txt says no: the StartDate feeds of Collingwood hospital (12 jobs) and St. Joseph's in Guelph (`api.startdate.ca/jobs/rss_feed?client=`
+     `cgmh`, `sjhcg`), CIUSSS Mauricie, Royal Victoria in Barrie, and the UKG sites of Bruyère, Ontario Shores and Huron Perth.
 4. **Careers pages looked at, still without a reader or a list:** Waterloo Regional Health Network (Infor Lawson),
    Aspen View schools (only a standing "Substitute Teacher" in December) and Canadian Rockies schools (small own pages), Black Gold schools (its list has no
    links to the postings), Quinte Health (Njoyn, its list address asks for a sign-in), Wellington-Dufferin-Guelph Public Health (Njoyn, nothing open),
-   CIUSSS Est-de-Montréal (Taleo, its list shows no jobs), St. Joseph's in Hamilton (`joinstjoes.ca/work-here`),
-   Collingwood (`cgmh.startdate.ca`, a page made by a program), Brockville (nothing listed on its staff page). The teachers' jobs of Canadian Rockies
+   CIUSSS Est-de-Montréal (Taleo, its list shows no jobs), Brockville (nothing listed on its staff page). The teachers' jobs of Canadian Rockies
    schools are on ApplyToEducation, a shared board: ask first.
 5. **Look again in January:** Knowledge Network, Ontario Arts Council, Lakelands Public Health, MNBAQ, The Rooms, CEPEO (its list is offline until
    January 3) had no jobs in late December; Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
