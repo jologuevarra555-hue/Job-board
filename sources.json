@@ -2753,9 +2753,9 @@
       "location_search_note": "Canada only (the site's own location search): it lists jobs in many countries.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "note": "2026-12-22: the site did not answer (timed out). Kept off; try again later."
+      "note": "2026-12-25: on after its trial (12 jobs listed that day)."
     },
     {
       "id": "kraftheinz",
@@ -3231,7 +3231,7 @@
       "url": "https://jj.wd5.myworkdayjobs.com/JJ",
       "official_domain": "jnj.com",
       "found_on": "https://www.careers.jnj.com/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
@@ -3239,15 +3239,13 @@
       "host": "jj.wd5.myworkdayjobs.com",
       "tenant": "jj",
       "site": "JJ",
-      "applied_facets": {
-        "locationCountry": [
-          "a30a87ed25634629aa6c3958aa2b91ea"
-        ]
+      "facet_pattern": {
+        "locations": "\\bCanada$|^Ontario \\(Any City\\)$"
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-22: its Workday site ignores the Canada filter (16 of the first 20 jobs were abroad): nothing was taken over. Kept off."
+      "note": "2026-12-25: on. Its own Workday list showed about 12 jobs in Canada that day."
     },
     {
       "id": "gfs",
@@ -3939,15 +3937,15 @@
       "id": "sysco",
       "company": "Sysco Canada",
       "adapter": "talentbrew",
-      "url": "https://careers.sysco.com/en",
-      "official_domain": "sysco.com",
-      "found_on": "https://careers.sysco.com/en",
-      "enabled": false,
+      "url": "https://careers.sysco.ca/en",
+      "official_domain": "sysco.ca",
+      "found_on": "https://www.sysco.ca/careers",
+      "enabled": true,
       "skip_talent_pools": true,
-      "sitemap_url": "https://careers.sysco.com/en/sitemap.xml",
+      "sitemap_url": "https://careers.sysco.ca/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its sitemap shows no jobs in Canada. Kept off; try again later."
+      "note": "2026-12-25: on after its trial (92 jobs listed that day)."
     },
     {
       "id": "keurig",
@@ -4027,7 +4025,7 @@
       "sitemap_url": "https://careers.bathandbodyworks.com/en/sitemap.xml",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: the site refuses (HTTP 403): not read. Kept off."
+      "note": "2026-12-25: answers \"forbidden\" (403) to a plain download. Off; try again with the backup reader."
     },
     {
       "id": "tridel",
@@ -4103,7 +4101,7 @@
       "section": "1_ca",
       "max_pages_per_run": 200,
       "refresh_hours": 168,
-      "note": "2026-12-22: its list shows no jobs. Kept off; try again later."
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
     },
     {
       "id": "bayshore",
@@ -4161,7 +4159,7 @@
       "board": "spotify",
       "canada_only": true,
       "refresh_hours": 168,
-      "note": "2026-12-22: its board shows no jobs in Canada. Kept off; try again later."
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
     },
     {
       "id": "stripe",
@@ -4693,7 +4691,7 @@
       "max_jobs": 8000,
       "max_pages_per_run": 150,
       "refresh_hours": 168,
-      "note": "2026-12-22: the robots.txt of its hiring site cannot be read (HTTP 403): not read. Kept off."
+      "note": "2026-12-25: its job service answered with a redirect that day. Off; try again."
     },
     {
       "id": "expglobal",
@@ -4794,17 +4792,19 @@
       "url": "https://jobs.wkkellogg.com/us/en",
       "official_domain": "wkkellogg.com",
       "found_on": "https://jobs.wkkellogg.com/us/en",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "countries": [
-        "Canada"
+        "Canada",
+        "CAN"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "search_url": "https://jobs.wkkellogg.com/us/en/search-results",
       "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its list shows no jobs in Canada right now. Kept off; try again later."
+      "note": "2026-12-25: on after its trial (3 jobs listed that day).",
+      "country_word": "CAN"
     },
     {
       "id": "conagra",
@@ -5453,17 +5453,29 @@
     {
       "id": "johnsoncontrols",
       "company": "Johnson Controls Canada",
-      "adapter": "paradox_jobs",
-      "url": "https://jobs.johnsoncontrols.com/jobs",
+      "adapter": "workday",
+      "url": "https://jci.wd5.myworkdayjobs.com/JCI",
       "official_domain": "johnsoncontrols.com",
       "found_on": "https://jobs.johnsoncontrols.com/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "countries_note": "It also lists jobs abroad; only jobs with a place in Canada are shown.",
-      "list_hours": 20,
-      "max_pages_per_run": 300,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "jci.wd5.myworkdayjobs.com",
+      "tenant": "jci",
+      "site": "JCI",
+      "facet_pattern": {
+        "locations": "\\bCanada$|^CAN\\b"
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
+      "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-22: its job site has no /jobs page (HTTP 404); its list is on Workday. Kept off."
+      "place_wording": {
+        "^(.+?)\\s*-\\s*(Alberta|British Columbia|Manitoba|New Brunswick|Newfoundland and Labrador|Nova Scotia|Ontario|Prince Edward Island|Qu[ée]bec|Saskatchewan)\\s*-\\s*Canada$": "\\1, \\2",
+        "\\bMt Pearl\\b": "Mount Pearl"
+      },
+      "note": "2026-12-25: on. Its own Workday list showed about 30 jobs in Canada that day."
     },
     {
       "id": "stryker",
@@ -5472,28 +5484,38 @@
       "url": "https://careers.stryker.com/jobs",
       "official_domain": "stryker.com",
       "found_on": "https://careers.stryker.com/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "countries_note": "It also lists jobs abroad; only jobs with a place in Canada are shown.",
       "list_hours": 20,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its list shows no jobs in Canada right now. Kept off; try again later."
+      "note": "2026-12-25: on after its trial (26 jobs listed that day)."
     },
     {
       "id": "bms",
       "company": "Bristol Myers Squibb Canada",
-      "adapter": "paradox_jobs",
-      "url": "https://careers.bms.com/jobs",
+      "adapter": "workday",
+      "url": "https://bristolmyerssquibb.wd5.myworkdayjobs.com/BMS",
       "official_domain": "bms.com",
       "found_on": "https://careers.bms.com/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "countries_note": "It also lists jobs abroad; only jobs with a place in Canada are shown.",
-      "list_hours": 20,
-      "max_pages_per_run": 300,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "bristolmyerssquibb.wd5.myworkdayjobs.com",
+      "tenant": "bristolmyerssquibb",
+      "site": "BMS",
+      "applied_facets": {
+        "locationHierarchy2": [
+          "7b0045a3289810548a411ea3e74b905f"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
+      "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-22: its job site's list carries no data; its list is on Workday. Kept off."
+      "note": "2026-12-25: on. Its own Workday list showed 1 job in Canada that day."
     },
     {
       "id": "unitedrentals",
@@ -5523,7 +5545,7 @@
       "list_hours": 20,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its list shows no jobs in Canada right now. Kept off; try again later."
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
     },
     {
       "id": "quadreal",
@@ -6359,7 +6381,7 @@
       "board": "siei",
       "canada_only": true,
       "refresh_hours": 168,
-      "note": "2026-12-22: its board names no job in Canada (Japan, United States). Kept off; try again later.",
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later.",
       "canadian_places_only": true,
       "canadian_places_only_note": "It writes towns abroad without a country; only jobs with a place that is Canadian by its own words are shown."
     },
@@ -6404,7 +6426,7 @@
       "board": "cloudflare",
       "canada_only": true,
       "refresh_hours": 168,
-      "note": "2026-12-22: its board names no job in Canada. Kept off; try again later.",
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later.",
       "canadian_places_only": true,
       "canadian_places_only_note": "It writes towns abroad without a country; only jobs with a place that is Canadian by its own words are shown.",
       "max_jobs": 1500
@@ -6436,7 +6458,7 @@
       "board": "figma",
       "canada_only": true,
       "refresh_hours": 168,
-      "note": "2026-12-22: its board names no job in Canada. Kept off; try again later.",
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later.",
       "canadian_places_only": true,
       "canadian_places_only_note": "It writes towns abroad without a country; only jobs with a place that is Canadian by its own words are shown."
     },
@@ -6585,12 +6607,12 @@
       "url": "https://jobs.ashbyhq.com/visier",
       "official_domain": "visier.com",
       "found_on": "https://visier.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "board": "visier",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its list shows no jobs right now. Kept off; try again later."
+      "note": "2026-12-25: on after its trial (1 jobs listed that day)."
     },
     {
       "id": "trulioo",
@@ -6652,7 +6674,7 @@
       "cid": "81e28e3d-f0af-48e5-87d6-51554d87a085",
       "ccId": "19000101_000001",
       "refresh_hours": 168,
-      "note": "2026-12-22: its list shows no jobs right now. Kept off; try again later."
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
     },
     {
       "id": "hpe",
@@ -6804,7 +6826,7 @@
       "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: basf.jobs does not answer GitHub's computers. Kept off."
+      "note": "2026-12-25: the page is not the job list the reader knows. Off; needs another look."
     },
     {
       "id": "colas",
@@ -7020,7 +7042,7 @@
       "skip_talent_pools": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its job list answers HTTP 403: not read. Kept off."
+      "note": "2026-12-25: answers \"forbidden\" (403) to a plain download. Off; try again with the backup reader."
     },
     {
       "id": "lockheedmartin",
@@ -7267,7 +7289,7 @@
       "url": "https://diligent.wd115.myworkdayjobs.com/Diligent_Careers",
       "official_domain": "diligent.com",
       "found_on": "https://diligent.wd115.myworkdayjobs.com/Diligent_Careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
@@ -7275,15 +7297,17 @@
       "host": "diligent.wd115.myworkdayjobs.com",
       "tenant": "diligent",
       "site": "Diligent_Careers",
-      "applied_facets": {
-        "locationCountry": [
-          "a30a87ed25634629aa6c3958aa2b91ea"
-        ]
+      "facet_pattern": {
+        "locations": "\\bCanada\\b|: +Vancouver$"
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries.",
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-22: its list ignored the Canada filter and showed 78 jobs worldwide. Kept off until its own place filter for Canada is known."
+      "places": {
+        "Office:  Vancouver": "Vancouver, BC",
+        "Office: Vancouver": "Vancouver, BC"
+      },
+      "note": "2026-12-25: on. Its own Workday list showed 7 jobs in Canada that day."
     },
     {
       "id": "swarovski",
@@ -7375,13 +7399,13 @@
       "url": "https://boards.greenhouse.io/asana",
       "official_domain": "asana.com",
       "found_on": "https://asana.com/jobs/all",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "platform": "greenhouse",
       "board": "asana",
       "canada_only": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's third list); switched on after a trial that shows its jobs in Canada.",
+      "note": "2026-12-25: on after its trial (31 jobs listed that day).",
       "canadian_places_only": true,
       "canadian_places_only_note": "It writes towns abroad without a country; only jobs with a place that is Canadian by its own words are shown."
     },
@@ -7431,7 +7455,7 @@
       "skip_talent_pools": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "2026-12-22: its job list answers HTTP 403: not read. Kept off."
+      "note": "2026-12-25: answers \"forbidden\" (403) to a plain download. Off; try again with the backup reader."
     },
     {
       "id": "blackmcdonald",
@@ -8280,7 +8304,7 @@
       "url": "https://vhr-genband.wd1.myworkdayjobs.com/ribboncareers",
       "official_domain": "ribboncommunications.com",
       "found_on": "https://ribboncommunications.com/company/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "slow": true,
       "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
@@ -8293,10 +8317,10 @@
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries.",
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
       "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-23: Workday answers HTTP 422 for this address: the name of the site has changed; look it up again."
+      "note": "2026-12-25: on. Its own Workday list showed 1 job in Canada that day."
     },
     {
       "id": "lkq",
@@ -8730,7 +8754,7 @@
       "location_search": "Canada",
       "location_search_note": "Canada only (the site's own location search): it also lists jobs abroad.",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-22 (chat 4's fifth list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-25: its job site's address no longer exists. Off; needs its new address."
     },
     {
       "id": "hexagon",
@@ -9152,7 +9176,7 @@
       "board": "tripadvisor",
       "canada_only": true,
       "refresh_hours": 168,
-      "note": "2026-12-23: its board shows no jobs in Canada. Look again later.",
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later.",
       "canadian_places_only": true,
       "canadian_places_only_note": "It hires worldwide; only jobs whose place names Canada or a town of ours are kept."
     },
@@ -11274,7 +11298,7 @@
       "max_jobs": 8000,
       "max_pages_per_run": 150,
       "refresh_hours": 168,
-      "note": "2026-12-23: its hiring site's robots.txt answered HTTP 503 (out of order for now). Try again."
+      "note": "2026-12-25: its job service did not answer (503) that day. Off; try again."
     },
     {
       "id": "computershare",
@@ -12048,7 +12072,7 @@
       ],
       "also_official_note": "valebasemetals.com's careers page leads to vale.eightfold.ai, its owner Vale's hiring site (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "2026-12-23: its job list answers HTTP 403: not read. Kept off."
+      "note": "2026-12-25: answers \"forbidden\" (403) to a plain download. Off; try again with the backup reader."
     },
     {
       "id": "celestica",
@@ -12427,7 +12451,7 @@
       ],
       "also_official_note": "mondelezinternational.com's careers page leads to recruiting.mdlz.com, its own hiring site (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-23 (chat 4's seventh list); switched on after a trial that shows its jobs in Canada."
+      "note": "2026-12-25: its Canada list answers \"page not found\" (404). Off; needs its new address."
     },
     {
       "id": "rosewood",
@@ -14525,23 +14549,26 @@
       "id": "magna",
       "company": "Magna International",
       "adapter": "workday",
-      "url": "https://wd3.myworkdaysite.com/recruiting/magna/Magna",
+      "url": "https://magna.wd3.myworkdayjobs.com/Magna",
       "official_domain": "magna.com",
       "found_on": "https://www.magna.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "host": "wd3.myworkdaysite.com",
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "magna.wd3.myworkdayjobs.com",
       "tenant": "magna",
       "site": "Magna",
       "applied_facets": {
-        "locationCountry": [
+        "Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
+      "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-22: robots.txt of its Workday address (wd3.myworkdaysite.com) cannot be read (HTTP 422), so nothing is read there. Kept off."
+      "note": "2026-12-25: on. Its own Workday list showed 177 jobs in Canada that day."
     },
     {
       "id": "unilever",
@@ -14996,12 +15023,15 @@
       "id": "riotinto",
       "company": "Rio Tinto Canada",
       "adapter": "workday",
-      "url": "https://wd3.myworkdaysite.com/recruiting/riotinto/RioTinto_Careers",
+      "url": "https://riotinto.wd3.myworkdayjobs.com/RioTinto_Careers",
       "official_domain": "riotinto.com",
       "found_on": "https://wd3.myworkdaysite.com/en-US/recruiting/riotinto/RioTinto_Careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "host": "wd3.myworkdaysite.com",
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "riotinto.wd3.myworkdayjobs.com",
       "tenant": "riotinto",
       "site": "RioTinto_Careers",
       "applied_facets": {
@@ -15009,10 +15039,13 @@
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
-      "max_pages_per_run": 150,
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
+      "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "2026-12-22: robots.txt of its Workday address (wd3.myworkdaysite.com) cannot be read (HTTP 422), so nothing is read there. Kept off."
+      "places": {
+        "Alma": "Alma, QC"
+      },
+      "note": "2026-12-25: on. Its own Workday list showed 50 jobs in Canada that day."
     },
     {
       "id": "ey",
@@ -15259,17 +15292,19 @@
       "url": "https://careers.opentext.com/us/en",
       "official_domain": "opentext.com",
       "found_on": "https://careers.opentext.com/us/en",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "countries": [
-        "Canada"
+        "Canada",
+        "CAN"
       ],
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "search_url": "https://careers.opentext.com/us/en/search-results",
       "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
-      "note": "2026-12-22: its list shows no jobs under Country = Canada. Kept off; try again later."
+      "note": "2026-12-25: on after its trial (109 jobs listed that day).",
+      "country_word": "CAN"
     },
     {
       "id": "circlek",
@@ -15299,10 +15334,10 @@
       "id": "pg",
       "company": "Procter & Gamble Canada",
       "adapter": "phenom",
-      "url": "https://www.pgcareers.com/us/en",
+      "url": "https://www.pgcareers.com/global/en",
       "official_domain": "pgcareers.com",
       "found_on": "https://www.pgcareers.com/us/en",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "countries": [
         "Canada"
@@ -15310,9 +15345,9 @@
       "countries_note": "It also lists jobs abroad; only jobs with a location in Canada are shown.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "search_url": "https://www.pgcareers.com/us/en/search-results",
+      "search_url": "https://www.pgcareers.com/global/en/search-results",
       "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
-      "note": "2026-12-22: its list shows no jobs under Country = Canada. Kept off; try again later."
+      "note": "2026-12-25: on after its trial (23 jobs listed that day)."
     },
     {
       "id": "birdconstruction",
@@ -17717,17 +17752,14 @@
     {
       "id": "candorail",
       "company": "Cando Rail & Terminals",
-      "adapter": "job_board_api",
-      "url": "https://boards.greenhouse.io/candorailservices",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CAN5020CAND/JobBoard/f7d0f3dc-6cf3-4996-b435-2b6b59b92cbc",
       "official_domain": "candorail.com",
       "found_on": "https://www.candorail.com/careers/",
       "enabled": false,
       "skip_talent_pools": true,
-      "platform": "greenhouse",
-      "board": "candorailservices",
-      "canada_only": true,
       "refresh_hours": 168,
-      "note": "2026-12-23: its Greenhouse board does not answer (404), and its careers page also links to UKG, whose robots.txt forbids the list."
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "justenergy",
@@ -18219,9 +18251,8 @@
       "url": "https://jobs.masco.com/mascocanada/us/en",
       "official_domain": "mascocanada.com",
       "found_on": "https://www.mascocanada.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "sitemap_url": "https://jobs.masco.com/mascocanada/us/en/sitemap_index.xml",
       "countries": [
         "Canada"
       ],
@@ -18231,7 +18262,8 @@
       ],
       "also_official_note": "mascocanada.com's careers page leads to jobs.masco.com, its own hiring site (checked 2026-12-23).",
       "refresh_hours": 168,
-      "note": "2026-12-23: its sitemap lists no job pages; look at its list."
+      "note": "2026-12-25: on after its trial (8 jobs listed that day).",
+      "search_url": "https://jobs.masco.com/mascocanada/us/en/search-results"
     },
     {
       "id": "electrocables",
@@ -24016,23 +24048,24 @@
       "id": "trapeze",
       "company": "Trapeze Group",
       "adapter": "workday",
-      "url": "https://wd3.myworkdaysite.com/recruiting/modaxo/Trapeze",
+      "url": "https://modaxo.wd3.myworkdayjobs.com/Trapeze",
       "official_domain": "trapezegroup.com",
       "found_on": "https://careers.trapezegroup.com/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "host": "wd3.myworkdaysite.com",
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "modaxo.wd3.myworkdayjobs.com",
       "tenant": "modaxo",
       "site": "Trapeze",
-      "max_pages_per_run": 150,
-      "applied_facets": {
-        "locationCountry": [
-          "a30a87ed25634629aa6c3958aa2b91ea"
-        ]
+      "facet_pattern": {
+        "locations": "\\bCanada\\b"
       },
-      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own filter).",
+      "max_pages_per_run": 15,
       "refresh_hours": 168,
-      "note": "Off: wd3.myworkdaysite.com answers 422 for its robots.txt, as for Magna (2026-12-24)."
+      "note": "2026-12-25: on. Its own Workday list showed 4 jobs in Canada that day."
     },
     {
       "id": "perlaw",
@@ -24583,7 +24616,7 @@
       "canadian_addresses": true,
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Off: its site did not answer in time (2026-12-24). Try again."
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
     },
     {
       "id": "mccormick",
@@ -26908,16 +26941,22 @@
       "url": "https://people.camparigroup.com/global/en",
       "official_domain": "camparigroup.com",
       "found_on": "https://people.camparigroup.com/global/en",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "countries": [
-        "Canada"
+        "Canada",
+        "CAN"
       ],
       "search_url": "https://people.camparigroup.com/global/en/search-results",
       "search_note": "The site's own list with its Country filter set to Canada: most of its jobs are abroad.",
       "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Off: no jobs in Canada on 2026-12-24; look again later."
+      "note": "2026-12-25: on after its trial (3 jobs listed that day).",
+      "country_word": "CAN",
+      "places": {
+        "West Grimsby, CAN": "Grimsby, ON",
+        "CAN": "Canada"
+      }
     },
     {
       "id": "arnprior",
@@ -27200,15 +27239,19 @@
       "job_path": "^/VigiEmplois/Detail-Emploi\\.aspx$",
       "official_domain": "vigisante.com",
       "found_on": "https://vigisante.com/VigiEmplois/recherche-emplois",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "home": "QC",
       "job_query": "^c=[A-Z]+-\\d+$",
       "row_selector": ".card",
       "row_location": "span.card-title:has(.bi-geo-alt-fill)",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial.",
-      "text_selector": ".content-card"
+      "text_selector": ".content-card",
+      "places": {
+        "Ville Mont-Royal": "Mont-Royal, QC",
+        "St-Hubert": "Longueuil, QC",
+        "St-Michel de Bellechasse": "Saint-Michel-de-Bellechasse, QC"
+      }
     },
     {
       "id": "centrecourt",
@@ -27218,11 +27261,10 @@
       "job_path": "^/careers/[a-z0-9-]+/?$",
       "official_domain": "centrecourt.com",
       "found_on": "https://centrecourt.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "home": "ON",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "richcraft",
@@ -27232,11 +27274,10 @@
       "job_path": "^/career/[a-z0-9-]+/?$",
       "official_domain": "richcraft.com",
       "found_on": "https://www.richcraft.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "home": "ON",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "home": "Ottawa ON",
+      "refresh_hours": 168
     },
     {
       "id": "puritylife",
@@ -27309,11 +27350,10 @@
       "job_path": "^/Careers/\\d+/?$",
       "official_domain": "magnotta.com",
       "found_on": "https://www.magnotta.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "home": "ON",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial.",
       "title_selector": ".cs_tourPageHeading p",
       "title_suffix": "\\s*-\\s*(?:Full|Part)-Time$",
       "text_selector": ".cs_contactUsParagraph"
@@ -27345,21 +27385,21 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "note": "Off: none of the 6 jobs on its list is in Canada (2026-12-25). Look again later."
     },
     {
       "id": "macleanengineering",
       "company": "MacLean Engineering",
-      "adapter": "schema_jobs",
-      "url": "https://macleanengineering.com/jobs/",
-      "job_path": "/job/",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ab4ac62b-a197-4eda-8c80-ec311d530b6d&ccId=19000101_000001&type=MP&lang=en_CA",
       "official_domain": "macleanengineering.com",
       "found_on": "https://macleanengineering.com/jobs/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
-      "sitemap_url": "https://macleanengineering.com/job_listing-sitemap.xml",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "note": "2026-12-25: on after its trial (87 jobs listed that day).",
+      "cid": "ab4ac62b-a197-4eda-8c80-ec311d530b6d",
+      "ccId": "19000101_000001"
     },
     {
       "id": "weins",
@@ -27368,7 +27408,7 @@
       "url": "https://weinscanada.talentnest.com/en",
       "official_domain": "weinsautogroup.com",
       "found_on": "https://www.weinsautogroup.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "list_url": "https://weinscanada.talentnest.com/en?page={page}",
       "first_list_page": 0,
@@ -27379,18 +27419,17 @@
         "weinscanada.talentnest.com"
       ],
       "also_official_note": "weinsautogroup.com's careers page leads to weinscanada.talentnest.com, its own hiring site, checked 2026-12-24.",
-      "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "tristan",
       "company": "Tristan",
-      "adapter": "schema_jobs",
+      "adapter": "own_pages",
       "url": "https://jobs.glowinthecloud.com/tristan?l=en",
-      "job_path": "/tristan/20",
+      "job_path": "^/tristan/\\d{9,}$",
       "official_domain": "tristanstyle.com",
       "found_on": "https://www.tristanstyle.com/pages/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "home": "QC",
       "also_official": [
@@ -27398,7 +27437,11 @@
       ],
       "also_official_note": "tristanstyle.com's careers page leads to jobs.glowinthecloud.com, its own hiring site, checked 2026-12-24.",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "drop_query": true,
+      "title_selector": "h1",
+      "text_selector": ".post-content",
+      "location_selector": "ul.post-meta li",
+      "note": "2026-12-25: on after its trial (10 jobs listed that day)."
     },
     {
       "id": "pusateris",
@@ -27408,11 +27451,2570 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "pusateris.com",
       "found_on": "https://www.pusateris.com/jobs",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "home": "Toronto ON",
+      "refresh_hours": 168
+    },
+    {
+      "id": "dufresne",
+      "company": "Dufresne Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TDG5000TDGF/JobBoard/1640ad21-0f38-4ff8-af47-8cf6bfac9381",
+      "official_domain": "dufresne.ca",
+      "found_on": "https://thedufresnegroup.ca/careers/",
       "enabled": false,
       "skip_talent_pools": true,
-      "home": "ON",
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-24 from its own careers page; off until its trial."
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "evolugen",
+      "company": "Evolugen (Brookfield Renewable)",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/BRO5000/JobBoard/42a8b925-69e8-46f8-a4b2-a6abdb2f913b",
+      "official_domain": "evolugen.com",
+      "found_on": "https://evolugen.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "battlefieldequipment",
+      "company": "Battlefield Equipment Rentals",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TOR5001TIL/JobBoard/32be29ef-2204-47a4-a0cc-a8aed97783ec",
+      "official_domain": "battlefieldequipment.ca",
+      "found_on": "https://www.battlefieldequipment.ca/employment",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "norterafoods",
+      "company": "Nortera Foods",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/NOR5100NOFD/JobBoard/e3ce2e8a-b8fc-42c9-97cf-ea17f4d5dd1d",
+      "official_domain": "norterafoods.com",
+      "found_on": "https://www.norterafoods.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "thinkresearch",
+      "company": "Think Research",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/THI5001THRC/JobBoard/72112a19-5d9c-4dc3-b06a-612f78915c90",
+      "official_domain": "thinkresearch.com",
+      "found_on": "https://www.thinkresearch.com/ca/company-overview/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "responsivegroup",
+      "company": "Responsive Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/RES5100REPGI/JobBoard/a12536b8-74bf-4378-878c-f69cf799fe66",
+      "official_domain": "responsivegroup.ca",
+      "found_on": "https://responsivegroup.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "southwest",
+      "company": "Southwest Properties",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SOU5003SWPR/JobBoard/319a6e8d-b2bc-4e18-a391-af104faf7ece",
+      "official_domain": "southwest.ca",
+      "found_on": "https://southwest.ca/our-story/our-people/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "bgo",
+      "company": "BGO",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BEN5000BENTK/JobBoard/6f7f3dc0-d599-4e78-9ee5-fa1703eb67ac",
+      "official_domain": "bgo.com",
+      "found_on": "https://bgo.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "daikincomfort",
+      "company": "Daikin Comfort",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/GOO1038GOMN/JobBoard/75022464-9dbd-43d2-af44-2840603d5823",
+      "official_domain": "daikincomfort.com",
+      "found_on": "https://daikincomfort.com/about-daikin/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "kawarthacu",
+      "company": "Kawartha Credit Union",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/KAW5000KCUL/JobBoard/11eb6b56-0104-4053-8a6a-3fa7629fcf5d",
+      "official_domain": "kawarthacu.com",
+      "found_on": "https://www.kawarthacu.com/about/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "sourceenergyservices",
+      "company": "Source Energy Services",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SOU5001SOES/JobBoard/28ae0286-18de-437d-8ede-6d77325af5f0",
+      "official_domain": "sourceenergyservices.com",
+      "found_on": "https://www.sourceenergyservices.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "blacklinesafety",
+      "company": "Blackline Safety",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BLA5100BLSA/JobBoard/4ffce787-75d4-4321-9f94-209458b0ad0f",
+      "official_domain": "blacklinesafety.com",
+      "found_on": "https://www.blacklinesafety.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "topaces",
+      "company": "Top Aces",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/TOP5000TACI/JobBoard/784cfd8c-82c7-4e93-b2be-3f9c70fad4f1",
+      "official_domain": "topaces.com",
+      "found_on": "https://topaces.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "sunrisesoya",
+      "company": "Sunrise Soya Foods",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SUN5100SUNR/JobBoard/cbbf9313-0709-4232-b754-4e521782908b",
+      "official_domain": "sunrise-soya.com",
+      "found_on": "https://sunrise-soya.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "rockymountaineer",
+      "company": "Rocky Mountaineer",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/GRE5000GCRC/JobBoard/a0030542-bb5b-4b54-a08c-579237f1b94a",
+      "official_domain": "rockymountaineer.com",
+      "found_on": "https://www.rockymountaineer.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "canadianbearings",
+      "company": "Canadian Bearings",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CAN5106CANB/JobBoard/5ae7d9b7-f73d-403a-85ad-3bc2d7af5ed9",
+      "official_domain": "canadianbearings.com",
+      "found_on": "https://canadianbearings.com/about-us/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "bluearthrenewables",
+      "company": "BluEarth Renewables",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BLU5000BLER/JobBoard/d6774028-36de-4906-93dc-d228af6888a3",
+      "official_domain": "bluearthrenewables.com",
+      "found_on": "https://bluearthrenewables.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "farmmutualre",
+      "company": "Farm Mutual Re",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/FAR5100FMRP/JobBoard/d163898e-c4df-43e5-8444-4c117b763a9c",
+      "official_domain": "farmmutualre.com",
+      "found_on": "https://farmmutualre.com/current-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "laurentide",
+      "company": "Laurentide Controls",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/LAU5000LAUC/JobBoard/637e4fa7-2fbe-4ade-93f9-8b3d152c0683",
+      "official_domain": "laurentide.com",
+      "found_on": "https://www.laurentide.com/en-ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "longboardproducts",
+      "company": "Longboard Products",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/LON5001LAPI/JobBoard/2a5980cf-696a-49d2-9923-8bcea7dd924e",
+      "official_domain": "longboardproducts.com",
+      "found_on": "https://longboardproducts.com/about-us/careers/available-positions",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "startech",
+      "company": "StarTech.com",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/STA5000/JobBoard/68b70271-ba63-2cc8-8cd7-ce2a93c4592a",
+      "official_domain": "startech.com",
+      "found_on": "https://www.startech.com/en-ca/pages/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "terracon",
+      "company": "Terracon Geotechnique",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TER5000TGEO/JobBoard/f6a5e3da-7e8c-485c-b9cb-447df86e7b2a",
+      "official_domain": "terracon.ca",
+      "found_on": "https://terracon.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "westbow",
+      "company": "Westbow Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/WES5008WESCO/JobBoard/93791131-021b-4384-b764-1d035eefa84b",
+      "official_domain": "westbow.ca",
+      "found_on": "https://www.westbowgroup.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "bioscript",
+      "company": "BioScript Solutions",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BIO5000BIOS/JobBoard/84b6fcd6-8994-4eef-b83b-3debe9cdc52b",
+      "official_domain": "bioscript.ca",
+      "found_on": "https://bioscript.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "rohitgroup",
+      "company": "Rohit Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ROH5100ROHG/JobBoard/659ce77d-2ac7-4604-8899-80c27552eb4e",
+      "official_domain": "rohitgroup.com",
+      "found_on": "https://rohitgroup.com/career/assistant-site-superintendent-assis001448/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "atstraffic",
+      "company": "ATS Traffic",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ATS5000ATST/JobBoard/03d98946-77ea-45a1-9048-411ce7965d53",
+      "official_domain": "atstraffic.ca",
+      "found_on": "https://www.atstraffic.ca/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "friesens",
+      "company": "Friesens",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/FRI5000FRIE/JobBoard/01929014-a5d7-4ba6-aec7-4844301ca26a",
+      "official_domain": "friesens.com",
+      "found_on": "https://www.friesens.com/friesens-way/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "fruitdor",
+      "company": "Fruit d'Or",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/FRU5100FRUIT/JobBoard/91103632-8052-480e-a5b0-a6028d640577",
+      "official_domain": "fruitdor.ca",
+      "found_on": "https://fruitdor.ca/fr/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "redsunfarms",
+      "company": "Red Sun Farms",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/RED5100RDSN/JobBoard/96b9f648-6e6e-4482-8f29-3d1c5c95840b",
+      "official_domain": "redsunfarms.com",
+      "found_on": "https://www.redsunfarms.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "rometlimited",
+      "company": "Romet",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ROM5000ROME/JobBoard/a8ffebfc-a1d0-4aed-817d-c201dbe5b74e",
+      "official_domain": "rometlimited.com",
+      "found_on": "https://www.rometlimited.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "sifton",
+      "company": "Sifton Properties",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SIF5000SIFT/JobBoard/1aef6bdd-bde3-402a-9fd6-410892be2cde",
+      "official_domain": "sifton.com",
+      "found_on": "https://sifton.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "southmedic",
+      "company": "Southmedic",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SOU5000STHI/JobBoard/c43bed41-1663-4b92-82f0-b450099efe8e",
+      "official_domain": "southmedic.com",
+      "found_on": "https://www.southmedic.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "terraproinc",
+      "company": "TerraPro",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TER5100TPRO/JobBoard/8ec43040-dfbf-4be0-b8ef-c365686481b8",
+      "official_domain": "terraproinc.com",
+      "found_on": "https://terraproinc.com/about-us/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "skeenagoldsilver",
+      "company": "Skeena Resources",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SKE5000SKEE/JobBoard/35a47425-9107-4514-9f5c-461efe3eca8d",
+      "official_domain": "skeenagoldsilver.com",
+      "found_on": "https://skeenagoldsilver.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "cccu",
+      "company": "Coastal Community Credit Union",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/COA5000COAC/JobBoard/826fa158-d71b-4b6e-b293-aac1f9402061",
+      "official_domain": "cccu.ca",
+      "found_on": "https://cccu.ca/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "boulevardclub",
+      "company": "Boulevard Club",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BOU5000BOUC/JobBoard/9a78ad26-4a86-42ed-a033-6787e9387758",
+      "official_domain": "boulevardclub.com",
+      "found_on": "https://www.boulevardclub.com/Contact/Careers.aspx",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "rpia",
+      "company": "RP Investment Advisors",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/RPI5100RPIA/JobBoard/bfc9bde6-afb0-47b5-8769-7195a8925e70",
+      "official_domain": "rpia.ca",
+      "found_on": "https://rpia.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "ctdi",
+      "company": "CTDI Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/COM1019CTDI1/JobBoard/ab728dae-48cf-43af-8869-6b591e5d9495",
+      "official_domain": "ctdi.com",
+      "found_on": "https://www.ctdi.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "o2ebrands",
+      "company": "O2E Brands (1-800-GOT-JUNK?)",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/OEB5000OEBI/JobBoard/9eca249f-c54e-407e-b0ac-e9b01432f1d9",
+      "official_domain": "o2ebrands.com",
+      "found_on": "https://www.o2ebrands.com/jobs",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "dejero",
+      "company": "Dejero",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/DEJ5000DEJER/JobBoard/8854e1d8-3cd7-41f7-8c18-8b59d223a74d",
+      "official_domain": "dejero.com",
+      "found_on": "https://www.dejero.com/career/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "aggrowth",
+      "company": "Ag Growth International (AGI)",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/AGG5000AGGI/JobBoard/9b41e3e2-b762-4958-ab22-a39a7f758b0b",
+      "official_domain": "aggrowth.com",
+      "found_on": "https://www.aggrowth.com/en-us/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "unilock",
+      "company": "Unilock",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/UNI5001UNIL/JobBoard/d1b58b9f-8f00-482a-b9de-d1f292524094",
+      "official_domain": "unilock.com",
+      "found_on": "https://unilock.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "paymentus",
+      "company": "Paymentus Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/PAY5000PAYCC/JobBoard/577632a2-3244-45f9-8cc3-e1457962ea52",
+      "official_domain": "paymentus.com",
+      "found_on": "https://www.paymentus.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "vecima",
+      "company": "Vecima Networks",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/VEC5000VECI/JobBoard/398abd11-b7b6-4ed8-97a3-1917adaf2676",
+      "official_domain": "vecima.com",
+      "found_on": "https://vecima.com/company/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "windsorsalt",
+      "company": "Windsor Salt",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/MOR1010MORTN/JobBoard/9c63f776-a911-4c5f-998a-9cd2eb55843c",
+      "official_domain": "windsorsalt.com",
+      "found_on": "https://windsorsalt.com/about-us/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "mortonsalt",
+      "company": "Morton Salt Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/KIS1002KUSAH/JobBoard/958cace5-1877-49fd-b382-a1345084e259",
+      "official_domain": "mortonsalt.com",
+      "found_on": "https://www.mortonsalt.com/explore-our-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "craftsmancollision",
+      "company": "Craftsman Collision",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CRA5100CCLD/JobBoard/3ce97e3a-c3f6-45a9-9952-4d2f7458b385",
+      "official_domain": "craftsmancollision.com",
+      "found_on": "https://craftsmancollision.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "simmonsfoods",
+      "company": "Simmons Pet Food Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/SIM1010SMPF/JobBoard/6f7aad9a-4c91-42aa-8356-8977aa25a2a4",
+      "official_domain": "simmonsfoods.com",
+      "found_on": "https://workatsimmons.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "concordegroup",
+      "company": "Concorde Entertainment Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CON5100CNPD/JobBoard/14f6bfd5-47bb-479f-b7bd-c7e5c8b1a206",
+      "official_domain": "concordegroup.ca",
+      "found_on": "https://www.concordegroup.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "yaskawa",
+      "company": "Yaskawa Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/YAS1000YAAMI/JobBoard/8a2317d2-a61e-4259-a857-722d164a211c",
+      "official_domain": "yaskawa.com",
+      "found_on": "https://www.yaskawa.com/about-us/careers/search-jobs",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "mda",
+      "company": "MDA Space",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MAC5000MCDW/JobBoard/664818ff-3594-4bec-9f30-3394e59e19f3",
+      "official_domain": "mda.space",
+      "found_on": "https://mda.space/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "lantheus",
+      "company": "Lantheus Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/LAN1018LMII/JobBoard/8cb8bdef-5c4b-4689-a408-96fe4b0a207e",
+      "official_domain": "lantheus.com",
+      "found_on": "https://www.lantheus.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "bonlook",
+      "company": "BonLook",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/FYI5000FYID/JobBoard/2f3e3a2c-3619-47a0-bb50-59b6f5e6300e",
+      "official_domain": "bonlook.com",
+      "found_on": "https://www.bonlook.com/pages/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "fueltransport",
+      "company": "Fuel Transport",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/FUE5000FTINC/JobBoard/46e190a8-afd2-4ff1-ada3-b19fc8b76afe",
+      "official_domain": "fueltransport.com",
+      "found_on": "https://fueltransport.com/careers/us/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "alsco",
+      "company": "Alsco Uniforms Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/ALS1001ALSCO/JobBoard/0a8883de-4664-4282-8752-c5658e72bf32",
+      "official_domain": "alsco.ca",
+      "found_on": "https://alsco.ca/en-ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "myebus",
+      "company": "Ebus",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/STU1002STOA/JobBoard/9511cd46-b393-4474-8576-e9f034c32488",
+      "official_domain": "myebus.ca",
+      "found_on": "https://www.myebus.ca/join-our-team/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "berlitz",
+      "company": "Berlitz Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/BER1010BERLA/JobBoard/e29139b4-d372-4d70-a3ff-bd197b49e894",
+      "official_domain": "berlitz.com",
+      "found_on": "https://www.berlitz.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "allnorth",
+      "company": "Allnorth",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ALL5002ANRTH/JobBoard/dd821ec3-aa89-4d88-a0bc-09ebdca32170",
+      "official_domain": "allnorth.com",
+      "found_on": "https://www.allnorth.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "voyav",
+      "company": "Voyageur Aviation",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/VOY5000VOYA/JobBoard/f10caa44-16c9-4114-8459-9170e6cc9b39",
+      "official_domain": "voyav.com",
+      "found_on": "https://www.voyav.com/careers.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "alterna",
+      "company": "Alterna Savings",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ALT5000ASCUL/JobBoard/5cf23382-2cd5-42f4-8a95-48fc4c5822db",
+      "official_domain": "alterna.ca",
+      "found_on": "https://www.alterna.ca/en/about-us/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "acu",
+      "company": "Assiniboine Credit Union",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ASS5000ACUL/JobBoard/9396fe2a-bb59-4d60-9067-2bc2be5427c3",
+      "official_domain": "acu.ca",
+      "found_on": "https://www.acu.ca/work-at-acu",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "conexus",
+      "company": "Conexus Credit Union",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CON5000/JobBoard/da1778b8-b4a6-71d7-f1d0-e2bf367809e1",
+      "official_domain": "conexus.ca",
+      "found_on": "https://www.conexus.ca/personal",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "oslerlaw",
+      "company": "Osler",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CAR5001CARS/JobBoard/65254eda-a168-4846-86ed-442ed6042262",
+      "official_domain": "osler.com",
+      "found_on": "https://www.osler.com/en/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "modernniagara",
+      "company": "Modern Niagara",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MOD5000MONG/JobBoard/a0891200-a909-4c18-b8db-3bd0e1006828",
+      "official_domain": "modernniagara.com",
+      "found_on": "https://modernniagara.com/careers/our-career-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "gdi",
+      "company": "GDI Integrated Facility Services and Ainsworth",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/GDI5000GDFS/JobBoard/b2c47b9f-5e35-4296-a397-8ef4f9597822",
+      "official_domain": "gdi.com",
+      "found_on": "https://gdi.com/join-us/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "alamosgold",
+      "company": "Alamos Gold",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ALA5000ALAG/JobBoard/63c26905-d7c5-4e50-933f-60cc2d69067f",
+      "official_domain": "alamosgold.com",
+      "found_on": "https://www.alamosgold.com/careers/default.aspx",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "brandt",
+      "company": "Brandt Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BRA5100BRCS/JobBoard/c4b12519-25d7-498d-beef-f1ffb71c4d54",
+      "official_domain": "brandt.ca",
+      "found_on": "https://www.brandt.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "wajax",
+      "company": "Wajax",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/WAJ5000/JobBoard/6ad8af81-3d19-6c66-9749-fa640267ce98",
+      "official_domain": "wajax.com",
+      "found_on": "https://www.wajax.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "highlinerfoods",
+      "company": "High Liner Foods",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/HIG5000/JobBoard/1759e4e9-be78-e7e5-a0d6-292be61bb45e",
+      "official_domain": "highlinerfoods.com",
+      "found_on": "https://www.highlinerfoods.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "menziesaviation",
+      "company": "Menzies Aviation",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/MEN1002MENZI/JobBoard/c62dfe4d-64ad-4642-8cd0-17a30715a697",
+      "official_domain": "menziesaviation.com",
+      "found_on": "https://menziesaviation.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "russelmetals",
+      "company": "Russel Metals",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/RUS5000RUME/JobBoard/2c9eb4de-0808-4f40-b4f2-98e190b8f525",
+      "official_domain": "russelmetals.com",
+      "found_on": "https://www.russelmetals.com/en/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "schlegelvillages",
+      "company": "Schlegel Villages",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/SCH5000SVIA/JobBoard/eb652459-5c2f-4009-91d3-8f54e2778eca",
+      "official_domain": "schlegelvillages.com",
+      "found_on": "https://schlegelvillages.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "mazda",
+      "company": "Mazda Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MAZ5000MAZC/JobBoard/40e3aa93-9753-4857-b275-27296a2f8c60",
+      "official_domain": "mazda.ca",
+      "found_on": "https://www.mazda.ca/en/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "naturespath",
+      "company": "Nature's Path",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/NAT5000NATUR/JobBoard/dd2692af-6e2b-4330-abd8-ee8736002e07",
+      "official_domain": "naturespath.com",
+      "found_on": "https://naturespath.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "winpak",
+      "company": "Winpak",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/WIN5002WNP/JobBoard/9bd3488f-78c1-4ace-82f5-8a1e8aebd7c9",
+      "official_domain": "winpak.com",
+      "found_on": "https://www.winpak.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "robert",
+      "company": "Groupe Robert",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/GRO5003GROR/JobBoard/a7174d1f-1807-4371-b6ce-a1a27dbc7d71",
+      "official_domain": "robert.ca",
+      "found_on": "https://www.robert.ca/fr/carrieres/choisissez-votre-carriere-chez-groupe-robert",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "parklawncorp",
+      "company": "Park Lawn Corporation",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/SIG1005SIGM/JobBoard/25f0a774-289e-4deb-a0c0-2982887ab0ba",
+      "official_domain": "parklawncorp.com",
+      "found_on": "https://www.parklawncorp.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "buildabear",
+      "company": "Build-A-Bear Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/BUI1005BABW/JobBoard/621885b8-8801-434c-83f1-c5e38d84ac03",
+      "official_domain": "buildabear.com",
+      "found_on": "https://www.buildabear.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "stepenergyservices",
+      "company": "STEP Energy Services",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/STE5005SEEP/JobBoard/36169e92-ed1b-40fd-afd8-17e31780054c",
+      "official_domain": "stepenergyservices.com",
+      "found_on": "https://www.stepenergyservices.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "adfgroup",
+      "company": "ADF Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ADF5000ADFG/JobBoard/41441fd2-b371-4c98-a5fd-a1c75ffe73f8",
+      "official_domain": "adfgroup.com",
+      "found_on": "https://adfgroup.com/en/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "airdberlis",
+      "company": "Aird & Berlis",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MAX5000MAXIM/JobBoard/09356eeb-3819-45a5-a3ba-86a97668872c",
+      "official_domain": "airdberlis.com",
+      "found_on": "https://www.airdberlis.com/join-us",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "allweatherwindows",
+      "company": "All Weather Windows",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ALL5000AWWL/JobBoard/d2145db8-df7a-445f-a25e-21bb715d1c0a",
+      "official_domain": "allweatherwindows.com",
+      "found_on": "https://allweatherathome.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "bigwhite",
+      "company": "Big White Ski Resort",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BIG5000BWS/JobBoard/82055b09-a7b4-4455-aebd-3ae353121ee5",
+      "official_domain": "bigwhite.com",
+      "found_on": "https://www.bigwhite.com/employment-centre",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "flatironcorp",
+      "company": "Flatiron",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/DRA1001DRAGA/JobBoard/6b3d3550-c9ae-473d-8059-993d67c4769d",
+      "official_domain": "flatironcorp.com",
+      "found_on": "https://www.fdcorp.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "germainhotels",
+      "company": "Groupe Germain Hotels",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/GRO5006GRGEI/JobBoard/c725386f-f3f1-4e11-803c-94583205f547",
+      "official_domain": "germainhotels.com",
+      "found_on": "https://www.germainhotels.com/en/404?url=%2Fcareers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "hallmark",
+      "company": "Hallmark Cards Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/HAL1009HLLI/JobBoard/c4f55dc1-8c1a-49e7-b1f2-e37904c2b261",
+      "official_domain": "hallmark.ca",
+      "found_on": "https://www.hallmark.ca/en/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "hopewell",
+      "company": "Hopewell Development",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/HOP5101HRML/JobBoard/d59f39ba-d53b-4ddc-a86c-b1477a20f536",
+      "official_domain": "hopewell.com",
+      "found_on": "https://www.hopewell.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "innvesthotels",
+      "company": "InnVest Hotels",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/INN5003IVHG/JobBoard/33f54055-5e8b-4629-84fb-f532112f562a",
+      "official_domain": "innvesthotels.com",
+      "found_on": "https://innvesthotels.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "lerners",
+      "company": "Lerners",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/LER5000LESLP/JobBoard/33f9f742-fabd-435d-b227-2bbe56a8ada0",
+      "official_domain": "lerners.ca",
+      "found_on": "https://lerners.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "mawer",
+      "company": "Mawer",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MAW5000MAIM/JobBoard/3f78f9b9-d39a-d361-1db7-d1d2ab5df39b",
+      "official_domain": "mawer.com",
+      "found_on": "https://www.mawer.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "messerca",
+      "company": "Messer Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/MES1005MESR/JobBoard/dbd63926-d756-486f-a254-b2a6ede1d26e",
+      "official_domain": "messer-ca.com",
+      "found_on": "https://messer-ca.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "mosaicforests",
+      "company": "Mosaic Forest Management",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TIM5001TWFCO/JobBoard/d4103810-eecc-473b-8637-cddff8a278c5",
+      "official_domain": "mosaicforests.com",
+      "found_on": "https://www.mosaicforests.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "pwt",
+      "company": "Pacific Western Transportation",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/STU1002STOA/JobBoard/9cf6502c-0f3a-444a-92c3-5adb3c5d104f",
+      "official_domain": "pwt.ca",
+      "found_on": "https://pwt.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "perkinswill",
+      "company": "Perkins&Will",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/PER1007PWILL/JobBoard/0ca393a4-bf82-4db6-acae-91e6a0315a4a",
+      "official_domain": "perkinswill.com",
+      "found_on": "https://perkinswill.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "richter",
+      "company": "Richter",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/RSM5000RSMR/JobBoard/9955c100-ba14-4c75-94ed-f927d582cf80",
+      "official_domain": "richter.ca",
+      "found_on": "https://www.richter.ca/our-firm-and-people/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "rjc",
+      "company": "RJC Engineers",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/REA5000RJC/JobBoard/4e6c3563-6fd9-46b3-8409-372fb641b293",
+      "official_domain": "rjc.ca",
+      "found_on": "https://www.rjc.ca/people/careers/current-opportunities/691-.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "steeleauto",
+      "company": "Steele Auto Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/STE5002SAGL/JobBoard/e2794117-8328-4f04-89e6-81160179438f",
+      "official_domain": "steeleauto.com",
+      "found_on": "https://steeleauto.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "thyssenmining",
+      "company": "Thyssen Mining",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/THY5000TMCCL/JobBoard/4254b2f0-528b-4ea6-8c16-29293ba8869e",
+      "official_domain": "thyssenmining.com",
+      "found_on": "https://www.thyssenmining.com/tm-jobs/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "haventreebank",
+      "company": "Haventree Bank",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/HAV5100HBANK/JobBoard/cac8df59-088b-4449-aa9d-7a419f8521f1",
+      "official_domain": "haventreebank.com",
+      "found_on": "https://www.haventreebank.com/en-CA/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "wellingtonaltus",
+      "company": "Wellington-Altus",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/WEL5000WLAP/JobBoard/7ec8ee0e-5cdd-4b4d-b008-fe41c13ddc8b",
+      "official_domain": "wellington-altus.ca",
+      "found_on": "https://wellington-altus.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "sandvine",
+      "company": "Sandvine",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/PRO1053PROC/JobBoard/d6eed263-4950-420d-b9f8-5b1a441c931e",
+      "official_domain": "sandvine.com",
+      "found_on": "https://www.applogicnetworks.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "matrox",
+      "company": "Matrox",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MAT5002MARX/JobBoard/69a03e48-0d5a-46df-9cba-fbcc2c7a9dbc",
+      "official_domain": "matrox.com",
+      "found_on": "https://video.matrox.com/en/company/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "bflcanada",
+      "company": "BFL Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/BFL5000BFLCA/JobBoard/f11088c0-b19d-40ef-8140-c553b5ed8fb8",
+      "official_domain": "bflcanada.ca",
+      "found_on": "https://www.bflcanada.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "markanthony",
+      "company": "Mark Anthony Group",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting2.ultipro.com/MAR5000MAG/JobBoard/8febf0ae-8776-428e-b625-2faa005b7fc1",
+      "official_domain": "markanthony.com",
+      "found_on": "https://markanthony.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "alteaactive",
+      "company": "Altea Active",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ALT5002ALAC/JobBoard/02359fd6-8671-4261-ae97-16dfab3fd29e",
+      "official_domain": "alteaactive.com",
+      "found_on": "https://alteaactive.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "movatiathletic",
+      "company": "Movati Athletic",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MOV5000MOVA/JobBoard/a3eb4794-3747-4b87-b8a8-27bb2a58da9d",
+      "official_domain": "movatiathletic.com",
+      "found_on": "https://movatiathletic.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "hazelview",
+      "company": "Hazelview",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TIM5000TIMAM/JobBoard/b50f0a70-20ee-41f4-af4d-b767b57886dd",
+      "official_domain": "hazelview.com",
+      "found_on": "https://www.hazelview.com/careers-and-culture",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "homestead",
+      "company": "Homestead Land Holdings",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/HOM5000HLHL/JobBoard/6703244a-ec57-4b7c-8459-3021b0c1c167",
+      "official_domain": "homestead.ca",
+      "found_on": "https://www.homestead.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "hammondpowersolutions",
+      "company": "Hammond Power",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/HAM5000HAMM/JobBoard/d886e470-2a21-498f-9532-54d7b09cb302",
+      "official_domain": "hammondpowersolutions.com",
+      "found_on": "https://americas.hammondpowersolutions.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "rjburnside",
+      "company": "R.J. Burnside",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/RJB5000RJB/JobBoard/97e4b211-71fc-4d15-a97b-b11737d9764d",
+      "official_domain": "rjburnside.com",
+      "found_on": "https://www.rjburnside.com/working-with-burnside/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "pinchin",
+      "company": "Pinchin",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/PIN5100PINCH/JobBoard/9a8366c3-1176-4a5a-a975-6d3d69566f75",
+      "official_domain": "pinchin.com",
+      "found_on": "https://www.pinchin.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "hhangus",
+      "company": "HH Angus",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/HHA5000HHAA/JobBoard/7975045a-4360-4990-91b1-b0a05242192c",
+      "official_domain": "hhangus.com",
+      "found_on": "https://hhangus.com/job-listings-students/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "gwrr",
+      "company": "Genesee Wyoming Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/GEN1025/JobBoard/37481dc2-ddb2-1941-a0f9-befbbf45ab11",
+      "official_domain": "gwrr.com",
+      "found_on": "https://www.gwrr.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "fyidoctors",
+      "company": "FYihealth group (FYidoctors)",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/FYI5000FYID/JobBoard/3d8debde-b43d-451a-9d95-37584008133f",
+      "official_domain": "fyidoctors.com",
+      "found_on": "https://careers.fyidoctors.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "dream",
+      "company": "Dream Unlimited",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/DRE5000DOMC/JobBoard/641409c4-22a9-4262-b1c5-14ed9a4d73fb",
+      "official_domain": "dream.ca",
+      "found_on": "https://dream.ca/careersculture/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "tolko",
+      "company": "Tolko",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/TOL5000/JobBoard/a371167d-d0c1-0982-5dd6-b31a75098002",
+      "official_domain": "tolko.com",
+      "found_on": "https://tolko.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "atlanticpackaging",
+      "company": "Atlantic Packaging",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ATL5003ALPK/JobBoard/77a570b3-57a8-4408-8e2f-50e6ebfb4deb",
+      "official_domain": "atlantic.ca",
+      "found_on": "https://atlantic.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "cargojet",
+      "company": "Cargojet",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CAR5000CJT/JobBoard/3bdb0a52-04dc-4fa4-91cd-d80afd88843d",
+      "official_domain": "cargojet.com",
+      "found_on": "https://cargojet.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "studenttransportation",
+      "company": "Student Transportation of Canada",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.com/STU1002STOA/JobBoard/958c452d-0402-4b87-aa52-a9d851f56c1f",
+      "official_domain": "ridesta.com",
+      "found_on": "https://ridesta.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "italiancentre",
+      "company": "Italian Centre Shop",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/ITA5100ICSL/JobBoard/bdd1ca5b-6c14-4de5-a728-1cc23349de0a",
+      "official_domain": "italiancentre.ca",
+      "found_on": "https://www.italiancentre.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "canucks",
+      "company": "Canucks Sports & Entertainment",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/CAN5003AQG/JobBoard/0b25b0b4-cd16-4e0e-95ff-c1d82f3eb4a4",
+      "official_domain": "canucks.com",
+      "found_on": "https://jobs.canucks.com/?_ga=1.250402639.837776307.1469035065",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "herculesslr",
+      "company": "Hercules SLR",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/HER5000HRCL/JobBoard/c77e76a1-065b-4828-b4bb-79eae965ccac",
+      "official_domain": "herculesslr.com",
+      "found_on": "https://www.herculeslifting.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there."
+    },
+    {
+      "id": "levistrauss",
+      "company": "Levi Strauss & Co. Canada",
+      "adapter": "workday",
+      "url": "https://levistraussandco.wd5.myworkdayjobs.com/External",
+      "official_domain": "levistrauss.com",
+      "found_on": "https://www.levistrauss.com/work-with-us/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "levistraussandco.wd5.myworkdayjobs.com",
+      "tenant": "levistraussandco",
+      "site": "External",
+      "max_pages_per_run": 15,
+      "applied_facets": {
+        "Location_Country": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "refresh_hours": 168,
+      "places": {
+        "Conestoga \\(7116\\), CAN": "Waterloo, ON"
+      }
+    },
+    {
+      "id": "brookfieldproperties",
+      "company": "Brookfield Properties and Brookfield Residential",
+      "adapter": "workday",
+      "url": "https://brookfield.wd5.myworkdayjobs.com/brookfieldproperties",
+      "official_domain": "brookfieldresidential.com",
+      "found_on": "https://www.brookfieldresidential.com/careers",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "brookfield.wd5.myworkdayjobs.com",
+      "tenant": "brookfield",
+      "site": "brookfieldproperties",
+      "max_pages_per_run": 15,
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "refresh_hours": 168
+    },
+    {
+      "id": "biovectra",
+      "company": "Agilent Canada (BIOVECTRA)",
+      "adapter": "workday",
+      "url": "https://agilent.wd5.myworkdayjobs.com/Agilent_Careers",
+      "official_domain": "agilent.com",
+      "found_on": "https://careers.agilent.com/index.html",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "agilent.wd5.myworkdayjobs.com",
+      "tenant": "agilent",
+      "site": "Agilent_Careers",
+      "max_pages_per_run": 15,
+      "place_wording": {
+        "^Canada-Remote Location-Greater (.+) Area$": "\\1",
+        "^Canada-(?:Remote Location-)?(.+?)-(.+)$": "\\2, \\1",
+        "^Canada-(?:Remote Location-)?(.+)$": "\\1"
+      },
+      "applied_facets": {
+        "locationCountry": [
+          "a30a87ed25634629aa6c3958aa2b91ea"
+        ]
+      },
+      "applied_facets_note": "Canada only: it lists jobs in several countries (Workday's own Country filter).",
+      "refresh_hours": 168
+    },
+    {
+      "id": "alpineaerotech",
+      "company": "Alpine Aerotech",
+      "adapter": "workday",
+      "url": "https://alterra.wd1.myworkdayjobs.com/AlpineAerotech",
+      "official_domain": "alpineaerotech.com",
+      "found_on": "https://www.alterramtn.co/en/careers",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "alterra.wd1.myworkdayjobs.com",
+      "tenant": "alterra",
+      "site": "AlpineAerotech",
+      "max_pages_per_run": 15,
+      "refresh_hours": 168
+    },
+    {
+      "id": "bdcanada",
+      "company": "BD Canada",
+      "adapter": "workday",
+      "url": "https://bdx.wd1.myworkdayjobs.com/EXTERNAL_CAREER_SITE_CANADA",
+      "official_domain": "bd.com",
+      "found_on": "https://jobs.bd.com/en",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "slow": true,
+      "slow_note": "Workday turns GitHub's computers away (HTTP 429) after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
+      "crawl_delay": 5,
+      "host": "bdx.wd1.myworkdayjobs.com",
+      "tenant": "bdx",
+      "site": "EXTERNAL_CAREER_SITE_CANADA",
+      "max_pages_per_run": 15,
+      "place_wording": {
+        "^CAN(?: -)? (Mississauga) - .*$": "\\1, ON",
+        "^CAN(?: -)? (Quebec) - .*$": "QC",
+        "^CAN - (.+)$": "\\1"
+      },
+      "refresh_hours": 168
+    },
+    {
+      "id": "lifemark",
+      "company": "Lifemark Health Group",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=fece8f4b-0227-4caf-9cd1-0b464217347b&ccId=19000101_000001&type=MP&lang=en_CA",
+      "official_domain": "lifemark.ca",
+      "found_on": "https://www.lifemark.ca/careers",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "cid": "fece8f4b-0227-4caf-9cd1-0b464217347b",
+      "ccId": "19000101_000001",
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (361 jobs listed that day)."
+    },
+    {
+      "id": "cleanharbors",
+      "company": "Clean Harbors Canada",
+      "adapter": "camh_oracle",
+      "url": "https://epyc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CLH-US/jobs",
+      "official_domain": "cleanharbors.com",
+      "found_on": "https://careers.cleanharbors.com/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "country": "CA",
+      "host": "epyc.fa.us2.oraclecloud.com",
+      "site_number": "CLH-US",
+      "site_name": "CLH-US",
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (83 jobs listed that day)."
+    },
+    {
+      "id": "ipsos",
+      "company": "Ipsos Canada",
+      "adapter": "camh_oracle",
+      "url": "https://ecqf.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/IpsosCareers/jobs",
+      "official_domain": "ipsos.com",
+      "found_on": "https://www.ipsos.com/en/careers",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "country": "CA",
+      "host": "ecqf.fa.em2.oraclecloud.com",
+      "site_number": "IpsosCareers",
+      "site_name": "IpsosCareers",
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (13 jobs listed that day)."
+    },
+    {
+      "id": "scor",
+      "company": "SCOR Canada",
+      "adapter": "camh_oracle",
+      "url": "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/jobs",
+      "official_domain": "scor.com",
+      "found_on": "https://www.scor.com/en/careers/you-us",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "country": "CA",
+      "host": "fa-errt-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site_number": "CX_2001",
+      "site_name": "CX_2001",
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (2 jobs listed that day)."
+    },
+    {
+      "id": "miracleear",
+      "company": "Miracle-Ear Canada (Amplifon)",
+      "adapter": "camh_oracle",
+      "url": "https://efuf.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "official_domain": "amplifon.com",
+      "found_on": "https://www.amplifon.com/ca/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "country": "CA",
+      "host": "efuf.fa.em2.oraclecloud.com",
+      "site_number": "CX_1",
+      "site_name": "CX_1",
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (11 jobs listed that day)."
+    },
+    {
+      "id": "hdr",
+      "company": "HDR",
+      "adapter": "taleo_classic",
+      "url": "https://hdr.taleo.net/careersection/ex/jobsearch.ftl?lang=en",
+      "official_domain": "hdrinc.com",
+      "found_on": "https://www.hdrinc.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "host": "hdr.taleo.net",
+      "section": "ex",
+      "canada_only": true,
+      "max_pages_per_run": 200,
+      "refresh_hours": 168,
+      "note": "2026-12-25: its list holds 2,106 jobs worldwide, more than the safety limit of 1,500, and has no filter for Canada yet. Off."
+    },
+    {
+      "id": "lockton",
+      "company": "Lockton Canada",
+      "adapter": "taleo_classic",
+      "url": "https://lockton.taleo.net/careersection/lkt_jsa_ext_cs/jobsearch.ftl?lang=en",
+      "official_domain": "lockton.com",
+      "found_on": "https://careers.lockton.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "host": "lockton.taleo.net",
+      "section": "lkt_jsa_ext_cs",
+      "canada_only": true,
+      "max_pages_per_run": 200,
+      "refresh_hours": 168,
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
+    },
+    {
+      "id": "hok",
+      "company": "HOK",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/hok/CANDIDATEPORTAL/jobs",
+      "official_domain": "hok.com",
+      "found_on": "https://www.hok.com/people/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: 155 jobs worldwide, the first 10 all abroad. Off until a full run shows some in Canada."
+    },
+    {
+      "id": "laronde",
+      "company": "La Ronde",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/fr-CA/sixflags/LaRonde/jobs",
+      "official_domain": "laronde.com",
+      "found_on": "https://laronde.com/jobs/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (3 jobs listed that day)."
+    },
+    {
+      "id": "stellajones",
+      "company": "Stella-Jones",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/stellajones/stellajonescan/jobs",
+      "official_domain": "stella-jones.com",
+      "found_on": "https://www.stella-jones.com/en/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
+    },
+    {
+      "id": "maximus",
+      "company": "Maximus Canada",
+      "adapter": "avature",
+      "url": "https://maximus.avature.net/careers/SearchJobs",
+      "official_domain": "maximuscanada.ca",
+      "found_on": "https://maximuscanada.ca/en/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "canada_only": true,
+      "max_pages_per_run": 300,
+      "also_official": [
+        "maximus.avature.net"
+      ],
+      "also_official_note": "maximuscanada.ca's careers page leads to maximus.avature.net, its own hiring site, checked 2026-12-24.",
+      "refresh_hours": 168,
+      "note": "2026-12-25: the job list was not found on the page: its layout needs another look. Off."
+    },
+    {
+      "id": "smurfitwestrock",
+      "company": "Smurfit Westrock Canada",
+      "adapter": "avature",
+      "url": "https://westrockta.avature.net/en_US/careers/SearchJobs",
+      "official_domain": "smurfitwestrock.com",
+      "found_on": "https://www.smurfitwestrock.com/careers/jobs",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "canada_only": true,
+      "max_pages_per_run": 300,
+      "also_official": [
+        "westrockta.avature.net"
+      ],
+      "also_official_note": "smurfitwestrock.com's careers page leads to westrockta.avature.net, its own hiring site, checked 2026-12-24.",
+      "refresh_hours": 168,
+      "note": "2026-12-25: robots.txt forbids its list; GitHub's reader still follows that. Off; for the owner's own scraper."
+    },
+    {
+      "id": "drax",
+      "company": "Drax Canada",
+      "adapter": "cornerstone",
+      "url": "https://draxgroup.csod.com/ux/ats/careersite/11/home?c=draxgroup",
+      "official_domain": "drax.com",
+      "found_on": "https://www.drax.com/careers/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (13 jobs listed that day)."
+    },
+    {
+      "id": "msc",
+      "company": "MSC Canada",
+      "adapter": "cornerstone",
+      "url": "https://msc.csod.com/ux/ats/careersite/4/home?c=msc",
+      "official_domain": "msc.com",
+      "found_on": "https://www.msc.com/en/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: 147 jobs worldwide, 1 of the first 10 in Canada (Montreal), and the list does not say the country. Off until it can be asked for Canada only."
+    },
+    {
+      "id": "swagelok",
+      "company": "Swagelok Canada",
+      "adapter": "phenom",
+      "url": "https://jobs.swagelok.com/us/en",
+      "official_domain": "swagelok.com",
+      "found_on": "https://jobs.swagelok.com/us/en",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "countries": [
+        "Canada"
+      ],
+      "max_pages_per_run": 300,
+      "refresh_hours": 168,
+      "note": "2026-12-25: the entry lacks its sitemap address. Off."
+    },
+    {
+      "id": "newflyer",
+      "company": "New Flyer (NFI Group)",
+      "adapter": "job_board_api",
+      "url": "https://apply.workable.com/new-flyer/",
+      "official_domain": "newflyer.com",
+      "found_on": "https://www.newflyer.com/company/careers/",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "platform": "workable",
+      "board": "new-flyer",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (29 jobs listed that day)."
+    },
+    {
+      "id": "rolandberger",
+      "company": "Roland Berger Canada",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/RolandBerger",
+      "official_domain": "rolandberger.com",
+      "found_on": "https://www.rolandberger.com/en/join/all-jobs",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "board": "RolandBerger",
+      "max_pages_per_run": 300,
+      "refresh_hours": 168,
+      "note": "2026-12-25: its list shows no jobs in Canada right now. Off; try again later."
+    },
+    {
+      "id": "uniprix",
+      "company": "Uniprix",
+      "adapter": "own_pages",
+      "url": "https://emplois.uniprix.com/emplois/",
+      "official_domain": "uniprix.com",
+      "found_on": "https://emplois.uniprix.com/emplois/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "job_path": "^/emploi/[a-z0-9-]+/?$",
+      "more_pages": "https://emplois.uniprix.com/emplois/page/{page}/",
+      "row_selector": "a.job-card",
+      "row_location": ".job-location span:nth-of-type(2)",
+      "home": "QC",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial.",
+      "place_wording": {
+        "^Ste-(.+)$": "Sainte-\\1",
+        "^St-(.+)$": "Saint-\\1"
+      }
+    },
+    {
+      "id": "nesto",
+      "company": "nesto",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/nesto/jobs",
+      "official_domain": "nesto.ca",
+      "found_on": "https://www.nesto.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "nesto.ca's careers page leads to ats.rippling.com/nesto, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "boosterjuice",
+      "company": "Booster Juice",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/booster-juice-corporate-office/jobs",
+      "official_domain": "boosterjuice.com",
+      "found_on": "https://boosterjuice.com/en-ca/pages/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "boosterjuice.com's careers page leads to ats.rippling.com/booster-juice-corporate-office, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "dwave",
+      "company": "D-Wave",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/d-wave-quantum/jobs",
+      "official_domain": "dwavesys.com",
+      "found_on": "https://www.dwavequantum.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "dwavesys.com's careers page leads to ats.rippling.com/d-wave-quantum, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "zymeworks",
+      "company": "Zymeworks",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/zymeworks-careers/jobs",
+      "official_domain": "zymeworks.com",
+      "found_on": "https://www.zymeworks.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "zymeworks.com's careers page leads to ats.rippling.com/zymeworks-careers, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "dialogue",
+      "company": "Dialogue",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/dialogue-fr/jobs",
+      "official_domain": "dialogue.co",
+      "found_on": "https://www.dialogue.co/en/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "dialogue.co's careers page leads to ats.rippling.com/dialogue-fr, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "krakenrobotics",
+      "company": "Kraken Robotics",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/kraken-robotics-inc/jobs",
+      "official_domain": "krakenrobotics.com",
+      "found_on": "https://www.krakenrobotics.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "krakenrobotics.com's careers page leads to ats.rippling.com/kraken-robotics-inc, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "josephhaulage",
+      "company": "Joseph Haulage",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/joseph-group-careers/jobs",
+      "official_domain": "josephhaulage.com",
+      "found_on": "https://josephgroup.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "josephhaulage.com's careers page leads to ats.rippling.com/joseph-group-careers, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "algo",
+      "company": "Algo Communication Products",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/algo-communication-products/jobs",
+      "official_domain": "algosolutions.com",
+      "found_on": "https://www.algosolutions.com/about/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "algosolutions.com's careers page leads to ats.rippling.com/algo-communication-products, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "cmls",
+      "company": "CMLS Financial",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/cmls/jobs",
+      "official_domain": "cmls.ca",
+      "found_on": "https://www.cmls.ca/who-we-are/our-people",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "cmls.ca's careers page leads to ats.rippling.com/cmls, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "purefacts",
+      "company": "PureFacts Financial Solutions",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/purefacts_jobs/jobs",
+      "official_domain": "purefacts.com",
+      "found_on": "https://purefacts.com/about/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "purefacts.com's careers page leads to ats.rippling.com/purefacts_jobs, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "peakpower",
+      "company": "Peak Power",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/peak-power-careers/jobs",
+      "official_domain": "peakpowerenergy.com",
+      "found_on": "https://peakpowerenergy.com/cleantech-jobs/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "peakpowerenergy.com's careers page leads to ats.rippling.com/peak-power-careers, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "fixnetwork",
+      "company": "Fix Network",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/fixnetwork/jobs",
+      "official_domain": "fixnetwork.com",
+      "found_on": "https://www.fixnetwork.com/en/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "fixnetwork.com's careers page leads to ats.rippling.com/fixnetwork, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "pythian",
+      "company": "Pythian",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/pythian/jobs",
+      "official_domain": "pythian.com",
+      "found_on": "https://www.pythian.com/about/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "pythian.com's careers page leads to ats.rippling.com/pythian, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "sterlingbrokers",
+      "company": "Sterling Capital Brokers",
+      "adapter": "rippling",
+      "url": "https://ats.rippling.com/sterling-careers/jobs",
+      "official_domain": "sterlingbrokers.com",
+      "found_on": "https://www.sterlingbrokers.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "ats.rippling.com"
+      ],
+      "also_official_note": "sterlingbrokers.com's careers page leads to ats.rippling.com/sterling-careers, its own job board there, checked 2026-12-25.",
+      "crawl_delay": 3,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "xanadu",
+      "company": "Xanadu",
+      "adapter": "hibob",
+      "url": "https://xanadu.careers.hibob.com/jobs",
+      "official_domain": "xanadu.ai",
+      "found_on": "https://www.xanadu.ai/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "xanadu.careers.hibob.com"
+      ],
+      "also_official_note": "xanadu.ai's careers page leads to xanadu.careers.hibob.com, its own hiring site, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "helcim",
+      "company": "Helcim",
+      "adapter": "hibob",
+      "url": "https://helcim.careers.hibob.com/jobs",
+      "official_domain": "helcim.com",
+      "found_on": "https://www.helcim.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "helcim.careers.hibob.com"
+      ],
+      "also_official_note": "helcim.com's careers page leads to helcim.careers.hibob.com, its own hiring site, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "communauto",
+      "company": "Communauto",
+      "adapter": "hibob",
+      "url": "https://communauto.careers.hibob.com/jobs",
+      "official_domain": "communauto.com",
+      "found_on": "https://communauto.com/carrieres-chez-communauto/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "communauto.careers.hibob.com"
+      ],
+      "also_official_note": "communauto.com's careers page leads to communauto.careers.hibob.com, its own hiring site, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "generalfusion",
+      "company": "General Fusion",
+      "adapter": "hibob",
+      "url": "https://generalfusion.careers.hibob.com/jobs",
+      "official_domain": "generalfusion.com",
+      "found_on": "https://generalfusion.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "generalfusion.careers.hibob.com"
+      ],
+      "also_official_note": "generalfusion.com's careers page leads to generalfusion.careers.hibob.com, its own hiring site, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "cmic",
+      "company": "CMiC",
+      "adapter": "hibob",
+      "url": "https://cmicglobal.careers.hibob.com/jobs",
+      "official_domain": "cmicglobal.com",
+      "found_on": "https://cmicglobal.com/about-us/culture-careers/our-culture",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "cmicglobal.careers.hibob.com"
+      ],
+      "also_official_note": "cmicglobal.com's careers page leads to cmicglobal.careers.hibob.com, its own hiring site, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "mnp",
+      "company": "MNP",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MNP5000MNPL/JobBoard/062c8fba-7371-4cd7-9e8a-94a0b8019ffc",
+      "official_domain": "mnp.ca",
+      "found_on": "https://www.mnp.ca/en/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there. Its board showed 303 jobs on 2026-12-25."
+    },
+    {
+      "id": "mnpcampus",
+      "company": "MNP",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/MNP5000MNPL/JobBoard/d1e870eb-9c8c-4ce5-88ee-9f042cf2a12f",
+      "official_domain": "mnp.ca",
+      "found_on": "https://www.mnp.ca/en/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-24, off: UKG's robots.txt forbids the service that fills its list. The owner allows reading it since 2026-12-24, but only his own scraper does so far (step 6 of docs/SCRAPER_PLAN.md): try it there. Its board showed 44 jobs on 2026-12-25."
+    },
+    {
+      "id": "zeifmans",
+      "company": "Zeifmans",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cafe67d0-0cba-466a-a0de-0d6fccac0527&ccId=9200442038561_2&type=MP&lang=en_CA",
+      "official_domain": "zeifmans.ca",
+      "found_on": "https://www.zeifmans.ca/career/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "cid": "cafe67d0-0cba-466a-a0de-0d6fccac0527",
+      "ccId": "9200442038561_2",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "tatasteel",
+      "company": "Tata Steel Minerals Canada",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=b36e0353-0351-4959-a16c-fff68dd1a71a&ccId=19000101_000001&type=MP&lang=en_CA",
+      "official_domain": "tatasteelcanada.com",
+      "found_on": "https://tatasteelcanada.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "cid": "b36e0353-0351-4959-a16c-fff68dd1a71a",
+      "ccId": "19000101_000001",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "westcanbulk",
+      "company": "Westcan Bulk Transport",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=82aecdc1-ce5e-4d29-bdd8-8ebee9889ddd&ccId=19000101_000001&type=MP&lang=en_CA",
+      "official_domain": "westcanbulk.ca",
+      "found_on": "https://www.westcanbulk.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "cid": "82aecdc1-ce5e-4d29-bdd8-8ebee9889ddd",
+      "ccId": "19000101_000001",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "kaneff",
+      "company": "Kaneff Group",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8e70ed2a-92ee-4cbe-9c7a-29b5a92ff03a&ccId=19000101_000001&type=MP&lang=en_CA",
+      "official_domain": "kaneff.com",
+      "found_on": "https://kaneff.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "cid": "8e70ed2a-92ee-4cbe-9c7a-29b5a92ff03a",
+      "ccId": "19000101_000001",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "amirqualitymeats",
+      "company": "Amir Quality Meats",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7672d6c9-3810-4739-8521-bcb01f905ecb&ccId=19000101_000001&type=MP&lang=en_CA",
+      "official_domain": "amirqualitymeats.com",
+      "found_on": "https://www.amirqualitymeats.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "cid": "7672d6c9-3810-4739-8521-bcb01f905ecb",
+      "ccId": "19000101_000001",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "iris",
+      "company": "IRIS",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=744da772-134a-4894-910b-b5540042110a&ccId=9200558179434_2&type=MP&lang=en_CA",
+      "official_domain": "iris.ca",
+      "found_on": "https://career.iris.ca/fr/carrieres/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "cid": "744da772-134a-4894-910b-b5540042110a",
+      "ccId": "9200558179434_2",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "ropergreyell",
+      "company": "Roper Greyell",
+      "adapter": "bamboohr",
+      "url": "https://ropergreyell.bamboohr.com/careers",
+      "official_domain": "ropergreyell.com",
+      "found_on": "https://ropergreyell.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "millards",
+      "company": "Millards",
+      "adapter": "bamboohr",
+      "url": "https://millards.bamboohr.com/careers",
+      "official_domain": "millards.com",
+      "found_on": "https://millards.com/career-opportunities-at-millard-rouse-rosebrugh-llp/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "shipenergy",
+      "company": "Energy Transportation Group",
+      "adapter": "bamboohr",
+      "url": "https://shipenergy.bamboohr.com/careers",
+      "official_domain": "shipenergy.com",
+      "found_on": "https://www.shipenergy.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "bgcengineering",
+      "company": "BGC Engineering",
+      "adapter": "bamboohr",
+      "url": "https://bgcengineering.bamboohr.com/careers",
+      "official_domain": "bgcengineering.ca",
+      "found_on": "https://www.bgcengineering.ca/careers-at-bgc/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "rcsconstruction",
+      "company": "rcs construction",
+      "adapter": "bamboohr",
+      "url": "https://rcsinc.bamboohr.com/careers",
+      "official_domain": "rcsinc.ca",
+      "found_on": "https://www.rcsinc.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "marant",
+      "company": "Marant Construction",
+      "adapter": "bamboohr",
+      "url": "https://marant.bamboohr.com/careers",
+      "official_domain": "marant.ca",
+      "found_on": "https://marant.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "eq3",
+      "company": "EQ3",
+      "adapter": "job_board_api",
+      "url": "https://eq3-ltd.breezy.hr/",
+      "official_domain": "eq3.com",
+      "found_on": "https://www.eq3.com/pages/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "platform": "breezy",
+      "board": "eq3-ltd",
+      "canada_only": true,
+      "also_official": [
+        "eq3-ltd.breezy.hr"
+      ],
+      "also_official_note": "eq3.com's careers page leads to eq3-ltd.breezy.hr, its own job board there, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "nandos",
+      "company": "Nando's Canada",
+      "adapter": "job_board_api",
+      "url": "https://nando-s.breezy.hr/",
+      "official_domain": "nandos.ca",
+      "found_on": "https://www.nandos.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "platform": "breezy",
+      "board": "nando-s",
+      "canada_only": true,
+      "also_official": [
+        "nando-s.breezy.hr"
+      ],
+      "also_official_note": "nandos.ca's careers page leads to nando-s.breezy.hr, its own job board there, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "scandinavian",
+      "company": "Scandinavian Building Services",
+      "adapter": "job_board_api",
+      "url": "https://scandinavian-building-services.breezy.hr/",
+      "official_domain": "scandinavianbuildingservices.com",
+      "found_on": "https://www.scandinavianbuildingservices.com/en-ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "platform": "breezy",
+      "board": "scandinavian-building-services",
+      "canada_only": true,
+      "also_official": [
+        "scandinavian-building-services.breezy.hr"
+      ],
+      "also_official_note": "scandinavianbuildingservices.com's careers page leads to scandinavian-building-services.breezy.hr, its own job board there, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "framestore",
+      "company": "Framestore",
+      "adapter": "job_board_api",
+      "url": "https://framestore.recruitee.com/",
+      "official_domain": "framestore.com",
+      "found_on": "https://www.framestore.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "platform": "recruitee",
+      "board": "framestore",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "originaljoes",
+      "company": "Original Joe's",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/originaljoescareers/jobs",
+      "official_domain": "originaljoes.ca",
+      "found_on": "https://www.originaljoes.ca/en/join-our-team.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "stateandmain",
+      "company": "State & Main",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/recipe/stateandmaincareers/jobs",
+      "official_domain": "stateandmain.ca",
+      "found_on": "https://www.stateandmain.ca/en/join-our-team.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "darefoods",
+      "company": "Dare Foods",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/darefoods/CANDIDATEPORTAL/jobs",
+      "official_domain": "darefoods.com",
+      "found_on": "https://www.darefoods.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "delproperty",
+      "company": "DEL Property Management",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/tridel/DPMClientCareersSite/jobs",
+      "official_domain": "delpropertymanagement.com",
+      "found_on": "https://www.delpropertymanagement.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "lane": "dayforce",
+      "canada_only": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "glaciermedia",
+      "company": "Glacier Media",
+      "adapter": "scout_talent",
+      "url": "https://glaciermediamobile.scouterecruit.net/",
+      "official_domain": "glaciermedia.ca",
+      "found_on": "https://glaciermedia.ca/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "glaciermediamobile.scouterecruit.net"
+      ],
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "kbl",
+      "company": "KBL Environmental",
+      "adapter": "scout_talent",
+      "url": "https://kbl.scouterecruit.net/",
+      "official_domain": "kbl.ca",
+      "found_on": "https://www.kbl.ca/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "kbl.scouterecruit.net"
+      ],
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "visiongroup",
+      "company": "Vision Group",
+      "adapter": "jobvite",
+      "url": "https://jobs.jobvite.com/visiongroup/jobs",
+      "official_domain": "thevisiongroup.com",
+      "found_on": "https://www.thevisiongroup.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "fortigo",
+      "company": "Fortigo Freight Services",
+      "adapter": "beaumont_jazzhr",
+      "url": "https://fortigofreightservicesinc.applytojob.com/apply",
+      "official_domain": "fortigofreight.com",
+      "found_on": "https://www.fortigofreight.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "lush",
+      "company": "Lush Canada",
+      "adapter": "pinpoint",
+      "url": "https://lush.pinpointhq.com/",
+      "official_domain": "lush.com",
+      "found_on": "https://weare.lush.com/maps/careers-map/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "feed": "https://lush.pinpointhq.com/jobs.rss",
+      "only_with": "(?m)^Location:.*(?:Canada|\\bBC\\b|Vancouver|Toronto|Ontario|Quebec)",
+      "also_official": [
+        "lush.pinpointhq.com"
+      ],
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
     },
     {
       "id": "winnipeg",
