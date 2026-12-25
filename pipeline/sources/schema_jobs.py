@@ -20,6 +20,7 @@ the site makes a new one at every visit (Enterprise Mobility: two months from no
 "more_sitemaps": further lists of job pages, for a site with one per language (Enterprise Mobility);
 "max_pages_per_run": at most this many job pages per run, new jobs first (Interior Health lists over 1,300);
 "job_host": the hiring site the employer's own page links to, when the job pages are there (Outward Bound Canada: employmenthero.com);
+"old_host": the site's former address, which its sitemap still names (Northern Health): its own current one is used instead;
 "job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
 "list_selector" (CSS; without a sitemap): only links in these parts of the list page, such as the rows that name Canada for an
 employer that also hires abroad (Uline: 'li:has(.jobLocation:-soup-contains(", Canada"))');
@@ -273,6 +274,8 @@ def list_jobs(source, fetch_fn, robots_fn):
             todo += [c for c in children if same_site(c, sm_url)]
         rows, seen = [], set()
         for u, lastmod in pages:
+            if source.get("old_host"):
+                u = u.replace(f"://{source['old_host']}/", f"://{urlsplit(base).netloc}/", 1)
             cu = canonical(ascii_url(u))
             if cu not in seen and is_job_url(cu, job_path, base):
                 seen.add(cu)
