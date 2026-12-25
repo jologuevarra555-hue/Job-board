@@ -48039,6 +48039,20 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "nhhcobourg",
+      "company": "Northumberland Hills Hospital",
+      "adapter": "own_pages",
+      "url": "https://nhh.ca/Careers/CurrentOpportunities",
+      "job_path": "(?i)^/careers/currentopportunities/career/\\d+/?$",
+      "official_domain": "nhh.ca",
+      "found_on": "https://nhh.ca/Careers/CurrentOpportunities",
+      "enabled": false,
+      "default_location": "Cobourg, ON",
+      "home": "Cobourg ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -49570,11 +49584,11 @@
         "https://www.hrhssa.org/leadership1.html"
       ],
       "doc_path": "/uploads/",
-      "skip_links": "(?i)job description",
+      "skip_links": "[Jj]ob [Dd]escription",
       "job_selector": ".colored-box-content",
       "title_selector": "strong",
-      "title_suffix": "(?i)\\s*Position Status:.*$",
-      "skip_titles": "(?i)\\binternal\\b",
+      "title_suffix": "\\s*Position [Ss]tatus:.*",
+      "skip_titles": "internal",
       "skip_titles_note": "Postings marked (INTERNAL) are for its own staff.",
       "official_domain": "hrhssa.org",
       "found_on": "https://www.hrhssa.org/join-our-team--rejoignez-notre-eacutequipe.html",
@@ -49597,7 +49611,7 @@
         "glowinthecloud.com"
       ],
       "also_official_note": "\"Apply Now\" on mahc.ca's careers page leads to jobs.glowinthecloud.com/mahccareers, checked 2026-12-25.",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Huntsville, ON",
       "home": "ON",
       "category": "public",
