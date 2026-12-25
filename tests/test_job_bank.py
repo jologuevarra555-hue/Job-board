@@ -16,6 +16,22 @@ LIST = (FIX / "job_bank_list.html").read_text(encoding="utf-8")
 DIRECT = (FIX / "job_bank_job_direct.html").read_text(encoding="utf-8")
 CIVIC = (FIX / "job_bank_job_civicjobs.html").read_text(encoding="utf-8")
 SOURCES = {s["id"]: s for s in json.loads((Path(__file__).parent.parent / "sources.json").read_text())["sources"]}
+# Durham's entry as it was until 2026-12-25; since then its own job site is read (PeopleSoft), so the sample is kept here.
+SOURCES["durham"] = {"id": "durham",
+                     "company": "Regional Municipality of Durham",
+                     "adapter": "job_bank",
+                     "url": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Region+of+Durham&fprov=ON",
+                     "employer": "(?:The )?(?:Regional Municipality|Region) of Durham",
+                     "official_domain": "durham.ca",
+                     "also_official": ["jobbank.gc.ca", "civicjobs.ca"],
+                     "found_on": "https://www.jobbank.gc.ca/jobsearch/jobsearch?empl=Region+of+Durham&fprov=ON",
+                     "enabled": False,
+                     "default_location": "Whitby, ON",
+                     "lane": "jobbank",
+                     "crawl_delay": 5,
+                     "min_hours": 22,
+                     "max_pages_per_run": 10,
+                     "refresh_hours": 720}
 
 
 def run(src, tmp, listing=LIST, job=DIRECT, **kw):
