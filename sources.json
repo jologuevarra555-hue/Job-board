@@ -48039,10 +48039,41 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "sjhclondon",
+      "company": "St. Joseph's Health Care London",
+      "adapter": "own_pages",
+      "url": "https://ats.sjhc.london.on.ca/currentPostings.php",
+      "job_path": "^/viewPosting\\.php$",
+      "job_query": "^posting=\\d+$",
+      "official_domain": "sjhc.london.on.ca",
+      "found_on": "https://www.sjhc.london.on.ca/careers",
+      "enabled": false,
+      "default_location": "London, ON",
+      "home": "London ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "nbpsdhu",
+      "company": "North Bay Parry Sound District Health Unit",
+      "adapter": "pdf_list",
+      "url": "https://www.myhealthunit.ca/about-us/careers-and-placements/employment-opportunities/",
+      "doc_path": "/media/[a-z0-9]+/20\\d\\d-\\d+-",
+      "title_prefix": "Job #\\d+/\\d+\\s*-\\s*",
+      "title_suffix": "\\s*-\\s*(?:ONA|OPSEU)\\b.*",
+      "official_domain": "myhealthunit.ca",
+      "found_on": "https://www.myhealthunit.ca/about-us/careers-and-placements/employment-opportunities/",
+      "enabled": false,
+      "default_location": "North Bay, ON",
+      "home": "North Bay ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "nhhcobourg",
       "company": "Northumberland Hills Hospital",
       "adapter": "own_pages",
-      "url": "https://nhh.ca/Careers/CurrentOpportunities",
+      "url": "https://nhh.ca/Careers/CurrentOpportunities/other",
       "job_path": "(?i)^/careers/currentopportunities/career/\\d+/?$",
       "official_domain": "nhh.ca",
       "found_on": "https://nhh.ca/Careers/CurrentOpportunities",
@@ -48050,7 +48081,14 @@
       "default_location": "Cobourg, ON",
       "home": "Cobourg ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "text_selector": ".job-detail",
+      "more_urls": [
+        "https://nhh.ca/Careers/CurrentOpportunities/nurses",
+        "https://nhh.ca/Careers/CurrentOpportunities/general-practitioners",
+        "https://nhh.ca/Careers/CurrentOpportunities/physician-specialists"
+      ],
+      "title_prefix": "(?:Other Opportunities|Nurses|General Practitioners|Physician Specialists):\\s*"
     },
     {
       "id": "caseyhouse",
@@ -49592,7 +49630,7 @@
       "skip_titles_note": "Postings marked (INTERNAL) are for its own staff.",
       "official_domain": "hrhssa.org",
       "found_on": "https://www.hrhssa.org/join-our-team--rejoignez-notre-eacutequipe.html",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Hay River, NT",
       "home": "Hay River NT",
       "category": "public",

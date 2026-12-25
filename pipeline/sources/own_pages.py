@@ -255,6 +255,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
     for b in filter(None, body):
         for x in b.find_all(["script", "style", "nav", "form", "header", "footer", "noscript"]) + b.select(".author-block"):
             x.decompose()                                 # .author-block: about the employee who wrote the page (Greenpeace)
+        for cell in b.find_all(["td", "th"]):
+            cell.append(" ")                              # else a table row reads "Pay$76,583" (Northumberland Hills, Haliburton)
     text = "\n".join(filter(None, (html_to_text(str(b)).strip() for b in body if b))).strip()
     if len(text) < MIN_TEXT:
         raise ParseError("the job's text was not found in the page: the site layout may have changed")
