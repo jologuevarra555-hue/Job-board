@@ -31,10 +31,12 @@ class ITacit(unittest.TestCase):
         self.assertEqual(row(title="Registered Nurse PCN 100, 200 & 300")["title"], "Registered Nurse")
         self.assertEqual(row(title="Miramichi")["title"], "Miramichi")
         self.assertEqual(row(title="Cook", city=None)["location"], "NB")
+        self.assertEqual(row(title="Cook", city="Upper River Valley Area - Perth")["location"], "Perth, NB")
 
     def test_pay(self):
         self.assertEqual(itacit._pay({"SALARY_RANGE_LOW_TX": "30.10", "SALARY_RANGE_HIGH_TX": "$36.50", "SALARY_TYPE_ID": "H"}), "$30.10 to $36.50 an hour")
         self.assertEqual(itacit._pay({"SALARY_DETAIL_TX": "As per the agreement"}), "As per the agreement")
+        self.assertEqual(itacit._pay({"SALARY_RANGE_LOW_TX": "28", "SALARY_DETAIL_TX": "(Pay Band 8)"}), "$28 (Pay Band 8)")
         self.assertIsNone(itacit._pay({}))
 
     def test_a_changed_site_is_reported(self):

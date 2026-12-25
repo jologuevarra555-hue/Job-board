@@ -57444,14 +57444,13 @@
         "horizonnb.itacit.com"
       ],
       "also_official_note": "The hiring system horizonnb.ca's careers pages link to (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Fredericton, NB",
       "home": "NB",
       "category": "public",
       "max_pages_per_run": 150,
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "montfort",
@@ -57464,14 +57463,13 @@
         "montfort.talentpoolbuilder.com"
       ],
       "also_official_note": "hopitalmontfort.com's page for job seekers links to montfort.talentpoolbuilder.com, checked 2026-12-25.",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "home": "Ottawa ON",
       "category": "public",
       "refresh_hours": 168,
       "max_pages_per_run": 100,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "colwood",
@@ -57636,10 +57634,9 @@
       "found_on": "https://www.mission.ca/careers",
       "default_location": "Mission, BC",
       "home": "Mission BC",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "esquimalt",
@@ -57654,11 +57651,10 @@
       "pdf_on_page": true,
       "list_selector": "main table",
       "title_prefix": "\\d\\d-\\d+\\s+",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "courtenay",
@@ -57671,11 +57667,10 @@
       "default_location": "Courtenay, BC",
       "home": "Courtenay BC",
       "skip_titles": "Internal Applicants Only",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "comox",
@@ -57709,7 +57704,8 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
       "off_note": "Prepared on 2026-12-25, off until its trial.",
-      "skip_text": "\\bStatus\\W+(?:Filled|Closed|Screening|Interviewing|Cancelled|Final)"
+      "skip_text": "\\bStatus\\W+(?:Filled|Closed|Screening|Interviewing|Cancelled|Final)",
+      "skip_titles": "\\bForm$"
     },
     {
       "id": "petawawa",
@@ -57727,7 +57723,9 @@
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "off_note": "Prepared on 2026-12-25, off until its trial.",
+      "pdf_on_page": true,
+      "text_selector": "div[data-elementor-type=\"single-post\"]"
     },
     {
       "id": "newglasgow",

@@ -50,7 +50,7 @@ def row(source, j) -> dict:
     number, title = _s(j.get("JOB_POSTING_ID")), re.sub(r"\s*\bPCN\s*#?\s*[\d, &/-]+$", "", _s(j.get("JOB_POSTING_NM")))
     if not number or not title:
         raise ParseError("a job in the list has no number or title: the site may have changed")
-    town = re.sub(r"\s+Area$", "", _s(j.get("CITY_NM")))
+    town = re.sub(r"\s+Area$|^.*\bArea\s*-\s*(?=\w)", "", _s(j.get("CITY_NM")))            # "Upper River Valley Area - Perth" is in Perth
     if town and re.match(re.escape(town) + r"\s+\w", title, re.I):
         title = title[len(town):].strip(" -–:,")
     link = job_link(source, number)
@@ -68,7 +68,7 @@ def parse_list(body, source) -> tuple:
 def _pay(j):
     low, high, more = (_s(j.get(k)) for k in ("SALARY_RANGE_LOW_TX", "SALARY_RANGE_HIGH_TX", "SALARY_DETAIL_TX"))
     money = " to ".join("$" + x.lstrip("$") for x in dict.fromkeys((low, high)) if x)
-    return " ".join(x for x in (money + PAID.get(j.get("SALARY_TYPE_ID"), "") if money else "", f"({more})" if money and more else more) if x) or None
+    return " ".join(x for x in (money + PAID.get(j.get("SALARY_TYPE_ID"), "") if money else "", more if not (money and more) or more.startswith("(") else f"({more})") if x) or None
 
 
 def _day(v):
