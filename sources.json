@@ -48039,6 +48039,51 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "hayriverhealth",
+      "company": "Hay River Health and Social Services Authority",
+      "adapter": "pdf_list",
+      "url": "https://www.hrhssa.org/clinical.html",
+      "pages": [
+        "https://www.hrhssa.org/social-programs.html",
+        "https://www.hrhssa.org/support-services.html",
+        "https://www.hrhssa.org/administration1.html",
+        "https://www.hrhssa.org/leadership1.html"
+      ],
+      "doc_path": "/uploads/",
+      "skip_links": "(?i)job description",
+      "job_selector": ".colored-box-content",
+      "title_selector": "strong",
+      "title_suffix": "(?i)\\s*Position Status:.*$",
+      "skip_titles": "(?i)\\binternal\\b",
+      "skip_titles_note": "Postings marked (INTERNAL) are for its own staff.",
+      "official_domain": "hrhssa.org",
+      "found_on": "https://www.hrhssa.org/join-our-team--rejoignez-notre-eacutequipe.html",
+      "enabled": false,
+      "default_location": "Hay River, NT",
+      "home": "Hay River NT",
+      "category": "public",
+      "max_pages_per_run": 100,
+      "refresh_hours": 168
+    },
+    {
+      "id": "mahc",
+      "company": "Muskoka Algonquin Healthcare",
+      "adapter": "schema_jobs",
+      "url": "https://jobs.glowinthecloud.com/mahccareers?l=en",
+      "job_path": "/mahccareers/20",
+      "official_domain": "mahc.ca",
+      "found_on": "https://www.mahc.ca/careers-and-volunteering/career-opportunities/",
+      "also_official": [
+        "glowinthecloud.com"
+      ],
+      "also_official_note": "\"Apply Now\" on mahc.ca's careers page leads to jobs.glowinthecloud.com/mahccareers, checked 2026-12-25.",
+      "enabled": false,
+      "default_location": "Huntsville, ON",
+      "home": "ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -49501,7 +49546,7 @@
         "guelphgeneralhospital.talentpoolbuilder.com"
       ],
       "also_official_note": "\"All Openings\" on the hospital's careers page (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Guelph, ON",
       "home": "Guelph ON",
       "category": "public",
@@ -49522,7 +49567,7 @@
         "jobs-ca.silkroad.com"
       ],
       "also_official_note": "SilkRoad, the hiring system baycrest.org links to.",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
@@ -49537,7 +49582,7 @@
       "pdf_on_page": true,
       "official_domain": "sschs.ca",
       "found_on": "https://sschs.ca/careers/postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Chapleau, ON",
       "home": "Chapleau ON",
       "category": "public",
@@ -49552,7 +49597,7 @@
       "title_selector": ".expandable__title",
       "official_domain": "maplecreek.ca",
       "found_on": "https://www.maplecreek.ca/your-municipality/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Maple Creek, SK",
       "home": "Maple Creek SK",
       "category": "public",

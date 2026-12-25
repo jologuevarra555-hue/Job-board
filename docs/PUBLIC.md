@@ -43,9 +43,14 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
     as Quebec City). Côte-Nord is on Workland.
   - **eRecruit** (`erecruit`): Lakeridge, Niagara Health, Thunder Bay Regional. The list is the site's own RSS feed.
   - **Workland** (`workland`): North Bay hospital, Montreal Heart Institute, FrancoSud, Côte-Nord. Opened in the browser; the list already holds every text.
-  - **TalentPoolBuilder** (`talentpool`): Windsor Regional, St. Joseph's Care Group. The site gives at most 100 jobs; with exactly 100 nothing is closed.
+  - **TalentPoolBuilder** (`talentpool`): Windsor Regional, St. Joseph's Care Group, Providence Care (Kingston), Georgian Bay, Guelph General. The site gives at most 100 jobs; with exactly 100 nothing is closed.
   - **Infor** (`infor_candidate`): Unity Health Toronto. **Njoyn** (`njoyn`) now knows French labels (CECCE, Ottawa's French Catholic schools).
   - **Jobvite** (`jobvite`, "page_query"): The Royal, whose job pages send visitors to its website unless the address says otherwise.
+  - Added on 2026-12-25 with readers we already had: Baycrest (SilkRoad pages, `own_pages`), Chapleau Health Services, Town of Maple Creek, Seabird
+    Island Band, Casey House (no openings in late December), Hay River Health (one PDF per job, `pdf_list`; postings marked "(INTERNAL)" are left
+    out) and Muskoka Algonquin (`schema_jobs`; the SilkRoad list it once had is empty).
+  - **Closing dates:** "Internal Closing Date" and "Internal Deadline" are the last day for the employer's own staff. They are no longer shown as the
+    closing date (`pipeline/extract.py`); that corrected about 145 jobs of AgeCare, Paladin, Trillium Health Partners, Dynacare, Vernon and others.
   - Brightshores lists some postings that are years old. They are on the hospital's own list of open jobs, so they stay, with their posting date.
 
 **What to do next**
@@ -65,8 +70,8 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
    - a robot check: Sioux Lookout Meno Ya Win, CISSS de l'Outaouais, Health PEI, Santé Québec Gaspésie (`sqgaspesie`, ready, 74 jobs) and Norfolk
      General Hospital (`norfolkgeneral`, ready, 10 jobs). The last two could be read a few hours before; both are off in `sources.json`;
    - robots.txt says no: CIUSSS Mauricie, Royal Victoria in Barrie, and the UKG sites of Bruyère, Ontario Shores and Huron Perth.
-4. **Careers pages looked at, still without a reader or a list:** Waterloo Regional Health Network (Infor Lawson), Muskoka Algonquin and Baycrest
-   (SilkRoad), Aspen View and Canadian Rockies schools (small own pages), North Bay Parry Sound health unit (PDFs), Black Gold schools (its list has no
+4. **Careers pages looked at, still without a reader or a list:** Waterloo Regional Health Network (Infor Lawson),
+   Aspen View schools (only a standing "Substitute Teacher" in December) and Canadian Rockies schools (small own pages), North Bay Parry Sound health unit (PDFs), Black Gold schools (its list has no
    links to the postings), Quinte Health (Njoyn, its list address asks for a sign-in), Wellington-Dufferin-Guelph Public Health (Njoyn, nothing open),
    CIUSSS Est-de-Montréal (Taleo, its list shows no jobs), St. Joseph's in Hamilton and London, Northumberland Hills, Collingwood.
 5. **Look again in January:** Knowledge Network, Ontario Arts Council, Lakelands Public Health, MNBAQ, The Rooms, CEPEO (its list is offline until
