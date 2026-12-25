@@ -155,6 +155,8 @@ class PdfPostings(unittest.TestCase):
             self.assertEqual([(r["title"], r["url"]) for r in pdf_list.parse_listing(visit, HOME, {})],
                              [("Human Resources Director", "https://www.town.ca/download/hr-manager/?wpdmdl=292215"),
                               ("Lifeguard", "https://www.town.ca/download/lifeguard-2/?wpdmdl=292034")])
+        plain = '<h3>Shelter Cook</h3><a href="https://www.town.ca/download/cook/?wpdmdl=535&amp;refresh=6b2e8">Download</a>'    # The Hope Centre
+        self.assertEqual([r["url"] for r in pdf_list.parse_listing(plain, HOME, {})], ["https://www.town.ca/download/cook/?wpdmdl=535"])
 
     def test_jobs_on_ukg_that_the_employers_own_page_links_to(self):
         """Muskoka: its own page has the links; UKG's job page holds the posting as data."""
