@@ -45037,10 +45037,12 @@
       "also_official_note": "tehn.ca's careers page links to clients.njoyn.com, checked 2026-12-24.",
       "official_domain": "tehn.ca",
       "found_on": "https://www.tehn.ca/nursingcareers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_talent_pools": true,
+      "home": "Toronto ON"
     },
     {
       "id": "nygh",
@@ -45054,10 +45056,12 @@
       "also_official_note": "nygh.on.ca's careers page links to clients.njoyn.com, checked 2026-12-24.",
       "official_domain": "nygh.on.ca",
       "found_on": "https://www.nygh.on.ca/careers-and-volunteers/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_talent_pools": true,
+      "home": "Toronto ON"
     },
     {
       "id": "quintehealth",
@@ -45088,7 +45092,7 @@
       "also_official_note": "bluewaterhealth.ca's careers page links to clients.njoyn.com, checked 2026-12-24.",
       "official_domain": "bluewaterhealth.ca",
       "found_on": "https://bluewaterhealth.ca/careers-and-volunteering/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sarnia, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45101,7 +45105,7 @@
       "max_pages_per_run": 200,
       "official_domain": "rmh.org",
       "found_on": "https://rmh.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Lindsay, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45114,7 +45118,7 @@
       "max_pages_per_run": 200,
       "official_domain": "osmh.on.ca",
       "found_on": "https://www.osmh.on.ca/join-our-team/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Orillia, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45131,7 +45135,7 @@
       "also_official_note": "cornwallhospital.ca's careers page links to clients.njoyn.com, checked 2026-12-24.",
       "official_domain": "cornwallhospital.ca",
       "found_on": "https://www.cornwallhospital.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cornwall, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45144,7 +45148,7 @@
       "max_pages_per_run": 200,
       "official_domain": "bchsys.org",
       "found_on": "https://www.bchsys.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Brantford, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45157,7 +45161,7 @@
       "max_pages_per_run": 200,
       "official_domain": "pembrokeregionalhospital.ca",
       "found_on": "https://www.pembrokeregionalhospital.ca/hr",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Pembroke, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45186,7 +45190,7 @@
       "max_pages_per_run": 200,
       "official_domain": "southlake.ca",
       "found_on": "https://southlake.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Newmarket, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45202,10 +45206,12 @@
       "max_pages_per_run": 200,
       "official_domain": "shn.ca",
       "found_on": "https://www.shn.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_talent_pools": true,
+      "home": "Toronto ON"
     },
     {
       "id": "prhc",
@@ -45218,7 +45224,7 @@
       "max_pages_per_run": 200,
       "official_domain": "prhc.on.ca",
       "found_on": "https://www.prhc.on.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Peterborough, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45234,10 +45240,12 @@
       "max_pages_per_run": 200,
       "official_domain": "cheo.on.ca",
       "found_on": "https://www.cheo.on.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_talent_pools": true,
+      "home": "Ottawa ON"
     },
     {
       "id": "oakvalleyhealth",
@@ -45250,7 +45258,7 @@
       "max_pages_per_run": 200,
       "official_domain": "oakvalleyhealth.ca",
       "found_on": "https://www.oakvalleyhealth.ca/careers-and-volunteering/working-at-oak-valley-health/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Markham, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45263,7 +45271,7 @@
       "lane": "dayforce",
       "official_domain": "hpph.ca",
       "found_on": "https://www.hpph.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Stratford, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45276,7 +45284,7 @@
       "lane": "dayforce",
       "official_domain": "sinaihealth.ca",
       "found_on": "https://www.sinaihealth.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45289,7 +45297,7 @@
       "lane": "dayforce",
       "official_domain": "womenscollegehospital.ca",
       "found_on": "https://www.womenscollegehospital.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45302,7 +45310,7 @@
       "lane": "dayforce",
       "official_domain": "wechu.org",
       "found_on": "https://www.wechu.org/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Windsor, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45318,7 +45326,7 @@
       "also_official_note": "josephbranthospital.ca's careers page links to josephbranthospital.hiringplatform.ca, checked 2026-12-24.",
       "official_domain": "josephbranthospital.ca",
       "found_on": "https://www.josephbranthospital.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Burlington, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45332,7 +45340,7 @@
       "ccId": "19000101_000001",
       "official_domain": "stegh.on.ca",
       "found_on": "https://www.stegh.on.ca/work-volunteer-here/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. Thomas, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45344,7 +45352,7 @@
       "url": "https://careers.hsnsudbury.ca",
       "official_domain": "hsnsudbury.ca",
       "found_on": "https://careers.hsnsudbury.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sudbury, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45359,10 +45367,12 @@
       "lane": "taleo_business",
       "official_domain": "hec.ca",
       "found_on": "https://www.hec.ca/emplois-jobopenings",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "banque de candidatures",
+      "home": "Montréal QC"
     },
     {
       "id": "etsmtl",
@@ -45374,10 +45384,12 @@
       "lane": "taleo_business",
       "official_domain": "etsmtl.ca",
       "found_on": "https://www.etsmtl.ca/a-propos/travailler/emplois-gestion-soutien",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "banque de candidatures",
+      "home": "Montréal QC"
     },
     {
       "id": "ciusssemtl",
@@ -45424,7 +45436,7 @@
       "skip_titles": "banque de candidatures",
       "official_domain": "centrenord.ab.ca",
       "found_on": "https://centrenord.ab.ca/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Edmonton, AB",
       "category": "public",
       "refresh_hours": 168
@@ -45561,7 +45573,7 @@
       "category": "public",
       "refresh_hours": 168,
       "places": {
-        "The SNC office is in a rural location in Finch, Ontario, southeast of Ottawa.": "Finch, ON"
+        "38 rue Victoria": "Finch, ON"
       }
     },
     {
