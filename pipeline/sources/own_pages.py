@@ -31,6 +31,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
    A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
+   "pdf_host": the host that keeps those PDFs for the employer's website, when it is not the site itself (Community Builders).
  * "empty_text": a pattern for "no openings right now", for a list page with hardly any other words (Collage).
  * "encoding": how an older site writes its letters, when that is not UTF-8 ("cp1252": UNI, whose accents were lost otherwise).
 Towns often post each job as a PDF: let "job_path" end in "\\.pdf$" ("^/media/.*\\.pdf$"). The title is then the link's own
@@ -333,7 +334,8 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         part = (soup.select_one(source["text_selector"]) if source.get("text_selector") else None) or soup.find("main") or soup
         links = [canonical(absolute(url, a["href"].strip())) for a in part.find_all("a", href=True)]
         named = source["pdf_on_page"] if isinstance(source["pdf_on_page"], str) else None
-        links = [u for u in links if (re.search(named, u) if named else _is_pdf(u)) and same_site(u, url)
+        links = [u for u in links if (re.search(named, u) if named else _is_pdf(u))
+                 and (same_site(u, url) or urlsplit(u).hostname == source.get("pdf_host"))
                  and not NOT_A_POSTING.search(_file_words(u))]
         links.sort(key=lambda u: bool(JOB_DESCRIPTION.search(_file_words(u))))         # the posting before the job description
         if links and robots_fn(links[0]):

@@ -210,6 +210,7 @@ def parse_listing(html: str, url: str, source) -> list:
         title = {"file": _name_of(link), "document": ""}.get(source.get("title_from"), title or order[link])
         if source.get("title_prefix"):
             title = re.sub(rf"^(?:{source['title_prefix']})", "", title or "").strip()
+            title = title[:1].upper() + title[1:]
         if source.get("title_suffix"):
             title = re.sub(rf"(?:{source['title_suffix']})$", "", title or "").strip()
         number, by = NUMBERED.match(title), APPLY_BY.search(title)
