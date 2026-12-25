@@ -66,6 +66,8 @@ def parse_listing(html: str, page_url: str) -> tuple:
             date.decompose()
         rows.append({"url": url, "job_id": job, "title": name, "employment_status": _t(a.select_one(".desc")), "posted_date": posted})
     m = re.search(r"Jobs \d+ to \d+ of (\d+)", soup.get_text(" "))
+    if not rows and re.search(r"there are no current opportunities", soup.get_text(" "), re.I):      # Canada Deposit Insurance Corporation
+        return [], 0
     if not rows and not m:
         raise ParseError("this doesn't look like a Talcura job list: the site layout may have changed")
     return rows, int(m.group(1)) if m else None

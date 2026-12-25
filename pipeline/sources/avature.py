@@ -65,9 +65,9 @@ def place(text: str) -> "str | None":
 
 
 def _blocks(soup) -> list:
-    """The rows of a list shown as blocks."""
+    """The rows of a list shown as blocks (west-central Montreal's health network draws each as a <details>, not an <article>)."""
     rows = []
-    for art in soup.select("article.article--result"):
+    for art in soup.select(".article--result"):
         a = art.select_one('a[href*="/JobDetail/"], a[href*="/FolderDetail/"]')                  # Rosewood: FolderDetail
         m = re.search(r"/(?:Job|Folder)Detail/(?:[^/?#]+/)?(\d+)", a["href"]) if a is not None else None
         if not m:

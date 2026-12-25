@@ -30,7 +30,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Tag
 
-from ..extract import extract_fields
+from ..extract import extract_fields, find_date
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
 from ..urls import same_site
@@ -40,6 +40,7 @@ from .own_pages import _place, _said, _text, says
 from .pdf_list import parse_document
 
 MIN_TEXT = 200          # shorter than this is a notice, not a posting
+END_DATE = re.compile(r"^Posting End Date\s*:\s*([^\n]{6,40})$", re.I | re.M)      # Conservation Halton
 APPLY = re.compile(r"apply|view (?:the |full )?(?:job|posting)|full (?:job )?(?:posting|description)", re.I)
 
 
@@ -130,6 +131,8 @@ def parse_page(html: str, url: str, source) -> list:
         used[slug] = used.get(slug, 0) + 1
         key = slug if used[slug] == 1 else f"{slug}-{used[slug]}"
         found, _ = extract_fields(text)
+        if not found.get("closing_date") and (m := END_DATE.search(text)) and (day := find_date(m[1])[0]):
+            found.update(closing_date=day, closing_date_text=m[0])
         named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
         rows.append({
             "url": f"{url}#{key}", "posting_url": url, "job_id": found.get("source_job_id") or key, "title": title, "text": text,
