@@ -165,8 +165,8 @@ def parse_listing(html: str, url: str, source) -> list:
     for x in soup.find_all(["script", "style", "nav", "header", "footer", "noscript"]):
         if not (x.name == "header" and x.find_parent("article")):
             x.decompose()
-    for button in soup.select("a[data-downloadurl]"):         # its "refresh" number is a new one at every visit
-        button["href"] = re.sub(r"[?&]refresh=[^&#]*", "", button["data-downloadurl"])
+    for button in soup.select('a[data-downloadurl], a[href*="wpdmdl="]'):      # its "refresh" number is a new one at every visit
+        button["href"] = re.sub(r"[?&]refresh=[^&#]*", "", button.get("data-downloadurl") or button["href"])
     parts = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
     path = re.compile(source.get("doc_path") or DOCUMENT, re.I)
     skip = re.compile(source.get("skip_links") or r"(?!)", re.I)
