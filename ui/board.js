@@ -41,7 +41,7 @@
     if ("stars" in saved) { delete saved.stars; localStorage.setItem(STORE, JSON.stringify(saved)); }
   } catch (e) { /* defaults */ }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({filters: state.filters, sort: state.sort})); }
+    try { localStorage.setItem(STORE, JSON.stringify({filters: {...state.filters, nearby: undefined}, sort: state.sort})); }
     catch (e) { $("storageWarning").hidden = false; }
   }
 
@@ -279,7 +279,7 @@
     const asked = mentions(state.q), keywords = f.keywords.map(some => some.map(mentions));
     return j => (!j.closing_date || j.closing_date >= day) &&
       (!wanted || wanted.has(j.source)) &&
-      (anywhere || localMatch(j, f) || j.unresolved) && (!f.edu || f.edu === j.edu) &&
+      (f.nearby ? localMatch(j, f) : anywhere || localMatch(j, f) || j.unresolved) && (!f.edu || f.edu === j.edu) &&
       (!f.types.length || f.types.some(t => j.types.includes(t))) &&
       (!pay || payOf(j.salary).some(([unit, lo, hi]) => unit === f.period && hi >= low && (!f.high || lo <= high))) &&
       asked(j) && keywords.every(some => some.some(mentioned => mentioned(j)));
@@ -419,7 +419,54 @@
     return found;
   }
 
+  // Keep only town distances in memory. The search cache uses the request number
+  // because JSON.stringify skips Map entries, even after a new location fix.
+  let nearby = null, request = 0, centres;
+  function distances({latitude, longitude}, towns) {
+    const rad = Math.PI / 180, map = new Map();
+    for (const [town, [lat, lon]] of Object.entries(towns)) {
+      const a = Math.sin((lat - latitude) * rad / 2) ** 2 +
+        Math.cos(latitude * rad) * Math.cos(lat * rad) * Math.sin((lon - longitude) * rad / 2) ** 2;
+      map.set(town, 12742 * Math.asin(Math.sqrt(Math.min(1, a))));
+    }
+    return map;
+  }
+  function setNearby(value, message = "") {
+    request++;
+    nearby = value;
+    $("locate").textContent = value ? "Stop using location" : "Use my location";
+    $("nearStatus").textContent = message || (value ? "Using your location instead of the town and province." : "");
+    $("apply").disabled = $("applyPicked").disabled = false;
+  }
+  $("filters").addEventListener("close", () => setNearby(null));
+  $("locate").onclick = async () => {
+    if (nearby || $("apply").disabled) {
+      setNearby(null);
+      preview();
+      return;
+    }
+    const fallback = "Choose a town or province instead.";
+    if (!navigator.geolocation) return setNearby(null, "Location unavailable. " + fallback);
+    const id = ++request;
+    $("locate").textContent = "Cancel location";
+    $("nearStatus").textContent = "Finding your location…";
+    $("apply").disabled = $("applyPicked").disabled = true;
+    try {
+      const position = await new Promise((ok, fail) => navigator.geolocation.getCurrentPosition(ok, fail, {timeout: 12000}));
+      if (id !== request) return;
+      centres ??= await getJson("/ui/towns.gz", {}, true);
+      if (id !== request) return;
+      $("province").value = "";
+      cityOptions("", "");
+      setNearby({id, km: Number($("radius").value), map: distances(position.coords, centres)});
+      preview();
+    } catch (error) {
+      if (id === request) setNearby(null, (error.code === 1 ? "Location access denied. " : "Couldn’t find nearby jobs. ") + fallback);
+    }
+  };
+
   function localMatch(j, f) {
+    if (f.nearby) return j._cities.some(town => f.nearby.map.get(town) <= f.nearby.km);
     if (f.place) return j._cities.includes(f.place);
     return !f.province || Object.hasOwn(j.regions, f.province);
   }
@@ -454,6 +501,7 @@
   const fields = ["province", "place", "edu", "low", "high"];
   function draft() {
     const f = Object.fromEntries(fields.map(id => [id, $(id).value]));
+    if (nearby) f.nearby = {...nearby, km: Number($("radius").value)};
     f.period = document.querySelector("#period :checked").value;
     f.types = Array.from($("types").querySelectorAll(":checked"), n => n.value);
     const all = picked.sectors.size === SECTORS.length && !picked.exclude.size;          // every employer: nothing to filter by
@@ -657,6 +705,8 @@
   }
 
   function populate(f) {
+    setNearby(f.nearby || null);
+    $("radius").value = f.nearby?.km || 25;
     cityOptions(f.province, f.place);
     for (const id of fields) $(id).value = f[id];
     for (const radio of $("period").querySelectorAll("input")) radio.checked = radio.value === f.period;
@@ -683,6 +733,7 @@
   $("filters").oncancel = e => { if (e.target === $("filters") && !$("lensPick").hidden) { e.preventDefault(); pickScreen(false); } };   // Escape, or a phone's Back
   $("clear").onclick = () => populate(defaults);
   $("criteria").oninput = e => {
+    if (e.target === $("province") || e.target === $("place")) setNearby(null);
     if (e.target === $("province")) cityOptions(e.target.value, $("place").value);
     if (e.target === $("lookup")) return showEmployers();
     const {sector, employer, keyword} = e.target.dataset;
@@ -701,8 +752,10 @@
   $("keywords").onkeydown = e => { if (e.key === "Enter" && e.target.dataset.keyword) { e.preventDefault(); e.target.blur(); } };
   $("criteria").onsubmit = e => {
     e.preventDefault();
+    if ($("apply").disabled) return;
+    const chosen = draft();
     $("filters").close();
-    applyFilters(draft());
+    applyFilters(chosen);
   };
 
   const starred = () => location.hash === "#/starred" || location.hash.startsWith("#/starred/job/");
@@ -858,6 +911,8 @@
   function row(j, active) {
     const c = closes(j);
     const uncertain = !starred() && !localMatch(j, state.filters);
+    const near = !starred() && state.filters.nearby;
+    const distance = near && Math.min(...j._cities.map(town => near.map.get(town) ?? Infinity));
     const where = j._cities.length > 3 ? j._cities.length + " municipalities" : j._where || j.location;
     const href = base() + "/job/" + encodeURIComponent(j.key);
     const a = el("a", {href, class: (active ? "row sel" : "row") + (opening?.href === href ? " row-waiting" : ""),
@@ -866,7 +921,7 @@
         j.saved ? el("span", {class: "saved-copy"}, "Saved copy") : isNew(j) ? el("span", {class: "new"}, "New") : null, frenchMark(j)),
       el("span", {class: "t", lang: j.lang}, j.title),
       el("span", {class: "meta"},
-        where ? el("span", null, icon("pin"), where) : null,
+        where ? el("span", null, icon("pin"), where, near && Number.isFinite(distance) ? " · ≈" + Math.round(distance) + " km" : null) : null,
         j.employment && j.employment.length < 45 ? el("span", null, icon("job"), j.employment) : null),
       uncertain ? el("span", {class: "uncertain"}, "Multiple locations · selected area unconfirmed") : null,
       j.salary && j.salary.length < 65 ? el("span", {class: "pay"}, icon("pay"), j.salary) : null,
@@ -877,7 +932,7 @@
   // The cards on screen are kept and used again, so opening a job, starring one or showing more only touches what changes.
   let cards = new Map();                       // job key -> {j, like, li}
   function showRows(jobs, open) {
-    const now = new Map(), page = base() + todayNum() + state.filters.province + state.filters.place;
+    const now = new Map(), page = base() + todayNum() + state.filters.province + state.filters.place + (state.filters.nearby?.id || "");
     const list = jobs.map(j => {
       let card = cards.get(j.key);
       if (card?.j !== j || card.like !== page) card = {j, like: page, li: row(j, open === j)};
@@ -906,7 +961,7 @@
     draw();
   }
 
-  $("region").onchange = () => applyFilters({...state.filters, province: $("region").value, place: ""});
+  $("region").onchange = () => applyFilters({...state.filters, province: $("region").value, place: "", nearby: undefined});
 
   function showFilters(f) {
     const chips = [];
@@ -919,6 +974,7 @@
     }
     add(f.province && state.data.provinces[f.province], {province: "", place: ""});
     add(f.place && f.place.slice(3), {place: ""});
+    if (f.nearby) add("Within " + f.nearby.km + " km of me", {nearby: undefined});
     add(f.edu, {edu: ""});
     if (f.low || f.high) add((f.low ? "$" + f.low : "$0") + (f.high ? "–$" + f.high : "+") +
       (f.period === "hour" ? "/hr" : "/yr"), {low: "", high: ""});
@@ -962,7 +1018,7 @@
     document.querySelector(".controls").hidden = starred();
     $("calendar").hidden = !starred();
     const f = state.filters;
-    const n = [f.sectors.length || f.include.length || f.exclude.length, f.province || f.place, f.edu, f.low || f.high, f.types.length, f.keywords.length].filter(Boolean).length;
+    const n = [f.sectors.length || f.include.length || f.exclude.length, f.province || f.place || f.nearby, f.edu, f.low || f.high, f.types.length, f.keywords.length].filter(Boolean).length;
     $("region").value = f.province;
     showFilters(f);
     $("lensLabel").textContent = n ? "Job Lens (" + n + ")" : "Job Lens";
