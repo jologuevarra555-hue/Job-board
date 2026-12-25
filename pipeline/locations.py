@@ -168,7 +168,7 @@ CAMPUS = {("seneca", "Newnham Campus"): "Toronto, ON", ("seneca", "Seneca@York C
           ("greenpeace", "Anywhere in Canada, hybrid – remote. We have offices in Toronto, Montreal and Vancouver."):
           "Toronto, ON; Montréal, QC; Vancouver, BC",
           ("yeehong", "Scarborough Finch"): "Scarborough, ON", ("yeehong", "Scarborough McNicoll"): "Scarborough, ON"}
-MORE = re.compile(r"\s*\+\s*\d+ more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
+MORE = re.compile(r"\s*\+\s*(\d+) more\b\W*$", re.I)       # "Ottawa +5 more…": SuccessFactors shows only the first town
 
 
 def key(s):
@@ -222,15 +222,40 @@ CODES.update(nouveaubrunswick="NB", terreneuve="NL", newfoundland="NL", colombie
 # them ("Edmonton; Greater Toronto Area"), except for a town whose province is not known otherwise.
 AREAS = {key(n): c for n, c in (("Greater Toronto Area", "ON"), ("GTA", "ON"), ("Metro Vancouver", "BC"),
                                 ("Greater Vancouver", "BC"), ("Lower Mainland", "BC"), ("Okanagan", "BC"))}
-MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|plusieurs)\s+(?:work )?(?:locations?|sites?|lieux|endroits?)\b", re.I)
+MULTI = re.compile(r"\b(?:(\d+)\s*\+?|multiple|various|several|different|divers|plusieurs)\s+(?:(?:possible|work) )?(?:locations?|sites?|lieux|endroits?)\b", re.I)
 LABEL = re.compile(r"^(?:(?:primary|other|job|work|office|additional|possible|alternate|available|eligible|preferred) )?"
-                   r"(?:locations?(?:\(s\))?|city|town|municipality|work sites?|workplaces?|place of work|lieux? de travail|ville|province|address)\s*[:\-–]?\s*$", re.I)
+                   r"(?:locations?(?:\(s\))?|city|cities|town|municipality|work ?sites?|workplaces?|place of work|lieux? de travail|ville|province|work address)\s*[:\-–]?\s*$", re.I)
+OPEN_AREA = re.compile(r"(?:^|[;,/|]\s*|\b(?:and|or)\s+)(?:(?:other|additional) (?:work )?(?:locations?|sites?|cities|towns)"
+                       r"(?: (?:across|throughout|within|in)\b|\s*$)|surrounding (?:areas?|communities)|"
+                       r"(?:various|multiple) (?:locations|sites) (?:across|throughout|within|in)|"
+                       r"(?:remote )?(?:anywhere in|throughout|across|province[- ]?wide|nationwide)|"
+                       r"(?:northern|southern|central|eastern|western|rural) (?:" + "|".join(PROVINCES.values()) + r")|"
+                       r"autres (?:lieux|villes|régions))\b", re.I)
+LIST_ITEM = re.compile(r"^(?:[-•*–▪]\s*|\d{1,3}[.)]\s+)")
+NON_SITE = re.compile(r"\b(?:headquarters|head office|mailing address|contact|travel|clients?|customers?|offices are)\b", re.I)
+SITE_LIST = re.compile(r"\b(?:work |station |job )?(?:locations|work sites) (?:may |can )?include\s*:?\s+(.+)", re.I)
+SENTENCE_END = re.compile(r"(?<!\bSt)(?<!\bSte)\.\s+", re.I)
 BASED = re.compile(r"\b(?:(?:(?:position|role|job|candidate|you) (?:is |will be |can be |may be )?|^)(?:based|located) in|work out of|work from|position (?:is|will be) in|can be based at|locations? include|lieu de travail à|role (?:is|will be) (?:on-?site|hybrid|in-office) in|poste travaillera à)\s+([^.!?\n]{2,250})", re.I)
 
 
 # "60 Guildwood Parkway Scarborough", "514 Deline St. Peterborough": the town after the street
 STREET_TOWN = re.compile(r"^.*\d.*\b(?:street|st|road|rd|avenue|ave|drive|dr|boulevard|blvd|parkway|pkwy|crescent|cres|lane|way|highway|hwy|line|trail)\b\.?"
                          r"(?:\s+(?:[NSEW]\b\.?|north\b|south\b|east\b|west\b))?\s+(?=[^\W\d])", re.I)
+
+
+def location_lines(lines, start, inline):
+    """Accept consecutive place rows, including 'Calgary - Alberta - Canada' and 'Burnaby, BC'."""
+    for n in range(start, len(lines)):
+        row = LIST_ITEM.sub("", lines[n]).strip()
+        if not row or ":" in row or NON_SITE.search(row) or LABEL.fullmatch(row):
+            break
+        if inline or n != start:
+            # A paragraph about nearby towns or benefits ends the list.
+            if len(row) > 300 or SENTENCE_END.search(row) or len(row.split()) > 14:
+                break
+            if not OPEN_AREA.search(row) and key(row) not in AREAS and not any(t for _, t in sites(row, None)):
+                break
+        yield row
 
 
 def evidence(text):
@@ -243,14 +268,16 @@ def evidence(text):
                 if label.lower() == "province" and province(val.strip()):
                     yield province(val.strip())
                 else:
-                    yield val.strip()
-            elif i + 1 < len(lines) and ":" not in lines[i+1] and len(lines[i+1]) < 180:
-                yield lines[i+1].lstrip("-•* ")
-                for extra in lines[i+2:i+32]:
-                    if not re.match(r"^[-•*]\s*", extra) and key(extra) not in CITIES:
-                        break
-                    yield extra.lstrip("-•* ")
-        elif not re.search(r"\b(?:headquarters|head office|clients|customers|travel|offices are)\b", line, re.I):
+                    place = SENTENCE_END.split(val.strip(), maxsplit=1)[0]
+                    if not NON_SITE.search(place):
+                        yield place
+            if label.lower() != "province":
+                yield from location_lines(lines, i + 1, bool(val.strip()))
+        elif "include" in line.lower() and (listed := SITE_LIST.search(line)):
+            place = SENTENCE_END.split(listed[1], maxsplit=1)[0]
+            if not NON_SITE.search(line[:listed.start()] + place):
+                yield place
+        elif not NON_SITE.search(line):
             yield from BASED.findall(line)
 
 
@@ -260,6 +287,7 @@ def province(s):
 
 def sites(text, hint):
     """Pair each city with its own province, including 'Ottawa (Ontario), Gatineau (Québec)'."""
+    text = re.sub(r"^(?:\d+\+?|various|multiple|several)\s+(?:work )?(?:locations|sites)(?: available)?\s*[:–-]\s*", "", text, flags=re.I)
     text = re.sub(r"^(?:various|multiple|several|any|all)(?: locations?)? (?:in|across|throughout) ", "", text, flags=re.I)
     text = re.sub(r"\b[A-Z]\d[A-Z] *\d[A-Z]\d\b", "", text)
     text = re.sub(r"Newfoundland and Labrador", "NL", text, flags=re.I)
@@ -420,11 +448,33 @@ def resolve(source, location, description, url="", title=""):
         add("Edmonton, AB")
     if source in TOWN_FIRST:
         add(town_first(location, hint))
+    more = MORE.search(location)
     location = CAMPUS.get((source, location)) or MORE.sub("", location)
     add(location)
-    multi = MULTI.search(location)
-    if not any(regions.values()) or multi or not local or len(regions) > 1:
+    multi = False
+    expected = sum(map(len, regions.values())) + int(more[1]) if more else 0
+    open_area = False
+
+    def coverage(line):
+        nonlocal expected, multi, open_area
+        for match in MULTI.finditer(line):
+            multi = True
+            if match[1]:
+                expected = max(expected, int(match[1]) + int("+" in match[0]))
+        # A province after a comma qualifies the town. A separate region in
+        # "Wetaskiwin, AB; Calgary, AB; Alberta" leaves additional towns open.
+        sections = [part.strip() for part in re.split(r"[;|\n]", line) if part.strip()]
+        if OPEN_AREA.search(line) or any(key(x) in AREAS for x in re.split(r"[;,|\n]", line)):
+            open_area = True
+        if len(sections) > 1 and any(province(x) or re.fullmatch(r"(?:various|multiple)(?: locations)?", x, re.I)
+                                     for x in sections):
+            open_area = True
+
+    coverage(location)
+    if (not any(regions.values()) or multi or more or not local or len(regions) > 1
+            or re.search(r"(?im)^\s*(?:(?:work|job|additional|other) )?(?:locations(?:\(s\))?|location\(s\)|work sites|lieux de travail)\s*[:\n]", description)):
         for line in evidence(description):
+            coverage(line)
             add(line)
     if multi or not any(regions.values()):
         for group in re.findall(r"\(([^()]+)\)", title):
@@ -454,5 +504,6 @@ def resolve(source, location, description, url="", title=""):
     if hint and not regions:
         regions[hint] = []
     count = sum(map(len, regions.values()))
-    unresolved = bool(multi and (count < int(multi[1]) if multi[1] else count < 2) and not local)
+    # Explicit towns remain searchable even when another part of the posting has no precise site.
+    unresolved = open_area or count < expected or bool(multi and not expected and count < 2 and not local)
     return regions, unresolved

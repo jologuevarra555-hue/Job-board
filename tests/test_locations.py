@@ -10,6 +10,42 @@ from pipeline.sources.listed_jobs import save
 
 
 class Locations(unittest.TestCase):
+    def test_all_twenty_towns_from_one_posting(self):
+        towns = ["Wetaskiwin", "Edmonton", "Calgary", "Camrose", "Leduc", "Red Deer", "Lethbridge",
+                 "Medicine Hat", "Grande Prairie", "St. Albert", "Sherwood Park", "Airdrie", "Banff",
+                 "Canmore", "Cold Lake", "Brooks", "Lacombe", "Okotoks", "Beaumont", "Fort McMurray"]
+        text = "Work locations:\n" + "\n".join(f"{n}. {town}, Alberta" for n, town in enumerate(towns, 1))
+        text += "\nSalary Range\n$50,000\nHead office: Toronto, ON\nMailing address: Ottawa, ON"
+        self.assertEqual(resolve("example", "20 Locations", text), ({"AB": towns}, False))
+
+    def test_mixed_locations_keep_the_named_towns(self):
+        for other in ("Other locations across Alberta", "Northern Alberta", "surrounding communities"):
+            text = f"Locations: Wetaskiwin, AB\nEdmonton, Alberta\n• Calgary, AB\n• {other}"
+            self.assertEqual(resolve("example", "Wetaskiwin, AB", text),
+                             ({"AB": ["Wetaskiwin", "Edmonton", "Calgary"]}, True))
+        self.assertEqual(resolve("example", "Wetaskiwin, AB; Edmonton, AB; Other locations across Alberta", ""),
+                         ({"AB": ["Wetaskiwin", "Edmonton"]}, True))
+        for region in ("Alberta", "Various locations", "Greater Toronto Area"):
+            places, unsure = resolve("example", f"Wetaskiwin, AB; Edmonton, AB; {region}", "")
+            self.assertEqual(places["AB"], ["Wetaskiwin", "Edmonton"])
+            self.assertTrue(unsure)
+        text = "Work locations: Wetaskiwin, AB and Edmonton, AB. Our head office is in Toronto, ON."
+        self.assertEqual(resolve("example", "2 Locations", text), ({"AB": ["Wetaskiwin", "Edmonton"]}, False))
+
+    def test_employer_lists_and_unrelated_places(self):
+        text = "Location(s)\nCalgary - Alberta - Canada\nEdmonton - Alberta - Canada\nVancouver - British Columbia - Canada"
+        self.assertEqual(resolve("example", "Multiple Locations", text),
+                         ({"AB": ["Calgary", "Edmonton"], "BC": ["Vancouver"]}, False))
+        text = "Location\nBurnaby, British Columbia\nMontréal, Québec\nEdmonton, Alberta\nSalary Range\nToronto, ON"
+        self.assertEqual(resolve("example", "Various Locations", text),
+                         ({"BC": ["Burnaby"], "QC": ["Montréal"], "AB": ["Edmonton"]}, False))
+        self.assertEqual(resolve("example", "Multiple Locations", "Address: Toronto, Ontario\nTravel to Edmonton, AB"),
+                         ({}, True))
+        self.assertEqual(resolve("example", "Ottawa +2 more", "Work location: Ottawa; Toronto, ON"),
+                         ({"ON": ["Ottawa", "Toronto"]}, True))
+        self.assertEqual(resolve("example", "2+ Locations", "Work locations: Edmonton; Calgary, AB"),
+                         ({"AB": ["Edmonton", "Calgary"]}, True))
+
     def test_country_province_town_with_hyphens(self):
         for place, towns in (("CAN-ON-Oakville-Upper Middle Rd", {"ON": ["Oakville"]}), ("CAN-Alberta-Calgary; CAN-Alberta-Cold Lake", {"AB": ["Calgary", "Cold Lake"]}),
                              ("Toronto; CAN-QC-Virtual", {"ON": ["Toronto"]}), ("Valleyfield, QC", {"QC": ["Salaberry-de-Valleyfield"]}),
