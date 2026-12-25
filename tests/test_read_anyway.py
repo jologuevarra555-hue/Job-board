@@ -105,7 +105,33 @@ class ReadAnyway(unittest.TestCase):
         self.assertTrue(sf.robot_check(CHECK))
         self.assertTrue(sf.robot_check(b"<title>Just a moment...</title><div id='cf-chl-widget'></div>"))
         self.assertFalse(sf.robot_check(JOBS))
+        self.assertTrue(sf.robot_check(JOBS, "https://validate.perfdrive.com/?ssc=https%3A%2F%2Fwww.hospital.example"))
+        self.assertFalse(sf.robot_check(JOBS, "https://www.hospital.example/?from=perfdrive.com"))
         self.assertFalse(sf.robot_check(b"<p>One moment, please. " + b"We hire nurses in many towns. " * 60 + b"</p>"))
+
+
+class Installing(unittest.TestCase):
+    def test_the_others_wait_until_the_browser_is_there_too(self):
+        """2026-12-25: twelve sites were read at once; those that came while it was being installed gave up on the browser."""
+        import threading
+        sf.reset_backup(on=True)
+        self.addCleanup(sf.reset_backup)
+        state = {"pip": False, "browser": False}
+        installing = threading.Event()
+
+        def run(cmd, **kw):
+            installing.set()
+            state["pip" if "pip" in cmd else "browser"] = True
+            threading.Event().wait(0.05)
+        seen = []
+        with mock.patch.object(sf, "available", lambda: state["pip"]), mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}):
+            first = threading.Thread(target=lambda: sf.ensure_installed(run=run))
+            first.start()
+            installing.wait(2)
+            second = threading.Thread(target=lambda: seen.append((sf.ensure_installed(run=run), state["browser"])))
+            second.start()
+            first.join(5), second.join(5)
+        self.assertEqual(seen, [(True, True)])
 
 
 if __name__ == "__main__":

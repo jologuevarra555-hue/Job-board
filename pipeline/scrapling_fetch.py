@@ -49,6 +49,7 @@ DOWNLOAD_TIMEOUT = 30    # seconds, browser-like download
 BACKUP_STATUS = {401, 403, 406, 408, 425, 429}     # plus every 5xx and every failed connection (status None)
 
 _lock = threading.Lock()
+_install_lock = threading.Lock()          # whoever needs it meanwhile waits until the browser is there too
 _browser_lock = threading.Lock()          # one browser at a time, even when several sites are read in parallel
 _state = {"on": False, "spent": 0.0, "spent_anyway": 0.0, "install_tried": False, "browser_broken": None}
 _failed_hosts: Counter = Counter()
@@ -97,7 +98,13 @@ ROBOT_CHECK = re.compile(rb"One moment, please|request is being verified|Just a 
 LETTERS_OF_A_CHECK = 1_200      # a robot check says little; a real page that only mentions one says more
 
 
-def robot_check(body: bytes) -> bool:
+CHECK_HOSTS = ("perfdrive.com",)      # companies that some sites send every visitor to first (Radware: Prince Edward Island, BAnQ)
+
+
+def robot_check(body: bytes, address: str = "") -> bool:
+    """address: where the answer came from in the end."""
+    if ((urlsplit(address).hostname or "") + "/").endswith(tuple(f"{h}/" for h in CHECK_HOSTS)):
+        return True
     if not ROBOT_CHECK.search(body):
         return False
     words = re.sub(rb"<(script|style|noscript)\b.*?</\1>|<[^>]+>|\s+", b" ", body, flags=re.S | re.I)
@@ -106,12 +113,14 @@ def robot_check(body: bytes) -> bool:
 
 def ensure_installed(*, run=subprocess.run) -> bool:
     """True when Scrapling can be used. On GitHub's runner, installs it the first time (once per run)."""
-    if available():
-        return True
-    with _lock:
-        if _state["install_tried"] or os.environ.get("GITHUB_ACTIONS") != "true":
-            return available()
-        _state["install_tried"] = True
+    with _install_lock:
+        return available() or _install(run)
+
+
+def _install(run) -> bool:
+    if _state["install_tried"] or os.environ.get("GITHUB_ACTIONS") != "true":
+        return False
+    _state["install_tried"] = True
     print("Scrapling backup: installing Scrapling and its browser (first site that needed it this run)", flush=True)
     try:
         run([sys.executable, "-m", "pip", "install", "-q", *PACKAGES], check=True, timeout=600)
@@ -142,7 +151,7 @@ def _wait_out_check(page) -> None:
     """Many robot checks only want to see a real browser: they load the page by themselves after a few seconds."""
     for _ in range(10):
         try:
-            if not robot_check(page.content().encode("utf-8")):
+            if not robot_check(page.content().encode("utf-8"), page.url):
                 return
         except Exception:                        # the page is just changing
             pass
@@ -206,7 +215,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
                 if status in (404, 410):
                     break
                 continue
-            if anyway and robot_check(body):
+            if anyway and robot_check(body, final):
                 problems.append(f"{name}: a robot check")
                 continue
             if len(body) > max_bytes:
@@ -272,7 +281,7 @@ def scrape(url: str, *, fetcher=None, wait_selector="h2", raw=False) -> Fetched:
 
 def ready() -> bool:
     """Scrapling can be used now: installed, or (collection running as a program) installable on GitHub's runner."""
-    return available() or (backup_on() and ensure_installed())
+    return ensure_installed() if backup_on() else available()
 
 
 def render_backup(url: str, *, wait_selector=None, raw=False) -> Fetched:

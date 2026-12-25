@@ -34,7 +34,7 @@ def read(url, *, theirs, expect=None, timeout=20, retries=1, max_bytes=15_000_00
     if _host(url) not in _refuses:
         try:
             got = _fetch_direct(url, ua=BROWSER_UA, **kw)
-            if not scrapling_fetch.robot_check(got.body):
+            if not scrapling_fetch.robot_check(got.body, got.final_url):
                 return _from_them(got, theirs)
             problem = FetchError(f"{url}: the site showed a robot check", status=403)
         except FetchError as e:
