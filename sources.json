@@ -50759,7 +50759,7 @@
       "home": "ON",
       "category": "public",
       "refresh_hours": 168,
-      "text_selector": "td.MainBodyText:has(b)",
+      "text_selector": "td.MainBodyText:not(:has(a[href*=\"hrcompetition\"]))",
       "title_selector": "#CRCareers1_tblJobDescrDetail td.HeaderStyle",
       "place_pattern": "(?<=LOCATION:)[ \\t]*[^\\s(][^\\n(]{2,50}$",
       "places": {
