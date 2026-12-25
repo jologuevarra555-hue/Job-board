@@ -1,0 +1,18 @@
+# Chat 5, 2026-12-25: public job pages of employers the owner allowed to be read anyway
+ANYWAY https://jobs.phsa.ca/ => /jobs?/|job-search|/job/
+ANYWAY https://careers.surreypolice.ca/jobs.cfm?offerlist&jobtype=C1002 => offerid|jobid
+ANYWAY https://careers.worksafebc.com => job|opening|requisition
+ANYWAY https://careers.horizonnb.ca/en/ => job-search|/jobs?/|opportunit
+ANYWAY https://www.oshawapower.ca/careers/ => /jobs/
+ANYWAY BROWSER https://slmhc.on.ca/careers/career-opportunities/
+ANYWAY https://nature.ca/en/careers/ => career|job
+ANYWAY https://southsimcoepolice.on.ca/careers/ => career|job|\.pdf
+ANYWAY https://carrieres.lotoquebec.com/tous-les-emplois => /tous-les-emplois/\d+
+ANYWAY https://carrieres.conseildesarts.ca/vacancies.html => job|vacanc|offre
+ANYWAY https://travaillerensante.com/emplois-disponibles/ => /emplois/\d+/
+ANYWAY https://emplois-sqi.com/?offerlist&jobcategory => offerid=
+ANYWAY https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/current-job-postings
+ANYWAY https://bcpublicservice.hua.hrsmart.com/hr/ats/JobSearch/viewAll => /ats/Posting/view/
+ANYWAY https://careers.primarycarealberta.ca/jobs/search => /jobs?/|search
+ANYWAY https://careers.recoveryalberta.ca/jobs/search/ => /jobs?/|search
+ANYWAY https://career17.sapsf.com/career?company=TTCPRODUCTION

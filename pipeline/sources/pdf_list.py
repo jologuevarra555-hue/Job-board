@@ -74,7 +74,7 @@ EXTRA = re.compile(r"[\s|–—-]*(?:[–—-] ?\d+ (?:(?:full|part)[- ]time )?(
                    r"jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.? 20\d\d)[\s.]*$", re.I)
 # a second label on the same line of a document: "Status: Casual  Program: Legacy Manor  Start Date: ASAP"
 NEXT_LABEL = re.compile(r"\s+(?:program|(?:hourly |pay )?rate|rate range|rate of pay|wages?|salary|start(?:ing)? date|status|location|department|reports to|"
-                        r"supervisor|hours|closing date|posting date|union|job title|position)\s*:.*$", re.I)
+                        r"supervisor|hours|closing date|posting (?:date|no\.?|number)|deadline(?: to apply)?|current vacancy|pay band|union|job title|position)\s*:.*$", re.I)
 
 
 def tidy_title(title: str) -> str:
@@ -89,6 +89,13 @@ def tidy_title(title: str) -> str:
 def _value(text):
     """The first value of a line that holds several: "Permanent Full -Time Program: Maintenance" says "Permanent Full-Time"."""
     return re.sub(r"\b(full|part) ?- ?time\b", r"\1-time", NEXT_LABEL.sub("", text), flags=re.I) if text else text
+
+
+def _pay(found, text):
+    """The pay without the labels after it ("$41.15 - $58.98 Posting Date: December 22"), or what a line like "Rate of Pay: $26.80" says."""
+    pay = found or next((v for v in (_said(text, "Rate of Pay", "Pay Band", "Pay Rate", "Wage") or "",) if "$" in v), None)
+    cut = _value(pay)
+    return re.sub(r"^[A-Z]*\d+; ?(?=\$)", "", cut) if cut and "$" in cut else pay         # "NU09; $38.08 to $45.98"
 
 
 def _town(text: str, employer: str = ""):
@@ -235,7 +242,7 @@ def parse_document(body: bytes, row: dict, places=None, employer="", title_patte
         raise ParseError("neither the careers page nor the document names the job")
     return {"title": title, "text": text, "location": branch or _value(_town(text, employer)) or place_in_title(title), "department": _said(text, "Department"),
             "employment_status": _value(found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status")),
-            "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
+            "salary_text": _pay(found.get("salary_text"), text), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text")}
 
 

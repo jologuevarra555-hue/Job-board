@@ -65,6 +65,7 @@ from ..htmltext import INVISIBLE, html_to_text
 from ..locations import resolve
 from ..urls import absolute, canonical, page_base, same_site
 from . import html_pages
+from .municipal_network import _day as french_day
 from .vpd_civilian import ExtractError, pdf_to_text
 
 NEVER = re.compile(r"/(?:apply|login|sign-?in)\b", re.I)
@@ -219,7 +220,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         row = rows.setdefault(url, {"url": url, "job_id": None, "title": "", "category": None, "employment_status": None,
                                     "department": None, "closing_text": None, "closing_date": None})
         if source.get("row_selector") and (around := a.css.closest(source["row_selector"])):
-            row["location"] = re.sub(r"^(?:location|lieu|city|ville)\s*:\s*", "", _text(around.select_one(source["row_location"])), flags=re.I) or None
+            row["location"] = re.sub(r"^(?:location|lieu|city|ville)\s*:\s*", "", _text(around.select_one(source["row_location"])).replace(" ,", ","), flags=re.I) or None
         if pdf:
             row["said"] = f"{row.get('said', '')} {said}".strip()
             headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a, source.get("heading_selector")))
@@ -254,6 +255,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
         re.split(rf" [|–] | - (?={re.escape(source.get('company') or '?')}$)", _text(soup.title))[0]
     shown = soup.select_one(source["location_selector"]) if source.get("location_selector") else None
     place = (shown.get(source["location_attribute"]) or "").strip() if shown and source.get("location_attribute") else _text(shown)
+    if shown is not None and place and shown.find_parent(source.get("title_selector") or "h1") and title.endswith(place):
+        title = title[:-len(place)].strip(" -–—,")        # "<h1>Agent(e) administratif(ve)<small>La Tuque</small></h1>"
     title = _cut(title, source)
     title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)
     if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
@@ -277,18 +280,20 @@ def parse_job_page(html: str, url: str, source) -> dict:
     centre = next((town for part in (title, text[:400]) for name, town in centres if re.search(name, part or "", re.I)), None)
     found, _ = extract_fields(text)
     if (source.get("day_first") or source.get("month_first")) and not found.get("closing_date") and (
-            m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline", "Date limite pour postuler",
-                                                              "Date limite de candidature") or "")):
+            m := re.match(r"(\d\d?)[/-](\d\d?)[/-](\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline", "Date limite pour postuler",
+                                                                    "Date limite de candidature", "Date de fin d’affichage", "Date de fin d'affichage") or "")):
         try:
             day, month = (m[1], m[2]) if source.get("day_first") else (m[2], m[1])
             found.update(closing_date=date(int(m[3]), int(month), int(day)).isoformat(), closing_date_text=m[0])
         except ValueError:                                # not a day of the calendar: say nothing
             pass
+    if not found.get("closing_date") and (m := re.search(r"(?mi)^Date d['’]affichage ?: ?.+? au (\d.*)$", text)) and french_day(m[1]):
+        found.update(closing_date=french_day(m[1]), closing_date_text=m[1])       # "Date d'affichage : 10 décembre 2026 au 13 janvier 2027"
     status = found.get("employment_status") or ""
     if re.fullmatch(r"(?:open|closed|active|this posting)\b.*", status, re.I | re.S):     # the posting's status, not the job's
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
-            "employment_status": status or _said(text, "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
+            "employment_status": status or _said(text, "Statut de l’employé", "Statut de l'emploi", "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
             "department": _said(text, "Department"), "classification": None, "location": centre or _place(text, place or named),
             "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
             "posted_date": _posted(html), "closing_date": found.get("closing_date"),

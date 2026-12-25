@@ -264,5 +264,35 @@ class CivicPlus(unittest.TestCase):
             civicplus.parse_listing("<body><p>Page not found</p></body>", self.BASE)
 
 
+class LabelsThatRunTogether(unittest.TestCase):
+    """Norfolk General Hospital's PDF postings (2026-12-25): several labels on one line."""
+    def test_pay_and_status_end_where_the_next_label_starts(self):
+        pay, value = pdf_list._pay, pdf_list._value
+        self.assertEqual(pay("$41.15 - $ 58.98 Posting Date: December 22, 2026 Deadline to Apply: December 29, 2026", ""), "$41.15 - $ 58.98")
+        self.assertEqual(pay(None, "Rate of Pay: $26.80 to $27.49 Posting No.: 26-209"), "$26.80 to $27.49")
+        self.assertEqual(pay(None, "Pay Band: NU09; $38.08 to $45.98 (2025 rates) Posting No.: 26-145RP"), "$38.08 to $45.98 (2025 rates)")
+        self.assertIsNone(pay(None, "Pay Band: NU09"))
+        self.assertEqual(pay("Step 1 rate: $20.10; Step 2 rate: $22.00", ""), "Step 1 rate: $20.10; Step 2 rate: $22.00")
+        self.assertEqual(value("Temporary Full Time -12 to 18 months Posting No.: 26-59"), "Temporary Full Time -12 to 18 months")
+
+
+class FrenchJobPages(unittest.TestCase):
+    """CIUSSS Mauricie-Centre-du-Québec and Loto-Québec (2026-12-25)."""
+    def read(self, body, **settings):
+        s = {"company": "X", "text_selector": ".info", **settings}
+        return own_pages.parse_job_page(f"<title>T</title>{body}", "https://x.example/emplois/1", s)
+
+    def test_a_town_in_the_title_and_a_posting_period(self):
+        j = self.read("<h1>Agent(e) administratif(ve)<small>La Tuque</small></h1><div class='info'>Date d'affichage : 10 décembre 2026 au 13 janvier 2027<br>"
+                      "Statut de l'emploi : TPO - Temps partiel occasionnel<br>" + "Accueille les usagers. " * 20 + "</div>", location_selector="h1 small")
+        self.assertEqual((j["title"], j["location"], j["closing_date"], j["employment_status"]),
+                         ("Agent(e) administratif(ve)", "La Tuque", "2027-01-13", "TPO - Temps partiel occasionnel"))
+
+    def test_a_last_day_with_dashes(self):
+        body = "<h1>Commis</h1><div class='info'>" + "Sert les clients. " * 20 + "<p>Date de fin d’affichage</p><p>05-01-2027</p><p>Type</p><p>Horaire</p></div>"
+        self.assertEqual(self.read(body, day_first=True)["closing_date"], "2027-01-05")
+        self.assertIsNone(self.read(body)["closing_date"])                    # not said which comes first: no guess
+
+
 if __name__ == "__main__":
     unittest.main()

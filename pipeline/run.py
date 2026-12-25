@@ -41,6 +41,9 @@ def run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_ro
     if source.get("browser_identity") and fetch_fn is default_fetch:
         from .fetch import browser_fetch, browser_robots_allows
         fetch_fn, robots_fn = browser_fetch, browser_robots_allows
+    if source.get("read_anyway") and fetch_fn is default_fetch:
+        from . import anyway                 # its site refuses automatic readers; the owner allowed this employer to be read
+        fetch_fn, robots_fn = anyway.reader(source)
     if hasattr(adapter, "fetch_source"):     # sources that are not "a page of PDF links" bring their own fetch step
         return adapter.fetch_source(source, out_root, fetch_fn=fetch_fn, robots_fn=robots_fn,
                                     sleep=sleep, limit=limit, delay=delay)

@@ -13,6 +13,8 @@ A candidate may carry "start": addresses on its official domain to open first (i
 does not lead there). Other sites its careers pages link to with a job word are reported as "links", for a person to look
 at: they show which hiring system is used when the finder does not know it.
 
+--only anyway:revenuquebec.ca,hopitalmontfort.com looks up employers whose own site refuses automatic readers and which the owner allowed to be
+read anyway (pipeline/anyway.py), by their official domain.
 --only names:nonprofits12_01 reads discover/names_nonprofits12_01.json: registered charities for which the government's list gives no
 website. Each comes with addresses to try, made from its name. An address only counts when the page itself shows the charity's
 name and its registered postal code or town (own_site); the careers page is then looked for as for every other employer.
@@ -24,6 +26,7 @@ Polite: the honest robot name, robots.txt honoured, at most MAX_REQUESTS pages p
 Nothing is saved but the report."""
 import argparse
 import collections
+import functools
 import html as htmllib
 import json
 import re
@@ -95,6 +98,7 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("scout_talent", r"https?://[a-z0-9-]+\.scouterecruit\.net" + URL),
     ("avanti", r"https?://[a-z0-9-]+\.avanti\.ca" + URL),
     ("pinpoint", r"https?://(?!www\.)[a-z0-9-]+\.pinpointhq\.com" + URL),
+    ("hrsmart", r"https?://[a-z0-9-]+\.[a-z]+\.(?:hrsmart|hrdepartment)\.com" + URL),       # only with "read_anyway": robots.txt allows nobody
     # systems without a reader, or that may not be read (docs/NONPROFITS.md): named, so that nobody has to look again
     ("applytojobs", r"https?://(?!www\.)[a-z0-9-]+\.applytojobs\.ca\b" + URL),       # schema_jobs, where its robots.txt allows it
     ("no_reader", r"https?://[a-z0-9.-]*(?:risepeople\.com|ats\.rippling\.com|recruitingbypaycor\.com|recruiting\.paylocity\.com|ukgready\.(?:ca|com)|"
@@ -425,6 +429,9 @@ def trial(ids, pages=None, texts=False) -> int:
     from pipeline.run import run_source
     root = Path(__file__).resolve().parent.parent
     sources = load_sources(root)
+    if any(sources[i].get("read_anyway") for i in ids if i in sources):
+        from pipeline import scrapling_fetch
+        scrapling_fetch.turn_on_backup()              # as in a collection
     with tempfile.TemporaryDirectory() as tmp:
         for sid in ids:
             if sid not in sources:
@@ -577,11 +584,15 @@ def dump_pages(listfile: Path):
     addresses that contain <part>: the job list behind a page that is filled in by script.
     "PRESS <address> => <CSS selector>" presses the first item that fits and prints what then shows, frames included; it works only on
     the sites where the owner allowed pressing a job's title (MAY_PRESS in pipeline/browser.py).
+    "ANYWAY <address>" (also before BROWSER, FRAMES or ANSWERS) reads a site that refuses automatic readers, the way a source with
+    "read_anyway" is read (pipeline/anyway.py): only for employers the owner allowed.
     Run with only = dump, or dump:<name> for another list, discover/<name>.txt (two chats each keep their own)."""
     queue = [u.strip() for u in listfile.read_text().splitlines() if u.strip() and not u.startswith("#")]
     done, seen_hosts, nonce = set(), set(), ""
     while queue:
         line, form = queue.pop(0), None
+        allowed = line.startswith("ANYWAY ")
+        line = line.removeprefix("ANYWAY ").strip()
         url, _, pattern = (x.strip() for x in line.partition(" => "))
         in_browser = next((w for w in ("BROWSER", "FRAMES", "ANSWERS") if url.startswith(w + " ")), "")
         url = url.removeprefix(in_browser).strip()
@@ -601,7 +612,11 @@ def dump_pages(listfile: Path):
             time.sleep(max(5, crawl_delay(url)))      # several pages of one site: at the pace its robots.txt asks for
         seen_hosts.add(host)
         try:
-            if urlsplit(url).path != "/robots.txt" and not robots_allows(url.split("#")[0] if form else url):
+            if allowed:
+                from pipeline import anyway, scrapling_fetch
+                scrapling_fetch.turn_on_backup()
+                anyway.may_read(url, theirs=anyway.looking)                   # for the pause its robots.txt asks for
+            elif urlsplit(url).path != "/robots.txt" and not robots_allows(url.split("#")[0] if form else url):
                 print(f"DUMP-SKIP {url} robots.txt does not allow it", file=sys.stderr)
                 continue
             if form:
@@ -613,6 +628,8 @@ def dump_pages(listfile: Path):
                 page = answers_in_browser(url, part)
             elif in_browser:
                 page = opened_in_browser(url, frames=in_browser == "FRAMES")
+            elif allowed:
+                page = anyway.read(url, theirs=anyway.looking, timeout=30)
             else:
                 page = fetch(url, timeout=30, retries=1)
         except FetchError as e:
@@ -622,8 +639,18 @@ def dump_pages(listfile: Path):
         nonce = found.group(1).decode() if found else nonce
         print_packed(url, page.final_url, page.body)
         if pattern:
-            queue[:0] = follow_links(page.body.decode("utf-8", errors="replace"), page.final_url or url, pattern)
+            more = follow_links(page.body.decode("utf-8", errors="replace"), page.final_url or url, pattern)
+            queue[:0] = [f"ANYWAY {u}" if allowed else u for u in more]
     return 0
+
+
+def read_anyway() -> None:
+    """From here on, sites are read the way an employer with "read_anyway" is (pipeline/anyway.py)."""
+    global fetch, robots_allows
+    from pipeline import anyway, scrapling_fetch
+    scrapling_fetch.turn_on_backup()
+    fetch = functools.partial(anyway.read, theirs=anyway.looking)
+    robots_allows = functools.partial(anyway.may_read, theirs=anyway.looking)
 
 
 def load_candidates(path: Path) -> list:
@@ -651,6 +678,14 @@ def main(argv=None):
         return trial([a.only[0][6:]] + a.only[1:], pages=40, texts=True)
     if a.only and re.fullmatch(r"dump(:[a-z0-9_]+)?", a.only[0]):
         return dump_pages(Path(a.candidates).parent / f"{a.only[0].partition(':')[2] or 'dump_urls'}.txt")
+    if a.only and a.only[0].startswith("anyway:"):    # employers whose site refuses automatic readers, allowed by the owner: by domain
+        read_anyway()
+        a.only[0] = a.only[0][7:]
+        known = {c["domain"].lower(): c for c in load_candidates(Path(a.candidates))}
+        with ThreadPoolExecutor(6) as pool:
+            found = list(pool.map(find_one, [known.get(d) or {"name": d, "domain": d, "kind": "", "province": ""} for d in a.only]))
+        Path(a.out).write_text(json.dumps({"results": found}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        return None
     by_name = bool(a.only and a.only[0].startswith("names:"))
     if a.only and (own := re.fullmatch(r"(?:list|names):([a-z0-9_]+)", a.only[0])):
         cands = json.loads(Path(a.candidates).with_name(f"{'names' if by_name else 'candidates'}_{own[1]}.json").read_text(encoding="utf-8"))["candidates"]
