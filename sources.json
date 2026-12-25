@@ -46619,6 +46619,58 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "nbrhc",
+      "company": "North Bay Regional Health Centre",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/nbrhc",
+      "official_domain": "nbrhc.on.ca",
+      "found_on": "https://nbrhc.on.ca/join-our-team/careers/",
+      "enabled": false,
+      "default_location": "North Bay, ON",
+      "home": "ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "icmmhi",
+      "company": "Institut de cardiologie de Montréal",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/icm-mhi",
+      "official_domain": "icm-mhi.org",
+      "found_on": "https://www.icm-mhi.org/fr/carrieres",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "home": "Montréal QC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "francosud",
+      "company": "Conseil scolaire FrancoSud",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/francosud",
+      "official_domain": "francosud.ca",
+      "found_on": "https://francosud.ca/",
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "home": "AB",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "sqcotenord",
+      "company": "Santé Québec Côte-Nord (CISSS)",
+      "adapter": "workland",
+      "url": "https://atlas.workland.com/careers/cisss",
+      "official_domain": "cisss-cotenord.gouv.qc.ca",
+      "found_on": "https://www.cisss-cotenord.gouv.qc.ca/",
+      "enabled": false,
+      "default_location": "QC",
+      "home": "QC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "chum",
       "company": "CHUM (Centre hospitalier de l'Université de Montréal)",
       "adapter": "wp_job_feed",
@@ -46938,7 +46990,7 @@
       "text_selector": ".awsm-job-content",
       "official_domain": "brightshores.ca",
       "found_on": "https://www.brightshores.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Owen Sound, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -47733,11 +47785,12 @@
       "max_pages_per_run": 300,
       "official_domain": "ecolecatholique.ca",
       "found_on": "https://www.ecolecatholique.ca/offres-demploi",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
       "refresh_hours": 168,
-      "skip_titles": "bénévole"
+      "skip_titles": "bénévole",
+      "home": "ON"
     },
     {
       "id": "erieshores",
@@ -47821,7 +47874,8 @@
       "default_location": "Simcoe, ON",
       "home": "Simcoe ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first."
     },
     {
       "id": "lakeridgehealth",
@@ -47895,7 +47949,8 @@
       "row_selector": "article.type-recrutement",
       "row_location": ".elementor-widget-heading h3",
       "skip_text": "\\nConcours réservé\\s*\\n\\s*Concours réservé à l.ensemble du personnel",
-      "skip_text_note": "Only for people who already work for Santé Québec. A page with that line for one position among several stays."
+      "skip_text_note": "Only for people who already work for Santé Québec. A page with that line for one position among several stays.",
+      "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first."
     }
   ]
 }
