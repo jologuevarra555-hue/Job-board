@@ -42626,6 +42626,22 @@
       "title_suffix": "\\s*[–-]\\s*(?i:job posting).*"
     },
     {
+      "id": "movementcentremb",
+      "company": "Movement Centre of Manitoba",
+      "adapter": "easyapply",
+      "url": "https://movementcentreofmb.easyapply.co/",
+      "official_domain": "movementcentre.ca",
+      "found_on": "https://movementcentre.ca/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "also_official": [
+        "easyapply.co"
+      ],
+      "also_official_note": "movementcentre.ca's site leads to movementcentreofmb.easyapply.co (EasyApply by GetHired), its own hiring site, checked 2026-12-25.",
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168
+    },
+    {
       "id": "rcbc",
       "company": "Recycling Council of British Columbia",
       "adapter": "pdf_list",
