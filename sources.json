@@ -30357,7 +30357,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "internal only"
     },
     {
       "id": "ysm",
@@ -38027,7 +38028,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Halifax, NS",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^volunteer"
     },
     {
       "id": "firstunited",
@@ -38075,7 +38077,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "home": "NL",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "^volunteer"
     },
     {
       "id": "npower",
@@ -39300,7 +39303,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Grand Bend, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "(?i:job posting:\\s*)"
     },
     {
       "id": "wishvancouver",
@@ -42848,7 +42852,7 @@
       "url": "https://www.stillwood.ca/open-positions",
       "official_domain": "stillwood.ca",
       "found_on": "https://www.stillwood.ca/open-positions",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Lindell Beach, BC",
       "refresh_hours": 168,
@@ -44951,7 +44955,8 @@
       "default_location": "Vermilion, AB",
       "refresh_hours": 168,
       "job_path": "^/[a-z-]*(support-worker|employment|coordinator|manager)[a-z-]*/?$",
-      "skip_titles": "(?i)volunteer"
+      "skip_titles": "(?i)volunteer",
+      "title_suffix": "(?i:\\s+job posting)?\\s*—\\s*FOCUS"
     },
     {
       "id": "mfmaskoutains",
@@ -45466,7 +45471,7 @@
       "default_location": "Whistler, BC",
       "refresh_hours": 168,
       "heading_selector": "h2.elementor-heading-title",
-      "skip_titles": "(?i)request for proposal|volunteer"
+      "skip_titles": "(?i)request for proposal|volunteer|^join our team"
     },
     {
       "id": "deerlakeschool",
@@ -47545,7 +47550,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "St Catharines, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_suffix": "(?i:\\s*\\|\\s*apply by:.*)"
     },
     {
       "id": "petitesmains",
@@ -49002,7 +49008,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Mississauga, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "volunteer"
     },
     {
       "id": "familytransition",
