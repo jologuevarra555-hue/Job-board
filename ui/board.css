@@ -725,6 +725,8 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
 .places-pair + .places-pair { margin: 10px 0; }
 .lens-body #nearStatus { margin: 0 0 8px; }
 #nearStatus:empty { display: none; }
+.include-unsure { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.include-unsure input { flex: none; width: 21px; height: 21px; min-height: 0; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .hint b { color: var(--ink); }
 .keywords { padding: 8px; border-radius: 18px; background: var(--lens-field); box-shadow: inset 0 0 0 1px var(--lens-rim); }
 .keyword { display: flex; align-items: center; }
