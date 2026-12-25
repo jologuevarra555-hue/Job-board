@@ -48039,6 +48039,51 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "stsherbrooke",
+      "company": "Société de transport de Sherbrooke",
+      "adapter": "own_pages",
+      "url": "https://www.sts.qc.ca/carrieres/emplois-disponibles/",
+      "job_path": "^/carrieres/emploi/[a-z0-9-]+/$",
+      "title_prefix": "Voir le poste ",
+      "official_domain": "sts.qc.ca",
+      "found_on": "https://www.sts.qc.ca/carrieres/emplois-disponibles/",
+      "enabled": false,
+      "default_location": "Sherbrooke, QC",
+      "home": "Sherbrooke QC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "parcjeandrapeau",
+      "company": "Société du parc Jean-Drapeau",
+      "adapter": "pdf_list",
+      "url": "https://www.parcjeandrapeau.com/fr/emplois/offres/",
+      "doc_path": "^/files/job-offers/",
+      "title_suffix": "\\s*\\d{1,2} \\S+ 20\\d\\d.*",
+      "official_domain": "parcjeandrapeau.com",
+      "found_on": "https://www.parcjeandrapeau.com/fr/emplois/offres/",
+      "enabled": false,
+      "default_location": "Montréal, QC",
+      "home": "Montréal QC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stlawrenceparks",
+      "company": "St. Lawrence Parks Commission",
+      "adapter": "own_pages",
+      "url": "https://web.parks.on.ca:4338/careers/Careers.aspx?type=CAREERSMAIN",
+      "job_path": "^/careers/Careers\\.aspx$",
+      "job_query": "type=JOBDESCR",
+      "official_domain": "parks.on.ca",
+      "found_on": "https://www.parks.on.ca/about/careers/",
+      "enabled": false,
+      "default_location": "Morrisburg, ON",
+      "home": "ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -50006,7 +50051,10 @@
       "default_location": "Ontario",
       "home": "ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "place_wording": {
+        "^OCWA\\s*[-–]\\s*(.+?)(?:\\s+WW?T)?$": "\\1"
+      }
     },
     {
       "id": "hoopp",
@@ -50198,8 +50246,8 @@
       "id": "dcc",
       "company": "Defence Construction Canada",
       "adapter": "taleo_business",
-      "url": "https://phh.tbe.taleo.net/phh04/ats/careers/v2/searchResults?org=DEFENCECONSTRUCTIONCANAD&cws=47",
-      "org": "DEFENCECONSTRUCTIONCANAD",
+      "url": "https://phh.tbe.taleo.net/phh04/ats/careers/v2/searchResults?org=DEFENCECONSTRUCTIONCANADA&cws=47",
+      "org": "DEFENCECONSTRUCTIONCANADA",
       "cws": "47",
       "lane": "taleo_business",
       "official_domain": "dcc-cdc.gc.ca",
@@ -50382,7 +50430,8 @@
       "default_location": "Windsor, ON",
       "home": "Windsor ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its list is filled by a script and came back empty (2026-12-25)."
     },
     {
       "id": "londonhydro",
@@ -50449,7 +50498,8 @@
       "category": "public",
       "refresh_hours": 168,
       "host": "aa340.taleo.net",
-      "section": "pca_external_career_site"
+      "section": "pca_external_career_site",
+      "off_note": "Its Taleo list shows no jobs (2026-12-25); its jobs may be in AHS's list."
     },
     {
       "id": "congresmtl",
@@ -50569,7 +50619,8 @@
       "default_location": "QC",
       "home": "QC",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Reads 10 featured jobs; the whole list opens only after pressing the site's \"Rechercher\" button (2026-12-25): asked the owner first."
     },
     {
       "id": "mint",
@@ -50579,7 +50630,7 @@
       "job_path": "^/en/people/careers/[a-z0-9-]+$",
       "official_domain": "mint.ca",
       "found_on": "https://www.mint.ca/en-us/people/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "home": "Ottawa ON",
       "category": "public",
@@ -50607,7 +50658,7 @@
       "doc_path": "^/wp-content/uploads/",
       "official_domain": "synergynorth.ca",
       "found_on": "https://synergynorth.ca/corporate/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thunder Bay, ON",
       "home": "ON",
       "category": "public",
@@ -50621,7 +50672,7 @@
       "job_path": "^/en/about-us/careers/[a-z0-9-]+$",
       "official_domain": "neph.ca",
       "found_on": "https://www.neph.ca/en/about-us/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Timmins, ON",
       "home": "ON",
       "category": "public",
@@ -50635,7 +50686,7 @@
       "job_path": "^/offre_emploi/[a-z0-9-]+/$",
       "official_domain": "sttr.qc.ca",
       "found_on": "https://sttr.qc.ca/carriere/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Trois-Rivières, QC",
       "home": "Trois-Rivières QC",
       "category": "public",
@@ -50663,7 +50714,7 @@
       "job_path": "^/about/careers-invest-nova-scotia/(?!employee-benefits|cooperative-education)[a-z0-9-]+$",
       "official_domain": "investnovascotia.ca",
       "found_on": "https://investnovascotia.ca/about/careers-invest-nova-scotia",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Halifax, NS",
       "home": "Halifax NS",
       "category": "public",
@@ -50697,7 +50748,8 @@
       "default_location": "Edmonton, AB",
       "home": "Edmonton AB",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "off_note": "Its jobs are already in the City of Edmonton's own list (`edmonton`): all 8 were there on 2026-12-25."
     }
   ]
 }
