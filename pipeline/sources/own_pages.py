@@ -23,14 +23,19 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "list_selector" (CSS): the part of the careers page with the jobs, when other links of the page look the same (news).
  * "job_query": a pattern for the part after "?" of a job's address, for a site whose job pages all have the same path
    (St. Andrew's College: "/page/careers-detail?pk=1646016"). Without it an address with a "?" is not a job.
+ * "job_host": the address that keeps the postings, when it is another official one of the same employer than the list's own
+   (Newfoundland and Labrador Hydro: the list on nlhydro.com, the postings on www.nlh.nl.ca).
  * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
+ * "skip_text": a pattern for job pages whose text says the job is not for the public (Santé Québec Gaspésie: a competition only
+   for its own staff). Such a page is not saved.
  * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
  * "places": {"Saskatchewan Men's": "Allan, SK"}, for an organization with centres in several towns whose postings name the centre
    and not the town: the town of the first centre (a pattern) that the title, or the start of the text, names (as in pdf_list.py).
- * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
+ * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec);
+   "month_first": the same for the month before the day (Manitoba Liquor & Lotteries).
  * "pdf_on_page": true when the job page only links to the posting as a PDF (Hay River): that PDF's text is added.
    A pattern instead of true, for document addresses that do not end in ".pdf" ("/showpublisheddocument/", Taber).
    "pdf_host": the host that keeps those PDFs for the employer's website, when it is not the site itself (Community Builders).
@@ -177,6 +182,15 @@ def _pdf_titles(rows, headings) -> list:
     return [{k: v for k, v in r.items() if k != "said"} for r in kept]
 
 
+def _cut(title: str, source) -> str:
+    """The title without what "title_prefix" and "title_suffix" name."""
+    if source.get("title_prefix"):
+        title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
+    if source.get("title_suffix"):
+        title = re.sub(rf"(?:{source['title_suffix']})$", "", title).strip(" -–—,") or title
+    return title
+
+
 def parse_listing(html: str, base_url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
     path, skip = re.compile(source["job_path"]), re.compile(source.get("skip_titles") or r"(?!)", re.I)
@@ -191,7 +205,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         if url.startswith("http://") and base_url.startswith("https://") and same_site(url, base_url):
             url = "https" + url[4:]                                  # its own old-style links (Johnston Group)
         where = urlsplit(url)
-        if not url.startswith("https://") or not same_site(url, base_url):
+        if not url.startswith("https://") or not (where.hostname == source["job_host"] if source.get("job_host") else same_site(url, base_url)):
             continue
         if where.query and not (source.get("job_query") and re.search(source["job_query"], where.query)):
             continue
@@ -215,7 +229,7 @@ def parse_listing(html: str, base_url: str, source) -> list:
         raise ParseError(f'the careers page has no text ({says(soup)}): a robot check, or the site changed')
     for r in rows.values():                      # a link that says only "Learn more": the address names the job
         if r["url"] not in headings:
-            r["title"] = r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize()
+            r["title"] = _cut(r["title"] or urlsplit(r["url"]).path.rstrip("/").split("/")[-1].replace("-", " ").capitalize(), source)
     pages = [r for r in rows.values() if r["url"] not in headings]
     return [r for r in pages + _pdf_titles([r for r in rows.values() if r["url"] in headings], headings) if not skip.search(r["title"])]
 
@@ -240,10 +254,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
         re.split(rf" [|–] | - (?={re.escape(source.get('company') or '?')}$)", _text(soup.title))[0]
     shown = soup.select_one(source["location_selector"]) if source.get("location_selector") else None
     place = (shown.get(source["location_attribute"]) or "").strip() if shown and source.get("location_attribute") else _text(shown)
-    if source.get("title_prefix"):
-        title = re.sub(rf"^(?:{source['title_prefix']})", "", title).strip()
-    if source.get("title_suffix"):
-        title = re.sub(rf"(?:{source['title_suffix']})$", "", title).strip(" -–—,") or title
+    title = _cut(title, source)
     title = re.sub(r"\s*\((?:job|posting|competition) (?:id|no\.?|number|#):? ?[\w-]+\)\s*$", "", title, flags=re.I)
     if not place:                                         # Collage: "Full Time . Sudbury, ON . $60,000"
         place = next((_text(x) for x in soup.select(".ATS-commitment-and-location span") if any(resolve("", _text(x), "")[0].values())), None)
@@ -253,19 +264,24 @@ def parse_job_page(html: str, url: str, source) -> dict:
     for b in filter(None, body):
         for x in b.find_all(["script", "style", "nav", "form", "header", "footer", "noscript"]) + b.select(".author-block"):
             x.decompose()                                 # .author-block: about the employee who wrote the page (Greenpeace)
+        for cell in b.find_all(["td", "th"]):
+            cell.append(" ")                              # else a table row reads "Pay$76,583" (Northumberland Hills, Haliburton)
     text = "\n".join(filter(None, (html_to_text(str(b)).strip() for b in body if b))).strip()
     if len(text) < MIN_TEXT:
         raise ParseError("the job's text was not found in the page: the site layout may have changed")
+    if source.get("skip_text") and re.search(source["skip_text"], text):
+        raise html_pages.LeftOut(title)
     named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
     named = named[0].strip() if named else None
     centres = (source.get("places") or {}).items()
     centre = next((town for part in (title, text[:400]) for name, town in centres if re.search(name, part or "", re.I)), None)
     found, _ = extract_fields(text)
-    if source.get("day_first") and not found.get("closing_date") and (
+    if (source.get("day_first") or source.get("month_first")) and not found.get("closing_date") and (
             m := re.match(r"(\d\d?)/(\d\d?)/(\d{4})\b", _said(text, "Closing Date", "Application Deadline", "Deadline", "Date limite pour postuler",
                                                               "Date limite de candidature") or "")):
         try:
-            found.update(closing_date=date(int(m[3]), int(m[2]), int(m[1])).isoformat(), closing_date_text=m[0])
+            day, month = (m[1], m[2]) if source.get("day_first") else (m[2], m[1])
+            found.update(closing_date=date(int(m[3]), int(month), int(day)).isoformat(), closing_date_text=m[0])
         except ValueError:                                # not a day of the calendar: say nothing
             pass
     status = found.get("employment_status") or ""

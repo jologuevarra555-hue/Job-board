@@ -36,6 +36,38 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
     number field (`job_id_hidden`), so the number, pay and kind of work come from the table inside the text.
   Together: 11 employers, 260 jobs at their trials.
 
+- **Hospitals, health regions, schools and conservation authorities (2026-12-24 and 25):** 77 more public employers on, each after a trial. At their
+  first collection 72 of them had 3,100 jobs, 3,097 with full text (Version 297). What they use:
+  - **Quebec's health network** (`wp_job_feed`): 13 hospitals and regions of Santé Québec share one kind of website with a feed of 100 jobs at a time;
+    the reader now asks for the next pages (`&paged=2`). A region without a town is written "QC" in `places`, never "Québec (province)" (that is read
+    as Quebec City). Côte-Nord is on Workland.
+  - **eRecruit** (`erecruit`): Lakeridge, Niagara Health, Thunder Bay Regional. The list is the site's own RSS feed.
+  - **Workland** (`workland`): North Bay hospital, Montreal Heart Institute, FrancoSud, Côte-Nord. Opened in the browser; the list already holds every text.
+  - **TalentPoolBuilder** (`talentpool`): Windsor Regional, St. Joseph's Care Group, Providence Care (Kingston), Georgian Bay, Guelph General. The site gives at most 100 jobs; with exactly 100 nothing is closed.
+  - **Infor** (`infor_candidate`): Unity Health Toronto. **Njoyn** (`njoyn`) now knows French labels (CECCE, Ottawa's French Catholic schools).
+  - **Jobvite** (`jobvite`, "page_query"): The Royal, whose job pages send visitors to its website unless the address says otherwise.
+  - Added on 2026-12-25 with readers we already had: Baycrest (SilkRoad pages, `own_pages`), Chapleau Health Services, Town of Maple Creek, Seabird
+    Island Band, Casey House (no openings in late December), Hay River Health (one PDF per job, `pdf_list`; postings marked "(INTERNAL)" are left
+    out), Northumberland Hills, St. Joseph's Health Care London (its own site, `ats.sjhc.london.on.ca`), the North Bay health unit, St. Joseph's Healthcare Hamilton (Workday) and Muskoka Algonquin (`schema_jobs`; the SilkRoad list it once had is empty).
+  - **Closing dates:** "Internal Closing Date" and "Internal Deadline" are the last day for the employer's own staff. They are no longer shown as the
+    closing date (`pipeline/extract.py`); that corrected about 145 jobs of AgeCare, Paladin, Trillium Health Partners, Dynacare, Vernon and others.
+  - Brightshores lists some postings that are years old. They are on the hospital's own list of open jobs, so they stay, with their posting date.
+
+- **Well-known public bodies, third list (2026-12-25, Versions 303 to 306 and later):** `discover/candidates_public2.json` (81 names; look them up with
+  `list:public2`) and leads from the first two lists. About 55 more employers on, each after a trial. The biggest: Northern Health (623 jobs),
+  CIUSSS Centre-Ouest-de-l'Île-de-Montréal (127), STM (50), OMERS (36), Quebec's ferries (24), La Caisse (23), HOOPP (15), Northeastern Public Health (15).
+  What the readers learned on the way:
+  - `own_pages`: `job_host` (postings on another official address of the employer, NL Hydro), `month_first` dates, and `title_prefix` /
+    `title_suffix` now also clean the titles of the list; `one_page`: "Posting End Date" and `no_form_links` (no link to a form on another
+    company's site, Conservation Halton); `schema_jobs`: `old_host` (the site map still names the former address, Northern Health);
+    `avature` knows a second list layout; `talcura` knows "there are no current opportunities".
+  - "Posting End Date" must stay a setting of one reader. As a rule for every posting (`pipeline/extract.py`) it changed 537 jobs, some wrongly.
+  - Federal bodies that GC Jobs also lists (Mint, National Capital Commission, airport security) may be read from their
+    own site: GC Jobs links to the same job page, so the board shows the job once. Not Defence Construction: its own list mixes in
+    jobs for its own staff.
+  - **Already on the board through another employer's list, do not add twice:** IWK, Service New Brunswick, Waterloo Regional Police, Ottawa Police,
+    Saskatoon Police, Edmonton Police (City of Edmonton), CancerCare Manitoba.
+
 **What to do next**
 1. Done 2026-12-24: the 11 employers above are on the board with their jobs, all with full text.
 2. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
@@ -45,16 +77,45 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
    2026-12-23: the Legislative Assembly of Alberta and AGLC say themselves that they have no openings, and WSIB's list is still empty.
    **Unity Health Toronto** is on the board since 2026-12-24 (reader `infor_candidate`; trial run 51684670193: 54 jobs, 10 of 10 pages with
    text and pay; the rest fills in at the next collection). **The Ottawa Hospital** stays off: its job site's security certificate is
-   incomplete, which the owner's rule of 2026-12-24 counts as not safe. **Fraser Health:** its job site answers "forbidden" (403).
-   The rule of 2026-12-24 allows reading it, but the owner asked chat 5 to be asked first about a site that refuses: wait for a yes.
-4. **Look again in January:** Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
+   incomplete, which the owner's rule of 2026-12-24 counts as not safe.
+   **Sites that refuse (asked, no answer yet):** the rule of 2026-12-24 allows reading them, but the owner asked chat 5 to be asked first. Do not read
+   them before a yes.
+   - "forbidden" (403): Fraser Health, Santé Québec Saguenay–Lac-Saint-Jean (`emplois.santesaglac.gouv.qc.ca`), CISSS de la Montérégie, CIUSSS West-Central Montreal, Kingston Health Sciences Centre, Hôpital Montfort, Public
+     Health Sudbury & Districts, Holy Family Catholic schools, Standards Council of Canada; Fraser Valley Regional Library cuts the connection;
+     and, found on 2026-12-25: Recovery Alberta and Primary Care Alberta (their search pages), Port of Nanaimo, Halifax Port, Port of Montreal, Canada Lands, Saskatchewan
+     Research Council, Auditor General of Alberta, Credit Valley Conservation, Revenu Québec, INSPQ, Autorité des marchés financiers, Elexicon,
+     Oshawa Power, GrandBridge Energy, Saint John Police;
+   - a robot check: Sioux Lookout Meno Ya Win, CISSS de l'Outaouais, Health PEI, Santé Québec Gaspésie (`sqgaspesie`, ready, 74 jobs) and Norfolk
+     General Hospital (`norfolkgeneral`, ready, 10 jobs). The last two could be read a few hours before; both are off in `sources.json`;
+     also Loto-Québec, BAnQ, and the job pages of the Canadian Museum of Nature (`naturemuseum`; its jobs are on GC Jobs) and South Simcoe
+     Police (`southsimcoepolice`), whose lists can be read;
+   - robots.txt says no: the StartDate feeds of Collingwood hospital (12 jobs) and St. Joseph's in Guelph (`api.startdate.ca/jobs/rss_feed?client=`
+     `cgmh`, `sjhcg`), CIUSSS Mauricie, Royal Victoria in Barrie, Société québécoise des infrastructures, Sarnia Police, Canada Council, Alcool NB
+     Liquor, and the UKG sites of Bruyère, Ontario Shores, Huron Perth, Agricorp, Metro Toronto Convention Centre, Prince Rupert Port, Technical
+     Safety BC, Enova Power, TSSA and Yukon Hospitals.
+   **Broken security certificate, never read:** The Ottawa Hospital, Saskatchewan Cancer Agency, SaskGaming, Saint John Energy, BC Housing's job list.
+   No answer at all: South East Health Unit, the Jacques Cartier and Champlain bridges, Ingenium, Brandon Police.
+4. **Careers pages looked at, still without a reader or a list:** Waterloo Regional Health Network (Infor Lawson),
+   Aspen View schools (only a standing "Substitute Teacher" in December) and Canadian Rockies schools (small own pages), Black Gold schools (its list has no
+   links to the postings), Quinte Health (Njoyn, its list address asks for a sign-in), Wellington-Dufferin-Guelph Public Health (Njoyn, nothing open),
+   CIUSSS Est-de-Montréal (Taleo, its list shows no jobs), Brockville (nothing listed on its staff page). The teachers' jobs of Canadian Rockies
+   schools are on ApplyToEducation, a shared board: ask first.
+   From the third list: Manitoba Hydro (its list shows, but a job opens only by pressing it: ask first), Héma-Québec (`hemaquebec`, ready: 10
+   featured jobs; the whole list needs its "Rechercher" button pressed: ask first), Halifax Water (CareerBeacon) is on a shared board: ask first.
+   ARTM links its postings to Indeed: never. No readable list seen: Windsor, London, Guelph, Abbotsford and Transit Police, TVO, Efficiency
+   Manitoba, Calgary Police (its page sends people to the City's list), Tourism Saskatchewan, Calgary Housing, Pacific Pilotage. BC Hydro's job page answered with an error (HTTP 500).
+   Ready, but Workday answered "too many requests" at every trial: `otpp` (Ontario Teachers' Pension Plan), `optrust`, `imco`. Try them again.
+5. **Look again in January:** Knowledge Network, Ontario Arts Council, Lakelands Public Health, MNBAQ, The Rooms, CEPEO (its list is offline until
+   January 3) had no jobs in late December; Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
+   Also without openings on 2026-12-25: EQAO, Infrastructure BC, Build Nova Scotia, Island Waste, Saanich Police, the National Film Board, Supply Ontario.
    Boucherville's list was empty too, and its list of job pages (`career-sitemap.xml`) answered with a robot check.
 
 **Ask the owner first**
 - **Opening a posting by pressing its title in the list.** Allowed for TransLink (2026-12-22) and, asked and answered on 2026-12-23, for
   New Brunswick, Victoriaville and Blainville: only to read the description, nothing is filled in or sent as an application. Only New
   Brunswick needs it. `MAY_PRESS` (`pipeline/browser.py`) names the sites; any other site needs its own yes first.
-- Anything on another shared job board. (Robot checks, refusals and "noindex" need no question any more, since 2026-12-24.) The yes of 2026-12-22 to
+- Anything on another shared job board. (Since 2026-12-24 the rules allow robot checks, refusals and "noindex", but the owner told this chat to ask
+  first about a site that refuses; see "Sites that refuse" above.) The yes of 2026-12-22 to
   the shared municipal boards was for the towns named on this page, not for others.
 - **Collection runs less often than planned.** The schedule says every 3 hours, but GitHub started only 7 scheduled runs from
   2026-12-21 13:27 to 2026-12-23 09:01 UTC, about 3 a day. The schedule is a workflow file, so only the owner can change it. It is why texts
@@ -79,7 +140,7 @@ targets and pay per day, visit or mile are left alone, and an unclear amount is 
 
 **How chat 5 works**
 - Chat sessions cannot open most employers' sites; GitHub's computers can. To get pages, put addresses in a new
-  `discover/dump_urls_chat5x.txt` (a to z are used; go on with `chat5za`), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
+  `discover/dump_urls_chat5x.txt` (a to z and za to zzc are used; go on with `chat5zzd`), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
   A line that starts with `BROWSER` opens the page in a real browser and also prints the addresses it asks for by itself (`DUMP-ASKED`):
   that shows how a list drawn by script gets its jobs. Nothing is typed or pressed, and robots.txt is asked first.
   `ANSWERS <address> => <part>` prints the data itself that the page gets from addresses with `<part>` in them. A reader can use the same

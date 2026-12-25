@@ -1,0 +1,13 @@
+# Chat 5, 2026-12-25: hospitals' own hiring sites found on their careers pages
+https://nhh.ca/Careers/CurrentOpportunities
+https://nhh.ca/Careers/CurrentOpportunities/career/1211
+https://ats.sjhc.london.on.ca/currentPostings.php
+BROWSER https://ats.sjhc.london.on.ca/currentPostings.php
+https://emplois.santesaglac.gouv.qc.ca/fr_CA/annonces
+BROWSER https://emplois.santesaglac.gouv.qc.ca/fr_CA/annonces
+http://www.joinstjoes.ca => (?i)career|employ|job|posting
+https://cgmh.startdate.ca => (?i)career|employ|job|posting
+https://www.brockvillegeneralhospital.ca/careers/staff-opportunities/
+https://www.crps.ca/careers/support-positions
+https://www.crps.ca/careers/teacher-senior-management-positions
+https://www.myhealthunit.ca/about-us/careers-and-placements/employment-opportunities/

@@ -1,9 +1,11 @@
 """Quebec's public health network: a feed of several hundred jobs per region, read 100 at a time, and what its places mean
 (checked against the real feeds of 13 hospitals and regions on 2026-12-25)."""
+import json
 import unittest
+from pathlib import Path
 
 from pipeline.locations import resolve
-from pipeline.sources import wp_job_feed
+from pipeline.sources import own_pages, wp_job_feed
 from tests.test_nonprofit_readers import run
 from tests.test_wp_job_feed import FEED, SITE, feed, item, job_page
 
@@ -47,6 +49,42 @@ class Places(unittest.TestCase):
         for source, place in (("sqchaudiere", "Beauce"), ("sqcapitale", "Charlevoix"), ("sqlaurentides", "Ensemble du territoire")):
             self.assertEqual(self.where(source, place), {"QC": []}, place)
         self.assertEqual(self.where("sqcapitale", "Québec-Métro"), {"QC": ["Québec"]})
+
+
+class Gaspesie(unittest.TestCase):
+    """Its postings stand on its own website; some competitions are only for people who already work for Santé Québec."""
+    LIST = "https://cisss-gaspesie.gouv.qc.ca/emplois/"
+    SRC = next(s for s in json.loads((Path(__file__).resolve().parents[1] / "sources.json").read_text(encoding="utf-8"))["sources"]
+               if s["id"] == "sqgaspesie")
+
+    def page(self, title, after):
+        return (f"<title>{title} - Santé Québec Gaspésie</title><main></main><div class='elementor-location-single'><h2>{title}</h2>"
+                f"<p>{'Tu aimes travailler en équipe auprès des gens de la région. ' * 6}</p>{after}</div>")
+
+    def test_a_competition_for_its_own_staff_is_left_out(self):
+        at = "https://cisss-gaspesie.gouv.qc.ca/recrutement/"
+        row = lambda n, where: (f'<article class="type-recrutement"><div class="elementor-widget-heading"><h3>{where}</h3></div>'   # noqa: E731
+                                f'<a href="{at}{n}/">Poste {n}</a></article>')
+        closed = "<h3>Concours réservé</h3><p>Concours réservé à l’ensemble du personnel de Santé Québec</p>"
+        partly = "<p>Poste régional:</p><p>Concours réservé à l’ensemble du personnel de Santé Québec</p><p>Classe 2</p><p>Remplacements à Maria</p>"
+        r, saved, _ = run(own_pages, {k: v for k, v in self.SRC.items() if k != "more_pages"}, {
+            self.LIST: "<main>" + row("adjoint", "Rocher-Percé") + row("agent", "Haute-Gaspésie") + row("cuisinier", "Baie-des-Chaleurs") + "</main>",
+            at + "adjoint/": self.page("Adjoint(e) de direction", closed), at + "agent/": self.page("Agent(e) administratif(ive)", partly),
+            at + "cuisinier/": self.page("Cuisinier(ère)", "")})
+        self.assertEqual([p["title"] for p in saved], ["Agent(e) administratif(ive)", "Cuisinier(ère)"], r.message)
+        self.assertIn("1 not for the public", r.message)
+        self.assertEqual(saved[0]["structured"]["location"], "Haute-Gaspésie")
+
+
+class TableOfFacts(unittest.TestCase):
+    """2026-12-25, Northumberland Hills Hospital: a table with the posting's facts above the text."""
+
+    def test_label_and_value_stay_apart(self):
+        page = ("<h1>Nurses: Registered Nurse</h1><div class='job-detail'><table><tr><td><b>Term</b></td><td>Full-Time</td></tr>"
+                "<tr><td><b>Pay</b></td><td>$76,583 to $78,880 annually</td></tr></table><p>" + "Care for patients. " * 20 + "</p></div>")
+        j = own_pages.parse_job_page(page, "https://nhh.ca/x", {"company": "NHH", "text_selector": ".job-detail", "title_prefix": r"Nurses:\s*"})
+        self.assertEqual(j["title"], "Registered Nurse")
+        self.assertIn("Term Full-Time\nPay $76,583 to $78,880 annually\n", j["text"])
 
 
 if __name__ == "__main__":

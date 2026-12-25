@@ -1,0 +1,14 @@
+# Chat 5, 2026-12-25: careers pages of public employers passed on by the non-profit chat, and Guelph's hospital
+https://www.gghorg.ca/careers/ => talentpoolbuilder
+ANSWERS https://gghrn.talentpoolbuilder.com/ => jbApi/v1/jobs
+https://caseyhouse.ca/join-our-team/job-opportunities/
+https://www.seabirdisland.ca/ => (?i)career|employ|job
+https://www.hrhssa.org/join-our-team--rejoignez-notre-eacutequipe.html => (?i)hrhssa.org/.*(nurs|job|career|posting|allied)
+https://sschs.ca/careers/postings/ => (?i)/careers/postings/.+|\.pdf
+https://jobs-ca.silkroad.com/Baycrest/Careers => /Careers/jobs/\d+
+https://www.mhc.on.ca/our-team/join-our-team/careers-opportunities => (?i)job|posting|\.pdf
+https://www.tyrrellmuseum.com/about/jobs
+https://www.lowerthames-conservation.on.ca/ => (?i)career|employ|job
+https://npca.ca/about/careers/
+https://www.maplecreek.ca/your-municipality/career-opportunities
+https://panamclinic.org/ => (?i)career|employ|job
