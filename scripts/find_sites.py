@@ -13,6 +13,10 @@ A candidate may carry "start": addresses on its official domain to open first (i
 does not lead there). Other sites its careers pages link to with a job word are reported as "links", for a person to look
 at: they show which hiring system is used when the finder does not know it.
 
+--only names:nonprofits12_01 reads discover/names_nonprofits12_01.json: registered charities for which the government's list gives no
+website. Each comes with addresses to try, made from its name. An address only counts when the page itself shows the charity's
+name and its registered postal code or town (own_site); the careers page is then looked for as for every other employer.
+
 Trust: a hiring system only counts when the employer's own website links to it (the "found_on" page is always on the
 official domain). The script never searches the web, so look-alike or scam sites can't get in this way.
 
@@ -23,8 +27,10 @@ import collections
 import html as htmllib
 import json
 import re
+import socket
 import sys
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
@@ -58,6 +64,7 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("hirehive", r"<hirehive-job-listing\b[^>]*subdomain=[\"'][a-z0-9-]+|https?://(?!cdn|www\.)[a-z0-9-]+\.hirehive\.com" + URL),
     ("zoho_recruit", r"https?://[a-z0-9-]+\.zohorecruit\.(?:ca|com)/jobs/" + URL),
     ("employment_hero", r"https?://(?:jobs\.)?employmenthero\.com/(?:en-ca/|fr-ca/|CA/)?(?:jobs/)?(?:position|organisations)/" + URL),
+    ("adp", r"<recruitment-current-openings\b[^>]*"),            # ADP's list in the employer's own page: cid and ccid stand in the tag
     ("adp", r"https?://workforcenow\.adp\.com/" + URL),
     ("applytoeducation", r"https?://(?:www\.)?applytoeducation\.com" + URL),
     ("cornerstone", r"https?://[a-z0-9-]+\.csod\.com/" + URL),
@@ -78,6 +85,7 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("jazzhr", r"app\.jazz\.co/widgets/basic/create/[a-z0-9_-]+"),
     ("lever", r"api\.(?:eu\.)?lever\.co/v0/postings/[a-z0-9_-]+"),
     ("workable", r"workable\.com/(?:api/accounts/\w+|assets/embed)"),
+    ("collage", r"collageEmbed\(\s*[\"'][a-z0-9_-]+"),
     ("collage", r"(?:secure|api)\.collage\.co/(?:v1/positions|jobs)/[a-z0-9_-]+"),
     ("breezy", r"https?://(?!(?:www|app|help|developer|assets[a-z0-9-]*)\.)[a-z0-9-]+\.breezy\.hr" + URL),
     ("teamtailor", r"https?://(?!(?:www|app|api|support|assets[a-z0-9-]*|images|scripts|cdn)\.)[a-z0-9-]+\.teamtailor\.com" + URL),
@@ -190,6 +198,77 @@ def detect(html: str, url: str) -> list:
     return found
 
 
+def plain_words(text: str) -> str:
+    """"L'Atelier La Flèche de Fer Inc." -> "l atelier la fleche de fer inc", to compare a name with a page."""
+    text = unicodedata.normalize("NFKD", text.replace("&", " and ")).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.findall(r"[a-z0-9]+", text))
+
+
+def shows_who(html: str, c: dict) -> str:
+    """How a page proves that it is this charity's own: "postal" (its name and its registered postal code), "town" (its name of three
+    words or more, and its town), "name" (the name alone, which is not enough), or ""."""
+    html = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", html, flags=re.I | re.S)
+    said = " ".join(re.findall(r"""<meta\b[^>]*\bcontent\s*=\s*"([^"]*)\"""", html, re.I))
+    text = htmllib.unescape(re.sub(r"<[^>]+>", " ", html) + " " + said)
+    words = f" {plain_words(text)} "
+    names = [n for n in map(plain_words, c["names"]) if f" {n} " in words]
+    if not names:
+        return ""
+    if c.get("postal") and re.sub(r"\s", "", c["postal"]).upper() in re.sub(r"[\s\xa0-]", "", text).upper():
+        return "postal"
+    long_enough = any(len(n.split()) >= 3 for n in names)
+    return "town" if long_enough and c.get("city") and f" {plain_words(c['city'])} " in words else "name"
+
+
+def own_site(c: dict, most: int = 10):
+    """(domain, proof) of the charity's own website among the addresses in "try", or None. Reads the home page of each address that
+    exists, and its contact page when the home page shows the name but not the place."""
+    seen = set()
+    for domain in c["try"]:
+        if len(seen) >= most:
+            return None
+        try:
+            socket.getaddrinfo(domain, 443, type=socket.SOCK_STREAM)
+        except OSError:
+            continue
+        try:
+            if not robots_allows(f"https://{domain}/"):
+                continue
+            page = fetch(f"https://{domain}/", timeout=12, retries=0, max_bytes=3_000_000)
+            host = (urlsplit(page.final_url).hostname or "").lower().removeprefix("www.")
+            if not host or host in seen or SOCIAL.search(host):
+                continue
+            seen.add(host)
+            html = page.body.decode("utf-8", errors="replace")
+            proof = shows_who(html, c)
+            if proof == "name":
+                contact = [u for u in about_links(html, page.final_url, host) if re.search(r"conta[ck]t|joindre|about|propos", u, re.I)]
+                for url in sorted(contact, key=lambda u: not re.search(r"contact|joindre", u, re.I))[:2]:
+                    if robots_allows(url):
+                        more = shows_who(html + fetch(url, timeout=12, retries=0, max_bytes=3_000_000).body.decode("utf-8", errors="replace"), c)
+                        proof = more if more in ("postal", "town") else proof
+                    if proof != "name":
+                        break
+            if proof in ("postal", "town"):
+                return host, proof
+        except FetchError:
+            continue
+    return None
+
+
+def find_by_name(c: dict):
+    """find_one() for a charity whose website is not known yet; None when no address proves to be its own."""
+    try:
+        got = own_site(c)
+    except Exception as e:                        # one odd page never stops the others
+        print(f"NOSITE {json.dumps(c['name'], ensure_ascii=False)} {e.__class__.__name__}\n", end="", file=sys.stderr, flush=True)
+        return None
+    if not got:
+        print(f"NOSITE {json.dumps(c['name'], ensure_ascii=False)}\n", end="", file=sys.stderr, flush=True)
+        return None
+    return find_one({k: c.get(k) for k in ("name", "kind", "province", "city")} | {"domain": got[0], "proof": got[1]})
+
+
 def find(c: dict) -> dict:
     domain = c["domain"].lower()
     result = {**c, "status": "not_found", "careers_url": None, "platforms": [], "found_on": None, "pages": [],
@@ -292,7 +371,8 @@ def find_one(c: dict) -> dict:
              "problems": [f"{e.__class__.__name__}: {e}"[:200]]}
     # one line per employer in the run log (the log is readable where downloads are not)
     print("FOUND " + json.dumps({k: r[k] for k in ("name", "domain", "kind", "province", "status", "careers_url",
-                                                  "found_on", "platforms", "links", "problems")}, ensure_ascii=False) + "\n",
+                                                  "found_on", "platforms", "links", "problems")}
+                              | ({"proof": r["proof"]} if r.get("proof") else {}), ensure_ascii=False) + "\n",
           end="", file=sys.stderr, flush=True)
     return r
 
@@ -564,15 +644,16 @@ def main(argv=None):
         return trial([a.only[0][6:]] + a.only[1:], pages=40, texts=True)
     if a.only and re.fullmatch(r"dump(:[a-z0-9_]+)?", a.only[0]):
         return dump_pages(Path(a.candidates).parent / f"{a.only[0].partition(':')[2] or 'dump_urls'}.txt")
-    if a.only and (own := re.fullmatch(r"list:([a-z0-9_]+)", a.only[0])):
-        cands = json.loads(Path(a.candidates).with_name(f"candidates_{own[1]}.json").read_text(encoding="utf-8"))["candidates"]
+    by_name = bool(a.only and a.only[0].startswith("names:"))
+    if a.only and (own := re.fullmatch(r"(?:list|names):([a-z0-9_]+)", a.only[0])):
+        cands = json.loads(Path(a.candidates).with_name(f"{'names' if by_name else 'candidates'}_{own[1]}.json").read_text(encoding="utf-8"))["candidates"]
         a.only = a.only[1:]
     else:
         cands = load_candidates(Path(a.candidates))
     if a.only:
         cands = [c for c in cands if c["name"] in a.only or c["domain"] in a.only]
-    with ThreadPoolExecutor(12) as pool:
-        results = list(pool.map(find_one, cands))
+    with ThreadPoolExecutor(20 if by_name else 12) as pool:
+        results = [r for r in pool.map(find_by_name if by_name else find_one, cands) if r]
     Path(a.out).write_text(json.dumps({"results": results}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     counts = {}
     for r in results:
