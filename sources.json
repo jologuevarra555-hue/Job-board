@@ -48039,6 +48039,23 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "stjoeshamilton",
+      "company": "St. Joseph's Healthcare Hamilton",
+      "adapter": "workday",
+      "url": "https://stjoes.wd10.myworkdayjobs.com/STJOESHAM",
+      "host": "stjoes.wd10.myworkdayjobs.com",
+      "tenant": "stjoes",
+      "site": "STJOESHAM",
+      "max_pages_per_run": 200,
+      "official_domain": "stjoes.ca",
+      "found_on": "https://www.joinstjoes.ca/work-here-sjhh",
+      "enabled": false,
+      "default_location": "Hamilton, ON",
+      "home": "Hamilton ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -49612,7 +49629,7 @@
       "job_query": "^posting=\\d+$",
       "official_domain": "sjhc.london.on.ca",
       "found_on": "https://www.sjhc.london.on.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "London, ON",
       "home": "London ON",
       "category": "public",
