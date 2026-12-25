@@ -1,4 +1,4 @@
-"""Job boards that publish their jobs as public data: Greenhouse, Lever, Ashby, Workable and HireHive.
+"""Job boards that publish their jobs as public data: Greenhouse, Lever, Ashby, Workable, HireHive, Gem, Breezy and Recruitee.
 
 Many employers' careers pages are hosted by one of these job-board services. Each service offers an official, public,
 read-only job list (made for employers to show their jobs on their own websites), so one request returns every open
@@ -35,7 +35,7 @@ from .sf_rmk import CLOSING, parse_date
 MAX_JOBS = 500            # more than this means the board is not one employer's list (or the data changed): stop
 MAX_CHARS = 60_000
 PLATFORMS = {"greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby", "workable": "Workable",
-             "hirehive": "HireHive"}
+             "hirehive": "HireHive", "gem": "Gem", "breezy": "Breezy", "recruitee": "Recruitee"}
 BOARD = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 
 
@@ -53,6 +53,7 @@ _HOSTED = [   # (platform, host pattern, path pattern whose first group is the b
     ("lever", re.compile(r"^jobs(?:\.eu)?\.lever\.co$"), re.compile(r"^/([^/?#]+)")),
     ("ashby", re.compile(r"^jobs\.ashbyhq\.com$"), re.compile(r"^/([^/?#]+)")),
     ("workable", re.compile(r"^apply\.workable\.com$"), re.compile(r"^/([^/?#]+)")),
+    ("gem", re.compile(r"^jobs\.gem\.com$"), re.compile(r"^/([^/?#]+)")),
 ]
 _IN_PAGE = [  # links or embed scripts on an employer's own careers page
     ("greenhouse", re.compile(r"(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/embed/job_board(?:/js)?\?for=([A-Za-z0-9._-]+)")),
@@ -60,6 +61,9 @@ _IN_PAGE = [  # links or embed scripts on an employer's own careers page
     ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9._-]+)")),
     ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9._%-]+)")),
     ("workable", re.compile(r"apply\.workable\.com/([A-Za-z0-9._-]+)")),
+    ("gem", re.compile(r"jobs\.gem\.com/([A-Za-z0-9._-]+)")),
+    ("breezy", re.compile(r"//(?!www\.|app\.|api\.|assets)([A-Za-z0-9-]+)\.breezy\.hr")),
+    ("recruitee", re.compile(r"//(?!www\.|app\.|api\.|docs\.)([A-Za-z0-9-]+)\.recruitee\.com")),
     ("hirehive", re.compile(r"<hirehive-job-listing\b[^>]*\bsubdomain=[\"']([A-Za-z0-9-]+)")),
     ("hirehive", re.compile(r"//(?!cdn|www\.|api\.)([A-Za-z0-9-]+)\.hirehive\.com")),
 ]
@@ -77,6 +81,10 @@ def board_from_url(url: str):
     if host.endswith(".hirehive.com"):              # the board is the first part of the host
         b = host[:-len(".hirehive.com")]
         return ("hirehive", b) if _ok_board(b) and "." not in b and b not in ("www", "api", "cdn1") else None
+    for platform, end in (("breezy", ".breezy.hr"), ("recruitee", ".recruitee.com")):
+        if host.endswith(end):
+            b = host[:-len(end)]
+            return (platform, b) if _ok_board(b) and "." not in b and b not in ("www", "api", "app") else None
     for platform, host_rx, path_rx in _HOSTED:
         if host_rx.match(host):
             if platform == "greenhouse" and s.path.startswith("/embed/"):
@@ -111,6 +119,12 @@ def api_url(platform: str, board: str, eu: bool = False) -> str:
         return f"https://apply.workable.com/api/v1/widget/accounts/{b}?details=true"
     if platform == "hirehive":                  # the list its widget shows on the employer's own page
         return f"https://{b}.hirehive.com/api/v1/jobs"
+    if platform == "gem":
+        return f"https://api.gem.com/job_board/v0/{b}/job_posts/"
+    if platform == "breezy":
+        return f"https://{b}.breezy.hr/json?verbose=true"
+    if platform == "recruitee":
+        return f"https://{b}.recruitee.com/api/offers/"
     raise ParseError(f"unknown job board service {platform!r}")
 
 
@@ -273,7 +287,69 @@ def _hirehive(data):
     return out
 
 
-READERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable, "hirehive": _hirehive}
+def _gem(data):
+    """Index Exchange, 2026-12-25: a plain list, "Toronto, Canada" as the place, and every office of a job under "offices"."""
+    if not isinstance(data, list):
+        raise ParseError("Gem answer is not a job list")
+    out = []
+    for j in data:
+        first = _s((j.get("location") or {}).get("name"))
+        offices = [_s((o.get("location") or {}).get("name")) for o in j.get("offices") or [] if isinstance(o, dict)]
+        places = list(dict.fromkeys(p for p in [first, *offices] if p))
+        here = [p for p in places if re.search(r"\bCanada\b", p)]
+        out.append(_job(j.get("id"), j.get("title"), j.get("absolute_url"),
+                        department=", ".join(filter(None, (_s(d.get("name")) for d in j.get("departments") or []))) or None,
+                        employment_status=_s((j.get("employment_type") or "").replace("_", " ").capitalize()),
+                        location="; ".join(here or places) or None, names_canada=bool(here),
+                        posted_date=_date(j.get("first_published_at") or j.get("created_at")),
+                        application_url=_s(j.get("absolute_url")),
+                        text=_text(j.get("content") or html.escape(j.get("content_plain") or ""))))
+    return out
+
+
+def _breezy(data):
+    """Technica Mining, 2026-12-25: a plain list with every job's text; a job can stand at several places, each with its country."""
+    if not isinstance(data, list):
+        raise ParseError("Breezy answer is not a job list")
+    out = []
+    for j in data:
+        places = [p for p in [j.get("location"), *(j.get("locations") or [])] if isinstance(p, dict)]
+        countries = [_s((p.get("country") or {}).get("name")) for p in places]
+        here = [p for p, c in zip(places, countries) if c == "Canada"] or places
+        out.append(_job(j.get("id"), j.get("name"), j.get("url"), department=_s(j.get("department")),
+                        employment_status=_s((j.get("type") or {}).get("name")), salary_text=_s(j.get("salary")),
+                        location="; ".join(dict.fromkeys(filter(None, (_s(p.get("name")) for p in here)))) or None,
+                        posted_date=_date(j.get("published_date")), countries=[c for c in countries if c],
+                        text=_text(j.get("description"))))
+    return out
+
+
+def _recruitee(data):
+    """lg2, 2026-12-25: "offers", the text in two parts (the job, what is asked)."""
+    jobs = data.get("offers") if isinstance(data, dict) else None
+    if not isinstance(jobs, list):
+        raise ParseError("Recruitee answer has no job list")
+    out = []
+    for j in jobs:
+        places = [p for p in j.get("locations") or [] if isinstance(p, dict)]
+        countries = [_s(p.get("country")) for p in places] or [_s(j.get("country"))]
+        here = [p for p in places if _s(p.get("country")) == "Canada"]
+        names = [", ".join(filter(None, (_s(p.get("city")), _s(p.get("state")), _s(p.get("country"))))) for p in here]
+        pay = j.get("salary") or {}
+        amounts = " - ".join(str(v) for v in (pay.get("min"), pay.get("max")) if v)
+        out.append(_job(j.get("id"), j.get("title"), j.get("careers_url"), department=_s(j.get("department")),
+                        employment_status=_s((j.get("employment_type_code") or "").replace("_", " ").replace("fulltime", "Full time")
+                                             .replace("parttime", "Part time")),
+                        location="; ".join(dict.fromkeys(filter(None, names))) or _s(j.get("location")),
+                        salary_text=_s(f"{amounts} {pay.get('currency') or ''} per {pay.get('period') or 'year'}") if amounts else None,
+                        posted_date=_date(j.get("published_at")), closing_date=_date(j.get("close_at")),
+                        closing_date_text=_s(j.get("close_at")), countries=[c for c in countries if c],
+                        text=_text(j.get("description"), j.get("requirements"))))
+    return out
+
+
+READERS = {"greenhouse": _greenhouse, "lever": _lever, "ashby": _ashby, "workable": _workable, "hirehive": _hirehive, "gem": _gem, "breezy": _breezy,
+           "recruitee": _recruitee}
 
 
 def parse_board(platform: str, body: bytes) -> list:

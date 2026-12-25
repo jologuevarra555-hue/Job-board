@@ -679,4 +679,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if any(a.startswith(("trial:", "quick:", "texts:")) for a in sys.argv[1:]):       # a trial reads as Collect jobs does,
+        from pipeline import scrapling_fetch                                          # with the backup reader after a refusal
+        scrapling_fetch.turn_on_backup()
     main()
