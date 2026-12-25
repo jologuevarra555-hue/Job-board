@@ -84,6 +84,9 @@
     track: "M4 4h4.5v16H4Zm5.75 0h4.5v11h-4.5ZM15.5 4H20v7h-4.5Z",
     arrow: "M5 12h14m-6-6 6 6-6 6",
     plus: "M12 5v14M5 12h14",
+    minus: "M5 12h14",
+    map: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16",
+    fit: "M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5",
     pencil: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4",
     lily: "M12 2q3 3.5 3 6.5 0 3-2 6h-2q-2-3-2-6Q9 5.5 12 2ZM9 14.5Q8.5 8.5 5.5 8.5A3 3 0 0 0 5 14.4M15 14.5q.5-6 3.5-6a3 3 0 0 1 .5 5.9M7 17h10m-5 0v5m-2-5q0 2.5-2 4m6-4q0 2.5 2 4",
   };
@@ -422,6 +425,15 @@
   // Keep only town distances in memory. The search cache uses the request number
   // because JSON.stringify skips Map entries, even after a new location fix.
   let nearby = null, request = 0, centres;
+  // The extra GeoNames entries cover local spellings and areas used by the board's place resolver.
+  async function townCentres() {
+    if (centres) return centres;
+    const [base, extra] = await Promise.all([
+      getJson("/ui/towns.gz", {}, true), getJson("/ui/town-centres.json", {}, false)
+    ]);
+    centres = Object.assign(base, extra);
+    return centres;
+  }
   function distances({latitude, longitude}, towns) {
     const rad = Math.PI / 180, map = new Map();
     for (const [town, [lat, lon]] of Object.entries(towns)) {
@@ -454,7 +466,7 @@
     try {
       const position = await new Promise((ok, fail) => navigator.geolocation.getCurrentPosition(ok, fail, {timeout: 12000}));
       if (id !== request) return;
-      centres ??= await getJson("/ui/towns.gz", {}, true);
+      await townCentres();
       if (id !== request) return;
       $("province").value = "";
       cityOptions("", "");
@@ -965,6 +977,43 @@
 
   $("region").onchange = () => applyFilters({...state.filters, province: $("region").value, place: "", nearby: undefined});
 
+  // Load the geography only on demand. Use the complete search, including jobs beyond the first page.
+  const mapDialog = $("jobMap");
+  let geography, mapRun = 0;
+  $("closeMap").onclick = () => mapDialog.close();
+  window.addEventListener("hashchange", () => mapDialog.close());
+  $("map").onclick = async () => {
+    const run = ++mapRun;
+    $("mapBody").hidden = true;
+    $("mapStatus").hidden = false;
+    $("mapStatus").textContent = "Loading map…";
+    mapDialog.showModal();
+    const active = () => mapDialog.open && run === mapRun;
+    try {
+      const [module, towns, shapes] = await Promise.all([
+        import("./map.js"), townCentres(), geography ?? getJson("/ui/canada.json", {}, false)
+      ]);
+      if (!active()) return;
+      geography = shapes;
+      const places = await module.locations(search.local, state.filters, towns, employerOf, soon, active);
+      if (!active()) return;
+      if (!places.towns.length) {
+        $("mapStatus").textContent = listOf(search).length
+          ? "No confirmed towns for these results. Try a wider area in Job Lens."
+          : "No matching jobs. Clear your search or adjust Job Lens.";
+        return;
+      }
+      $("mapStatus").hidden = true;
+      $("mapBody").hidden = false;
+      module.showMap({$, el, plain, number, employerOf, places, shapes, total: listOf(search).length});
+    } catch {
+      if (!active()) return;
+      $("mapBody").hidden = true;
+      $("mapStatus").hidden = false;
+      $("mapStatus").textContent = "Couldn’t load the map. Check your connection and reopen it.";
+    }
+  };
+
   function showFilters(f) {
     const chips = [];
     function add(label, reset) {
@@ -1036,6 +1085,7 @@
       closed = selected ? 0 : past.length;
     } else {
       const found = filtered();
+      $("map").disabled = !found.done || hits.waiting || !state.whole || state.q !== $("q").value.trim();
       if (!settled(found)) { late = navigating; return; }
       list = listOf(found);
       counted = found.done;                    // otherwise the count follows when the search is through
@@ -2012,7 +2062,11 @@
   }
 
   let typing;
-  $("q").addEventListener("input", e => { clearTimeout(typing); typing = setTimeout(() => { state.q = e.target.value.trim(); state.shown = PAGE; draw(); }, 120); });
+  $("q").addEventListener("input", e => {
+    $("map").disabled = true;
+    clearTimeout(typing);
+    typing = setTimeout(() => { state.q = e.target.value.trim(); state.shown = PAGE; draw(); }, 120);
+  });
   $("sort").addEventListener("change", e => { state.sort = e.target.value; save(); draw(); });
   $("more").addEventListener("click", () => { state.shown += PAGE; draw(); });
   // Moving between pages: the page changes at once (taps are never held up), then its new content rises softly into

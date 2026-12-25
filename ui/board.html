@@ -56,6 +56,9 @@
       <select id="region" disabled><option>All locations</option></select>
       <span data-icon="down"></span>
     </label>
+    <button id="map" class="btn" aria-haspopup="dialog" disabled>
+      <span data-icon="map"></span>Map
+    </button>
     <button id="lens" class="btn primary" aria-haspopup="dialog" disabled>
       <span data-icon="sliders"></span><span id="lensLabel">Job Lens</span>
     </button>
@@ -91,6 +94,46 @@
     </div>
   </section>
 </main>
+<dialog id="jobMap" aria-labelledby="mapTitle">
+  <header class="spread">
+    <h2 id="mapTitle" tabindex="-1" autofocus>Hiring map</h2>
+    <button id="closeMap" class="round" aria-label="Close map"><span data-icon="close"></span></button>
+  </header>
+  <p id="mapStatus" role="status"></p>
+  <div id="mapBody" hidden>
+    <div class="map-options spread">
+      <div role="group" aria-label="Show on map">
+        <button id="mapJobs" aria-pressed="true"><span data-icon="job"></span>Job postings</button>
+        <button id="mapEmployers" aria-pressed="false"><span data-icon="building"></span>Employers</button>
+      </div>
+      <label><input type="checkbox" role="switch" id="mapHeat">Heat map</label>
+    </div>
+    <div class="map-area">
+      <canvas id="mapCanvas" tabindex="0" aria-label="Hiring locations. Use arrow keys to pan, plus or minus to zoom, or choose a town from the list."></canvas>
+      <div class="map-zoom">
+        <button id="zoomIn" aria-label="Zoom in"><span data-icon="plus"></span></button>
+        <button id="zoomOut" aria-label="Zoom out"><span data-icon="minus"></span></button>
+        <button id="mapFit" aria-label="Fit all locations" title="Fit all locations"><span data-icon="fit"></span></button>
+      </div>
+      <div id="mapScale" hidden>Low <span></span> High</div>
+      <div id="mapTip" hidden></div>
+    </div>
+    <section class="map-places" aria-label="Map results">
+      <input id="mapSearch" type="search" placeholder="Find a town or city" aria-label="Find a town or city" autocomplete="off">
+      <div id="mapDetail" hidden>
+        <button class="round" id="mapBack" aria-label="Back to towns"><span data-icon="back"></span></button>
+        <h3 id="mapTown" tabindex="-1"></h3>
+      </div>
+      <p id="mapCount" role="status"></p>
+      <div id="mapList"></div>
+    </section>
+    <p class="map-note">Approximate town centres from current postings. <span id="mapOmitted"></span>
+      <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> ·
+      <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)
+    </p>
+  </div>
+</dialog>
     <dialog id="filters" aria-labelledby="lensTitle">
       <form id="criteria">
         <div class="lens-view" id="lensMain">
