@@ -121,7 +121,9 @@
                 </select><span data-icon="down"></span></div>
               </div>
               <p class="hint" role="status" id="nearStatus"></p>
-              <small>Uses straight-line distance to the nearest listed town centre. Jobs without a known town are excluded. Your location stays on this device.</small>
+              <label class="include-unsure"><input type="checkbox" id="includeUnconfirmed" aria-describedby="unsureHelp">Include unconfirmed locations</label>
+              <small id="unsureHelp">Also show jobs with multiple locations when we can’t confirm a match in your area. These appear last.</small>
+              <small>Distance is measured in a straight line to the nearest listed town centre. Your location stays on this device.</small>
             </fieldset>
             <fieldset>
               <legend>Education</legend>

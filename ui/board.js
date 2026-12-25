@@ -275,11 +275,11 @@
   // A quick yes or no for one job after another.
   function test(f) {
     const day = todayIso(), wanted = wantedEmployers(f);
-    const low = Number(f.low), high = Number(f.high), pay = !!(f.low || f.high), anywhere = !f.place && !f.province;
+    const low = Number(f.low), high = Number(f.high), pay = !!(f.low || f.high);
     const asked = mentions(state.q), keywords = f.keywords.map(some => some.map(mentions));
     return j => (!j.closing_date || j.closing_date >= day) &&
       (!wanted || wanted.has(j.source)) &&
-      (f.nearby ? localMatch(j, f) : anywhere || localMatch(j, f) || j.unresolved) && (!f.edu || f.edu === j.edu) &&
+      (localMatch(j, f) || (f.includeUnconfirmed && j.unresolved)) && (!f.edu || f.edu === j.edu) &&
       (!f.types.length || f.types.some(t => j.types.includes(t))) &&
       (!pay || payOf(j.salary).some(([unit, lo, hi]) => unit === f.period && hi >= low && (!f.high || lo <= high))) &&
       asked(j) && keywords.every(some => some.some(mentioned => mentioned(j)));
@@ -502,6 +502,7 @@
   function draft() {
     const f = Object.fromEntries(fields.map(id => [id, $(id).value]));
     if (nearby) f.nearby = {...nearby, km: Number($("radius").value)};
+    f.includeUnconfirmed = $("includeUnconfirmed").checked;
     f.period = document.querySelector("#period :checked").value;
     f.types = Array.from($("types").querySelectorAll(":checked"), n => n.value);
     const all = picked.sectors.size === SECTORS.length && !picked.exclude.size;          // every employer: nothing to filter by
@@ -706,6 +707,7 @@
 
   function populate(f) {
     setNearby(f.nearby || null);
+    $("includeUnconfirmed").checked = !!f.includeUnconfirmed;
     $("radius").value = f.nearby?.km || 25;
     cityOptions(f.province, f.place);
     for (const id of fields) $(id).value = f[id];
@@ -911,7 +913,7 @@
   function row(j, active) {
     const c = closes(j);
     const uncertain = !starred() && !localMatch(j, state.filters);
-    const near = !starred() && state.filters.nearby;
+    const near = !starred() && !uncertain && state.filters.nearby;
     const distance = near && Math.min(...j._cities.map(town => near.map.get(town) ?? Infinity));
     const where = j._cities.length > 3 ? j._cities.length + " municipalities" : j._where || j.location;
     const href = base() + "/job/" + encodeURIComponent(j.key);
@@ -975,6 +977,7 @@
     add(f.province && state.data.provinces[f.province], {province: "", place: ""});
     add(f.place && f.place.slice(3), {place: ""});
     if (f.nearby) add("Within " + f.nearby.km + " km of me", {nearby: undefined});
+    if (f.includeUnconfirmed && (f.province || f.place || f.nearby)) add("Unconfirmed locations", {includeUnconfirmed: false});
     add(f.edu, {edu: ""});
     if (f.low || f.high) add((f.low ? "$" + f.low : "$0") + (f.high ? "–$" + f.high : "+") +
       (f.period === "hour" ? "/hr" : "/yr"), {low: "", high: ""});
@@ -1039,7 +1042,7 @@
     }
     announce();
     if (counted) {
-      const unsure = !starred() && (f.province || f.place) ? search.unsure.length : 0;
+      const unsure = !starred() && (f.province || f.place || f.nearby) ? search.unsure.length : 0;
       $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (closed ? ` · ${closed} closed` : "") + (!starred() && state.q ? ` matching “${state.q}”` : "")
         + (!starred() && (state.q || f.keywords.length) && hits.waiting ? " · checking posting text…" : "")
         + (unsure ? ` · ${list.length - unsure} local, ${unsure} unconfirmed` : "");
