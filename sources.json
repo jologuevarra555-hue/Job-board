@@ -48039,6 +48039,55 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "northernhealth",
+      "company": "Northern Health",
+      "adapter": "schema_jobs",
+      "url": "https://jobs.northernhealth.ca/",
+      "sitemap_url": "https://jobs.northernhealth.ca/sitemap.xml",
+      "job_path": "/ViewJobPosting/",
+      "max_jobs": 3000,
+      "max_pages_per_run": 300,
+      "official_domain": "northernhealth.ca",
+      "found_on": "https://careers.northernhealth.ca/",
+      "enabled": false,
+      "default_location": "British Columbia",
+      "home": "Prince George BC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "imco",
+      "company": "Investment Management Corporation of Ontario",
+      "adapter": "workday",
+      "url": "https://imcoinvest.wd3.myworkdayjobs.com/IMCO",
+      "host": "imcoinvest.wd3.myworkdayjobs.com",
+      "tenant": "imcoinvest",
+      "site": "IMCO",
+      "max_pages_per_run": 100,
+      "official_domain": "imcoinvest.com",
+      "found_on": "https://www.imcoinvest.com/careers",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
+      "id": "stogatineau",
+      "company": "Société de transport de l'Outaouais",
+      "adapter": "own_pages",
+      "url": "https://www.sto.ca/carrieres/offres-demploi/",
+      "job_path": "^/carrieres/offres-demploi/[a-z0-9-]+/$",
+      "title_prefix": "\\d{1,2} \\w+ 20\\d\\d\\s+",
+      "official_domain": "sto.ca",
+      "found_on": "https://www.sto.ca/en/careers/",
+      "enabled": false,
+      "default_location": "Gatineau, QC",
+      "home": "Gatineau QC",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -49704,10 +49753,11 @@
         "cdic.talcura.com"
       ],
       "also_official_note": "cdic.ca's careers page links to cdic.talcura.com (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "No openings on 2026-12-25; the list says so and is read again each week."
     },
     {
       "id": "recoveryalberta",
@@ -49721,7 +49771,8 @@
       "category": "public",
       "max_pages_per_run": 100,
       "refresh_hours": 168,
-      "default_location": "Alberta"
+      "default_location": "Alberta",
+      "off_note": "Its search pages answer HTTP 403 (2026-12-25): asked the owner before reading them as an ordinary browser."
     },
     {
       "id": "stjoeshamilton",
@@ -49762,12 +49813,13 @@
       "job_path": "^/about-us/careers/job-postings/[a-z0-9-]+/$",
       "official_domain": "yukonenergy.ca",
       "found_on": "https://yukonenergy.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Whitehorse, YT",
       "home": "Whitehorse YT",
       "category": "public",
       "refresh_hours": 168,
-      "text_selector": ".two-thirds .body"
+      "text_selector": ".two-thirds .body",
+      "place_pattern": "(?<=based out of )(?:Mayo|Faro|Dawson City|Whitehorse)(?=\\W)"
     },
     {
       "id": "thunderbaypolice",
@@ -49784,9 +49836,7 @@
       "category": "public",
       "refresh_hours": 168,
       "list_selector": ".dmTable",
-      "text_selector": "#dm_content",
-      "pdf_on_page": true,
-      "pdf_host": "irp.cdn-website.com"
+      "text_selector": "#dm_content"
     },
     {
       "id": "nlhydro",
@@ -49803,8 +49853,8 @@
         "nlh.nl.ca"
       ],
       "also_official_note": "Hydro's own older address; the postings listed on nlhydro.com stand there (checked 2026-12-25).",
-      "enabled": false,
-      "default_location": "St. John's, NL",
+      "enabled": true,
+      "default_location": "Newfoundland and Labrador",
       "home": "NL",
       "category": "public",
       "refresh_hours": 168,
@@ -49819,7 +49869,7 @@
       "doc_path": "^/media/|://[^/]+/media/",
       "official_domain": "grandriver.ca",
       "found_on": "https://www.grandriver.ca/who-we-are/job-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Cambridge, ON",
       "home": "Cambridge ON",
       "category": "public",
@@ -49834,7 +49884,7 @@
       "title_selector": "h2, h3, h4, button",
       "official_domain": "conservationhalton.ca",
       "found_on": "https://www.conservationhalton.ca/about-us/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Burlington, ON",
       "home": "Burlington ON",
       "category": "public",
@@ -49848,7 +49898,7 @@
       "job_path": "^/career/[a-z0-9-]+/?$",
       "official_domain": "explace.on.ca",
       "found_on": "https://www.explace.on.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "category": "public",
@@ -49928,10 +49978,10 @@
         "ciusss.avature.net"
       ],
       "also_official_note": "Santé Québec's own website (sante.quebec) links to ciusss.avature.net, the hiring site of its west-central Montreal network (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "home": "Montréal QC",
       "category": "public",
-      "max_pages_per_run": 100,
+      "max_pages_per_run": 130,
       "refresh_hours": 168,
       "per_page": 6,
       "default_location": "Montréal, QC"
