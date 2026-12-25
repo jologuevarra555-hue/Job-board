@@ -1,0 +1,80 @@
+# Own job sites of well-known employers without an entry, found on their careers pages (2026-12-25), and one feed that many share ("Jibe").
+https://careers.se.com/api/jobs?country=Canada&page=1&limit=100
+https://careers.se.com/jobs?lang=en-US&country=Canada
+https://jobs.englobecorp.com/api/jobs?page=1&limit=100
+https://careers.solotech.com/api/jobs?country=Canada&page=1&limit=100
+https://careers.konicaminoltaus.com/api/jobs?country=Canada&page=1&limit=100
+https://careers.teradata.com/api/jobs?country=Canada&page=1
+https://careers.teradata.com/jobs?page=1&country=Canada
+https://careers.usg.com/jobs?region=Canada
+https://careers.crescenthotels.com/jobs
+https://careers.slb.com/job-listing
+https://jobs.zf.com/search/?q=&locationsearch=Canada
+https://jobs.akamai.com/en/sites/CX_1/jobs?location=Canada
+https://careers.transdev.ca/ => /job/
+https://careers.capgemini.com/search/?q=&locationsearch=Canada
+https://jobs.telusdigital.com/search/jobs/in/country/canada
+https://talent.lavieenrose.com/en => /en/(?:job|jobs|offer)/
+https://jobs.momentfactory.com/en/annonces => /annonce/\d+
+https://jobs.porsche.com/index.php?ac=search_result
+https://careers.reckitt.com/search/?q=&locationsearch=Canada
+https://careers.rheem.com/
+https://jobs.dsm-firmenich.com/careers?location=Canada
+https://careers.ricoh-usa.com/search/?q=&locationsearch=Canada
+https://careers.swissport.com/our-locations
+https://careers.coty.com/search/?q=&locationsearch=Canada
+https://talent.calfrac.com/en/sites/Calfrac/jobs?location=Canada
+https://jobsearch.grifols.com/search/?q=&locationsearch=Canada
+https://jobs.sanmina.com/search/jobs/in/country/canada
+https://careers.cognizant.com/global-en/jobs/?location=Canada
+https://careers.libro.ca/default.aspx => job|posting
+https://carriere.davie.ca/ => /(?:job|emploi|offre)s?/
+https://careers.kbr.com/us/en/search-results?qcountry=Canada
+https://jobs.kbr.com/
+https://careers.brocksolutions.com/
+https://careers.almita.com/career-opportunities
+https://careers.kaizenauto.com/
+https://careers.techmahindra.com/
+https://jobs.mecachrome.com/fr/annonces => /annonce/\d+
+https://jobs.ca-cib.com/homepage.aspx?LCID=2057
+https://jobs.cinchy.com/
+https://careers.ausenco.com/search/?q=&locationsearch=Canada
+https://jobs.renesas.com/
+https://careers.qinetiq.com/search/?q=&locationsearch=Canada
+https://careers.emergentbiosolutions.com/search/?q=&locationsearch=Canada
+https://jobs.unfi.com/
+https://jobs.yum.com/
+https://careers.municipalgroup.com/
+https://careers.dxc.com/job-search-results/?location=Canada
+https://careers.klick.com/
+https://portal.exchangeincomecorp.ca/x/hr/job_postings
+https://careers.cows.ca/
+https://careers.nutanix.com/en/jobs/?location=Canada
+https://jobs.innovairsolutions.com/fr_CA/annonces
+https://www.careers-page.com/engineeredair-can
+https://beercareers.ca/TheBeerStore/search/?q=
+https://careers.endress.com/search/?q=&locationsearch=Canada
+https://careers.nrgenergy.com/directenergyca/search/?q=
+https://career.nexans.com/search/?q=&locationsearch=Canada
+https://jobs.servier.com/search/?q=&locationsearch=Canada
+https://www.jobs.abbott/us/en/search-results?qcountry=Canada
+https://www.canam.com/emploi/ => /emploi/[a-z0-9-]{8,}
+https://www.cima.ca/carrieres/ => /carrieres/[a-z0-9-]{12,}
+https://www.oktire.com/blog/job_post/ => /blog/job_post/[a-z0-9-]{8,}
+https://pharmasave.com/careers/ => /careers/[a-z0-9-]{12,}
+https://www.starlightinvest.com/careers => /careers/[a-z0-9-]{8,}
+https://ptitransformers.com/job_board/ => /job_board/[a-z0-9-]{8,}
+https://silverhotelgroup.talentnest.com/en => /posting/\d+
+https://pomeroylodging.talentnest.com/en => /posting/\d+
+https://viafoura.applytojobs.ca/ => applytojobs\.ca/[a-z-]+/\d+
+https://acebeveragegroup.applytojobs.ca/ => applytojobs\.ca/[a-z-]+/\d+
+https://world-gym-intl.careerplug.com/jobs => /jobs/\d+
+https://sunpeaks.hrmdirect.com/employment/job-openings.php?search=true => job-opening\.php\?req=\d+
+https://careers.risepeople.com/BigRockBrewery/en => /en/\d+_
+https://canadabread.catsone.com/careers/ => /jobs/\d+
+https://app.mynjobs.com/e/dube_loiselle/fr => /(?:offre|job|poste)[^"]*\d+
+https://secure.collage.co/jobs/zoomermedia => /jobs/zoomermedia/\d+
+https://emplois.uniprix.com/emplois/ => /emploi/[a-z0-9-]+
+https://api.rippling.com/platform/api/ats/v1/board/nesto/jobs
+https://api.rippling.com/platform/api/ats/v1/board/d-wave-quantum/jobs
+https://atlas.workland.com/careers/mazars
