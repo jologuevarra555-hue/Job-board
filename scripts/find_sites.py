@@ -206,15 +206,16 @@ def plain_words(text: str) -> str:
 
 def shows_who(html: str, c: dict) -> str:
     """How a page proves that it is this charity's own: "postal" (its name and its registered postal code), "town" (its name of three
-    words or more, and its town), "name" (the name alone, which is not enough), or ""."""
+    words or more, and its town), "name" (the name alone) or "address" (the postal code alone), which are not enough, or ""."""
     html = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", html, flags=re.I | re.S)
     said = " ".join(re.findall(r"""<meta\b[^>]*\bcontent\s*=\s*"([^"]*)\"""", html, re.I))
     text = htmllib.unescape(re.sub(r"<[^>]+>", " ", html) + " " + said)
     words = f" {plain_words(text)} "
     names = [n for n in map(plain_words, c["names"]) if f" {n} " in words]
+    postal = c.get("postal") and re.sub(r"\s", "", c["postal"]).upper() in re.sub(r"[\s\xa0-]", "", text).upper()
     if not names:
-        return ""
-    if c.get("postal") and re.sub(r"\s", "", c["postal"]).upper() in re.sub(r"[\s\xa0-]", "", text).upper():
+        return "address" if postal else ""
+    if postal:
         return "postal"
     long_enough = any(len(n.split()) >= 3 for n in names)
     return "town" if long_enough and c.get("city") and f" {plain_words(c['city'])} " in words else "name"
@@ -222,8 +223,9 @@ def shows_who(html: str, c: dict) -> str:
 
 def own_site(c: dict, most: int = 10):
     """(domain, proof) of the charity's own website among the addresses in "try", or None. Reads the home page of each address that
-    exists, and its contact page when the home page shows the name but not the place."""
-    seen = set()
+    exists, and its contact page when the home page shows the name but not the place. What is left for a person to look at goes in
+    c["maybe"]: addresses that show only the name, and those that could not be read."""
+    seen, maybe = set(), c.setdefault("maybe", [])
     for domain in c["try"]:
         if len(seen) >= most:
             return None
@@ -251,8 +253,13 @@ def own_site(c: dict, most: int = 10):
                         break
             if proof in ("postal", "town"):
                 return host, proof
-        except FetchError:
-            continue
+            if proof in ("name", "address"):
+                title = re.search(r"(?is)<title[^>]*>(.*?)</title>", html)
+                said = proof if proof == "address" else "name"
+                town = said == "name" and c.get("city") and f" {plain_words(c['city'])} " in f" {plain_words(re.sub(r'<[^>]+>', ' ', html))} "
+                maybe.append(f"{host} ({'name and town' if town else said}): {' '.join(htmllib.unescape(title[1]).split())[:80] if title else ''}")
+        except FetchError as e:
+            maybe.append(f"{domain} ({str(e).removeprefix(f'https://{domain}/: ')[:60]})")
     return None
 
 
@@ -264,7 +271,7 @@ def find_by_name(c: dict):
         print(f"NOSITE {json.dumps(c['name'], ensure_ascii=False)} {e.__class__.__name__}\n", end="", file=sys.stderr, flush=True)
         return None
     if not got:
-        print(f"NOSITE {json.dumps(c['name'], ensure_ascii=False)}\n", end="", file=sys.stderr, flush=True)
+        print(f"NOSITE {json.dumps(c['name'], ensure_ascii=False)} {json.dumps(c['maybe'][:4], ensure_ascii=False)}\n", end="", file=sys.stderr, flush=True)
         return None
     return find_one({k: c.get(k) for k in ("name", "kind", "province", "city")} | {"domain": got[0], "proof": got[1]})
 
