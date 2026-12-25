@@ -12,7 +12,8 @@ with no page of its own per job. One reader for all of them; what differs is sai
    job's text runs to the next one. "until" (CSS): what ends the last job ("How to apply" for all of them, a contact form).
  * "skip_text": a pattern for blocks whose text says the job is gone ("(POSITION FILLED)").
  * "pages": more pages of the same kind, for an organization with one page per kind of work.
- * "title_prefix": a pattern for what stands before the title in every posting ("FMTDAD – ").
+ * "title_prefix": a pattern for what stands before the title in every posting ("FMTDAD – "); "title_suffix": for what stands
+   after it (Vancouver Hospice Society: "Registered Nurse · $41.42/hour based on experience").
  * "place_pattern": a pattern for the words of the text that name the town (Troy Life & Fire Safety; as in own_pages.py).
  * "skip_titles": a pattern for blocks that are not jobs ("General application"); see listed_jobs.py.
 A block that holds only a link to its posting ("View Posting") is a job too: that PDF or Word file is read (pdf_list.py).
@@ -110,6 +111,8 @@ def parse_page(html: str, url: str, source) -> list:
     for title, block in blocks:
         if source.get("title_prefix"):
             title = re.sub(rf"^(?:{source['title_prefix']})", "", title or "").strip()
+        if source.get("title_suffix"):
+            title = re.sub(rf"(?:{source['title_suffix']})$", "", title or "").strip() or title
         if not title:
             continue
         links = [(urljoin(url, a["href"]), _text(a)) for a in block.find_all("a", href=True)]
