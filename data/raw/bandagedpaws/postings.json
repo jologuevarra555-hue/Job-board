@@ -1,0 +1,84 @@
+{
+  "source_id": "bandagedpaws",
+  "company": "Bandaged Paws Animal Rescue",
+  "listing_url": "https://bandagedpaws.org/careers",
+  "retrieved_at": "2026-12-25T22:19:05+00:00",
+  "listing_sha256": "fc2d6fa6ec411b9b26184760f7b18ce274de31daaf6b270241a4358f824e8766",
+  "listing_count": 3,
+  "postings": [
+    {
+      "canonical_url": "https://bandagedpaws.org/cctm-application",
+      "source_job_id": null,
+      "title": "Cat Care Team Member",
+      "section": null,
+      "company": "Bandaged Paws Animal Rescue",
+      "posting_url": "https://bandagedpaws.org/cctm-application",
+      "listing_url": "https://bandagedpaws.org/careers",
+      "application_url": null,
+      "first_seen": "2026-12-25T22:19:05+00:00",
+      "last_seen": "2026-12-25T22:19:05+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "the link leads to something that is not a PDF or Word file",
+      "structured": {
+        "title": "Cat Care Team Member"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bandagedpaws.org/careers#dog-care-coordinator",
+      "source_job_id": "dog-care-coordinator",
+      "title": "Dog Care Coordinator",
+      "section": null,
+      "company": "Bandaged Paws Animal Rescue",
+      "posting_url": "https://bandagedpaws.org/careers",
+      "listing_url": "https://bandagedpaws.org/careers",
+      "application_url": "https://bandagedpaws.org/dcc-application",
+      "first_seen": "2026-12-25T22:19:05+00:00",
+      "last_seen": "2026-12-25T22:19:05+00:00",
+      "listed_now": true,
+      "document_text": "This is a hands-on leadership position for someone who is comfortable working alongside our Dog Care Team; handling dogs, monitoring health and behaviour, solving problems, assigning tasks and making sure the day keeps moving smoothly.\nLearn More & Apply",
+      "document_sha256": "79632d964aba0574ceea84b861e0fa0c31f001c8afa05469c32ea8e7039daef5",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-25T22:19:05+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "Dog Care Coordinator",
+        "source_job_id": "dog-care-coordinator"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bandagedpaws.org/careers#cat-care-coordinator",
+      "source_job_id": "cat-care-coordinator",
+      "title": "Cat Care Coordinator",
+      "section": null,
+      "company": "Bandaged Paws Animal Rescue",
+      "posting_url": "https://bandagedpaws.org/careers",
+      "listing_url": "https://bandagedpaws.org/careers",
+      "application_url": "https://bandagedpaws.org/ccc-application",
+      "first_seen": "2026-12-25T22:19:05+00:00",
+      "last_seen": "2026-12-25T22:19:05+00:00",
+      "listed_now": true,
+      "document_text": "This is a hands-on leadership position for someone who is comfortable working alongside the Cat Care Team; handling cats, monitoring health and behaviour, solving problems, assigning tasks and making sure the day keeps moving smoothly.\nLearn More & Apply",
+      "document_sha256": "dc78eed88d06044b7672cc376b8b1bb5749d4dd14f265967585d6d0e794fc38b",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-25T22:19:05+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "Cat Care Coordinator",
+        "source_job_id": "cat-care-coordinator"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    }
+  ]
+}
