@@ -62,8 +62,9 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
     company's site, Conservation Halton); `schema_jobs`: `old_host` (the site map still names the former address, Northern Health);
     `avature` knows a second list layout; `talcura` knows "there are no current opportunities".
   - "Posting End Date" must stay a setting of one reader. As a rule for every posting (`pipeline/extract.py`) it changed 537 jobs, some wrongly.
-  - Federal bodies that GC Jobs also lists (Mint, National Capital Commission, airport security, Defence Construction) may be read from their
-    own site: GC Jobs links to the same job page, so the board shows the job once.
+  - Federal bodies that GC Jobs also lists (Mint, National Capital Commission, airport security) may be read from their
+    own site: GC Jobs links to the same job page, so the board shows the job once. Not Defence Construction: its own list mixes in
+    jobs for its own staff.
   - **Already on the board through another employer's list, do not add twice:** IWK, Service New Brunswick, Waterloo Regional Police, Ottawa Police,
     Saskatoon Police, Edmonton Police (City of Edmonton), CancerCare Manitoba.
 
@@ -81,7 +82,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
    them before a yes.
    - "forbidden" (403): Fraser Health, Santé Québec Saguenay–Lac-Saint-Jean (`emplois.santesaglac.gouv.qc.ca`), CISSS de la Montérégie, CIUSSS West-Central Montreal, Kingston Health Sciences Centre, Hôpital Montfort, Public
      Health Sudbury & Districts, Holy Family Catholic schools, Standards Council of Canada; Fraser Valley Regional Library cuts the connection;
-     and, found on 2026-12-25: Recovery Alberta (its search pages), Port of Nanaimo, Halifax Port, Port of Montreal, Canada Lands, Saskatchewan
+     and, found on 2026-12-25: Recovery Alberta and Primary Care Alberta (their search pages), Port of Nanaimo, Halifax Port, Port of Montreal, Canada Lands, Saskatchewan
      Research Council, Auditor General of Alberta, Credit Valley Conservation, Revenu Québec, INSPQ, Autorité des marchés financiers, Elexicon,
      Oshawa Power, GrandBridge Energy, Saint John Police;
    - a robot check: Sioux Lookout Meno Ya Win, CISSS de l'Outaouais, Health PEI, Santé Québec Gaspésie (`sqgaspesie`, ready, 74 jobs) and Norfolk
@@ -102,7 +103,8 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
    From the third list: Manitoba Hydro (its list shows, but a job opens only by pressing it: ask first), Héma-Québec (`hemaquebec`, ready: 10
    featured jobs; the whole list needs its "Rechercher" button pressed: ask first), Halifax Water (CareerBeacon) is on a shared board: ask first.
    ARTM links its postings to Indeed: never. No readable list seen: Windsor, London, Guelph, Abbotsford and Transit Police, TVO, Efficiency
-   Manitoba, Tourism Saskatchewan, Calgary Housing, Pacific Pilotage. BC Hydro's job page answered with an error (HTTP 500).
+   Manitoba, Calgary Police (its page sends people to the City's list), Tourism Saskatchewan, Calgary Housing, Pacific Pilotage. BC Hydro's job page answered with an error (HTTP 500).
+   Ready, but Workday answered "too many requests" at every trial: `otpp` (Ontario Teachers' Pension Plan), `optrust`, `imco`. Try them again.
 5. **Look again in January:** Knowledge Network, Ontario Arts Council, Lakelands Public Health, MNBAQ, The Rooms, CEPEO (its list is offline until
    January 3) had no jobs in late December; Owen Sound and Brockville. On 2026-12-23 Owen Sound's page had only postings of 2025 "open until filled".
    Also without openings on 2026-12-25: EQAO, Infrastructure BC, Build Nova Scotia, Island Waste, Saanich Police, the National Film Board, Supply Ontario.
