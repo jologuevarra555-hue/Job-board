@@ -78,5 +78,19 @@
       "posting_url is not a web address"
     ],
     "listed_now": false
+  },
+  {
+    "job_key": "https://easyapply.co/a/b50eb021-224c-4ed2-bf0a-6536254a5d5c",
+    "source_id": "crisiscentrebc",
+    "errors": [
+      "title must be non-empty text"
+    ]
+  },
+  {
+    "job_key": "https://www.gcaschool.com/_files/ugd/22240b_3ff0c4bb6fef4b0abfe4629fb852d036.pdf",
+    "source_id": "gcaschool",
+    "errors": [
+      "title must be non-empty text"
+    ]
   }
 ]
