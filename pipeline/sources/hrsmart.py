@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
 from ..htmltext import html_to_text
+from ..locations import CITIES, key
 from ..urls import canonical
 from . import listed_jobs
 from .listed_jobs import ParseError
@@ -49,10 +50,19 @@ def _day(text: str):
     return None
 
 
+def _town(name: str, province: str) -> str:
+    """"Youth Centre - Newmarket" and "Multiple Community Newmarket" -> "Newmarket": the last words that are a town of that province."""
+    words = re.sub(r"^CA ", "", name.strip(" -")).split()
+    for i in range(len(words)):
+        if province in CITIES.get(key(" ".join(words[i:])), {}):
+            return " ".join(words[i:]).strip(" -")
+    return " ".join(words)
+
+
 def _place(text: str):
     """"145 Harry Walker Parkway, - Newmarket, ON L3Y 7B3 CA (Primary) Hybrid" -> "Newmarket, ON"."""
     towns = re.findall(r"([^,\d()]+), ([A-Z]{2})\b(?=,? (?:CA\b|[A-Z]\d[A-Z]))", text or "")
-    names = dict.fromkeys(f"{re.sub(r'^CA ', '', town.strip(' -'))}, {province}" for town, province in towns)
+    names = dict.fromkeys(f"{_town(town, province)}, {province}" for town, province in towns)
     some = [n for n in names if not n.startswith("Multiple Locations")]                    # BC: "Multiple Locations, BC CA (Primary)"
     return "; ".join(some or [n.rpartition(", ")[2] for n in names]) or None
 

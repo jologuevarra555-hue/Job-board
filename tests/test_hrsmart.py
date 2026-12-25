@@ -45,6 +45,7 @@ class HRSmart(unittest.TestCase):
         self.assertIsNone(hrsmart._place("Various"))
         self.assertEqual(hrsmart._place("Colwood, BC V9C 1R1 CA Multiple Locations, BC CA (Primary) Victoria, BC V9B 6X2 CA"), "Colwood, BC; Victoria, BC")
         self.assertEqual(hrsmart._place("Multiple Locations, BC CA (Primary)"), "BC")
+        self.assertEqual(hrsmart._place("Youth Centre - Newmarket, ON L3Y 1A1 CA Multiple Community Newmarket, ON L3Y 1A1 CA"), "Newmarket, ON")
 
     def test_one_job(self):
         job = hrsmart.parse_job(JOB)

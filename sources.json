@@ -54339,7 +54339,7 @@
       "home": "QC",
       "official_domain": "cisss-gaspesie.gouv.qc.ca",
       "found_on": "https://cisss-gaspesie.gouv.qc.ca/ma-carriere/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "QC",
       "category": "public",
       "refresh_hours": 168,
@@ -54348,7 +54348,6 @@
       "row_location": ".elementor-widget-heading h3",
       "skip_text": "\\nConcours réservé\\s*\\n\\s*Concours réservé à l.ensemble du personnel",
       "skip_text_note": "Only for people who already work for Santé Québec. A page with that line for one position among several stays.",
-      "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -54463,12 +54462,11 @@
       "doc_path": "^/wp-content/uploads/20\\d\\d/\\d\\d/(?:20)?\\d\\d-[^/]+\\.pdf$",
       "official_domain": "ngh.on.ca",
       "found_on": "https://www.ngh.on.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Simcoe, ON",
       "home": "Simcoe ON",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Its site answers GitHub with a robot check (2026-12-25). The owner is asked first.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -56006,11 +56004,10 @@
       "url": "https://recruiting.ultipro.ca/CIT5101CLYDM/JobBoard/5048d4a8-f413-48c9-8177-3b753a4fb4ad",
       "official_domain": "lloydminster.ca",
       "found_on": "https://www.lloydminster.ca/council-administration/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Lloydminster, AB",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -56020,7 +56017,7 @@
       "url": "https://regional-district-of-north-okanagan-portal.scouterecruit.net/",
       "official_domain": "rdno.ca",
       "found_on": "https://www.rdno.ca/government-administration/join-our-team",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Coldstream, BC",
       "also_official": [
         "regional-district-of-north-okanagan-portal.scouterecruit.net"
@@ -56028,7 +56025,7 @@
       "also_official_note": "rdno.ca's careers page links there, checked 2026-12-25.",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "home": "BC"
     },
     {
       "id": "crowsnestpass",
@@ -56037,7 +56034,7 @@
       "url": "https://municipalityofcrowsnestpass.scouterecruit.net/",
       "official_domain": "crowsnestpass.com",
       "found_on": "https://www.crowsnestpass.com/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Crowsnest Pass, AB",
       "also_official": [
         "municipalityofcrowsnestpass.scouterecruit.net"
@@ -56045,7 +56042,7 @@
       "also_official_note": "crowsnestpass.com's employment page links there, checked 2026-12-25.",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "home": "Crowsnest Pass AB"
     },
     {
       "id": "bcgov",
@@ -56127,13 +56124,13 @@
       "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=19b7ad34-d98f-4d74-8d4a-f261e31d0839&ccId=19000101_000003&type=MP&lang=en_CA",
       "official_domain": "cotesaintluc.org",
       "found_on": "https://cotesaintluc.org/en/the-city/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Côte Saint-Luc, QC",
       "cid": "19b7ad34-d98f-4d74-8d4a-f261e31d0839",
       "ccId": "19000101_000003",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "home": "Côte Saint-Luc QC"
     },
     {
       "id": "bathurst",
@@ -56143,7 +56140,7 @@
       "job_path": "^/jobs/bathurst/\\d+/?$",
       "official_domain": "bathurst.ca",
       "found_on": "https://www.bathurst.ca/en/employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Bathurst, NB",
       "skip_talent_pools": true,
       "text_selector": ".ATS-position-header, .ATS-position-description",
@@ -56152,8 +56149,7 @@
       ],
       "also_official_note": "bathurst.ca's employment page shows its list from collage.co, its own hiring site, checked 2026-12-25.",
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "modl",
@@ -56182,12 +56178,11 @@
       "also_official": [
         "york.hua.hrsmart.com"
       ],
-      "enabled": false,
+      "enabled": true,
       "default_location": "Newmarket, ON",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "whitehorse",
@@ -56199,12 +56194,11 @@
       "also_official": [
         "whitehorse.mua.hrdepartment.com"
       ],
-      "enabled": false,
+      "enabled": true,
       "default_location": "Whitehorse, YT",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "rvh",
@@ -56216,12 +56210,11 @@
       "also_official": [
         "rvh.hua.hrsmart.com"
       ],
-      "enabled": false,
+      "enabled": true,
       "default_location": "Barrie, ON",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "newmarket",
@@ -56233,12 +56226,11 @@
       "also_official": [
         "newmarket.hua.hrsmart.com"
       ],
-      "enabled": false,
+      "enabled": true,
       "default_location": "Newmarket, ON",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "nbpower",
@@ -56256,7 +56248,9 @@
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "off_note": "Prepared on 2026-12-25, off until its trial.",
+      "home": "NB",
+      "browser_list": true
     },
     {
       "id": "durhampolice",
@@ -56287,14 +56281,13 @@
       "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ae38eeea-f1c7-4646-916a-647c4c9cb68a&ccId=1088166657_257&type=MP&lang=en_CA",
       "official_domain": "anbl.com",
       "found_on": "https://www.anbl.com/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Fredericton, NB",
       "cid": "ae38eeea-f1c7-4646-916a-647c4c9cb68a",
       "ccId": "1088166657_257",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "lotoquebec",
