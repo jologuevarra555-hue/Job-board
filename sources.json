@@ -41130,7 +41130,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "feed": "https://moca.pinpointhq.com/jobs.rss"
     },
     {
       "id": "fbcfcn",
