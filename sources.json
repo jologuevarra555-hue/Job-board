@@ -33907,8 +33907,7 @@
       "found_on": "https://www.unitedway.ca/careers/",
       "enabled": false,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "sja",
@@ -34836,8 +34835,7 @@
       "found_on": "https://www.workingwomencc.org/jobs",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "northyorkharvest",
@@ -34869,8 +34867,7 @@
       "official_domain": "ncsa.ca",
       "found_on": "https://www.ncsa.ca/careers",
       "enabled": false,
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "habitatedmonton",
@@ -34906,8 +34903,7 @@
       "found_on": "https://www.specialolympics.ca/work-with-us/",
       "enabled": false,
       "refresh_hours": 168,
-      "note": "Switched off 2026-12-23: its site answered HTTP 403 in three reads in a row (two collections and a trial). A refusal is a no; worth one more look in January.",
-      "read_anyway": "2026-12-24"
+      "note": "Switched off 2026-12-23: its site answered HTTP 403 in three reads in a row (two collections and a trial). A refusal is a no; worth one more look in January."
     },
     {
       "id": "terryfox",
@@ -35209,8 +35205,7 @@
       "found_on": "https://wso.ca/auditions-careers/",
       "enabled": false,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "jcfswinnipeg",
@@ -35335,8 +35330,7 @@
       "found_on": "https://www.lfsfamily.ca/careers",
       "enabled": false,
       "default_location": "Lethbridge, AB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "collingwoodnh",
@@ -36317,8 +36311,7 @@
       "enabled": false,
       "default_location": "Burnaby, BC",
       "lane": "dayforce",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "cpsbc",
@@ -36552,8 +36545,7 @@
       "found_on": "https://www.youthdale.ca/careers",
       "enabled": false,
       "default_location": "Toronto, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "afn",
@@ -37298,8 +37290,7 @@
       "enabled": false,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
-      "home": "ON",
-      "read_anyway": "2026-12-24"
+      "home": "ON"
     },
     {
       "id": "symewoolner",
@@ -37655,8 +37646,7 @@
       "found_on": "https://www.mcconnellfoundation.ca/about/careers/",
       "enabled": false,
       "default_location": "Montréal, QC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "stmichaelshomes",
@@ -40883,8 +40873,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "2026-12-23: the reader did not find a job list on the page.",
-      "read_anyway": "2026-12-24"
+      "note": "2026-12-23: the reader did not find a job list on the page."
     },
     {
       "id": "ecomm911",
@@ -40901,8 +40890,7 @@
       "skip_talent_pools": true,
       "home": "BC",
       "refresh_hours": 168,
-      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read.",
-      "read_anyway": "2026-12-24"
+      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read."
     },
     {
       "id": "valoris",
@@ -40919,8 +40907,7 @@
       "skip_talent_pools": true,
       "home": "ON",
       "refresh_hours": 168,
-      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read.",
-      "read_anyway": "2026-12-24"
+      "note": "2026-12-23: its list page carries a \"noindex\" tag, which its robots.txt says to follow: not read."
     },
     {
       "id": "dixonhall",
@@ -42002,8 +41989,7 @@
       "skip_talent_pools": true,
       "default_location": "Wallaceburg, ON",
       "note": "Off: its postings are PDFs that its robots.txt forbids, and the readers on GitHub still stop there. For the new scraper (docs/SCRAPER_PLAN.md).",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "yellowbrickhouse",
@@ -44815,8 +44801,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "atira",
@@ -44828,8 +44813,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "bccnm",
@@ -44841,8 +44825,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "calgarystampede",
@@ -44854,8 +44837,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "cma",
@@ -44867,8 +44849,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "cmhaww",
@@ -44880,8 +44861,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "communitylivingsociety",
@@ -44893,8 +44873,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "cpaalberta",
@@ -44906,8 +44885,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "cpso",
@@ -44919,8 +44897,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "doctorsofbc",
@@ -44932,8 +44909,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ehrlo",
@@ -44945,8 +44921,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "elmiradcl",
@@ -44958,8 +44933,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "excelsociety",
@@ -44971,8 +44945,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "goodwillab",
@@ -44984,8 +44957,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "helpinghandsorillia",
@@ -44997,8 +44969,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "hopewellsupport",
@@ -45010,8 +44981,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "humbermeadows",
@@ -45023,8 +44993,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "idsbc",
@@ -45036,8 +45005,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "karis",
@@ -45049,8 +45017,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "larchecalgary",
@@ -45062,8 +45029,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "lawsocietyab",
@@ -45075,8 +45041,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "millcreekcare",
@@ -45088,8 +45053,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "mnbc",
@@ -45101,8 +45065,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "unitedwayacr",
@@ -45114,8 +45077,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "cmhaniagara",
@@ -45127,8 +45089,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ymcanab",
@@ -45140,8 +45101,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "oceanwise",
@@ -45153,8 +45113,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ofifc",
@@ -45166,8 +45125,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ona",
@@ -45179,8 +45137,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "pathwaysind",
@@ -45192,8 +45149,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "pcrs",
@@ -45205,8 +45161,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "sickkidsfoundation",
@@ -45218,8 +45173,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "sjccc",
@@ -45231,8 +45185,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "skbluecross",
@@ -45244,8 +45197,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "striveliving",
@@ -45257,8 +45209,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "handsfhn",
@@ -45270,8 +45221,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "mustardseed",
@@ -45283,8 +45233,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ugmvancouver",
@@ -45296,8 +45245,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "winhouse",
@@ -45309,8 +45257,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "winsport",
@@ -45322,8 +45269,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ymcagta",
@@ -45335,8 +45281,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ymcaniagara",
@@ -45348,8 +45293,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ymcancr",
@@ -45361,8 +45305,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ywcabanff",
@@ -45374,8 +45317,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "ywinnipeg",
@@ -45387,8 +45329,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there.",
-      "read_anyway": "2026-12-24"
+      "note": "Prepared 2026-12-25, off: UKG's robots.txt forbids the service that fills its list, so it waits for the owner's own scraper (step 6 of docs/SCRAPER_PLAN.md): try it there."
     },
     {
       "id": "providenceliving",
@@ -48942,8 +48883,7 @@
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
-      "note": "Off on 2026-12-25: its job files stand on a file store whose robots.txt answers 403: for the owner's own reader.",
-      "read_anyway": "2026-12-24"
+      "note": "Off on 2026-12-25: its job files stand on a file store whose robots.txt answers 403: for the owner's own reader."
     },
     {
       "id": "checkhimout",
@@ -52524,8 +52464,7 @@
       "skip_talent_pools": true,
       "default_location": "Goderich, ON",
       "refresh_hours": 168,
-      "title_from": "file",
-      "read_anyway": "2026-12-24"
+      "title_from": "file"
     },
     {
       "id": "mothercraftottawa",
@@ -52564,8 +52503,7 @@
       "skip_talent_pools": true,
       "default_location": "Saint-Georges, QC",
       "refresh_hours": 168,
-      "job_path": "^/carriere/[^/]+/?$",
-      "read_anyway": "2026-12-24"
+      "job_path": "^/carriere/[^/]+/?$"
     },
     {
       "id": "calgaryjcc",
@@ -52804,8 +52742,7 @@
       "title_prefix": "#\\d+\\s*",
       "pdf_on_page": true,
       "text_selector": ".job-details_component",
-      "pdf_host": "cdn.prod.website-files.com",
-      "read_anyway": "2026-12-24"
+      "pdf_host": "cdn.prod.website-files.com"
     },
     {
       "id": "aimhi",
@@ -52939,8 +52876,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Breslau, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "foothillsacademy",
@@ -53094,8 +53030,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Castlegar, BC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "smls",
@@ -53107,8 +53042,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Oakville, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "stzuminus",
@@ -53173,8 +53107,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Regina, SK",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "assadiqschool",
@@ -53330,8 +53263,7 @@
       "skip_talent_pools": true,
       "refresh_hours": 168,
       "job_path": "^/fr/emploi/[^/]+/?$",
-      "default_location": "Lévis, QC",
-      "read_anyway": "2026-12-24"
+      "default_location": "Lévis, QC"
     },
     {
       "id": "krrcfs",
@@ -54012,8 +53944,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "London, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "irsss",
@@ -54367,8 +54298,7 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "North York, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24"
+      "refresh_hours": 168
     },
     {
       "id": "vsocc",
