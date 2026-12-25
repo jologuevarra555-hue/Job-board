@@ -1,0 +1,18 @@
+# Chat 5, 2026-12-25: Workland (four employers), TalentPoolBuilder (two hospitals), and a few lists
+https://atlas.workland.com/careers/nbrhc/jobs?page=1
+ANSWERS https://atlas.workland.com/careers/nbrhc/jobs?page=1 => api
+ANSWERS https://atlas.workland.com/careers/francosud/jobs?page=1 => graphql
+https://atlas.workland.com/work/99116/technicienne-en-pharmacie
+BROWSER https://atlas.workland.com/work/99116/technicienne-en-pharmacie
+https://atlas.workland.com/robots.txt
+https://atlas.workland.com/sitemap.xml
+https://wrh.talentpoolbuilder.com/
+https://sjcg.talentpoolbuilder.com/
+BROWSER https://wrh.talentpoolbuilder.com/
+https://providencecare.ca/join-us/careers/public-opportunities/
+https://jobs-ca.silkroad.com/MAHC/MAHCCareers/jobs/1714
+https://www.sjhc.london.on.ca/careers/clinical-opportunities
+https://www.cloca.com/employment-opportunities/cashiers
+https://quintehealth.ca/career-educational-opportunities/career-centre/
+POST https://www.brightshores.ca/wp/wp-admin/admin-ajax.php action=loadmore&paged=1&listings_per_page=12&layout=grid
+POST https://www.brightshores.ca/wp/wp-admin/admin-ajax.php action=loadmore&paged=9&listings_per_page=12&layout=grid

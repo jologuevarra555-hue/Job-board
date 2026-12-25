@@ -45367,6 +45367,20 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "norfolkgeneral",
+      "company": "Norfolk General Hospital",
+      "adapter": "pdf_list",
+      "url": "https://www.ngh.on.ca/careers/",
+      "doc_path": "^/wp-content/uploads/20\\d\\d/\\d\\d/(?:20)?\\d\\d-[^/]+\\.pdf$",
+      "official_domain": "ngh.on.ca",
+      "found_on": "https://www.ngh.on.ca/careers/",
+      "enabled": false,
+      "default_location": "Simcoe, ON",
+      "home": "Simcoe ON",
+      "category": "public",
+      "refresh_hours": 168
+    },
+    {
       "id": "chum",
       "company": "CHUM (Centre hospitalier de l'Université de Montréal)",
       "adapter": "wp_job_feed",
@@ -45700,7 +45714,7 @@
       "job_path": "^/jobs/[a-z0-9-]+/?$",
       "official_domain": "tadh.com",
       "found_on": "https://tadh.com/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Timmins, ON",
       "category": "public",
       "refresh_hours": 168,
@@ -46228,12 +46242,13 @@
       "url": "https://jobs.jobvite.com/theroyal/jobs",
       "official_domain": "theroyal.ca",
       "found_on": "https://www.theroyal.ca/jobs/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
       "refresh_hours": 168,
       "list_path": "/jobs?nl=1&fr=false",
-      "page_query": "?nl=1&fr=false"
+      "page_query": "?nl=1&fr=false",
+      "home": "ON"
     },
     {
       "id": "idrc",
@@ -46572,7 +46587,7 @@
       "max_pages_per_run": 150,
       "official_domain": "lakeridgehealth.on.ca",
       "found_on": "https://www.lh.ca/careers-volunteering/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Oshawa, ON",
       "category": "public",
       "refresh_hours": 168
@@ -46584,7 +46599,7 @@
       "url": "https://jobs.tbrhsc.net/",
       "official_domain": "tbrhsc.net",
       "found_on": "https://tbrhsc.net/join-our-team/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Thunder Bay, ON",
       "category": "public",
       "refresh_hours": 168
@@ -46604,7 +46619,7 @@
       },
       "official_domain": "niagarahealth.on.ca",
       "found_on": "https://www.niagarahealth.on.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "St. Catharines, ON",
       "category": "public",
       "refresh_hours": 168
@@ -46615,7 +46630,7 @@
       "adapter": "own_pages",
       "url": "https://cisss-gaspesie.gouv.qc.ca/emplois/",
       "job_path": "^/recrutement/[a-z0-9-]+/?$",
-      "text_selector": ".elementor-widget-theme-post-content",
+      "text_selector": ".elementor-location-single",
       "more_pages": "https://cisss-gaspesie.gouv.qc.ca/emplois/?jsf=epro-posts:generaux&pagenum={page}",
       "home": "QC",
       "official_domain": "cisss-gaspesie.gouv.qc.ca",
@@ -46626,7 +46641,9 @@
       "refresh_hours": 168,
       "title_suffix": "\\s+[-–] Santé Québec Gaspésie",
       "row_selector": "article.type-recrutement",
-      "row_location": ".elementor-widget-heading h3"
+      "row_location": ".elementor-widget-heading h3",
+      "skip_text": "\\nConcours réservé\\s*\\n\\s*Concours réservé à l.ensemble du personnel",
+      "skip_text_note": "Only for people who already work for Santé Québec. A page with that line for one position among several stays."
     }
   ]
 }

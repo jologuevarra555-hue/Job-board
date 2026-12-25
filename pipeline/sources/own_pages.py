@@ -26,6 +26,8 @@ hiring system or standard job data behind it. One reader for all of them; what d
  * "drop_query": true when job addresses end in "?l=fr", which only names the page's language (Musée McCord Stewart).
  * "skip_titles": a pattern for links that are not jobs (a call for board members).
  * "skip_rows": a pattern for table rows to leave out by what the row says ("Filled", "Internal Posting").
+ * "skip_text": a pattern for job pages whose text says the job is not for the public (Santé Québec Gaspésie: a competition only
+   for its own staff). Such a page is not saved.
  * "heading_selector": where the title stands above a PDF's link, when it is not a real heading (Westlock's p.heading).
  * "place_pattern": a pattern for the line of the text that names the town, for an employer in several towns.
  * "day_first": true when a closing date is written "29/12/2026", the day before the month (Kerry's Place, YWCA Québec).
@@ -254,6 +256,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
     text = "\n".join(filter(None, (html_to_text(str(b)).strip() for b in body if b))).strip()
     if len(text) < MIN_TEXT:
         raise ParseError("the job's text was not found in the page: the site layout may have changed")
+    if source.get("skip_text") and re.search(source["skip_text"], text):
+        raise html_pages.LeftOut(title)
     named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
     named = named[0].strip() if named else None
     found, _ = extract_fields(text)
