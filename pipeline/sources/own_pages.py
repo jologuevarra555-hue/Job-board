@@ -69,6 +69,8 @@ from .municipal_network import _day as french_day
 from .vpd_civilian import ExtractError, pdf_to_text
 
 NEVER = re.compile(r"/(?:apply|login|sign-?in)\b", re.I)
+# what a "Status" line says about the posting or the number of openings, not about the kind of job (Niagara-on-the-Lake, Collingwood)
+NOT_THE_JOBS = re.compile(r"(?:open|closed|active|this posting|accepting applications)\b.*|[^.\n]{0,20}\b(?:existing|new) vacanc(?:y|ies)", re.I | re.S)
 # a line with only the pay (Collage)
 PAY_LINE = re.compile(r"^\$[\d,.]+ ?[-–] ?\$[\d,.]+(?: CAD)? per (?:year|hour)$", re.I | re.M)
 VAGUE = re.compile(r"(?:learn|read|find out) more|apply(?: now\b.*)?|(?:view|see)(?: (?:the|full|job))* ?(?:details|posting|job|description)?|"
@@ -290,10 +292,11 @@ def parse_job_page(html: str, url: str, source) -> dict:
     if not found.get("closing_date") and (m := re.search(r"(?mi)^Date d['’]affichage ?: ?.+? au (\d.*)$", text)) and french_day(m[1]):
         found.update(closing_date=french_day(m[1]), closing_date_text=m[1])       # "Date d'affichage : 10 décembre 2026 au 13 janvier 2027"
     status = found.get("employment_status") or ""
-    if re.fullmatch(r"(?:open|closed|active|this posting)\b.*", status, re.I | re.S):     # the posting's status, not the job's
+    said = _said(text, "Statut de l’employé", "Statut de l'emploi", "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status")
+    if NOT_THE_JOBS.fullmatch(status):
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
-            "employment_status": status or _said(text, "Statut de l’employé", "Statut de l'emploi", "Type", "Job Type", "Employment Type", "Position Type", "Status", "Job Status"),
+            "employment_status": status or (None if NOT_THE_JOBS.fullmatch(said or "") else said),
             "department": _said(text, "Department"), "classification": None, "location": centre or _place(text, place or named),
             "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
             "posted_date": _posted(html), "closing_date": found.get("closing_date"),

@@ -1,0 +1,15 @@
+# Chat 5, 2026-12-25: data behind script-drawn job sites (iTacit, Curos, Digital Recruiters), and careers pages that just opened
+ANYWAY ANSWERS https://horizonnb.itacit.com/itacit-career-ui/postings/222179?CLIENT=73224542677&SID=3&LANGUAGE=en => api/job
+ANYWAY https://horizonnb.itacit.com/itacit-career-ws/api/job?CLIENT=73224542677&SID=3&LANGUAGE=en&START=0&LIMIT=200
+ANYWAY https://horizonnb.itacit.com/itacit-career-ws/api/job/222179?CLIENT=73224542677&SID=3&LANGUAGE=en
+ANYWAY BROWSER https://curos.ca/curos/TOA2206/V/TRBJO_PUBLIC
+ANYWAY ANSWERS https://curos.ca/curos/TOA2206/V/TRBJO_PUBLIC => curos.ca
+ANYWAY https://emplois.santesaglac.gouv.qc.ca/sitemap.xml => /annonce/
+ANYWAY ANSWERS https://emplois.santesaglac.gouv.qc.ca/fr_CA/annonces => job-ads
+ANYWAY https://yukon.ca/en/employment => job|employ|career|recruit
+ANYWAY https://www.rom.on.ca/work-with-us/careers => job|career|recruit
+ANYWAY https://www.sepaq.com/emplois/ => emploi|job
+ANYWAY https://www.brucecounty.on.ca/jobs => job|career|employ
+ANYWAY https://www.brucecounty.on.ca/employment => job|career|employ
+ANYWAY https://www.durham.ca/regional-government/careers-and-volunteering/job-postings/ => recruit|psc|job
+ANYWAY https://www.revenuquebec.ca/emplois/ => technomedia|emploi

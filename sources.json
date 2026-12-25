@@ -38531,10 +38531,11 @@
       "job_path": "^/governance-engagement/careers-employment/[a-z0-9-]+$",
       "official_domain": "collingwood.ca",
       "found_on": "https://www.collingwood.ca/governance-engagement/careers-employment",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Collingwood, ON",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "category": "public"
     },
     {
       "id": "oxfordcounty",
@@ -38557,11 +38558,12 @@
       "job_path": "^/employment-opportunities/[a-z0-9-]+$",
       "official_domain": "notl.com",
       "found_on": "https://www.notl.com/apply-job",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Niagara-on-the-Lake, ON",
       "refresh_hours": 168,
       "text_selector": "article.node--type-job-posting",
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "category": "public"
     },
     {
       "id": "princeedwardcounty",
@@ -38571,10 +38573,11 @@
       "job_path": "^/county_employment/[a-z0-9-]+/?$",
       "official_domain": "thecounty.ca",
       "found_on": "https://www.thecounty.ca/residents/employment/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Picton, ON",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "category": "public"
     },
     {
       "id": "trail",
@@ -39093,10 +39096,11 @@
       "job_path": "^/wp-content/uploads/.*\\.pdf$",
       "official_domain": "oromocto.ca",
       "found_on": "https://oromocto.ca/government/career-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Oromocto, NB",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "category": "public"
     },
     {
       "id": "torbay",
@@ -39432,10 +39436,11 @@
       "job_path": "^/20\\d\\d/\\d\\d/\\d\\d/[a-z0-9-]+/?$",
       "official_domain": "county.camrose.ab.ca",
       "found_on": "https://county.camrose.ab.ca/careers/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Camrose, AB",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "category": "public"
     },
     {
       "id": "westlock",
@@ -39619,10 +39624,11 @@
       "url": "https://www.muskoka.on.ca/careers/job-opportunities",
       "official_domain": "muskoka.on.ca",
       "found_on": "https://www.muskoka.on.ca/careers/job-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Bracebridge, ON",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "category": "public"
     },
     {
       "id": "merritt",
@@ -53201,6 +53207,130 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "colwood",
+      "company": "City of Colwood",
+      "adapter": "own_pages",
+      "url": "https://www.colwood.ca/employment-volunteering",
+      "job_path": "^/employment-volunteering/[a-z0-9-]+$",
+      "pdf_on_page": true,
+      "skip_titles": "Volunteer|Committee",
+      "skip_text": "\\bStatus\\W+(?:Filled|Closed|Screening|Interviewing|Cancelled|Final)",
+      "official_domain": "colwood.ca",
+      "found_on": "https://www.colwood.ca/employment-volunteering",
+      "enabled": false,
+      "default_location": "Colwood, BC",
+      "home": "Colwood BC",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "cgmh",
+      "company": "Collingwood General and Marine Hospital",
+      "adapter": "startdate",
+      "url": "https://cgmh.startdate.ca/",
+      "official_domain": "cgmh.on.ca",
+      "found_on": "https://www.cgmh.on.ca/",
+      "default_location": "Collingwood, ON",
+      "home": "Collingwood ON",
+      "skip_titles": "\\bVolunteer\\b",
+      "also_official": [
+        "cgmh.startdate.ca"
+      ],
+      "also_official_note": "cgmh.on.ca's careers page links there, checked 2026-12-25.",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "sjhcg",
+      "company": "St. Joseph's Health Centre Guelph",
+      "adapter": "startdate",
+      "url": "https://sjhcg.startdate.ca/",
+      "official_domain": "sjhcg.ca",
+      "found_on": "https://www.sjhcg.ca/careers/",
+      "default_location": "Guelph, ON",
+      "home": "ON",
+      "skip_titles": "\\bVolunteer\\b",
+      "also_official": [
+        "sjhcg.startdate.ca"
+      ],
+      "also_official_note": "sjhcg.ca's careers page links there, checked 2026-12-25.",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "llbc",
+      "company": "Lac La Biche County",
+      "adapter": "startdate",
+      "url": "https://llbc.startdate.ca/",
+      "official_domain": "laclabichecounty.com",
+      "found_on": "https://www.laclabichecounty.com/",
+      "default_location": "Lac La Biche, AB",
+      "home": "Lac La Biche AB",
+      "also_official": [
+        "llbc.startdate.ca"
+      ],
+      "also_official_note": "laclabichecounty.com's careers page links there, checked 2026-12-25.",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "lincoln",
+      "company": "Town of Lincoln",
+      "adapter": "own_pages",
+      "url": "https://www.lincoln.ca/careers-volunteering",
+      "job_path": "^/careers-volunteering/[a-z0-9-]+$",
+      "skip_titles": "Community Members|Volunteer|Committee",
+      "official_domain": "lincoln.ca",
+      "found_on": "https://www.lincoln.ca/careers-volunteering",
+      "default_location": "Beamsville, ON",
+      "home": "Beamsville ON",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "caledon",
+      "company": "Town of Caledon",
+      "adapter": "ukg_jobs",
+      "url": "https://recruiting.ultipro.ca/COR5003CALED/JobBoard/55e2803a-385b-47b1-b911-51dd7ed81d1e",
+      "official_domain": "caledon.ca",
+      "found_on": "https://www.caledon.ca/",
+      "default_location": "Caledon, ON",
+      "read_anyway": "2026-12-25",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "nslc",
+      "company": "Nova Scotia Liquor Corporation (NSLC)",
+      "adapter": "sf_rmk",
+      "url": "https://careers.mynslc.com/",
+      "official_domain": "mynslc.com",
+      "found_on": "https://careers.mynslc.com/",
+      "default_location": "Halifax, NS",
+      "home": "NS",
+      "read_anyway": "2026-12-25",
+      "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
       "id": "revenuquebec",
       "company": "Revenu Québec",
       "adapter": "offer_list",
@@ -53318,7 +53448,8 @@
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "off_note": "Prepared on 2026-12-25, off until its trial.",
+      "skip_text": "\\bStatus\\W+(?:Filled|Closed|Screening|Interviewing|Cancelled|Final)"
     },
     {
       "id": "petawawa",
@@ -53349,13 +53480,12 @@
       "default_location": "New Glasgow, NS",
       "home": "New Glasgow NS",
       "title_selector": "h2",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "title_prefix": "pdf\\s+",
-      "title_suffix": "\\s*(?:Job Posting)?\\s*(?:20\\d\\d)?\\s*\\(\\d+ KB\\)"
+      "title_suffix": "\\s*(?:Job Posting)?\\s*(?:20\\d\\d)?\\s*\\(\\s*\\d+ KB\\s*\\)"
     },
     {
       "id": "yarmouth",
@@ -53368,11 +53498,10 @@
       "default_location": "Yarmouth, NS",
       "home": "Yarmouth NS",
       "list_selector": "main .readmore",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "amherst",
@@ -53385,11 +53514,10 @@
       "default_location": "Amherst, NS",
       "home": "Amherst NS",
       "list_selector": "main",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "cornerbrook",
@@ -53402,11 +53530,10 @@
       "default_location": "Corner Brook, NL",
       "home": "Corner Brook NL",
       "skip_links": "[Jj]ob [- ]?[Dd]escription",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "truro",
@@ -53418,12 +53545,11 @@
       "found_on": "https://truro.ca/employment-opportunities.html",
       "default_location": "Truro, NS",
       "home": "Truro NS",
-      "title_suffix": "\\s*\\(\\d+ KB\\)",
-      "enabled": false,
+      "title_suffix": "\\s*\\(\\s*\\d+ KB\\s*\\)",
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "title_prefix": "pdf\\s+"
     },
     {
@@ -53437,11 +53563,10 @@
       "default_location": "Peace River, AB",
       "home": "Peace River AB",
       "pdf_on_page": true,
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "draytonvalley",
@@ -53453,11 +53578,10 @@
       "found_on": "https://www.draytonvalley.ca/employment-opportunities/",
       "default_location": "Drayton Valley, AB",
       "home": "Drayton Valley AB",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "worksafebc",
@@ -55211,13 +55335,12 @@
       "url": "https://careers.recoveryalberta.ca/jobs/search/",
       "official_domain": "recoveryalberta.ca",
       "found_on": "https://careers.recoveryalberta.ca/",
-      "enabled": false,
+      "enabled": true,
       "home": "AB",
       "category": "public",
       "max_pages_per_run": 100,
       "refresh_hours": 168,
       "default_location": "Alberta",
-      "off_note": "Its search pages answer HTTP 403 (2026-12-25): asked the owner before reading them as an ordinary browser.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -55946,12 +56069,11 @@
       "max_pages_per_run": 200,
       "official_domain": "primarycarealberta.ca",
       "found_on": "https://www.primarycarealberta.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Alberta",
       "home": "AB",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Its job site answers \"forbidden\" (HTTP 403), like Recovery Alberta's (2026-12-25): asked the owner first.",
       "read_anyway": "2026-12-25"
     },
     {
@@ -56097,12 +56219,11 @@
       "job_path": "^/en/join-give/careers/opportunities/[a-z0-9-]+/$",
       "official_domain": "nature.ca",
       "found_on": "https://nature.ca/en/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "home": "ON",
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Its job pages answer with a robot check (2026-12-25): asked the owner first.",
       "read_anyway": "2026-12-25",
       "text_selector": "main#site-content .entry-content",
       "title_suffix": "\\s+[-–] Canadian Museum of Nature",
@@ -56197,7 +56318,8 @@
       "category": "public",
       "refresh_hours": 168,
       "off_note": "Its job pages answer with a robot check (2026-12-25): asked the owner first.",
-      "read_anyway": "2026-12-25"
+      "read_anyway": "2026-12-25",
+      "text_selector": "div[data-elementor-type=\"wp-page\"]"
     },
     {
       "id": "edmontonpolice",
@@ -56555,14 +56677,13 @@
       "also_official": [
         "bcpublicservice.hua.hrsmart.com"
       ],
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoria, BC",
       "home": "BC",
       "title_prefix": "[A-Z][A-Z()/& -]{0,20}? ?R?\\d[\\d/]*[A-Z]{0,2}(?: \\(Growth\\))? [-–] ",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "surreypolice",
@@ -56572,13 +56693,12 @@
       "job_url": "https://careers.surreypolice.ca/jobs.cfm?offerId={id}&language=E",
       "official_domain": "surreypolice.ca",
       "found_on": "https://www.surreypolice.ca/civilian-careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Surrey, BC",
       "home": "Surrey BC",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "sqi",
@@ -56592,13 +56712,12 @@
       "also_official": [
         "emplois-sqi.com"
       ],
-      "enabled": false,
+      "enabled": true,
       "default_location": "Québec, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "oshawapower",
@@ -56609,12 +56728,11 @@
       "text_selector": ".awsm-job-entry-content",
       "official_domain": "oshawapower.ca",
       "found_on": "https://www.oshawapower.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Oshawa, ON",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "title_selector": "title",
       "title_suffix": "\\s+[-–] Oshawa Power"
     },
@@ -56798,13 +56916,12 @@
       "job_path": "^/tous-les-emplois/\\d+/?$",
       "official_domain": "lotoquebec.com",
       "found_on": "https://carrieres.lotoquebec.com/accueil/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "text_selector": ".job-description-wrapper .scroll-content",
       "location_selector": ".card-job .item-details-list li.item",
       "day_first": true
@@ -56820,13 +56937,12 @@
         "travaillerensante.com"
       ],
       "found_on": "https://ciusssmcq.ca/carriere/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Trois-Rivières, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "text_selector": ".contenu-emplois .bloc-info",
       "max_pages_per_run": 120,
       "location_selector": "h1 small"
