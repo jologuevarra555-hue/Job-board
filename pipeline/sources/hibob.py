@@ -75,9 +75,10 @@ def parse_ads(body: bytes, site: str) -> tuple:
     return rows, len(ads)
 
 
-def fetch_source(source, out_root, *, fetch_fn=download, robots_fn=default_robots, sleep=time.sleep, limit=None, delay=1.0):
+def fetch_source(source, out_root, *, fetch_fn=None, robots_fn=default_robots, sleep=time.sleep, limit=None, delay=1.0,
+                 ads_fn=download):      # not fetch_fn: a run hands in the plain download, which cannot name the company
     from ..run import RunResult      # imported here to avoid a circular import
-    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
+    get = listed_jobs.polite(ads_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
     u = urlsplit(source["url"])
     site = f"{u.scheme}://{u.netloc}"
     try:
