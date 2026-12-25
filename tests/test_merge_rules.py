@@ -113,6 +113,21 @@ class SavingAndMerging(unittest.TestCase):
     def waiting(self):
         return self.hub("for-each-ref", "--format=%(refname:lstrip=3)", "refs/heads/chat/").split()
 
+    def test_dispatch_after_each_tested_interface_merge(self):
+        self.tool("gh", f'echo "$@ $(git log -1 --format=%s origin/main)" >>"{self.dir}/gh.log"')
+        for name in ("one", "two"):
+            chat = self.clone(name)
+            (chat / "ui").mkdir()
+            (chat / "ui" / (name + ".css")).write_text("body {color: green;}")
+            self.run_in(chat, "git", "add", "ui")
+            self.run_in(chat, "git", "commit", "-qm", name)
+            self.push(name)
+        log = self.robot()
+        self.assertTrue((self.dir / "gh.log").exists(), log)
+        calls = [line.split("Build ")[-1] for line in (self.dir / "gh.log").read_text().splitlines()
+                 if line.startswith("workflow run publish-site.yml --ref main ")]
+        self.assertEqual(calls, ["2: one", "3: two"], log)
+
     def test_waiting_saves_with_different_employers_all_go_in(self):
         self.branch("one", (A, B_ON, X))
         self.branch("two", (A, B, Y))
