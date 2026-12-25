@@ -54145,21 +54145,6 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
-      "id": "canadalands",
-      "company": "Canada Lands Company",
-      "adapter": "adp_wfn",
-      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8d16626f-48ae-43f6-b57e-79339726ccf4&ccId=165238626_2&lang=en_CA",
-      "cid": "8d16626f-48ae-43f6-b57e-79339726ccf4",
-      "ccId": "165238626_2",
-      "official_domain": "clc-sic.ca",
-      "found_on": "https://www.clc-sic.ca/",
-      "enabled": false,
-      "default_location": "Toronto, ON",
-      "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
-    },
-    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -57448,6 +57433,21 @@
       "text_selector": ".contenu-emplois .bloc-info",
       "max_pages_per_run": 120,
       "location_selector": "h1 small"
+    },
+    {
+      "id": "canadalands",
+      "company": "Canada Lands Company",
+      "adapter": "adp_wfn",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8d16626f-48ae-43f6-b57e-79339726ccf4&ccId=165238626_2&lang=en_CA",
+      "cid": "8d16626f-48ae-43f6-b57e-79339726ccf4",
+      "ccId": "165238626_2",
+      "official_domain": "clc-sic.ca",
+      "found_on": "https://www.clc-sic.ca/",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "off_note": "Prepared on 2026-12-25, off until its trial."
     },
     {
       "id": "amherstburg",
