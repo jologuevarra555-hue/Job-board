@@ -1,0 +1,63 @@
+"""The "offerlist" job sites (pipeline/sources/offer_list.py), laid out like the real pages of 2026-12-25."""
+import tempfile
+import unittest
+from types import SimpleNamespace
+
+from pipeline.sources import offer_list
+
+URL = "https://careers.police.example/jobs.cfm?offerId={id}&language=E"
+SOURCE = {"id": "x", "company": "X", "adapter": "offer_list", "url": "https://careers.police.example/jobs.cfm?offerlist", "job_url": URL}
+
+
+def listing(said, *jobs):
+    links = "".join(f'<li><a class="relink" href="?_4x1F8B08&amp;offerid={n}"> {t} </a></li>' for n, t in jobs)
+    return f'<div id="CTG_JOB_RESULT"><h2 class="listheader"> {said} Job Requisitions </h2><ul id="UL_JOB_LIST">{links}</ul></div><a href="?offerid=1">Ad</a>'
+
+
+def fact(id_, label, value):
+    return f'<li id="djph{id_}"><div><label>{label}</label></div><div> {value} </div></li>'
+
+
+def page(day="01-15-2027", place="Canada / British Columbia / SPS Headquarters", text="Answers calls from the public. " * 8 + "<br>Salary: $40.10 per hour"):
+    return ('<div id="divDrawJobPostingHeader"><ul>' + fact("JOB_TITLE", "Job Title", "Clerk") + fact("REFNO", "Job ID", "SPS00562")
+            + fact("REGION", "Job Location", place) + fact("ENTREPRISE_NAME", "Business Unit", "Records") + fact("EXT_END_DATE", "Posted Until", day)
+            + f'</ul></div><div id="reJobPostingDescriptionContent"><p>{text}</p></div>')
+
+
+class OfferList(unittest.TestCase):
+    def test_the_list(self):
+        rows, whole = offer_list.parse_list(listing(2, (564, "Clerk"), (572, "Officer")), URL)
+        self.assertTrue(whole)
+        self.assertEqual(rows[0], {"url": "https://careers.police.example/jobs.cfm?offerId=564&language=E", "job_id": "564", "title": "Clerk"})
+        self.assertFalse(offer_list.parse_list(listing(30, (564, "Clerk")), URL)[1])
+        with self.assertRaises(offer_list.ParseError):
+            offer_list.parse_list("<p>One moment</p>", URL)
+
+    def test_one_job(self):
+        job = offer_list.parse_job(page())
+        self.assertEqual((job["closing_date"], job["department"], job["location"]), ("2027-01-15", "Records", "British Columbia; SPS Headquarters"))
+        self.assertIn("$40.10 per hour", job["salary_text"])
+        self.assertTrue(job["text"].startswith("Job ID: SPS00562\nJob Location:"))
+        self.assertNotIn("Posted Until", job["text"])
+        with self.assertRaises(offer_list.ParseError):
+            offer_list.parse_job("<p>Gone</p>")
+
+    def test_french_days_and_regions(self):
+        self.assertEqual(offer_list.parse_job(page("05/01/2027"), day_first=True)["closing_date"], "2027-01-05")
+        self.assertIsNone(offer_list._day("15/15/2027", True))
+        self.assertEqual(offer_list._place("Canada / - 03 - Capitale-Nationale - 06 - Montréal"), "Capitale-Nationale; Montréal")
+        self.assertEqual(offer_list._place("Canada / 07 - Outaouais"), "Outaouais")
+        self.assertIsNone(offer_list._place("Canada"))
+
+    def test_a_run(self):
+        def fetch(url, **kw):
+            html = page() if "offerId" in url else listing(2, (564, "Clerk"), (572, "Officer"))
+            return SimpleNamespace(body=html.encode(), sha256="s", final_url=url, fetched_at="2026-12-25T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = offer_list.fetch_source(SOURCE, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            self.assertEqual((r.status, len(r.postings)), ("ok", 2), r.message)
+            self.assertEqual(offer_list.fetch_source(SOURCE, tmp, fetch_fn=fetch, robots_fn=lambda u: False).status, "blocked_by_robots")
+
+
+if __name__ == "__main__":
+    unittest.main()
