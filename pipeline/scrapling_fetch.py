@@ -43,13 +43,14 @@ PACKAGES = ["scrapling[fetchers]==0.5.4", "markdownify>=1.2.4"]   # keep in step
 # Backup limits, so a site that is down for everyone cannot eat the run: seconds of backup reading per run (all sites
 # together), and failed backup reads per site before the rest of that site waits for the next run.
 RUN_BUDGET = 15 * 60
+ANYWAY_BUDGET = 20 * 60  # the same for the employers with "read_anyway" (anyway.py), so that they and Workday do not use up each other's time
 GIVE_UP_PER_HOST = 3
 DOWNLOAD_TIMEOUT = 30    # seconds, browser-like download
 BACKUP_STATUS = {401, 403, 406, 408, 425, 429}     # plus every 5xx and every failed connection (status None)
 
 _lock = threading.Lock()
 _browser_lock = threading.Lock()          # one browser at a time, even when several sites are read in parallel
-_state = {"on": False, "spent": 0.0, "install_tried": False, "browser_broken": None}
+_state = {"on": False, "spent": 0.0, "spent_anyway": 0.0, "install_tried": False, "browser_broken": None}
 _failed_hosts: Counter = Counter()
 
 
@@ -76,16 +77,31 @@ def backup_on() -> bool:
 def reset_backup(on=False) -> None:
     """For tests: forget this run's spending and failures."""
     with _lock:
-        _state.update(on=on, spent=0.0, install_tried=False, browser_broken=None)
+        _state.update(on=on, spent=0.0, spent_anyway=0.0, install_tried=False, browser_broken=None)
         _failed_hosts.clear()
 
 
 def worth_backing_up(e: FetchError) -> bool:
     """Refused, rate-limited, a server error or no connection. Not "page gone" (404/410): that is a real answer."""
     msg = str(e)
-    if "larger than" in msg or "expected " in msg:
+    if "larger than" in msg or "expected " in msg or "CERTIFICATE_VERIFY_FAILED" in msg:      # a broken certificate: not safe
         return False
     return e.status is None or e.status in BACKUP_STATUS or e.status >= 500
+
+
+# What a page says while the site checks that a person is reading ("One moment, please... your request is being verified").
+ROBOT_CHECK = re.compile(rb"One moment, please|request is being verified|Just a moment\.\.\.|Checking (?:your|if the site) (?:browser|connection)|"
+                         rb"Un instant(?:\.\.\.|\xe2\x80\xa6)|cf-chl-|/\.well-known/sgcaptcha|_Incapsula_Resource|Request unsuccessful|"
+                         rb"Pardon Our Interruption|Access to this page has been denied|Please enable JS and disable any ad blocker|"
+                         rb"V\xc3\xa9rification de s\xc3\xa9curit\xc3\xa9|awsWafCookieDomainList|Client Challenge", re.I)
+LETTERS_OF_A_CHECK = 1_200      # a robot check says little; a real page that only mentions one says more
+
+
+def robot_check(body: bytes) -> bool:
+    if not ROBOT_CHECK.search(body):
+        return False
+    words = re.sub(rb"<(script|style|noscript)\b.*?</\1>|<[^>]+>|\s+", b" ", body, flags=re.S | re.I)
+    return len(re.sub(rb" +", b" ", words)) < LETTERS_OF_A_CHECK
 
 
 def ensure_installed(*, run=subprocess.run) -> bool:
@@ -122,26 +138,42 @@ def _download(url, fetcher, payload=None):
     return int(getattr(page, "status", 0) or 0), ctype or "application/octet-stream", body, getattr(page, "url", url) or url
 
 
-def _render(url, fetcher):
+def _wait_out_check(page) -> None:
+    """Many robot checks only want to see a real browser: they load the page by themselves after a few seconds."""
+    for _ in range(10):
+        try:
+            if not robot_check(page.content().encode("utf-8")):
+                return
+        except Exception:                        # the page is just changing
+            pass
+        page.wait_for_timeout(2_000)
+
+
+def _render(url, fetcher, patient=False):
+    more = {"page_action": _wait_out_check, "wait": 1_000} if patient else {}
     with _browser_lock:
-        page = fetcher.fetch(url, headless=True, network_idle=True, timeout=TIMEOUT_MS, solve_cloudflare=True)
+        page = fetcher.fetch(url, headless=True, network_idle=True, timeout=TIMEOUT_MS, solve_cloudflare=True,
+                             additional_args={"ignore_https_errors": False}, **more)
     html = page.html_content if hasattr(page, "html_content") else page.body
     body = html if isinstance(html, bytes) else str(html).encode("utf-8")
     return int(getattr(page, "status", 0) or 0), "text/html", body, getattr(page, "url", url) or url
 
 
 def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downloader=None, browser=None,
-                 clock=time.monotonic, install=ensure_installed) -> Fetched:
+                 clock=time.monotonic, install=ensure_installed, anyway=False) -> Fetched:
     """The address read through Scrapling, in the same shape fetch.fetch returns. FetchError when the backup is off,
     out of time for this run, has given up on this site, or cannot read it either.
-    payload: JSON to send (a POST data request); those are only downloaded, never opened in the browser."""
+    payload: JSON to send (a POST data request); those are only downloaded, never opened in the browser.
+    anyway: for an employer with "read_anyway" (anyway.py): a robot check is waited out in the browser, and a page that still shows
+    one counts as refused."""
     if own_scraper.on():
         return own_scraper.fetch(url, expect=expect, max_bytes=max_bytes, payload=payload)
     host = urlsplit(url).netloc.lower()
+    purse, budget = ("spent_anyway", ANYWAY_BUDGET) if anyway else ("spent", RUN_BUDGET)
     with _lock:
         if not _state["on"]:
             raise FetchError("Scrapling backup is off")
-        if _state["spent"] >= RUN_BUDGET:
+        if _state[purse] >= budget:
             raise FetchError("Scrapling backup has used its time for this run")
         if _failed_hosts[host] >= GIVE_UP_PER_HOST:
             raise FetchError(f"Scrapling backup gave up on {host} for this run")
@@ -160,7 +192,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
     try:
         steps = [("download", lambda u, t: _download(u, t, payload), downloader)]
         if use_browser and not _state["browser_broken"]:
-            steps.append(("browser", _render, browser))
+            steps.append(("browser", lambda u, t: _render(u, t, patient=anyway), browser))
         for name, step, tool in steps:
             try:
                 status, ctype, body, final = step(url, tool)
@@ -173,6 +205,9 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
                 problems.append(f"{name}: HTTP {status}")
                 if status in (404, 410):
                     break
+                continue
+            if anyway and robot_check(body):
+                problems.append(f"{name}: a robot check")
                 continue
             if len(body) > max_bytes:
                 problems.append(f"{name}: larger than {max_bytes} bytes")
@@ -190,7 +225,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
             return Fetched(url, final, status or 200, ctype, body, hashlib.sha256(body).hexdigest(), utcnow())
     finally:
         with _lock:
-            _state["spent"] += max(0.0, clock() - start)
+            _state[purse] += max(0.0, clock() - start)
     with _lock:
         _failed_hosts[host] += 1
     raise FetchError("Scrapling backup could not read it either (" + "; ".join(problems or ["no step ran"]) + ")")
