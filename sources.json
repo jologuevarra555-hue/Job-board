@@ -45151,7 +45151,7 @@
       "max_pages_per_run": 200,
       "official_domain": "williamoslerhs.ca",
       "found_on": "https://www.williamoslerhs.ca/who-we-are/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Brampton, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45178,7 +45178,7 @@
       "lane": "taleo_business",
       "official_domain": "idrc-crdi.ca",
       "found_on": "https://idrc-crdi.ca/en/about-idrc/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Ottawa, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45196,7 +45196,7 @@
       "also_official_note": "hrce.ca's careers page links to hrce.simplication.com, checked 2026-12-24.",
       "official_domain": "hrce.ca",
       "found_on": "https://www.hrce.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Halifax, NS",
       "category": "public",
       "refresh_hours": 168
@@ -45214,7 +45214,7 @@
       "also_official_note": "pallisersd.ab.ca's careers page links to pallisersd.simplication.com, checked 2026-12-24.",
       "official_domain": "pallisersd.ab.ca",
       "found_on": "https://www.pallisersd.ab.ca/hr/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Lethbridge, AB",
       "category": "public",
       "refresh_hours": 168
@@ -45227,7 +45227,7 @@
       "job_path": "^/carriere/[a-z0-9-]+/?$",
       "official_domain": "pinel.qc.ca",
       "found_on": "https://pinel.qc.ca/carriere/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montréal, QC",
       "category": "public",
       "refresh_hours": 168
@@ -45258,7 +45258,8 @@
       "enabled": false,
       "default_location": "Strathroy, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_selector": "h1:not(:-soup-contains(\"Current Opportunities\"))"
     },
     {
       "id": "southnation",
@@ -45268,10 +45269,13 @@
       "doc_path": "job-posting[^/]*\\.pdf$",
       "official_domain": "nation.on.ca",
       "found_on": "https://www.nation.on.ca/en/about-us/career-opportunities",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Finch, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "The SNC office is in a rural location in Finch, Ontario, southeast of Ottawa.": "Finch, ON"
+      }
     },
     {
       "id": "ladydunn",
@@ -45281,10 +45285,12 @@
       "doc_path": "/PDF/Careers/",
       "official_domain": "ldhc.com",
       "found_on": "https://www.ldhc.com/About-Us/Careers",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Wawa, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "Job Posting for (?:an? )?",
+      "title_suffix": "\\s*\\[PDF\\]"
     },
     {
       "id": "nwhu",
@@ -45298,7 +45304,8 @@
       "enabled": false,
       "default_location": "Kenora, ON",
       "category": "public",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "volunteer"
     },
     {
       "id": "runnymede",
@@ -45309,7 +45316,7 @@
       "title_selector": ".accordion-title",
       "official_domain": "runnymedehc.ca",
       "found_on": "https://runnymedehc.ca/work-volunteer/why-work-runnymede/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
       "refresh_hours": 168
@@ -45323,7 +45330,7 @@
       "title_selector": "h3",
       "official_domain": "algomapublichealth.com",
       "found_on": "https://algomapublichealth.com/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Sault Ste. Marie, ON",
       "category": "public",
       "refresh_hours": 168
