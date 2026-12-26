@@ -6,6 +6,7 @@ The rules are the City of Calgary collector's, unchanged:
  * The listing page is the source of truth for "is it listed". A job missing from a listing that was read and understood is
    marked no longer listed (kept, never deleted). If the listing suddenly shows less than half of the jobs listed last time
    (and there were at least 10), it is not trusted for that: nothing is marked no longer listed and the run says why.
+   "list_changed" in sources.json says that the list was made shorter on purpose (see listed_jobs.py): the first count after it is trusted.
  * A job page is downloaded when the job is new, when the saved copy is older than refresh_hours (default a week, DEFAULT_REFRESH_HOURS), when the
    listing shows a different closing date (an amendment), or when the last attempt failed.
  * Every request checks robots.txt first and waits between requests (the source's crawl_delay if it is longer).
@@ -93,7 +94,9 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
         return RunResult("parse_failed", f"The careers page lists {len(rows)} jobs, more than {MAX_JOBS}: the layout "
                                          f"may have changed. {kept_msg}")
     rows = [r for r in rows if not left_out(source, r.get("title"))]          # "skip_titles" in sources.json
-    before = existing.get("listing_count") or 0
+    changed = str(source.get("list_changed") or "")                           # as in listed_jobs.py
+    recounted = str(existing.get("recounted_at") or "") >= changed
+    before = (existing.get("listing_count") or 0) if recounted else 0
     trusted = not (before >= 10 and len(rows) < before / 2)
     now = utcnow()
     listed = {r["url"] for r in rows}
@@ -170,6 +173,7 @@ def fetch_source(site, source, out_root, *, fetch_fn=default_fetch, robots_fn=de
     write_json_atomic(out_file, {
         "source_id": source["id"], "company": source["company"], "listing_url": listing_url,
         "retrieved_at": now, "listing_sha256": page.sha256, "listing_count": len(rows) if trusted else before,
+        **({"recounted_at": existing.get("recounted_at") if recounted or limit else now} if changed else {}),
         "postings": postings,
     })
     errors = sum(1 for p in records.values() if p["retrieval_error"])

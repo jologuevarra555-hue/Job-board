@@ -33866,7 +33866,8 @@
       "official_domain": "visionlossrehab.ca",
       "found_on": "https://visionlossrehab.ca/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "career opportunities$"
     },
     {
       "id": "lumenus",
@@ -36310,7 +36311,8 @@
       "found_on": "https://www.ridleycollege.com/about-ridley/careers",
       "enabled": true,
       "default_location": "St. Catharines, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "general interest"
     },
     {
       "id": "ywcapa",
@@ -36682,7 +36684,8 @@
       "found_on": "https://pipsc.ca/about-pipsc/about-the-institute/careers-at-pipsc/",
       "enabled": true,
       "default_location": "Ottawa, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "\\(pool\\)"
     },
     {
       "id": "ices",
@@ -38345,7 +38348,8 @@
       "found_on": "https://www.dilico.com/careers/",
       "enabled": true,
       "lane": "adp",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "student placement"
     },
     {
       "id": "bgcokanagan",
@@ -38355,7 +38359,8 @@
       "official_domain": "bgco.ca",
       "found_on": "https://www.bgco.ca/career/",
       "enabled": true,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "internal posting"
     },
     {
       "id": "caminowellbeing",
@@ -41863,7 +41868,10 @@
       "default_location": "Edmonton, AB",
       "refresh_hours": 168,
       "skip_talent_pools": true,
-      "job_path": "^/what-is-terra/careers/[^/]+/$"
+      "job_path": "^/what-is-terra/careers/[^/]+/$",
+      "list_changed": "2026-12-26T03:00",
+      "text_selector": ".main-content",
+      "title_selector": "h1"
     },
     {
       "id": "fsyr",
@@ -42275,7 +42283,8 @@
       "skip_titles": "board of directors",
       "title_selector": "h1.single-article__title",
       "text_selector": ".entry-content",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_prefix": "We are hiring – "
     },
     {
       "id": "idrf",
@@ -42854,7 +42863,7 @@
       "url": "https://www.ambioterra.org/opportunites-professionn-elles/",
       "official_domain": "ambioterra.org",
       "found_on": "https://www.ambioterra.org/opportunites-professionn-elles/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Ormstown, QC",
       "refresh_hours": 168
@@ -42866,7 +42875,7 @@
       "url": "https://www.learningbuddiesnetwork.com/careers",
       "official_domain": "learningbuddiesnetwork.com",
       "found_on": "https://www.learningbuddiesnetwork.com/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168,
@@ -42880,11 +42889,13 @@
       "url": "https://pushfestival.ca/about-the-festival/employment-opportunities/",
       "official_domain": "pushfestival.ca",
       "found_on": "https://pushfestival.ca/about-the-festival/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168,
-      "heading_selector": "h2"
+      "heading_selector": "h2",
+      "skip_text": "August 28, 2026",
+      "empty_text": "August 28, 2026"
     },
     {
       "id": "uzimawomen",
@@ -42893,11 +42904,13 @@
       "url": "https://uzimawomeninternational.org/careers/",
       "official_domain": "uzimawomeninternational.org",
       "found_on": "https://uzimawomeninternational.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Scarborough, ON",
       "refresh_hours": 168,
-      "heading_selector": "h3"
+      "heading_selector": "h3",
+      "skip_text": "August 20, 2026",
+      "empty_text": "August 20, 2026"
     },
     {
       "id": "janl",
@@ -42920,12 +42933,14 @@
       "url": "https://helpushelp.charity/careers-opportunities-2025-copy",
       "official_domain": "helpushelp.charity",
       "found_on": "https://helpushelp.charity/careers-opportunities-2025-copy",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
       "heading_selector": "h3",
-      "skip_titles": "^contact us"
+      "skip_titles": "^contact us",
+      "skip_text": "September 15, 2025",
+      "empty_text": "September 15, 2025"
     },
     {
       "id": "soundstreams",
@@ -42934,7 +42949,7 @@
       "url": "https://soundstreams.ca/about-us/employment-opportunities/",
       "official_domain": "soundstreams.ca",
       "found_on": "https://soundstreams.ca/about-us/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -42948,7 +42963,7 @@
       "url": "https://www.lakecountryhealth.ca/employment-opportunities",
       "official_domain": "lakecountryhealth.ca",
       "found_on": "https://www.lakecountryhealth.ca/employment-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Lake Country, BC",
       "refresh_hours": 168,
@@ -42961,10 +42976,11 @@
       "url": "https://myescarpment.ca/careers-and-board-positions/",
       "official_domain": "myescarpment.ca",
       "found_on": "https://myescarpment.ca/careers-and-board-positions/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Collingwood, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "indigenous conservation leader"
     },
     {
       "id": "vtea",
@@ -42973,7 +42989,7 @@
       "url": "https://www.vtea.ca/careers",
       "official_domain": "vtea.ca",
       "found_on": "https://www.vtea.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Langley, BC",
       "refresh_hours": 168,
@@ -42986,7 +43002,7 @@
       "url": "https://sci-bc.ca/about-us/jobs-at-sci-bc/",
       "official_domain": "sci-bc.ca",
       "found_on": "https://sci-bc.ca/about-us/jobs-at-sci-bc/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Vancouver, BC",
       "refresh_hours": 168,
@@ -42999,11 +43015,13 @@
       "url": "https://urbanartstoronto.org/careers/",
       "official_domain": "urbanartstoronto.org",
       "found_on": "https://urbanartstoronto.org/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
-      "heading_selector": "h5"
+      "heading_selector": "h5",
+      "skip_text": "June 15, 2026",
+      "empty_text": "June 15, 2026"
     },
     {
       "id": "cmcm",
@@ -43012,12 +43030,13 @@
       "url": "https://cmcm.qc.ca/a-propos/carrieres/",
       "official_domain": "cmcm.qc.ca",
       "found_on": "https://cmcm.qc.ca/a-propos/carrieres/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
       "job_path": "^/actualites/offres-demploi/[^/]+/$",
-      "title_prefix": "(?i:offre d.emploi) ?: "
+      "title_prefix": "(?i:offre d.emploi) ?: ",
+      "skip_text": "13 mars 2026"
     },
     {
       "id": "fondationforetboucher",
@@ -43026,7 +43045,7 @@
       "url": "https://fondationforetboucher.ca/emploi/",
       "official_domain": "fondationforetboucher.ca",
       "found_on": "https://fondationforetboucher.ca/emploi/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Gatineau, QC",
       "refresh_hours": 168,
@@ -43056,7 +43075,8 @@
       "enabled": false,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "note": "Off: its one posting was for a start in June 2026; look again later."
     },
     {
       "id": "hockey4youth",
@@ -43065,12 +43085,14 @@
       "url": "https://hockey4youth.org/job-opportunities",
       "official_domain": "hockey4youth.org",
       "found_on": "https://hockey4youth.org/job-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
       "heading_selector": "h2",
-      "skip_titles": "barrier"
+      "skip_titles": "barrier",
+      "skip_text": "2024-25 season",
+      "empty_text": "2024-25 season"
     },
     {
       "id": "fondationsanteurbaine",
@@ -43079,11 +43101,13 @@
       "url": "https://fondationsanteurbaine.com/emplois/",
       "official_domain": "fondationsanteurbaine.com",
       "found_on": "https://fondationsanteurbaine.com/emplois/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
-      "heading_selector": ".elementor-tab-title"
+      "heading_selector": ".elementor-tab-title",
+      "skip_text": "24 novembre 2025|postes sont comblés",
+      "empty_text": "24 novembre 2025|postes sont comblés"
     },
     {
       "id": "bridgestohope",
@@ -43092,7 +43116,7 @@
       "url": "https://bridgestohope.ca/hiring",
       "official_domain": "bridgestohope.ca",
       "found_on": "https://bridgestohope.ca/hiring",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "St. John's, NL",
       "refresh_hours": 168,
@@ -43111,7 +43135,8 @@
       "default_location": "Westmount, QC",
       "refresh_hours": 168,
       "title_from": "file",
-      "title_prefix": "(?i:job description) *-* *"
+      "title_prefix": "(?i:job description) *-* *",
+      "note": "Off: its one posting was for a start in January 2026; look again later."
     },
     {
       "id": "conseilartshearst",
@@ -43124,7 +43149,8 @@
       "skip_talent_pools": true,
       "default_location": "Hearst, ON",
       "refresh_hours": 168,
-      "title_selector": "h2"
+      "title_selector": "h2",
+      "note": "Off: only summer camp jobs of 2026 on 2026-12-26 (closed 31 March 2026); look again in spring."
     },
     {
       "id": "kamloopssymphony",
@@ -43133,11 +43159,13 @@
       "url": "https://kamloopssymphony.com/auditions-careers/",
       "official_domain": "kamloopssymphony.com",
       "found_on": "https://kamloopssymphony.com/auditions-careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Kamloops, BC",
       "refresh_hours": 168,
-      "heading_selector": "h3"
+      "heading_selector": "h3",
+      "skip_text": "2024/25 academic",
+      "empty_text": "2024/25 academic"
     },
     {
       "id": "leveljustice",
@@ -43146,7 +43174,7 @@
       "url": "https://www.leveljustice.org/careers",
       "official_domain": "leveljustice.org",
       "found_on": "https://www.leveljustice.org/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -43161,12 +43189,14 @@
       "url": "https://www.carrefourfamilial.org/fr/emplois",
       "official_domain": "carrefourfamilial.org",
       "found_on": "https://www.carrefourfamilial.org/fr/emplois",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Chambly, QC",
       "refresh_hours": 168,
       "heading_selector": "h3",
-      "skip_titles": "partenaires"
+      "skip_titles": "partenaires",
+      "skip_text": "12 janvier 2026",
+      "empty_text": "12 janvier 2026"
     },
     {
       "id": "procure",
@@ -43175,7 +43205,7 @@
       "url": "https://procure.ca/contactez-nous/offre-demploi/",
       "official_domain": "procure.ca",
       "found_on": "https://procure.ca/contactez-nous/offre-demploi/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Mont-Royal, QC",
       "refresh_hours": 168
@@ -43187,7 +43217,7 @@
       "url": "https://torontocatrescue.ca/careers/",
       "official_domain": "torontocatrescue.ca",
       "found_on": "https://torontocatrescue.ca/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Etobicoke, ON",
       "refresh_hours": 168,
@@ -43202,7 +43232,7 @@
       "url": "https://oldmanwatershed.ca/jobs",
       "official_domain": "oldmanwatershed.ca",
       "found_on": "https://oldmanwatershed.ca/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Lethbridge, AB",
       "refresh_hours": 168,
@@ -43216,13 +43246,14 @@
       "url": "https://ancientforestalliance.org/about/work-with-us/",
       "official_domain": "ancientforestalliance.org",
       "found_on": "https://ancientforestalliance.org/about/work-with-us/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
       "heading_selector": "h2:-soup-contains(\"Hiring\", \"HIRING\")",
       "title_prefix": "(?:NOW HIRING|Now Hiring):?\\s*",
-      "until": ".testimonial-block, h2:-soup-contains(\"Volunteer\")"
+      "until": ".testimonial-block, h2:-soup-contains(\"Volunteer\")",
+      "title_suffix": " in Victoria and Vancouver"
     },
     {
       "id": "lsflst",
@@ -43231,11 +43262,11 @@
       "url": "https://lsf-lst.ca/about/careers/",
       "official_domain": "lsf-lst.ca",
       "found_on": "https://lsf-lst.ca/about/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "North York, ON",
       "refresh_hours": 168,
-      "skip_links": "privacy"
+      "skip_links": "privacy|summer.*2026"
     },
     {
       "id": "speleo",
@@ -43244,7 +43275,7 @@
       "url": "https://www.speleo.qc.ca/emplois",
       "official_domain": "speleo.qc.ca",
       "found_on": "https://www.speleo.qc.ca/emplois",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Saint-Leonard, QC",
       "refresh_hours": 168,
@@ -43257,7 +43288,7 @@
       "url": "https://www.galileecentre.com/careers/",
       "official_domain": "galileecentre.com",
       "found_on": "https://www.galileecentre.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Arnprior, ON",
       "refresh_hours": 168,
@@ -43270,12 +43301,14 @@
       "url": "https://www.whistlerwag.com/jobs",
       "official_domain": "whistlerwag.com",
       "found_on": "https://www.whistlerwag.com/jobs",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Whistler, BC",
       "refresh_hours": 168,
       "heading_selector": "h3",
-      "skip_titles": "board|shelter location"
+      "skip_titles": "board|shelter location",
+      "skip_text": "Oct 5, 2026",
+      "empty_text": "Oct 5, 2026"
     },
     {
       "id": "niagarasymphony",
@@ -43284,7 +43317,7 @@
       "url": "https://niagarasymphony.com/employment/",
       "official_domain": "niagarasymphony.com",
       "found_on": "https://niagarasymphony.com/employment/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "St Catharines, ON",
       "refresh_hours": 168
@@ -43296,7 +43329,7 @@
       "url": "https://cancerassist.ca/about-us/employment-opportunities/",
       "official_domain": "cancerassist.ca",
       "found_on": "https://cancerassist.ca/about-us/employment-opportunities/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Hamilton, ON",
       "refresh_hours": 168,
@@ -43309,7 +43342,7 @@
       "url": "https://www.sunriseadoption.com/employment",
       "official_domain": "sunriseadoption.com",
       "found_on": "https://www.sunriseadoption.com/employment",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "North Vancouver, BC",
       "refresh_hours": 168,
@@ -43323,7 +43356,7 @@
       "url": "https://www.albernihospice.ca/job-opportunities",
       "official_domain": "albernihospice.ca",
       "found_on": "https://www.albernihospice.ca/job-opportunities",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Port Alberni, BC",
       "refresh_hours": 168,
@@ -43336,7 +43369,7 @@
       "url": "https://boiteascience.com/carriere/",
       "official_domain": "boiteascience.com",
       "found_on": "https://boiteascience.com/carriere/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Quebec, QC",
       "refresh_hours": 168,
@@ -43350,7 +43383,7 @@
       "url": "https://www.pembinacounsellingcentre.ca/careers",
       "official_domain": "pembinacounsellingcentre.ca",
       "found_on": "https://www.pembinacounsellingcentre.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Morden, MB",
       "refresh_hours": 168,
@@ -43364,7 +43397,7 @@
       "url": "https://ojibwe-cultural-foundation.myshopify.com/pages/job-opportunities-1",
       "official_domain": "ojibwe-cultural-foundation.myshopify.com",
       "found_on": "https://ojibwe-cultural-foundation.myshopify.com/pages/job-opportunities-1",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "M'Chigeeng, ON",
       "refresh_hours": 168,
@@ -43377,7 +43410,7 @@
       "url": "https://www.thriveyouth.ca/careers",
       "official_domain": "thriveyouth.ca",
       "found_on": "https://www.thriveyouth.ca/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
@@ -43395,7 +43428,8 @@
       "default_location": "Nauwigewauk, NB",
       "refresh_hours": 168,
       "heading_selector": "h2",
-      "skip_titles": "^(?!Camp )"
+      "skip_titles": "^(?!Camp )",
+      "note": "Off: summer camp jobs, closed for the 2026 season; look again in spring (2026-12-26)."
     },
     {
       "id": "eloracentreforthearts",
@@ -43404,7 +43438,7 @@
       "url": "https://eloracentreforthearts.ca/about-us/careers/",
       "official_domain": "eloracentreforthearts.ca",
       "found_on": "https://eloracentreforthearts.ca/about-us/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Elora, ON",
       "refresh_hours": 168
@@ -43416,7 +43450,7 @@
       "url": "https://www.clubs4h.qc.ca/emplois",
       "official_domain": "clubs4h.qc.ca",
       "found_on": "https://www.clubs4h.qc.ca/emplois",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Laval, QC",
       "refresh_hours": 168,
@@ -43429,10 +43463,12 @@
       "url": "https://www.rosslandmuseum.ca/help-wanted",
       "official_domain": "rosslandmuseum.ca",
       "found_on": "https://www.rosslandmuseum.ca/help-wanted",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Rossland, BC",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_links": "2026-Job-Poster",
+      "empty_text": "Join Our Team"
     },
     {
       "id": "rivoresilience",
@@ -43441,12 +43477,13 @@
       "url": "https://rivo-resilience.org/postes-offerts/",
       "official_domain": "rivo-resilience.org",
       "found_on": "https://rivo-resilience.org/postes-offerts/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
       "job_path": "^/postes-offerts/[^/]+/$",
-      "title_selector": "h1"
+      "title_selector": "h1",
+      "skip_text": "31 juillet 2026"
     },
     {
       "id": "start2finish",
@@ -43455,13 +43492,161 @@
       "url": "https://www.start2finishonline.org/careers",
       "official_domain": "start2finishonline.org",
       "found_on": "https://www.start2finishonline.org/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Mississauga, ON",
       "refresh_hours": 168,
       "title_from": "file",
       "skip_links": "impact|financial|theory|support",
-      "title_suffix": " Job Description Start2Finish"
+      "title_suffix": " Job Description Start2Finish",
+      "places": {
+        "Remote": "Remote"
+      }
+    },
+    {
+      "id": "manitobawatersheds",
+      "company": "Manitoba Association of Watersheds",
+      "adapter": "pdf_list",
+      "url": "https://manitobawatersheds.org/careers",
+      "official_domain": "manitobawatersheds.org",
+      "found_on": "https://manitobawatersheds.org/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "arjaa",
+      "company": "Abbotsford Restorative Justice and Advocacy Association",
+      "adapter": "one_page",
+      "url": "https://www.arjaa.org/employment",
+      "official_domain": "arjaa.org",
+      "found_on": "https://www.arjaa.org/employment",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Abbotsford, BC",
+      "refresh_hours": 168,
+      "heading_selector": "h2"
+    },
+    {
+      "id": "penderislandhealth",
+      "company": "Pender Islands Health Care Society",
+      "adapter": "one_page",
+      "url": "https://penderislandhealth.org/work",
+      "official_domain": "penderislandhealth.org",
+      "found_on": "https://penderislandhealth.org/work",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Pender Island, BC",
+      "refresh_hours": 168,
+      "heading_selector": "p > strong:only-child",
+      "skip_titles": "closed|filled|^experienced|volunteer",
+      "title_suffix": "\\s*\\(OPEN[^)]*\\)"
+    },
+    {
+      "id": "centrenormandleveille",
+      "company": "Centre Normand-Léveillé",
+      "adapter": "own_pages",
+      "url": "https://www.centre-normand-leveille.ca/fondation/emplois",
+      "official_domain": "centre-normand-leveille.ca",
+      "found_on": "https://www.centre-normand-leveille.ca/fondation/emplois",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Drummondville, QC",
+      "refresh_hours": 168,
+      "job_path": "^/fondation-carriere/[^/]+$"
+    },
+    {
+      "id": "corydoncc",
+      "company": "Corydon Community Centre",
+      "adapter": "one_page",
+      "url": "https://corydoncc.com/about-corydon/employment-opportunities/",
+      "official_domain": "corydoncc.com",
+      "found_on": "https://corydoncc.com/about-corydon/employment-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168,
+      "heading_selector": "h3"
+    },
+    {
+      "id": "vernonmuseum",
+      "company": "Museum & Archives of Vernon",
+      "adapter": "pdf_list",
+      "url": "https://vernonmuseum.ca/career-opportunities/",
+      "official_domain": "vernonmuseum.ca",
+      "found_on": "https://vernonmuseum.ca/career-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Vernon, BC",
+      "refresh_hours": 168,
+      "title_from": "document"
+    },
+    {
+      "id": "risingabove",
+      "company": "Rising Above",
+      "adapter": "pdf_list",
+      "url": "https://www.risingabove.ca/home/employment-opportunities/",
+      "official_domain": "risingabove.ca",
+      "found_on": "https://www.risingabove.ca/home/employment-opportunities/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Niverville, MB",
+      "refresh_hours": 168
+    },
+    {
+      "id": "lifesavingsk",
+      "company": "Lifesaving Society Saskatchewan",
+      "adapter": "pdf_list",
+      "url": "https://www.lifesavingsociety.sk.ca/job-opportunities",
+      "official_domain": "lifesavingsociety.sk.ca",
+      "found_on": "https://www.lifesavingsociety.sk.ca/job-opportunities",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Regina, SK",
+      "refresh_hours": 168
+    },
+    {
+      "id": "renfrewhomesupport",
+      "company": "Renfrew and Area Seniors' Home Support",
+      "adapter": "pdf_list",
+      "url": "https://renfrewhomesupport.ca/employment-opportunity/",
+      "official_domain": "renfrewhomesupport.ca",
+      "found_on": "https://renfrewhomesupport.ca/employment-opportunity/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Renfrew, ON",
+      "refresh_hours": 168,
+      "title_from": "file",
+      "title_prefix": "Employment Opportunity ",
+      "title_suffix": "\\s+\\w+ 20\\d\\d"
+    },
+    {
+      "id": "southregionpat",
+      "company": "South Region Parents as Teachers",
+      "adapter": "one_page",
+      "url": "https://www.southregionpat.ca/employment-opportunities.html",
+      "official_domain": "southregionpat.ca",
+      "found_on": "https://www.southregionpat.ca/employment-opportunities.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Lethbridge, AB",
+      "refresh_hours": 168,
+      "heading_selector": "h2",
+      "note": "Off: its one job (Home Visitor / Parent Educator, 2026-12-26) has no heading a reader can use."
+    },
+    {
+      "id": "pacificrimhospice",
+      "company": "Pacific Rim Hospice Society",
+      "adapter": "pdf_list",
+      "url": "https://www.pacificrimhospice.ca/employment.html",
+      "official_domain": "pacificrimhospice.ca",
+      "found_on": "https://www.pacificrimhospice.ca/employment.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "default_location": "Tofino, BC",
+      "refresh_hours": 168,
+      "title_from": "document"
     },
     {
       "id": "rcbc",
@@ -43689,7 +43874,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Port Lambton, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_suffix": "\\s+Career(?: [Pp]osting)?"
     },
     {
       "id": "daycareconnection",
@@ -45303,7 +45489,8 @@
       "skip_talent_pools": true,
       "default_location": "Sudbury, ON",
       "refresh_hours": 168,
-      "job_path": "^/(?:offre-emploi|emploi)-[a-z-]+/$"
+      "job_path": "^/(?:offre-emploi|emploi)-[a-z-]+/$",
+      "title_prefix": "Offre d.emploi – "
     },
     {
       "id": "slnrc",
@@ -46308,7 +46495,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "Edmundston, NB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "skip_titles": "banque de candidature"
     },
     {
       "id": "talmudtorah",
@@ -47164,7 +47352,9 @@
       "default_location": "Windsor, NS",
       "refresh_hours": 168,
       "heading_selector": "h2, h3",
-      "skip_titles": "^volunteer|^inclusivity statement"
+      "skip_titles": "^volunteer|^inclusivity statement",
+      "title_prefix": "Join the Magic on the Road: ",
+      "title_suffix": " Opportunities"
     },
     {
       "id": "jepassepartout",
@@ -49608,7 +49798,11 @@
       "title_from": "document",
       "skip_links": "(?i)trainee",
       "crawl_delay": 5,
-      "title_suffix": "(?i:\\s*travel required.*)"
+      "title_pattern": "Job Title:\\s*(.+?)\\s*(?:Travel Required|Location):",
+      "places": {
+        "Location: Windsor": "Windsor, ON",
+        "Location: Ottawa": "Ottawa, ON"
+      }
     },
     {
       "id": "sotcs",
@@ -51476,7 +51670,8 @@
       "enabled": true,
       "skip_talent_pools": true,
       "default_location": "London, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "title_suffix": "\\s*(?:\\(\\w+ Posting\\))?\\s*(?:[-–]\\s*Open Until Filled)?"
     },
     {
       "id": "lrchildcare",
@@ -52185,7 +52380,7 @@
       "default_location": "Whistler, BC",
       "refresh_hours": 168,
       "heading_selector": "h2.elementor-heading-title",
-      "skip_titles": "(?i)request for proposal|volunteer|^join our team"
+      "skip_titles": "(?i)request for proposal|volunteer|^join our team|find what you need"
     },
     {
       "id": "deerlakeschool",
@@ -52427,7 +52622,7 @@
       "default_location": "Brockville, ON",
       "refresh_hours": 168,
       "title_prefix": "20\\d\\d-\\d+(?:-[A-Z]{2})?\\s*[-–]?\\s*",
-      "title_suffix": "[\\s–(-]*Internal\\s*\\+\\s*External.*$"
+      "title_suffix": "[\\s–(-]*Internal\\s*(?:\\+|/)\\s*External.*$"
     },
     {
       "id": "impatients",
@@ -53447,7 +53642,8 @@
       "skip_talent_pools": true,
       "default_location": "Hiawatha, ON",
       "refresh_hours": 168,
-      "skip_links": "(?i)future.opportunit|student.placement"
+      "skip_links": "(?i)future.opportunit|student.placement",
+      "title_suffix": "\\s*\\(Closing [^)]*\\)"
     },
     {
       "id": "dessercom",
@@ -54592,7 +54788,7 @@
       "refresh_hours": 168,
       "title_from": "file",
       "skip_links": "housing-first|hart-hub",
-      "title_suffix": "(?:\\s+posting)?(?:\\s+updated)?\\s+(?:[A-Z][a-z]+ \\d+ )?20\\d\\d.*"
+      "title_suffix": "\\s*Job Description|(?:\\s+posting)?(?:\\s+updated)?\\s+(?:[A-Z][a-z]+ \\d+ )?20\\d\\d.*"
     },
     {
       "id": "immigranteducation",
@@ -57082,7 +57278,8 @@
       "skip_talent_pools": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
-      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally."
+      "note": "Its page came back blank on one visit and whole on another, perhaps a robot check. The owner decided on 2026-12-23 to show its jobs; it is read on the visits where the page opens normally.",
+      "title_suffix": "\\s+JD(?:\\s+\\w+)?\\s+20\\d\\d|\\s*\\(\\w+ 20\\d\\d\\)"
     },
     {
       "id": "thekettle",
