@@ -28,9 +28,11 @@
   <nav class="tabs" aria-label="Dashboard pages">
     <button id="tabReports" aria-pressed="true">Visitor reports</button>
     <button id="tabCode" aria-pressed="false">Code review <b id="codeCount"></b></button>
+    <button id="tabSources" aria-pressed="false">Job sources</button>
     <button id="tabHealth" aria-pressed="false">Collection health <b id="healthCount"></b></button>
     <button id="tabPc" aria-pressed="false">PC tools</button>
   </nav>
+  <div id="sourcesPage" hidden></div>
   <div id="healthPage" hidden>
     <div class="row"><h1>Collection health</h1><button id="healthRefresh">Refresh</button></div>
     <p id="healthStamp"></p>
@@ -114,5 +116,7 @@
   </div>
 </section>
 </main>
+<link rel="stylesheet" href="/sources.css">
 <script src="/inbox.js"></script>
+<script src="/sources.js"></script>
 </html>

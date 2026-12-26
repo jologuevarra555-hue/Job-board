@@ -48,6 +48,21 @@ def load_sources(root=None):
     return out
 
 
+def collection_sources(root=None):
+    """Apply the owner's holds only to fetches. Never drop a saved posting on pause."""
+    sources = load_sources(root)
+    holds = json.loads(os.environ.get("JF_SOURCE_HOLDS") or "[]")
+    if not isinstance(holds, list) or not all(isinstance(x, str) and
+            (SOURCE_ID.fullmatch(x) or re.fullmatch(r"@[a-z0-9.-]+", x)) for x in holds):
+        raise ValueError("Invalid source holds. Collection stopped.")
+    blocked = set(holds)
+    for sid, source in sources.items():
+        host = source.get("official_domain", "").lower().removeprefix("www.")
+        if sid in blocked or "@" + host in blocked:
+            sources[sid] = dict(source, enabled=False, owner_hold=True)
+    return sources
+
+
 def _one_line(text, limit=300) -> str:
     """A message for the run summary (Markdown): one line, link and heading characters made harmless."""
     t = " ".join(str(text).split())
@@ -118,7 +133,7 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
     normal for a small organization, so it does not turn a run red. A list that had jobs and suddenly shows none is a failure.
     on_read(source id), if given, is called as soon as an employer was read (save_data.SaveAsYouGo)."""
     rows, any_ok, any_failed = [], False, False
-    sources = list(load_sources(root).values())
+    sources = list(collection_sources(root).values())
     if only_slow:                                 # the hourly Workday catch-up: just the employers marked "slow"
         sources = [s for s in sources if s.get("slow")]
     if only_new:                                  # right after a chat adds an employer: just the ones never read yet
@@ -126,6 +141,9 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
 
     def one(s):
         name = s.get("company") or s["id"]
+        if s.get("owner_hold"):
+            say(f"[paused] {s['id']}: paused by owner.", flush=True)
+            return (s["id"], name, "paused", "Paused by owner. Saved jobs kept.")
         if s.get("enabled", True) is False:
             say(f"[paused] {s['id']}: not collected (\"enabled\": false). Its saved jobs are kept.", flush=True)
             return (s["id"], name, "paused", 'Paused ("enabled": false in sources.json): not collected. Its '
@@ -228,7 +246,10 @@ def cmd_fetch_enabled(args):
 
 
 def cmd_fetch(args):
-    source = load_sources()[args.source]
+    source = collection_sources()[args.source]
+    if source.get("owner_hold"):
+        print("Paused by owner. No pages were read.")
+        return 0
     result = run_source(source, ROOT / "data", limit=args.limit, delay=args.delay)
     print(f"[{result.status}] {result.message}")
     if not result.ok:

@@ -21,6 +21,8 @@ concurrency:
 jobs:
   catch-up:
     runs-on: ubuntu-24.04
+    env:
+      JF_SOURCE_HOLDS: ${{ vars.JF_SOURCE_HOLDS }}
     timeout-minutes: 30
     steps:
       - name: Select isolated trial or regular collection

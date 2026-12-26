@@ -50,3 +50,17 @@ Verify jobs, Collected postings) and shows when the daily browser sync last sent
 
 Setup: none beyond pasting the newly built owner script (keep the SHEET_ID and OWNER lines) and deploying a new
 version. If the tab says health is not published yet, run Publish site from GitHub's Actions tab once.
+
+## Job sources
+
+Only the owner deployment contains this page. Keep the intake project separate. Rebuild the owner code with the same REPORT_OWNER and REPORT_SHEET. When using the local inventory snapshot, set SOURCE_INVENTORY to its private JSON file before running node reports/build.mjs. This is the same data used for the Excel inventory. Without it, the build includes discovery leads, and live configuration and collection health still load. Rebuilding without the inventory drops the bundled historical counts and researched contact defaults. Keep the generated file and inventory out of Git.
+
+The inbox requires owner sign-in and the existing authenticator. The first visit creates a Job sources tab in the restricted reports spreadsheet. It records revisions as JSON and rejects conflicting updates. Leave this tab in append order. Refresh reads current source settings from main, board counts and health from the published site. The most recent five saved snapshots can be opened per configured source. A saved snapshot is not proof that every job was read. The running indicator is for the entire workflow. Historical unique posting keys and discovery leads are dated snapshots. Rebuild with a fresh inventory to update them.
+
+Use a portal export for bulk editing. Import the first sheet of an XLSX or a UTF-8 CSV with the same headers and at most 250 changed rows. Keep the Source ID for existing entries. Leave it blank to propose a new source. Blank fields do not erase values. Use the profile for clearing a field. Use YYYY-MM-DD text for dates. Only a configured source with saved postings, a posting history or open jobs moves to Existing. Adding a prospect never starts a scraper. A match by normalized name or domain carries forward private edits. Check shared domains and similarly named employers.
+
+### Collection controls
+
+Merge the three workflow updates and the collector change together through owner review. Then add SOURCE_VARIABLE_TOKEN to the owner Apps Script project properties. Use a fine-grained GitHub token limited to Job-board with Variables read and write. Leave the review token unchanged. Never enter credentials into the spreadsheet. The portal manages the JF_SOURCE_HOLDS repository variable exclusively. Do not edit it by hand. It contains only held source IDs and the domains of held prospects. Requests requiring a hold fail visibly if controls cannot be configured.
+
+Pausing, completing or discontinuing a source, denying or revoking permission, requesting removal, or selecting Do Not Collect stops future queued runs that receive that variable. Running or previously queued jobs may finish. Existing postings stay intact. Handle takedowns separately. Local and browser tools outside those workflows need the same holds before use. Scheduled never overrides a source disabled in sources.json. Changes to contact details alone do not grant permission or send email.

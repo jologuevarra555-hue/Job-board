@@ -23,6 +23,7 @@ function hide() {
   const previous = token;
   token = selected = null;
   reports = [];
+  window.jobSources?.clear();
   $("desk").hidden = $("lock").hidden = true;
   $("desk").replaceChildren();
   $("gate").replaceChildren("Locked. Reopen the inbox to verify again.");
@@ -191,13 +192,14 @@ const node = (tag, text, cls) => {
   return n;
 };
 const PAGES = {reports:["tabReports","reportsPage"],code:["tabCode","codePage"],health:["tabHealth","healthPage"],
-  pc:["tabPc","pcPage"]};
+  sources:["tabSources","sourcesPage"],pc:["tabPc","pcPage"]};
 function page(which) {
   for (const [name,[tab,box]] of Object.entries(PAGES)) {
     $(box).hidden = name !== which;
     $(tab).setAttribute("aria-pressed", String(name === which));
   }
   if (which === "code" && !codeLoaded) loadCode();
+  if (which === "sources") window.jobSources.open();
   if ((which === "health" || which === "pc") && !healthLoaded) loadHealth();
 }
 for (const name of Object.keys(PAGES)) $(PAGES[name][0]).onclick = () => page(name);

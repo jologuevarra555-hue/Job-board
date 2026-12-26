@@ -31,6 +31,8 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
+    env:
+      JF_SOURCE_HOLDS: ${{ vars.JF_SOURCE_HOLDS }}
     timeout-minutes: 120
     steps:
       - name: Get the code
