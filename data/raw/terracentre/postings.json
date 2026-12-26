@@ -1,11 +1,36 @@
 {
   "source_id": "terracentre",
   "company": "Terra Centre",
-  "listing_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=baf8b5ed-ee8c-46b7-90f6-ba64e2566935&ccId=19000101_000001&type=MP&lang=en_CA",
-  "retrieved_at": "2026-12-24T23:54:01+00:00",
-  "listing_sha256": "d8ff75343060447c1f30bd57f350f8e806453bd17154c4d4606c5dc523749838",
+  "listing_url": "https://terracentre.ca/what-is-terra/careers/",
+  "retrieved_at": "2026-12-26T09:22:05+00:00",
+  "listing_sha256": "4c729ad3574e3feb9376462e7b516f468d969bab4da83876ab2078a46ac4ae31",
   "listing_count": 12,
   "postings": [
+    {
+      "canonical_url": "https://terracentre.ca/what-is-terra/careers/director-community-programs-strategic-partnerships/",
+      "source_job_id": null,
+      "title": "Director, Community Programs & Strategic Partnerships",
+      "section": null,
+      "company": "Terra Centre",
+      "posting_url": "https://terracentre.ca/what-is-terra/careers/director-community-programs-strategic-partnerships/",
+      "listing_url": "https://terracentre.ca/what-is-terra/careers/",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:22:05+00:00",
+      "last_seen": "2026-12-26T09:22:05+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "the job's text was not found in the page: the site layout may have changed",
+      "structured": null,
+      "listing_row": {
+        "category": null,
+        "closing_date": null,
+        "closing_text": null,
+        "employment_status": null
+      }
+    },
     {
       "canonical_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=baf8b5ed-ee8c-46b7-90f6-ba64e2566935&ccId=19000101_000001&jobId=9201297674573_35&lang=en_CA",
       "source_job_id": "1576",
