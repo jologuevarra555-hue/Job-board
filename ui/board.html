@@ -97,6 +97,7 @@
 <dialog id="jobMap" aria-labelledby="mapTitle">
   <header class="spread">
     <h2 id="mapTitle" tabindex="-1" autofocus>Hiring map</h2>
+    <p id="mapSummary" hidden></p>
     <button id="closeMap" class="round" aria-label="Close map"><span data-icon="close"></span></button>
   </header>
   <p id="mapStatus" role="status"></p>
@@ -109,17 +110,27 @@
       <label><input type="checkbox" role="switch" id="mapHeat">Heat map</label>
     </div>
     <div class="map-area">
-      <canvas id="mapCanvas" tabindex="0" aria-label="Hiring locations. Use arrow keys to pan, plus or minus to zoom, or choose a town from the list."></canvas>
+      <div id="mapCanvas" tabindex="0" role="group" aria-label="Hiring locations. Arrow keys pan, plus and minus zoom. Select a group to explore, or choose from the list.">
+        <div id="mapScene">
+          <canvas id="mapSurface" aria-hidden="true"></canvas>
+          <div id="mapMarkers"></div>
+        </div>
+      </div>
       <div class="map-zoom">
+        <button id="mapExpand" aria-label="Full screen" title="Full screen"><span data-icon="expand"></span></button>
         <button id="zoomIn" aria-label="Zoom in"><span data-icon="plus"></span></button>
         <button id="zoomOut" aria-label="Zoom out"><span data-icon="minus"></span></button>
         <button id="mapFit" aria-label="Fit all locations" title="Fit all locations"><span data-icon="fit"></span></button>
       </div>
-      <div id="mapScale" hidden>Low <span></span> High</div>
+      <div id="mapScale" hidden><strong id="mapMetric"></strong> Low <span></span> High</div>
+      <div id="mapKey"></div>
+      <span id="mapDistance"></span>
       <div id="mapTip" hidden></div>
     </div>
     <section class="map-places" aria-label="Map results">
-      <input id="mapSearch" type="search" placeholder="Find a town or city" aria-label="Find a town or city" autocomplete="off">
+      <label id="mapFind"><span data-icon="search"></span>
+        <input id="mapSearch" type="search" placeholder="Find a town or city" aria-label="Find a town or city" autocomplete="off">
+      </label>
       <div id="mapDetail" hidden>
         <button class="round" id="mapBack" aria-label="Back to towns"><span data-icon="back"></span></button>
         <h3 id="mapTown" tabindex="-1"></h3>
