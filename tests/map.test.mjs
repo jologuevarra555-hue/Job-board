@@ -36,7 +36,33 @@ test("multi-town jobs only count inside the chosen province, town or distance", 
 
 const lib = readFileSync(new URL("../ui/clusters.js", import.meta.url), "utf8");
 const {default: Supercluster} = await import("data:text/javascript," + encodeURIComponent(lib));
-const {groups, totals} = await import("data:text/javascript," + encodeURIComponent(code));
+const {groups, totals, project, coordinates, streetTiles, distanceStep} =
+  await import("data:text/javascript," + encodeURIComponent(code));
+
+test("street tiles cover the same town centres as the projected hiring map", () => {
+  for (const [lat,lon] of [[55,-96], [53.55,-113.47], [43.65,-79.38], [47.56,-52.71], [68.36,-133.72]]) {
+    const {x:cx,y:cy} = project(lat,lon);
+    const [a,b] = coordinates(cx,cy);
+    assert.ok(Math.abs(lat-a)<1e-7 && Math.abs(lon-b)<1e-7);
+    for (const scale of [1.5,55,160,1500]) {
+      const keys = streetTiles({cx,cy,w:1400,h:900,scale});
+      assert.ok(keys.length && keys.length<=20);
+      const z = Number(keys[0].split("/")[0]), n = 2**z;
+      assert.ok(z <= 14);
+      const col = Math.floor((lon+180)*n/360);
+      const row = Math.floor(n*(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2);
+      assert.ok(keys.includes([z,col,row].join("/")));
+    }
+  }
+});
+
+test("country overview needs no tiles and street distances stay readable down to 50 metres", () => {
+  const view = {w:1200,h:800,cx:0,cy:0};
+  assert.deepEqual(streetTiles({...view,scale:.25}),[]);
+  assert.deepEqual(streetTiles({...view,scale:50,cx:20000}),[]);
+  assert.deepEqual(distanceStep(1500),{km:.05,width:75});
+  assert.deepEqual(distanceStep(60),{km:1,width:60});
+});
 
 test("cluster counts are distinct within a group and split back into individual towns", async () => {
   const result = await group({});

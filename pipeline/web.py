@@ -64,7 +64,7 @@ def make_handler(root: Path, today=None, jobs_file=None):
             if not self.path.startswith("/api/"):
                 sys.stderr.write("  %s %s\n" % (self.command, self.path))
 
-        def _send(self, code, body: bytes, ctype: str, scripts: str = "'self'"):
+        def _send(self, code, body: bytes, ctype: str, scripts: str = "'self'", connections: str = "'self'"):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
@@ -72,7 +72,7 @@ def make_handler(root: Path, today=None, jobs_file=None):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("Content-Security-Policy", f"default-src 'self'; script-src {scripts}; style-src 'self'; "
-                             "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'")
+                             f"img-src 'self' data:; connect-src {connections}; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(body)
 
@@ -87,6 +87,10 @@ def make_handler(root: Path, today=None, jobs_file=None):
                 return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             if path.startswith("/ui/"):
                 f = ui_file(path[len("/ui/"):])
+                if f and path == "/ui/streets.js":
+                    # Only the street worker needs the tile catalogue and its versioned map files.
+                    return self._send(200, *f, connections="'self' https://tiles.openfreemap.org/planet "
+                                      "https://tiles.openfreemap.org/planet/")
                 # the translator (its own background script) runs WebAssembly; the page itself may not
                 scripts = "'self' 'wasm-unsafe-eval'" if path == "/ui/translate.js" else "'self'"
                 return self._send(200, *f, scripts) if f else self._json({"error": "Not found"}, 404)
