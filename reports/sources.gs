@@ -1,12 +1,11 @@
 // Owner project only. All calls go through review() after both owner and session checks.
 function sourceLive_() {
-  const fetchJson = url => {
-    const res = UrlFetchApp.fetch(url,{muteHttpExceptions:true});
+  const urls = ["https://raw.githubusercontent.com/"+REPO+"/main/sources.json", SITE+"board.json"];
+  const [directory,board] = UrlFetchApp.fetchAll(urls.map(url=>({url,muteHttpExceptions:true}))).map(res=>{
     if (res.getResponseCode() !== 200) throw Error("Could not load the source directory. Please refresh.");
     return JSON.parse(res.getContentText());
-  };
-  const config = fetchJson("https://raw.githubusercontent.com/"+REPO+"/main/sources.json").sources;
-  const board = fetchJson(SITE+"board.json");
+  });
+  const config = directory.sources;
   if (!Array.isArray(config) || !Array.isArray(board.sources)) throw Error("Incomplete source directory.");
   return {config:config.map(s=>({id:s.id,name:s.company,domain:s.official_domain,url:s.url,
     location:s.default_location||"",method:s.adapter,enabled:s.enabled!==false,slow:!!s.slow,

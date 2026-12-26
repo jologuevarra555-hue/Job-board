@@ -23,6 +23,7 @@ function hide() {
   const previous = token;
   token = selected = null;
   reports = [];
+  health = healthRequest = null;
   window.jobSources?.clear();
   $("desk").hidden = $("lock").hidden = true;
   $("desk").replaceChildren();
@@ -200,7 +201,10 @@ function page(which) {
   }
   if (which === "code" && !codeLoaded) loadCode();
   if (which === "sources") window.jobSources.open();
-  if ((which === "health" || which === "pc") && !healthLoaded) loadHealth();
+  if (which === "health" || which === "pc") {
+    if (!health) loadHealth();
+    else if (!healthRendered) renderHealth();
+  }
 }
 for (const name of Object.keys(PAGES)) $(PAGES[name][0]).onclick = () => page(name);
 async function loadCode(quiet) {
@@ -308,11 +312,12 @@ async function decide(i, decision, status, row) {
 }
 
 // ---- Collection health and PC tools: the checks of the PC-only Collection health page, from anywhere --------------
-let health = null, healthLoaded = false;
+let health = null, healthRequest = null, healthReadAt = 0, healthRendered = false;
 const ZONE = "America/Edmonton";
+const healthDate = new Intl.DateTimeFormat("en-CA",{timeZone:ZONE,dateStyle:"medium",timeStyle:"short"});
 const when = iso => {
   const t = iso ? new Date(iso) : null;
-  return t && !isNaN(t) ? t.toLocaleString("en-CA",{timeZone:ZONE,dateStyle:"medium",timeStyle:"short"}) : "Unknown";
+  return t && !isNaN(t) ? healthDate.format(t) : "Unknown";
 };
 const fmt = n => n == null ? "Unknown" : Number(n).toLocaleString("en-CA");
 const CALM = ["Healthy","Waiting","Paused"];
@@ -331,14 +336,29 @@ const safeLink = (url, label) => {
   if (typeof url === "string" && url.startsWith(GITHUB)) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
   return a;
 };
+// Unlock and Job sources often overlap. Share only this session's in-flight
+// request and allow the first visit to reuse a recent successful response.
+function readHealth(fresh = false) {
+  if (healthRequest) return healthRequest;
+  if (!fresh && health?.report && Date.now() - healthReadAt < 60000) return Promise.resolve(health);
+  healthRequest = api("health").then(data => {
+    if (hidden || expired()) return;
+    health = data;
+    healthReadAt = Date.now();
+    healthRendered = false;
+    const attention = data.report?.employers.filter(e => !CALM.includes(e.status)).length;
+    $("healthCount").textContent = attention ? String(attention) : "";
+    if (!$("healthPage").hidden || !$("pcPage").hidden) renderHealth();
+    return data;
+  }).finally(() => { healthRequest = null; });
+  return healthRequest;
+}
 async function loadHealth(quiet) {
   $("healthRefresh").disabled = true;
   if (!quiet) say("Loading collection health…");
   try {
-    health = await api("health");
-    healthLoaded = true;
-    renderHealth();
-    if (!quiet) say("");
+    await readHealth(true);
+    if (!quiet && !hidden) say("");
   } catch (e) { if (!quiet) say(e.message); else $("healthCount").textContent = "!"; }
   finally { if (!hidden) $("healthRefresh").disabled = false; }
 }
@@ -349,8 +369,7 @@ for (const b of $("healthViews").querySelectorAll("button")) b.onclick = () => {
     $(other.dataset.view).hidden = other !== b;
   }
 };
-$("hSearch").oninput = employerRows;
-$("hFilter").onchange = employerRows;
+$("hSearch").oninput = $("hFilter").onchange = () => employerRows();
 for (const [state,text] of Object.entries(MEANING)) $("hLegend").append(node("dt",state), node("dd",text));
 function renderHealth() {
   const r = health.report, m = r ? r.metrics : {};
@@ -382,14 +401,22 @@ function renderHealth() {
   efficiencyView();
   actionsView();
   pcView();
+  healthRendered = true;
 }
-function employerRows() {
+function employerRows(start = 0) {
   const all = health && health.report ? health.report.employers : [];
   const term = $("hSearch").value.trim().toLowerCase(), status = $("hFilter").value;
   const rows = all.filter(e => (!status || (status === "attention" ? !CALM.includes(e.status) : e.status === status)) &&
-    [e.name, ...e.feeds.map(f => f.id)].join(" ").toLowerCase().includes(term));
-  $("hCount").textContent = rows.length + " of " + all.length + " employers";
-  $("hRows").replaceChildren(...rows.flatMap(e => {
+    (!term || [e.name, ...e.feeds.map(f => f.id)].join(" ").toLowerCase().includes(term)));
+  const size = 50, end = Math.min(start + size, rows.length);
+  const range = rows.length ? (start + 1) + "–" + end + " of " : "";
+  $("hCount").textContent = range + rows.length + " employers" + (rows.length === all.length ? "" : " matching out of " + all.length);
+  $("hPrevious").disabled = start === 0;
+  $("hNext").disabled = end === rows.length;
+  $("hPrevious").onclick = () => employerRows(start - size);
+  $("hNext").onclick = () => employerRows(end);
+  $("hRows").parentElement.parentElement.scrollTop = 0;
+  $("hRows").replaceChildren(...rows.slice(start,end).flatMap(e => {
     const tr = node("tr", null, "item");
     const name = node("button", e.name);
     name.setAttribute("aria-expanded","false");

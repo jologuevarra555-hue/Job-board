@@ -293,6 +293,27 @@ test("collection health explains a missing file or GitHub trouble and stays lock
   assert.throws(()=>locked.review("health",{}),/Locked/);
 });
 
+test("source refresh batches both public files and rejects a partial response",()=>{
+  const {owner}=fixture();
+  let status=200, calls=0;
+  owner.UrlFetchApp={fetchAll:requests=>{
+    calls++;
+    assert.equal(requests.length,2);
+    assert.ok(requests[0].url.endsWith("/main/sources.json"));
+    assert.ok(requests[1].url.endsWith("/board.json"));
+    const files=[{sources:[{id:"a",company:"Example",official_domain:"example.org"}]},
+      {sources:[{id:"a",count:12}],count:12,made:"today"}];
+    return files.map((file,i)=>({getResponseCode:()=>i?status:200,getContentText:()=>JSON.stringify(file)}));
+  }};
+  const live=owner.review("sourceLive",{});
+  assert.equal(calls,1);
+  assert.equal(live.config[0].id,live.counts[0].id);
+  assert.equal(live.open,12);
+  assert.equal(live.controls,false);
+  status=503;
+  assert.throws(()=>owner.review("sourceLive",{}),/refresh/);
+});
+
 test("the source ledger needs an unlocked owner and protects revisions, text and hold changes",()=>{
   const {owner,intake,advance}=fixture();
   assert.equal(intake.sourceRecords_,undefined);

@@ -51,7 +51,10 @@
         <input id="hSearch" type="search" aria-label="Search employers" placeholder="Search employers or feeds">
         <select id="hFilter" aria-label="Filter by status"></select>
       </div>
-      <p id="hCount"></p>
+      <div class="row"><p id="hCount" aria-live="polite"></p>
+        <button id="hPrevious" disabled>Previous employers</button>
+        <button id="hNext" disabled>Next employers</button>
+      </div>
       <div class="scroll"><table><thead><tr><th>Employer</th><th>Status</th><th>Saved jobs</th><th>No description</th>
         <th>Problem</th><th>Last saved</th><th>Next check</th></tr></thead><tbody id="hRows"></tbody></table></div>
       <p>Tap an employer for details and what to do. Status comes from the files the last collection saved.</p>
