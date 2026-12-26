@@ -29583,14 +29583,14 @@
       "url": "https://xanadu.careers.hibob.com/jobs",
       "official_domain": "xanadu.ai",
       "found_on": "https://www.xanadu.ai/careers",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "xanadu.careers.hibob.com"
       ],
       "also_official_note": "xanadu.ai's careers page leads to xanadu.careers.hibob.com, its own hiring site, checked 2026-12-25.",
       "refresh_hours": 168,
-      "note": "2026-12-25: the first trial used a download that does not name the company (HTTP 401); the reader is corrected since. Off until its next trial."
+      "note": "2026-12-25: on after its trial (69 jobs listed that day)."
     },
     {
       "id": "helcim",
@@ -29599,14 +29599,14 @@
       "url": "https://helcim.careers.hibob.com/jobs",
       "official_domain": "helcim.com",
       "found_on": "https://www.helcim.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "helcim.careers.hibob.com"
       ],
       "also_official_note": "helcim.com's careers page leads to helcim.careers.hibob.com, its own hiring site, checked 2026-12-25.",
       "refresh_hours": 168,
-      "note": "2026-12-25: the first trial used a download that does not name the company (HTTP 401); the reader is corrected since. Off until its next trial."
+      "note": "2026-12-25: on after its trial (13 jobs listed that day)."
     },
     {
       "id": "communauto",
@@ -29615,14 +29615,14 @@
       "url": "https://communauto.careers.hibob.com/jobs",
       "official_domain": "communauto.com",
       "found_on": "https://communauto.com/carrieres-chez-communauto/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "communauto.careers.hibob.com"
       ],
       "also_official_note": "communauto.com's careers page leads to communauto.careers.hibob.com, its own hiring site, checked 2026-12-25.",
       "refresh_hours": 168,
-      "note": "2026-12-25: the first trial used a download that does not name the company (HTTP 401); the reader is corrected since. Off until its next trial."
+      "note": "2026-12-25: on after its trial (1 jobs listed that day)."
     },
     {
       "id": "generalfusion",
@@ -29631,14 +29631,14 @@
       "url": "https://generalfusion.careers.hibob.com/jobs",
       "official_domain": "generalfusion.com",
       "found_on": "https://generalfusion.com/careers/",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "generalfusion.careers.hibob.com"
       ],
       "also_official_note": "generalfusion.com's careers page leads to generalfusion.careers.hibob.com, its own hiring site, checked 2026-12-25.",
       "refresh_hours": 168,
-      "note": "2026-12-25: the first trial used a download that does not name the company (HTTP 401); the reader is corrected since. Off until its next trial."
+      "note": "2026-12-25: on after its trial (2 jobs listed that day)."
     },
     {
       "id": "cmic",
@@ -29647,14 +29647,14 @@
       "url": "https://cmicglobal.careers.hibob.com/jobs",
       "official_domain": "cmicglobal.com",
       "found_on": "https://cmicglobal.com/about-us/culture-careers/our-culture",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "also_official": [
         "cmicglobal.careers.hibob.com"
       ],
       "also_official_note": "cmicglobal.com's careers page leads to cmicglobal.careers.hibob.com, its own hiring site, checked 2026-12-25.",
       "refresh_hours": 168,
-      "note": "2026-12-25: the first trial used a download that does not name the company (HTTP 401); the reader is corrected since. Off until its next trial."
+      "note": "2026-12-25: on after its trial (8 jobs listed that day)."
     },
     {
       "id": "mnp",
@@ -30168,10 +30168,10 @@
         "atlas.workland.com"
       ],
       "also_official_note": "Workland, the hiring system its careers page links to for Canada (checked 2026-12-25).",
-      "enabled": false,
+      "enabled": true,
       "skip_talent_pools": true,
       "refresh_hours": 168,
-      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+      "note": "2026-12-25: on after its trial (11 jobs listed that day)."
     },
     {
       "id": "sbpartners",
@@ -30188,8 +30188,229 @@
         "collage.co"
       ],
       "also_official_note": "sbpartners.ca's careers page leads to collage.co, its own hiring site, checked 2026-12-25.",
+      "enabled": true,
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "note": "2026-12-25: on after its trial (2 jobs listed that day)."
+    },
+    {
+      "id": "dynonobel",
+      "company": "Dyno Nobel",
+      "adapter": "taleo_business",
+      "url": "https://phh.tbe.taleo.net/phh02/ats/careers/v2/searchResults?org=DYNONOBEL&cws=43",
+      "official_domain": "dynonobel.com",
+      "found_on": "https://www.dynonobel.com/careers",
       "enabled": false,
       "skip_talent_pools": true,
+      "org": "DYNONOBEL",
+      "cws": "43",
+      "lane": "taleo_business",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "burnsmcd",
+      "company": "Burns & McDonnell Canada",
+      "adapter": "dejobs",
+      "url": "https://burnsmcd.jobs/",
+      "official_domain": "burnsmcd.com",
+      "found_on": "https://www.burnsmcd.com/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "sitemap_url": "https://burnsmcd.jobs/sitemaps/index.xml",
+      "job_path": "/job/",
+      "data_folder": "burnsmcd-jobs",
+      "job_pattern": "^https://burnsmcd\\.jobs/[^/]*-(ab|bc|mb|nb|nl|ns|nt|nu|on|pe|qc|sk|yt|can)/",
+      "max_jobs": 4000,
+      "max_pages_per_run": 300,
+      "also_official": [
+        "burnsmcd.jobs"
+      ],
+      "also_official_note": "burnsmcd.com's careers page leads to burnsmcd.jobs, its own hiring site there, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "promation",
+      "company": "Promation",
+      "adapter": "one_page",
+      "url": "https://promation.com/culture-and-careers/",
+      "official_domain": "promation.com",
+      "found_on": "https://promation.com/culture-and-careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "job_selector": ".thrv_toggle_item",
+      "title_selector": "h4.tve-toggle-text",
+      "default_location": "Oakville, ON",
+      "home": "Oakville ON",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "manugypse",
+      "company": "Manugypse",
+      "adapter": "one_page",
+      "url": "https://www.manugypse.com/fr/emplois/",
+      "official_domain": "manugypse.com",
+      "found_on": "https://www.manugypse.com/fr/emplois/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "job_selector": ".cta-jobs--column-item",
+      "title_selector": "h4.title",
+      "default_location": "Québec, QC",
+      "home": "Québec QC",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "supermarchepa",
+      "company": "PA Supermarché",
+      "adapter": "one_page",
+      "url": "https://www.supermarchepa.com/pages/careers",
+      "official_domain": "supermarchepa.com",
+      "found_on": "https://www.supermarchepa.com/pages/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "job_selector": ".mix.available .career-holder",
+      "title_selector": "h2",
+      "place_pattern": "^(?:(?:Pointe-Claire|Montréal|Laval)\\n)+",
+      "place_wording": {
+        "\\s*\\n\\s*": "; "
+      },
+      "places": {
+        "Pointe-Claire": "Pointe-Claire, QC",
+        "Laval": "Laval, QC",
+        "Montréal": "Montréal, QC"
+      },
+      "default_location": "Montréal, QC",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "muccifarms",
+      "company": "Mucci Farms",
+      "adapter": "one_page",
+      "url": "https://www.muccifarms.com/careers/",
+      "official_domain": "muccifarms.com",
+      "found_on": "https://www.muccifarms.com/careers/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "job_selector": ".career-canada",
+      "title_selector": "h3",
+      "title_suffix": "\\s*(?:Full|Part)[ -].*",
+      "place_pattern": "(?:Based at|Location)\\s*:\\s*([^\\n]+)",
+      "default_location": "Kingsville, ON",
+      "home": "Kingsville ON",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "beerstore",
+      "company": "The Beer Store",
+      "adapter": "sf_rmk",
+      "url": "https://beercareers.ca/TheBeerStore",
+      "official_domain": "thebeerstore.ca",
+      "found_on": "https://www.thebeerstore.ca/about-us/careers",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "max_pages_per_run": 200,
+      "also_official": [
+        "beercareers.ca"
+      ],
+      "also_official_note": "thebeerstore.ca's careers page leads to beercareers.ca, its own hiring site there, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "endresshauser",
+      "company": "Endress+Hauser Canada",
+      "adapter": "sf_rmk",
+      "url": "https://careers.endress.com",
+      "official_domain": "endress.com",
+      "found_on": "https://www.ca.endress.com/en/endress-hauser-group/career",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "location_search": "Canada",
+      "max_pages_per_run": 200,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "nexans",
+      "company": "Nexans Canada",
+      "adapter": "sf_rmk",
+      "url": "https://career.nexans.com",
+      "official_domain": "nexans.com",
+      "found_on": "https://www.nexans.ca/en/About-Us/Join-Nexans.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "location_search": "Canada",
+      "max_pages_per_run": 200,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "directenergy",
+      "company": "Direct Energy Canada",
+      "adapter": "sf_rmk",
+      "url": "https://careers.nrgenergy.com/directenergyca",
+      "official_domain": "directenergy.ca",
+      "found_on": "https://www.directenergy.ca/en/about/working-at-direct-energy",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "max_pages_per_run": 200,
+      "also_official": [
+        "careers.nrgenergy.com"
+      ],
+      "also_official_note": "directenergy.ca's careers page leads to careers.nrgenergy.com, its own hiring site there, checked 2026-12-25.",
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "servier",
+      "company": "Servier Canada",
+      "adapter": "sf_rmk",
+      "url": "https://jobs.servier.com",
+      "official_domain": "servier.com",
+      "found_on": "https://servier.ca/en/career/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "location_search": "Canada",
+      "max_pages_per_run": 200,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "discoverymining",
+      "company": "Discovery Mining Services",
+      "adapter": "sf_rmk",
+      "url": "https://careers.dsvmining.com",
+      "official_domain": "dsvmining.com",
+      "found_on": "https://careers.dsvmining.com/",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "max_pages_per_run": 200,
+      "refresh_hours": 168,
+      "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
+    },
+    {
+      "id": "abbott",
+      "company": "Abbott Canada",
+      "adapter": "phenom",
+      "url": "https://www.jobs.abbott/us/en",
+      "official_domain": "abbott.com",
+      "found_on": "https://www.ca.abbott/en/careers.html",
+      "enabled": false,
+      "skip_talent_pools": true,
+      "sitemap_url": "https://www.jobs.abbott/us/en/sitemap.xml",
+      "countries": [
+        "Canada"
+      ],
+      "max_pages_per_run": 200,
+      "also_official": [
+        "www.jobs.abbott"
+      ],
+      "also_official_note": "abbott.com's careers page leads to www.jobs.abbott, its own hiring site there, checked 2026-12-25.",
       "refresh_hours": 168,
       "note": "Prepared 2026-12-25 from its own careers page; off until its trial."
     },

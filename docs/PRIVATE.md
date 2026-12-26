@@ -168,7 +168,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    - **Trials now read like "Collect jobs":** with the backup reader after a refusal (`scripts/find_sites.py`). Refused also then, so for the own scraper: `fluor`, `teva`, `valebasemetals` (Eightfold), `bathbodyworks`.
    - **Rippling** (14 employers, `nesto` and `boosterjuice` read fine in a trial): off. ats.rippling.com answers 403 to a plain download, and the backup reader needs over a minute a page: 12 pages used its whole 15 minutes for one run, which all employers share.
      Its public data address (`https://api.rippling.com/platform/api/ats/v1/board/<name>/jobs`) stands in `dump_private51`: if GitHub can read it, change the reader to it.
-   - **HiBob** (`xanadu`, `helcim`, `communauto`, `generalfusion`, `cmic`): the first trial still got HTTP 401, because a run handed the reader the plain download, which does not name the company. Corrected (`ads_fn` in `hibob.py`): try again.
+   - **HiBob** (`xanadu` 69 jobs, `helcim`, `communauto`, `generalfusion`, `cmic`), `forvismazars` (Workland) and `sbpartners` (Collage): passed on 2026-12-25 and on.
    - **Breezy and Recruitee** are new platforms of `job_board_api`. **On since their trial of 2026-12-25:** `iris` (142 jobs), `bgcengineering` (35), `westcanbulk` (28), `nandos` (27), `eq3` (24), `kbl` (12), `originaljoes`, `stateandmain`, `darefoods` (10 each), `zeifmans`, `fortigo` (5 each), `ropergreyell` (4),
      `shipenergy`, `tatasteel` (3 each), `framestore`, `millards`, `marant`, `delproperty`, `rcsconstruction`, `kaneff`, `amirqualitymeats`; and by their own Workday list: `jonassoftware` (about 54), `ssctech` (21), `clorox` (10), `vectorconstruction` (3), `yokogawa` (2).
      Off: `scandinavian` (only a talent pool ad), `glaciermedia`, `lush` (no jobs that day). Prepared: `forvismazars` (Workland), `sbpartners` (Collage).
@@ -188,7 +188,9 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    - Really empty in Canada that day: Atlas Copco, Lundin Mining, Holcim, ISS, Bose, Givaudan, BAE Systems, Conduent, DuPont, MSD (Merck), Northern Trust, Smucker, La-Z-Boy, Pitney Bowes, Viatris, Autodesk, CDK, Bristow, Zipcar.
    **List 27a** (`candidates_private27a.json`, 82 names: law and accounting firms, restaurants, builders, property managers, carriers) was looked up on 2026-12-25.
    **`dump_private50a` to `50e`:** the careers pages of about 1,000 names on old lists where no hiring system was found (Giant Tiger, Farm Boy, Structube, Meridian, Labatt, Honda Canada and others), read on 2026-12-25: the finds stand above.
-   **Next:** sample pages of the own job sites above stand in `dump_private51` (run it: `dump:dump_private51`); a new list would be `28a`.
+   **Prepared, to try** (`quick:`): `dynonobel` (Taleo Business), `burnsmcd` (dejobs), `beerstore`, `endresshauser`, `nexans`, `directenergy`, `servier`, `discoverymining` (SuccessFactors), `abbott` (Phenom), and four with all jobs on one page:
+   `promation`, `manugypse`, `supermarchepa` (only the blocks marked "available" are open jobs), `muccifarms`. Teine Energy adds its job text only on a click (no copy in the page): for the own scraper. Only general or evergreen ads on their page: Delnor, Vermeer, Nations Fresh Foods.
+   **Next:** sample pages of the own job sites above stand in `dump_private51` (run on 2026-12-25), those of 25 employers that list their jobs on their own pages in `dump_private52` (`dump:dump_private52`); a new list would be `28a`.
    Town wordings for about 40 employers (`place_wording`) gave 230 jobs their town on 2026-12-24, the Extendicare homes from its own list of homes. Supremex's plants in Illinois and Massachusetts go off by themselves: `own_pages.py` now keeps a place abroad that `place_pattern` finds.
 5. **Look again later** at the entries whose note says so (no jobs in Canada on the day of the trial): Autodesk, Red Hat, Spotify, Bosch, Chevron, BlackRock, La Presse and others.
 6. **On, but without jobs on the board:** `conocophillips`, `kellanova`, `softchoice`, `subway` (its one posting has no text).
@@ -207,7 +209,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 3. *Trial:* `only` = `quick:<id>,<id>` reads ten job pages each, `trial:<id>` reads everything. The `TRIAL` lines show title, place, pay, dates and warnings.
 4. *Read the result:* real jobs in Canada, right titles and towns, no other company's jobs. Good: `"enabled": true` and take the note out. Not good: leave it off with the date and the reason.
    A Workday trial that lists jobs in Canada counts as passed, also when its job pages then answer 429. One that was refused before the list says nothing: try again.
-5. *No reader fits:* put sample addresses in a new `discover/dump_private52.txt` and run `only` = `dump:dump_private52`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
+5. *No reader fits:* put sample addresses in a new `discover/dump_private53.txt` and run `only` = `dump:dump_private53`; the pages are in the log (gzip, base64, between `DUMP-BEGIN` and `DUMP-END`).
 6. *After the next collection* look at the new employers on the board: jobs abroad, missing towns, doubles, "general application" ads.
 
 **Good to know**
