@@ -33,3 +33,29 @@ test("multi-town jobs only count inside the chosen province, town or distance", 
     assert.deepEqual(result.towns.map(t => t.label), ["Sudbury, ON"]);
   }
 });
+
+const lib = readFileSync(new URL("../ui/clusters.js", import.meta.url), "utf8");
+const {default: Supercluster} = await import("data:text/javascript," + encodeURIComponent(lib));
+const {groups, totals} = await import("data:text/javascript," + encodeURIComponent(code));
+
+test("cluster counts are distinct within a group and split back into individual towns", async () => {
+  const result = await group({});
+  assert.equal(result.employerCount, 2);
+  assert.deepEqual(totals(result.towns), {jobs: 3, employers: 2});
+  const clusters = groups(result, Supercluster, 3);
+  assert.equal(clusters.length, 2);
+  const near = clusters.find(p => p.members.length === 2);
+  assert.deepEqual(totals(near.members), {jobs: 3, employers: 2});
+  assert.equal(groups(result, Supercluster, 3), clusters);
+  const split = groups(result, Supercluster, 14);
+  assert.equal(split.length, 3);
+  assert.deepEqual(new Set(split.flatMap(p => p.members)), new Set(result.towns));
+});
+
+test("two names for the same location can be explored together without double counting", async () => {
+  const job = {name: "College", _cities: ["ON|Sudbury", "ON|Greater Sudbury"]};
+  const result = await locations([job], {}, towns, j => j.name, setImmediate, () => true);
+  const [group] = groups(result, Supercluster, 11);
+  assert.equal(group.members.length, 2);
+  assert.deepEqual(totals(group.members), {jobs: 1, employers: 1});
+});

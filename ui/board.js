@@ -87,6 +87,8 @@
     minus: "M5 12h14",
     map: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16",
     fit: "M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5",
+    expand: "M9 3H3v6m12-6h6v6m0 6v6h-6M9 21H3v-6M3 3l6 6m6 6 6 6",
+    shrink: "M3 9h6V3m12 6h-6V3m0 18v-6h6M3 15h6v6M3 3l6 6m6 6 6 6",
     pencil: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4",
     lily: "M12 2q3 3.5 3 6.5 0 3-2 6h-2q-2-3-2-6Q9 5.5 12 2ZM9 14.5Q8.5 8.5 5.5 8.5A3 3 0 0 0 5 14.4M15 14.5q.5-6 3.5-6a3 3 0 0 1 .5 5.9M7 17h10m-5 0v5m-2-5q0 2.5-2 4m6-4q0 2.5 2 4",
   };
@@ -979,7 +981,15 @@
 
   // Load the geography only on demand. Use the complete search, including jobs beyond the first page.
   const mapDialog = $("jobMap");
-  let geography, mapRun = 0;
+  let geography, mapDetail, mapRun = 0;
+  // Search objects are replaced for each new query, job list or filter combination.
+  const mappedSearches = new WeakMap();
+  function loadDetail() {
+    return mapDetail ??= getJson("/ui/map-detail.json", {}, false).catch(() => {
+      mapDetail = null;  // keep the base map usable and retry on the next visit
+      return null;
+    });
+  }
   $("closeMap").onclick = () => mapDialog.close();
   window.addEventListener("hashchange", () => mapDialog.close());
   $("map").onclick = async () => {
@@ -990,22 +1000,26 @@
     mapDialog.showModal();
     const active = () => mapDialog.open && run === mapRun;
     try {
-      const [module, towns, shapes] = await Promise.all([
-        import("./map.js"), townCentres(), geography ?? getJson("/ui/canada.json", {}, false)
+      const currentSearch = search;
+      const [module, towns, shapes, {default: Supercluster}] = await Promise.all([
+        import("./map.js"), townCentres(), geography ?? getJson("/ui/canada.json", {}, false), import("./clusters.js")
       ]);
       if (!active()) return;
       geography = shapes;
-      const places = await module.locations(search.local, state.filters, towns, employerOf, soon, active);
+      const places = mappedSearches.get(currentSearch) ??
+        await module.locations(currentSearch.local, currentSearch.f, towns, employerOf, soon, active);
       if (!active()) return;
+      mappedSearches.set(currentSearch, places);
       if (!places.towns.length) {
-        $("mapStatus").textContent = listOf(search).length
+        $("mapStatus").textContent = listOf(currentSearch).length
           ? "No confirmed towns for these results. Try a wider area in Job Lens."
           : "No matching jobs. Clear your search or adjust Job Lens.";
         return;
       }
       $("mapStatus").hidden = true;
       $("mapBody").hidden = false;
-      module.showMap({$, el, plain, number, employerOf, places, shapes, total: listOf(search).length});
+      module.showMap({$, el, icon, plain, number, employerOf, places, shapes, Supercluster, loadDetail,
+        total: listOf(currentSearch).length});
     } catch {
       if (!active()) return;
       $("mapBody").hidden = true;
