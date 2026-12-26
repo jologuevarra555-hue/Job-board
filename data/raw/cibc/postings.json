@@ -2,10 +2,530 @@
   "source_id": "cibc",
   "company": "CIBC",
   "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
-  "retrieved_at": "2026-12-24T10:10:38+00:00",
-  "listing_sha256": "95b735d0f72fa00c2b0c7ca370969d2dba9ac8a7ab5ac532504edf7fbd7f984d",
+  "retrieved_at": "2026-12-26T09:52:49+00:00",
+  "listing_sha256": "ba7ca2eaf7e06e8d074f4dee1fb04a74238759448dcb63c4a9909d3387551631",
   "listing_count": 0,
   "postings": [
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Lillooet-BC/Financial-Services-Representative-II_2626937-1",
+      "source_job_id": "2626937",
+      "title": "Financial Services Representative II",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Lillooet-BC/Financial-Services-Representative-II_2626937-1",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://cibc.wd3.myworkdayjobs.com/wday/cxs/cibc/search/job/Lillooet-BC/Financial-Services-Representative-II_2626937-1: HTTP 429; Scrapling backup has used its time for this run",
+      "structured": {
+        "title": "Financial Services Representative II",
+        "location": "Lillooet, BC",
+        "source_job_id": "2626937"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Prince-George-BC/Client-Engagement-Associate_2626938-1",
+      "source_job_id": "2626938",
+      "title": "Client Engagement Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Prince-George-BC/Client-Engagement-Associate_2626938-1",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Client Engagement Associate",
+        "location": "Prince George, BC",
+        "source_job_id": "2626938"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Sidney-BC/Client-Engagement-Associate_2626971",
+      "source_job_id": "2626971",
+      "title": "Client Engagement Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Sidney-BC/Client-Engagement-Associate_2626971",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Client Engagement Associate",
+        "location": "Sidney, BC",
+        "source_job_id": "2626971"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Sidney-BC/Financial-Services-Associate_2626969",
+      "source_job_id": "2626969",
+      "title": "Financial Services Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Sidney-BC/Financial-Services-Associate_2626969",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Services Associate",
+        "location": "Sidney, BC",
+        "source_job_id": "2626969"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Sidney-BC/Financial-Services-Associate_2626965",
+      "source_job_id": "2626965",
+      "title": "Financial Services Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Sidney-BC/Financial-Services-Associate_2626965",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Services Associate",
+        "location": "Sidney, BC",
+        "source_job_id": "2626965"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Comox-BC/Associate-Financial-Advisor_2626955",
+      "source_job_id": "2626955",
+      "title": "Associate Financial Advisor",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Comox-BC/Associate-Financial-Advisor_2626955",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Associate Financial Advisor",
+        "location": "Comox, BC",
+        "source_job_id": "2626955"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Comox-BC/Financial-Advisor---CIRO-MFD-AMF_2626960",
+      "source_job_id": "2626960",
+      "title": "Financial Advisor - CIRO MFD/AMF",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Comox-BC/Financial-Advisor---CIRO-MFD-AMF_2626960",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Advisor - CIRO MFD/AMF",
+        "location": "Comox, BC",
+        "source_job_id": "2626960"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Victoria-BC/Manager--Client-Advice-I_2626973",
+      "source_job_id": "2626973",
+      "title": "Manager, Client Advice I",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Victoria-BC/Manager--Client-Advice-I_2626973",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Manager, Client Advice I",
+        "location": "Victoria, BC",
+        "source_job_id": "2626973"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Qubec-City-QC/Associate-Financial-Advisor---Qubec_2626795-1",
+      "source_job_id": "2626795",
+      "title": "Associate Financial Advisor - Québec",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Qubec-City-QC/Associate-Financial-Advisor---Qubec_2626795-1",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Associate Financial Advisor - Québec",
+        "location": "Québec City, QC",
+        "source_job_id": "2626795"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Victoria-BC/Sr-Financial-Advisor---CIRO-ID--Urban-_2626932",
+      "source_job_id": "2626932",
+      "title": "Sr. Financial Advisor - CIRO-ID (Urban)",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Victoria-BC/Sr-Financial-Advisor---CIRO-ID--Urban-_2626932",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Sr. Financial Advisor - CIRO-ID (Urban)",
+        "location": "Victoria, BC",
+        "source_job_id": "2626932"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Vancouver-BC/Financial-Services-Representative_2626554",
+      "source_job_id": "2626554",
+      "title": "Financial Services Representative",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Vancouver-BC/Financial-Services-Representative_2626554",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Services Representative",
+        "location": "Vancouver, BC",
+        "source_job_id": "2626554"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Qubec-City-QC/Associ-en-mobilisation-du-client---25h-semaine---Qubec_2626883",
+      "source_job_id": "2626883",
+      "title": "Client Engagement Associate - 25h/week - Québec",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Qubec-City-QC/Associ-en-mobilisation-du-client---25h-semaine---Qubec_2626883",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Client Engagement Associate - 25h/week - Québec",
+        "location": "Québec City, QC",
+        "source_job_id": "2626883"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Welland-ON/Client-Engagement-Associate--Hourly-_2626827",
+      "source_job_id": "2626827",
+      "title": "Client Engagement Associate [Hourly]",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Welland-ON/Client-Engagement-Associate--Hourly-_2626827",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Client Engagement Associate [Hourly]",
+        "location": "Welland, ON",
+        "source_job_id": "2626827"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Bedford-NS/Senior-Financial-Advisor---CIRO-ID---Bedford_2626957",
+      "source_job_id": "2626957",
+      "title": "Senior Financial Advisor - CIRO-ID - Bedford",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Bedford-NS/Senior-Financial-Advisor---CIRO-ID---Bedford_2626957",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Senior Financial Advisor - CIRO-ID - Bedford",
+        "location": "Bedford, NS",
+        "source_job_id": "2626957"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Winnipeg-MB/Client-Engagement-Associate_2626946",
+      "source_job_id": "2626946",
+      "title": "Client Engagement Associate",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Winnipeg-MB/Client-Engagement-Associate_2626946",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Client Engagement Associate",
+        "location": "Winnipeg, MB",
+        "source_job_id": "2626946"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Oakville-ON/Associate-Financial-Advisor_2625304",
+      "source_job_id": "2625304",
+      "title": "Associate Financial Advisor",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Oakville-ON/Associate-Financial-Advisor_2625304",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Associate Financial Advisor",
+        "location": "Oakville, ON",
+        "source_job_id": "2625304"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Beaverlodge-AB/Banking-Centre-Leader-I_2626910",
+      "source_job_id": "2626910",
+      "title": "Banking Centre Leader I",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Beaverlodge-AB/Banking-Centre-Leader-I_2626910",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Banking Centre Leader I",
+        "location": "Beaverlodge, AB",
+        "source_job_id": "2626910"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Newmarket-ON/Banking-Centre-Leader-III_2626953",
+      "source_job_id": "2626953",
+      "title": "Banking Centre Leader III",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Newmarket-ON/Banking-Centre-Leader-III_2626953",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Banking Centre Leader III",
+        "location": "Newmarket, ON",
+        "source_job_id": "2626953"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Associate--Canada---US-Client-Management-Services--9-Months-Secondment-Fixed-Term-Contract-_2626716",
+      "source_job_id": "2626716",
+      "title": "Associate, Canada & US Client Management Services (9 Months Secondment/Fixed Term Contract)",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Toronto-ON/Associate--Canada---US-Client-Management-Services--9-Months-Secondment-Fixed-Term-Contract-_2626716",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Associate, Canada & US Client Management Services (9 Months Secondment/Fixed Term Contract)",
+        "location": "Toronto, ON",
+        "source_job_id": "2626716"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Richmond-Hill-ON/Community-General-Manager-II---Intake_2626846",
+      "source_job_id": "2626846",
+      "title": "Community General Manager II - Intake",
+      "section": null,
+      "company": "CIBC",
+      "posting_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Richmond-Hill-ON/Community-General-Manager-II---Intake_2626846",
+      "listing_url": "https://cibc.wd3.myworkdayjobs.com/search",
+      "application_url": null,
+      "first_seen": "2026-12-26T09:52:49+00:00",
+      "last_seen": "2026-12-26T09:52:49+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Community General Manager II - Intake",
+        "location": "Richmond Hill, ON",
+        "source_job_id": "2626846"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
     {
       "canonical_url": "https://cibc.wd3.myworkdayjobs.com/search/job/Montral-QC/CIBC---Associate--Leveraged-Finance---Commercial-Banking---Montreal---Bilingual_2608274",
       "source_job_id": "2608274",
