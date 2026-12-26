@@ -12,7 +12,7 @@ MIN_MAJOR = {"actions/checkout": 7, "actions/setup-python": 7, "actions/upload-a
 class WorkflowActions(unittest.TestCase):
     def test_no_workflow_uses_an_action_that_needs_node_20(self):
         for wf in sorted((REPO / ".github" / "workflows").glob("*.yml")):
-            for name, major in re.findall(r"uses:\s*(actions/[\w-]+)@v(\d+)", wf.read_text()):
+            for name, major in re.findall(r"uses:\s*(actions/[\w-]+)@(?:[0-9a-f]{40} # )?v(\d+)", wf.read_text()):
                 if name in MIN_MAJOR:
                     self.assertGreaterEqual(int(major), MIN_MAJOR[name], f"{wf.name}: {name}@v{major}")
 

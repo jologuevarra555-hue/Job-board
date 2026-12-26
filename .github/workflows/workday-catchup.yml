@@ -33,13 +33,13 @@ jobs:
           fi
 
       - name: Get the code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: ${{ steps.window.outputs.trial != 'true' }}
 
       - name: Restore isolated WD3 data
         if: steps.window.outputs.trial == 'true'
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/wd3-trial
           key: wd3-dec16-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -67,7 +67,7 @@ jobs:
 
       - name: Set up Python
         if: steps.due.outputs.skip != 'true'
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
@@ -85,7 +85,7 @@ jobs:
 
       - name: Save isolated WD3 progress
         if: always() && steps.window.outputs.trial == 'true' && steps.due.outputs.skip != 'true' && !cancelled()
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/wd3-trial
           key: wd3-dec16-v1-${{ github.run_id }}-${{ github.run_attempt }}

@@ -78,6 +78,11 @@ class TheScannerCatchesAttacks(unittest.TestCase):
         (self.root / ".github" / "workflows" / "x.yml").write_text(text)
         return " ".join(scan.check_workflows(self.root))
 
+    def test_an_action_that_can_change_by_itself(self):
+        steps = "permissions: {}\njobs:\n  a:\n    steps:\n      - uses: actions/checkout@"
+        self.assertIn("exact commit", self.wf(steps + "v7\n"))
+        self.assertEqual(self.wf(steps + "a" * 40 + " # v7\n"), "")
+
     def test_script_injection_from_typed_input(self):
         found = self.wf("on:\n  workflow_dispatch:\n    inputs:\n      url:\n        type: string\npermissions:\n  contents: read\n"
                         "jobs:\n  a:\n    steps:\n      - run: |\n          echo \"${{ inputs.url }}\"\n")

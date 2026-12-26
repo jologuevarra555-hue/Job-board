@@ -7,7 +7,7 @@ plainly what it found. Nothing here uses the network or changes a file.
 What it checks (each check is one function below, and tests/test_security.py runs them all before every merge):
 
     workflows   GitHub Actions: every workflow limits its token (permissions:), none runs strangers' code with
-                write access (pull_request_target), typed-in text and other untrusted values reach scripts only as
+                write access (pull_request_target), actions are named by exact commit, typed-in text and other untrusted values reach scripts only as
                 data (env:), secrets are only handed over in env:, and nothing downloads a script straight into a shell
     secrets     no tracked file holds a password, token or key, and nothing from private/, local/ or .env is tracked
     site        the published page runs only its own script file (no inline script), with a strict CSP
@@ -92,6 +92,9 @@ def check_workflows(root: Path = ROOT) -> list:
         if re.search(r"^\s*pull_request_target\s*:", text, re.M) or re.search(r"^\s*-\s*pull_request_target\s*$", text, re.M):
             problems.append(f"{name}: uses pull_request_target (runs strangers' pull requests with write access)")
         for n, line in enumerate(text.splitlines(), 1):
+            m = re.match(r"\s*(?:-\s+)?uses:\s*([^\s#]+)", line)
+            if m and not m[1].startswith("./") and not re.search(r"@[0-9a-f]{40}$", m[1]):
+                problems.append(f"{name}:{n}: {m[1]} is not named by its exact commit (whoever takes it over could change what runs here)")
             if "${{" in line and "secrets." in line and not YAML_VALUE.match(line):
                 problems.append(f"{name}:{n}: a secret is pasted into a script line; pass it in env: instead")
         safe = _safe_inputs(text)

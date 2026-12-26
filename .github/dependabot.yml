@@ -8,11 +8,16 @@ updates:
       interval: weekly
       timezone: America/Edmonton
     open-pull-requests-limit: 5
+    # A hijacked release is usually found within days. Security fixes do not wait.
+    cooldown:
+      default-days: 7
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
       timezone: America/Edmonton
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
