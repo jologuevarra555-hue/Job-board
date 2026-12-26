@@ -43,6 +43,17 @@ class PublishedSite(unittest.TestCase):
                 self.assertIn("https://script.googleusercontent.com", html)
                 self.assertNotEqual(self.mod.REPORTS, self.mod.INBOX)
 
+    def test_google_identity_client_is_limited_to_sign_in_pages(self):
+        for source in self.mod.PAGES.values():
+            with patch.object(self.mod, "FIREBASE_API_KEY", ""):
+                self.assertNotIn("https://accounts.google.com", self.mod.page(source))
+            with patch.object(self.mod, "FIREBASE_API_KEY", "AIza" + "a" * 35):
+                page = self.mod.page(source)
+                for directive, path in (("script", "client"), ("style", "style"), ("connect", ""), ("frame", "")):
+                    allowed = page.split(directive + "-src ", 1)[1].split(";", 1)[0].split()
+                    self.assertIn("https://accounts.google.com/gsi/" + path, allowed)
+                    self.assertNotIn("https://accounts.google.com", allowed)
+
     def test_settings_contains_account_and_support(self):
         for page in self.mod.PAGES:
             html = (self.out / page).read_text(encoding="utf-8")

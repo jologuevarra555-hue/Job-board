@@ -96,10 +96,12 @@ def page(src: Path) -> str:
                 and re.fullmatch(r"AIza[\w-]{35}", FIREBASE_API_KEY)):
             raise ValueError("Invalid Firebase web configuration")
         s = s.replace('data-board="board.json"', f'data-board="board.json" data-project="{FIREBASE_PROJECT}" data-api-key="{FIREBASE_API_KEY}"')
-        policy = policy.replace("script-src 'self'", "script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com")
+        policy = policy.replace("script-src 'self'", "script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com "
+                                "https://accounts.google.com/gsi/client")
+        policy = policy.replace("style-src 'self'", "style-src 'self' https://accounts.google.com/gsi/style")
         policy = policy.replace("connect-src 'self'", "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com "
-                                "https://www.googleapis.com/drive/v3/ https://www.googleapis.com/upload/drive/v3/")
-        policy = policy.replace("object-src", f"frame-src https://{FIREBASE_PROJECT}.firebaseapp.com; object-src")
+                                "https://www.googleapis.com/drive/v3/ https://www.googleapis.com/upload/drive/v3/ https://accounts.google.com/gsi/")
+        policy = policy.replace("object-src", f"frame-src https://{FIREBASE_PROJECT}.firebaseapp.com https://accounts.google.com/gsi/; object-src")
     if REPORTS or INBOX:
         if REPORTS == INBOX or not all(re.fullmatch(r"[A-Za-z0-9_-]{20,200}", v) for v in (REPORTS, INBOX)):
             raise ValueError("Two separate Apps Script deployment IDs are required")

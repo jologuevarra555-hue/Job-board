@@ -1,6 +1,7 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {initializeAuth, browserSessionPersistence, browserPopupRedirectResolver,
-  GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, reauthenticateWithPopup, deleteUser}
+  GoogleAuthProvider, signInWithPopup, signInWithCredential, onAuthStateChanged, signOut,
+  reauthenticateWithPopup, reauthenticateWithCredential, deleteUser}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {getFirestore, doc, onSnapshot, setDoc, arrayUnion, arrayRemove, deleteField, writeBatch}
   from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
@@ -30,22 +31,63 @@ export function connect({project, apiKey}, show, track = () => {}, place = () =>
 
   const message = text => { status.textContent = text; };
 
-  // Opens Google's sign-in window. Called straight from a click, so browsers allow the pop-up.
-  async function signIn() {
+  // On iPhones and iPads, let Google return directly to this tab. The Firebase helper tab can
+  // lose its initial state in Safari. Only load Google's client on its registered web origin.
+  const direct = project === "easy-job-find-841d9" && location.origin === "https://www.easyjobfind.ca" &&
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  if (direct) {
+    const script = document.createElement("script");
+    script.src = "https://accounts.google.com/gsi/client";
+    script.async = true;
+    document.head.append(script);
+  }
+
+  // Start the popup in the tap itself. Keep Firebase's popup on other devices or if Google's script is blocked.
+  async function googleAccount(withDrive, user = null) {
+    const google = direct && window.google?.accounts?.oauth2;
+    if (!google) {
+      const provider = withDrive ? askingForDrive() : new GoogleAuthProvider();
+      if (!user) provider.setCustomParameters({prompt: "select_account"});
+      const result = await (user ? reauthenticateWithPopup(user, provider) : signInWithPopup(auth, provider));
+      if (withDrive) keepPass(result.user, GoogleAuthProvider.credentialFromResult(result)?.accessToken);
+      return;
+    }
+    const response = await new Promise((resolve, reject) => {
+      google.initTokenClient({
+        client_id: "403567439270-vodfgisqs4pl66p73k5cf7r90vj1v9a7.apps.googleusercontent.com",
+        scope: "openid email profile" + (withDrive ? " " + SCOPE : ""),
+        include_granted_scopes: false,
+        prompt: "select_account",
+        login_hint: user?.email || undefined,
+        callback: result => result.access_token && !result.error ? resolve(result) : reject(new Error("Google sign-in cancelled")),
+        error_callback: error => reject({code: error.type === "popup_failed_to_open" ? "auth/popup-blocked" : "auth/popup-closed-by-user"})
+      }).requestAccessToken();
+    });
+    const credential = GoogleAuthProvider.credential(null, response.access_token);
+    const result = await (user ? reauthenticateWithCredential(user, credential) : signInWithCredential(auth, credential));
+    if (withDrive) {
+      if (google.hasGrantedAllScopes(response, SCOPE)) keepPass(result.user, response.access_token);
+      else if (user) throw new Error("Drive permission declined");
+    }
+  }
+
+  let signingIn = false;
+  async function signIn(key = null) {
+    if (signingIn || auth.currentUser) return false;
+    signingIn = true;
+    pending = key;
     login.disabled = true;
+    const withDrive = hint();
     try {
-      const result = await signInWithPopup(auth, hint() ? askingForDrive() : new GoogleAuthProvider());
-      if (hint()) {
-        keepPass(result);
-        if (mode === "drive" && !store) openDrive();
-      }
+      await googleAccount(withDrive);
+      if (withDrive && mode === "drive" && !store) openDrive();
       return true;
     }
     catch (e) {
       pending = null;
       message(e.code === "auth/popup-blocked" ? "Allow pop-ups to sign in." : "Still signed out. Sign in to star jobs.");
       return false;
-    } finally { login.disabled = false; }
+    } finally { signingIn = false; login.disabled = false; }
   }
 
   // Google's permission to use the visitor's Drive lasts an hour. It is kept for this tab only.
@@ -58,12 +100,10 @@ export function connect({project, apiKey}, show, track = () => {}, place = () =>
     return p && p.uid === auth.currentUser?.uid && p.until > Date.now() ? p.token : null;
   }
   function dropPass() { memory = null; try { sessionStorage.removeItem(PASS); } catch { /* nothing kept */ } }
-  function keepPass(result) {
-    const token = GoogleAuthProvider.credentialFromResult(result)?.accessToken;
-    if (!token) throw new Error("no permission");
-    memory = {uid: result.user.uid, token, until: Date.now() + 55 * 60000};
+  function keepPass(user, token) {
+    if (!token || user.uid !== auth.currentUser?.uid) throw new Error("no permission");
+    memory = {uid: user.uid, token, until: Date.now() + 55 * 60000};
     try { sessionStorage.setItem(PASS, JSON.stringify(memory)); } catch { /* this page only */ }
-    return token;
   }
   function askingForDrive() {
     const provider = new GoogleAuthProvider();
@@ -71,7 +111,10 @@ export function connect({project, apiKey}, show, track = () => {}, place = () =>
     if (auth.currentUser?.email) provider.setCustomParameters({login_hint: auth.currentUser.email});
     return provider;
   }
-  const askForDrive = async () => keepPass(await reauthenticateWithPopup(auth.currentUser, askingForDrive()));
+  async function askForDrive() {
+    if (!auth.currentUser) throw new Error("Sign in first");
+    await googleAccount(true, auth.currentUser);
+  }
   const DRIVE_TROUBLE = {
     expired: "Reconnect Google Drive to see your stars and Tracker.",
     refused: "Google Drive didn’t give permission. Reconnect and tick the box that lets Job Finder use its own file.",
@@ -190,7 +233,7 @@ export function connect({project, apiKey}, show, track = () => {}, place = () =>
     mode = store = box = null;
     keysNow = [];
     stagesNow = {};
-    login.disabled = false;
+    login.disabled = signingIn;
     login.textContent = user ? "Sign out" : "Sign in with Google";
     if (!user) {
       dropPass();
@@ -355,7 +398,7 @@ export function connect({project, apiKey}, show, track = () => {}, place = () =>
       if (!user) return "Sign in first, then delete your data.";
       const inDrive = mode === "drive";
       if (!(Date.now() - Date.parse(user.metadata.lastSignInTime) < 4 * 60000) || inDrive && !pass()) {
-        try { inDrive ? await askForDrive() : await reauthenticateWithPopup(user, new GoogleAuthProvider()); }
+        try { inDrive ? await askForDrive() : await googleAccount(false, user); }
         catch { return "Nothing was deleted. Confirm with the same Google account to delete your data."; }
       }
       if (inDrive) {
@@ -375,11 +418,8 @@ export function connect({project, apiKey}, show, track = () => {}, place = () =>
       }
       return "Your data and your Job Finder account are deleted.";
     },
-    signIn,
+    signIn: () => signIn(),
     // Signed out: open the Google sign-in, then star this job.
-    signInAndStar(key) {
-      pending = key;
-      return signIn();
-    }
+    signInAndStar: key => signIn(key)
   };
 }
