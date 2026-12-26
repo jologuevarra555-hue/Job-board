@@ -30,7 +30,7 @@ function fakeDrive() {
   return g;
 }
 
-function setup() {
+function setup({userAgent = "desktop", origin = "https://www.easyjobfind.ca", blocked = false} = {}) {
   const ui = {login: {}, syncStatus: {}};
   const t = {ui, writes: [], popups: 0, popupFails: false};
   const kept = () => { const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k)}; };
@@ -39,11 +39,24 @@ function setup() {
     MARK: "storage:drive:", HINT: "jf-storage", PASS: "jf-drive", SCOPE, merge, TextEncoder,
     drive: (token, file) => drive(token, file, t.google.fetch), localStorage: kept(), sessionStorage: kept(),
     setTimeout: fn => { t.later = fn; }, clearTimeout: () => { t.later = null; },
-    document: {getElementById: id => ui[id], addEventListener: () => {}},
+    location: {origin}, navigator: {userAgent}, window: {},
+    document: {getElementById: id => ui[id], addEventListener: () => {}, createElement: () => ({}),
+      head: {append: script => { t.script = script.src; }}},
     initializeApp: () => ({}), initializeAuth: () => (t.auth = {}), getFirestore: () => ({}),
     browserSessionPersistence: {}, browserPopupRedirectResolver: {},
     GoogleAuthProvider: Object.assign(function () { this.addScope = s => { this.scope = s; }; this.setCustomParameters = () => {}; },
-      {credentialFromResult: r => r?.pass && {accessToken: r.pass}}),
+      {credentialFromResult: r => r?.pass && {accessToken: r.pass}, credential: (id, token) => ({id, token})}),
+    signInWithCredential: async (auth, credential) => {
+      t.credential = credential;
+      auth.currentUser = {uid: "mobile"};
+      t.change(auth.currentUser);
+      return {user: auth.currentUser};
+    },
+    reauthenticateWithCredential: async (user, credential) => {
+      if (t.wrongAccount) throw new Error("user-mismatch");
+      t.confirmed = {user, credential};
+      return {user};
+    },
     signInWithPopup: async () => {
       t.popups++;
       if (t.popupFails) throw Object.assign(new Error("closed"), {code: "auth/popup-closed-by-user"});
@@ -77,7 +90,13 @@ function setup() {
   };
   const src = readFileSync(new URL("../ui/account.js", import.meta.url), "utf8");
   const connect = runInNewContext("(" + src.slice(src.indexOf("function connect")) + ")", sdk);
-  t.client = connect({}, (keys, settled) => { t.visible = keys; t.settled = settled; }, (stages, status) => { t.stages = stages; t.stageStatus = status; },
+  if (!blocked) sdk.window.google = {accounts: {oauth2: {
+    initTokenClient: options => ({requestAccessToken: () => { t.request = options; }}),
+    hasGrantedAllScopes: (response, scope) => response.scope.split(" ").includes(scope)
+  }}};
+  t.session = sdk.sessionStorage;
+  t.local = sdk.localStorage;
+  t.client = connect({project: "easy-job-find-841d9"}, (keys, settled) => { t.visible = keys; t.settled = settled; }, (stages, status) => { t.stages = stages; t.stageStatus = status; },
     (where, note) => { t.place = where; t.note = note; });
   return t;
 }
@@ -123,6 +142,73 @@ test("a closed sign-in window stars nothing", async () => {
   t.change({uid: "dave"});                                           // signs in later from Settings
   t.notify({metadata: {}, data: () => undefined});
   assert.equal(t.writes.length, 0);
+});
+
+test("iPhone opens Google directly on the tap and sends the credential to Firebase once", async () => {
+  const t = setup({userAgent: "iPhone"});
+  t.change(null);
+  assert.equal(t.script, "https://accounts.google.com/gsi/client");
+  const first = t.client.signInAndStar("job/1");
+  assert.equal(t.request.scope, "openid email profile");
+  assert.equal(t.request.include_granted_scopes, false);
+  assert.equal(t.request.prompt, "select_account");
+  assert.equal(await t.client.signInAndStar("job/2"), false);
+  t.request.callback({access_token: "pass1"});
+  assert.equal(await first, true);
+  assert.equal(t.popups, 0);
+  assert.deepEqual(t.credential, {id: null, token: "pass1"});
+  assert.equal(t.session.getItem("jf-drive"), null);
+  t.notify({metadata: {}, data: () => undefined});
+  assert.deepEqual(t.writes, [["savedJobs/mobile", {add: ["job/1"]}]]);
+});
+
+test("blocked or cancelled Google sign-in permits retry and forgets the requested star", async () => {
+  const t = setup({userAgent: "iPad"});
+  t.change(null);
+  const first = t.client.signInAndStar("job/1");
+  t.request.error_callback({type: "popup_failed_to_open"});
+  assert.equal(await first, false);
+  assert.match(t.ui.syncStatus.textContent, /Allow pop-ups/);
+  assert.equal(t.ui.login.disabled, false);
+  const second = t.client.signIn();
+  t.request.callback({error: "access_denied"});
+  assert.equal(await second, false);
+  assert.equal(t.credential, undefined);
+  const third = t.ui.login.onclick();
+  t.request.callback({access_token: "pass3"});
+  assert.equal(await third, true);
+  t.notify({metadata: {}, data: () => undefined});
+  assert.deepEqual(t.writes, []);
+});
+
+test("other origins, desktops and blocked Google scripts keep the Firebase popup", async () => {
+  for (const opts of [{}, {userAgent: "iPhone", origin: "https://example.org"}, {userAgent: "iPhone", blocked: true}]) {
+    const t = setup(opts);
+    if (!opts.blocked) assert.equal(t.script, undefined);
+    assert.equal(await t.client.signIn(), true);
+    assert.equal(t.popups, 1);
+  }
+});
+
+test("mobile Drive permission is only retained for the verified Firebase account", async () => {
+  const t = setup({userAgent: "iPhone"});
+  t.local.setItem("jf-storage", "drive");
+  const login = t.client.signIn();
+  assert.ok(t.request.scope.includes(SCOPE));
+  t.request.callback({access_token: "pass1", scope: "openid email profile"});
+  assert.equal(await login, true);
+  assert.equal(t.session.getItem("jf-drive"), null);
+  t.wrongAccount = true;
+  const retry = t.client.reconnect();
+  t.request.callback({access_token: "pass2", scope: SCOPE});
+  assert.equal(await retry, false);
+  assert.equal(t.session.getItem("jf-drive"), null);
+  t.wrongAccount = false;
+  const confirm = t.client.reconnect();
+  t.request.callback({access_token: "pass3", scope: SCOPE});
+  await confirm;
+  assert.equal(t.confirmed.user, t.auth.currentUser);
+  assert.equal(JSON.parse(t.session.getItem("jf-drive")).token, "pass3");
 });
 
 test("the board keeps no stars in the browser", () => {
