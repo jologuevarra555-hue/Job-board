@@ -79,6 +79,16 @@ function review(action, data) {
   try {
     const auth = authorize_(action,data);
     if (auth) return auth;
+    if (action === "sourceSeed") return SOURCE_SEED;
+    if (action === "sourceLog") {
+      lock.releaseLock();
+      return sourceLog_(data.id);
+    }
+    if (action === "sourceList" || action === "sourceSave") return sourceRecords_(action,data);
+    if (action === "sourceLive") {
+      lock.releaseLock();
+      return sourceLive_();
+    }
     if (action === "code" || action === "decide" || action === "health") {  // these pages wait on GitHub: free the lock
       lock.releaseLock();
       return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) : health_();

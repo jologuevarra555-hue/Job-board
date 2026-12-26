@@ -1,0 +1,129 @@
+// Owner project only. All calls go through review() after both owner and session checks.
+function sourceLive_() {
+  const fetchJson = url => {
+    const res = UrlFetchApp.fetch(url,{muteHttpExceptions:true});
+    if (res.getResponseCode() !== 200) throw Error("Could not load the source directory. Please refresh.");
+    return JSON.parse(res.getContentText());
+  };
+  const config = fetchJson("https://raw.githubusercontent.com/"+REPO+"/main/sources.json").sources;
+  const board = fetchJson(SITE+"board.json");
+  if (!Array.isArray(config) || !Array.isArray(board.sources)) throw Error("Incomplete source directory.");
+  return {config:config.map(s=>({id:s.id,name:s.company,domain:s.official_domain,url:s.url,
+    location:s.default_location||"",method:s.adapter,enabled:s.enabled!==false,slow:!!s.slow,
+    note:s.off_note||s.note||"",sector:s.category||""})),counts:board.sources,open:board.count,stamp:board.made,
+    controls:!!PropertiesService.getScriptProperties().getProperty("SOURCE_VARIABLE_TOKEN")};
+}
+const SOURCE_FIELDS = ("name website url email legal partner contact terms location type sector person priority owner "+
+  "estimate difficulty target progress blockers reason stage permission first last follow response expires restrictions evidence "+
+  "notes tags mode method industry removal").split(" ");
+const STOP_SOURCE = ["Do Not Collect","Permission Denied","Permission Revoked"];
+function holdKey_(id,fields) {
+  if (!/^(lead|manual)-/.test(id)) return id;
+  const match = /^https?:\/\/(?:www\.)?([a-z0-9.-]+)(?:[/?#]|$)/i.exec(fields.website||"");
+  if (!match) throw Error("Add the official employer website before blocking a future source.");
+  return "@"+match[1].toLowerCase();
+}
+function blockedSource_(fields) {
+  return STOP_SOURCE.includes(fields.permission) || fields.removal==="Requested" ||
+    ["Paused","Discontinued","Completed"].includes(fields.mode);
+}
+// Only source IDs or domain names go to GitHub. No permission reasons, contacts or messages.
+function syncHolds_(all) {
+  const token = PropertiesService.getScriptProperties().getProperty("SOURCE_VARIABLE_TOKEN");
+  if (!token) throw Error("No changes saved. Set up source controls in Apps Script before pausing or blocking collection.");
+  const headers = {Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  const base = "https://api.github.com/repos/"+REPO;
+  const name = "JF_SOURCE_HOLDS", url = base+"/actions/variables";
+  const holds = new Set();
+  for (const [id,row] of all) if (blockedSource_(row.fields)) holds.add(holdKey_(id,row.fields));
+  const value = JSON.stringify([...holds].sort());
+  if (value.length>48000) throw Error("Hold list too long. No changes saved.");
+  for (const file of ["collect-jobs","workday-catchup","new-employers"]) {
+    const res = UrlFetchApp.fetch("https://raw.githubusercontent.com/"+REPO+"/main/.github/workflows/"+file+".yml",{muteHttpExceptions:true});
+    if(res.getResponseCode()!==200||!res.getContentText().includes("vars.JF_SOURCE_HOLDS"))
+      throw Error("Source controls are not installed in all three workflows. No changes saved.");
+  }
+  const current=UrlFetchApp.fetch(url+"/"+name,{headers,muteHttpExceptions:true});
+  const create=current.getResponseCode()===404;
+  if(!create && current.getResponseCode()!==200) throw Error("Could not read source controls. Check Variables access.");
+  const res=UrlFetchApp.fetch(create?url:url+"/"+name,{headers,method:create?"post":"patch",muteHttpExceptions:true,
+    contentType:"application/json",payload:JSON.stringify({name,value})});
+  if (![201,204].includes(res.getResponseCode())) throw Error("GitHub refused the collection change. No changes saved.");
+}
+function sourceRecords_(action,data) {
+  const book=SpreadsheetApp.openById(SHEET_ID);
+  const sheet=book.getSheetByName("Job sources")||book.insertSheet("Job sources");
+  if (!sheet.getLastRow()) {
+    sheet.appendRow(["Source ID","Revision","Changed UTC","Record JSON","Edited fields"]);
+    sheet.setFrozenRows(1);
+  }
+  const last=sheet.getLastRow(), all=new Map(),history={};
+  const saved=last<2?[]:sheet.getRange(2,1,last-1,5).getValues();
+  for(const [id,version,at,json,keys] of saved){
+    all.set(id,{id,version,at,fields:JSON.parse(json)});
+    if(!history[id]) history[id]=[];
+    history[id].push({at,keys});
+  }
+  if(action==="sourceList")return {rows:[...all.values()],history};
+  const changes=data.changes;
+  if(!Array.isArray(changes)||!changes.length||changes.length>250)throw Error("Select 1 to 250 records.");
+  const writes=[],versions=[],ids=new Set(),before=new Map(all);
+  let sync=false;
+  for(const change of changes){
+    const {id,version,fields}=change;
+    if(typeof id!=="string"||!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)||id==="constructor"||ids.has(id)||
+       !fields||typeof fields!=="object"||Array.isArray(fields))throw Error("Invalid or repeated source.");
+    ids.add(id);
+    const prev=all.get(id)||{version:0,fields:{}};
+    if(version!==prev.version)throw Error("Changed elsewhere. Refresh before saving.");
+    const next={...prev.fields};
+    const keys=[];
+    for(const [k,v] of Object.entries(fields)){
+      if(!SOURCE_FIELDS.includes(k)||typeof v!=="string"||v.length>3000)throw Error("Invalid field or text over 3,000 characters.");
+      if(v && ["website","url","contact","terms","evidence"].includes(k)&&!/^https?:\/\/[^@\s/]+(?:[/?#][^\s]*)?$/i.test(v))
+        throw Error("Use full http or https links.");
+      if(v && ["email","legal","partner"].includes(k)&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw Error("Check the email address.");
+      if(v && ["target","first","last","follow","expires"].includes(k)&&!/^\d{4}-\d{2}-\d{2}$/.test(v))throw Error("Use YYYY-MM-DD for dates.");
+      if(k==="mode"&&!["","Scheduled","Paused","Completed","Discontinued"].includes(v))throw Error("Invalid collection setting.");
+      if(k==="permission"&&!["Not Reviewed","Not Contacted","Ready to Contact","Contacted","Awaiting Response","Follow-Up Required",
+         "Permission Granted","Permission Granted with Conditions","Permission Denied","Permission Revoked","Do Not Collect","Requires Legal Review"].includes(v))
+        throw Error("Invalid permission.");
+      if(next[k]!==v){next[k]=v;keys.push(k);}
+    }
+    if(!next.name?.trim())throw Error("An employer or site name is required.");
+    if(blockedSource_(prev.fields)&&!blockedSource_(next)&&!data.release)throw Error("Confirm resuming collection in the individual profile.");
+    if(blockedSource_(prev.fields)||blockedSource_(next))sync=true;
+    const at=new Date(Date.now()).toISOString(),json=JSON.stringify(next);
+    if(json.length>42000)throw Error("Record too long. Shorten the notes.");
+    const row={id,version:version+1,at,fields:next};
+    all.set(id,row);versions.push(row);
+    writes.push(["'"+id,version+1,"'"+at,json,keys.join(", ")]);
+  }
+  const extra=last+writes.length-sheet.getMaxRows();
+  if(extra>0)sheet.insertRowsAfter(sheet.getMaxRows(),extra);
+  if(sync)syncHolds_(all);
+  try{
+    sheet.getRange(last+1,1,writes.length,5).setValues(writes);
+    SpreadsheetApp.flush();
+  }catch(error){
+    if(sync)syncHolds_(before);
+    throw error;
+  }
+  return versions;
+}
+
+function sourceLog_(id) {
+  if(typeof id!=="string"||!/^[a-z0-9-]{1,40}$/.test(id))throw Error("Invalid source ID.");
+  const path="data/raw/"+id+"/postings.json";
+  const commits=github_("/commits?sha=main&per_page=5&path="+encodeURIComponent(path),{method:"get"});
+  if(commits.getResponseCode()!==200)throw Error("Snapshot history unavailable. Try again later.");
+  return JSON.parse(commits.getContentText()).map(c=>{
+    if(!/^[a-f0-9]{40}$/.test(c.sha))throw Error("Invalid commit.");
+    const url="https://github.com/"+REPO+"/commit/"+c.sha;
+    try{
+      const res=UrlFetchApp.fetch("https://raw.githubusercontent.com/"+REPO+"/"+c.sha+"/"+path,{muteHttpExceptions:true});
+      const raw=JSON.parse(res.getContentText());
+      return {url,at:raw.retrieved_at,count:raw.postings.length};
+    }catch(_){return {url,at:c.commit.committer.date,count:null}}
+  });
+}

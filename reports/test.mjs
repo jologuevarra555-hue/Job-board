@@ -292,3 +292,47 @@ test("collection health explains a missing file or GitHub trouble and stays lock
   locked.review("lock");
   assert.throws(()=>locked.review("health",{}),/Locked/);
 });
+
+test("the source ledger needs an unlocked owner and protects revisions, text and hold changes",()=>{
+  const {owner,intake,advance}=fixture();
+  assert.equal(intake.sourceRecords_,undefined);
+  const ledger=[],published=[];
+  const sheet={
+    getLastRow:()=>ledger.length,getMaxRows:()=>1000,
+    appendRow:row=>ledger.push(row),setFrozenRows(){},
+    getRange(start,col,n){return {
+      getValues:()=>ledger.slice(start-1,start-1+n),
+      setValues:rows=>rows.forEach(row=>ledger.push(row.map(v=>typeof v==="string"?v.replace(/^'/,""):v)))
+    }}
+  };
+  owner.Date=class extends Date {static now(){return 60000}};
+  owner.SpreadsheetApp={openById:()=>({getSheetByName:name=>name==="Job sources"?sheet:null}),flush(){}};
+  const record=(version,fields={},id="edmonton")=>({id,version,fields:{name:"City of Edmonton",...fields}});
+  const save=(changes,release=false)=>owner.review("sourceSave",{changes,release});
+  const first=save([record(0,{notes:"=1+2",permission:"Contacted"})]);
+  assert.equal(first[0].version,1);
+  assert.equal(owner.review("sourceList",{}).rows[0].fields.notes,"=1+2");
+  assert.throws(()=>save([record(0)]),/Changed elsewhere/);
+  assert.throws(()=>save([record(1),record(1)]),/repeated/);
+  assert.throws(()=>save([record(1,{contact:"javascript:bad"})]),/full http/);
+  assert.throws(()=>save([record(1,{permission:"Do Not Collect"})]),/Set up/);
+  assert.equal(ledger.length,2);
+  owner.PropertiesService.getScriptProperties().setProperty("SOURCE_VARIABLE_TOKEN","test");
+  owner.UrlFetchApp={fetch:(url,opts)=>{
+    if(url.includes("/workflows/"))return {getResponseCode:()=>200,getContentText:()=>"vars.JF_SOURCE_HOLDS"};
+    if(!opts.method)return {getResponseCode:()=>200};
+    published.push(JSON.parse(opts.payload).value);
+    return {getResponseCode:()=>204};
+  }};
+  save([record(1,{permission:"Do Not Collect"})]);
+  assert.equal(published[0],'["edmonton"]');
+  assert.throws(()=>save([record(2,{permission:"Permission Granted"})]),/Confirm/);
+  save([record(2,{permission:"Permission Granted"})],true);
+  assert.equal(published[1],"[]");
+  save([record(0,{mode:"Paused",website:"https://www.example.org/"},"manual-abc")]);
+  assert.equal(published[2],'["@example.org"]');
+  assert.equal(owner.review("sourceList",{}).history.edmonton.length,3);
+  owner.review("lock",{});
+  for(const action of ["sourceLive","sourceList","sourceSeed","sourceSave","sourceLog"])
+    assert.throws(()=>owner.review(action,{}),/Locked/);
+});
