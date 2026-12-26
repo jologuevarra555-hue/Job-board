@@ -56,6 +56,9 @@ class TalentPool(unittest.TestCase):
         self.assertEqual([p["document_text"] for p in r.postings], ["Works with patients.", None])
         self.assertIn("no posting on it", r.postings[1]["retrieval_error"])
 
+    def test_one_cent_is_no_pay(self):
+        self.assertIsNone(talentpool.parse_list(answer(job(3, "Hématologue", wage="$0.01 Hourly")), BASE)[0]["salary_text"])
+
     def test_a_full_list_may_be_cut(self):
         self.assertIn("nothing was marked", self.run_site(*[job(n, f"Nurse {n}") for n in range(1, 101)]).message)
         self.assertEqual(self.run_site().status, "no_postings_found")

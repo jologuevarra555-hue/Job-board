@@ -34,6 +34,8 @@ def _pay(j):
     """'$36.93 - $50.38' says no unit; an amount under 200 can only be an hour's pay."""
     pay = " ".join((j.get("wage") or "").split())
     top = re.findall(r"\$([\d,]+(?:\.\d+)?)", pay)
+    if top and max(float(x.replace(",", "")) for x in top) < 1:         # "$0.01 Hourly": Hôpital Montfort's form needs an amount for its doctors
+        return None
     return pay + " an hour" if top and not re.search(r"[A-Za-z]", pay) and float(top[-1].replace(",", "")) < 200 else pay or None
 
 

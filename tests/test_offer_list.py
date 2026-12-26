@@ -58,6 +58,30 @@ class OfferList(unittest.TestCase):
             self.assertEqual((r.status, len(r.postings)), ("ok", 2), r.message)
             self.assertEqual(offer_list.fetch_source(SOURCE, tmp, fetch_fn=fetch, robots_fn=lambda u: False).status, "blocked_by_robots")
 
+    def test_worksafebc_names_pay_and_the_posting_period(self):
+        page = """<div id="divDrawJobPostingHeader"><ul>
+            <li id="djphREGION"><label>Job location</label><div>Richmond</div></li>
+            <li id="djphCONTRACT_TYPE"><label>Full-time / part-time</label><div>Full-time</div></li>
+            <li id="djphRJP_DIREXE"><label>Salary</label><div>$55.54 - $57.72/hourly</div></li>
+            <li id="djphAFF_EXT"><label>Posting period</label><div>From 12/04/2026 to 12/31/2026</div></li></ul></div>
+            <div id="reJobPostingDescriptionContent"><p>""" + "Helps people hurt at work. " * 10 + "</p></div>"
+        job = offer_list.parse_job(page)
+        self.assertEqual((job["location"], job["employment_status"], job["salary_text"], job["closing_date"]),
+                         ("Richmond", "Full-time", "$55.54 - $57.72/hour", "2026-12-31"))
+        job = offer_list.parse_job(page.replace("$55.54 - $57.72/hourly", "Please refer to the posting").replace("From 12/04/2026 to 12/31/2026", "Ongoing"))
+        self.assertEqual((job["salary_text"], job["closing_date"]), (None, None))
+
+    def test_revenu_quebec_links_the_number_before_the_title(self):
+        page = """<table id="joblistresult"><tr><td>2027-01-18</td><td>Offre d'emploi</td><td><a href="?_4x1F&offerid=27749">115E-26000489</a></td>
+          <td><a href="?_4x1F&offerid=27749">Juriste</a></td></tr></table>"""
+        rows, _ = offer_list.parse_list(page, "https://a.example/jobs.cfm?offerId={id}")
+        self.assertEqual([(r["title"], r["closing_date"]) for r in rows], [("Juriste", "2027-01-18")])
+
+    def test_revenu_quebec_writes_regions_without_a_space(self):
+        self.assertEqual(offer_list._place("Canada / - 03-Capitale-Nationale - 06-Montréal"), "Capitale-Nationale; Montréal")
+        self.assertEqual(offer_list._place("Canada / 06-Montréal"), "Montréal")
+        self.assertEqual(offer_list._place("Canada / - 01-Bas-Saint-Laurent - 02-Saguenay-Lac-St-Jean - 03-Capitale-Nationale - 04-Mauricie - 05-Estrie - 06-Montréal"), "QC")
+
 
 if __name__ == "__main__":
     unittest.main()

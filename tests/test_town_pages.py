@@ -293,6 +293,12 @@ class FrenchJobPages(unittest.TestCase):
         self.assertEqual(self.read(body, day_first=True)["closing_date"], "2027-01-05")
         self.assertIsNone(self.read(body)["closing_date"])                    # not said which comes first: no guess
 
+    def test_a_status_about_the_posting_is_not_the_kind_of_job(self):
+        for said, kind in (("Accepting applications", None), ("One (1) existing vacancy", None), ("Two (2) existing vacancies", None),
+                           ("Permanent full-time", "Permanent full-time"), ("Open until filled", None)):
+            with self.subTest(said):
+                self.assertEqual(self.read(f"<h1>Clerk</h1><div class='info'><p>Status: {said}</p>" + "<p>Helps visitors.</p>" * 20 + "</div>")["employment_status"], kind)
+
 
 if __name__ == "__main__":
     unittest.main()
