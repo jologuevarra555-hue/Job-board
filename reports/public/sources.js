@@ -8,8 +8,10 @@ window.jobSources=(()=>{
   const priorities=["Critical","High","Medium","Low"];
   const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const host=url=>{try{return new URL(url).hostname.replace(/^www\./,"")}catch{return ""}};
-  const date=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Edmonton",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const email=r=>r.legal||r.email||r.partner;
+  const calendar=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Edmonton",year:"numeric",month:"2-digit",day:"2-digit"});
+  const date=()=>calendar.format(new Date());
+  const collator=new Intl.Collator("en",{numeric:true});
+  const email=r=>r.email||r.partner||(!r.noticeOnly&&r.legal);
   const restricted=r=>["Do Not Collect","Permission Denied","Permission Revoked"].includes(r.permission)||r.removal==="Requested";
   const needs=r=>restricted(r)||["Needs Attention","Failed"].includes(r.status)||r.follow&&r.follow<=date()||r.expires&&r.expires<=date()||r.permission==="Follow-Up Required";
   const labels={name:"Employer or job site",status:"Collection",stage:"Development",priority:"Priority",owner:"Assigned to",open:"Open jobs",
@@ -19,7 +21,7 @@ window.jobSources=(()=>{
     saved:"Saved jobs",issue:"Health detail",added:"Date added",id:"Source ID",notes:"Notes",target:"Target date",progress:"Progress (%)",blockers:"Blockers",
     estimate:"Estimated jobs",difficulty:"Difficulty",reason:"Reason to add",person:"Contact person",first:"First contacted",last:"Last contacted",
     follow:"Next follow-up",response:"Response",expires:"Expiry",restrictions:"Restrictions",evidence:"Correspondence URL",tags:"Tags",
-    removal:"Removal request",mode:"Collection setting",origin:"Inventory record",updated:"Last edited",emailProof:"General source",legalProof:"Legal source",
+    removal:"Removal request",mode:"Collection setting",origin:"Inventory record",updated:"Last edited",emailProof:"General source",legalProof:"Legal source",legalScope:"Contact purpose",
     recruitProof:"Recruiting source",partnerProof:"Partner source",next:"Cooldown ends"};
   let seed,live,store,rows=[],view=0,query="",status="",filter="",offset=0,sort="open",direction=-1,boardMode=false,loading=false,notice="";
   const selected=new Set(),savedViews=new Map(),pageSize=50;
@@ -53,15 +55,18 @@ window.jobSources=(()=>{
     const names=new Map(),domains=new Map(),result=[],ids=new Set();
     function add(r){
       const patch=edits.get(r.id);
+      if(patch?.fields?.legal!=null&&patch.fields.legal!==r.legal){
+        delete r.legalProof;delete r.legalScope;delete r.noticeOnly;
+      }
       Object.assign(r,patch?.fields||{},{version:patch?.version||0,updated:patch?.at});
       r.permission||="Not Reviewed";
       if(r.existing)r.stage="Integrated";
       if(restricted(r)||r.mode==="Paused")r.status="Paused";
       else if(["Completed","Discontinued"].includes(r.mode))r.status=r.mode;
       r.search=normalize([r.name,r.id,r.website,r.url,r.tags,r.location,r.provider,r.owner,r.email,r.legal,r.partner,r.method,r.sector,r.industry].join(" "));
-      const same=names.get(normalize(r.name))||domains.get(r.domain);
+      const name=normalize(r.name),same=names.get(name)||domains.get(r.domain);
       if(same)same.duplicate=r.duplicate=true;
-      result.push(r);ids.add(r.id);names.set(normalize(r.name),r);if(r.domain)domains.set(r.domain,r);
+      result.push(r);ids.add(r.id);names.set(name,r);if(r.domain)domains.set(r.domain,r);
     }
     for(const s of live.config){
       const f=feeds.get(s.id),b=counts.get(s.id),old=base.get(s.id)||{},open=b?.count??(s.enabled?null:0);
@@ -76,12 +81,15 @@ window.jobSources=(()=>{
     const pending=[...(seed.leads||[]),...store.rows.filter(x=>x.id.startsWith("manual-")).map(x=>({id:x.id,...x.fields}))];
     for(const l of pending){
       const patch=edits.get(l.id)?.fields||{};
-      const domain=host(patch.website)||l.domain||host(l.website),match=names.get(normalize(patch.name||l.name))||domains.get(domain);
+      const domain=(patch.website&&host(patch.website))||l.domain||host(l.website),match=names.get(normalize(patch.name||l.name))||domains.get(domain);
       if(match){
         const p=edits.get(l.id);
         if(p){
           const configured=edits.get(match.id)?.fields||{};
-          for(const [k,v] of Object.entries(p.fields))if(!["name","stage","website","url","mode","method","type"].includes(k)&&!(k in configured))match[k]=v;
+          for(const [k,v] of Object.entries(p.fields))if(!["name","stage","website","url","mode","method","type"].includes(k)&&!(k in configured)){
+            if(k==="legal"&&v!==match.legal){delete match.legalScope;delete match.legalProof;delete match.noticeOnly}
+            match[k]=v;
+          }
           match.predecessor=l.id;
           match.search+=normalize([match.owner,match.tags,match.email,match.legal].join(" "));
           if(restricted(p.fields)||["Paused","Completed","Discontinued"].includes(p.fields.mode)){
@@ -98,14 +106,16 @@ window.jobSources=(()=>{
     if(loading)return;
     loading=true;root.replaceChildren(el("p","Loading sources and collection records…"));
     try{
-      const [encoded,directory,records,h]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),api("health")]);
+      const [encoded,directory,records,h]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live)]);
       if(encoded){
-        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
         const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-        seed=await new Response(stream).json();
+        const decoded=await new Response(stream).json();
+        if(hidden||expired())return;
+        seed=decoded;
       }
       if(hidden||expired())return clear();
-      live=directory;store=records;health=h;
+      live=directory;store=records;
       merge();selected.clear();notice=h.problem||"";render();
     }catch(e){if(!hidden)root.replaceChildren(el("p",e.message),button("Retry",refresh))}
     finally{loading=false}
@@ -114,10 +124,12 @@ window.jobSources=(()=>{
   function go(i,f="",s=""){
     view=i;query="";filter=f;status=s;offset=0;selected.clear();boardMode=false;notice="";
     sort=i===1?"open":i===3?"follow":"name";direction=i===1?-1:1;
-    columns=i===1?["status","health","open","at","legal","email"]:i===2?["stage","priority","owner","target","email","url"]:["permission","legal","email","contact","follow"];
+    columns=i===1?["status","health","open","at","legal","legalScope","email"]:i===2?["stage","priority","owner","target","email","url"]:["permission","legal","legalScope","email","contact","follow"];
     render();
   }
   const filters={"Needs attention":needs,"Missing outreach email":r=>!email(r),"With outreach email":r=>!!email(r),
+    "With legal email":r=>!!r.legal,"Missing legal email":r=>!r.legal,"Active without legal email":r=>r.existing&&r.status==="Active"&&!r.legal,
+    "Legal email for inquiries":r=>r.legal&&!r.noticeOnly,"Limited purpose only":r=>r.noticeOnly,
     "Open postings":r=>r.open>0,"In history":r=>r.total>0,"Development underway":r=>["In Progress","Testing"].includes(r.stage),
     "Configured":r=>r.enabled!==undefined,"Leads":r=>r.enabled===undefined,"Failed or stale":r=>["Failed","Stale","Rate-limited"].includes(r.health),
     "Follow-up due":r=>r.follow&&r.follow<=date(),"Restricted":restricted,"Recently added":r=>r.added||r.updated,
@@ -156,7 +168,7 @@ window.jobSources=(()=>{
       panels.append(wrap);
     }
     panel("Collection status",["Active","Needs Attention","Waiting","Paused","Failed","Completed","Discontinued"].map(s=>[s,existing.filter(r=>r.status===s).length,()=>go(1,"",s)]));
-    panel("Review queue",["Needs attention","Failed or stale","Missing outreach email","Development underway","Follow-up due","Restricted","Possible duplicates"].map(f=>[f,rows.filter(filters[f]).length,()=>go(3,f)]));
+    panel("Review queue",["Needs attention","Failed or stale","Active without legal email","With legal email","Missing outreach email","Development underway","Follow-up due","Restricted","Possible duplicates"].map(f=>[f,rows.filter(filters[f]).length,()=>go(3,f)]));
     panel("Most open jobs",existing.slice().sort((a,b)=>b.open-a.open).slice(0,7).map(r=>[r.name,r.open,()=>profile(r)]));
     panel("Permissions",["Not Reviewed","Contacted","Awaiting Response","Follow-Up Required","Permission Granted","Permission Granted with Conditions","Do Not Collect"].map(s=>[s,rows.filter(r=>r.permission===s).length,()=>go(3,"",s)]));
     const types=[...new Set(existing.map(r=>r.type))];
@@ -187,7 +199,12 @@ window.jobSources=(()=>{
     if(status&&!values.includes(status))values.push(status);
     const tools=box("js-actions"),results=box("js-results");
     function reset(){offset=0;selected.clear();draw()}
-    search.oninput=()=>{query=search.value;reset()};
+    let frame;
+    search.oninput=()=>{
+      query=search.value;selected.clear();offset=0;
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{if(results.isConnected&&!hidden&&!expired())draw()});
+    };
     const choices=el("details");choices.append(el("summary","Columns"));
     for(const [k,l] of Object.entries(labels)){
       if(k==="name")continue;
@@ -207,13 +224,23 @@ window.jobSources=(()=>{
     if(savedViews.size)tools.append(load);
     if(view===2)tools.append(button(boardMode?"Table":"Kanban",()=>{boardMode=!boardMode;offset=0;selected.clear();render()}));
     root.append(tools,choices,results);
+    // Sort once per ordering, then filter in that order. Pagination, column
+    // changes and checkbox clicks reuse the last matching list.
+    let order,ordered,criteria,matches;
     function draw(){
-      const term=normalize(query);
-      const matches=list.filter(r=>(!term||r.search.includes(term))&&(!status||r[key]===status||r.type===status)&&(!filter||filters[filter](r)));
-      matches.sort((a,b)=>{
-        const x=a[sort],y=b[sort];if(x==null||x==="")return y==null||y===""?0:1;if(y==null||y==="")return -1;
-        return direction*(typeof x==="number"?x-y:String(x).localeCompare(String(y),"en",{numeric:true}))
-      });
+      const term=normalize(query),nextOrder=sort+":"+direction;
+      if(order!==nextOrder){
+        order=nextOrder;criteria=null;
+        ordered=list.slice().sort((a,b)=>{
+          const x=a[sort],y=b[sort];if(x==null||x==="")return y==null||y===""?0:1;if(y==null||y==="")return -1;
+          return direction*(typeof x==="number"?x-y:collator.compare(x,y))
+        });
+      }
+      const nextCriteria=JSON.stringify([term,status,filter,date()]);
+      if(criteria!==nextCriteria){
+        criteria=nextCriteria;
+        matches=ordered.filter(r=>(!term||r.search.includes(term))&&(!status||r[key]===status||r.type===status)&&(!filter||filters[filter](r)));
+      }
       if(offset>=matches.length)offset=0;
       const subset=matches.slice(offset,offset+pageSize),prev=button("Previous",()=>{offset-=pageSize;draw()}),next=button("Next",()=>{offset+=pageSize;draw()});
       prev.disabled=!offset;next.disabled=offset+pageSize>=matches.length;
@@ -315,7 +342,7 @@ window.jobSources=(()=>{
       if(r.duplicate)form.append(el("p","Another source has this employer name or domain. Check both records before making changes."));
       const facts=el("dl");
       for(const k of ["id","type","sector","method","health","issue","frequency","open","total","saved","at","next","added","updated","origin","provider","providerEmail",
-        "providerContact","legal","legalProof","email","emailProof","partner","partnerProof","recruit","recruitProof"]){
+        "providerContact","legal","legalScope","legalProof","email","emailProof","partner","partnerProof","recruit","recruitProof"]){
         if(!r[k]&&r[k]!==0)continue;
         const dd=el("dd");dd.append(/^https?:\/\//.test(r[k])?link(r[k],"Open page"):String(r[k]).includes("@")?copy(r[k]):fmt(r[k]));
         facts.append(el("dt",labels[k]),dd)
@@ -413,5 +440,5 @@ window.jobSources=(()=>{
       }catch(e){notice=e.message;render()}
     };file.click()
   }
-  return {open:()=>{if(!live)refresh();else render()},clear};
+  return {open:()=>{if(!live)refresh();else if(!loading)render()},clear};
 })();
