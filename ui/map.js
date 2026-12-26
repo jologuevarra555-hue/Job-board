@@ -1,11 +1,51 @@
 // Lazy-loaded Canadian hiring map. Both layers use the same projection and the same town groups.
 // Lambert azimuthal equal-area, centred on Canada. Positions and distances here are in km.
-function project(lat, lon) {
+export function project(lat, lon) {
   const rad = Math.PI / 180, phi = lat * rad, delta = (lon + 96) * rad;
   const s = Math.sin(55 * rad), c = Math.cos(55 * rad);
   const a = Math.sin(phi), b = Math.cos(phi) * Math.cos(delta);
   const k = 6371 * Math.sqrt(2 / (1 + s * a + c * b));
   return {x: k * Math.cos(phi) * Math.sin(delta), y: k * (s * b - c * a)};
+}
+
+// Inverse of the equal-area projection above. Each vector tile is projected back into
+// the same space as the markers, so switching detail levels never moves a town.
+export function coordinates(x, y) {
+  const rad = Math.PI / 180, lat0 = 55 * rad;
+  const r = Math.hypot(x,y);
+  if (!r) return [55,-96];
+  const angle = 2 * Math.asin(r / 12742), a = Math.sin(angle), b = Math.cos(angle);
+  const lat = Math.asin(b*Math.sin(lat0) - y*a*Math.cos(lat0)/r);
+  const lon = Math.atan2(x*a,r*Math.cos(lat0)*b + y*Math.sin(lat0)*a);
+  return [lat/rad, lon/rad-96];
+}
+
+export function streetTiles({cx,cy,w,h,scale}) {
+  const rad = Math.PI / 180, [lat,lon] = coordinates(cx,cy);
+  if (!(lat > 37 && lat < 85 && lon > -155 && lon < -40 && scale >= 1.1)) return [];
+  let z = Math.min(14,Math.round(Math.log2(40030*Math.cos(lat*rad)*scale/505)));
+  for (; z >= 4; z--) {
+    const n = 2 ** z, cols = [], rows = [];
+    for (const dx of [-.5,0,.5]) for (const dy of [-.5,0,.5]) {
+      const [a,b] = coordinates(cx+dx*w/scale,cy+dy*h/scale);
+      cols.push(n*(b+180)/360);
+      rows.push(n*(1-Math.asinh(Math.tan(a*rad))/Math.PI)/2);
+    }
+    const l = Math.floor(Math.min(...cols)), r = Math.floor(Math.max(...cols));
+    const t = Math.floor(Math.min(...rows)), b = Math.floor(Math.max(...rows));
+    if (t<0 || l<0 || r>=n || b>=n) return [];
+    if ((r-l+1)*(b-t+1)>20) continue;
+    const keys = [];
+    for (let x=l; x<=r; x++) for (let y=t; y<=b; y++) keys.push([z,x,y].join('/'));
+    return keys;
+  }
+  return [];
+}
+
+const maxScale = 1500;
+export function distanceStep(scale) {
+  const km = [.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000].filter(v=>v*scale<=92).at(-1) || .05;
+  return {km, width:Math.round(km*scale)};
 }
 
 // One job can appear in many towns, but only once in each. Match Job Lens's grouping by employer name.
@@ -169,7 +209,8 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 export function showMap({$, el, icon, plain, number, employerOf, places, shapes, Supercluster, loadDetail, total}) {
   const {towns, mapped} = places, modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
-  const surface = $("mapSurface"), ctx = surface.getContext("2d", {alpha: false});
+  const surface = $("mapSurface"), ctx = surface.getContext("2d");
+  const ground = $("mapGround"), base = ground.getContext("2d",{alpha:false});
   const layer = document.createElement("canvas"), tip = $("mapTip"), heat = $("mapHeat");
   const find = $("mapSearch"), list = $("mapList"), back = $("mapBack"), markers = $("mapMarkers");
   const unit = (n, word) => number(n) + " " + word + (n === 1 ? "" : "s");
@@ -177,6 +218,73 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
   let companies = $("mapEmployers").getAttribute("aria-pressed") === "true";
   let selected, company, region, detail, width, height, scale, cx, cy, frame, timer, snapshot, disposed = false;
   let visible = [], data = [], previousView;
+  let worker, streets, streetTimer, pendingView, request = 0, drawStreetNames;
+  const local = $("mapLocal"), levelText = $("mapLevel");
+  function stopStreets() {
+    clearTimeout(streetTimer);
+    worker?.terminate();
+    worker = pendingView = null;
+    streets?.bitmap.close();
+    streets = null;
+    request++;
+  }
+  function unavailable() {
+    stopStreets();
+    levelText.textContent = "Street detail unavailable";
+    $("mapSources").hidden = true;
+    if (snapshot) basemap(base, shapes, detail, snapshot, snapshot.dark);
+  }
+  function background(view) {
+    const {cx,cy,w,h,scale,dark} = view;
+    const same = a => a && ["cx","cy","scale","w","h","dark","ratio"].every(k => a[k] === view[k]);
+    const area = scale >= 1.1 && streetTiles(view).length;
+    local.hidden = !area;
+    $("mapSources").hidden = !area;
+    if (!area) {
+      if (worker || pendingView) stopStreets();
+      basemap(base,shapes,detail,view,dark);
+      return;
+    }
+    const [lat,lon] = coordinates(cx,cy);
+    const north = project(lat+.001,lon);
+    $("mapCompass").style.transform = "rotate("+Math.atan2(north.x-cx,cy-north.y)+"rad)";
+    const exact = same(streets);
+    if (!exact) basemap(base,shapes,detail,view,dark);
+    if (streets && streets.dark === dark) {
+      // Hold the previous detail in place under the new markers until sharper tiles arrive.
+      const factor = scale/streets.scale, dx = (streets.cx-cx)*scale, dy = (streets.cy-cy)*scale;
+      if (factor > .45 && factor < 4) {
+        base.drawImage(streets.bitmap,dx+(w-streets.w*factor)/2,dy+(h-streets.h*factor)/2,
+          streets.w*factor,streets.h*factor);
+      }
+    }
+    if (same(pendingView)) return;
+    clearTimeout(streetTimer);
+    const id = ++request;
+    pendingView = null;
+    if (exact) {
+      drawStreetNames(streets.labels);
+      levelText.textContent = scale >= 160 ? "Streets" : scale >= 12 ? "Neighbourhoods" : "Region";
+      return;
+    }
+    pendingView = {...view,id};
+    levelText.textContent = "Loading detail…";
+    streetTimer = setTimeout(() => {
+      try {
+        worker ??= new Worker(new URL("./streets.js",import.meta.url),{type:"module"});
+        worker.onerror = unavailable;
+        worker.onmessage = ({data}) => {
+          if (disposed || request !== data.id) { data.bitmap?.close(); return; }
+          if (data.failed) return unavailable();
+          streets?.bitmap.close();
+          streets = {...pendingView,...data};
+          pendingView = null;
+          background(snapshot);
+        };
+        worker.postMessage(pendingView);
+      } catch { unavailable(); }
+    }, 90);
+  }
   const gap = total - mapped;
   $("mapOmitted").textContent = gap ? unit(gap, "job") + " without a confirmed town." : "";
   $("mapSummary").hidden = false;
@@ -188,7 +296,8 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     company = name;
     if (town) {
       cx = town.x; cy = town.y;
-      scale = Math.max(scale, Math.min(width, height) / 110);
+      const span = town.jobs.length < 100 ? 5 : 10;
+      scale = Math.max(scale, Math.min(150, Math.max(55, Math.min(width,height) / span)));
     } else if (previousView) {
       ({cx, cy, scale} = previousView);
     }
@@ -227,6 +336,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     } else {
       items = company ? selected.employers.get(company) : selected.jobs;
       $("mapCount").textContent = (company ? selected.label + " · " : "") + unit(items.length, "job");
+      if (!company) $("mapCount").textContent += " · " + unit(selected.employers.size,"employer");
       row = j => el("a", {href: "#/job/" + encodeURIComponent(j.key), onclick: () => modal.close()},
         j.title, el("small", null, employerOf(j)));
     }
@@ -258,7 +368,6 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     const count = companies ? places.employerCount : mapped;
     $("mapSummary").textContent = countText(count) + " in " + unit(data.length, "town");
     $("mapMetric").textContent = companies ? "Employers" : "Jobs";
-    $("mapKey").textContent = companies ? "Employers per group" : "Jobs per group";
     results();
     redraw();
   }
@@ -274,7 +383,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     cx = (left + right) / 2;
     cy = (top + bottom) / 2;
     const span = items === towns ? 125 : 6;
-    scale = Math.min(60, Math.max(100, width - 98) / Math.max(span, right - left),
+    scale = Math.min(maxScale, Math.max(100, width - 98) / Math.max(span, right - left),
       Math.max(100, height - 86) / Math.max(span, bottom - top));
   }
   function reset() {
@@ -290,7 +399,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     region = [...point.members].sort(rank);
     const before = scale;
     fit(region);
-    scale = Math.min(60, Math.max(scale, before * 1.65));
+    scale = Math.min(maxScale, Math.max(scale, before * 1.65));
     results();
     $("mapTown").focus({preventScroll: true});
     redraw();
@@ -329,20 +438,26 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     const px = Math.min(210, Math.round(width * .32)), py = Math.min(170, Math.round(height * .32));
     const w = width + 2 * px, h = height + 2 * py;
     const x = v => (v - cx) * scale + w / 2, y = v => (v - cy) * scale + h / 2;
-    snapshot = {cx, cy, scale, w, h};
+    snapshot = {cx, cy, scale, w, h, ratio, dark};
     Object.assign(scene.style, {transform: "", left: -px + "px", top: -py + "px", width: w + "px", height: h + "px"});
     if (surface.width !== Math.round(w * ratio) || surface.height !== Math.round(h * ratio)) {
       surface.width = Math.round(w * ratio);
       surface.height = Math.round(h * ratio);
+      ground.width = surface.width;
+      ground.height = surface.height;
     }
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    basemap(ctx, shapes, detail, snapshot, dark);
+    ctx.clearRect(0,0,w+1,h+1);
+    base.setTransform(ratio, 0, 0, ratio, 0, 0);
     const dense = heat.checked;
     $("mapScale").hidden = !dense;
     $("mapKey").hidden = dense;
-    const km = [1,2,5,10,20,50,100,200,500,1000,2000].filter(v => v * scale <= 88).at(-1) || 1;
-    $("mapDistance").textContent = number(km) + " km";
-    $("mapDistance").style.width = Math.round(km * scale) + "px";
+    $("mapKey").textContent = (companies ? "Employers" : "Jobs") + (scale >= 12 ? " by town" : " per group");
+    const step = distanceStep(scale);
+    $("mapDistance").textContent = step.km < 1 ? number(step.km*1000)+" m" : number(step.km)+" km";
+    $("mapDistance").style.width = step.width + "px";
+    $("zoomIn").disabled = scale >= maxScale;
+    $("zoomOut").disabled = scale <= Math.min(width / 8500, height / 6000);
     const points = [];
     for (const town of data) {
       const tx = x(town.x), ty = y(town.y);
@@ -369,6 +484,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     visible = [];
     const boxes = [[px + width - 65, py, px + width, py + 208],
       [px, py + height - 50, px + 218, py + height], [px + width - 115, py + height - 50, px + width, py + height]];
+    if (scale >= 1.1) boxes.push([px,py,px+176,py+56]);
     function reserve(tx, ty, a, b) { boxes.push([tx - a, ty - b, tx + a, ty + b]); }
     function free(tx, ty, a, b) {
       return !boxes.some(([l,t,r,d]) => tx + a > l && tx - a < r && ty + b > t && ty - b < d);
@@ -386,11 +502,18 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     for (const p of visible) {
       const group = p.members.length > 1, active = selected && p.members.includes(selected);
       if (p.joined) p.count = totals(p.members)[companies ? "employers" : "jobs"];
-      const where = group ? unit(p.members.length, "town") : p.members[0].label;
+      // A selected town can still belong to a cluster at this zoom. Show its own
+      // location and total, while keeping the group available to explore on click.
+      if (active) {
+        p.px = x(selected.x);
+        p.py = y(selected.y);
+        p.count = selected.count;
+      }
+      const where = active ? selected.label : group ? unit(p.members.length, "town") : p.members[0].label;
       const description = where + " · " + countText(p.count);
       const button = el("button", {class: "map-point" + (group ? " cluster" : "") + (active ? " picked" : ""),
-        "aria-label": (group ? "Explore " : "") + description, onclick: () => explore(p)},
-        el("span", null, p.count >= 1000 ? compact.format(p.count) : number(p.count)));
+        "aria-label": description + (group ? " · Explore " + unit(p.members.length,"town") : ""), onclick: () => explore(p)},
+        el("span", null, !active && p.count >= 1000 ? compact.format(p.count) : number(p.count)));
       button.style.left = p.px + "px";
       button.style.top = p.py + "px";
       if (p.px < px || p.px > px + width || p.py < py || p.py > py + height) button.tabIndex = -1;
@@ -398,7 +521,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
       button.onblur = button.onpointerleave = () => { tip.hidden = true; };
       p.button = button;
       markers.append(button);
-      reserve(p.px, p.py, 25, 25);
+      reserve(p.px, p.py, active ? 37 : 25, 25);
     }
 
     ctx.textAlign = "center";
@@ -418,8 +541,10 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
       return true;
     }
     const ink = dark ? "#f1faf5" : "#203f40";
-    if (selected) label(selected.label, x(selected.x), y(selected.y) - 37, ink, "bold 14px dm-sans, sans-serif");
-    for (const [name, lat, lon] of provinces) {
+    if (selected && !label(selected.label, x(selected.x), y(selected.y) - 39, ink, "bold 14px dm-sans, sans-serif")) {
+      label(selected.label, x(selected.x), y(selected.y) + 39, ink, "bold 14px dm-sans, sans-serif");
+    }
+    for (const [name, lat, lon] of scale < 2 ? provinces : []) {
       if (scale < .35 && ["NS","NB","PE"].includes(name)) continue;
       const p = project(lat, lon);
       label(name, x(p.x), y(p.y), dark ? "#b8d4ce" : "#577771", "bold 12px dm-sans, sans-serif");
@@ -440,6 +565,40 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
       }
     }
     if (dense) visible = points.map(p => ({...p, members:[p.town]}));
+    // Label the detailed layer last, so the job counts and selected town always have priority.
+    drawStreetNames = names => {
+      const used = new Set(selected ? [selected.label.slice(0,-4)] : []);
+      for (const p of labels) if (p.town) used.add(p.town.label.slice(0,-4));
+      let left = Math.max(6, Math.floor(width*height/(dense ? 21000 : 9000)));
+      for (const {x:mapX,y:mapY,type,text,angle,span} of names) {
+        if (used.has(text)) continue;
+        const tx = x(mapX), ty = y(mapY), place = type === "place", road = type === "road";
+        if (tx < px || tx > w-px || ty < py || ty > h-py) continue;
+        const name = place && scale >= 12 ? text.toUpperCase() : text;
+        base.font = (place ? "650 12px" : road ? "500 12px" : "italic 600 12px")+" dm-sans, sans-serif";
+        const half = base.measureText(name).width/2 + 5;
+        if (half*2 > span*scale) continue;
+        const a = Math.abs(Math.cos(angle))*half + 8, b = Math.abs(Math.sin(angle))*half + 11;
+        if (tx-a < px || tx+a > w-px || ty-b < py || ty+b > h-py || !free(tx,ty,a,b)) continue;
+        base.save();
+        base.translate(tx,ty);
+        base.rotate(angle);
+        base.textAlign = "center";
+        base.textBaseline = "middle";
+        base.lineWidth = 3;
+        base.lineJoin = "round";
+        base.strokeStyle = dark ? "#1c2c36dd" : "#fffffbea";
+        base.fillStyle = dark ? (type==="water" ? "#9ddae9" : "#d9e5e8") :
+          type==="water" ? "#30758e" : type==="landmark" ? "#43745a" : place ? "#485f63" : "#5e646e";
+        base.strokeText(name,0,0);
+        base.fillText(name,0,0);
+        base.restore();
+        used.add(text);
+        reserve(tx,ty,a+6,b+4);
+        if (!--left) break;
+      }
+    };
+    background(snapshot);
   }
   function showTip(description, x, y) {
     if (pointers.size || scene.style.transform) return;
@@ -449,7 +608,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     tip.style.top = (y < 75 ? y + 48 : y - 48) + "px";
   }
   function zoom(factor, x = width / 2, y = height / 2) {
-    const next = clamp(scale * factor, Math.min(width / 8500, height / 6000), 60);
+    const next = clamp(scale * factor, Math.min(width / 8500, height / 6000), maxScale);
     cx += (x - width / 2) * (1 / scale - 1 / next);
     cy += (y - height / 2) * (1 / scale - 1 / next);
     scale = next;
@@ -482,6 +641,11 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     e.preventDefault();
     const {x,y} = position(e);
     zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? .04 : .003), -.7, .7)), x, y);
+  };
+  canvas.ondblclick = e => {
+    if (e.target.closest("button")) return;
+    const {x,y} = position(e);
+    zoom(2,x,y);
   };
   canvas.onkeydown = e => {
     const steps = {ArrowLeft: [60,0], ArrowRight: [-60,0], ArrowUp: [0,60], ArrowDown: [0,-60]};
@@ -559,6 +723,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
   loadDetail().then(extra => { if (!disposed && extra) { detail = extra; redraw(); } });
   modal.addEventListener("close", () => {
     disposed = true;
+    stopStreets();
     observer.disconnect();
     clearTimeout(timer);
     cancelAnimationFrame(frame);
@@ -568,7 +733,8 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
     for (const id of ["mapJobs","mapEmployers","mapBack","mapExpand","zoomIn","zoomOut","mapFit"]) $(id).onclick = null;
     find.oninput = heat.onchange = null;
     canvas.onpointerdown = canvas.onpointermove = canvas.onpointerup = canvas.onpointercancel = canvas.onpointerleave = null;
-    canvas.onkeydown = canvas.onwheel = null;
+    canvas.onkeydown = canvas.onwheel = canvas.ondblclick = null;
+    ground.width = ground.height = 0;
     surface.width = surface.height = 0;
     markers.replaceChildren();
     list.replaceChildren();

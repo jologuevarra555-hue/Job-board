@@ -78,6 +78,17 @@ class Server(unittest.TestCase):
         self.assertEqual(self.get("/ui/board.js")[0], 200)
         self.assertEqual(self.get("/ui/board.css")[1], "text/css; charset=utf-8")
 
+    def test_only_the_street_worker_can_request_external_tiles(self):
+        for path in ("/", "/ui/map.js", "/ui/streets.js", "/ui/vector-tile.js"):
+            c = HTTPConnection("127.0.0.1", self.port, timeout=10)
+            c.request("GET", path)
+            with c.getresponse() as response:
+                self.assertEqual(response.status, 200)
+                policy = response.getheader("Content-Security-Policy")
+                self.assertEqual("https://tiles.openfreemap.org/planet" in policy, path == "/ui/streets.js")
+                self.assertIn("script-src 'self';", policy)
+            c.close()
+
     def test_the_data_has_open_listed_jobs_only(self):
         code, _, body = self.get("/api/board")
         d = json.loads(body)

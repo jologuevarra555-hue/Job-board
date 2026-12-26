@@ -73,7 +73,7 @@ class PublishedSite(unittest.TestCase):
 
     def test_pages_and_files(self):
         for name in ("index.html", "list.html", "ui/board.js", "ui/board.css", "ui/range.svg", "ui/dm-sans.woff2",
-                     "ui/fraunces.woff2", "ui/italic.woff2", "board.json"):
+                     "ui/fraunces.woff2", "ui/italic.woff2", "ui/streets.js", "ui/vector-tile.js", "board.json"):
             self.assertTrue((self.out / name).is_file(), name)
         for gone in ("classic.html", "ui/universe.js", "ui/explore.js", "ui/locked.js", "results.lock.json"):
             self.assertFalse((self.out / gone).exists(), gone)
