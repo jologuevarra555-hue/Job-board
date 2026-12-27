@@ -11,6 +11,7 @@ from unittest import mock
 from pipeline import cli, fetch, injection, normalize, storage, trust
 from pipeline.board import _entry
 from pipeline.htmltext import html_to_text
+from pipeline.sources import paradox_jobs
 from scripts import find_sites, read_sample
 
 SOURCE = {"id": "here", "company": "Here", "url": "https://jobs.here.ca/", "official_domain": "here.ca"}
@@ -214,6 +215,24 @@ class Saved(unittest.TestCase):
         self.assertEqual(p["document_text"], ATTACK)
         self.assertEqual(trust.check_job(normalize.build_job(p, SOURCE, {}), SOURCE)[0], "ok")
         self.assertIn("withheld", self.save(document_text=ATTACK + " Now."))
+
+    def test_the_smaller_files_hold_no_flagged_words_either(self):
+        good = {"url": "https://jobs.here.ca/2", "title": "Clerk", "places": [{"country": "Canada", "town": "Calgary, AB"}], "location": "Calgary, AB"}
+        for name, bad, clean in (("list.json", {"next_page": None, "rows": [{**good, "title": ATTACK}, good]},
+                                  {"next_page": None, "rows": [{**good, "title": injection.WITHHELD}, good]}),
+                                 ("elsewhere.json", {"https://jobs.here.ca/3": {"countries": [ATTACK, "France"]}},
+                                  {"https://jobs.here.ca/3": {"countries": [injection.WITHHELD, "France"]}})):
+            with self.subTest(name):
+                storage.write_json_atomic(self.file.with_name(name), bad)
+                self.assertEqual(storage.read_json(self.file.with_name(name)), clean)
+                storage.write_json_atomic(self.file.with_name(name), clean)                               # used again by the next run
+                self.assertEqual(storage.read_json(self.file.with_name(name)), clean)
+
+    def test_two_withheld_titles_in_one_town_stay_two_jobs(self):
+        rows = [{"url": f"https://jobs.here.ca/{n}", "job_id": str(n), "title": injection.WITHHELD, "location": "Calgary, AB",
+                 "places": [{"street": None}]} for n in (1, 2)]
+        self.assertEqual(len(paradox_jobs.join_towns(rows)), 2)
+        self.assertEqual(len(paradox_jobs.join_towns([dict(r, title="Cook") for r in rows])), 1)
 
     def test_the_list_in_the_project_can_be_read(self):
         for p in json.loads(injection.APPROVED.read_text(encoding="utf-8"))["pages"]:

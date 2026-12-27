@@ -43,6 +43,8 @@ def write_json_atomic(path, obj) -> None:
     # Every reader saves an employer's jobs here: the text of a page written to steer an AI never gets into the file.
     if Path(path).name == "postings.json" and isinstance(obj, dict):
         obj = injection.clean(obj, lambda: _readable(path))
+    elif Path(path).name in ("list.json", "elsewhere.json"):
+        obj = injection.clean_words(obj)
     # Serialise first: if obj cannot be encoded, the existing file is never touched.
     text = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
     write_bytes_atomic(path, text.encode("utf-8"))

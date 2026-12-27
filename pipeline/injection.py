@@ -236,6 +236,15 @@ def clean(doc: dict, saved) -> dict:
     return {**doc, "postings": [_clean(p, before) if isinstance(p, dict) else p for p in doc.get("postings", [])]}
 
 
+def clean_words(value):
+    """The smaller files kept next to postings.json (list.json, elsewhere.json): only the words that are flagged are replaced. Addresses stay."""
+    if isinstance(value, dict):
+        return {k: v if k == "url" else clean_words(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [clean_words(v) for v in value]
+    return WITHHELD if isinstance(value, str) and signs(value) else value
+
+
 def to_review(hidden: list) -> list:
     """The note for the owner about the pages left out for this, in the form of site_data.advice. hidden: from board.build_board.
     It gives the employer and the address, never the page's own words."""

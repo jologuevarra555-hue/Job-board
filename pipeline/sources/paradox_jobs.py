@@ -21,6 +21,7 @@ from urllib.parse import urljoin
 
 from ..budget import exhausted
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from ..injection import WITHHELD
 from ..storage import read_json, write_json_atomic
 from ..urls import canonical
 from . import listed_jobs, schema_jobs
@@ -92,7 +93,8 @@ def join_towns(rows, saved=()) -> list:
     groups = {}
     for r in rows:
         name = re.sub(r"[^\w]+", " ", r["title"].casefold()).strip()
-        groups.setdefault((name, (r["location"] or r["url"]).casefold()), []).append(r)
+        where = r["url"] if r["title"] == WITHHELD else r["location"] or r["url"]       # two withheld titles are not the same post
+        groups.setdefault((name, where.casefold()), []).append(r)
     out = []
     for same in groups.values():
         one = min(same, key=lambda r: (r["url"] not in saved, r["job_id"], r["url"]))
