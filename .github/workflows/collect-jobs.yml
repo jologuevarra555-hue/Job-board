@@ -31,12 +31,15 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-24.04
+    environment: robot      # its secrets are for main only (SECURITY.md, "The merge robot's keys")
     env:
       JF_SOURCE_HOLDS: ${{ vars.JF_SOURCE_HOLDS }}
     timeout-minutes: 120
     steps:
       - name: Get the code
         uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.ROBOT_KEY }}      # may save to main; empty until the owner adds it: then GitHub's own token is used
 
       - name: Set up Python
         uses: actions/setup-python@v7

@@ -22,6 +22,7 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-24.04
+    environment: robot      # its secrets are for main only (SECURITY.md, "The merge robot's keys")
     env:
       JF_SOURCE_HOLDS: ${{ vars.JF_SOURCE_HOLDS }}
     timeout-minutes: 60
@@ -31,6 +32,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+          ssh-key: ${{ secrets.ROBOT_KEY }}      # may save to main; empty until the owner adds it: then GitHub's own token is used
 
       - name: Look for employers without saved jobs
         id: look
