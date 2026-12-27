@@ -1,5 +1,5 @@
 """Employers whose job site is the "offerlist" system (jobs.cfm?offerlist, job pages with ?offerId=<number>): Surrey Police Service and the
-Société québécoise des infrastructures (SQI), checked against their real pages on 2026-12-25. Both sites refuse automatic readers, so they
+Société québécoise des infrastructures (SQI) and WorkSafeBC, checked against their real pages on 2026-12-25. The sites refuse automatic readers, so they
 are read only with "read_anyway" (the owner's yes, pipeline/anyway.py).
 
  * the list ("url" in sources.json) links every job; the links hold a long code that changes at every visit, so only the job's number
@@ -36,8 +36,10 @@ def parse_list(html: str, job_url: str) -> tuple:
     rows = {}
     for a in box.find_all("a", href=NUMBER):
         number, title = NUMBER.search(a["href"])[1], _words(a)
-        if title:
-            rows.setdefault(number, {"url": job_url.format(id=number), "job_id": number, "title": title})
+        if title and (number not in rows or re.fullmatch(r"[A-Z\d]+-\d+", rows[number]["title"])):      # Revenu Québec links "115E-26000489" before the title
+            first = _words(a.find_parent("tr").find("td")) if a.find_parent("tr") else ""
+            last = {"closing_date": first, "closing_text": first} if re.fullmatch(r"\d{4}-\d\d-\d\d", first) else {}      # its first column
+            rows[number] = {"url": job_url.format(id=number), "job_id": number, "title": title, **last}
     said = re.match(r"(\d+)\b", _words(box.select_one(".listheader")))
     return list(rows.values()), not said or int(said[1]) <= len(rows)
 
@@ -53,8 +55,9 @@ def _day(text, day_first):
 def _place(text):
     """"Canada / - 03 - Capitale-Nationale - 06 - Montréal" names regions with their numbers: "Capitale-Nationale; Montréal"."""
     rest = re.sub(r"^Canada\s*/?\s*", "", text or "")
-    parts = re.split(r"(?:^|\s)-?\s*\d\d - ", rest) if re.search(r"\b\d\d - ", rest) else rest.split(" / ")
-    return "; ".join(p.strip(" -/") for p in parts if p.strip(" -/")) or None
+    parts = re.split(r"(?:^|\s)-?\s*\d\d ?- ?", rest) if re.search(r"\b\d\d ?- ?", rest) else rest.split(" / ")
+    names = [p.strip(" -/") for p in parts if p.strip(" -/")]
+    return "QC" if len(names) > 5 else "; ".join(names) or None          # Revenu Québec names all 17 regions for a job anywhere in Quebec
 
 
 def parse_job(html: str, day_first=False) -> dict:
@@ -71,9 +74,11 @@ def parse_job(html: str, day_first=False) -> dict:
             if li.get("id") not in ("djphJOB_TITLE", "djphEXT_END_DATE"):
                 lines.append(f"{label}: {value}")
     found, _ = extract_fields(text)
-    closes = facts.get("EXT_END_DATE")
+    closes = facts.get("EXT_END_DATE") or (re.search(r"\bto (\S+)$", facts.get("AFF_EXT", "")) or ["", None])[1]     # "From 12/04/2026 to 12/31/2026"
+    pay = facts.get("RJP_DIREXE", "")
     job = {"text": ("\n".join(lines) + "\n\n" + text).strip()[:listed_jobs.MAX_CHARS], "location": _place(facts.get("REGION")),
-           "department": facts.get("ENTREPRISE_NAME"), "salary_text": found.get("salary_text"),
+           "department": facts.get("ENTREPRISE_NAME"), "salary_text": re.sub(r"/hourly$", "/hour", pay) if "$" in pay else found.get("salary_text"),
+           "employment_status": facts.get("CONTRACT_TYPE"),
            "closing_date": _day(closes, day_first) or found.get("closing_date"), "closing_date_text": closes or found.get("closing_date_text")}
     return job
 

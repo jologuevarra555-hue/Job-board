@@ -15,7 +15,9 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from . import site_check
 from .fetch import FetchError, Fetched, utcnow
+from .public_web import web_address
 
 API = "https://api.firecrawl.dev/v2/scrape"
 WAIT_MS = 4000          # the portal shows "Loading..." first; give it time to fill in the posting
@@ -52,6 +54,7 @@ def api_key() -> str:
 def scrape(url: str, *, timeout=90, wait_ms=WAIT_MS, opener=urlopen, raw=False, usage=None) -> Fetched:
     """The page at url as Markdown (body, UTF-8), or with raw=True exactly as the site sent it (for data addresses).
     FetchError when Firecrawl or the page fails, or the monthly ceiling is reached."""
+    web_address(url)
     key = api_key()
     if not key:
         raise FetchError("FIRECRAWL_API_KEY is not set")
@@ -73,7 +76,10 @@ def scrape(url: str, *, timeout=90, wait_ms=WAIT_MS, opener=urlopen, raw=False, 
         raise FetchError(f"{url}: Firecrawl returned no page ({doc.get('error') or 'empty result'})")
     if status and status >= 400:
         raise FetchError(f"{url}: HTTP {status}", status=status)
+    final = (data.get("metadata") or {}).get("url") or url
+    web_address(final)
+    site_check.arrived(url, final)
     body = data[fmt].encode("utf-8")
-    return Fetched(url, (data.get("metadata") or {}).get("url") or url, status or 200,
+    return Fetched(url, final, status or 200,
                    "text/html" if raw else "text/markdown", body,
                    hashlib.sha256(body).hexdigest(), utcnow())

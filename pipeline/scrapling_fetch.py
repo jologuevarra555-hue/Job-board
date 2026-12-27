@@ -33,8 +33,9 @@ import time
 from collections import Counter
 from urllib.parse import urlsplit
 
-from . import own_scraper
-from .fetch import FetchError, Fetched, utcnow
+from . import own_scraper, site_check
+from .fetch import FetchError, Fetched, refuse_hidden_orders, utcnow
+from .public_web import NOT_PUBLIC, web_address
 
 TIMEOUT_MS = 60_000
 WAIT_MS = 3_000          # after the page's network goes quiet, give the application a moment to fill in the posting
@@ -85,7 +86,8 @@ def reset_backup(on=False) -> None:
 def worth_backing_up(e: FetchError) -> bool:
     """Refused, rate-limited, a server error or no connection. Not "page gone" (404/410): that is a real answer."""
     msg = str(e)
-    if "larger than" in msg or "expected " in msg or "CERTIFICATE_VERIFY_FAILED" in msg:      # a broken certificate: not safe
+    # a broken certificate, a private or dangerous address, or hidden orders for an AI: not safe
+    if any(s in msg for s in (NOT_PUBLIC, site_check.UNSAFE, "larger than", "expected ", "CERTIFICATE_VERIFY_FAILED", "[page withheld")):
         return False
     return e.status is None or e.status in BACKUP_STATUS or e.status >= 500
 
@@ -134,10 +136,10 @@ def _install(run) -> bool:
 
 def _download(url, fetcher, payload=None):
     if payload is None:
-        page = fetcher.get(url, impersonate="chrome", timeout=DOWNLOAD_TIMEOUT, retries=1, follow_redirects=True)
+        page = fetcher.get(url, impersonate="chrome", timeout=DOWNLOAD_TIMEOUT, retries=1, follow_redirects="safe")
     else:                                   # a data request that sends a question (Workday's job search)
         page = fetcher.post(url, json=payload, impersonate="chrome", timeout=DOWNLOAD_TIMEOUT, retries=1,
-                            follow_redirects=True, headers={"Accept": "application/json"})
+                            follow_redirects="safe", headers={"Accept": "application/json"})
     body = page.body if isinstance(page.body, bytes) else str(page.body).encode("utf-8")
     ctype = ""
     headers = getattr(page, "headers", None) or {}
@@ -175,6 +177,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
     payload: JSON to send (a POST data request); those are only downloaded, never opened in the browser.
     anyway: for an employer with "read_anyway" (anyway.py): a robot check is waited out in the browser, and a page that still shows
     one counts as refused."""
+    web_address(url)
     if own_scraper.on():
         return own_scraper.fetch(url, expect=expect, max_bytes=max_bytes, payload=payload)
     host = urlsplit(url).netloc.lower()
@@ -210,6 +213,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
                     _state["browser_broken"] = str(e)[:200]      # no browser on this machine: stop trying it this run
                 problems.append(f"{name}: {type(e).__name__}: {str(e)[:200]}")
                 continue
+            web_address(final)                       # where a redirect ended
             if status >= 400:
                 problems.append(f"{name}: HTTP {status}")
                 if status in (404, 410):
@@ -250,6 +254,7 @@ def scrape(url: str, *, fetcher=None, wait_selector="h2", raw=False) -> Fetched:
     """The page at url, rendered in a browser, as Markdown (body, UTF-8). FetchError when the browser or the page fails.
     wait_selector: an element the finished page has (the portal's job title is an h2); None waits for the network only.
     raw=True: the finished page's HTML instead of Markdown (for readers that parse the page themselves)."""
+    web_address(url)
     try:
         if fetcher is None and own_scraper.on():
             got = own_scraper.render(url, selector=wait_selector)
@@ -261,17 +266,22 @@ def scrape(url: str, *, fetcher=None, wait_selector="h2", raw=False) -> Fetched:
             from scrapling.fetchers import StealthyFetcher as fetcher
         wait = {"wait_selector": wait_selector, "wait_selector_state": "attached"} if wait_selector else {}
         with _browser_lock:
-            page = fetcher.fetch(url, headless=True, network_idle=True, wait=WAIT_MS, timeout=TIMEOUT_MS, **wait)
+            page = fetcher.fetch(url, headless=True, network_idle=True, wait=WAIT_MS, timeout=TIMEOUT_MS,
+                                 additional_args={"ignore_https_errors": False}, **wait)       # a broken certificate: not safe
     except ImportError:
         raise FetchError("Scrapling is not installed")
     except Exception as e:                       # the browser failed to start, timed out, or the page did not load
         raise FetchError(f"{url}: Scrapling could not load the page ({type(e).__name__}: {e})")
+    final = getattr(page, "url", url) or url                   # where a redirect ended
+    web_address(final)
+    site_check.arrived(url, final)
     status = int(getattr(page, "status", 0) or 0)
     if status >= 400:
         raise FetchError(f"{url}: HTTP {status}", status=status)
     html = page.html_content if hasattr(page, "html_content") else page.body
     if isinstance(html, bytes):
         html = html.decode("utf-8", errors="replace")
+    refuse_hidden_orders(url, str(html))         # Markdown would no longer show what was hidden
     body = (str(html) if raw else to_markdown(str(html))).encode("utf-8")
     if not body.strip():
         raise FetchError(f"{url}: Scrapling returned an empty page")

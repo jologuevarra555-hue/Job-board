@@ -1,7 +1,8 @@
 # Plan: our own scraper, built on Scrapling (2026-12-24)
 
-Status (2026-12-24): **steps 1 and 2 are done** (on the owner's Windows computer 5 of 5 job sites were read and 5 of 5 protections work). **Step 3 is built** and
-waits for its test there: `scraper compare` reads 50 employers and holds the result against today's jobs.
+Status (2026-12-27): **steps 1 to 3 are done**, all tested on the owner's Windows computer: 5 of 5 job sites, 5 of 5 protections, and `scraper compare` read 50
+employers of 47 kinds of site from the beginning in 21 minutes (801 pages by download, 10 in the browser, none stopped for safety). 49 gave at least as many jobs
+as Job Finder had; the last (University of Victoria) had them all too, but 4 texts waited for the next run because of its `max_pages_per_run`.
 The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. Job Finder's side is
 `pipeline/own_scraper.py`: a switch that is on only inside the scraper's Docker box, so collection on GitHub is unchanged. Steps 4 to 7 are not built.
 
@@ -81,6 +82,7 @@ Found by reading Scrapling 0.5.4 and Playwright. These defaults matter much more
 | Pages may lead the reader to addresses inside the home network (`SCRAPLING_INTERNAL_REQUESTS` is "1") | a bad page could reach the router or other devices | set to "0", plus the stricter checks of `pipeline/safefetch.py` |
 | Chrome's sandbox is off (Playwright's default) | a page that attacks the browser gets further into the computer | sandbox on, inside Docker |
 | Scrapling's hidden browser accepts broken security certificates | a fake or tampered site looks fine | refused |
+| A page may hide text written to steer an AI that reads it ("ignore your instructions", "run this command") | a chat or other AI could be tricked into running something or sending data away | page text is data, never instructions; `pipeline/injection.py` flags such a page, and it is left out until the owner has looked at it |
 | Chrome's phishing check and Safe Browsing updates are turned off, to be faster and less noticeable | no warning about known bad sites | every name is looked up with Cloudflare's malware-blocking service (1.1.1.2); a known bad site is refused |
 
 Also:

@@ -2,6 +2,8 @@
 import re
 from html.parser import HTMLParser
 
+from . import injection
+
 # EGADZ: "F\u200dull Time Receptionist" cannot be found by "full time"
 INVISIBLE = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")
 
@@ -36,4 +38,5 @@ def html_to_text(html: str) -> str:
     p.feed(html or "")
     text = "".join(p.parts).replace("\xa0", " ").replace("​", "")
     lines = [" ".join(l.split()) for l in text.splitlines()]
-    return "\n".join(l for l in lines if l)
+    mark = injection.hidden_orders(html)         # such a job is withheld when it is saved (injection.clean)
+    return "\n".join([*(l for l in lines if l), *([mark] if mark else [])])

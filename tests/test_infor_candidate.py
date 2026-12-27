@@ -108,6 +108,7 @@ class Answers(unittest.TestCase):
                 self.hear = hear
 
             def goto(self, url, **kw):
+                self.url = url
                 if url == "about:blank":
                     return None
                 if "gone" in url:

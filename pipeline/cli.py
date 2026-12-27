@@ -7,6 +7,7 @@
   python -m pipeline.cli report
   python -m pipeline.cli show vpd-civilian "forensic"
   python -m pipeline.cli labels vpd-civilian [part of a title]
+  python -m pipeline.cli approve vpd-civilian https://...   (a page withheld by mistake, after the owner looked at it)
 """
 import argparse
 import json
@@ -17,14 +18,16 @@ import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+from datetime import date
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from . import injection, site_check
 from .budget import deadline
 from .run import run_source
 from .sources import ADAPTERS
-from .storage import read_jobs, read_json, write_bytes_atomic
+from .storage import read_jobs, read_json, write_bytes_atomic, write_json_atomic
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -229,6 +232,8 @@ def cmd_fetch_enabled(args):
     with saving as on_read:
         rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow, only_new=args.only_new,
                                                  on_read=on_read)
+        if not args.only_new:                     # that run can overlap a collection, which writes the same file
+            site_check.note(ROOT, [(sid, outcome in ("success", "empty"), msg) for sid, _, outcome, msg in rows])
     # Statistics Canada's figures ride along with a real run (not a test's copy of the project); never fails the run
     if not (args.only_slow or args.only_new) and ROOT.resolve() == labour.ROOT:
         rows.append(("labour", "Statistics Canada labour market figures",
@@ -257,7 +262,8 @@ def cmd_fetch(args):
     for p in result.postings:
         flag = "" if p["listed_now"] else "  (no longer listed)"
         text = p["document_text"]
-        print(f"- {p['title']}\n    section: {p['section']}\n    url:     {p['posting_url']}\n"
+        title = injection.WITHHELD if injection.signs(p["title"]) else p["title"]
+        print(f"- {title}\n    section: {p['section']}\n    url:     {p['posting_url']}\n"
               f"    text:    {str(p['document_pages']) + ' page(s), ' if p['document_pages'] else ''}{len(text) if text else 0} characters"
               f"{'  PROBLEM: ' + p['retrieval_error'] if p['retrieval_error'] else ''}{flag}")
     print(f"\nSaved: data/raw/{args.source}/postings.json")
@@ -331,9 +337,13 @@ def cmd_show(args):
         print("No posting title contains that text.")
         return 1
     p = hits[0]
-    print(f"{p['title']}\n{p['posting_url']}\n")
-    if p["document_text"]:
-        print(p["document_text"][: args.chars])
+    if not injection.signs(p["title"]):
+        print(p["title"])
+    print(f"{p['posting_url']}\n")
+    if found := injection.signs(p["title"], p["document_text"]):
+        print(f"(posting text not shown: it {'; '.join(found)}. Tell the owner.)")
+    elif p["document_text"]:
+        print(f"--- {injection.UNTRUSTED}\n{p['document_text'][: args.chars]}\n--- End of the text from the job page.")
     else:
         why = p.get("retrieval_error") or "the source gave no text for it"
         if p.get("removed_by_site"):
@@ -353,6 +363,9 @@ def cmd_labels(args):
     for p in raw["postings"]:
         if args.match and args.match.lower() not in p["title"].lower():
             continue
+        if found := injection.signs(p["title"], p["document_text"]):
+            print(f"{p['posting_url']}\n   (not shown: it {'; '.join(found)}. Tell the owner.)")
+            continue
         print(p["title"])
         items = scan_labels(p["document_text"] or "")
         if not items:
@@ -360,6 +373,23 @@ def cmd_labels(args):
         for it in items:
             note = "" if it["known"] else "   <- other label, used only as a boundary"
             print(f"   {it['key']}: {it['value'][:60]}{note}")
+    return 0
+
+
+def cmd_approve(args):
+    """Adds the fingerprint of a withheld page to approved_pages.json. The change counts only once the owner accepts it in Code review."""
+    raw = read_json(ROOT / "data" / "raw" / args.source / "postings.json", default=None) or {}
+    page = next((p for p in raw.get("postings", []) if args.address in (p.get("canonical_url"), p.get("posting_url"))), None)
+    if not (page and page.get("withheld")):
+        print("No withheld page with that address.")
+        return 1
+    file = ROOT / "pipeline" / injection.APPROVED.name
+    pages = (read_json(file, default=None) or {"pages": []})["pages"]
+    known = {p["fingerprint"] for p in pages}
+    pages += [{"fingerprint": f, "source": args.source, "address": args.address, "added": date.today().isoformat()}
+              for f in page["withheld"]["fingerprints"] if f not in known]
+    write_json_atomic(file, {"pages": pages})
+    print("Added. Save it with scripts/safe-push.sh; it counts once the owner accepts it in Code review. The page is then read again.")
     return 0
 
 
@@ -384,6 +414,9 @@ def main(argv=None):
     lb = sub.add_parser("labels")
     lb.add_argument("source")
     lb.add_argument("match", nargs="?", default="")
+    ok = sub.add_parser("approve")
+    ok.add_argument("source")
+    ok.add_argument("address", help="the withheld page's address, as the dashboard shows it")
     w = sub.add_parser("show")
     w.add_argument("source")
     w.add_argument("match", help="part of a posting title")
@@ -394,10 +427,11 @@ def main(argv=None):
             print(f"{s['id']:16} {'on ' if s.get('enabled', True) else 'off'} {s['url']}")
         return 0
     return {"fetch": cmd_fetch, "fetch-enabled": cmd_fetch_enabled, "fixture": cmd_fixture, "normalize": cmd_normalize,
-            "report": cmd_report, "show": cmd_show, "labels": cmd_labels}[args.cmd](args)
+            "report": cmd_report, "show": cmd_show, "labels": cmd_labels, "approve": cmd_approve}[args.cmd](args)
 
 
 if __name__ == "__main__":
     from . import scrapling_fetch
+    site_check.turn_on()
     scrapling_fetch.turn_on_backup()       # every site gets the free Scrapling backup (never in tests)
     sys.exit(main())

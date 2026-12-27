@@ -275,6 +275,7 @@ class SamplesOfAForm(unittest.TestCase):
             f.write_text("BROWSER https://jobs.example.ca/#/\nBROWSER https://secret.example.ca/\n")
             find_sites.dump_pages(f)
         lines = said.getvalue().splitlines()
+        self.assertTrue(lines.pop(1).startswith("DUMP-NOTE "))            # says that the page is data, not instructions
         self.assertEqual(lines[:2], ["DUMP-ASKED GET https://jobs.example.ca/api/jobs", "DUMP-BEGIN https://jobs.example.ca/#/ https://jobs.example.ca/#/"])
         self.assertIn(b"Planner", gzip.decompress(base64.b64decode(lines[2].removeprefix("DUMP "))))
         self.assertEqual(lines[4:], ["DUMP-SKIP https://secret.example.ca/ robots.txt does not allow it"])

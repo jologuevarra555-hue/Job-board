@@ -22,6 +22,9 @@
 #     and every held branch is listed for the owner on the private dashboard (Code review) through a signed
 #     queue.json on the review-queue branch. The owner's Accept starts this script again with APPROVED set to that
 #     branch and exact commit (review-decision.yml checks the dashboard's signature first); tests still run.
+#   - an Accept is also kept as refs/approvals/<commit>/<dashboard's signature>, so it still counts when this run is
+#     out of time or was cancelled (2026-12-26: an accepted change was never published). The signature is checked again
+#     here, so nobody else can make one. Accepted branches go first.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 if [ -z "${AUTO_MERGE_COPY:-}" ]; then
@@ -29,6 +32,7 @@ if [ -z "${AUTO_MERGE_COPY:-}" ]; then
   cp scripts/auto-merge.sh scripts/check_overlap.py scripts/review_check.py scripts/run_tests.py "$AUTO_MERGE_COPY/" || exit 1
   AUTO_MERGE_COPY="$AUTO_MERGE_COPY" exec bash "$AUTO_MERGE_COPY/auto-merge.sh" "$@"
 fi
+git config core.quotePath false        # names with accents as they are, so the checks on names below see them
 git config user.name  "jologuevarra555-hue"
 git config user.email "316733398+jologuevarra555-hue@users.noreply.github.com"
 
@@ -48,7 +52,32 @@ hold() {
     || echo "Could not describe $1 for the dashboard."
 }
 # True when the owner accepted exactly this branch at exactly this commit.
-approved() { [ -n "${APPROVED:-}" ] && [ "$APPROVED" = "$1 $(git rev-parse "refs/remotes/origin/$1")" ]; }
+approved() {
+  local sha ref; sha=$(git rev-parse "refs/remotes/origin/$1") || return 1
+  case " $SPENT " in *" $sha "*) return 1 ;; esac
+  [ "${APPROVED:-}" = "$1 $sha" ] && return 0
+  for ref in $(git for-each-ref --format='%(refname)' "refs/approvals/$sha/"); do
+    python3 "$REVIEW" verify accept "$1" "$sha" "${ref##*/}" >/dev/null 2>&1 && return 0
+  done
+  return 1
+}
+# An approval counts for one test of that commit. After it is published, fails a test or is thrown away, it is removed.
+SPENT=""
+spend() {
+  SPENT="$SPENT $1"
+  local ref
+  for ref in $(git for-each-ref --format='%(refname)' "refs/approvals/$1/"); do
+    git push -q origin ":$ref" 2>/dev/null || echo "Could not remove the used approval of $1."
+    git update-ref -d "$ref"
+  done
+}
+# Approvals whose branch is gone (published, rejected, or saved again as something else).
+old_approvals() {
+  local sha
+  for sha in $(git for-each-ref --format='%(refname)' refs/approvals/ | cut -d/ -f3 | sort -u); do
+    git for-each-ref --format='%(objectname)' refs/remotes/origin/chat/ | grep -qxF "$sha" || spend "$sha"
+  done
+}
 
 # Publish the list of held branches (signed with REVIEW_KEY) to the review-queue branch, if it changed.
 publish_queue() {
@@ -190,11 +219,15 @@ NEED_SITE=""
 MAIN_RED=""; MERGED=""; KEPT=""; FIRST=""; GAVE_UP=""; tries=0
 TIME_LIMIT=${TIME_LIMIT:-720}      # seconds; GitHub stops this job after 20 minutes, so no new test run starts after 12
 while :; do
-  git fetch -q --prune origin || exit 1
+  git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*' '+refs/approvals/*:refs/approvals/*' || exit 1
   git checkout -q -B main origin/main || exit 1
+  old_approvals
   START=$(git rev-parse HEAD); FIRST=${FIRST:-$START}
   BRANCHES=$(git for-each-ref --format='%(refname:short)' refs/remotes/origin/chat/ | sed 's#^origin/##' | sort)
   [ -z "$BRANCHES" ] && echo "Nothing waiting."
+  FIRST_UP=""; REST=""                       # what the owner accepted goes first, while there is time to test it
+  for b in $BRANCHES; do if approved "$b"; then FIRST_UP="$FIRST_UP $b"; else REST="$REST $b"; fi; done
+  BRANCHES="$FIRST_UP $REST"
   FAILED=""; LATER=""; MOVED=""; : >"$QLINES"
   for b in $BRANCHES; do
     git rev-parse -q --verify "refs/remotes/origin/$b" >/dev/null || continue        # went in with a newer copy just now
@@ -250,13 +283,15 @@ while :; do
     # safe-push.sh looks for its "From" line to know its work is in main
     git commit -q -m "Build $N: $SUBJ" -m "$(printf 'From %s\n' $b $OLDER)" || exit 1
     if ! checks; then
-      echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details; continue
+      echo "TESTS FAILED for $b - not merged, branch kept"; git reset -q --hard "$PREV"; hold "$b" tests /tmp/hold.details
+      spend "$(git rev-parse "refs/remotes/origin/$b")"; continue
     fi
     publish_merge || { MOVED=1; break; }
     MERGED="$MERGED $b=$N"; tries=0; echo "Merged $b as Build $N"
     if command -v gh >/dev/null && ! git diff --quiet "$PREV" HEAD -- pipeline/ ui/ scripts/build_site.py scripts/site_cache.py scripts/site_changed.py filters.toml; then
       request_site
     fi
+    spend "$(git rev-parse "refs/remotes/origin/$b")"
     for o in $b $OLDER; do remove_branch "$o"; done
   done
   [ -n "$MOVED" ] || break

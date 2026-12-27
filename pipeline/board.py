@@ -14,7 +14,7 @@ from .description import posting_text
 from .filtering import DEFAULTS, load_filters, today_in
 from .french import language, pay as french_pay
 from .pay import pay, shown as pay_shown
-from .locations import PROVINCES as PROVINCE_NAMES, resolve
+from .locations import LOCAL, PROVINCES as PROVINCE_NAMES, resolve, work_fields
 from .storage import read_jobs, read_json
 from .urls import canonical
 from .workers import spread
@@ -162,13 +162,14 @@ def _salary(saved: str, text: str, lang: str) -> str:
 
 
 def _job(j: dict) -> dict:
+    fields = work_fields(_text(j.get("description")))
     regions, unresolved = resolve(*(_text(j.get(field)) for field in
-                                  ("source_id", "location", "description", "posting_url", "title")))
+                                  ("source_id", "location", "description", "posting_url", "title")), fields=fields)
     text = posting_text(_text(j.get("description")))
     lang = language(_text(j.get("title")), text)
     job = {
         "key": j["job_key"], "title": _text(j.get("title")) or "(no title)", "company": _text(j.get("company")),
-        "source": j.get("source_id") or "", "location": _text(j.get("location")),
+        "source": j.get("source_id") or "", "location": "; ".join(fields) or _text(j.get("location")),
         "regions": regions, "unresolved": unresolved,
         "places": list(dict.fromkeys(city for towns in regions.values() for city in towns)),
         "employment": _text(j.get("employment_status")), "salary": _salary(_text(j.get("salary_text")), text, lang),
@@ -191,7 +192,7 @@ def _entry(j: dict, known: tuple) -> tuple:
     if sid in bad_sources:
         verdict, reasons = "hide", [f"the site failed the check: {'; '.join(bad_sources[sid])}"]
     if verdict == "hide":
-        return None, {"title": _text(j.get("title")), "source": sid, "reasons": reasons}
+        return None, {"title": _text(j.get("title")), "source": sid, "url": safe_url(j.get("posting_url")), "reasons": reasons}
     x = _job(j)
     if "browser_observation" in j.get("warnings", []):
         x["browser_checked"] = j["retrieved_at"]
@@ -224,7 +225,7 @@ def build_board(root: Path = ROOT, today=None, jobs_file=None, workers=1) -> dic
         "kind": "board", "made": datetime.now(ZoneInfo(DISPLAY_ZONE)).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
         "count": len(out), "with_text": sum(1 for x in out if x["description"]),
         "sources": [{"id": s, "name": NAMES.get(s) or srcs.get(s, {}).get("company") or s, "count": counts.get(s, 0),
-                     "category": kinds[s] or "private"}
+                     "category": kinds[s] or "private", **({"homeTown": LOCAL[s][-2:] + "|" + LOCAL[s][:-3]} if s in LOCAL else {})}
                     for s in ids],
         "unsorted": [s for s in ids if not kinds[s]],          # employers whose category nobody has said yet
         "provinces": PROVINCE_NAMES,

@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .fetch import DEFAULT_REFRESH_HOURS, FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
+from . import site_check
 from .sources import ADAPTERS
 from .storage import read_json, write_bytes_atomic, write_json_atomic
 
@@ -35,8 +36,13 @@ def _age_hours(iso, now_iso):
         return None
 
 
-def run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
-               sleep=time.sleep, limit=None, delay=1.0) -> RunResult:
+def run_source(source, out_root, **kw) -> RunResult:
+    with site_check.reading(source):          # so that a page is only taken from this employer's own addresses
+        return _run_source(source, out_root, **kw)
+
+
+def _run_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots,
+                sleep=time.sleep, limit=None, delay=1.0) -> RunResult:
     adapter = ADAPTERS[source["adapter"]]
     if source.get("browser_identity") and fetch_fn is default_fetch:
         from .fetch import browser_fetch, browser_robots_allows

@@ -2,10 +2,1054 @@
   "source_id": "bmo",
   "company": "BMO",
   "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-  "retrieved_at": "2026-12-24T10:04:21+00:00",
-  "listing_sha256": "c4b7a9b379b4ffba6edfccb8d52b37c3c6ee082d02adf6a6386ed92901c10789",
+  "retrieved_at": "2026-12-26T22:02:58+00:00",
+  "listing_sha256": "c36f3d36ee64e7f396f802427b4c1882c6319753b124f2b1ebd4f8d0eefac64d",
   "listing_count": 0,
   "postings": [
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Project-Manager_R260033687-1",
+      "source_job_id": "R260033687",
+      "title": "Project Manager",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Project-Manager_R260033687-1",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://bmo.wd3.myworkdayjobs.com/wday/cxs/bmo/External/job/Toronto-ON-CAN/Project-Manager_R260033687-1: HTTP 429; Scrapling backup has used its time for this run",
+      "structured": {
+        "title": "Project Manager",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260033687"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Associate_R260030431",
+      "source_job_id": "R260030431",
+      "title": "Investment Associate, Private Wealth",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Associate_R260030431",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Investment Associate, Private Wealth",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260030431"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Waterloo-ON-CAN/Senior-Relationship-Manager_R260035084",
+      "source_job_id": "R260035084",
+      "title": "Senior Relationship Manager",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Waterloo-ON-CAN/Senior-Relationship-Manager_R260035084",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Senior Relationship Manager",
+        "location": "Waterloo, ON, CAN",
+        "source_job_id": "R260035084"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Regina-SK-CAN/Senior-Relationship-Manager_R260034628",
+      "source_job_id": "R260034628",
+      "title": "Senior Relationship Manager",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Regina-SK-CAN/Senior-Relationship-Manager_R260034628",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Senior Relationship Manager",
+        "location": "2 Locations",
+        "source_job_id": "R260034628"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Customer-Service-Representative_R260034431",
+      "source_job_id": "R260034431",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Customer-Service-Representative_R260034431",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260034431"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Wealth---Tax-Planning-Consultant--Private-Wealth--Mandarin-Cantonese-_R260021560",
+      "source_job_id": "R260021560",
+      "title": "Wealth & Tax Planning Consultant, Private Wealth (Mandarin)",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Wealth---Tax-Planning-Consultant--Private-Wealth--Mandarin-Cantonese-_R260021560",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Wealth & Tax Planning Consultant, Private Wealth (Mandarin)",
+        "location": "Markham, ON, CAN",
+        "source_job_id": "R260021560"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Financial-Planner_R260033931",
+      "source_job_id": "R260033931",
+      "title": "Financial Planner",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Financial-Planner_R260033931",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T13:56:44+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Financial Planner",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260033931"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Oakville-ON-CAN/Vice-President---Market-Leader--GTA-West---Private-Wealth_R260032172",
+      "source_job_id": "R260032172",
+      "title": "Vice President & Market Leader (GTA West), Private Wealth",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Oakville-ON-CAN/Vice-President---Market-Leader--GTA-West---Private-Wealth_R260032172",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Vice President & Market Leader (GTA West), Private Wealth",
+        "location": "Oakville, ON, CAN",
+        "source_job_id": "R260032172"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Wemindji-QC-CAN/Customer-Service-Representative_R260028964",
+      "source_job_id": "R260028964",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Wemindji-QC-CAN/Customer-Service-Representative_R260028964",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Wemindji, QC, CAN",
+        "source_job_id": "R260028964"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Abbotsford-BC-CAN/Financial-Planner_R260031927",
+      "source_job_id": "R260031927",
+      "title": "Financial Planner",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Abbotsford-BC-CAN/Financial-Planner_R260031927",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Financial Planner",
+        "location": "Abbotsford, BC, CAN",
+        "source_job_id": "R260031927"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brandon-MB-CAN/Financial-Planner_R260029938",
+      "source_job_id": "R260029938",
+      "title": "Financial Planner",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brandon-MB-CAN/Financial-Planner_R260029938",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Financial Planner",
+        "location": "Brandon, MB, CAN",
+        "source_job_id": "R260029938"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Kamloops-BC-CAN/Financial-Planner_R260031420",
+      "source_job_id": "R260031420",
+      "title": "Financial Planner",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Kamloops-BC-CAN/Financial-Planner_R260031420",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Financial Planner",
+        "location": "Kamloops, BC, CAN",
+        "source_job_id": "R260031420"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Windsor-ON-CAN/VP-Sales-Lead_R260035062",
+      "source_job_id": "R260035062",
+      "title": "VP Sales Lead",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Windsor-ON-CAN/VP-Sales-Lead_R260035062",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "VP Sales Lead",
+        "location": "Windsor, ON, CAN",
+        "source_job_id": "R260035062"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Yellowknife-NT-CAN/Customer-Service-Representative_R260034952",
+      "source_job_id": "R260034952",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Yellowknife-NT-CAN/Customer-Service-Representative_R260034952",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Yellowknife, NT, CAN",
+        "source_job_id": "R260034952"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brantford-ON-CAN/Customer-Service-Representative_R260035012",
+      "source_job_id": "R260035012",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brantford-ON-CAN/Customer-Service-Representative_R260035012",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Brantford, ON, CAN",
+        "source_job_id": "R260035012"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Personal-banker_R260035027",
+      "source_job_id": "R260035027",
+      "title": "Personal banker",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Personal-banker_R260035027",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Personal banker",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260035027"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/London-ON-CAN/Personal-Banker_R260034936",
+      "source_job_id": "R260034936",
+      "title": "Personal Banker",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/London-ON-CAN/Personal-Banker_R260034936",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Personal Banker",
+        "location": "London, ON, CAN",
+        "source_job_id": "R260034936"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/REMOTETELETRAVAIL-ON-CAN/Senior-MPS-Service-Rep_R260034395",
+      "source_job_id": "R260034395",
+      "title": "Senior MPS Service Rep",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/REMOTETELETRAVAIL-ON-CAN/Senior-MPS-Service-Rep_R260034395",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Senior MPS Service Rep",
+        "location": "REMOTE/TELETRAVAIL, ON, CAN",
+        "source_job_id": "R260034395"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/VILLE-DE-QUEBEC-QC-CAN/Associ-e--administratif-ive---gestion-de-patrimoine--Nesbitt-Burns_R260027354",
+      "source_job_id": "R260027354",
+      "title": "Administration Associate, Wealth Management, Nesbitt Burns",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/VILLE-DE-QUEBEC-QC-CAN/Associ-e--administratif-ive---gestion-de-patrimoine--Nesbitt-Burns_R260027354",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Administration Associate, Wealth Management, Nesbitt Burns",
+        "location": "VILLE DE QUEBEC, QC, CAN",
+        "source_job_id": "R260027354"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Business-Development-Specialist--Inside-Sales---BMO-Insurance_R260026169",
+      "source_job_id": "R260026169",
+      "title": "Business Development Specialist (Inside Sales), BMO Insurance",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Business-Development-Specialist--Inside-Sales---BMO-Insurance_R260026169",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-22T12:48:05+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": "Job type: Full time\nRequisition: R260026169\nApplication Deadline:\n01/08/2027\nAddress:\n630 boul Rene Levesque Ouest\nJob Family Group:\nWealth Sales & Service\nDrives sales results to enhance the promotion of BMO Life Assurance product and services to managing general agencies (MGAs) and brokers. Shares feedback on the product, processes, etc. to internal stakeholders to ensure continual enhancement of the insurance offer.\nConsults with MGAs to promote BMO Life Assurance product and services to their brokers, including determining the application of the sales strategy for sales calls to prospect MGAs and brokers, supporting existing relationships with current MGAs and brokers, meeting with MGAs and brokers to promote products and attain sales objectives, conducting seminars and workshops, providing case support to obtain business, requesting special quotes and identifying potential new MGAs and brokers.\nAttends and participates in regional industry events to promote BMO Life Assurance products and services, and enhances the overall reputation of the company.\nContacts MGAs and brokers within assigned region to promote product and services, and increase overall business results.\nDiscusses sophisticated insurance concepts based on customer scenarios with MGAs and brokers to demonstrate the benefit of BMO Life Assurance products.\nShares sophisticated insurance concept solutions to leverage success across the regional team.\nDevelops solutions and makes recommendations based on an understanding of the business strategy and stakeholder needs.\nProvides advice and guidance to assigned business/group on implementation of solutions.\nSupports the execution of strategic initiatives in collaboration with internal and external stakeholders.\nBuilds effective relationships with internal/external stakeholders.\nEnsures alignment between stakeholders.\nProvides monthly reporting of sales results for MGAs and brokers, and generates discussions on more productive business development opportunities.\nBreaks down strategic problems, and analyses data and information to provide insights and recommendations.\nProvides insurance quotations.\nProvides technical support on products, illustration software and other tools.\nManages the special quote process ensuring that the response is received according to the desired timeline.\nManages large case process to build the overall regional business. Expedites application as much as possible.\nAnswers questions about insurance concepts.\nCreates marketing tools and presentations for use in the region.\nMaintains regional statistics.\nSupports the achievement of the business plan within the designated region.\nSupports the delivery of the desired client experience to MGAs and brokers to enhance business opportunities.\nCollaborates effectively with internal stakeholders to build capability and drive business growth.\nFocus may be on a business/group.\nThinks creatively and proposes new solutions.\nExercises judgment to identify, diagnose, and solve problems within given rules.\nWorks mostly independently.\nBroader work or accountabilities may be assigned as needed.\nTake measured risks while protecting the bank by applying our Risk Management Framework in the execution of your role, in line with our Risk Culture and within our approved Risk Appetite, making sound and risk informed decisions that align to business strategy, protect assets, and adhere to applicable policy documents (Frameworks, Policies, Standards, Procedures and Supporting documents), laws and regulations.\nQualifications:\nTypically between 3 - 5 years of relevant experience and post-secondary degree in related field of study or an equivalent combination of education and experience.\nLife insurance license required.\nIn-depth knowledge of insurance business, agencies and underwriting principles.\nIn-depth knowledge of financial concepts, including financial planning and financial understanding of insurance products.\nIn-depth knowledge of more advanced sales concepts in insurance, including corporate applications.\nIn-depth knowledge of mutual fund industry is an asset.\nSpecialized knowledge from education and/or business experience.\nVerbal & written communication skills - In-depth.\nCollaboration & team skills - In-depth.\nAnalytical and problem solving skills - In-depth.\nInfluence skills - In-depth.\nYou’re fluent in French and English as this role provides support to clients and team members inside and/or outside the province of Quebec.\nSalary:\n$42,000.00 - $92,000.00\nPay Type:\nSalaried\nThe above represents BMO Financial Group’s pay range and type.\nSalaries will vary based on factors such as location, skills, experience, education, and qualifications for the role, and may include a commission structure. Salaries for part-time roles will be pro-rated based on number of hours regularly worked. For commission roles, the salary listed above represents BMO Financial Group’s expected target for the first year in this position.\nBMO Financial Group’s total compensation package will vary based on the pay type of the position and may include performance-based incentives, discretionary bonuses, as well as other perks and rewards. BMO also offers health insurance, tuition reimbursement, accident and life insurance, and retirement savings plans. To view more details of our benefits, please visit: https://jobs.bmo.com/global/en/Total-Rewards\nAbout Us\nAt BMO we are driven by a shared Purpose: Boldly Grow the Good in business and life. It calls on us to create lasting, positive change for our customers, our communities and our people. By working together, innovating and pushing boundaries, we transform lives and businesses, and power economic growth around the world.\nAs a member of the BMO team you are valued, respected and heard, and you have more ways to grow and make an impact. We strive to help you make an impact from day one – for yourself and our customers. We’ll support you with the tools and resources you need to reach new milestones, as you help our customers reach theirs. From in-depth training and coaching, to manager support and network-building opportunities, we’ll help you gain valuable experience, and broaden your skillset.\nTo find out more visit us at https://jobs.bmo.com/ca/en.\nBMO is committed to an inclusive, equitable and accessible workplace. By learning from each other’s differences, we gain strength through our people and our perspectives. Accommodations are available on request for candidates taking part in all aspects of the selection process. To request accommodation, please contact your recruiter.\nNote to Recruiters: BMO does not accept unsolicited resumes from any source other than directly from a candidate. Any unsolicited resumes sent to BMO, directly or indirectly, will be considered BMO property. BMO will not pay a fee for any placement resulting from the receipt of an unsolicited resume. A recruiting agency must first have a valid, written and fully executed agency agreement contract for service to submit resumes.",
+      "document_sha256": "dcad526e171e10e4d63ec2dfc0d8a996b8070077b17d5ece689e5b13b3d0f13f",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-22T12:48:05+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "Business Development Specialist (Inside Sales), BMO Insurance",
+        "location": "MONTREAL, QC, CAN",
+        "source_job_id": "R260026169",
+        "employment_status": "Full time",
+        "posted_date": "2026-12-02",
+        "closing_date": "2027-01-09",
+        "closing_date_text": "Posting ends 2027-01-09"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Halifax-NS-CAN/Market-Leader----Financial-Planning_R260031343",
+      "source_job_id": "R260031343",
+      "title": "Market Leader - Financial Planning",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Halifax-NS-CAN/Market-Leader----Financial-Planning_R260031343",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Market Leader - Financial Planning",
+        "location": "Halifax, NS, CAN",
+        "source_job_id": "R260031343"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Vice-President--Energy-Origination_R260032024",
+      "source_job_id": "R260032024",
+      "title": "Vice President, Energy Origination",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Vice-President--Energy-Origination_R260032024",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Vice President, Energy Origination",
+        "location": "Calgary, AB, CAN",
+        "source_job_id": "R260032024"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/CSR_R260033798",
+      "source_job_id": "R260033798",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/CSR_R260033798",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Mississauga, ON, CAN",
+        "source_job_id": "R260033798"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/Personal-Banking-Associate_R260033792",
+      "source_job_id": "R260033792",
+      "title": "Personal Banking Associate",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/Personal-Banking-Associate_R260033792",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Personal Banking Associate",
+        "location": "Mississauga, ON, CAN",
+        "source_job_id": "R260033792"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Personal-Banking-Associate_R260033914",
+      "source_job_id": "R260033914",
+      "title": "Personal Banking Associate",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Personal-Banking-Associate_R260033914",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Personal Banking Associate",
+        "location": "Markham, ON, CAN",
+        "source_job_id": "R260033914"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brampton-ON-CAN/Personal-Banking-Associate--PBA-_R260033807",
+      "source_job_id": "R260033807",
+      "title": "Personal Banking Associate (PBA)",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brampton-ON-CAN/Personal-Banking-Associate--PBA-_R260033807",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Personal Banking Associate (PBA)",
+        "location": "Brampton, ON, CAN",
+        "source_job_id": "R260033807"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Treasury-and-Payment-Solutions-Sales-Associate_R260033773-1",
+      "source_job_id": "R260033773",
+      "title": "Treasury and Payment Solutions Sales Associate",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Treasury-and-Payment-Solutions-Sales-Associate_R260033773-1",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Treasury and Payment Solutions Sales Associate",
+        "location": "Calgary, AB, CAN",
+        "source_job_id": "R260033773"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Intraday-Liquidity-Manager_R260026295",
+      "source_job_id": "R260026295",
+      "title": "Intraday Liquidity Manager",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Intraday-Liquidity-Manager_R260026295",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Intraday Liquidity Manager",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260026295"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Private-Banking-Officer--Reception-et-Administration--Private-Wealth_R260033904",
+      "source_job_id": "R260033904",
+      "title": "Private Banking Officer, Reception et Administration, Private Wealth",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Private-Banking-Officer--Reception-et-Administration--Private-Wealth_R260033904",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Private Banking Officer, Reception et Administration, Private Wealth",
+        "location": "MONTREAL, QC, CAN",
+        "source_job_id": "R260033904"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/AI---Agentic-Platform-DevOps-Engineer_R260034100",
+      "source_job_id": "R260034100",
+      "title": "AI & Agentic Platform DevOps Engineer",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/AI---Agentic-Platform-DevOps-Engineer_R260034100",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "AI & Agentic Platform DevOps Engineer",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260034100"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Senior-Manager-Risk-Strategy_R260028577",
+      "source_job_id": "R260028577",
+      "title": "Senior Manager, Risk Strategy & Governance",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Senior-Manager-Risk-Strategy_R260028577",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Senior Manager, Risk Strategy & Governance",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260028577"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Director--High-Risk-Portfolio-Management-Team_R260034093",
+      "source_job_id": "R260034093",
+      "title": "Director, High Risk Portfolio Management Team",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Director--High-Risk-Portfolio-Management-Team_R260034093",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Director, High Risk Portfolio Management Team",
+        "location": "MONTREAL, QC, CAN",
+        "source_job_id": "R260034093"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Surrey-BC-CAN/Customer-Service-Representative_R260032848-1",
+      "source_job_id": "R260032848",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Surrey-BC-CAN/Customer-Service-Representative_R260032848-1",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Surrey, BC, CAN",
+        "source_job_id": "R260032848"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Director--Segment-Strategy---Growth--Canadian-Personal-Banking_R260033845",
+      "source_job_id": "R260033845",
+      "title": "Director, Segment Strategy & Growth, Canadian Personal Banking",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Director--Segment-Strategy---Growth--Canadian-Personal-Banking_R260033845",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Director, Segment Strategy & Growth, Canadian Personal Banking",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260033845"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Kingston-ON-CAN/Personal-Banking-Associate_R260033905-1",
+      "source_job_id": "R260033905",
+      "title": "Personal Banking Associate",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Kingston-ON-CAN/Personal-Banking-Associate_R260033905-1",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Personal Banking Associate",
+        "location": "Kingston, ON, CAN",
+        "source_job_id": "R260033905"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Private-Banking-Officer--Sales_R260027643",
+      "source_job_id": "R260027643",
+      "title": "Private Banking Officer, Sales",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Private-Banking-Officer--Sales_R260027643",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-21T23:17:30+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Private Banking Officer, Sales",
+        "location": "Calgary, AB, CAN",
+        "source_job_id": "R260027643"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Managing-Director--Global-Head--Capital-Markets-AML--AMLRO_R260030573",
+      "source_job_id": "R260030573",
+      "title": "Managing Director, Global Head, Capital Markets AML, AMLRO",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Managing-Director--Global-Head--Capital-Markets-AML--AMLRO_R260030573",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "not read this run: Workday asked to slow down or this employer's time was used up; it will be read on the next run",
+      "structured": {
+        "title": "Managing Director, Global Head, Capital Markets AML, AMLRO",
+        "location": "Toronto, ON, CAN",
+        "source_job_id": "R260030573"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Victoria-BC-CAN/Trust-Officer_R260033158-1",
+      "source_job_id": "R260033158",
+      "title": "Trust Officer",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Victoria-BC-CAN/Trust-Officer_R260033158-1",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Trust Officer",
+        "location": "3 Locations",
+        "source_job_id": "R260033158"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CAN/Customer-Service-Rep_R260033772-1",
+      "source_job_id": "R260033772",
+      "title": "Customer Service Rep",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CAN/Customer-Service-Rep_R260033772-1",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Customer Service Rep",
+        "location": "Edmonton, AB, CAN",
+        "source_job_id": "R260033772"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CAN/Customer-Service-Representative_R260033770",
+      "source_job_id": "R260033770",
+      "title": "Customer Service Representative",
+      "section": null,
+      "company": "BMO",
+      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Edmonton-AB-CAN/Customer-Service-Representative_R260033770",
+      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
+      "application_url": null,
+      "first_seen": "2026-12-26T22:02:58+00:00",
+      "last_seen": "2026-12-26T22:02:58+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "posting text not read yet",
+      "structured": {
+        "title": "Customer Service Representative",
+        "location": "Edmonton, AB, CAN",
+        "source_job_id": "R260033770"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
     {
       "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Manager--Data---AI-Governance-Solutions_R260032064-1",
       "source_job_id": "R260032064",
@@ -7672,36 +8716,6 @@
       }
     },
     {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Business-Development-Specialist--Inside-Sales---BMO-Insurance_R260026169",
-      "source_job_id": "R260026169",
-      "title": "Business Development Specialist (Inside Sales), BMO Insurance",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Business-Development-Specialist--Inside-Sales---BMO-Insurance_R260026169",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-22T12:48:05+00:00",
-      "last_seen": "2026-12-22T20:38:16+00:00",
-      "listed_now": true,
-      "document_text": "Job type: Full time\nRequisition: R260026169\nApplication Deadline:\n01/08/2027\nAddress:\n630 boul Rene Levesque Ouest\nJob Family Group:\nWealth Sales & Service\nDrives sales results to enhance the promotion of BMO Life Assurance product and services to managing general agencies (MGAs) and brokers. Shares feedback on the product, processes, etc. to internal stakeholders to ensure continual enhancement of the insurance offer.\nConsults with MGAs to promote BMO Life Assurance product and services to their brokers, including determining the application of the sales strategy for sales calls to prospect MGAs and brokers, supporting existing relationships with current MGAs and brokers, meeting with MGAs and brokers to promote products and attain sales objectives, conducting seminars and workshops, providing case support to obtain business, requesting special quotes and identifying potential new MGAs and brokers.\nAttends and participates in regional industry events to promote BMO Life Assurance products and services, and enhances the overall reputation of the company.\nContacts MGAs and brokers within assigned region to promote product and services, and increase overall business results.\nDiscusses sophisticated insurance concepts based on customer scenarios with MGAs and brokers to demonstrate the benefit of BMO Life Assurance products.\nShares sophisticated insurance concept solutions to leverage success across the regional team.\nDevelops solutions and makes recommendations based on an understanding of the business strategy and stakeholder needs.\nProvides advice and guidance to assigned business/group on implementation of solutions.\nSupports the execution of strategic initiatives in collaboration with internal and external stakeholders.\nBuilds effective relationships with internal/external stakeholders.\nEnsures alignment between stakeholders.\nProvides monthly reporting of sales results for MGAs and brokers, and generates discussions on more productive business development opportunities.\nBreaks down strategic problems, and analyses data and information to provide insights and recommendations.\nProvides insurance quotations.\nProvides technical support on products, illustration software and other tools.\nManages the special quote process ensuring that the response is received according to the desired timeline.\nManages large case process to build the overall regional business. Expedites application as much as possible.\nAnswers questions about insurance concepts.\nCreates marketing tools and presentations for use in the region.\nMaintains regional statistics.\nSupports the achievement of the business plan within the designated region.\nSupports the delivery of the desired client experience to MGAs and brokers to enhance business opportunities.\nCollaborates effectively with internal stakeholders to build capability and drive business growth.\nFocus may be on a business/group.\nThinks creatively and proposes new solutions.\nExercises judgment to identify, diagnose, and solve problems within given rules.\nWorks mostly independently.\nBroader work or accountabilities may be assigned as needed.\nTake measured risks while protecting the bank by applying our Risk Management Framework in the execution of your role, in line with our Risk Culture and within our approved Risk Appetite, making sound and risk informed decisions that align to business strategy, protect assets, and adhere to applicable policy documents (Frameworks, Policies, Standards, Procedures and Supporting documents), laws and regulations.\nQualifications:\nTypically between 3 - 5 years of relevant experience and post-secondary degree in related field of study or an equivalent combination of education and experience.\nLife insurance license required.\nIn-depth knowledge of insurance business, agencies and underwriting principles.\nIn-depth knowledge of financial concepts, including financial planning and financial understanding of insurance products.\nIn-depth knowledge of more advanced sales concepts in insurance, including corporate applications.\nIn-depth knowledge of mutual fund industry is an asset.\nSpecialized knowledge from education and/or business experience.\nVerbal & written communication skills - In-depth.\nCollaboration & team skills - In-depth.\nAnalytical and problem solving skills - In-depth.\nInfluence skills - In-depth.\nYou’re fluent in French and English as this role provides support to clients and team members inside and/or outside the province of Quebec.\nSalary:\n$42,000.00 - $92,000.00\nPay Type:\nSalaried\nThe above represents BMO Financial Group’s pay range and type.\nSalaries will vary based on factors such as location, skills, experience, education, and qualifications for the role, and may include a commission structure. Salaries for part-time roles will be pro-rated based on number of hours regularly worked. For commission roles, the salary listed above represents BMO Financial Group’s expected target for the first year in this position.\nBMO Financial Group’s total compensation package will vary based on the pay type of the position and may include performance-based incentives, discretionary bonuses, as well as other perks and rewards. BMO also offers health insurance, tuition reimbursement, accident and life insurance, and retirement savings plans. To view more details of our benefits, please visit: https://jobs.bmo.com/global/en/Total-Rewards\nAbout Us\nAt BMO we are driven by a shared Purpose: Boldly Grow the Good in business and life. It calls on us to create lasting, positive change for our customers, our communities and our people. By working together, innovating and pushing boundaries, we transform lives and businesses, and power economic growth around the world.\nAs a member of the BMO team you are valued, respected and heard, and you have more ways to grow and make an impact. We strive to help you make an impact from day one – for yourself and our customers. We’ll support you with the tools and resources you need to reach new milestones, as you help our customers reach theirs. From in-depth training and coaching, to manager support and network-building opportunities, we’ll help you gain valuable experience, and broaden your skillset.\nTo find out more visit us at https://jobs.bmo.com/ca/en.\nBMO is committed to an inclusive, equitable and accessible workplace. By learning from each other’s differences, we gain strength through our people and our perspectives. Accommodations are available on request for candidates taking part in all aspects of the selection process. To request accommodation, please contact your recruiter.\nNote to Recruiters: BMO does not accept unsolicited resumes from any source other than directly from a candidate. Any unsolicited resumes sent to BMO, directly or indirectly, will be considered BMO property. BMO will not pay a fee for any placement resulting from the receipt of an unsolicited resume. A recruiting agency must first have a valid, written and fully executed agency agreement contract for service to submit resumes.",
-      "document_sha256": "dcad526e171e10e4d63ec2dfc0d8a996b8070077b17d5ece689e5b13b3d0f13f",
-      "document_pages": null,
-      "document_fetched_at": "2026-12-22T12:48:05+00:00",
-      "retrieval_error": null,
-      "structured": {
-        "title": "Business Development Specialist (Inside Sales), BMO Insurance",
-        "location": "MONTREAL, QC, CAN",
-        "source_job_id": "R260026169",
-        "employment_status": "Full time",
-        "posted_date": "2026-12-02",
-        "closing_date": "2027-01-09",
-        "closing_date_text": "Posting ends 2027-01-09"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
       "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Manager--AI-Product-Enablement_R260032719-1",
       "source_job_id": "R260032719",
       "title": "Manager, AI Product Enablement",
@@ -11392,32 +12406,6 @@
       }
     },
     {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Associate_R260030431",
-      "source_job_id": "R260030431",
-      "title": "Investment Associate, Private Wealth",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Associate_R260030431",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Investment Associate, Private Wealth",
-        "location": "Toronto, ON, CAN",
-        "source_job_id": "R260030431"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
       "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Mortgage-Specialist_R260034103",
       "source_job_id": "R260034103",
       "title": "Mortgage Specialist",
@@ -11828,32 +12816,6 @@
         "title": "Personal Banker",
         "location": "Squamish, BC, CAN",
         "source_job_id": "R260031051"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Vice-President--Energy-Origination_R260032024",
-      "source_job_id": "R260032024",
-      "title": "Vice President, Energy Origination",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Vice-President--Energy-Origination_R260032024",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Vice President, Energy Origination",
-        "location": "Calgary, AB, CAN",
-        "source_job_id": "R260032024"
       },
       "listing_row": {
         "closing_text": null
@@ -12276,214 +13238,6 @@
       }
     },
     {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Halifax-NS-CAN/Market-Leader----Financial-Planning_R260031343",
-      "source_job_id": "R260031343",
-      "title": "Market Leader - Financial Planning",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Halifax-NS-CAN/Market-Leader----Financial-Planning_R260031343",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Market Leader - Financial Planning",
-        "location": "Halifax, NS, CAN",
-        "source_job_id": "R260031343"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/CSR_R260033798",
-      "source_job_id": "R260033798",
-      "title": "Customer Service Representative",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/CSR_R260033798",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Customer Service Representative",
-        "location": "Mississauga, ON, CAN",
-        "source_job_id": "R260033798"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/Personal-Banking-Associate_R260033792",
-      "source_job_id": "R260033792",
-      "title": "Personal Banking Associate",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Mississauga-ON-CAN/Personal-Banking-Associate_R260033792",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Personal Banking Associate",
-        "location": "Mississauga, ON, CAN",
-        "source_job_id": "R260033792"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Personal-Banking-Associate_R260033914",
-      "source_job_id": "R260033914",
-      "title": "Personal Banking Associate",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Personal-Banking-Associate_R260033914",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Personal Banking Associate",
-        "location": "Markham, ON, CAN",
-        "source_job_id": "R260033914"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brampton-ON-CAN/Personal-Banking-Associate--PBA-_R260033807",
-      "source_job_id": "R260033807",
-      "title": "Personal Banking Associate (PBA)",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brampton-ON-CAN/Personal-Banking-Associate--PBA-_R260033807",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Personal Banking Associate (PBA)",
-        "location": "Brampton, ON, CAN",
-        "source_job_id": "R260033807"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Treasury-and-Payment-Solutions-Sales-Associate_R260033773-1",
-      "source_job_id": "R260033773",
-      "title": "Treasury and Payment Solutions Sales Associate",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Treasury-and-Payment-Solutions-Sales-Associate_R260033773-1",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Treasury and Payment Solutions Sales Associate",
-        "location": "Calgary, AB, CAN",
-        "source_job_id": "R260033773"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brandon-MB-CAN/Financial-Planner_R260029938",
-      "source_job_id": "R260029938",
-      "title": "Financial Planner",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Brandon-MB-CAN/Financial-Planner_R260029938",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Financial Planner",
-        "location": "Brandon, MB, CAN",
-        "source_job_id": "R260029938"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Abbotsford-BC-CAN/Financial-Planner_R260031927",
-      "source_job_id": "R260031927",
-      "title": "Financial Planner",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Abbotsford-BC-CAN/Financial-Planner_R260031927",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Financial Planner",
-        "location": "Abbotsford, BC, CAN",
-        "source_job_id": "R260031927"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
       "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Peterborough-ON-CAN/Financial-Planner_R260027445",
       "source_job_id": "R260027445",
       "title": "Financial Planner",
@@ -12504,162 +13258,6 @@
         "title": "Financial Planner",
         "location": "Peterborough, ON, CAN",
         "source_job_id": "R260027445"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Intraday-Liquidity-Manager_R260026295",
-      "source_job_id": "R260026295",
-      "title": "Intraday Liquidity Manager",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Intraday-Liquidity-Manager_R260026295",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Intraday Liquidity Manager",
-        "location": "Toronto, ON, CAN",
-        "source_job_id": "R260026295"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Private-Banking-Officer--Reception-et-Administration--Private-Wealth_R260033904",
-      "source_job_id": "R260033904",
-      "title": "Private Banking Officer, Reception et Administration, Private Wealth",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Private-Banking-Officer--Reception-et-Administration--Private-Wealth_R260033904",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Private Banking Officer, Reception et Administration, Private Wealth",
-        "location": "MONTREAL, QC, CAN",
-        "source_job_id": "R260033904"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/AI---Agentic-Platform-DevOps-Engineer_R260034100",
-      "source_job_id": "R260034100",
-      "title": "AI & Agentic Platform DevOps Engineer",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/AI---Agentic-Platform-DevOps-Engineer_R260034100",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "AI & Agentic Platform DevOps Engineer",
-        "location": "Toronto, ON, CAN",
-        "source_job_id": "R260034100"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Senior-Manager-Risk-Strategy_R260028577",
-      "source_job_id": "R260028577",
-      "title": "Senior Manager, Risk Strategy & Governance",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Senior-Manager-Risk-Strategy_R260028577",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Senior Manager, Risk Strategy & Governance",
-        "location": "Toronto, ON, CAN",
-        "source_job_id": "R260028577"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Director--High-Risk-Portfolio-Management-Team_R260034093",
-      "source_job_id": "R260034093",
-      "title": "Director, High Risk Portfolio Management Team",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/MONTREAL-QC-CAN/Director--High-Risk-Portfolio-Management-Team_R260034093",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Director, High Risk Portfolio Management Team",
-        "location": "MONTREAL, QC, CAN",
-        "source_job_id": "R260034093"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Wealth---Tax-Planning-Consultant--Private-Wealth--Mandarin-Cantonese-_R260021560",
-      "source_job_id": "R260021560",
-      "title": "Wealth & Tax Planning Consultant, Private Wealth (Mandarin)",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Markham-ON-CAN/Wealth---Tax-Planning-Consultant--Private-Wealth--Mandarin-Cantonese-_R260021560",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Wealth & Tax Planning Consultant, Private Wealth (Mandarin)",
-        "location": "Markham, ON, CAN",
-        "source_job_id": "R260021560"
       },
       "listing_row": {
         "closing_text": null
@@ -12744,58 +13342,6 @@
       }
     },
     {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Surrey-BC-CAN/Customer-Service-Representative_R260032848-1",
-      "source_job_id": "R260032848",
-      "title": "Customer Service Representative",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Surrey-BC-CAN/Customer-Service-Representative_R260032848-1",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Customer Service Representative",
-        "location": "Surrey, BC, CAN",
-        "source_job_id": "R260032848"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Director--Segment-Strategy---Growth--Canadian-Personal-Banking_R260033845",
-      "source_job_id": "R260033845",
-      "title": "Director, Segment Strategy & Growth, Canadian Personal Banking",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Director--Segment-Strategy---Growth--Canadian-Personal-Banking_R260033845",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Director, Segment Strategy & Growth, Canadian Personal Banking",
-        "location": "Toronto, ON, CAN",
-        "source_job_id": "R260033845"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
       "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Product-Manager--Proprietary-Reward-Programs_R260033874",
       "source_job_id": "R260033874",
       "title": "Product Manager, Proprietary Reward Programs",
@@ -12816,58 +13362,6 @@
         "title": "Product Manager, Proprietary Reward Programs",
         "location": "Toronto, ON, CAN",
         "source_job_id": "R260033874"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Kingston-ON-CAN/Personal-Banking-Associate_R260033905-1",
-      "source_job_id": "R260033905",
-      "title": "Personal Banking Associate",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Kingston-ON-CAN/Personal-Banking-Associate_R260033905-1",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Personal Banking Associate",
-        "location": "Kingston, ON, CAN",
-        "source_job_id": "R260033905"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Private-Banking-Officer--Sales_R260027643",
-      "source_job_id": "R260027643",
-      "title": "Private Banking Officer, Sales",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Calgary-AB-CAN/Private-Banking-Officer--Sales_R260027643",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T23:17:30+00:00",
-      "last_seen": "2026-12-21T23:17:30+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Private Banking Officer, Sales",
-        "location": "Calgary, AB, CAN",
-        "source_job_id": "R260027643"
       },
       "listing_row": {
         "closing_text": null
@@ -13238,32 +13732,6 @@
         "title": "Senior Manager, AI Assurance & Audit",
         "location": "Toronto, ON, CAN",
         "source_job_id": "R260019450"
-      },
-      "listing_row": {
-        "closing_text": null
-      }
-    },
-    {
-      "canonical_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Financial-Planner_R260033931",
-      "source_job_id": "R260033931",
-      "title": "Financial Planner",
-      "section": null,
-      "company": "BMO",
-      "posting_url": "https://bmo.wd3.myworkdayjobs.com/External/job/Toronto-ON-CAN/Financial-Planner_R260033931",
-      "listing_url": "https://bmo.wd3.myworkdayjobs.com/External",
-      "application_url": null,
-      "first_seen": "2026-12-21T13:56:44+00:00",
-      "last_seen": "2026-12-21T13:56:44+00:00",
-      "listed_now": true,
-      "document_text": null,
-      "document_sha256": null,
-      "document_pages": null,
-      "document_fetched_at": null,
-      "retrieval_error": "posting text not read yet",
-      "structured": {
-        "title": "Financial Planner",
-        "location": "Toronto, ON, CAN",
-        "source_job_id": "R260033931"
       },
       "listing_row": {
         "closing_text": null

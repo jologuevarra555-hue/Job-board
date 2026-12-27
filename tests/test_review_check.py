@@ -81,6 +81,38 @@ class Checks(unittest.TestCase):
             self.assertIn(rule, found)
         self.assertIn("<U+202E>", found["hidden"]["evidence"][0]["text"])
 
+    def test_a_chat_cannot_approve_a_withheld_page_alone(self):          # pipeline/injection.py
+        self.write("pipeline/approved_pages.json", '{"pages": [{"fingerprint": "x"}]}')
+        self.assertIn("security_files", self.flags())
+
+    def test_nothing_slips_past_by_its_name_or_place(self):
+        """2026-12-26: none of these was noticed. Git writes a name with an accent in another way, and data/ and tests/ were not read."""
+        self.write("ui/\u00e9.js", "eval(location.hash)\n")
+        self.write("data/helper.py", "import os\nkey = os.environ['GH_TOKEN']\n")
+        self.write("tests/test_more.py", "def test_x():\n    open('.git/config')\n")
+        self.write("ui/.gitattributes", "tests export-ignore\n")
+        (self.dir / "ui" / "look.css").symlink_to("/etc/passwd")
+        self.write("ui/a\nb.js", "x\n")
+        found = self.flags()
+        where = lambda rule: {e["file"] for e in found[rule]["evidence"]}
+        self.assertEqual(where("run_code"), {"ui/\u00e9.js"})
+        self.assertEqual(where("secrets"), {"data/helper.py", "tests/test_more.py"})
+        self.assertEqual(where("security_files"), {"ui/.gitattributes"})
+        self.assertEqual(where("disguised"), {"ui/look.css", "ui/a\nb.js"})
+
+    def test_sign_in_and_page_readers_wait_for_the_owner(self):
+        for path in ("ui/account.js", "ui/drive.js", "pipeline/fetch.py", "pipeline/browser.py", "pipeline/scrapling_fetch.py",
+                     "pipeline/firecrawl.py", "pipeline/own_scraper.py", "pipeline/anyway.py", "pipeline/site_check.py"):
+            self.assertTrue((Path(rc.__file__).parents[1] / path).is_file(), path)      # renamed? then protect the new name
+            self.assertIn(path, rc.SECURITY_FILES)
+        self.write("ui/account.js", "x = 1\n")
+        self.assertIn("security_files", self.flags())
+
+    def test_ordinary_names_are_not_disguised(self):
+        for name in ("docs/knowledge/03 Approved Decisions/Notes (1).md", "docs/Qu\u00e9bec.md", ".gitignore", ".github/workflows/x.yml",
+                     "discover/a_b-1.txt", "pipeline/__init__.py", ".claude/agents/page-reader.md"):
+            self.assertTrue(rc.NAME.fullmatch(name), name)
+
     def test_deleting_a_security_file_is_flagged(self):
         self.write("firestore.rules", "allow nothing\n")
         self.git("add", "-A")

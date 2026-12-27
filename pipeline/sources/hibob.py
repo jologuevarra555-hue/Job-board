@@ -11,11 +11,12 @@ import json
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from ..extract import extract_fields
 from ..fetch import UA, Fetched, FetchError, robots_allows as default_robots, utcnow
 from ..htmltext import html_to_text
+from ..public_web import urlopen
 from . import listed_jobs
 from .listed_jobs import ParseError
 

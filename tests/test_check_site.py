@@ -4,11 +4,14 @@ claimed after sample job pages were actually read.
 REAL pages: the public careers pages saved in tests/fixtures (Government of Alberta / SAP SuccessFactors, City of
 Edmonton / Phenom, City of Calgary / Oracle PeopleSoft). Most tests serve them through a FAKE downloader, so nothing
 goes to the internet; the last class runs the real safe downloader against a local test server. No profile is used."""
+import re
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
+
+from bs4 import BeautifulSoup
 
 from pipeline import check_site as cs
 from pipeline.fetch import Fetched
@@ -147,8 +150,16 @@ class RecognisingIsNotEnough(unittest.TestCase):
         self.assertEqual(check(pages, PH)[0]["result"], "pending")
 
     def test_a_job_page_with_no_posting_text_is_not_read(self):
-        empty = page("calgary_job_315418.html").replace(b"HRS_SCH_PSTDSC_DESCRLONG$", b"SOMETHING_ELSE$")
-        self.assertEqual(check(peoplesoft([empty] * 3), PS)[0]["result"], "pending")
+        real = page("calgary_job_315418.html")
+        other = real.replace(b"HRS_SCH_PSTDSC_DESCRLONG$", b"SOMETHING_ELSE$")       # Durham and Toronto police: in the employer's own fields
+        self.assertEqual(calgary_peoplesoft.parse_job_page(other.decode())["text"], calgary_peoplesoft.parse_job_page(real.decode())["text"])
+        self.assertEqual(check(peoplesoft([other] * 3), PS)[0]["result"], "full")
+        nowhere = other.replace(b"win0divHRS_SCH_PSTDSC_row$", b"SOMETHING_ELSE_TOO$")
+        soup = BeautifulSoup(real, "html.parser")
+        for box in soup.find_all(id=re.compile(r"^HRS_SCH_PSTDSC_DESCRLONG\$")):
+            box.clear()
+        for empty in (nowhere, str(soup).encode()):
+            self.assertEqual(check(peoplesoft([empty] * 3), PS)[0]["result"], "pending")
 
     def test_an_unknown_site_is_pending_even_with_job_data(self):
         ld = (b'<html><script type="application/ld+json">{"@type": "JobPosting", "title": "Clerk"}</script>'

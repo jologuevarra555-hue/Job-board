@@ -132,6 +132,8 @@ def parse_job_page(html: str, needs_id: bool = True) -> dict:
     title, jid = field("HRS_SCH_WRK2_POSTING_TITLE"), field("HRS_SCH_WRK2_HRS_JOB_OPENING_ID")
     sections = sorted(soup.find_all(id=re.compile(r"^HRS_SCH_PSTDSC_DESCRLONG\$\d+$")),
                       key=lambda e: int(e["id"].rsplit("$", 1)[1]))
+    if not any(_clean(s.get_text(" ")) for s in sections):       # Durham and Toronto police: the text stands in the employer's own fields
+        sections = sorted(soup.find_all(id=re.compile(r"^win0divHRS_SCH_PSTDSC_row\$\d+$")), key=lambda e: int(e["id"].rsplit("$", 1)[1]))
     if not title or not sections or (needs_id and not jid):
         raise ParseError("job details not found in the page: the site layout may have changed")
     text = "\n".join(t for t in (html_to_text(str(s)) for s in sections) if t)

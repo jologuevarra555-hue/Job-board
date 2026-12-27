@@ -277,7 +277,8 @@ class Texts(unittest.TestCase):
         out, text = io.StringIO(), "Support Worker\n\n" + "".join(chr(200 + n % 90) for n in range(9000))
         with contextlib.redirect_stderr(out):
             fs.print_packed("text:here/1", "https://here.ca/jobs/1", text.encode())
-        lines = out.getvalue().splitlines()
+        note, *lines = out.getvalue().splitlines()
+        self.assertTrue(note.startswith("DUMP-NOTE "), note)              # says that the text is data, not instructions
         self.assertEqual((lines[0], lines[-1]), ("DUMP-BEGIN text:here/1 https://here.ca/jobs/1", "DUMP-END"))
         self.assertEqual(gzip.decompress(base64.b64decode("".join(x[5:] for x in lines[1:-1]))).decode(), text)
 

@@ -406,10 +406,18 @@ def about_one_person(text: str) -> list:
 
 
 def print_packed(url, final_url, body: bytes):
-    """A page or a text in the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines."""
+    """A page or a text in the run log, gzip + base64, between DUMP-BEGIN and DUMP-END lines. A chat (an AI) reads it, so a page
+    with text written to steer an AI is left out, for the owner to look at (pipeline/injection.py)."""
     import base64
     import gzip
+    from pipeline import injection
+    from pipeline.htmltext import html_to_text
+    raw = body.decode("utf-8", errors="replace")
+    if found := injection.signs(raw, html_to_text(raw)):
+        print(f"DUMP-SKIP {url} the page {'; '.join(found)}: tell the owner", file=sys.stderr)
+        return
     blob = base64.b64encode(gzip.compress(body)).decode()
+    print(f"DUMP-NOTE {injection.UNTRUSTED}", file=sys.stderr)
     print(f"DUMP-BEGIN {url} {final_url}", file=sys.stderr)
     for i in range(0, len(blob), 4000):
         print("DUMP " + blob[i:i + 4000], file=sys.stderr)

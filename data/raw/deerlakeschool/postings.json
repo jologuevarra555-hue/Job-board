@@ -2,8 +2,8 @@
   "source_id": "deerlakeschool",
   "company": "Deer Lake School",
   "listing_url": "https://deerlakeschool.ca/support-dls/employment-opportunities/",
-  "retrieved_at": "2026-12-26T17:37:48+00:00",
-  "listing_sha256": "a1fc0f25d6b2d5cb83116574b2f6eaa02937d1a331dc2a964fd09488bc32f96e",
+  "retrieved_at": "2026-12-26T21:49:44+00:00",
+  "listing_sha256": "e07fb9d60a481e1203e716f067ea58e1b95aee1452bfe3e7e1ebca335d8a97ed",
   "listing_count": 2,
   "postings": [
     {
@@ -16,15 +16,39 @@
       "listing_url": "https://deerlakeschool.ca/support-dls/employment-opportunities/",
       "application_url": null,
       "first_seen": "2026-12-25T00:43:26+00:00",
-      "last_seen": "2026-12-26T17:37:48+00:00",
+      "last_seen": "2026-12-26T21:49:44+00:00",
       "listed_now": true,
       "document_text": null,
       "document_sha256": null,
       "document_pages": null,
       "document_fetched_at": null,
-      "retrieval_error": "https://assets.adventistconnect.org/robots.txt: HTTP 403; Scrapling backup has used its time for this run",
+      "retrieval_error": "https://assets.adventistconnect.org/robots.txt: HTTP 403; Scrapling backup could not read it either (download: HTTP 403; browser: HTTP 403)",
       "structured": {
         "title": "Director of Operations & Finance"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://s3.us-east-2.wasabisys.com/assets.adventistconnect.org/burnabyb/b0118da54dee2c702aaff369.pdf?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2K9TFXDJAG26LHXAPT4R%2F20261226%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261226T173748Z&X-Amz-SignedHeaders=host&X-Amz-Expires=14460&X-Amz-Signature=0266d14d2c32f9c66a6804a850df885f74488d5fb97862ce555e67b0a44ff79f",
+      "source_job_id": null,
+      "title": "Substitute Teacher",
+      "section": null,
+      "company": "Deer Lake School",
+      "posting_url": "https://deerlakeschool.ca/support-dls/employment-opportunities/",
+      "listing_url": "https://deerlakeschool.ca/support-dls/employment-opportunities/",
+      "application_url": null,
+      "first_seen": "2026-12-26T21:49:44+00:00",
+      "last_seen": "2026-12-26T21:49:44+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://s3.us-east-2.wasabisys.com/assets.adventistconnect.org/burnabyb/b0118da54dee2c702aaff369.pdf?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2K9TFXDJAG26LHXAPT4R%2F20261226%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261226T173748Z&X-Amz-SignedHeaders=host&X-Amz-Expires=14460&X-Amz-Signature=0266d14d2c32f9c66a6804a850df885f74488d5fb97862ce555e67b0a44ff79f: HTTP 403; Scrapling backup has used its time for this run",
+      "structured": {
+        "title": "Substitute Teacher"
       },
       "listing_row": {
         "closing_text": null
@@ -41,7 +65,7 @@
       "application_url": null,
       "first_seen": "2026-12-26T17:37:48+00:00",
       "last_seen": "2026-12-26T17:37:48+00:00",
-      "listed_now": true,
+      "listed_now": false,
       "document_text": null,
       "document_sha256": null,
       "document_pages": null,
