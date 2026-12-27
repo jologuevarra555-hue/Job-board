@@ -1,5 +1,6 @@
 """pipeline/trust.py: scam and spam checks. Real jobs pass; classic scam signs and off-site links are hidden."""
 import json
+import time
 import unittest
 from pathlib import Path
 
@@ -35,6 +36,51 @@ class Jobs(unittest.TestCase):
                      "We will send you a cheque to buy equipment.", "No interview required!",
                      "Buy gift cards for the office."):
             self.assertEqual(self.check(description=text)[0], "hide", text)
+
+    def test_more_scam_signs(self):
+        """2026-12-27: only 1 of 10 made-up scam postings was noticed before these."""
+        for text, why in (
+                ("To apply, send your Social Insurance Number and online banking login with your resume.", "SIN or bank"),
+                ("Pour postuler, envoyez votre num\u00e9ro d\u2019assurance sociale.", "SIN or bank"),
+                ("Work from home receiving packages and reshipping them to our overseas clients.", "parcels"),
+                ("Clients pay into your personal bank account and you then forward the funds, keeping 10%.", "bank account"),
+                ("Send an e-transfer of $75 to secure your position.", "to pay"),
+                ("Do not miss out, send an e-transfer of $75 to secure your position.", "to pay"),
+                ("S\u200bend an e-trans\u200bfer of $75 to secure your position.", "to pay"),
+                ("Vous devez payer des frais de formation de 100 $ avant de commencer.", "to pay"),
+                ("Interested? Add our recruiter @hr_hiring on Telegram.", "chat app"),
+                ("Contactez-nous sur WhatsApp.", "chat app"),
+                ("Like and rate products online, complete daily tasks and earn commission.", "likes"),
+                ("Embauche imm\u00e9diate, aucune entrevue requise.", "interview")):
+            verdict, reasons = self.check(description=text)
+            self.assertEqual(verdict, "hide", text)
+            self.assertIn(why, " ".join(reasons), text)
+
+    def test_warnings_about_scams_and_ordinary_work_pass(self):
+        for text in (
+                "We will never ask you to send an e-transfer to secure your position.",
+                "Do not include your Social Insurance Number with your application.",
+                "Nous ne vous demanderons jamais votre num\u00e9ro d'assurance sociale pour postuler.",
+                "Beware of scams: fake recruiters add you to our group on WhatsApp.",
+                "Successful candidates must provide their Social Insurance Number before their first shift.",
+                "Prepare and submit corporate credit card reconciliations and bank account information.",
+                "Please forward your application package as a single PDF.", "Receive parcels at the loading dock and ship packages.",
+                "Promote events on WhatsApp, WeChat and Instagram.", "Your pay goes into your bank account every second Friday.",
+                "Pour en savoir plus sur nous : https://bit.ly/2ieqqxN."):
+            self.assertEqual(self.check(description=text), ("ok", []), text)
+
+    def test_links_and_addresses_that_hide_or_look_alike(self):
+        for text, why in (("Apply here: https://bit.ly/3xyz", "shortened"), ("Send your resume to hr@toronto-careers.com", "toronto-careers.com"),
+                          ("See https://jobs-toronto.top/apply", "jobs-toronto.top")):
+            verdict, reasons = self.check(description=text)
+            self.assertEqual(verdict, "warn", text)
+            self.assertIn(why, reasons[0])
+        self.assertEqual(self.check(description="Write to hr@toronto.ca or see https://jobs.toronto.ca/x")[0], "ok")
+
+    def test_one_endless_word_does_not_stall_the_check(self):             # took 81 seconds until 2026-12-27
+        start = time.perf_counter()
+        self.check(description="a" * 200_000 + " bank transfer parcels home commission ://")
+        self.assertLess(time.perf_counter() - start, 10)
 
     def test_off_site_link(self):
         verdict, why = self.check(posting_url="https://toronto-jobs-hiring.com/apply")

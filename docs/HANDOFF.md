@@ -468,6 +468,11 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
 - A job asking the applicant to pay a fee, buy gift cards/crypto, cash a cheque, or talk on Telegram/WhatsApp is hidden
   (listed under `hidden` in board.json). "Earn $X a day" or free-mail contact shows a "Check before applying" note.
   All ~1,500 real jobs passed when it was built; keep patterns worded about the applicant to avoid false hits.
+- More signs, 2026-12-27 (`MORE_SCAM`), English and French. Hidden: a SIN or bank details with the application, money moved through the
+  applicant's bank account, an e-transfer to secure the job, parcels sent on from home, pay for likes. Only a note: a shortened link to apply,
+  an address that looks like the employer's (`toronto-careers.com`). A sentence that warns about scams does not count. Measured on 90,027 saved
+  jobs: none newly hidden, 18 with a note. Tried and dropped: "the e-mail address is not the employer's" (about 1,550 good jobs) and any mention of
+  WhatsApp or a short link.
 
 Toronto Hydro (`sf_rmk`, jobs.torontohydro.com, 18 jobs) was added 2026-12-22 as the first real test of New employers.
 Teck and Nutrien followed the same day (Canadian jobs only), see the table above.
