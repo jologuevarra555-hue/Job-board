@@ -33,11 +33,37 @@ The shortcut opens that deployment. Google controls sign-in, including any accou
 4. **Getting better over time:** every new kind of problem gets a check in `pipeline/security_scan.py` and a test in
    `tests/test_security.py`, so it is checked for on every change from then on.
 
+## The merge robot's keys
+
+GitHub runs a workflow that starts from a branch as it is **on that branch**, so a tricked chat could rewrite one and use its
+keys, or save straight to `main`. Three things stop that (`tests/test_workflow_keys.py` watches the first):
+
+1. A chat's save starts only `chat-saved.yml`, which has no permissions and no secrets. The merge robot then starts from `main`.
+2. The secrets are in the GitHub **environment** `robot`, which only opens for `main`, and no longer in the repository's own list.
+3. The ruleset for `main` accepts changes only from a pull request or from the robot's own key (`ROBOT_KEY`).
+
+Set up once, in this order. Never paste a key into a chat.
+
+1. Merge the pull request with these workflows.
+2. Settings > Environments > New environment, name `robot`. Under "Deployment branches and tags" choose "Selected branches and tags" and add `main`.
+3. In the dashboard's Apps Script editor run `makeReviewKey` and copy the new key from the log. In the environment `robot`, add it as the environment
+   secret `REVIEW_KEY`. Do the same with `FIRECRAWL_API_KEY` (its value is on the Firecrawl website).
+4. Settings > Secrets and variables > Actions: delete the two **repository** secrets with those names. Until then a chat's branch can still reach them.
+5. Make the robot's own key: open shell.cloud.google.com and run `ssh-keygen -t ed25519 -N "" -C robot -f robot`. `cat robot.pub` shows the public half:
+   Settings > Deploy keys > Add deploy key, title `robot`, tick "Allow write access". `cat robot` shows the secret half: add all of it as the environment
+   secret `ROBOT_KEY`. Then run `rm robot robot.pub`.
+6. Run "Auto merge chat branches" once from the Actions tab. Its "checkout" step must be green.
+7. Only then: Settings > Rules > Rulesets > the rule for `main`: tick "Require a pull request before merging" (0 approvals), and add "Deploy keys" to the
+   bypass list. If saving job data ever fails after this, untick it again: nothing else depends on it.
+
+What this does not stop: a chat works on GitHub with the owner's own account, so it could still open **and merge** a pull request. That shows in the
+pull request list. Only a separate GitHub account for the chats would close it.
+
 ## Settings the owner should have on (GitHub > Settings)
 
 - Code security: Dependabot alerts, Dependabot security updates, Secret scanning, **Push protection**, Private
   vulnerability reporting, CodeQL (default setup is fine if the Security watch workflow is not used).
-- Branches: a rule (ruleset) for `main`: block force pushes and deletion.
+- Branches: a rule (ruleset) for `main`: block force pushes and deletion, require a pull request (see "The merge robot's keys").
 - Actions > General: "Read repository contents" as the default token permission; require approval for workflows
   from outside contributors (first-time contributors at least); allow only GitHub's and verified actions.
 - Your GitHub account: two-factor authentication with a passkey or security key.
