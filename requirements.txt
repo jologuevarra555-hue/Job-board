@@ -1,4 +1,9 @@
-beautifulsoup4>=4.15.0
-pypdf>=7.4.2
-markdownify>=1.2.4
-playwright>=1.49.0
+# Exact versions, the packages these need included: a hijacked new release is not picked up by the next collection by itself.
+# Dependabot proposes updates every week and at once for a security fix (.github/dependabot.yml).
+beautifulsoup4==4.15.0
+greenlet==3.5.6
+markdownify==1.2.4
+playwright==1.66.1
+pypdf==7.4.2
+soupsieve==4.1.6
+typing_extensions==4.16.0

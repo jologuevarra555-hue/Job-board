@@ -27,8 +27,8 @@ Setup, once:
 1. Merge the pull request that adds `.github/workflows/review-decision.yml` (GitHub lets only the owner change workflows).
 2. Build the owner script as above and paste it into the owner Apps Script project (keep the first two lines, SHEET_ID
    and OWNER, from the deployed copy), then Deploy > Manage deployments > Edit > New version > Deploy.
-3. In the Apps Script editor, run `makeReviewKey` once and copy the key from the log into GitHub: Settings > Secrets and
-   variables > Actions > New repository secret, named `REVIEW_KEY`.
+3. In the Apps Script editor, run `makeReviewKey` once and copy the key from the log into GitHub: Settings >
+   Environments > `robot` > Add environment secret, named `REVIEW_KEY` (see "The merge robot's keys" in `SECURITY.md`).
 4. Create a fine-grained token on GitHub (Settings > Developer settings > Fine-grained tokens): only the Job-board
    repository, permission Actions: Read and write, nothing else. In Apps Script > Project Settings > Script
    properties, add it as `GITHUB_REVIEW_TOKEN`. Renew it before it expires.

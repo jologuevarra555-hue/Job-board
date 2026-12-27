@@ -4,7 +4,8 @@ name: Review decision
 # run with a signature made with REVIEW_KEY, a secret only the dashboard and this repository's Actions secrets know.
 # Without a valid signature nothing happens, so nobody else (a chat included) can approve or delete anything, even
 # if they can start this workflow.
-#   accept: merges that exact commit of that branch through the normal merge rules; every test still runs.
+#   accept: writes the approval down for that exact commit (refs/approvals/<commit>/<signature>), then starts the merge robot,
+#           which checks the signature again, puts accepted branches first and still runs every test.
 #   reject: deletes that branch, only if it is still at that exact commit.
 on:
   workflow_dispatch:
@@ -28,24 +29,25 @@ on:
         type: string
 
 permissions:
-  contents: write   # merge to main, delete the rejected branch, update the review list
-  actions: write    # start "Publish site" and "Checks" after a merge
+  contents: write   # write down the approval, delete the rejected branch
+  actions: write    # start the merge robot
 
-# Shares the merge robot's group: never merges at the same time as it.
+# One group per branch, so decisions made quickly one after another are all carried out. (They shared the merge robot's group,
+# where GitHub keeps only the newest waiting run: on 2026-12-27 ten of twelve decisions were cancelled.)
 concurrency:
-  group: auto-merge
+  group: review-decision-${{ inputs.branch }}
   cancel-in-progress: false
 
 jobs:
   decide:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 10
+    environment: robot      # its secrets are for main only (SECURITY.md, "The merge robot's keys")
     steps:
       # Rules and scripts always come from main, never from the branch being decided on.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -72,11 +74,25 @@ jobs:
             exit 1
           fi
 
-      # Accept: the normal merge rules, told that the owner accepted this exact commit. Tests still run, in Docker.
-      # Reject: the same run refreshes the dashboard's list (and merges any other branch that is ready).
-      - name: Merge (and refresh the review list)
+      # The approval is only a note that names the commit and carries the dashboard's signature. It gives no rights by itself:
+      # the merge robot checks the signature again, and it counts for that one commit.
+      - name: Accept - write the approval down
+        if: inputs.decision == 'accept'
+        env:
+          BRANCH: ${{ inputs.branch }}
+          SHA: ${{ inputs.sha }}
+          SIGNATURE: ${{ inputs.signature }}
+        run: |
+          if [ "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" != "$SHA" ]; then
+            echo "::error::$BRANCH was not accepted: it changed since you reviewed it (or is already gone). Review it again on the dashboard."
+            exit 1
+          fi
+          SIGNATURE=$(printf %s "$SIGNATURE" | tr 'A-F' 'a-f' | tr -dc '0-9a-f')
+          git push -q --force origin "HEAD:refs/approvals/$SHA/$SIGNATURE"
+          echo "Accepted: $BRANCH goes in first, if its tests pass (see Auto merge chat branches)." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # It also refreshes the dashboard's list. One waiting run is enough for any number of decisions.
+      - name: Start the merge robot
         env:
           GH_TOKEN: ${{ github.token }}
-          REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
-          APPROVED: ${{ inputs.decision == 'accept' && format('{0} {1}', inputs.branch, inputs.sha) || '' }}
-        run: bash scripts/auto-merge.sh
+        run: gh workflow run auto-merge.yml --ref main

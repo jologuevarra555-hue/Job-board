@@ -1,0 +1,18 @@
+name: Chat saved
+
+# A chat saved its work to a chat/... branch. This only rings the bell: "Auto merge chat branches" starts when this ends.
+# GitHub runs this file as it is on the chat's own branch, so it gets no permissions and no secrets. The merge robot itself
+# is always started from main, where a chat cannot change it. Do not add anything here.
+on:
+  push:
+    branches:
+      - "chat/**"
+
+permissions: {}
+
+jobs:
+  saved:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "Saved. The merge robot takes it from here."
