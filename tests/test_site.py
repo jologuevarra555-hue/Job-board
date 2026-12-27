@@ -147,7 +147,8 @@ class PublishedSite(unittest.TestCase):
             self.mod.build(self.tmp / "full")
         report = json.loads((self.tmp / "full" / "health.json").read_text(encoding="utf-8"))
         self.assertIn("here https://jobs.here.ca/1", report["recommendations"][0]["why"])            # pipeline/injection.py
-        self.assertEqual(report["recommendations"][1]["title"], "The site is running out of room")
+        # today's data may add its own note about unsafe job sites in between (pipeline/site_check.py)
+        self.assertIn("The site is running out of room", [r["title"] for r in report["recommendations"][1:3]])
 
     def test_the_owner_hears_in_time_that_publishing_gets_slow(self):
         """The warning follows the timer in the workflow file, so raising one raises the other."""

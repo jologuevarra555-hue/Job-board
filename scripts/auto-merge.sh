@@ -79,17 +79,12 @@ old_approvals() {
   done
 }
 
-# Publish the list of held branches (signed with REVIEW_KEY) to the review-queue branch, if it changed.
+# Publish the list of held branches (signed with REVIEW_KEY) to the review-queue branch, if it changed or was signed
+# with an older key.
 publish_queue() {
   local file blob tree parent commit; file=$(mktemp)
   python3 "$REVIEW" queue "$QLINES" >"$file" || return 0
-  if git cat-file -e origin/review-queue:queue.json 2>/dev/null \
-     && git show origin/review-queue:queue.json | python3 -c '
-import json, sys
-items = lambda text: json.loads(json.loads(text)["payload"])["items"]
-old = sys.stdin.read()
-sys.exit(0 if json.loads(old)["signature"] and items(old) == items(open(sys.argv[1]).read()) else 1)' "$file" 2>/dev/null
-  then return 0; fi
+  if git show origin/review-queue:queue.json >"$file.old" 2>/dev/null && python3 "$REVIEW" up-to-date "$file.old" "$file"; then return 0; fi
   blob=$(git hash-object -w "$file") && tree=$(printf '100644 blob %s\tqueue.json\n' "$blob" | git mktree) || return 0
   parent=$(git rev-parse -q --verify origin/review-queue 2>/dev/null)
   commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Review queue: $(grep -c . "$QLINES") waiting") || return 0

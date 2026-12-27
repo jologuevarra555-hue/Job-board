@@ -271,6 +271,19 @@ class SavingAndMerging(unittest.TestCase):
     def approvals(self):
         return self.hub("for-each-ref", "--format=%(refname)", "refs/approvals/").split()
 
+    def test_a_new_key_signs_the_same_list_again(self):
+        """2026-12-27: the owner made a new key and the dashboard refused the list, because the robot saw no change in it."""
+        self.held("one")
+        commits = []
+        for key in (self.KEY, self.KEY, "n" * 40):
+            said = self.robot(REVIEW_KEY=key)
+            saved = json.loads(self.hub("show", "review-queue:queue.json"))
+            good = hmac.new(key.encode(), b"queue|" + saved["payload"].encode(), hashlib.sha256).hexdigest()
+            self.assertEqual(saved["signature"], good, said)
+            commits.append(self.hub("rev-parse", "review-queue"))
+        self.assertEqual(commits[0], commits[1])                             # nothing new: not published again
+        self.assertNotEqual(commits[1], commits[2])
+
     def test_an_accept_outlives_a_run_without_time(self):
         """2026-12-26: the owner's Accept was lost because the run was out of time."""
         self.approve("one", self.held("one"))

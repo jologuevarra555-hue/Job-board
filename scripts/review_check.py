@@ -12,6 +12,7 @@ so nobody else, a chat included, can approve anything or slip a fake explanation
     python3 scripts/review_check.py flags BASE            changes staged in git, compared with BASE: JSON list of flags
     python3 scripts/review_check.py item BRANCH SHA KIND SUBJECT FLAGS_FILE DETAILS_FILE   one queue entry (JSON line)
     python3 scripts/review_check.py queue LINES_FILE      signed queue.json from the entries
+    python3 scripts/review_check.py up-to-date OLD_FILE NEW_FILE   exit 0 when the published list need not be signed again
     python3 scripts/review_check.py verify DECISION BRANCH SHA SIGNATURE   exit 0 when the dashboard really signed it
 
 Standard library only. This file is part of the merge rules: a chat branch that changes it waits for the owner.
@@ -24,6 +25,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 REPO = "jologuevarra555-hue/Job-board"
 BRANCH_RE = re.compile(r"chat/[A-Za-z0-9._/-]{1,120}")
@@ -301,6 +303,18 @@ def queue(items: list) -> str:
     return json.dumps({"payload": payload, "signature": signature("queue|" + payload)}, indent=1) + "\n"
 
 
+def up_to_date(old: str, new: str) -> bool:
+    """Whether the published list (old) already says this and carries a signature of the key in use now. After the owner makes a new
+    REVIEW_KEY the same list must be signed again, or the dashboard refuses it (2026-12-27)."""
+    try:
+        was, now = json.loads(old), json.loads(new)
+        good = signature("queue|" + was["payload"])
+        return bool(good) and hmac.compare_digest(good, was["signature"]) \
+            and json.loads(was["payload"])["items"] == json.loads(now["payload"])["items"]
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 def verify(decision: str, branch: str, sha: str, given: str) -> bool:
     key = os.environ.get("REVIEW_KEY", "")
     if len(key) < 32 or decision not in ("accept", "reject") or not BRANCH_RE.fullmatch(branch) \
@@ -330,6 +344,8 @@ def main(argv: list) -> int:
     elif argv[:1] == ["queue"] and len(argv) == 2:
         lines = open(argv[1], encoding="utf-8").read().splitlines() if os.path.exists(argv[1]) else []
         sys.stdout.write(queue([json.loads(line) for line in lines if line.strip()]))
+    elif argv[:1] == ["up-to-date"] and len(argv) == 3:
+        return 0 if up_to_date(*(Path(p).read_text(encoding="utf-8") for p in argv[1:])) else 1
     elif argv[:1] == ["verify"] and len(argv) == 5:
         if verify(*argv[1:]):
             return 0
