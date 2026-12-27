@@ -13,10 +13,11 @@ import re
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..htmltext import html_to_text
+from ..public_web import urlopen
 from ..urls import canonical
 from . import listed_jobs
 from .listed_jobs import ParseError

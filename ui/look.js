@@ -3,6 +3,12 @@
 // ?look=new (remembered on this device; ?look=classic switches back).
 (() => {
   "use strict";
+  // Never inside another site's page: it could lay its own buttons over ours, so that a visitor's click deletes stars or signs them
+  // in without their knowing. GitHub Pages cannot send the header that forbids it, so the page hides itself.
+  if (window.top !== window.self) {
+    document.documentElement.style.setProperty("display", "none", "important");
+    return;
+  }
   // Start downloading the jobs now, while the rest of the page is still loading; board.js picks the download up.
   const board = document.documentElement.dataset.board;
   if (board) window.jobsDownload = fetch(board, { cache: "no-cache" });

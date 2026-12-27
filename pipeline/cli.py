@@ -23,7 +23,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from . import injection
+from . import injection, site_check
 from .budget import deadline
 from .run import run_source
 from .sources import ADAPTERS
@@ -232,6 +232,8 @@ def cmd_fetch_enabled(args):
     with saving as on_read:
         rows, any_ok, any_failed = fetch_enabled(ROOT, delay=args.delay, only_slow=args.only_slow, only_new=args.only_new,
                                                  on_read=on_read)
+        if not args.only_new:                     # that run can overlap a collection, which writes the same file
+            site_check.note(ROOT, [(sid, outcome in ("success", "empty"), msg) for sid, _, outcome, msg in rows])
     # Statistics Canada's figures ride along with a real run (not a test's copy of the project); never fails the run
     if not (args.only_slow or args.only_new) and ROOT.resolve() == labour.ROOT:
         rows.append(("labour", "Statistics Canada labour market figures",
@@ -430,5 +432,6 @@ def main(argv=None):
 
 if __name__ == "__main__":
     from . import scrapling_fetch
+    site_check.turn_on()
     scrapling_fetch.turn_on_backup()       # every site gets the free Scrapling backup (never in tests)
     sys.exit(main())

@@ -20,8 +20,9 @@ import threading
 from contextlib import contextmanager
 from urllib.parse import urlsplit
 
-from . import own_scraper
+from . import own_scraper, site_check
 from .fetch import FetchError, refuse_hidden_orders
+from .public_web import web_address
 
 _ONE_AT_A_TIME = threading.Lock()     # sources run in parallel lanes; one browser at a time is plenty
 
@@ -96,6 +97,8 @@ class Visit:
         self._ctx.on("request", lambda r: note(f"{r.method} {r.url}") if r.resource_type in ("document", "xhr", "fetch") else None)
 
     def _open(self, url, frame):
+        if url != "about:blank":
+            web_address(url)
         page = self._ctx.new_page()
         page.route("**/*", lambda route: route.abort() if route.request.resource_type in SKIP_TYPES
                    else route.continue_())
@@ -103,6 +106,9 @@ class Visit:
         if resp is not None and resp.status >= 400:
             page.close()
             raise FetchError(f"{url}: HTTP {resp.status}", status=resp.status)
+        if url != "about:blank":
+            web_address(page.url)                      # where a redirect ended
+            site_check.arrived(url, page.url)
         if not frame:
             return page, (lambda: page)
         page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
@@ -228,7 +234,9 @@ class Visit:
             page, _ = self._open("about:blank", None)
             try:
                 page.on("response", lambda r: got.append(r) if part in r.url and r.status < 400 else None)
-                resp = page.goto(url, wait_until="domcontentloaded", timeout=TIMEOUT_MS)
+                resp = page.goto(web_address(url), wait_until="domcontentloaded", timeout=TIMEOUT_MS)
+                web_address(page.url)
+                site_check.arrived(url, page.url)
                 if resp is not None and resp.status >= 400:
                     raise FetchError(f"{url}: HTTP {resp.status}", status=resp.status)
                 for _ in range(TIMEOUT_MS // 500):

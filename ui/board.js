@@ -1796,7 +1796,8 @@
       posting(j));
   }
 
-  const current = () => { const m = location.hash.match(/^#(?:\/starred)?\/job\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
+  const decoded = s => { try { return decodeURIComponent(s); } catch { return s; } };      // a damaged link must not stop the page
+  const current = () => { const m = location.hash.match(/^#(?:\/starred)?\/job\/(.+)$/); return m ? decoded(m[1]) : null; };
   const keyOf = link => link ? decodeURIComponent(link.hash.slice(link.hash.indexOf("/job/") + 5)) : null;   // the job a card opens
   // Keep the list position when a phone user returns from a posting.
   let listPosition = null;

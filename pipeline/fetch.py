@@ -10,9 +10,10 @@ from http.client import HTTPException
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
-from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
+from urllib.request import HTTPCookieProcessor, Request
 
-from . import injection, own_scraper
+from . import injection, own_scraper, site_check
+from .public_web import opener as public_opener, read_body, urlopen, web_address
 from .robots import Robots
 
 AGENT = "job-pipeline"
@@ -100,13 +101,15 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
     When the site refuses, rate-limits, errors or drops the connection even after the retries, Scrapling tries the same
     address once more (scrapling_fetch.backup_fetch: only while collection runs as a program). If that fails too, the
     original error is raised, with the backup's reason added.
-    Inside the owner's own scraper (own_scraper.py) the page comes from there instead."""
+    Inside the owner's own scraper (own_scraper.py) the page comes from there instead.
+    Only public web addresses are read (public_web.py)."""
+    web_address(url)
     if own_scraper.on():
-        return own_scraper.fetch(on_the_wire(url), expect=expect, retries=retries, max_bytes=max_bytes, backoff=backoff,
-                                 visit=opener)
+        return _theirs(own_scraper.fetch(on_the_wire(url), expect=expect, retries=retries, max_bytes=max_bytes, backoff=backoff,
+                                         visit=opener))
     try:
-        return _fetch_direct(url, expect=expect, timeout=timeout, retries=retries, max_bytes=max_bytes,
-                             backoff=backoff, opener=opener, ua=ua)
+        got = _fetch_direct(url, expect=expect, timeout=timeout, retries=retries, max_bytes=max_bytes,
+                            backoff=backoff, opener=opener, ua=ua)
     except FetchError as e:
         from . import scrapling_fetch
         if not (scrapling_fetch.backup_on() and scrapling_fetch.worth_backing_up(e)):
@@ -116,7 +119,13 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
         except FetchError as b:
             raise FetchError(f"{e}; {b}", status=e.status) from e
         print(f"Scrapling backup read {url} after: {e}", flush=True)
-        return got
+    return _theirs(got)
+
+
+def _theirs(got: Fetched) -> Fetched:
+    """The page, unless the site sent the reader on to someone else's (site_check.py): then FetchError."""
+    site_check.arrived(got.url, got.final_url, got.body)
+    return got
 
 
 def on_the_wire(url: str) -> str:
@@ -125,6 +134,7 @@ def on_the_wire(url: str) -> str:
 
 
 def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, ua) -> Fetched:
+    web_address(url)
     for attempt in range(retries + 1):
         try:
             headers = {"User-Agent": ua, "Accept": "*/*"}
@@ -133,7 +143,7 @@ def _fetch_direct(url, *, expect, timeout, retries, max_bytes, backoff, opener, 
                                 "Accept-Language": "en-CA,en;q=0.9"})
             req = Request(on_the_wire(url), headers=headers)
             with (opener.open(req, timeout=timeout) if opener else urlopen(req, timeout=timeout)) as r:
-                body = r.read(max_bytes + 1)
+                body = read_body(r, max_bytes)
                 if len(body) > max_bytes:
                     raise FetchError(f"{url}: response larger than {max_bytes} bytes")
                 body = unpacked(body, r.headers.get("Content-Encoding"), max_bytes, url)
@@ -163,7 +173,7 @@ def cookie_session():
     anonymous guest-session cookies held in memory only: nothing is saved, nothing is signed in to."""
     if own_scraper.on():
         return functools.partial(fetch, opener=own_scraper.session())
-    return functools.partial(fetch, opener=build_opener(HTTPCookieProcessor(CookieJar())))
+    return functools.partial(fetch, opener=public_opener(HTTPCookieProcessor(CookieJar())))
 
 
 _robots_cache: dict = {}
@@ -184,6 +194,7 @@ def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     """True if robots.txt permits our agent. A missing robots.txt (404) means allowed.
     If robots.txt cannot be read for any other reason we raise, so nothing is fetched.
     Inside the owner's own scraper it is not asked for (owner's rule, 2026-12-24)."""
+    web_address(url)
     if own_scraper.on():
         return True
     s = urlsplit(url)

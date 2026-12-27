@@ -290,7 +290,7 @@ except ImportError:
 class ScraplingPage(unittest.TestCase):
     def test_rendered_page_to_markdown(self):
         class Page:
-            status, url = 200, "https://x/"
+            status, url = 200, "https://jobs.example.ca/"
             html_content = "<html><script>var a</script><h1>Arborist</h1><p>Job ID</p><p>#1445</p><ul><li>One</li></ul></html>"
 
         class Browser:
@@ -298,7 +298,7 @@ class ScraplingPage(unittest.TestCase):
             def fetch(url, **kw):
                 Browser.kw = kw
                 return Page()
-        got = scrapling_fetch.scrape("https://x/", fetcher=Browser)
+        got = scrapling_fetch.scrape("https://jobs.example.ca/", fetcher=Browser)
         md = got.body.decode()
         self.assertIn("# Arborist", md)
         self.assertIn("* One", md)

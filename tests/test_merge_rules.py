@@ -1,4 +1,6 @@
 """How saves of several chats are put together: scripts/check_overlap.py, safe-push.sh and auto-merge.sh."""
+import hashlib
+import hmac
 import importlib.util
 import json
 import os
@@ -249,6 +251,65 @@ class SavingAndMerging(unittest.TestCase):
         self.assertIn("No time left for: one".replace("one", "chat/one"), self.robot(TIME_LIMIT="-1"))
         self.assertEqual(self.waiting(), ["one"])
         self.assertFalse((self.dir / "gh.log").exists())                                           # no endless new runs
+
+    KEY = "k" * 40
+
+    def held(self, name):
+        """A branch that changes instructions, so it waits for the owner. Returns its commit."""
+        chat = self.clone(name)
+        (chat / "CLAUDE.md").write_text(name)
+        self.run_in(chat, "git", "add", "-A")
+        self.run_in(chat, "git", "commit", "-qm", f"wip: {name}")
+        self.push(name)
+        return self.run_in(chat, "git", "rev-parse", "HEAD").strip()
+
+    def approve(self, name, sha, key=KEY):
+        """What review-decision.yml keeps after an Accept."""
+        signature = hmac.new(key.encode(), f"decision|accept|chat/{name}|{sha}".encode(), hashlib.sha256).hexdigest()
+        self.run_in(self.dir / name, "git", "push", "-q", "origin", f"origin/main:refs/approvals/{sha}/{signature}")
+
+    def approvals(self):
+        return self.hub("for-each-ref", "--format=%(refname)", "refs/approvals/").split()
+
+    def test_an_accept_outlives_a_run_without_time(self):
+        """2026-12-26: the owner's Accept was lost because the run was out of time."""
+        self.approve("one", self.held("one"))
+        self.robot(REVIEW_KEY=self.KEY, TIME_LIMIT="-1")
+        self.assertEqual((self.waiting(), len(self.approvals())), (["one"], 1))
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual((self.waiting(), self.approvals()), ([], []), said)
+        self.assertEqual(self.hub("log", "-1", "--format=%s", "main"), "Build 2: one")
+
+    def test_what_the_owner_accepted_goes_first(self):
+        self.branch("one", (A, B, X))
+        self.push("one")
+        self.approve("two", self.held("two"))
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(), ["Build 3: one", "Build 2: two", "Build 1: start"], said)
+
+    def test_only_the_dashboards_accept_of_that_exact_commit_counts(self):
+        old = self.held("one")
+        self.approve("one", old, key="z" * 40)                              # made up by someone without the key
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.waiting(), ["one"], said)
+        self.approve("one", old)
+        (self.dir / "one" / "CLAUDE.md").write_text("something else")        # changed after the owner looked
+        self.run_in(self.dir / "one", "git", "commit", "-qam", "wip: more")
+        self.push("one")
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual((self.waiting(), self.approvals()), (["one"], []), said)      # and the old accept is thrown away
+
+    def test_an_accept_is_used_up_by_a_failed_test(self):
+        chat = self.clone("one")
+        (chat / "CLAUDE.md").write_text("x")
+        (chat / "sources.json").unlink()
+        self.run_in(chat, "git", "add", "-A")
+        self.run_in(chat, "git", "commit", "-qm", "wip: one")
+        self.push("one")
+        self.approve("one", self.run_in(chat, "git", "rev-parse", "HEAD").strip())
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertIn("TESTS FAILED", said)
+        self.assertEqual((self.waiting(), self.approvals()), (["one"], []), said)
 
     def test_safe_push_takes_in_what_another_chat_saved(self):
         mine = self.branch("mine", (A, B, X))

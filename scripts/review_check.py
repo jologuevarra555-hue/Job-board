@@ -30,7 +30,8 @@ BRANCH_RE = re.compile(r"chat/[A-Za-z0-9._/-]{1,120}")
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 
 CODE = (".py", ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".gs", ".html", ".htm", ".yml", ".yaml", ".css", ".toml")
-SKIP = ("data/", "tests/fixtures/", "trial/")                  # job text and saved pages, not code
+SKIP = ("data/", "tests/fixtures/")                            # job text and saved pages, not code ...
+PROGRAM = (".py", ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".gs", ".pth", ".so")   # ... but a program there is code: it can be imported
 RULE_FILES = ("scripts/review_check.py", "tests/test_review_check.py", "pipeline/security_scan.py",
               "tests/test_security.py", "tests/test_safefetch.py")   # they contain the risky words on purpose
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
@@ -66,9 +67,9 @@ RULES = {
         advice="Reject unless the old tests were replaced by better ones."),
     "security_files": dict(
         level="check", title="Changes a safety part of the project",
-        why="This change edits a file that protects the project: the security scanner, the safe web reader, the "
-            "scam filter, the page's security rules, the Firebase rules, the dashboard code or the list of files git "
-            "must never save. Mistakes here can quietly switch a protection off.",
+        why="This change edits a file that protects the project: visitors' sign-in, how job pages are read safely, the "
+            "security scanner, the scam filter, the page's security rules, the Firebase rules, the dashboard code or the "
+            "list of files git must never save. Mistakes here can quietly switch a protection off.",
         check="Did you ask for a change to this protection? Does the chat's description match what changed?",
         advice="Accept if you asked for it. If you did not, reject and ask a chat to explain the change first."),
     "instructions": dict(
@@ -92,6 +93,12 @@ RULES = {
             "what code really does from a person reading it.",
         check="There should be no reason for invisible characters or scrambled code in this project.",
         advice="Reject and ask a chat to redo the change in plain, readable code."),
+    "disguised": dict(
+        level="danger", title="Adds a shortcut or a file with a disguised name",
+        why="This change adds a link that points to another file, a link to another project, or a file whose name has unusual "
+            "characters. These can make a check look at one thing while something else gets published.",
+        check="There should be no reason for any of these in this project.",
+        advice="Reject and ask a chat to redo the change with ordinary files and names."),
     "binary": dict(
         level="check", title="Adds or changes a file that cannot be read as text",
         why="This change adds or replaces a file that is not text (a program, an archive, a font, a picture). "
@@ -134,10 +141,18 @@ RUN = re.compile(
     r"document\.write\s*\(|set(?:Timeout|Interval)\s*\(\s*[\"'`]|import\s*\(\s*[\"'`]https?:|"
     r"(?:curl|wget)\b[^|\n]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|base64\s+(?:-d|--decode)[^|\n]*\|\s*(?:ba)?sh\b")
 URL = re.compile(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
+# Tests may set a pretend Firecrawl key, but have no business with the keys that can change the project.
+PROJECT_KEYS = re.compile(r"GITHUB_TOKEN|GH_TOKEN|ACTIONS_(?:RUNTIME|ID_TOKEN|CACHE)|extraheader|includeIf|\.git/config|"
+                          r"git-credentials|\.netrc|credential\.helper|REVIEW_KEY", re.I)
 FACING = ("ui/", "reports/", "scripts/build_site.py")              # loaded by visitors' browsers or the dashboard
-SECURITY_FILES = ("pipeline/security_scan.py", "pipeline/safefetch.py", "pipeline/trust.py", "pipeline/injection.py",
-                  "pipeline/approved_pages.json", "firestore.rules",
-                  "tests/test_security.py", ".gitignore")
+SECURITY_FILES = (
+    "pipeline/security_scan.py", "pipeline/safefetch.py", "pipeline/trust.py", "pipeline/injection.py",
+    "pipeline/approved_pages.json", "pipeline/public_web.py", "firestore.rules",
+    "tests/test_security.py", "tests/test_public_web.py", ".gitignore",
+    "ui/account.js", "ui/drive.js",                                      # visitors' sign-in and their saved data
+    "pipeline/site_check.py", "tests/test_site_check.py", "pipeline/fetch.py", "pipeline/browser.py",
+    "pipeline/scrapling_fetch.py", "pipeline/firecrawl.py", "pipeline/own_scraper.py", "pipeline/anyway.py",   # how pages are read
+)
 OWN_HOSTS = ("jologuevarra555-hue.github.io", "github.com", "www.w3.org")
 LINK_ONLY = re.compile(r"<a\s[^>]*href=", re.I)                     # a link the visitor clicks, not something loaded
 INSTRUCTIONS = ("CLAUDE.md", "AGENTS.md", ".mcp.json", "scripts/safe-push.sh", "scripts/session-start.sh")
@@ -145,29 +160,33 @@ INSTRUCTION_DIRS = (".claude/", ".agents/", ".devcontainer/", ".github/", ".vsco
 PACKAGES = re.compile(r"(^|/)(requirements[^/]*\.txt|package(-lock)?\.json|pyproject\.toml|Pipfile(\.lock)?|"
                       r"poetry\.lock|yarn\.lock|pnpm-lock\.yaml|setup\.py|setup\.cfg)$")
 INSTALL = re.compile(r"\b(pip3?|npm|npx|yarn|pnpm|apt(-get)?|brew|gem|cargo)\s+(install|add|i)\b")
+NAME = re.compile(r"[^\W_][\w .,&()+@'’-]*(?:/[\w.][\w .,&()+@'’-]*)*|\.[\w][\w./-]*")          # letters of any language, no control characters or quotes
 TEST_DEF = re.compile(r"^\s*(async\s+)?def\s+test_\w+|^\s*test\s*\(\s*[\"'`]")
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], check=True, capture_output=True, text=True,
+    return subprocess.run(["git", "-c", "core.quotePath=false", *args], check=True, capture_output=True, text=True,
                           encoding="utf-8", errors="replace").stdout
 
 
 def changes(base: str) -> dict:
     """What the staged change does to each file: added and removed lines (with line numbers) and binary files."""
     files: dict = {}
-    for line in git("diff", "--cached", "--numstat", "--no-renames", base).splitlines():
+    for line in filter(None, git("diff", "--cached", "--numstat", "-z", "--no-renames", base).split("\0")):
         added, removed, path = line.split("\t", 2)
-        files[path] = {"added": [], "removed": [], "binary": added == "-" and removed == "-"}
+        files[path] = {"added": [], "removed": [], "binary": added == "-" and removed == "-", "link": False}
+    rows = git("diff", "--cached", "--raw", "-z", "--no-renames", base).split("\0")
+    for about, path in zip(rows[::2], rows[1::2]):
+        files[path]["link"] = about.split()[1] in ("120000", "160000")        # a symbolic link, or another project (submodule)
     path, number, header = None, 0, False
-    for line in git("diff", "--cached", "--no-color", "--no-renames", "-U0", base).splitlines():
+    for line in git("diff", "--cached", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "-U0", base).split("\n"):
         if line.startswith("diff --git"):
             path, header = None, True
         elif header and line.startswith("--- "):
-            path = line[6:] if line.startswith("--- a/") else None      # kept for a deleted file
+            path = line[6:].rstrip("\t") if line.startswith("--- a/") else None      # kept for a deleted file
         elif header and line.startswith("+++ "):
             if line.startswith("+++ b/"):
-                path = line[6:]
+                path = line[6:].rstrip("\t")                # git ends a name with spaces in it with a tab
         elif line.startswith("@@"):
             header = False
             m = re.search(r"\+(\d+)", line)
@@ -211,7 +230,11 @@ def check(base: str) -> list:
         if path.startswith("tests/"):
             removed_tests += sum(bool(TEST_DEF.search(t)) for _, t in f["removed"])
             added_tests += sum(bool(TEST_DEF.search(t)) for _, t in f["added"])
-        if path.startswith(SKIP):
+        if f["link"] or not NAME.fullmatch(path):
+            flag("disguised", path)
+        if path.rpartition("/")[2] == ".gitattributes":        # can leave files out of the tests, or hide what changed in them
+            flag("security_files", path)
+        if path.startswith(SKIP) and not path.endswith(PROGRAM):
             continue
         if path in INSTRUCTIONS or path.startswith(INSTRUCTION_DIRS):
             flag("instructions", path)
@@ -229,6 +252,8 @@ def check(base: str) -> list:
         for number, text in f["added"]:
             if HIDDEN.search(text) or (is_code and len(text) > 2000):
                 flag("hidden", path, number, text)
+            if is_code and is_test and path not in RULE_FILES and PROJECT_KEYS.search(text):
+                flag("secrets", path, number, text)
             if not is_code or path in RULE_FILES or is_test:       # tests run in a sealed container
                 continue
             if SECRET.search(text):

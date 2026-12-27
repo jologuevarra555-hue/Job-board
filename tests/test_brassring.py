@@ -117,6 +117,7 @@ class PressFirst(unittest.TestCase):
                 pass
 
             def goto(self, url, **kw):
+                self.url = url
                 self.log.append("goto")
 
             def wait_for_selector(self, sel, **kw):

@@ -9,7 +9,7 @@ Public pages only: nothing is signed in to, filled in or sent."""
 import functools
 from urllib.parse import urlsplit
 
-from . import own_scraper, scrapling_fetch
+from . import own_scraper, scrapling_fetch, site_check
 from .fetch import BROWSER_UA, FetchError, _fetch_direct, cookie_session, fetch as ordinary_fetch, robots_allows
 from .trust import trusted_host
 
@@ -55,7 +55,7 @@ def read(url, *, theirs, expect=None, timeout=20, retries=1, max_bytes=15_000_00
 
 def _from_them(got, theirs):
     if not theirs(_host(got.final_url or got.url)):
-        raise FetchError(f"{got.url}: the site sent the reader on to {_host(got.final_url)}, which is not the employer's. Not read")
+        site_check.refuse(got.url, f"it sends the reader on to {_host(got.final_url)}, which is not the employer's")
     return got
 
 
@@ -91,5 +91,5 @@ def looking(host) -> bool:
 def reader(source) -> tuple:
     """(fetch_fn, robots_fn) for an employer with "read_anyway". Guest cookies are kept for this run, as a browser does (PeopleSoft)."""
     def theirs(host):
-        return trusted_host(host, source)
+        return bool(host) and trusted_host(host, source)          # no host at all (file:///...) is nobody's site
     return functools.partial(read, theirs=theirs, opener=cookie_session().keywords["opener"]), functools.partial(may_read, theirs=theirs)

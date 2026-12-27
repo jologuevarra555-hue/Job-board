@@ -15,13 +15,14 @@ import json
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from ..abroad import abroad, names_canada
 from .. import own_scraper
 from ..fetch import UA, FetchError, Fetched, fetch as default_fetch, robots_allows as default_robots, utcnow, wait_after
 from ..htmltext import html_to_text
 from ..locations import resolve
+from ..public_web import urlopen
 from . import listed_jobs
 from .listed_jobs import ParseError
 
