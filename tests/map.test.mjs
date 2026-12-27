@@ -16,6 +16,14 @@ const jobs = [
 ];
 const group = filter => locations(jobs, filter, towns, j => j.name, setImmediate, () => true);
 
+test("local employers use their verified town and national employers use hiring sites", async () => {
+  const roles = [{source:"city", name:"City", _cities:["AB|Acheson"]},
+    {source:"national", name:"National", _cities:["AB|Edmonton","ON|Sudbury"]}];
+  const result = await locations(roles, {}, towns, j=>j.name, setImmediate, ()=>true, new Map([["city","AB|Edmonton"]]));
+  assert.deepEqual(result.towns.map(t=>[t.label,[...t.employers.keys()]]),
+    [["Edmonton, AB",["City","National"]],["Sudbury, ON",["National"]]]);
+});
+
 test("one placement per listed town and one employer per town, regardless of posting count", async () => {
   const result = await group({});
   assert.equal(result.mapped, 3);

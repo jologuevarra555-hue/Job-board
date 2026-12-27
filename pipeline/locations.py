@@ -324,7 +324,7 @@ def sites(text, hint):
             # Some Québec street addresses end with the city without a comma.
             part = re.sub(r"^.*\b(?:rue|chemin|avenue|boulevard)\s+\S+\s+", "", part, flags=re.I)
         part = re.sub(r"^(?:city of|town of|municipality of|various locations in|locations? in|other locations? - |a vacancy in)\s*", "", part, flags=re.I)
-        part = re.split(r"\s+(?:may|will|depending|with|offices?|downtown|or other|on a)\b", part, flags=re.I)[0]
+        part = re.split(r"\s+(?:may|will|depending|with|downtown|or other|on a)\b", part, flags=re.I)[0]
         k = key(part)
         if k in {"", "ca", "canada", "remote", "hybrid", "various", "multiple", "main", "central", "downtown", "north", "south", "east", "west", "ontario", "unknown", "hall", "fairmont", "station", "office", "conservation", "science"}:
             continue
@@ -405,9 +405,37 @@ if _EMPLOYERS.exists():
     add_homes(json.loads(_EMPLOYERS.read_text(encoding="utf-8"))["sources"])
 
 
-def resolve(source, location, description, url="", title=""):
+WORK_FIELD = re.compile(r"(?im)^\s*(?:[-•*]\s*)?(?:(?:primary|other|additional|alternate|possible) )?(?:work locations?|work sites?|work address|place of work|lieux? de travail)\s*:[ \t]*(.*)$")
+
+
+def work_fields(description):
+    """Preserve explicit work addresses and any consecutive rows in their location list."""
+    rows = []
+    matches = list(WORK_FIELD.finditer(description))
+    if matches:
+        matches.extend(re.finditer(r"(?im)^\s*(?:additional|alternate|other|eligible) locations?\s*:[ \t]*(.*)$", description))
+    for match in sorted(matches, key=lambda item: item.start()):
+        field = match[1].strip()
+        if field and not NON_SITE.search(field):
+            rows.append(SENTENCE_END.split(field, maxsplit=1)[0])
+        following = description[match.end():].lstrip("\r\n").splitlines()
+        rows.extend(location_lines(following, 0, True))
+    return list(dict.fromkeys(rows))
+
+
+def resolve(source, location, description, url="", title="", *, fields=None):
     local = LOCAL.get(source)
     hint = local[-2:] if local else REGIONAL.get(source)
+    fields = work_fields(description) if fields is None else fields
+    advertised = location
+    if fields:
+        # The employer can distinguish the actual worksite from the advertised recruiting cities.
+        explicit = "; ".join(fields)
+        if not any(town for _, town in sites(explicit, hint)):
+            if local and source in BUILDINGS_ONLY and not re.search(r"remote|virtual|télétravail", explicit, re.I):
+                return {hint: [local[:-3]]}, False
+            return {code: [] for code, _ in sites(explicit, hint)}, True
+        location, description, url, title = explicit, "", "", ""
     regions = {}
 
     def add(text):
@@ -440,7 +468,7 @@ def resolve(source, location, description, url="", title=""):
             location = "; ".join(next((meant for words, meant in PLACES[source].items() if re.fullmatch(words, part, re.I)), part)
                                  for part in map(str.strip, location.split(";")))
     location = province_first(location)
-    if source in BUILDINGS_ONLY:
+    if source in BUILDINGS_ONLY and not fields:
         # the location is a school or building name ("Bannerman", "Highfield Building"), and some school names are
         # also neighbourhoods or hamlets elsewhere: these employers work in one city only
         return {hint: [local[:-3]]}, False
@@ -471,14 +499,15 @@ def resolve(source, location, description, url="", title=""):
             open_area = True
 
     coverage(location)
+    if fields:
+        coverage(advertised)
+        if advertised_more := MORE.search(advertised):
+            expected = max(expected, 1 + int(advertised_more[1]))
     if (not any(regions.values()) or multi or more or not local or len(regions) > 1
             or re.search(r"(?im)^\s*(?:(?:work|job|additional|other) )?(?:locations(?:\(s\))?|location\(s\)|work sites|lieux de travail)\s*[:\n]", description)):
         for line in evidence(description):
             coverage(line)
             add(line)
-    if multi or not any(regions.values()):
-        for group in re.findall(r"\(([^()]+)\)", title):
-            add(group)
     if not any(regions.values()) and "/job/" in url:
         slug = unquote(url.split("/job/", 1)[1].split("/")[0])
         if source == "canadapost" and slug[-2:] in PROVINCES:
@@ -490,12 +519,10 @@ def resolve(source, location, description, url="", title=""):
                 if town:
                     regions[code].append(town)
                     break
-        else:
-            add(slug.replace("-", " "))
-            if not any(regions.values()) and ".myworkday" in url:       # "Toronto-40-King-St-W-Corp", "Montral-Quebec-CAN"
-                from .workday_place import place
-                add(place(url) or "")
-    if local and (not any(regions.values()) or not location or multi or source == "toronto"):
+        elif ".myworkday" in url:
+            from .workday_place import place
+            add(place(url) or "")
+    if local and not fields and not any(regions.values()) and not re.search(r"\b(?:remote|virtual|anywhere|télétravail)\b", location, re.I):
         if local[:-3] not in regions.setdefault(hint, []):
             regions[hint].append(local[:-3])
     broad = re.search(r"\b(?:across|within|throughout|anywhere in|remote in) (.+)$", location, re.I)

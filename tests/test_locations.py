@@ -10,6 +10,16 @@ from pipeline.sources.listed_jobs import save
 
 
 class Locations(unittest.TestCase):
+    def test_work_address_overrides_recruitment_city_and_office_brand(self):
+        text = ("You will work from Rogers offices 4-5 days per week.\n"
+                "Work Location: Rogers Tower 1067 West Cordova Street (7854), Vancouver, BC")
+        self.assertEqual(resolve("rogers", "Calgary, AB, CA +1 more…", text), ({"BC": ["Vancouver"]}, True))
+        self.assertEqual(resolve("rogers", "", text.splitlines()[0])[0], {})
+        self.assertEqual(resolve("edmonton", "Edmonton, AB", "Work Location: Remote across Canada"), ({}, True))
+        self.assertEqual(resolve("x", "", "", "https://example.org/job/Rogers/", "Advisor (Rogers)")[0], {})
+        self.assertEqual(resolve("x", "Calgary", text + "\nAdditional locations: Edmonton, AB")[0],
+                         {"BC": ["Vancouver"], "AB": ["Edmonton"]})
+
     def test_all_twenty_towns_from_one_posting(self):
         towns = ["Wetaskiwin", "Edmonton", "Calgary", "Camrose", "Leduc", "Red Deer", "Lethbridge",
                  "Medicine Hat", "Grande Prairie", "St. Albert", "Sherwood Park", "Airdrie", "Banff",

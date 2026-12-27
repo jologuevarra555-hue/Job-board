@@ -49,7 +49,7 @@ export function distanceStep(scale) {
 }
 
 // One job can appear in many towns, but only once in each. Match Job Lens's grouping by employer name.
-export async function locations(jobs, filter, coords, employerOf, soon, active) {
+export async function locations(jobs, filter, coords, employerOf, soon, active, homes) {
   const byTown = new Map(), employers = new Set();
   let mapped = 0, checked = 0, until = performance.now() + 8;
   for (const job of jobs) {
@@ -59,7 +59,8 @@ export async function locations(jobs, filter, coords, employerOf, soon, active) 
       until = performance.now() + 8;
     }
     let included = false, name;
-    for (const key of job._cities) {
+    const home = homes?.get(job.source);
+    for (const key of home ? [home] : job._cities) {
       if (!coords[key]) continue;
       if (filter.nearby ? !(filter.nearby.map.get(key) <= filter.nearby.km)
           : filter.place ? filter.place !== key : filter.province && !key.startsWith(filter.province + "|")) continue;
@@ -207,8 +208,9 @@ const provinces = [
 const compact = new Intl.NumberFormat("en-CA", {notation: "compact", maximumFractionDigits: 1});
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
-export function showMap({$, el, icon, plain, number, employerOf, places, shapes, Supercluster, loadDetail, total}) {
-  const {towns, mapped} = places, modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
+export function showMap({$, el, icon, plain, number, employerOf, places, employerPlaces, shapes, Supercluster, loadDetail, total}) {
+  const jobPlaces = places, modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
+  let {towns, mapped} = places;
   const surface = $("mapSurface"), ctx = surface.getContext("2d");
   const ground = $("mapGround"), base = ground.getContext("2d",{alpha:false});
   const layer = document.createElement("canvas"), tip = $("mapTip"), heat = $("mapHeat");
@@ -285,8 +287,6 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
       } catch { unavailable(); }
     }, 90);
   }
-  const gap = total - mapped;
-  $("mapOmitted").textContent = gap ? unit(gap, "job") + " without a confirmed town." : "";
   $("mapSummary").hidden = false;
   find.value = "";
   tip.hidden = true;
@@ -357,6 +357,12 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
   }
   const rank = (a, b) => b.count - a.count || a.label.localeCompare(b.label);
   function category(employers) {
+    places = employers ? employerPlaces : jobPlaces;
+    ({towns, mapped} = places);
+    const gap = total - mapped;
+    $("mapOmitted").textContent = gap ? unit(gap, "job") + " without a confirmed town in this view." : "";
+    if (selected) selected = towns.find(t => t.label === selected.label);
+    if (region) region = towns.filter(t => region.some(old => old.label === t.label));
     companies = employers;
     company = null;
     $("mapJobs").setAttribute("aria-pressed", String(!companies));
@@ -378,6 +384,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, shapes,
   heat.onchange = redraw;
 
   function fit(items) {
+    if (!items.length) { cx = cy = 0; scale = Math.min(width/6000,height/5000); return; }
     const xs = items.map(t => t.x), ys = items.map(t => t.y);
     const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
     cx = (left + right) / 2;

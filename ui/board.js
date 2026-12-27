@@ -1006,11 +1006,18 @@
       ]);
       if (!active()) return;
       geography = shapes;
-      const places = mappedSearches.get(currentSearch) ??
-        await module.locations(currentSearch.local, currentSearch.f, towns, employerOf, soon, active);
+      let layers = mappedSearches.get(currentSearch);
+      if (!layers) {
+        const args = [currentSearch.local, currentSearch.f, towns, employerOf, soon, active];
+        const homes = new Map(state.data.sources.filter(s => s.homeTown).map(s => [s.id,s.homeTown]));
+        const jobs = await module.locations(...args);
+        if (!active()) return;
+        layers = [jobs, await module.locations(...args, homes)];
+      }
       if (!active()) return;
-      mappedSearches.set(currentSearch, places);
-      if (!places.towns.length) {
+      const [places, employerPlaces] = layers;
+      mappedSearches.set(currentSearch, layers);
+      if (!places.towns.length && !employerPlaces.towns.length) {
         $("mapStatus").textContent = listOf(currentSearch).length
           ? "No confirmed towns for these results. Try a wider area in Job Lens."
           : "No matching jobs. Clear your search or adjust Job Lens.";
@@ -1018,7 +1025,7 @@
       }
       $("mapStatus").hidden = true;
       $("mapBody").hidden = false;
-      module.showMap({$, el, icon, plain, number, employerOf, places, shapes, Supercluster, loadDetail,
+      module.showMap({$, el, icon, plain, number, employerOf, places, employerPlaces, shapes, Supercluster, loadDetail,
         total: listOf(currentSearch).length});
     } catch {
       if (!active()) return;
