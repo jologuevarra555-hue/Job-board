@@ -21,7 +21,7 @@ from contextlib import contextmanager
 from urllib.parse import urlsplit
 
 from . import own_scraper
-from .fetch import FetchError
+from .fetch import FetchError, refuse_hidden_orders
 
 _ONE_AT_A_TIME = threading.Lock()     # sources run in parallel lanes; one browser at a time is plenty
 
@@ -30,6 +30,13 @@ SKIP_TYPES = {"image", "font", "media"}
 # (Victoriaville and Blainville have a yes of 2026-12-23 too, but their jobs turned out to open at their own address: nothing to press.)
 MAY_PRESS = {"www.ere.gnb.ca"}
 TIMEOUT_MS = 60_000
+
+
+def _checked(url, pages: list) -> list:
+    """The pages, unless one hides orders for an AI (pipeline/injection.py): then FetchError."""
+    for html in pages:
+        refuse_hidden_orders(url, html)
+    return pages
 
 
 def available() -> bool:
@@ -156,7 +163,7 @@ class Visit:
                 page.close()
         except self._error as e:
             raise FetchError(f"{url}: the browser could not read the page ({str(e).splitlines()[0][:200]})") from e
-        return out
+        return _checked(url, out)
 
     def open_each(self, url, *, row, rows, shown, next_button, max_pages, step_ms=1000):
         """Opens the list at `url`, presses the item `row` (a CSS selector), then the page's own `next_button`, and gives
@@ -181,7 +188,9 @@ class Visit:
                         return
                     page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
                     last = now
-                    yield page.content()
+                    content = page.content()
+                    refuse_hidden_orders(url, content)
+                    yield content
                     btn = page.query_selector(next_button)
                     if btn is None or not btn.is_enabled() or btn.get_attribute("aria-disabled") == "true":
                         return
@@ -205,7 +214,7 @@ class Visit:
                         pass                           # the reader decides what an unexpected page means
                 page.wait_for_timeout(settle_ms)
                 page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
-                return page.url, [f.content() for f in page.frames]
+                return page.url, _checked(url, [f.content() for f in page.frames])
             finally:
                 page.close()
         except self._error as e:
@@ -253,7 +262,7 @@ class Visit:
                 opened = self._ctx.pages[before + 1:]              # a job that comes up in a window of its own
                 shown = opened[-1] if opened else page
                 shown.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
-                return shown.url, [f.content() for f in shown.frames]
+                return shown.url, _checked(url, [f.content() for f in shown.frames])
             finally:
                 for p in (*opened, page):
                     p.close()
@@ -271,7 +280,7 @@ class Visit:
                     except self._error:
                         pass                           # the reader decides what an unexpected page means
                 page.wait_for_load_state("networkidle", timeout=TIMEOUT_MS)
-                return target().content()
+                return _checked(url, [target().content()])[0]
             finally:
                 page.close()
         except self._error as e:

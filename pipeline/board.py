@@ -191,7 +191,7 @@ def _entry(j: dict, known: tuple) -> tuple:
     if sid in bad_sources:
         verdict, reasons = "hide", [f"the site failed the check: {'; '.join(bad_sources[sid])}"]
     if verdict == "hide":
-        return None, {"title": _text(j.get("title")), "source": sid, "reasons": reasons}
+        return None, {"title": _text(j.get("title")), "source": sid, "url": safe_url(j.get("posting_url")), "reasons": reasons}
     x = _job(j)
     if "browser_observation" in j.get("warnings", []):
         x["browser_checked"] = j["retrieved_at"]

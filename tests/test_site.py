@@ -137,11 +137,17 @@ class PublishedSite(unittest.TestCase):
         self.assertGreater(fit["roomFor"], fit["jobs"])
         report = json.loads((self.out / "health.json").read_text(encoding="utf-8"))
         self.assertFalse([r for r in report["recommendations"] if "room" in r["title"]])
+        flagged = {"title": "x", "source": "here", "url": "https://jobs.here.ca/1", "reasons": ["asks an AI to run a command"]}
+
+        def with_a_flagged_page(*a, **k):
+            board = real_board(*a, **k)
+            return {**board, "hidden": [*board["hidden"], flagged]}
         with patch.object(self.mod, "advice", lambda fit: [{"title": "The site is running out of room", "why": "It is full."}]), \
-                patch.object(self.mod, "build_board", real_board):
+                patch.object(self.mod, "build_board", with_a_flagged_page):
             self.mod.build(self.tmp / "full")
         report = json.loads((self.tmp / "full" / "health.json").read_text(encoding="utf-8"))
-        self.assertEqual(report["recommendations"][0]["title"], "The site is running out of room")
+        self.assertIn("here https://jobs.here.ca/1", report["recommendations"][0]["why"])            # pipeline/injection.py
+        self.assertEqual(report["recommendations"][1]["title"], "The site is running out of room")
 
     def test_the_owner_hears_in_time_that_publishing_gets_slow(self):
         """The warning follows the timer in the workflow file, so raising one raises the other."""

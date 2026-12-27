@@ -120,6 +120,8 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
         "extracted_by": {**by, **({"location": basis} if basis else {})},
         "extractor_version": EXTRACTOR_VERSION,
     }
+    if p.get("withheld"):
+        job["withheld"] = p["withheld"]["reasons"]            # pipeline/injection.py; trust.check_job keeps it off the board
     values = {**job, "location": location}
     job["gaps"] = [k for k in GAP_FIELDS if not values.get(k)]
     job["warnings"] = warnings

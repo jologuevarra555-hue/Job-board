@@ -34,7 +34,7 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 from . import own_scraper
-from .fetch import FetchError, Fetched, utcnow
+from .fetch import FetchError, Fetched, refuse_hidden_orders, utcnow
 
 TIMEOUT_MS = 60_000
 WAIT_MS = 3_000          # after the page's network goes quiet, give the application a moment to fill in the posting
@@ -85,7 +85,8 @@ def reset_backup(on=False) -> None:
 def worth_backing_up(e: FetchError) -> bool:
     """Refused, rate-limited, a server error or no connection. Not "page gone" (404/410): that is a real answer."""
     msg = str(e)
-    if "larger than" in msg or "expected " in msg or "CERTIFICATE_VERIFY_FAILED" in msg:      # a broken certificate: not safe
+    if "larger than" in msg or "expected " in msg or "CERTIFICATE_VERIFY_FAILED" in msg \
+            or "[page withheld" in msg:                                  # a broken certificate or hidden orders for an AI: not safe
         return False
     return e.status is None or e.status in BACKUP_STATUS or e.status >= 500
 
@@ -272,6 +273,7 @@ def scrape(url: str, *, fetcher=None, wait_selector="h2", raw=False) -> Fetched:
     html = page.html_content if hasattr(page, "html_content") else page.body
     if isinstance(html, bytes):
         html = html.decode("utf-8", errors="replace")
+    refuse_hidden_orders(url, str(html))         # Markdown would no longer show what was hidden
     body = (str(html) if raw else to_markdown(str(html))).encode("utf-8")
     if not body.strip():
         raise FetchError(f"{url}: Scrapling returned an empty page")

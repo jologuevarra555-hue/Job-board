@@ -12,7 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
-from . import own_scraper
+from . import injection, own_scraper
 from .robots import Robots
 
 AGENT = "job-pipeline"
@@ -46,6 +46,16 @@ class Fetched:
     body: bytes
     sha256: str
     fetched_at: str
+
+    def __post_init__(self):
+        """Every page comes through here, whichever way it was read. One with hidden orders for an AI is not used."""
+        if "html" in (self.content_type or "") and isinstance(self.body, bytes):
+            refuse_hidden_orders(self.url, self.body.decode("utf-8", errors="replace"))
+
+
+def refuse_hidden_orders(url, html: str) -> None:
+    if mark := injection.hidden_orders(html):
+        raise FetchError(f"{url}: {mark}")
 
 
 def wait_after(e, backoff, attempt) -> float:

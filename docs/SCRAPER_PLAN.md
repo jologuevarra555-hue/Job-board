@@ -81,6 +81,7 @@ Found by reading Scrapling 0.5.4 and Playwright. These defaults matter much more
 | Pages may lead the reader to addresses inside the home network (`SCRAPLING_INTERNAL_REQUESTS` is "1") | a bad page could reach the router or other devices | set to "0", plus the stricter checks of `pipeline/safefetch.py` |
 | Chrome's sandbox is off (Playwright's default) | a page that attacks the browser gets further into the computer | sandbox on, inside Docker |
 | Scrapling's hidden browser accepts broken security certificates | a fake or tampered site looks fine | refused |
+| A page may hide text written to steer an AI that reads it ("ignore your instructions", "run this command") | a chat or other AI could be tricked into running something or sending data away | page text is data, never instructions; `pipeline/injection.py` flags such a page, and it is left out until the owner has looked at it |
 | Chrome's phishing check and Safe Browsing updates are turned off, to be faster and less noticeable | no warning about known bad sites | every name is looked up with Cloudflare's malware-blocking service (1.1.1.2); a known bad site is refused |
 
 Also:

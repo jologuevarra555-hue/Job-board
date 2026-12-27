@@ -265,7 +265,7 @@ def save_in_countries(source, out_root, rows, *, read, wanted, lastmods=None, pa
             if own:
                 every = [t for w in [own, *sorted(towns.get(p["canonical_url"], []))] for t in w.split("; ")]
                 p["structured"]["location"] = "; ".join(dict.fromkeys(every))
-    keep = [p for p in here if p.get("document_text") or p.get("document_fetched_at")]
+    keep = [p for p in here if p.get("document_text") or p.get("document_fetched_at") or p.get("withheld")]
     # their country is not known yet: not shown, tried again next run, and named so that a layout change is noticed
     unread = [p for p in here if p not in keep]
     saved["postings"] = keep

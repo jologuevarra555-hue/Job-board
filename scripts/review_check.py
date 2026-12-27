@@ -135,7 +135,8 @@ RUN = re.compile(
     r"(?:curl|wget)\b[^|\n]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|base64\s+(?:-d|--decode)[^|\n]*\|\s*(?:ba)?sh\b")
 URL = re.compile(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
 FACING = ("ui/", "reports/", "scripts/build_site.py")              # loaded by visitors' browsers or the dashboard
-SECURITY_FILES = ("pipeline/security_scan.py", "pipeline/safefetch.py", "pipeline/trust.py", "firestore.rules",
+SECURITY_FILES = ("pipeline/security_scan.py", "pipeline/safefetch.py", "pipeline/trust.py", "pipeline/injection.py",
+                  "pipeline/approved_pages.json", "firestore.rules",
                   "tests/test_security.py", ".gitignore")
 OWN_HOSTS = ("jologuevarra555-hue.github.io", "github.com", "www.w3.org")
 LINK_ONLY = re.compile(r"<a\s[^>]*href=", re.I)                     # a link the visitor clicks, not something loaded

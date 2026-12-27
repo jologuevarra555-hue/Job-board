@@ -81,6 +81,10 @@ class Checks(unittest.TestCase):
             self.assertIn(rule, found)
         self.assertIn("<U+202E>", found["hidden"]["evidence"][0]["text"])
 
+    def test_a_chat_cannot_approve_a_withheld_page_alone(self):          # pipeline/injection.py
+        self.write("pipeline/approved_pages.json", '{"pages": [{"fingerprint": "x"}]}')
+        self.assertIn("security_files", self.flags())
+
     def test_deleting_a_security_file_is_flagged(self):
         self.write("firestore.rules", "allow nothing\n")
         self.git("add", "-A")

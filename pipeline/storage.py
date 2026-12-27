@@ -5,6 +5,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from . import injection
+
 
 def read_json(path, default=None):
     p = Path(path)
@@ -29,7 +31,18 @@ def write_bytes_atomic(path, data: bytes) -> None:
         raise
 
 
+def _readable(path):
+    try:
+        doc = read_json(path, default=None)
+    except (ValueError, OSError):
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
 def write_json_atomic(path, obj) -> None:
+    # Every reader saves an employer's jobs here: the text of a page written to steer an AI never gets into the file.
+    if Path(path).name == "postings.json" and isinstance(obj, dict):
+        obj = injection.clean(obj, lambda: _readable(path))
     # Serialise first: if obj cannot be encoded, the existing file is never touched.
     text = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
     write_bytes_atomic(path, text.encode("utf-8"))

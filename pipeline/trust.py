@@ -10,7 +10,7 @@ Two layers:
 2. Each job. check_job() looks at the job's links and text:
    * hide: a link that leaves the employer's site for an unknown address, or the classic signs of a job scam
      (asks the applicant for money, gift cards or cryptocurrency, says to reply on Telegram / WhatsApp / Signal,
-     sends a cheque to deposit, hires without an interview).
+     sends a cheque to deposit, hires without an interview), or text written to steer an AI (pipeline/injection.py).
    * warn: weaker signs (a free e-mail address such as Gmail for applications, "earn $500 a day" style pay).
    Hidden jobs are left out of the board and listed in the run summary; warned jobs show "Check before applying".
 
@@ -18,6 +18,8 @@ A source with "links_vetted_by_source": true (GC Jobs: the Government of Canada'
 corporations and agencies) may link anywhere; its text is still checked."""
 import re
 from urllib.parse import urlsplit
+
+from . import injection
 
 HIRING_SYSTEMS = (   # domains of hiring systems employers use for their own job postings
     "myworkdayjobs.com", "myworkdaysite.com", "taleo.net", "successfactors.com", "successfactors.eu", "sapsf.com",
@@ -106,6 +108,10 @@ def check_job(job: dict, source: dict) -> tuple:
     for reason, pat in SCAM:
         if re.search(pat, text, re.I):
             hide.append(reason)
+    if job.get("title") == injection.WITHHELD and not job.get("withheld"):
+        hide.append("its title was withheld and has not been read again")
+    hide += job.get("withheld") or injection.signs(*(job.get(k) for k in ("title", "description", "salary_text", "location", "division", "unit",
+                                                   "employment_status", "closing_date_text", "listing_section")))
     for reason, pat in WARN:
         if re.search(pat, text, re.I):
             warn.append(reason)
