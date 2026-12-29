@@ -111,6 +111,16 @@ class BackupTest(unittest.TestCase):
             self.read(url="https://a.wd3.myworkdayjobs.com.example.ca/", down=Tool(Page(b"<html/>")))
         self.assertEqual(self.read(url="https://a.wd3.myworkdayjobs.com/x", down=Tool(Page(b"<html/>")), clock=clock).status, 200)
 
+    def test_each_workday_server_has_its_own_time(self):
+        """2026-12-29: wd1, wd3 and wd5 are read side by side and emptied one shared purse in 24 minutes; 60 employers were skipped."""
+        read = lambda url, *times: self.read(url=url, down=Tool(Page(b"<html/>")), clock=iter(times).__next__).status
+        read("https://a.wd1.myworkdayjobs.com/x", 0.0, sf.WORKDAY_BUDGET + 1)
+        with self.assertRaisesRegex(FetchError, "used its time"):
+            read("https://b.wd1.myworkdayjobs.com/x", 0.0, 1.0)                 # the same server
+        self.assertEqual(read("https://a.wd3.myworkdayjobs.com/x", 0.0, 1.0), 200)
+        sf.reset_backup(on=True)
+        self.assertEqual(read("https://b.wd1.myworkdayjobs.com/x", 0.0, 1.0), 200)
+
     def test_missing_browser_is_not_retried_for_every_page(self):
         browser = Tool(RuntimeError("Executable doesn't exist at /x/chrome"))
         for u in ("https://a.example.ca/", "https://b.example.ca/"):

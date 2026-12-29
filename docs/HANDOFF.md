@@ -371,7 +371,8 @@ Keep it that way:
      time. `data/last_tried.json` now says when each employer on a shared server was last tried, and that decides the order.
   2. Each refused robots.txt or list cost 90 s before the backup read it at once: three quarters of the lane's time. Now it goes to the backup
      directly. The pauses between pages stay; the lane rests 5 s between employers and 60 s after one that the backup could not read either.
-  3. Workday has its own backup time (`WORKDAY_BUDGET`); other sites used to use it up.
+  3. Each Workday server (wd1, wd3, ...) has its own backup time (`WORKDAY_BUDGET`, 75 minutes); other sites used to use it up. First version:
+     30 minutes for all of them together. Run 52456420315 emptied that in 24 minutes: wd3 read 54 of 60, then six refusals skipped 60 more.
   4. A wrong filter no longer counts as a refusal, so employers that always fail cannot stop the lane.
   Expected: everyone read within about two runs. **Check on the first runs:** `out_of_time`, `server_busy` and "HTTP 429" in the log. If 429s grow,
   raise `LANE_REST` first. About 4,000 of the 7,100 listed jobs had no text yet; those follow 15 a run per employer.
