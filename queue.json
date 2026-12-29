@@ -1,4 +1,4 @@
 {
- "payload": "{\"made\":\"2026-12-29T14:04:17Z\",\"items\":[]}",
- "signature": "c10c450c0a4cafc8303155b88545cc457ce22ba8ae7cee97899b87f07671b6d2"
+ "payload": "{\"made\":\"2026-12-29T14:05:12Z\",\"items\":[{\"branch\":\"chat/1222-044154-18211-10003\",\"sha\":\"cb7d9eefc777d2f81803089eec79211d5d0046a7\",\"kind\":\"overlap\",\"title\":\"Overlaps with another waiting change\",\"summary\":\"Two chats are changing the same files at the same time. Ask a chat to combine them, or reject one.\",\"subject\":\"42 new employers switched off until their trial (energy, Crown corporations, hospitals, colleges); quick trial mode; a second sample-page list\",\"flags\":[],\"details\":[\"STOP. Review concurrent edits before merging:\",\"'discover/dump_urls_chat1.txt'\",\"'scripts/find_sites.py'\",\"'sources.json'  (both changed pcl)\"],\"files\":[\"discover/dump_urls_chat1.txt\",\"scripts/find_sites.py\",\"sources.json\"],\"more_files\":0,\"can_accept\":false,\"can_reject\":true,\"changes_url\":\"https://github.com/jologuevarra555-hue/Job-board/compare/main...cb7d9eefc777d2f81803089eec79211d5d0046a7\",\"pr_url\":\"https://github.com/jologuevarra555-hue/Job-board/compare/main...chat/1222-044154-18211-10003?expand=1\"}]}",
+ "signature": "da960390b50f05d10d659d118368b2f54e388cd82d77293e643fadd22f7518a4"
 }
