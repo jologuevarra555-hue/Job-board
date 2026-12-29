@@ -6,7 +6,10 @@ as Job Finder had; the last (University of Victoria) had them all too, but 4 tex
 The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. Job Finder's side is
 `pipeline/own_scraper.py`: a switch that is on only inside the scraper's Docker box, so collection on GitHub is unchanged.
 **Step 5 comes before step 4** (owner's choice, 2026-12-29), in two halves. The first is built and waits for its run on the owner's computer: `scraper practice` reads
-every employer once, starting from the saved jobs on `main`, and publishes nothing; its report is `practice.txt`. The second half (the computer collects for real,
+every employer once, starting from the saved jobs on `main`, and publishes nothing; its report is `practice.txt`.
+Result of 2026-12-29: 3,438 of 3,462 employers in 2 hours 8 minutes, none left out for lack of time (GitHub's run of the same hour: 77 not reached, and it takes 90 minutes
+of reading). Of the 24 others, 5 were faults of the scraper, fixed the same day (Imperva's script taken for a robot check; Dropbox gives a browser an empty list); the
+rest fail on GitHub too, most because their list is empty. The second half (the computer collects for real,
 GitHub's schedule goes off) comes after that report. It must also respect the owner's holds (`JF_SOURCE_HOLDS`), which only GitHub can see today.
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
