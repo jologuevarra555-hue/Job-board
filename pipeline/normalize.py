@@ -7,6 +7,7 @@ Safety rules:
  * A record that fails validation is written to rejected.json, never silently dropped;
    if an older valid version exists it is kept. "listed_now": false there marks an old copy of a job that is closed anyway
    (Circle K, 2026-12-23: ten addresses saved with a hidden space): listed, but no reason to call the run a failure.
+   "not_read": true marks a job without a name because its page could not be read: the same.
  * jobs.json is rewritten only when its contents actually change. It holds no posting texts (storage.read_jobs adds them).
  * This board is for jobs in Canada: a job whose every place is clearly abroad (abroad.py) is left out of jobs.json. Its raw
    record stays, and the run says how many were left out and whose they are.
@@ -128,6 +129,12 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
     return job
 
 
+def _not_read_yet(p, errors) -> bool:
+    """A job whose only fault is that it has no name yet, because its page or document could not be read (a dead link on the
+    careers page, 2026-12-28). It waits for its page; the reading step already reports why."""
+    return errors == ["title must be non-empty text"] and not p.get("document_text") and bool(p.get("retrieval_error"))
+
+
 def skipped_place(source, location) -> bool:
     """Whether every place of the job fits the employer's "skip_locations", its own names for places abroad ("Cripple Creek & Victor",
     "NFS VALMONTONE"). The Workday reader leaves such jobs out of the list; here it also counts for jobs saved before."""
@@ -185,6 +192,8 @@ def normalize_all(data_root, sources, *, now=utcnow) -> NormalizeResult:
             if errors:
                 key = (p or {}).get("canonical_url")
                 closed = {} if (p or {}).get("listed_now", True) else {"listed_now": False}
+                if _not_read_yet(p, errors):
+                    closed["not_read"] = True
                 result.rejected.append({"job_key": key, "source_id": src["id"], "errors": errors, **closed})
                 if key in by_key:
                     built.append(by_key[key])      # keep the older valid version

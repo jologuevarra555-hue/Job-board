@@ -73,6 +73,40 @@ class BadAddresses(unittest.TestCase):
                 self.assertEqual([r.get("listed_now", True) for r in rejected], [listed])
 
 
+    def test_a_job_without_a_name_waits_for_its_page(self):               # Glenmore Christian Academy, 2026-12-28: a dead link
+        source = {"id": "example", "company": "Example", "url": "https://jobs.example.ca", "adapter": "pdf_list"}
+        unread = {**posting(1, ""), "document_text": None, "retrieval_error": "HTTP 404"}
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "data" / "raw" / "example" / "postings.json"
+            file.parent.mkdir(parents=True)
+            for job, code in ((unread, 0), ({**unread, "document_text": "The page was read."}, 1), ({**unread, "retrieval_error": None}, 1)):
+                file.write_text(json.dumps({"source_id": "example", "retrieved_at": "2026-12-22T12:00:00+00:00", "listing_count": 2,
+                                            "postings": [job, posting(2, "Cook")]}), encoding="utf-8")
+                with mock.patch.object(cli, "ROOT", Path(tmp)), mock.patch.object(cli, "load_sources", return_value={"example": source}):
+                    self.assertEqual(cli.main(["normalize"]), code)
+                rejected = json.loads((Path(tmp) / "data" / "normalized" / "rejected.json").read_text(encoding="utf-8"))
+                self.assertEqual([r.get("not_read", False) for r in rejected], [code == 0])
+
+
+class EmptyLists(unittest.TestCase):
+    def test_an_empty_list_is_expected_once_every_saved_deadline_has_passed(self):      # Manitoba Liquor & Lotteries, 2026-12-28
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "data" / "raw" / "example" / "postings.json"
+            file.parent.mkdir(parents=True)
+            job = lambda closing, listed=True: {"listed_now": listed, "structured": {"closing_date": closing}}
+            for jobs, there in (([job("2020-01-01")], False), ([job("2020-01-01"), job("2999-01-01")], True), ([job(None)], True),
+                                ([job("2999-01-01", False)], False), ([{"listed_now": True}], True)):
+                file.write_text(json.dumps({"postings": jobs}), encoding="utf-8")
+                self.assertEqual(cli.has_listed_jobs(Path(tmp), {"id": "example"}), there, jobs)
+
+    def test_mbll_says_so_itself(self):
+        from pipeline.sources import own_pages
+        mbll = cli.load_sources()["mbll"]
+        self.assertEqual(own_pages.parse_listing("<body>No jobs at this time. Check back later!</body>", mbll["url"], mbll), [])
+        with self.assertRaises(own_pages.ParseError):
+            own_pages.parse_listing("<body>One moment, please...</body>", mbll["url"], mbll)
+
+
 class SkippedPlaces(unittest.TestCase):
     def test_the_employers_own_names_for_places_abroad(self):              # also for jobs saved before the pattern was added
         mine = {"id": "example", "skip_locations": "Cripple Creek|Houston"}

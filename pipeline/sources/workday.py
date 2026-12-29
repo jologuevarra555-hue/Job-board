@@ -10,6 +10,7 @@ same requests the page makes:
 The job's own page is https://<host>/<site><externalPath>. sources.json gives "host", "tenant" and "site" (the parts of
 the careers address the employer's own website links to). Nothing is applied to and nothing is signed in to.
 robots.txt is honoured for every address. No HTTP happens in the parse functions."""
+import functools
 import hashlib
 import json
 import re
@@ -28,8 +29,13 @@ from .listed_jobs import ParseError
 
 PAGE = 20                 # Workday answers at most 20 jobs per request
 MAX_JOBS = 5000
+ANSWERS = (400, 422)      # Workday did read the question and does not accept it: no refusal, and asking again does not help
 GIVE_UP_AFTER_429 = 3     # job pages refused in a row with "too many requests" before the rest waits for the next run
 SOURCE_BUDGET = 15 * 60   # seconds of job-page reading per employer per run; the rest waits for the next run
+
+
+class NoneInCanada(Exception):
+    pass
 
 
 def api_base(source):
@@ -50,6 +56,8 @@ def post_json(url, payload, *, timeout=30, retries=3, backoff=2.0) -> Fetched:
         try:
             return scrapling_fetch.backup_fetch(url, payload=payload, max_bytes=5_000_000)
         except FetchError as b:
+            if b.status in ANSWERS:          # the question itself is wrong. "Too many requests" hid that until 2026-12-29 (Semtech)
+                raise FetchError(f"{url}: HTTP {b.status} (answer to the Scrapling backup)", status=b.status) from e
             raise FetchError(f"{e}; {b}", status=e.status) from e
 
 
@@ -180,6 +188,27 @@ def chosen(body: bytes, patterns: dict) -> dict:
     return out
 
 
+def canadian_places(body: bytes) -> tuple:
+    """({filter name: ids}, whether every place is clearly abroad), for a site without a Country box (Canopy Growth, 2026-12-28): the
+    places in its own location box that name Canada by themselves. Only one box is used, because Workday joins boxes with AND."""
+    boxes = {}
+
+    def walk(node, name=None):
+        for x in node if isinstance(node, list) else []:
+            if isinstance(x, dict):
+                box = x.get("facetParameter") or name
+                if isinstance(x.get("id"), str) and x.get("descriptor") and re.search("location|country", box or "", re.I):
+                    boxes.setdefault(box, []).append((x["id"], str(x["descriptor"])))
+                walk(x.get("values"), box)
+    walk(_json(body, "job list").get("facets"))
+    here = {box: [i for i, place in values if names_canada(place)] for box, values in boxes.items()}
+    here = {box: ids for box, ids in here.items() if ids}
+    if here:
+        best = "locations" if "locations" in here else max(here, key=lambda box: len(here[box]))
+        return {best: here[best]}, False
+    return {}, bool(boxes) and all(abroad(place) for values in boxes.values() for _, place in values)
+
+
 def named(facets: dict, names: dict) -> dict:
     """The same filter values under the names the site itself gives them; a value the site does not show keeps its name."""
     out = {}
@@ -217,6 +246,13 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     base = api_base(source)
     page_url = lambda path: page_base(source) + path   # noqa: E731
     delay = max(delay, float(source.get("crawl_delay", 2)))      # Workday is shared by many employers: go gently
+    slow = bool(source.get("slow"))
+    # With the backup at hand, a refused question goes there at once. Waiting 15 + 30 + 45 seconds first hardly ever helped and took
+    # three quarters of the wd3 lane's time (2026-12-28). The pauses between pages stay; cli.py rests between employers.
+    from .. import scrapling_fetch
+    at_once = scrapling_fetch.backup_on()
+    if at_once and robots_fn is default_robots:
+        robots_fn = functools.partial(default_robots, retries=0)
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay)
     try:
         if not robots_fn(base + "/jobs"):
@@ -224,7 +260,6 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     except FetchError as e:
         return RunResult("fetch_failed", f"{e}. Saved postings were kept unchanged.")
     rows, seen, total, complete, sha = [], set(), None, True, None
-    slow = bool(source.get("slow"))
     # Optional list filter, the same one the careers page's own "Country" box applies, e.g. Canada only for an employer
     # hiring worldwide: sources.json "applied_facets": {"Location_Country": ["<Workday's id for Canada>"]}.
     # For a site without a Country box, "facet_pattern": {"locations": "^Canada - "} picks its places by name.
@@ -233,7 +268,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
 
     def ask(offset, chosen, size=PAGE):
         return post_fn(base + "/jobs", {"appliedFacets": chosen, "limit": size, "offset": offset, "searchText": ""},
-                       **({"retries": 0} if slow else {}))
+                       **({"retries": 0} if slow or at_once else {}))
 
     def first():
         """The first page, with the filter under the name this site knows it by."""
@@ -253,9 +288,29 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
         if facets:
             if got is None:
                 sleep(delay)
-            right = named(facets, filter_names((got or ask(0, {}, 1)).body))
+            names = filter_names(got.body) if got and _json(got.body, "job list").get("jobPostings") else None
+            if names is None:                     # refused, or no jobs: an empty list does not show the filters, the whole list does
+                if got:
+                    sleep(delay)
+                try:
+                    whole = ask(0, {}, 1).body
+                    names = filter_names(whole)
+                except FetchError:
+                    if got is None:
+                        raise
+                    names = {}                    # only this second look failed: the empty list stands
+            right = named(facets, names)
             if got is None and right == facets:
-                raise FetchError(f"{base}/jobs: HTTP 400 for the filter {facets}, and the site shows no such filter", status=400)
+                right, none_here = canadian_places(whole)
+                if none_here:
+                    raise NoneInCanada()
+                if right:
+                    facets, renamed = right, " The site has no Country filter: its Canadian places were chosen instead."
+                    sleep(delay)
+                    return ask(0, facets)
+                shown = ", ".join(sorted({n for each in names.values() for n in each})) or "none"
+                raise FetchError(f"{base}/jobs: HTTP 400 for the filter {facets}, and the site shows no such filter "
+                                 f"(its filters: {shown})", status=400)
             if right != facets:
                 facets, renamed = right, f" The site calls the filter {', '.join(right)}: correct applied_facets in sources.json."
                 sleep(delay)
@@ -267,6 +322,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                 sleep(delay)
             got = ask(offset, facets) if rows or offset else first()
             page, stated = parse_list(got.body, page_url)
+        except NoneInCanada:
+            return RunResult("no_postings_found", "The site has no Country filter, and every place in its own list is abroad: no jobs in "
+                                                  "Canada now. Saved postings were kept unchanged.")
         except (FetchError, ParseError) as e:
             if not rows:
                 kind = "fetch_failed" if isinstance(e, FetchError) else "parse_failed"
@@ -311,7 +369,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
             raise FetchError("not read this run: Workday asked to slow down or this employer's time was used up; "
                              "it will be read on the next run")
         try:
-            got = get(base + row["path"], retries=0 if slow else 1)
+            got = get(base + row["path"], retries=0 if slow or at_once else 1)
         except FetchError as e:
             refused[0] = refused[0] + 1 if getattr(e, "status", None) == 429 else 0
             raise

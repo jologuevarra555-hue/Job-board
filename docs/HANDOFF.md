@@ -357,6 +357,24 @@ Keep it that way:
 - Never read `data/normalized/jobs.json` or `data/matches.json` with plain `json.load`: that is only the first part once there are
   more. Use `read_jobs` or `read_list`.
 
+## Collect jobs: failures looked into (2026-12-29)
+- **Workday without a Country filter** (Canopy Growth, Intelcom, Fednav; seen on their sites): the reader now picks the Canadian places from the
+  site's own list. Function Point and Lumine Group fail the same way but could not be looked at (429); if they still fail, the message names their filters.
+- **A 429 can hide a 400:** the plain request was refused and the Scrapling backup got the real answer. The reader now acts on that answer (Semtech).
+- **Ribbon** answers HTTP 422 even without a filter, and its own careers page still links to that address: wait, not a filter fault.
+- **AIG** really has no jobs in Canada (2 jobs worldwide on 2026-12-29). Its 15 saved jobs stay listed, as for any list that turns empty.
+- **Normalize** went red over jobs without a name whose page could not be read, not over Circle K (its addresses were fixed 2026-12-23).
+- **Why Workday wd3's employers starved, and what was done (the owner's go-ahead, 2026-12-29).** In ten runs 58 of 120 were never tried.
+  1. `save_data.py` drops a file whose only change is "retrieved_at", so an employer without new jobs looked unread and went first every
+     time. `data/last_tried.json` now says when each employer on a shared server was last tried, and that decides the order.
+  2. Each refused robots.txt or list cost 90 s before the backup read it at once: three quarters of the lane's time. Now it goes to the backup
+     directly. The pauses between pages stay; the lane rests 5 s between employers and 60 s after one that the backup could not read either.
+  3. Workday has its own backup time (`WORKDAY_BUDGET`); other sites used to use it up.
+  4. A wrong filter no longer counts as a refusal, so employers that always fail cannot stop the lane.
+  Expected: everyone read within about two runs. **Check on the first runs:** `out_of_time`, `server_busy` and "HTTP 429" in the log. If 429s grow,
+  raise `LANE_REST` first. About 4,000 of the 7,100 listed jobs had no text yet; those follow 15 a run per employer.
+- **GitHub starts only 3 or 4 of the 8 daily Collect runs** and about 4 of 24 catch-ups. None were cancelled. Only a workflow change could help.
+
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site

@@ -188,6 +188,13 @@ class SaveData(unittest.TestCase):
         self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
         self.assertEqual(self.on_main(usage), {"2026-12": 69, "2027-01": 1})
 
+    def test_when_employers_were_last_tried_is_saved(self):
+        write(self.a, "data/last_tried.json", {"vpd": "2026-12-29T01:00:00+00:00"})
+        write(self.a, RAW, raw_doc(ts="2026-12-29T01:00:00+00:00"))                     # the same jobs: this file is not saved
+        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
+        self.assertEqual(self.on_main("data/last_tried.json"), {"vpd": "2026-12-29T01:00:00+00:00"})
+        self.assertNotIn("2026-12-29", json.dumps(self.on_main(RAW)))
+
     def test_a_save_that_arrived_although_git_reported_a_problem_is_not_counted_twice(self):
         usage = "data/firecrawl_usage.json"
         write(self.a, usage, {"2026-12": 5})

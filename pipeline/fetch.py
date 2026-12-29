@@ -190,7 +190,7 @@ def browser_robots_allows(url) -> bool:
     return robots_allows(url, fetch_fn=browser_fetch, agent="*")
 
 
-def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
+def robots_allows(url, fetch_fn=fetch, agent=AGENT, retries=3) -> bool:
     """True if robots.txt permits our agent. A missing robots.txt (404) means allowed.
     If robots.txt cannot be read for any other reason we raise, so nothing is fetched.
     Inside the owner's own scraper it is not asked for (owner's rule, 2026-12-24)."""
@@ -202,7 +202,7 @@ def robots_allows(url, fetch_fn=fetch, agent=AGENT) -> bool:
     key = (root, agent)
     if key not in _robots_cache:
         try:
-            got = fetch_fn(root + "/robots.txt", retries=3)
+            got = fetch_fn(root + "/robots.txt", retries=retries)
             if b"\0" in got.body or got.body.startswith(b"\x1f\x8b"):       # not text: its rules are unknown, so stop
                 raise FetchError(f"{root}/robots.txt could not be read as text")
             parser = Robots(got.body.decode("utf-8", errors="replace"))

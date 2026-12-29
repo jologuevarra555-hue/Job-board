@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +26,7 @@ from bs4 import BeautifulSoup
 
 from . import injection, site_check
 from .budget import deadline
+from .fetch import utcnow
 from .run import run_source
 from .sources import ADAPTERS
 from .storage import read_jobs, read_json, write_bytes_atomic, write_json_atomic
@@ -102,8 +104,26 @@ def new_sources(root, sources) -> list:
             and never_read(root, s)]
 
 
-def last_read(root, source) -> str:
-    """When this employer's saved jobs were last read ("" = never), to let the one that waited longest go first."""
+# When each employer that shares a server was last tried, whether that worked or not. A jobs file is only saved when its jobs changed
+# (save_data.py), so its own date stood still for employers with no new jobs: until 2026-12-29 some 20 of them, and the ones that
+# always fail, went first in every run, and 58 of Workday wd3's 120 employers were not tried once in ten runs.
+TRIED = Path("data") / "last_tried.json"
+
+
+def last_tried(root) -> dict:
+    try:
+        saved = read_json(Path(root) / TRIED, default=None)
+    except (ValueError, OSError):
+        return {}
+    return {k: v for k, v in saved.items() if isinstance(v, str)} if isinstance(saved, dict) else {}
+
+
+def last_read(root, source, tried=None) -> str:
+    """When this employer was last read or tried ("" = never), to let the one that waited longest go first."""
+    return max((tried or {}).get(source["id"], ""), _last_saved(root, source))
+
+
+def _last_saved(root, source) -> str:
     if never_read(root, source):
         return ""
     try:
@@ -113,10 +133,13 @@ def last_read(root, source) -> str:
 
 
 def has_listed_jobs(root, source) -> bool:
-    """Whether the saved copy of this employer's list holds a job that was still listed. An unreadable copy counts as yes."""
+    """Whether the saved copy of this employer's list holds a job that should still be listed: it was at the last reading, and its
+    closing date has not passed (Manitoba Liquor & Lotteries, 2026-12-25). An unreadable copy counts as yes."""
+    today = date.today().isoformat()
     try:
         saved = read_json(Path(root) / "data" / "raw" / source["id"] / "postings.json", default=None) or {}
-        return any(p.get("listed_now", True) for p in saved.get("postings", []))
+        return any(p.get("listed_now", True) and not ((p.get("structured") or {}).get("closing_date") or today) < today
+                   for p in saved.get("postings", []))
     except (ValueError, OSError):
         return True
 
@@ -125,10 +148,14 @@ def has_listed_jobs(root, source) -> bool:
 # run. In the six runs of 2026-12-22 to 24, 2 of Workday wd3's employers were still read after that point, while the refusals
 # (90 seconds each) held up publishing everyone else's new jobs by up to half an hour.
 REFUSALS = 6
+# Rests on a Workday server, which many employers share. A refused question goes to the Scrapling backup at once (sources/workday.py)
+# instead of after 90 seconds, so the lane rests here: a little between employers, and longer when the backup was refused too.
+LANE_REST = 5
+BUSY_REST = 60
 
 
 def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic, only_slow=False,
-                  only_new=False, on_read=None):
+                  only_new=False, on_read=None, sleep=time.sleep):
     """Fetch every source in sources.json that is not marked "enabled": false, one after another. A failure, or even a
     crash, in one source never stops the others; each keeps its saved postings when its own fetch fails (run_source
     is built that way). Returns (rows, any_ok, any_failed), one row per source: (id, name, outcome, message), where
@@ -173,12 +200,14 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
         lanes.setdefault(lane(s), []).append(s)
     # The time budget often ends before a long lane does (Workday's wd3, 2026-12-21: the last seven employers were skipped
     # run after run), so within a lane the employer that waited longest goes first.
+    tried, tried_lock = last_tried(root), threading.Lock()
+    shared = {s["id"] for members in lanes.values() if len(members) > 1 for s in members}
     for name, members in lanes.items():
         if len(members) > 1:
-            lanes[name] = sorted(members, key=lambda s: last_read(root, s))
+            lanes[name] = sorted(members, key=lambda s: last_read(root, s, tried))
     # The same between lanes: with more employers than one run can read (500 on 2026-12-22), the ones at the end of
     # sources.json would otherwise be left out of every run.
-    waited = {name: min(last_read(root, s) for s in members) for name, members in lanes.items()}
+    waited = {name: min(last_read(root, s, tried) for s in members) for name, members in lanes.items()}
     turns = sorted(lanes, key=waited.get)
     # A time budget for the whole fetch, so Collect jobs always has time left to save what was read (a run cancelled by
     # its time limit saves nothing). A source not started in time keeps its saved jobs and is read on the next run.
@@ -192,12 +221,16 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
                     "[out_of_time] not read this run (time budget used); saved jobs kept")
         token = deadline.set((clock, started + budget))
         try:
+            if s["id"] in shared and s.get("enabled", True) is not False and not only_new:      # New employers can overlap another run
+                with tried_lock:
+                    tried[s["id"]] = utcnow()
+                    write_json_atomic(Path(root) / TRIED, dict(sorted(tried.items())))
             return one(s)
         finally:
             deadline.reset(token)
 
     def one_lane(members):
-        read, refused = {}, 0
+        read, refused, rest = {}, 0, 0
         for s in members:
             if refused >= REFUSALS and s.get("enabled", True) is not False:
                 say(f"[server_busy] {s['id']}: not read this run (the server it shares refused {REFUSALS} employers in a row). "
@@ -205,9 +238,13 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
                 read[s["id"]] = (s["id"], s.get("company") or s["id"], "failure",
                                  "[server_busy] not read this run (its shared server refuses more requests); saved jobs kept")
                 continue
+            if rest and s.get("enabled", True) is not False and clock() - started + rest < budget:
+                sleep(rest)
             row = read[s["id"]] = one_in_time(s)
             if row[2] != "paused":
-                refused = refused + 1 if row[2] == "failure" and "HTTP 429" in row[3] else 0
+                busy = row[2] == "failure" and "HTTP 429" in row[3]
+                refused = refused + 1 if busy else 0
+                rest = (BUSY_REST if busy else LANE_REST) if lane(s).startswith("workday-") else 0
         return read
 
     with ThreadPoolExecutor(max(1, int(os.environ.get("JF_PARALLEL", "10")))) as pool:
@@ -299,7 +336,10 @@ def cmd_normalize(args):
         print("PROBLEM:", p)
     if res.rejected:
         print(f"{len(res.rejected)} records were rejected: see data/normalized/rejected.json")
-    open_ones = [r for r in res.rejected if r.get("listed_now", True)]      # an old copy of a closed job is not a failure
+    # an old copy of a closed job is not a failure, nor is a job that waits for its page to be readable
+    open_ones = [r for r in res.rejected if r.get("listed_now", True) and not r.get("not_read")]
+    for r in open_ones:
+        print(f"REJECTED: {r['source_id']}: {'; '.join(r['errors'])}")
     return 1 if (res.problems or open_ones) and not args.allow_rejected else 0
 
 

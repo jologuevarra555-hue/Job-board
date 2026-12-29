@@ -45,6 +45,8 @@ PACKAGES = ["scrapling[fetchers]==0.5.4", "markdownify>=1.2.4"]   # keep in step
 # together), and failed backup reads per site before the rest of that site waits for the next run.
 RUN_BUDGET = 15 * 60
 ANYWAY_BUDGET = 20 * 60  # the same for the employers with "read_anyway" (anyway.py), so that they and Workday do not use up each other's time
+WORKDAY_BUDGET = 30 * 60 # and for Workday, which needs it for most of its employers: other sites used it up (2026-12-28)
+WORKDAY_HOSTS = (".myworkdayjobs.com", ".myworkdaysite.com")
 GIVE_UP_PER_HOST = 3
 DOWNLOAD_TIMEOUT = 30    # seconds, browser-like download
 BACKUP_STATUS = {401, 403, 406, 408, 425, 429}     # plus every 5xx and every failed connection (status None)
@@ -52,7 +54,7 @@ BACKUP_STATUS = {401, 403, 406, 408, 425, 429}     # plus every 5xx and every fa
 _lock = threading.Lock()
 _install_lock = threading.Lock()          # whoever needs it meanwhile waits until the browser is there too
 _browser_lock = threading.Lock()          # one browser at a time, even when several sites are read in parallel
-_state = {"on": False, "spent": 0.0, "spent_anyway": 0.0, "install_tried": False, "browser_broken": None}
+_state = {"on": False, "spent": 0.0, "spent_anyway": 0.0, "spent_workday": 0.0, "install_tried": False, "browser_broken": None}
 _failed_hosts: Counter = Counter()
 
 
@@ -79,7 +81,7 @@ def backup_on() -> bool:
 def reset_backup(on=False) -> None:
     """For tests: forget this run's spending and failures."""
     with _lock:
-        _state.update(on=on, spent=0.0, spent_anyway=0.0, install_tried=False, browser_broken=None)
+        _state.update(on=on, spent=0.0, spent_anyway=0.0, spent_workday=0.0, install_tried=False, browser_broken=None)
         _failed_hosts.clear()
 
 
@@ -181,7 +183,8 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
     if own_scraper.on():
         return own_scraper.fetch(url, expect=expect, max_bytes=max_bytes, payload=payload)
     host = urlsplit(url).netloc.lower()
-    purse, budget = ("spent_anyway", ANYWAY_BUDGET) if anyway else ("spent", RUN_BUDGET)
+    purse, budget = ("spent_anyway", ANYWAY_BUDGET) if anyway else \
+        ("spent_workday", WORKDAY_BUDGET) if host.endswith(WORKDAY_HOSTS) else ("spent", RUN_BUDGET)
     with _lock:
         if not _state["on"]:
             raise FetchError("Scrapling backup is off")
@@ -200,7 +203,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
         downloader = downloader or Fetcher
         browser = browser or StealthyFetcher
     start = clock()
-    problems = []
+    problems, answer = [], None             # answer: the last status the site gave the backup
     try:
         steps = [("download", lambda u, t: _download(u, t, payload), downloader)]
         if use_browser and not _state["browser_broken"]:
@@ -215,6 +218,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
                 continue
             web_address(final)                       # where a redirect ended
             if status >= 400:
+                answer = status
                 problems.append(f"{name}: HTTP {status}")
                 if status in (404, 410):
                     break
@@ -241,7 +245,7 @@ def backup_fetch(url, *, expect=None, max_bytes=15_000_000, payload=None, downlo
             _state[purse] += max(0.0, clock() - start)
     with _lock:
         _failed_hosts[host] += 1
-    raise FetchError("Scrapling backup could not read it either (" + "; ".join(problems or ["no step ran"]) + ")")
+    raise FetchError("Scrapling backup could not read it either (" + "; ".join(problems or ["no step ran"]) + ")", status=answer)
 
 
 def to_markdown(html: str) -> str:

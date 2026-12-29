@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.fetch import Fetched
+from pipeline.fetch import Fetched, FetchError
 from pipeline import workday_place
 from pipeline.locations import resolve
 from pipeline.sources import workday
@@ -119,6 +119,48 @@ class Workday(unittest.TestCase):
                                      sleep=lambda s: None, post_fn=post)
         self.assertEqual(sent[0], {})                                      # no filter unless sources.json asks
         self.assertEqual(sent[-1], {"Location_Country": ["canada-id"]})
+
+    def _with_filter(self, answers):
+        """(result, the filters sent) for an employer whose filter is called locationCountry in sources.json."""
+        sent = []
+
+        def post(url, payload):
+            sent.append(payload["appliedFacets"])
+            got = answers(payload["appliedFacets"])
+            if isinstance(got, Exception):
+                raise got
+            return fetched(got)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = workday.fetch_source({**SRC, "applied_facets": {"locationCountry": ["ca"]}}, tmp, post_fn=post, sleep=lambda s: None,
+                                          fetch_fn=lambda u, **k: fetched(DETAIL, u), robots_fn=lambda u: True)
+        return result, sent
+
+    def test_an_empty_filtered_list_is_checked_against_the_sites_own_filter(self):      # AIG, 2026-12-28: 15 jobs, then none
+        boxes = {"total": 9, "jobPostings": LIST["jobPostings"], "facets": [{"facetParameter": "Location_Country", "values": [{"id": "ca"}]}]}
+        empty = {"total": 0, "jobPostings": []}
+        result, sent = self._with_filter(lambda f: LIST if f == {"Location_Country": ["ca"]} else empty if f else boxes)
+        self.assertEqual((result.status, sent[-1]), ("ok", {"Location_Country": ["ca"]}), result.message)
+        for whole in ({**boxes, "facets": []}, FetchError("HTTP 429", status=429)):      # really none, or the second look was refused
+            result, sent = self._with_filter(lambda f: empty if f else whole)
+            self.assertEqual((result.status, sent), ("no_postings_found", [{"locationCountry": ["ca"]}, {}]))
+
+    def test_a_site_without_a_country_filter_is_asked_for_its_canadian_places(self):     # Canopy Growth, 2026-12-29
+        def whole(*places):
+            box = {"facetParameter": "locations", "values": [{"id": f"p{n}", "descriptor": p} for n, p in enumerate(places)]}
+            return {"total": 9, "jobPostings": LIST["jobPostings"], "facets": [{"facetParameter": "locationMainGroup", "values": [box]}]}
+
+        def answers(site):
+            return lambda f: site if not f else FetchError("HTTP 400", status=400) if "locationCountry" in f else LIST
+        result, sent = self._with_filter(answers(whole("Calgary, AB", "Frankfurt, Germany", "Montreal, QC")))
+        self.assertEqual((result.status, sent[-1]), ("ok", {"locations": ["p0", "p2"]}), result.message)
+        self.assertEqual(self._with_filter(answers(whole("Frankfurt, Germany", "Austin, TX")))[0].status, "no_postings_found")
+        self.assertEqual(self._with_filter(answers(whole("Frankfurt, Germany", "Head office")))[0].status, "fetch_failed")    # cannot tell
+
+    def test_a_filter_the_site_does_not_have_names_the_ones_it_has(self):               # Canopy Growth, 2026-12-28
+        whole = {"total": 9, "jobPostings": LIST["jobPostings"], "facets": [{"facetParameter": "locations", "values": [{"id": "x"}]}]}
+        result, _ = self._with_filter(lambda f: FetchError("HTTP 400", status=400) if f else whole)
+        self.assertEqual(result.status, "fetch_failed")
+        self.assertIn("(its filters: locations)", result.message)
 
     def test_stops_asking_after_repeated_too_many_requests(self):
         from pipeline.fetch import FetchError

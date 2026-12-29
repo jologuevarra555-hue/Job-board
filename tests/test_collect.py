@@ -281,6 +281,52 @@ class FetchBudget(unittest.TestCase):
         self.assertEqual([r[0] for r in rows], ["recent", "older", "never", "broken"])       # the summary keeps its order
 
 
+class WhoGoesFirst(unittest.TestCase):
+    """2026-12-28: employers without new jobs kept an old date, because their file is not saved, and were read first in every run."""
+    def go(self, root, ids, seconds=2000, answer=("ok", "fine"), **options):
+        order, now, rests = [], [0.0], []
+        (root / "sources.json").write_text(json.dumps({"sources": [
+            {"id": i, "company": i, "url": "https://x.wd3.myworkdayjobs.com/x"} for i in ids]}))
+
+        def fake(s, out, delay):
+            order.append(s["id"])
+            now[0] += seconds
+            return RunResult(*answer)
+        rows, _, _ = cli.fetch_enabled(root, run=fake, say=lambda *a, **k: None, clock=lambda: now[0], sleep=rests.append, **options)
+        return order, rests, rows
+
+    def test_everyone_gets_a_turn_although_nothing_new_was_saved_or_the_reading_failed(self):
+        for answer in (("ok", "fine"), ("fetch_failed", "HTTP 400")):
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cli, "utcnow", side_effect=[f"2026-12-29T0{n}:00:00+00:00" for n in range(9)]):
+                turns = [self.go(Path(tmp), "abcd", answer=answer)[0] for _ in range(4)]
+            self.assertEqual(turns, [["a", "b"], ["c", "d"], ["a", "b"], ["c", "d"]])
+
+    def test_only_those_that_were_tried_are_written_down(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.go(Path(tmp), "abc")
+            self.assertEqual(sorted(cli.last_tried(tmp)), ["a", "b"])                 # c ran out of time
+        with tempfile.TemporaryDirectory() as tmp:
+            self.go(Path(tmp), "ab", only_new=True)                                   # that run can overlap another
+            self.assertEqual(cli.last_tried(tmp), {})
+
+    def test_an_unreadable_file_is_no_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for body in ("not json", "[]", '{"a": 5}'):
+                (Path(tmp) / "data").mkdir(exist_ok=True)
+                (Path(tmp) / cli.TRIED).write_text(body)
+                self.assertEqual(cli.last_tried(tmp), {})
+                self.assertEqual(self.go(Path(tmp), "ab", seconds=1)[0], ["a", "b"])
+                (Path(tmp) / cli.TRIED).unlink()
+
+    def test_a_workday_server_rests_between_employers_and_longer_after_a_refusal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self.go(Path(tmp), "abc", seconds=1)[1], [cli.LANE_REST] * 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            order, rests, rows = self.go(Path(tmp), "abcdefgh", seconds=1, answer=("fetch_failed", "HTTP 429"))
+        self.assertEqual((len(order), rests), (cli.REFUSALS, [cli.BUSY_REST] * (cli.REFUSALS - 1)))
+        self.assertIn("server_busy", rows[-1][3])
+
+
 class ABusySharedServer(unittest.TestCase):
     def read(self, answers, **lane):
         """The outcome of each employer when the server gives these answers, and the order in which they were asked."""

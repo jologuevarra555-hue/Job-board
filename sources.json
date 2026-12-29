@@ -7760,7 +7760,7 @@
       "tenant": "semtech",
       "site": "SemtechCareers",
       "applied_facets": {
-        "locationCountry": [
+        "Location_Country": [
           "a30a87ed25634629aa6c3958aa2b91ea"
         ]
       },
@@ -35147,7 +35147,8 @@
       "found_on": "https://discoveryhouse.ca/careers-practicums/",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "empty_text": "not currently recruiting for any positions"
     },
     {
       "id": "foodgrainsbank",
@@ -59687,7 +59688,8 @@
       "home": "Winnipeg MB",
       "category": "public",
       "refresh_hours": 168,
-      "month_first": true
+      "month_first": true,
+      "empty_text": "No jobs at this time"
     },
     {
       "id": "hemaquebec",

@@ -1,5 +1,6 @@
 """The Scrapling backup for every job site (pipeline/scrapling_fetch.backup_fetch, used by fetch.fetch and Workday's job
 search). Scrapling itself is never really called: stand-ins answer the way its downloader and browser do."""
+import tempfile
 import unittest
 from unittest import mock
 from urllib.error import HTTPError
@@ -102,6 +103,14 @@ class BackupTest(unittest.TestCase):
         with self.assertRaisesRegex(FetchError, "used its time"):
             self.read(down=Tool(Page(b"<html/>")))
 
+    def test_workday_has_its_own_time(self):
+        t = iter([0.0, sf.RUN_BUDGET + 1, 0.0, 1.0])
+        clock = lambda: next(t)
+        self.read(down=Tool(Page(b"<html/>")), clock=clock)                     # another site used up the shared time
+        with self.assertRaisesRegex(FetchError, "used its time"):
+            self.read(url="https://a.wd3.myworkdayjobs.com.example.ca/", down=Tool(Page(b"<html/>")))
+        self.assertEqual(self.read(url="https://a.wd3.myworkdayjobs.com/x", down=Tool(Page(b"<html/>")), clock=clock).status, 200)
+
     def test_missing_browser_is_not_retried_for_every_page(self):
         browser = Tool(RuntimeError("Executable doesn't exist at /x/chrome"))
         for u in ("https://a.example.ca/", "https://b.example.ca/"):
@@ -152,6 +161,36 @@ class EverySiteTest(unittest.TestCase):
             got = workday.post_json("https://x.wd3.myworkdayjobs.com/wday/cxs/x/y/jobs", {"limit": 20}, retries=0)
         self.assertIs(got, ok)
         self.assertEqual(b.call_args.kwargs["payload"], {"limit": 20})
+
+    def test_workday_does_not_wait_before_asking_the_backup(self):
+        """2026-12-28: 15 + 30 + 45 seconds for robots.txt and again for the list, at almost every employer."""
+        source = {"id": "x", "company": "X", "host": "x.wd3.myworkdayjobs.com", "tenant": "x", "site": "y", "url": "https://x.wd3.myworkdayjobs.com/y"}
+        busy = lambda url, *a, **k: (_ for _ in ()).throw(HTTPError(getattr(url, "full_url", url), 429, "Too many", {}, None))
+        body = lambda url: (b"User-agent: *" if url.endswith("robots.txt") else b'{"total": 1, "jobPostings": [{"title": "T", "externalPath": "/job/x_R1"}]}'
+                            if url.endswith("/jobs") else b'{"jobPostingInfo": {"title": "T", "jobDescription": "Work"}}')
+        pauses, waits = [], []
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("pipeline.fetch.urlopen", busy), mock.patch.object(workday, "urlopen", busy), \
+                mock.patch.dict(fetch_mod._robots_cache, clear=True), mock.patch("time.sleep", waits.append), mock.patch.object(
+                sf, "backup_fetch", lambda url, **k: fetch_mod.Fetched(url, url, 200, "application/json", body(url), "h", "2026-12-29T00:00:00+00:00")):
+            result = workday.fetch_source(source, tmp, sleep=pauses.append)
+        self.assertEqual((result.status, waits), ("ok", []), result.message)
+
+    def test_workday_answer_behind_too_many_requests(self):
+        """Semtech, 2026-12-28: the plain request got 429, the backup got 400 (a filter name the site does not know). Only the 400
+        lets the reader look up the right name, so it must not be reported as 429."""
+        class Tool:
+            status = 400
+        with mock.patch.object(sf, "_download", lambda url, tool, payload=None: (Tool.status, "application/json", b"{}", url)):
+            for status, reported in ((400, 400), (422, 422), (429, 403)):
+                Tool.status = status
+                sf.reset_backup(on=True)
+                real = sf.backup_fetch
+                with mock.patch("pipeline.sources.workday.urlopen", refused), mock.patch.object(
+                        sf, "backup_fetch", lambda url, **k: real(url, downloader=Tool, **k)), mock.patch.object(sf, "ensure_installed", lambda: True):
+                    with self.assertRaises(FetchError) as c:
+                        workday.post_json("https://x.wd3.myworkdayjobs.com/wday/cxs/x/y/jobs", {"limit": 20}, retries=0)
+                self.assertEqual(c.exception.status, reported)
+                self.assertEqual("HTTP 429" in str(c.exception), status == 429)
 
     def test_installs_itself_only_on_githubs_runner(self):
         calls = []
