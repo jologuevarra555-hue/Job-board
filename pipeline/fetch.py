@@ -25,6 +25,9 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHT
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
+SHOWED_CHECK = "the site showed a robot check"
+
+
 class FetchError(Exception):
     def __init__(self, message, status=None):
         super().__init__(message)
@@ -100,7 +103,8 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
     opener: only for cookie_session(); everything else downloads without cookies, as before.
     When the site refuses, rate-limits, errors or drops the connection even after the retries, Scrapling tries the same
     address once more (scrapling_fetch.backup_fetch: only while collection runs as a program). If that fails too, the
-    original error is raised, with the backup's reason added.
+    original error is raised, with the backup's reason added. The same when the site answers with a robot check instead of the page
+    (2026-12-29: some 220 employers' sites began to do so overnight).
     Inside the owner's own scraper (own_scraper.py) the page comes from there instead.
     Only public web addresses are read (public_web.py)."""
     web_address(url)
@@ -119,6 +123,15 @@ def fetch(url, *, expect=None, timeout=20, retries=2, max_bytes=15_000_000, back
         except FetchError as b:
             raise FetchError(f"{e}; {b}", status=e.status) from e
         print(f"Scrapling backup read {url} after: {e}", flush=True)
+        return _theirs(got)
+    from . import scrapling_fetch
+    if scrapling_fetch.backup_on() and scrapling_fetch.shows_check(url, got.body, got.final_url):
+        problem = f"{url}: {SHOWED_CHECK}"
+        try:
+            got = scrapling_fetch.backup_fetch(url, expect=expect, max_bytes=max_bytes, check=True)
+        except FetchError as b:
+            raise FetchError(f"{problem}; {b}", status=403) from b
+        print(f"Scrapling backup read {url} after: {problem}", flush=True)
     return _theirs(got)
 
 

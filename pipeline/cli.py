@@ -24,7 +24,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from . import injection, site_check
+from . import injection, scrapling_fetch, site_check
 from .budget import deadline
 from .fetch import utcnow
 from .run import run_source
@@ -225,7 +225,13 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
                 with tried_lock:
                     tried[s["id"]] = utcnow()
                     write_json_atomic(Path(root) / TRIED, dict(sorted(tried.items())))
-            return one(s)
+            row = one(s)
+            # The same for employers whose site shows a robot check: the backup's time is not enough for all of them in one run
+            if s["id"] in scrapling_fetch.behind_check and s["id"] not in shared and not only_new:
+                with tried_lock:
+                    tried[s["id"]] = utcnow()
+                    write_json_atomic(Path(root) / TRIED, dict(sorted(tried.items())))
+            return row
         finally:
             deadline.reset(token)
 
@@ -471,7 +477,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    from . import scrapling_fetch
     site_check.turn_on()
     scrapling_fetch.turn_on_backup()       # every site gets the free Scrapling backup (never in tests)
     sys.exit(main())

@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 from .. import firecrawl, scrapling_fetch
-from ..fetch import FetchError
+from ..fetch import SHOWED_CHECK, FetchError
 from ..urls import absolute
 from .goa_successfactors import parse_long_date
 from . import html_pages
@@ -192,7 +192,12 @@ def fetch_source(source, out_root, **kw):
             # The City's site sometimes shows GitHub's computers a "please wait, verifying" page instead of the job
             # table (seen 2026-12-15/16). Scrapling's browser then reads the same public page; Firecrawl only if that
             # fails too (owner approved, inside the monthly ceiling in firecrawl.py).
-            got = first(url, **fkw)
+            try:
+                got = first(url, **fkw)
+            except FetchError as e:                       # Scrapling's browser met the same page (fetch.py)
+                if urlsplit(url).netloc == PORTAL or SHOWED_CHECK not in str(e) or not scrape:
+                    raise
+                return scrape(url, raw=True)
             if urlsplit(url).netloc != PORTAL and VERIFYING.search(got.body[:5000].decode("utf-8", errors="replace")):
                 problem = None
                 if scrapling_fetch.backup_on():

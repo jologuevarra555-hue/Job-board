@@ -378,6 +378,16 @@ Keep it that way:
   raise `LANE_REST` first. About 4,000 of the 7,100 listed jobs had no text yet; those follow 15 a run per employer.
 - **GitHub starts only 3 or 4 of the 8 daily Collect runs** and about 4 of 24 catch-ups. None were cancelled. Only a workflow change could help.
 
+## Robot checks on some 220 sites (2026-12-29)
+- Between the runs of 2026-12-28 21:39 and 2026-12-29 04:52 UTC about 220 employers' sites began to answer GitHub with "One moment, please..." or
+  SiteGround's sgcaptcha page, with "200 OK", so the backup was never asked. Our readers had not changed.
+- **It depends on the GitHub machine** a run gets, not on the employer: of 14 trial runs 2 met the check, at every "One moment" site they asked, and the
+  others at none. So a run has some 220 of these failures or almost none. The browser read all 4 such sites on the blocked machine, in about 8
+  seconds each. SiteGround's check has not been met in a trial yet.
+- `fetch.fetch` now sends such an answer to the Scrapling backup (`shows_check`). When the check stays, the read fails and the saved jobs are kept.
+- Up to three browsers at once (`BROWSERS`), with their own time (`CHECK_BUDGET`). It is not enough for all of them in one run, so these employers take
+  turns through `data/last_tried.json`. Look for "showed a robot check" in the log. Data feeds (RSS, JSON) behind a check are not opened this way yet.
+
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site

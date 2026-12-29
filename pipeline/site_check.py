@@ -63,6 +63,11 @@ def reading(source):
         _source.reset(token)
 
 
+def source_id() -> str:
+    """The employer being read now ("" = none)."""
+    return (_source.get() or {}).get("id", "")
+
+
 def _host(url) -> str:
     try:
         return (urlsplit(url).hostname or "").rstrip(".").lower()

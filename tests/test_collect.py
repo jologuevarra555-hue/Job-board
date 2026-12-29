@@ -309,6 +309,26 @@ class WhoGoesFirst(unittest.TestCase):
             self.go(Path(tmp), "ab", only_new=True)                                   # that run can overlap another
             self.assertEqual(cli.last_tried(tmp), {})
 
+    def test_employers_behind_a_robot_check_take_turns(self):
+        """2026-12-29: 220 of them, and the backup's browser has no time for all in one run."""
+        self.addCleanup(cli.scrapling_fetch.reset_backup)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict("os.environ", {"JF_PARALLEL": "1"}):
+            (Path(tmp) / "sources.json").write_text(json.dumps({"sources": [
+                {"id": i, "company": i, "url": f"https://{i}.example.ca/"} for i in "abc"]}))
+            turns = []
+            for _ in range(2):
+                cli.scrapling_fetch.reset_backup()
+                order = []
+
+                def fake(s, out, delay):
+                    order.append(s["id"])
+                    if len(order) < 3:                                           # time for two of the three
+                        cli.scrapling_fetch.behind_check.add(s["id"])
+                    return RunResult("ok", "fine")
+                cli.fetch_enabled(Path(tmp), run=fake, say=lambda *a, **k: None)
+                turns.append(order)
+        self.assertEqual((turns[0], turns[1][0]), (["a", "b", "c"], "c"))
+
     def test_an_unreadable_file_is_no_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             for body in ("not json", "[]", '{"a": 5}'):

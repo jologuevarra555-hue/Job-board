@@ -441,9 +441,8 @@ def trial(ids, pages=None, texts=False) -> int:
     from pipeline.run import run_source
     root = Path(__file__).resolve().parent.parent
     sources = load_sources(root)
-    if any(sources[i].get("read_anyway") for i in ids if i in sources):
-        from pipeline import scrapling_fetch
-        scrapling_fetch.turn_on_backup()              # as in a collection
+    from pipeline import scrapling_fetch
+    scrapling_fetch.turn_on_backup()                  # as in a collection
     with tempfile.TemporaryDirectory() as tmp:
         for sid in ids:
             if sid not in sources:

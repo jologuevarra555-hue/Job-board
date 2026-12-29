@@ -1,12 +1,14 @@
 """The Scrapling backup for every job site (pipeline/scrapling_fetch.backup_fetch, used by fetch.fetch and Workday's job
 search). Scrapling itself is never really called: stand-ins answer the way its downloader and browser do."""
 import tempfile
+import threading
 import unittest
 from unittest import mock
 from urllib.error import HTTPError
 
 from pipeline import fetch as fetch_mod
 from pipeline import scrapling_fetch as sf
+from pipeline import site_check
 from pipeline.fetch import FetchError
 from pipeline.sources import workday
 
@@ -156,6 +158,60 @@ class EverySiteTest(unittest.TestCase):
         self.assertEqual(c.exception.status, 403)
         self.assertIn("HTTP 403", str(c.exception))
         self.assertIn("Scrapling", str(c.exception))
+
+    CHECK = b"<html><title>One moment, please...</title><p>Please wait while your request is being verified...</p></html>"
+
+    def through(self, down, browser, url="https://jobs.example.ca/careers", plain=CHECK, **kw):
+        """fetch.fetch() for a site that answers 200 with this plain page; the backup's two tools stand in."""
+        real = sf.backup_fetch
+        direct = lambda u, **k: fetch_mod.Fetched(u, u, 200, "text/html", plain, "h", "t")
+        with mock.patch.object(fetch_mod, "_fetch_direct", direct), mock.patch.object(
+                sf, "backup_fetch", lambda u, **k: real(u, downloader=down, browser=browser, install=lambda: True, **k)):
+            return fetch_mod.fetch(url, **kw)
+
+    def test_a_robot_check_is_sent_to_the_backup(self):
+        """2026-12-29: overnight some 220 employers' sites began to show one, with "200 OK", and their jobs were no longer read."""
+        jobs = "<html><h1>Careers</h1><a href='/cook'>Cook</a></html>"
+        browser = Tool(Page(jobs))
+        with site_check.reading({"id": "town", "url": "https://jobs.example.ca/careers"}):
+            got = self.through(Tool(Page(self.CHECK)), browser, expect="html")
+        self.assertEqual(got.body, jobs.encode())
+        self.assertIn("page_action", browser.calls[0][2])                       # it waits until the check is over
+        self.assertEqual(sf.behind_check, {"town"})
+        self.assertEqual(sf._state["spent"], 0.0)                               # its own time, not the other sites'
+
+    def test_a_check_that_stays_is_no_page(self):
+        with self.assertRaisesRegex(FetchError, "showed a robot check.*browser: a robot check") as c:
+            self.through(Tool(Page(self.CHECK)), Tool(Page(self.CHECK.decode())))
+        self.assertEqual(c.exception.status, 403)
+
+    def test_a_check_may_not_lead_somewhere_else(self):
+        site_check.turn_on()
+        self.addCleanup(site_check.reset)
+        with mock.patch.object(site_check, "known_bad"), site_check.reading({"id": "town", "url": "https://jobs.example.ca/careers"}):
+            with self.assertRaisesRegex(FetchError, site_check.UNSAFE):
+                self.through(Tool(Page("<html>Prizes</html>", url="https://prizes.example.net/")), Tool(Page("<html/>")))
+
+    def test_what_is_not_sent_to_the_backup(self):
+        nobody = Tool(RuntimeError("not expected"))
+        self.assertEqual(self.through(nobody, nobody, plain=b"<html>Jobs</html>").body, b"<html>Jobs</html>")
+        self.assertEqual(self.through(nobody, nobody, url="https://jobs.example.ca/robots.txt").body, self.CHECK)
+        sf.reset_backup(on=False)
+        self.assertEqual(self.through(nobody, nobody).body, self.CHECK)          # outside a collection nothing changes
+        self.assertEqual(nobody.calls, [])
+
+    def test_waiting_for_a_browser_is_not_counted(self):
+        with mock.patch.object(sf, "BROWSERS", 1), mock.patch.object(sf, "_browser_lock", threading.BoundedSemaphore(1)) as one:
+            one.acquire()
+            threading.Timer(0.3, one.release).start()
+            self.through(Tool(Page(self.CHECK)), Tool(Page("<html>Jobs</html>")))
+        self.assertLess(sf._state["spent_check"], 0.2)
+
+    def test_robot_checks_have_their_own_time(self):
+        sf._state["spent_check"] = sf.CHECK_BUDGET
+        with self.assertRaisesRegex(FetchError, "used its time"):
+            self.through(Tool(Page("<html/>")), Tool(Page("<html/>")))
+        self.assertEqual(sf.behind_check, set())                                 # not tried, so it goes first in the next run
 
     def test_off_means_no_backup(self):
         sf.reset_backup(on=False)
