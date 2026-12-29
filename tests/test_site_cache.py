@@ -28,7 +28,15 @@ class SiteCache(unittest.TestCase):
                 self.assertTrue(site_cache.restore(site, marker, "example"))
             self.assertIn("data-project=", (site / "index.html").read_text(encoding="utf-8"))
             self.assertTrue((site / "ui/board.js").is_file())
+            self.assertEqual((site / "showing.txt").read_text(), "yes\n")
             next((site / "text").glob("*.json")).unlink()
+            self.assertFalse(site_cache.restore(site, marker, "example"))
+
+    def test_a_board_hidden_by_the_owner_never_stands_in_for_the_jobs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            site, marker = Path(temp) / "_site", Path(temp) / "jobs.digest"
+            build_site.build_hidden(site)
+            marker.write_text("example " + site_cache.digest(site))
             self.assertFalse(site_cache.restore(site, marker, "example"))
 
     @unittest.skipUnless(shutil.which("git"), "needs git")

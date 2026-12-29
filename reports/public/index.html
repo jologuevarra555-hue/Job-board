@@ -37,11 +37,27 @@
   <div id="warning" role="alert"></div><div id="flood" role="alert"></div>
   <nav class="tabs" aria-label="Dashboard pages">
     <button id="tabReports" aria-pressed="true">Visitor reports</button>
+    <button id="tabPostings" aria-pressed="false">Show or hide jobs <b id="postingsMark"></b></button>
     <button id="tabCode" aria-pressed="false">Code review <b id="codeCount"></b></button>
     <button id="tabSources" aria-pressed="false">Job sources</button>
     <button id="tabHealth" aria-pressed="false">Collection health <b id="healthCount"></b></button>
     <button id="tabSecurity" aria-pressed="false">Security</button>
   </nav>
+  <div id="postingsPage" hidden>
+    <div class="row"><h1>Show or hide jobs</h1><button id="postingsRefresh">Refresh</button></div>
+    <section class="flag" id="postingsState"><h2 id="postingsTitle" role="status">Checking your site…</h2><p id="postingsText"></p>
+      <div class="decide"><button id="postingsHide" class="reject" hidden>Hide all job postings</button>
+        <button id="postingsShow" class="primary" hidden>Show job postings again</button></div>
+      <p id="postingsSaid" role="status"></p></section>
+    <h2>What hiding does</h2>
+    <ul>
+      <li>Every job, employer name and posting text is taken off your site. Visitors read “Job postings are hidden for now.”</li>
+      <li>Your site stays online. Accounts, stars and trackers stay as they are, and people who starred a job still see their own saved copy of it.</li>
+      <li>Collection keeps running, so the board is up to date when you show it again.</li>
+      <li>It can take about 10 minutes to reach every visitor. A page that is already open keeps its jobs until it is reloaded.</li>
+      <li>It does not hide the saved job files in your public GitHub project, or copies other sites may have made.</li>
+    </ul>
+  </div>
   <div id="sourcesPage" hidden></div>
   <div id="healthPage" hidden>
     <div class="row"><h1>Collection health</h1><button id="healthRefresh">Refresh</button></div>

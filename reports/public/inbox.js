@@ -128,6 +128,7 @@ $("verify").onsubmit = async e=>{
     if (warning) $("warning").textContent = "Five failed verification attempts on " + new Date(warning).toLocaleString();
     refresh();
     loadCode(true);                       // shows how many changes are waiting on the Code review tab
+    loadPostings();                       // whether visitors see your jobs
     loadHealth(true);                     // and how many employers need attention
   } catch (err) { say(err.message); $("begin").disabled = $("unlock").disabled = false; }
 };
@@ -233,7 +234,7 @@ const node = (tag, text, cls) => {
   if (cls) n.className = cls;
   return n;
 };
-const PAGES = {reports:["tabReports","reportsPage"],code:["tabCode","codePage"],health:["tabHealth","healthPage"],
+const PAGES = {reports:["tabReports","reportsPage"],postings:["tabPostings","postingsPage"],code:["tabCode","codePage"],health:["tabHealth","healthPage"],
   sources:["tabSources","sourcesPage"],security:["tabSecurity","securityPage"]};
 function page(which) {
   for (const [name,[tab,box]] of Object.entries(PAGES)) {
@@ -241,6 +242,7 @@ function page(which) {
     $(tab).setAttribute("aria-pressed", String(name === which));
   }
   if (which === "code" && !codeLoaded) loadCode();
+  if (which === "postings") loadPostings();
   if (which === "sources") window.jobSources.open();
   if (which === "security") window.houseSecurity.open();
   if (which === "health") {
@@ -359,6 +361,59 @@ async function decide(i, decision, status, row) {
     for (const b of row.querySelectorAll("button")) b.disabled = false;
   }
 }
+
+// ---- Show or hide jobs: one switch for every posting on the site ---------------------------------------------------
+let postingsTimer = 0, postingsTurn = 0;
+function showPostings({ready,live,hidden:off}) {
+  const seen = {yes:"Visitors can see your job postings",no:"Your job postings are hidden"}[live];
+  const moving = ready && live && off !== (live === "no");
+  const title = moving ? (off ? "Hiding your job postings…" : "Bringing your job postings back…") :
+    seen || (ready ? (off ? "Set to hidden" : "Set to showing") : "The switch is not set up yet");
+  const text = !ready ? "To use this switch, add SOURCE_VARIABLE_TOKEN in the dashboard's Script properties (see the setup guide)." :
+    moving ? "This usually takes 5 to 10 minutes. This page checks again by itself." + (off ? " Until then visitors still see your jobs." : "") :
+    !live ? "Your site could not be checked just now, so this shows only what you chose. Press Refresh in a few minutes." : "";
+  if ($("postingsTitle").textContent !== title) $("postingsTitle").textContent = title;
+  $("postingsText").textContent = text;
+  $("postingsState").classList.toggle("danger",ready && off);
+  $("postingsMark").textContent = ready && off ? "Hidden" : "";
+  $("postingsHide").hidden = !ready || off;
+  $("postingsShow").hidden = !ready || !off;
+  clearTimeout(postingsTimer);
+  if (moving) postingsTimer = setTimeout(() => { if (!hidden && !$("postingsPage").hidden) loadPostings(); },30000);
+}
+async function loadPostings() {
+  const turn = ++postingsTurn;
+  $("postingsRefresh").disabled = true;
+  try {
+    const got = await api("postings");
+    if (turn === postingsTurn) showPostings(got);
+  } catch (e) {
+    if (turn !== postingsTurn) return;
+    $("postingsTitle").textContent = "Could not check the switch";
+    $("postingsText").textContent = e.message;
+    $("postingsMark").textContent = "!";
+  } finally { if (!hidden && turn === postingsTurn) $("postingsRefresh").disabled = false; }
+}
+$("postingsRefresh").onclick = () => { $("postingsSaid").textContent = ""; loadPostings(); };
+async function setPostings(hide) {
+  if (!confirm(hide ? "Hide every job posting on your site? Visitors will see no jobs until you show them again." :
+    "Show all your job postings to visitors again?")) return;
+  clearTimeout(postingsTimer);
+  postingsTurn++;                                       // an answer still on its way is older than this change
+  const buttons = [$("postingsHide"),$("postingsShow"),$("postingsRefresh")];
+  for (const b of buttons) b.disabled = true;
+  $("postingsSaid").textContent = "Sending to GitHub…";
+  try {
+    const {started,code} = await api("postingsSet",{hide});
+    $("postingsSaid").textContent = started ? "Saved. Your site is being published again now." :
+      "Saved, but GitHub did not start publishing (error " + code + "). It happens at the next collection. To do it now, " +
+      "press Run workflow on Publish site in GitHub's Actions tab.";
+    await loadPostings();
+  } catch (e) { $("postingsSaid").textContent = e.message; }
+  finally { if (!hidden) for (const b of buttons) b.disabled = false; }
+}
+$("postingsHide").onclick = () => setPostings(true);
+$("postingsShow").onclick = () => setPostings(false);
 
 // ---- Collection health: the checks of the PC-only Collection health page, from anywhere --------------
 let health = null, healthRequest = null, healthReadAt = 0, healthRendered = false;

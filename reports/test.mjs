@@ -270,6 +270,72 @@ test("makeReviewKey saves a long random key for the owner only",()=>{
   assert.throws(()=>owner.makeReviewKey(),/Owner/);
 });
 
+// ---- Show or hide jobs --------------------------------------------------------------------------------------------
+function switchFixture({live="yes\n",site=200,value=null,flow="vars.JF_BOARD_HIDDEN",start=204,patch=204,read=200}={}) {
+  const {owner} = fixture();
+  const store = owner.PropertiesService.getScriptProperties(), calls = [];
+  store.setProperty("SOURCE_VARIABLE_TOKEN","variables");
+  store.setProperty("GITHUB_REVIEW_TOKEN","actions");
+  const state = {value}, answer = (code,text="") => ({getResponseCode:()=>code,getContentText:()=>text});
+  owner.UrlFetchApp = {fetch:(url,options={})=>{
+    calls.push({url,options});
+    if (url.includes("showing.txt")) return answer(site,live);
+    if (url.includes("raw.githubusercontent.com")) return answer(200,flow);
+    if (url.endsWith("/publish-site.yml/dispatches")) return answer(start);
+    if (options.method) {
+      const sent = JSON.parse(options.payload);
+      if (patch < 300) state.value = sent.value;
+      return answer(patch);
+    }
+    return state.value === null ? answer(404) : answer(read,JSON.stringify({name:"JF_BOARD_HIDDEN",value:state.value}));
+  }};
+  return {owner,store,calls,state};
+}
+test("one switch hides every job: it is saved on GitHub, then the site is published again",()=>{
+  const {owner,calls,state} = switchFixture();
+  assert.deepEqual({...owner.review("postings",{})},{ready:true,live:"yes",hidden:false});
+  assert.deepEqual({...owner.review("postingsSet",{hide:true})},{hidden:true,started:true,code:204});
+  assert.equal(state.value,"yes");
+  const made = calls.find(c => c.options.method === "post" && c.url.endsWith("/actions/variables"));   // not there yet: made
+  assert.deepEqual(JSON.parse(made.options.payload),{name:"JF_BOARD_HIDDEN",value:"yes"});
+  assert.equal(made.options.headers.Authorization,"Bearer variables");
+  const last = calls.at(-1);
+  assert.match(last.url,/\/Job-board\/actions\/workflows\/publish-site\.yml\/dispatches$/);
+  assert.equal(last.options.headers.Authorization,"Bearer actions");
+  assert.deepEqual(JSON.parse(last.options.payload),{ref:"main"});
+  assert.equal(owner.review("postings",{}).hidden,true);
+  owner.review("postingsSet",{hide:false});
+  assert.equal(state.value,"no");
+  assert.ok(calls.some(c => c.options.method === "patch" && c.url.endsWith("/actions/variables/JF_BOARD_HIDDEN")));
+  assert.equal(owner.review("postings",{}).hidden,false);
+});
+test("the switch changes nothing it cannot carry out, and says so",()=>{
+  const old = switchFixture({flow:"name: Publish site"});
+  assert.throws(()=>old.owner.review("postingsSet",{hide:true}),/not merged/);
+  const refused = switchFixture({value:"no",patch:403});
+  assert.throws(()=>refused.owner.review("postingsSet",{hide:true}),/No changes saved/);
+  for (const {calls} of [old,refused]) assert.ok(!calls.some(c => c.url.includes("dispatches")));
+  assert.equal(old.state.value,null);
+  for (const hide of ["yes",1,null,undefined]) assert.throws(()=>refused.owner.review("postingsSet",{hide}),/Invalid/);
+  const quiet = switchFixture({start:403});                       // saved, but the owner has to know that nothing started
+  assert.equal(quiet.owner.review("postingsSet",{hide:true}).started,false);
+  assert.equal(quiet.state.value,"yes");
+  const bare = switchFixture();
+  bare.store.deleteProperty("SOURCE_VARIABLE_TOKEN");
+  assert.equal(bare.owner.review("postings",{}).ready,false);
+  assert.throws(()=>bare.owner.review("postingsSet",{hide:true}),/Nothing was changed/);
+  assert.equal(switchFixture({site:404}).owner.review("postings",{}).live,"");
+  assert.equal(switchFixture({live:"<html>"}).owner.review("postings",{}).live,"");
+  assert.throws(()=>switchFixture({value:"yes",read:500}).owner.review("postings",{}),/error 500/);
+});
+test("only the unlocked owner reaches the switch",()=>{
+  const {owner,calls} = switchFixture();
+  for (const op of ["postings","postingsSet"]) assert.throws(()=>owner.review(op,{hide:true,token:"a".repeat(64)}),/Locked/);
+  owner.user = "visitor@example.org";
+  for (const op of ["postings","postingsSet"]) assert.throws(()=>owner.review(op,{hide:true}),/Owner/);
+  assert.equal(calls.length,0);
+});
+
 // ---- Collection health -------------------------------------------------------------------------------------------
 const healthFile = {kind:"health",version:1,metrics:{generated:"2026-12-19T16:14:54Z",open:10,missing:2,attention:1,
   employers:3},employers:[{name:"CIBC",status:"Rate-limited",feeds:[]}],recommendations:[],browser:null};

@@ -15,8 +15,12 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     search/000.json ...     which jobs' posting text has which word: the page fetches the one it needs when someone searches
                             (all of these are made by pipeline/site_data.py, which picks the number of files and how they are
                             packed from the size of the site, anew each time)
+    showing.txt             "yes", or "no" while the owner has hidden every job (below): the private dashboard reads it
     health.json             collection health for the owner's private dashboard (pipeline/health.py): per-employer
                             status counted from the saved files, which are public in the repository anyway
+
+With BOARD_HIDDEN=yes (the owner's switch on the private dashboard, kept in the repository variable JF_BOARD_HIDDEN) the site is
+published without a single job, employer name or health report. The saved jobs in data/ are not touched, and collection goes on.
 """
 import hashlib
 import json
@@ -25,13 +29,15 @@ import re
 import shutil
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from pipeline import health, injection, site_check  # noqa: E402
-from pipeline.board import Refusal, build_board  # noqa: E402
+from pipeline.board import DISPLAY_ZONE, PROVINCE_NAMES, Refusal, build_board, get_today  # noqa: E402
 from pipeline.site_data import advice, publish  # noqa: E402
 
 # The published pages use local assets. Only configured service access is added to connect-src. No
@@ -50,6 +56,7 @@ UI_FILES = ("board.js", "map.js", "clusters.js", "canada.json", "map-detail.json
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
+BOARD_HIDDEN = os.environ.get("BOARD_HIDDEN", "").strip().lower() == "yes"
 PROJECT_KB = os.environ.get("PROJECT_KB", "")            # the project's size as GitHub counts it, from publish-site.yml
 REPORTS = "AKfycbwYWXWkg7W4W8SclON0r_lsHTk92C5Neoa-yiUcXCxrx5M-4BFCr7ee2PXnBNQMBl3E"  # Public Apps Script deployment ID
 INBOX = "AKfycbwhO1lIgW1M5d0bPuX6edDaMtAXPdIrrc7FyzMJyZfNLuKiuWz5syCyu-jchLZy8UVs"  # Owner-only Apps Script deployment ID
@@ -143,9 +150,10 @@ def history(kilobytes: str) -> list:
                     "be worked out again at any time."}]
 
 
-def write_interface(out: Path):
+def write_interface(out: Path, showing=True):
     """Render the current pages and assets alongside the generated job files."""
     (out / "ui").mkdir(parents=True)
+    (out / "showing.txt").write_text("yes\n" if showing else "no\n", encoding="ascii")
     for name, src in PAGES.items():
         (out / name).write_text(page(src), encoding="utf-8")
     for name in UI_FILES:
@@ -167,6 +175,25 @@ def write_interface(out: Path):
             raise SystemExit(f"build_site: {f.relative_to(out)} still links to {bad.group(0)!r}, which breaks on GitHub Pages")
     (out / ".nojekyll").write_text("")
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+
+
+def hidden_board() -> dict:
+    """The board while the owner hides every job: the shape of build_board, with nothing in it. ui/board.js says so on the page."""
+    return {"kind": "board", "paused": True, "made": datetime.now(ZoneInfo(DISPLAY_ZONE)).strftime("%Y-%m-%d %H:%M"),
+            "today": get_today(None, ROOT).isoformat(), "count": 0, "with_text": 0, "sources": [], "unsorted": [],
+            "provinces": PROVINCE_NAMES, "locations": [], "jobs": [], "hidden": []}
+
+
+def build_hidden(out: Path) -> dict:
+    if out.exists():
+        shutil.rmtree(out)
+    write_interface(out, showing=False)
+    labour = ROOT / "data" / "labour.json"
+    if labour.is_file():
+        shutil.copyfile(labour, out / "labour.json")
+    data = hidden_board()
+    data["fit"] = publish(data, out)
+    return data
 
 
 def build(out: Path) -> dict:
@@ -198,6 +225,10 @@ def main(argv):
     if len(argv) not in (1, 2):           # an older workflow also passed a profile first; it is not read
         print(__doc__.split("\n\n")[1])
         return 2
+    if BOARD_HIDDEN:
+        build_hidden(Path(argv[-1]))
+        print("Built the site with every job hidden (the owner's switch on the private dashboard, JF_BOARD_HIDDEN).")
+        return 0
     began = time.monotonic()
     data = build(Path(argv[-1]))
     took, fit = time.monotonic() - began, data["fit"]
