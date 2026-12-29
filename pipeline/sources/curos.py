@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 from .. import browser
 from ..extract import extract_fields
 from ..fetch import FetchError, robots_allows as default_robots
-from ..htmltext import html_to_text
+from ..htmltext import INVISIBLE, html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
 
@@ -59,7 +59,7 @@ def parse_job(html: str, title: str) -> dict:
     if shown != title:
         raise ParseError(f'the page shows the job "{shown}", not "{title}"')
     details = box.select_one(".jobOpeningDetails")
-    text = html_to_text(str(details)).strip() if details else ""
+    text = INVISIBLE.sub("", html_to_text(str(details))).strip() if details else ""
     if len(text) < 100:
         raise ParseError("the job's text was not found in the page: the site layout may have changed")
     closes, place = box.select_one(".closeDate"), box.select_one(".jobLocation")

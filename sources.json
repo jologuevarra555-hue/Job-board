@@ -31524,7 +31524,7 @@
       ],
       "also_official_note": "durham.ca's page 'Job Postings' links there, checked 2026-12-25.",
       "found_on": "https://www.durham.ca/regional-government/careers-and-volunteering/job-postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Whitby, ON",
       "refresh_hours": 168,
       "host": "recruitregion.durham.ca",
@@ -31533,8 +31533,7 @@
       "site_id": "3",
       "home": "Whitby ON",
       "category": "public",
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "pcl",
@@ -57164,6 +57163,21 @@
       "also_official_note": "unityhealth.to's careers page (\"View Job Postings\") leads to this address, Infor's hiring system, checked 2026-12-24."
     },
     {
+      "id": "inspq",
+      "company": "Institut national de santé publique du Québec",
+      "adapter": "njoyn",
+      "url": "https://inspq.njoyn.com/CL/xweb/xweb.asp?page=joblisting&CLID=124149&lang=2",
+      "official_domain": "inspq.qc.ca",
+      "found_on": "https://www.inspq.qc.ca/",
+      "enabled": false,
+      "default_location": "Québec, QC",
+      "home": "QC",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-29, off until its trial."
+    },
+    {
       "id": "caseyhouse",
       "company": "Casey House",
       "adapter": "adp_wfn",
@@ -60387,7 +60401,7 @@
         "recruitdrps.durham.ca"
       ],
       "also_official_note": "Durham Region keeps the police service's job site; drps.ca links to it.",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Whitby, ON",
       "host": "recruitdrps.durham.ca",
       "site": "recruit_drps",
@@ -60396,7 +60410,6 @@
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "home": "Whitby ON",
       "skip_titles": "Information Session Registration"
     },
@@ -60463,11 +60476,10 @@
       "ccId": "165238626_2",
       "official_domain": "clc-sic.ca",
       "found_on": "https://www.clc-sic.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Toronto, ON",
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "amherstburg",
@@ -60476,13 +60488,12 @@
       "url": "https://curos.ca/curos/TOA2206/V/TRBJO_PUBLIC",
       "official_domain": "amherstburg.ca",
       "found_on": "https://www.amherstburg.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Amherstburg, ON",
       "home": "Amherstburg ON",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "also_official": [
         "curos.ca"
       ],
@@ -60495,13 +60506,12 @@
       "url": "https://curos.ca/curos/ESSEX2207/V/TRBJO_PUBLIC",
       "official_domain": "essex.ca",
       "found_on": "https://www.essex.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Essex, ON",
       "home": "Essex ON",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "also_official": [
         "curos.ca"
       ],
@@ -60514,13 +60524,12 @@
       "url": "https://curos.ca/curos/COR2302/V/TRBJO_PUBLIC",
       "official_domain": "countyofrenfrew.on.ca",
       "found_on": "https://www.countyofrenfrew.on.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Pembroke, ON",
       "home": "ON",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "also_official": [
         "curos.ca"
       ],
@@ -60533,13 +60542,12 @@
       "url": "https://curos.ca/curos/RDCO2403/V/TRBJO_PUBLIC",
       "official_domain": "rdco.com",
       "found_on": "https://www.rdco.com/your-government/job-postings/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Kelowna, BC",
       "home": "Kelowna BC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "also_official": [
         "curos.ca"
       ],
@@ -60752,10 +60760,9 @@
       "default_location": "Halifax, NS",
       "home": "NS",
       "read_anyway": "2026-12-25",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial.",
       "list": "sitemap"
     },
     {
@@ -60774,10 +60781,9 @@
       "default_location": "Québec, QC",
       "home": "QC",
       "read_anyway": "2026-12-25",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
-      "refresh_hours": 168,
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "refresh_hours": 168
     },
     {
       "id": "src",
@@ -60851,11 +60857,10 @@
       "found_on": "https://www.comox.ca/employment",
       "default_location": "Comox, BC",
       "home": "Comox BC",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "quesnel",
@@ -61060,20 +61065,34 @@
       "id": "torontopolice",
       "company": "Toronto Police Service",
       "adapter": "peoplesoft_cg",
-      "url": "https://careers.torontopolice.on.ca/psc/ERCRT92/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&SiteID=2000&Page=HRS_APP_SCHJOB_FL&Action=U",
-      "host": "careers.torontopolice.on.ca",
+      "url": "https://careers.tps.ca/psc/ERCRT92/EMPLOYEE/ERCRT92/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&SiteID=2000&Page=HRS_APP_SCHJOB_FL&Action=U",
+      "host": "careers.tps.ca",
       "site": "ERCRT92",
-      "node": "HRMS",
+      "node": "ERCRT92",
       "site_id": "2000",
       "official_domain": "tps.ca",
-      "also_official": [
-        "torontopolice.on.ca"
-      ],
-      "also_official_note": "tps.ca/careers links there: the Toronto Police Service's former address, checked 2026-12-25.",
       "found_on": "https://www.tps.ca/careers/",
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
       "enabled": false,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-25, off until its trial."
+    },
+    {
+      "id": "sepaqsiege",
+      "company": "Siège social de la Sépaq",
+      "adapter": "camh_oracle",
+      "url": "https://fa-ewph-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr-CA/sites/CX_1001/jobs?mode=location",
+      "host": "fa-ewph-saasfaprod1.fa.ocs.oraclecloud.com",
+      "site_number": "CX_1001",
+      "site_name": "CX_1001",
+      "official_domain": "sepaq.com",
+      "found_on": "https://www.sepaq.com/fr/emplois",
+      "enabled": false,
+      "default_location": "Québec, QC",
+      "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
