@@ -22,7 +22,9 @@ Burkina_Faso Benin Cameroon Haiti Iraq Afghanistan Myanmar Cambodia Laos Mongoli
 Korea Republic_of_Korea Singapore Malaysia Thailand Vietnam Viet_Nam Indonesia Philippines Australia New_Zealand Brazil Argentina
 Chile Colombia Peru Ecuador Uruguay Paraguay Bolivia Venezuela Costa_Rica Panama Guatemala Honduras El_Salvador Nicaragua
 Dominican_Republic Jamaica Bahamas Barbados Trinidad_and_Tobago Bermuda Cayman_Islands Kazakhstan Uzbekistan""".split()
-FOREIGN = {key(n) for n in (*US_STATES, *COUNTRIES)}
+# regions abroad that an employer writes without the country: "Cheadle, Greater Manchester", "Omdurman, Khartoum" (Human Appeal)
+REGIONS = """Greater_Manchester Greater_London West_Midlands West_Yorkshire South_Yorkshire Merseyside Khartoum Khartoum_State Aden_Governorate Johor""".split()
+FOREIGN = {key(n) for n in (*US_STATES, *COUNTRIES, *REGIONS)}
 # the country first: "USA - New Jersey - Rahway", "IND - Maharashtra - Mumbai" (Merck), "US-WI-Superior" (Cenovus)
 FIRST = {key(n) for n in COUNTRIES} - {key("US")}
 CODES3 = set("USA GBR DEU FRA ESP ITA PRT IRL NLD BEL LUX CHE AUT POL CZE SVK HUN ROU BGR GRC TUR DNK SWE NOR FIN EST LVA LTU UKR SRB HRV "

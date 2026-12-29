@@ -1,0 +1,18 @@
+# Chat 3, 2026-12-29: job pages whose text or title did not come out ("<address> => <pattern>" also reads two matching links)
+https://plan.ca/get-involved/current-opportunities/ => /current-opportunities/[^/]+/$
+https://www.fondationreneverrier.com/carrieres => /carrieres/postes/
+https://summerworks.ca/jobs/ => /job-call-
+https://klwcf.ca/careers/ => /were-hiring-
+https://www.centre-normand-leveille.ca/fondation/emplois => /fondation-carriere/
+https://www.pacificrimhospice.ca/employment.html => \.pdf
+https://vernonmuseum.ca/career-opportunities/ => \.pdf
+https://www.gcaschool.com/careers => \.pdf
+https://easyapply.co/a/b50eb021-224c-4ed2-bf0a-6536254a5d5c
+https://www.art-water.ca/work-with-us-2 => /(?:development-officer|marketing-specialist)$
+https://campcanawish.com/emplois/ => /emplois/entretien
+https://springboardperformance.com/jobs => /jobs/fund
+https://www.gmsenbunitedway.ca/careers => /jobs/
+https://www.thehmcc.ca/jobs => /jobs/(?:aquatics|recreation)
+https://amdi.info/ => /offre-demploi-
+https://www.osdrummondville.com/offres-demploi/ => /emplois/
+https://www.studentleadership.ca/jobs => /jobs/

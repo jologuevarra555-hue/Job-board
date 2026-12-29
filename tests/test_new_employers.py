@@ -226,6 +226,23 @@ class Fetching(unittest.TestCase):
         self.assertFalse(gone["listed_now"])
         self.assertTrue(gone["document_text"])
 
+    def test_a_list_made_shorter_on_purpose_is_counted_anew_once(self):
+        """Terra Centre (2026-12-26) had been read from another charity's list: its 12 jobs would have stayed for ever."""
+        run(SOURCES["bissell"], bissell_site(), self.out)
+        short = fx("bissell_listing.html")
+        for url in sorted(self.saved())[2:]:
+            short = short.replace(url, "https://bissellcentre.org/about/")
+        listed = lambda: sum(p["listed_now"] for p in self.saved().values())
+        self.assertEqual(listed(), 16)
+        run(SOURCES["bissell"], bissell_site(listing=short), self.out, now=at(3))
+        self.assertEqual(listed(), 16)                                    # not trusted: less than half
+        changed = {**SOURCES["bissell"], "list_changed": at(3.5)}
+        run(changed, bissell_site(listing=short), self.out, now=at(4))
+        self.assertEqual(listed(), 2)
+        run(changed, bissell_site(), self.out, now=at(5))
+        run(changed, bissell_site(listing=short), self.out, now=at(6))
+        self.assertEqual(listed(), 16)                                    # from then on compared again
+
     def test_a_failed_job_page_keeps_its_text_and_is_never_closed(self):
         run(SOURCES["bissell"], bissell_site(), self.out)
         url = "https://bissellcentre.org/career/team-lead-employment-readiness/"
