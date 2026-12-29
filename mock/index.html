@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder for employers</title>
+<meta name="claude:search" content="A letter from Job Finder, a Canadian job board, that asks employers for permission to list their public job postings. It holds a working example of the job board with 800,000 made-up sample jobs across Canada, explains how a listing works and says how to reply. Sky, lake and deep green, like the job board itself.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="letter.css">
+</head>
+<body>
+<main>
+<div class="scene">
+<header class="top wrap">
+  <span class="brand">
+    <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#104e46"/><circle cx="25" cy="12" r="4" fill="#ffc57e"/><path d="m6 28 10-16 6 10 4-5 8 11H6Z" fill="#fffbea"/><path d="m11 28 5-8 5 8" fill="#104e46"/></svg>
+    Job Finder
+  </span>
+  <a href="#reply">How to reply</a>
+</header>
+
+  <section class="intro wrap">
+    <h1>May we list your open jobs?</h1>
+    <p>Job Finder puts jobs from employers across Canada in one place that is easy to search. Below is a working example of how
+      yours would look. People still apply on your own site.</p>
+    <p class="aside">The 800,000 jobs show what the site could look like at full size. That is not how many we list today.</p>
+  </section>
+
+  <section class="wrap" aria-label="Working example">
+    <div id="stage">
+      <div class="stagebar">
+        <p><strong>Working example.</strong> All 800,000 jobs and their employers are made-up SAMPLES.</p>
+        <button id="full" type="button">Open full screen</button>
+      </div>
+      <iframe id="example" src="example/index.html" title="Example of the Job Finder job board"></iframe>
+      <button id="try" type="button">Try the example</button>
+    </div>
+  </section>
+</div>
+
+  <section class="wrap how">
+    <h2>How it works</h2>
+    <ol>
+      <li><h3>We read your public job page</h3><p>Several times a day, we check the careers page anyone can visit. There is nothing for you to
+        send us or set up.</p></li>
+      <li><h3>Job seekers find your posting</h3><p>They can search by job title, employer, place, pay, job type and education, or look on a map
+        of Canada.</p></li>
+      <li><h3>They apply with you</h3><p>The main button on every job opens your original posting. We never take applications or résumés.</p></li>
+    </ol>
+  </section>
+
+  <section class="ask">
+    <div class="wrap">
+      <div>
+        <h2>What we’re asking for</h2>
+        <p>Your permission to read the public job postings on your official careers site and show them on Job Finder, with:</p>
+        <ul>
+          <li>your organization’s name</li>
+          <li>the job title, location, pay, job type and closing date</li>
+          <li>the job description</li>
+          <li>a link to the original posting</li>
+        </ul>
+        <p>When a job closes or you take it down, it comes off our list after our next check.</p>
+      </div>
+      <div>
+        <h2>What stays with you</h2>
+        <ul>
+          <li>Your hiring systems. We read public job pages only and never sign in.</li>
+          <li>Your applicants. They apply to you, not to us.</li>
+          <li>The decision. You can change your answer at any time.</li>
+        </ul>
+        <p>Job Finder has no advertising, and we don’t sell job seekers’ information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap reply" id="reply">
+    <div>
+      <h2>Yes or no, just reply</h2>
+      <p>Reply to the email that brought you here, or write to
+        <a href="mailto:easyjobfind.support@gmail.com">easyjobfind.support@gmail.com</a>.</p>
+      <p>If you say no, we’ll leave your jobs off the site.</p>
+      <p>Job Finder is already online at <a href="https://www.easyjobfind.ca/">www.easyjobfind.ca</a> and shows public postings from many
+        employers. If yours are among them and you’d rather they weren’t, tell us and we’ll take them down.</p>
+    </div>
+    <div class="template">
+      <h3>A reply you can copy</h3>
+      <pre id="answer">Yes, Job Finder may list our public job postings.
+
+Organization:
+Careers page:
+Your name and role:</pre>
+      <button id="copy" type="button">Copy reply</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </section>
+</main>
+<script src="letter.js"></script>
+</body>
+</html>
