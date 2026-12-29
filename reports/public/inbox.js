@@ -224,6 +224,7 @@ $("copy").onclick = async () => {
 };
 
 // ---- Code review page: chat changes the merge robot held back -----------------------------------------------------
+const rejected = new Set();                 // sent from this page: gone from the list at once, also if GitHub's copy is a little older
 let held = [], heldSelected = null, canDecide = false, codeLoaded = false;
 const GITHUB = "https://github.com/jologuevarra555-hue/Job-board/";
 const node = (tag, text, cls) => {
@@ -253,7 +254,7 @@ async function loadCode(quiet) {
   if (!quiet) say("Loading held changes…");
   try {
     const queue = await api("code");
-    held = queue.items;
+    held = queue.items.filter(i => !rejected.has(i.branch + " " + i.sha));
     canDecide = queue.canDecide;
     codeLoaded = true;
     $("codeCount").textContent = held.length ? String(held.length) : "";
@@ -343,8 +344,15 @@ async function decide(i, decision, status, row) {
   status.textContent = "Sending to GitHub…";
   try {
     await api("decide", {decision, branch: i.branch, sha: i.sha});
-    i.sent = (decision === "accept" ? "Accepted." : "Rejected.") +
-      " GitHub is carrying it out now. It takes about 2 to 5 minutes; press Refresh after that.";
+    if (decision === "reject") {
+      rejected.add(i.branch + " " + i.sha);
+      held = held.filter(h => !rejected.has(h.branch + " " + h.sha));
+      $("codeCount").textContent = held.length ? String(held.length) : "";
+      renderCode();
+      say("Rejected. GitHub is deleting " + i.branch + " now.");
+      return;
+    }
+    i.sent = "Accepted. GitHub is carrying it out now. It takes about 2 to 5 minutes; press Refresh after that.";
     status.textContent = i.sent;
   } catch (e) {
     status.textContent = e.message;

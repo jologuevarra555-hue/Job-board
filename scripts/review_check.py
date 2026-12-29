@@ -11,7 +11,8 @@ so nobody else, a chat included, can approve anything or slip a fake explanation
 
     python3 scripts/review_check.py flags BASE            changes staged in git, compared with BASE: JSON list of flags
     python3 scripts/review_check.py item BRANCH SHA KIND SUBJECT FLAGS_FILE DETAILS_FILE   one queue entry (JSON line)
-    python3 scripts/review_check.py queue LINES_FILE      signed queue.json from the entries
+    python3 scripts/review_check.py queue LINES_FILE [BRANCHES_FILE]   signed queue.json from the entries (only of branches still there)
+    python3 scripts/review_check.py refresh               takes branches that are gone off the published list
     python3 scripts/review_check.py up-to-date OLD_FILE NEW_FILE   exit 0 when the published list need not be signed again
     python3 scripts/review_check.py verify DECISION BRANCH SHA SIGNATURE   exit 0 when the dashboard really signed it
 
@@ -24,6 +25,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -303,6 +305,44 @@ def queue(items: list) -> str:
     return json.dumps({"payload": payload, "signature": signature("queue|" + payload)}, indent=1) + "\n"
 
 
+def still_there(items: list, branches) -> list:
+    return [i for i in items if i["branch"] in branches]
+
+
+def refresh(tries: int = 5) -> str:
+    """Take branches that are gone (just rejected) off the published list, without waiting for the merge robot, which can be busy
+    for a long time (2026-12-29: rejected changes stayed on the dashboard, as if the button did not work). Returns what was done.
+    A list that REVIEW_KEY did not sign is never touched: signing it here would make a forged list look real."""
+    def run(*args, **more):
+        return subprocess.run(["git", "-c", "user.name=jologuevarra555-hue", "-c",
+                               "user.email=316733398+jologuevarra555-hue@users.noreply.github.com", *args],
+                              check=True, capture_output=True, text=True, encoding="utf-8", **more).stdout
+    for _ in range(tries):
+        run("fetch", "-q", "--depth=1", "origin", "+refs/heads/review-queue:refs/remotes/origin/review-queue")
+        old = run("rev-parse", "refs/remotes/origin/review-queue").strip()
+        try:
+            was = json.loads(run("show", f"{old}:queue.json"))
+            good = signature("queue|" + was["payload"])
+            if not good or not hmac.compare_digest(good, was["signature"]):
+                return "The review list is not signed with this key, so it was left alone."
+            items = json.loads(was["payload"])["items"]
+        except (ValueError, KeyError, TypeError):
+            return "The review list could not be read, so it was left alone."
+        branches = {line.split("refs/heads/", 1)[1] for line in run("ls-remote", "origin", "refs/heads/chat/*").splitlines()}
+        left = still_there(items, branches)
+        if len(left) == len(items):
+            return "The review list is up to date."
+        blob = run("hash-object", "-w", "--stdin", input=queue(left)).strip()
+        tree = run("mktree", input=f"100644 blob {blob}\tqueue.json\n").strip()
+        new = run("commit-tree", tree, "-p", old, "-m", f"Review queue: {len(left)} waiting").strip()
+        try:
+            run("push", "-q", "origin", f"{new}:refs/heads/review-queue")
+            return f"Took {len(items) - len(left)} off the review list; {len(left)} left."
+        except subprocess.CalledProcessError:         # the robot or another decision was first: look again
+            time.sleep(1)
+    return "The review list kept changing; the merge robot will update it."
+
+
 def up_to_date(old: str, new: str) -> bool:
     """Whether the published list (old) already says this and carries a signature of the key in use now. After the owner makes a new
     REVIEW_KEY the same list must be signed again, or the dashboard refuses it (2026-12-27)."""
@@ -341,9 +381,14 @@ def main(argv: list) -> int:
         details_value = _read_json(details, [])
         print(json.dumps(item(branch, sha, kind, subject, _read_json(flags, []),
                               details_value if isinstance(details_value, list) else [str(details_value)])))
-    elif argv[:1] == ["queue"] and len(argv) == 2:
+    elif argv[:1] == ["queue"] and len(argv) in (2, 3):
         lines = open(argv[1], encoding="utf-8").read().splitlines() if os.path.exists(argv[1]) else []
-        sys.stdout.write(queue([json.loads(line) for line in lines if line.strip()]))
+        items = [json.loads(line) for line in lines if line.strip()]
+        if len(argv) == 3:
+            items = still_there(items, Path(argv[2]).read_text(encoding="utf-8").split())
+        sys.stdout.write(queue(items))
+    elif argv == ["refresh"]:
+        print(refresh())
     elif argv[:1] == ["up-to-date"] and len(argv) == 3:
         return 0 if up_to_date(*(Path(p).read_text(encoding="utf-8") for p in argv[1:])) else 1
     elif argv[:1] == ["verify"] and len(argv) == 5:

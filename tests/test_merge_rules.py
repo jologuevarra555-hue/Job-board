@@ -284,6 +284,45 @@ class SavingAndMerging(unittest.TestCase):
         self.assertEqual(commits[0], commits[1])                             # nothing new: not published again
         self.assertNotEqual(commits[1], commits[2])
 
+    def listed(self):
+        saved = json.loads(self.hub("show", "review-queue:queue.json"))
+        good = hmac.new(self.KEY.encode(), b"queue|" + saved["payload"].encode(), hashlib.sha256).hexdigest()
+        return [i["branch"] for i in json.loads(saved["payload"])["items"]] if saved["signature"] == good else "not signed"
+
+    def refresh(self, key=KEY):
+        return subprocess.run(["python3", str(ROOT / "scripts/review_check.py"), "refresh"], cwd=self.owner, check=True,
+                              env={**self.env, "REVIEW_KEY": key}, capture_output=True, text=True).stdout
+
+    def test_a_rejected_change_leaves_the_list_at_once(self):
+        """2026-12-29: the owner rejected 13 changes and all stayed on the dashboard, because the robot was busy."""
+        for name in ("one", "two"):
+            self.held(name)
+        self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.listed(), ["chat/one", "chat/two"])
+        self.assertIn("up to date", self.refresh())
+        self.hub("update-ref", "-d", "refs/heads/chat/one")
+        before = self.hub("rev-parse", "review-queue")
+        self.assertIn("left alone", self.refresh(key="z" * 40))             # a list signed by someone else is never signed again
+        self.assertIn("left alone", self.refresh(key=""))
+        self.assertEqual(self.hub("rev-parse", "review-queue"), before)
+        self.assertIn("Took 1 off", self.refresh())
+        self.assertEqual(self.listed(), ["chat/two"])
+
+    def test_a_change_rejected_while_the_robot_works_does_not_come_back(self):
+        for name in ("one", "two"):
+            self.held(name)
+        self.robot(REVIEW_KEY=self.KEY)
+        self.branch("three", (A, B, X))
+        self.push("three")
+        test = self.owner / "tests/test_ok.py"                              # the reject happens during the robot's tests
+        test.write_text(test.read_text() + f"        import subprocess\n        subprocess.run(['git', '--git-dir', {str(self.dir / 'hub')!r}, "
+                                           "'update-ref', '-d', 'refs/heads/chat/one'])\n")
+        self.run_in(self.owner, "git", "commit", "-qam", "Build 1: slow test")
+        self.run_in(self.owner, "git", "push", "-q", "origin", "HEAD:main")
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.waiting(), ["two"], said)
+        self.assertEqual(self.listed(), ["chat/two"], said)
+
     def test_an_accept_outlives_a_run_without_time(self):
         """2026-12-26: the owner's Accept was lost because the run was out of time."""
         self.approve("one", self.held("one"))

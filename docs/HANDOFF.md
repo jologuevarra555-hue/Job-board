@@ -388,6 +388,8 @@ Keep it that way:
   worked out again at most once because of merges. An employer that someone else saved a different version of keeps theirs,
   and only that employer waits for the next run. The merge robot knows these saves (only `data/` changed): it does not
   test a chat's work again because of one (`publish_merge` in `scripts/auto-merge.sh`).
+- **A rejected change leaves the dashboard's list at once** (2026-12-29): `review-decision.yml` runs `review_check.py refresh` after deleting the
+  branch, and `publish_queue` in `scripts/auto-merge.sh` leaves out branches that went away during its run. An unsigned list is never signed again.
 - **New employers** (`.github/workflows/new-employers.yml`): after every merge it reads only
   the employers just switched on that have no saved jobs yet (`fetch-enabled --only-new`), then publishes the board.
 - **Find job sites** (`scripts/find_sites.py`, manual): checks `discover/candidates.json` (199 employers) and prints a
