@@ -234,7 +234,7 @@ const node = (tag, text, cls) => {
   return n;
 };
 const PAGES = {reports:["tabReports","reportsPage"],code:["tabCode","codePage"],health:["tabHealth","healthPage"],
-  sources:["tabSources","sourcesPage"],security:["tabSecurity","securityPage"],pc:["tabPc","pcPage"]};
+  sources:["tabSources","sourcesPage"],security:["tabSecurity","securityPage"]};
 function page(which) {
   for (const [name,[tab,box]] of Object.entries(PAGES)) {
     $(box).hidden = name !== which;
@@ -243,7 +243,7 @@ function page(which) {
   if (which === "code" && !codeLoaded) loadCode();
   if (which === "sources") window.jobSources.open();
   if (which === "security") window.houseSecurity.open();
-  if (which === "health" || which === "pc") {
+  if (which === "health") {
     if (!health) loadHealth();
     else if (!healthRendered) renderHealth();
   }
@@ -360,7 +360,7 @@ async function decide(i, decision, status, row) {
   }
 }
 
-// ---- Collection health and PC tools: the checks of the PC-only Collection health page, from anywhere --------------
+// ---- Collection health: the checks of the PC-only Collection health page, from anywhere --------------
 let health = null, healthRequest = null, healthReadAt = 0, healthRendered = false;
 const ZONE = "America/Edmonton";
 const healthDate = new Intl.DateTimeFormat("en-CA",{timeZone:ZONE,dateStyle:"medium",timeStyle:"short"});
@@ -397,7 +397,7 @@ function readHealth(fresh = false) {
     healthRendered = false;
     const attention = data.report?.employers.filter(e => !CALM.includes(e.status)).length;
     $("healthCount").textContent = attention ? String(attention) : "";
-    if (!$("healthPage").hidden || !$("pcPage").hidden) renderHealth();
+    if (!$("healthPage").hidden) renderHealth();
     return data;
   }).finally(() => { healthRequest = null; });
   return healthRequest;
@@ -449,7 +449,6 @@ function renderHealth() {
   accuracyView();
   efficiencyView();
   actionsView();
-  pcView();
   healthRendered = true;
 }
 function employerRows(start = 0) {
@@ -607,9 +606,6 @@ function advice() {
   if (daily && daily.result !== "success") todo.push({title:"The last daily collection did not finish",
     why:"It ended as " + label(daily.result).toLowerCase() + " (started " + when(daily.at) + "). Open it on GitHub to see " +
       "which step stopped. The board keeps the jobs it already had.", link:GITHUB + "actions/runs/" + daily.id});
-  const b = health.report && health.report.browser;
-  if (b && quietSync(b)) todo.push({title:"Daily browser sync is quiet",
-    why:"Chrome on your PC has not sent checked jobs since " + when(b.latest) + ". See the PC tools tab."});
   return todo.concat(health.report ? health.report.recommendations : []);
 }
 function actionsView() {
@@ -623,14 +619,4 @@ function actionsView() {
     panel.append(box);
   });
   if (!todo.length) panel.append(node("p", "Nothing to check right now."));
-}
-const quietSync = b => !b.fresh || !b.latest || Date.now() - Date.parse(b.latest) > 26 * 3600000;
-function pcView() {
-  const box = $("pcSync"), b = health.report && health.report.browser;
-  box.replaceChildren(node("h2", "Daily browser sync"));
-  if (!b) { box.append(node("p", health.report ? "No browser sync file on GitHub yet." : health.problem)); return; }
-  box.append(node("p", "Last batch from your PC: " + when(b.latest) + " · " + fmt(b.records) + " jobs · " +
-    fmt(b.fresh) + " still fresh. Checked jobs show on your board for 24 hours, then need a new check."));
-  if (quietSync(b)) box.append(node("p", "No fresh jobs from your PC right now. On your PC, open Chrome, click Job Finder, choose " +
-    "Daily sync and make sure it is turned on. The PC must be awake, signed in and online at 10:35 AM.", "warning"));
 }

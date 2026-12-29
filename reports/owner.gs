@@ -240,7 +240,7 @@ function makeReviewKey() {
   return "Saved. Copy the key from the log below into GitHub.";
 }
 
-// ---- Collection health and PC tools --------------------------------------------------------------------------------
+// ---- Collection health --------------------------------------------------------------------------------
 // The numbers come from health.json, which the site build writes after every collection (pipeline/health.py: the same
 // checks as the Collection health page Codex made for your PC). Run history comes from GitHub's list of workflow runs.
 // Coverage over time is kept in a "Health history" tab of the reports spreadsheet: one row per new collection seen.

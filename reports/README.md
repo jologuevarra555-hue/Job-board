@@ -34,7 +34,7 @@ Setup, once:
    properties, add it as `GITHUB_REVIEW_TOKEN`. Renew it before it expires.
 5. Run `setupCodeReviewEmails` once in the editor to get an email when something new is waiting.
 
-## Collection health and PC tools (owner dashboard)
+## Collection health (owner dashboard)
 
 The Collection health tab shows the same checks as the Collection health page Codex made for the owner's PC
 (Employers, History, Accuracy, Efficiency, Recommendations), from anywhere. The numbers come from `health.json`, which
@@ -44,9 +44,8 @@ statuses, no job text and nothing personal. Run history comes from GitHub's list
 `GITHUB_REVIEW_TOKEN`, or without it), cached for 20 minutes. Coverage over time is kept in a "Health history" tab that
 the dashboard adds to the reports spreadsheet, one row per new collection.
 
-The PC tools tab lists the Chrome extension pages that must run on the owner's PC (Daily sync, Collect WD3 boards,
-Verify jobs, Collected postings) and shows when the daily browser sync last sent checked jobs
-(`pipeline/browser_jobs.json`). The PC tools themselves stay on the PC; they are not in this repository.
+The PC tools tab was removed on 2026-12-29 (owner's decision). The Chrome extension on the owner's PC is optional; the board
+still accepts its jobs from `pipeline/browser_jobs.json`.
 
 Setup: none beyond pasting the newly built owner script (keep the SHEET_ID and OWNER lines) and deploying a new
 version. If the tab says health is not published yet, run Publish site from GitHub's Actions tab once.
