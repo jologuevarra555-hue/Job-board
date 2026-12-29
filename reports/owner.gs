@@ -102,9 +102,10 @@ function review(action, data) {
       lock.releaseLock();
       return sourceLive_();
     }
-    if (action === "code" || action === "decide" || action === "health") {  // these pages wait on GitHub: free the lock
+    if (action === "code" || action === "decide" || action === "health" || action === "security") {  // these pages wait on GitHub: free the lock
       lock.releaseLock();
-      return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) : health_();
+      return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) :
+        action === "security" ? security_() : health_();
     }
     const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("Reports");
     const last = sheet.getLastRow();
@@ -290,6 +291,24 @@ function runs_() {
   }
   out.sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
   try { cache.put("healthRuns",JSON.stringify(out),1200); } catch (_) { /* too big to cache: read it fresh next time */ }
+  return out;
+}
+// ---- Security: the last full security check and what the project's robots did most recently (reports/public/security.js) ----
+function security_() {
+  const cache = CacheService.getScriptCache();
+  const saved = cache.get("securityRounds");
+  if (saved) return JSON.parse(saved);
+  const read = path => {
+    const res = github_(path,{method:"get"});
+    const code = res.getResponseCode();
+    if (code !== 200) throw Error("Could not read the latest rounds from GitHub (error " + code + "). Try again later.");
+    return (JSON.parse(res.getContentText()).workflow_runs || []).filter(r => Number.isSafeInteger(r.id)).map(r => ({
+      name:String(r.name),id:r.id,at:r.run_started_at || r.created_at,
+      result:r.status === "completed" ? String(r.conclusion || "unknown") : "running"}));
+  };
+  const out = {patrol:read("/actions/workflows/security.yml/runs?branch=main&per_page=1")[0] || null,
+    rounds:read("/actions/runs?per_page=40")};
+  cache.put("securityRounds",JSON.stringify(out),240);
   return out;
 }
 function coverage_(m) {

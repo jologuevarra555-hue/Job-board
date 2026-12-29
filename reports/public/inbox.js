@@ -26,6 +26,7 @@ function hide() {
   reports = [];
   health = healthRequest = null;
   window.jobSources?.clear();
+  window.houseSecurity?.clear();
   $("desk").hidden = $("session").hidden = true;
   $("timerNote").textContent = "";
   $("desk").replaceChildren();
@@ -232,7 +233,7 @@ const node = (tag, text, cls) => {
   return n;
 };
 const PAGES = {reports:["tabReports","reportsPage"],code:["tabCode","codePage"],health:["tabHealth","healthPage"],
-  sources:["tabSources","sourcesPage"],pc:["tabPc","pcPage"]};
+  sources:["tabSources","sourcesPage"],security:["tabSecurity","securityPage"],pc:["tabPc","pcPage"]};
 function page(which) {
   for (const [name,[tab,box]] of Object.entries(PAGES)) {
     $(box).hidden = name !== which;
@@ -240,6 +241,7 @@ function page(which) {
   }
   if (which === "code" && !codeLoaded) loadCode();
   if (which === "sources") window.jobSources.open();
+  if (which === "security") window.houseSecurity.open();
   if (which === "health" || which === "pc") {
     if (!health) loadHealth();
     else if (!healthRendered) renderHealth();
