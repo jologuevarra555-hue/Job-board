@@ -2367,13 +2367,16 @@
     {
       "id": "sprucegrove",
       "company": "City of Spruce Grove",
-      "adapter": "avanti_listing",
-      "url": "https://www.sprucegrove.org/careers",
+      "adapter": "myavanti",
+      "url": "https://sprucegrove.myavanti.ca/careers",
       "official_domain": "sprucegrove.org",
       "found_on": "https://www.sprucegrove.org/careers/firefighter-recruitment/",
-      "max_pages_per_run": 300,
       "refresh_hours": 168,
-      "note": "Moved from Njoyn to Avanti (found by the owner, 2026-12-16). Avanti's robots.txt does not allow automated reading, so the City's own careers table is read (title, department, closing date) and each job links to Avanti for the full posting."
+      "note": "Moved from Njoyn to Avanti (found by the owner, 2026-12-16). Read from its own Avanti job site with full texts since 2026-12-29; before that only the table on the City's page.",
+      "default_location": "Spruce Grove, AB",
+      "home": "Spruce Grove AB",
+      "category": "public",
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "stjohns",
@@ -32435,26 +32438,28 @@
     {
       "id": "cambridge",
       "company": "City of Cambridge",
-      "adapter": "sf_classic_links",
-      "url": "https://www.cambridge.ca/jobs",
-      "sf_company": "corporcamb",
+      "adapter": "sf_xml",
+      "url": "https://career17.sapsf.com/career?company=corporcamb",
       "official_domain": "cambridge.ca",
       "found_on": "https://www.cambridge.ca/jobs",
       "enabled": true,
       "default_location": "Cambridge, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Cambridge ON",
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "peterborough",
       "company": "City of Peterborough",
-      "adapter": "sf_classic_links",
-      "url": "https://www.peterborough.ca/council-city-hall/careers/",
-      "sf_company": "thecorpo01",
+      "adapter": "sf_xml",
+      "url": "https://career17.sapsf.com/career?company=thecorpo01",
       "official_domain": "peterborough.ca",
       "found_on": "https://www.peterborough.ca/council-city-hall/careers/",
       "enabled": true,
       "default_location": "Peterborough, ON",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "home": "Peterborough ON",
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "hamilton",
@@ -59855,13 +59860,13 @@
       "url": "https://inspq.njoyn.com/CL/xweb/xweb.asp?page=joblisting&CLID=124149&lang=2",
       "official_domain": "inspq.qc.ca",
       "found_on": "https://www.inspq.qc.ca/",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Québec, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-29, off until its trial."
+      "skip_talent_pools": true
     },
     {
       "id": "caseyhouse",
@@ -63293,7 +63298,8 @@
       "cws": "37",
       "lane": "taleo_business",
       "max_pages_per_run": 150,
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "skip_locations": "^Siège social"
     },
     {
       "id": "horizonhealth",
@@ -63723,11 +63729,10 @@
       "found_on": "https://slmhc.on.ca/careers/",
       "default_location": "Sioux Lookout, ON",
       "home": "Sioux Lookout ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "read_anyway": "2026-12-25"
     },
     {
       "id": "phsa",
@@ -63760,11 +63765,11 @@
       "found_on": "https://www.tps.ca/careers/",
       "default_location": "Toronto, ON",
       "home": "Toronto ON",
-      "enabled": false,
+      "enabled": true,
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "job_id_hidden": true
     },
     {
       "id": "sepaqsiege",
@@ -63776,13 +63781,204 @@
       "site_name": "CX_1001",
       "official_domain": "sepaq.com",
       "found_on": "https://www.sepaq.com/fr/emplois",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Québec, QC",
       "home": "QC",
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "off_note": "Prepared on 2026-12-25, off until its trial."
+      "note": "2026-12-29: the head office's own list. Its jobs also stand in the list of the parks and hotels (id sepaq), which leaves them out by place."
+    },
+    {
+      "id": "scc",
+      "company": "Standards Council of Canada",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-CA/sccccn/CANDIDATEPORTAL/jobs",
+      "official_domain": "scc-ccn.ca",
+      "found_on": "https://scc-ccn.ca/",
+      "enabled": true,
+      "default_location": "Ottawa, ON",
+      "category": "public",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "torontopoliceuniform",
+      "company": "Toronto Police Service",
+      "adapter": "peoplesoft_cg",
+      "url": "https://careers.tps.ca/psc/ERCRT92/EMPLOYEE/ERCRT92/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&SiteID=1000&Page=HRS_APP_SCHJOB_FL&Action=U",
+      "host": "careers.tps.ca",
+      "site": "ERCRT92",
+      "node": "ERCRT92",
+      "site_id": "1000",
+      "official_domain": "tps.ca",
+      "found_on": "https://www.tps.ca/careers/",
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "enabled": true,
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "job_id_hidden": true,
+      "note": "The police service's separate list for uniformed officers; its civilian jobs are in torontopolice."
+    },
+    {
+      "id": "elexicon",
+      "company": "Elexicon Energy",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/elexicon/CANDIDATEPORTAL/jobs",
+      "official_domain": "elexiconenergy.com",
+      "found_on": "https://elexiconenergy.com/",
+      "enabled": true,
+      "default_location": "Ajax, ON",
+      "category": "public",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "fvrl",
+      "company": "Fraser Valley Regional Library",
+      "adapter": "dayforce",
+      "url": "https://jobs.dayforcehcm.com/en-US/fvrl/CANDIDATEPORTAL/jobs",
+      "official_domain": "fvrl.bc.ca",
+      "found_on": "https://fvrl.bc.ca/",
+      "enabled": true,
+      "default_location": "Abbotsford, BC",
+      "category": "public",
+      "lane": "dayforce",
+      "refresh_hours": 168
+    },
+    {
+      "id": "banq",
+      "company": "Bibliothèque et Archives nationales du Québec (BAnQ)",
+      "adapter": "vip_jobs",
+      "url": "https://banq-emploi.vipcloud.ca/",
+      "official_domain": "banq.qc.ca",
+      "also_official": [
+        "banq-emploi.vipcloud.ca"
+      ],
+      "also_official_note": "banq.qc.ca's page of open jobs leads to banq-emploi.vipcloud.ca, its own hiring site, checked 2026-12-29.",
+      "found_on": "https://www.banq.qc.ca/emploi/emplois-disponibles/",
+      "enabled": false,
+      "home": "QC",
+      "category": "public",
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "off_note": "Prepared on 2026-12-29, off until its trial."
+    },
+    {
+      "id": "lethsd",
+      "company": "Lethbridge School Division",
+      "adapter": "own_pages",
+      "url": "https://www.lethsd.ab.ca/employment/career-opportunities",
+      "job_path": "^/employment/career-opportunities/competition/\\d+/?$",
+      "title_prefix": "^(?:\\d+: *)?(?:[A-Z]+\\d+ ?- ?|[A-Z]+\\d+ +)?",
+      "official_domain": "lethsd.ab.ca",
+      "found_on": "https://www.lethsd.ab.ca/employment/career-opportunities",
+      "enabled": true,
+      "default_location": "Lethbridge, AB",
+      "home": "Lethbridge AB",
+      "category": "public",
+      "skip_talent_pools": true,
+      "refresh_hours": 168,
+      "title_selector": "#job h3.jobs",
+      "text_selector": "#job"
+    },
+    {
+      "id": "cassellholme",
+      "company": "Cassellholme (East Nipissing District Home for the Aged)",
+      "adapter": "pdf_list",
+      "url": "https://www.cassellholme.ca/careers/",
+      "skip_links": "(?i)map|handbook|2022_apr05|hairstylist",
+      "title_suffix": "\\s*\\[PDF\\]$",
+      "official_domain": "cassellholme.ca",
+      "found_on": "https://www.cassellholme.ca/careers/",
+      "enabled": true,
+      "default_location": "North Bay, ON",
+      "home": "North Bay ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "note": "2026-12-29: its postings from April 2022 still stand on the page; they are left out as too old."
+    },
+    {
+      "id": "kingstonhsc",
+      "company": "Kingston Health Sciences Centre",
+      "adapter": "sf_xml",
+      "url": "https://career012.successfactors.eu/career?company=KGH",
+      "official_domain": "kingstonhsc.ca",
+      "found_on": "https://kingstonhsc.ca/working-and-volunteering/careers-khsc",
+      "enabled": true,
+      "default_location": "Kingston, ON",
+      "home": "Kingston ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
+    },
+    {
+      "id": "ttc",
+      "company": "Toronto Transit Commission (TTC)",
+      "adapter": "sf_xml",
+      "url": "https://career17.sapsf.com/career?company=TTCPRODUCTION",
+      "official_domain": "ttc.ca",
+      "found_on": "https://www.ttc.ca/jobs",
+      "enabled": true,
+      "default_location": "Toronto, ON",
+      "home": "Toronto ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
+    },
+    {
+      "id": "brucecounty",
+      "company": "County of Bruce",
+      "adapter": "myavanti",
+      "url": "https://brucecounty.myavanti.ca/careers",
+      "official_domain": "brucecounty.on.ca",
+      "found_on": "https://www.brucecounty.on.ca/",
+      "enabled": true,
+      "default_location": "Walkerton, ON",
+      "home": "ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
+    },
+    {
+      "id": "hamiltonpolice",
+      "company": "Hamilton Police Service",
+      "adapter": "pdf_list",
+      "url": "https://hamiltonpolice.ca/careers/job-opportunities",
+      "official_domain": "hamiltonpolice.ca",
+      "also_official": [
+        "hamiltonpolice.on.ca"
+      ],
+      "also_official_note": "The police service's older address, which sends visitors to hamiltonpolice.ca; checked 2026-12-29.",
+      "found_on": "https://hamiltonpolice.ca/careers",
+      "enabled": true,
+      "default_location": "Hamilton, ON",
+      "home": "Hamilton ON",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25"
+    },
+    {
+      "id": "portvancouver",
+      "company": "Vancouver Fraser Port Authority",
+      "adapter": "startdate",
+      "url": "https://portvancouver.startdate.ca/",
+      "official_domain": "portvancouver.com",
+      "found_on": "https://www.portvancouver.com/about/careers",
+      "enabled": true,
+      "default_location": "Vancouver, BC",
+      "home": "Vancouver BC",
+      "category": "public",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-25",
+      "also_official": [
+        "portvancouver.startdate.ca"
+      ],
+      "also_official_note": "portvancouver.com/about/careers links there, checked 2026-12-29.",
+      "deadline_unreliable": true
     }
   ]
 }

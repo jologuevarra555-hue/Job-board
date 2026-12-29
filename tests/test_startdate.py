@@ -37,6 +37,13 @@ class StartDate(unittest.TestCase):
         self.assertEqual(read(job(end_date="2027-01-01T06:59:00.000Z"))[0]["closing_date"], "2026-12-31")
         self.assertIsNone(read(job(end_date=None))[0]["closing_date"])
 
+    def test_last_days_years_away_do_not_count(self):
+        far = job(end_date="2028-09-02T06:59:00.000Z")
+        r = startdate.parse_list([(ASKED, json.dumps([far]))], SITE, last_days=False)[0]
+        self.assertEqual((r["closing_date"], r["closing_text"]), (None, None))
+        far["description"]["en"] += "<p>Closing date: January 15, 2027</p>"
+        self.assertEqual(startdate.parse_list([(ASKED, json.dumps([far]))], SITE, last_days=False)[0]["closing_date"], "2027-01-15")
+
     def test_internal_and_closed_jobs_are_left_out(self):
         self.assertEqual([r["job_id"] for r in read(job(1, is_internal=True), job(2, status="closed"), job(3))], ["3"])
 

@@ -68,6 +68,46 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
   - **Already on the board through another employer's list, do not add twice:** IWK, Service New Brunswick, Waterloo Regional Police, Ottawa Police,
     Saskatoon Police, Edmonton Police (City of Edmonton), CancerCare Manitoba.
 
+- **Sites that refuse automatic readers (2026-12-25).** Asked by chat 5, the owner said yes: their public job pages may be read, slowly and without
+  signing in. `pipeline/anyway.py` does it for an entry with `"read_anyway": "2026-12-25"` (the day of the yes) and for no other: robots.txt and "noindex" do
+  not stop it, a refusal or a robot check goes to the Scrapling backup, guest cookies are kept for one run, and the pauses between
+  pages stay. A broken certificate or an answer from an address that is not the employer's ends it; nothing is signed in to.
+  - **On since then:** 84 employers, each after a trial with full texts. Provincial Health Services Authority (712), CIUSSS de la Mauricie-et-du-Centre-du-Québec (278),
+    Recovery Alberta (198), Horizon Health Network (94), Santé Québec Gaspésie (CISSS) (74), Government of Yukon (70), Santé Québec Saguenay–Lac-
+    Saint-Jean (CIUSSS) (69), BC Public Service (68), Primary Care Alberta (52), Hôpital Montfort (45), Yukon Hospitals (39), Royal Victoria Regional
+    Health Centre (36), Société québécoise des infrastructures (33), Regional Municipality of Durham (30), Huron Perth Healthcare Alliance (28), Loto-
+    Québec (26), Town of Newmarket (25), City of Cambridge (24), Sépaq (Société des établissements de plein air du Québec) (22), City of Lloydminster
+    (21), Surrey Police Service (21), Ontario Shores Centre for Mental Health Sciences (20), Town of Caledon (19), County of Simcoe (17), NB Power
+    (17), District Municipality of Muskoka (15); and with fewer jobs Agricorp, Alcool NB Liquor (ANBL), Bruyère Health, Camrose County, Canadian
+    Museum of Nature, City of Colwood, City of Corner Brook, City of Courtenay, City of Peterborough, City of Quesnel, City of Spruce Grove, City of
+    Whitehorse, Collingwood General and Marine Hospital, County of Bruce, County of Lambton, County of Renfrew, Durham Regional Police Service, Enova
+    Power, Hamilton Police Service, Institut national de santé publique du Québec, Kingston Health Sciences Centre, Lac La Biche County, Metro Toronto
+    Convention Centre, Norfolk General Hospital, Nova Scotia Liquor Corporation (NSLC), Oshawa Power, Prince Edward County (Ontario), Prince Rupert
+    Port Authority, Regional District of Central Okanagan, Revenu Québec, Sioux Lookout Meno Ya Win Health Centre, Siège social de la Sépaq, South
+    Simcoe Police Service, St. Joseph's Health Centre Guelph, Technical Safety BC, Technical Standards and Safety Authority, Toronto Police Service,
+    Toronto Police Service, Toronto Transit Commission (TTC), Town of Amherst, Town of Amherstburg, Town of Collingwood, Town of Comox, Town of
+    Drayton Valley, Town of Essex, Town of Innisfil, Town of Lincoln, Town of New Glasgow, Town of Niagara-on-the-Lake, Town of Oromocto, Town of
+    Peace River, Town of Petawawa, Town of Truro, Town of Yarmouth, Township of Esquimalt, Vancouver Fraser Port Authority, WorkSafeBC, York Region.
+  - **New readers:** `hrsmart` (HRSmart/Deltek: BC Public Service, York Region, Whitehorse, RVH Barrie, Newmarket, Simcoe County, Innisfil), `offer_list`
+    ("?offerlist" sites: Surrey Police, SQI, WorkSafeBC),
+    `startdate` (StartDate: Collingwood hospital, St. Joseph's Guelph, Lac La Biche, Port of Vancouver; the whole list comes in one answer), `itacit`
+    (iTacit: Horizon Health), `curos` (Curos/Workzoom: Amherstburg, Essex, Renfrew County, Central Okanagan), `sf_xml` (the older SuccessFactors job
+    site, `career<n>.sapsf.com/career?company=<code>`: Kingston hospitals, TTC, Cambridge, Peterborough; one public address gives every job with its
+    full text), `myavanti` (the older Avanti job site, `<name>.myavanti.ca`: Bruce County, Spruce Grove). `ukg_jobs` reads a whole UKG job board (`/JobBoard/`) when the entry has `read_anyway`.
+  - **Looking employers up:** **Find job sites** with `anyway:<domain>,<domain>` tries refusing sites; in a dump list the word `ANYWAY` before an address
+    (also before `BROWSER`, `FRAMES`, `ANSWERS`) does the same.
+  - **Opened, still without a reader or a trial:** Prepared, trial not yet passed: Bibliothèque et Archives nationales du Québec (BAnQ). Opened when asked for alone, and read in the ordinary way
+    since 2026-12-29 (Dayforce; no `read_anyway` needed): Standards Council of Canada, Elexicon Energy, Fraser Valley Regional Library. Bible Hill
+    (its page shows nothing without script), Catfish Creek and Mattagami conservation (no openings on 2026-12-29). No openings seen: Squamish-
+    Lillooet, Lac Ste. Anne, Wheatland County, Osoyoos, Quesnel (on), Central Saanich (its own staff only), Lunenburg district (summer jobs as PDFs
+    from March). Coaldale lists its jobs on Upsourced HR. The Royal Ontario Museum was not looked at again.
+  - **Still refusing on 2026-12-29:** Fraser Health's job site (`careers.fraserhealth.ca`; its website opens, a lookup is prepared in `dump_urls_chat5zzw.txt`), CISSS de la Montérégie,
+    Public Health Sudbury, the ports of Nanaimo, Halifax and Montreal, Credit Valley Conservation, the Auditor General of Alberta, the AMF
+    (lautorite.qc.ca), the governments of Prince Edward Island and Nunavut, West Hants. BAnQ's hiring site (`banq-emploi.vipcloud.ca`) answers HTTP
+    500. Asked for one at a time, several opened that had failed in a group (the reader's time runs out): Canada Lands, Hamilton Police, INSPQ,
+    Kingston, the Port of Vancouver, Elexicon, Fraser Valley Regional Library, the Standards Council of Canada. The refusing ones wait for the owner's own scraper
+    (`docs/SCRAPER_PLAN.md`), which runs on a home computer.
+
 **What to do next**
 1. Done 2026-12-24: the 11 employers above are on the board with their jobs, all with full text.
 2. **iCIMS** (passed on by chat 1): Guelph, Region of Peel, Thunder Bay, Victoria, Manitoba Public Insurance and Alberta Securities
@@ -78,21 +118,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
    **Unity Health Toronto** is on the board since 2026-12-24 (reader `infor_candidate`; trial run 51684670193: 54 jobs, 10 of 10 pages with
    text and pay; the rest fills in at the next collection). **The Ottawa Hospital** stays off: its job site's security certificate is
    incomplete, which the owner's rule of 2026-12-24 counts as not safe.
-   **Sites that refuse (asked, no answer yet):** the rule of 2026-12-24 allows reading them, but the owner asked chat 5 to be asked first. Do not read
-   them before a yes.
-   - "forbidden" (403): Fraser Health, Santé Québec Saguenay–Lac-Saint-Jean (`emplois.santesaglac.gouv.qc.ca`), CISSS de la Montérégie, CIUSSS West-Central Montreal, Kingston Health Sciences Centre, Hôpital Montfort, Public
-     Health Sudbury & Districts, Holy Family Catholic schools, Standards Council of Canada; Fraser Valley Regional Library cuts the connection;
-     and, found on 2026-12-25: Recovery Alberta and Primary Care Alberta (their search pages), Port of Nanaimo, Halifax Port, Port of Montreal, Canada Lands, Saskatchewan
-     Research Council, Auditor General of Alberta, Credit Valley Conservation, Revenu Québec, INSPQ, Autorité des marchés financiers, Elexicon,
-     Oshawa Power, GrandBridge Energy, Saint John Police;
-   - a robot check: Sioux Lookout Meno Ya Win, CISSS de l'Outaouais, Health PEI, Santé Québec Gaspésie (`sqgaspesie`, ready, 74 jobs) and Norfolk
-     General Hospital (`norfolkgeneral`, ready, 10 jobs). The last two could be read a few hours before; both are off in `sources.json`;
-     also Loto-Québec, BAnQ, and the job pages of the Canadian Museum of Nature (`naturemuseum`; its jobs are on GC Jobs) and South Simcoe
-     Police (`southsimcoepolice`), whose lists can be read;
-   - robots.txt says no: the StartDate feeds of Collingwood hospital (12 jobs) and St. Joseph's in Guelph (`api.startdate.ca/jobs/rss_feed?client=`
-     `cgmh`, `sjhcg`), CIUSSS Mauricie, Royal Victoria in Barrie, Société québécoise des infrastructures, Sarnia Police, Canada Council, Alcool NB
-     Liquor, and the UKG sites of Bruyère, Ontario Shores, Huron Perth, Agricorp, Metro Toronto Convention Centre, Prince Rupert Port, Technical
-     Safety BC, Enova Power, TSSA and Yukon Hospitals.
+   **Sites that refuse:** allowed by the owner on 2026-12-25; see "Sites that refuse automatic readers" above for what opened and what is left.
    **Broken security certificate, never read:** The Ottawa Hospital, Saskatchewan Cancer Agency, SaskGaming, Saint John Energy, BC Housing's job list.
    No answer at all: South East Health Unit, the Jacques Cartier and Champlain bridges, Ingenium, Brandon Police.
 4. **Careers pages looked at, still without a reader or a list:** Waterloo Regional Health Network (Infor Lawson),
@@ -114,8 +140,7 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
 - **Opening a posting by pressing its title in the list.** Allowed for TransLink (2026-12-22) and, asked and answered on 2026-12-23, for
   New Brunswick, Victoriaville and Blainville: only to read the description, nothing is filled in or sent as an application. Only New
   Brunswick needs it. `MAY_PRESS` (`pipeline/browser.py`) names the sites; any other site needs its own yes first.
-- Anything on another shared job board. (Since 2026-12-24 the rules allow robot checks, refusals and "noindex", but the owner told this chat to ask
-  first about a site that refuses; see "Sites that refuse" above.) The yes of 2026-12-22 to
+- Anything on another shared job board. (Sites that refuse to be read: asked and allowed on 2026-12-25.) The yes of 2026-12-22 to
   the shared municipal boards was for the towns named on this page, not for others.
 - **Collection runs less often than planned.** The schedule says every 3 hours, but GitHub started only 7 scheduled runs from
   2026-12-21 13:27 to 2026-12-23 09:01 UTC, about 3 a day. The schedule is a workflow file, so only the owner can change it. It is why texts
@@ -140,7 +165,7 @@ targets and pay per day, visit or mile are left alone, and an unclear amount is 
 
 **How chat 5 works**
 - Chat sessions cannot open most employers' sites; GitHub's computers can. To get pages, put addresses in a new
-  `discover/dump_urls_chat5x.txt` (a to z and za to zzc are used; go on with `chat5zzd`), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
+  `discover/dump_urls_chat5x.txt` (a to z and za to zzw are used; go on with `chat5zzx`), save, then run **Find job sites** with `only` = `dump:dump_urls_chat5x`.
   A line that starts with `BROWSER` opens the page in a real browser and also prints the addresses it asks for by itself (`DUMP-ASKED`):
   that shows how a list drawn by script gets its jobs. Nothing is typed or pressed, and robots.txt is asked first.
   `ANSWERS <address> => <part>` prints the data itself that the page gets from addresses with `<part>` in them. A reader can use the same

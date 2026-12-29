@@ -42,7 +42,8 @@ SAME = {"position id": "job number", "competition number": "job number", "positi
         "posting date": "date posted", "employment type": "job type",
         "no. de concours": "job number", "titre du poste": "job title", "type de poste": "job type", "unité administrative": "department",
         "emplacement du poste": "physical location", "date d'affichage": "date posted", "date de fin d'affichage": "closing date",
-        "salaire": "salary"}
+        "salaire": "salary", "numéro du poste": "job number", "lieu d'affichage": "physical location", "domaine d'emploi": "job category",
+        "direction": "department", "date de retrait": "closing date"}
 
 
 def _t(el):
@@ -171,6 +172,9 @@ def parse_job_page(html: str, url: str) -> dict:
     for k, v in LABEL_RE.findall(text.replace("\u2019", "'")):
         k = SAME.get(k.lower(), k.lower())
         labels.setdefault(k, v)
+    for k, v in zip(soup.select(".tombstonelabel"), soup.select(".tombstonevalue")):     # label and answer in two boxes (INSPQ, 2026-12-29)
+        k = _t(k).replace("\u2019", "'").rstrip(" :").lower()
+        labels.setdefault(SAME.get(k, k), _t(v))
     if not labels.get("salary") and labels.get("min salary"):
         labels["salary"] = " - ".join(x for x in (labels.get("min salary"), labels.get("max salary")) if x)
     if not labels.get("job number") and not labels.get("job title"):

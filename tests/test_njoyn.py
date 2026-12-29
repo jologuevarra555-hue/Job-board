@@ -181,5 +181,21 @@ class Cgi(unittest.TestCase):
         self.assertEqual(len(jobs), 5)
 
 
+class LabelsInBoxes(unittest.TestCase):
+    """Institut national de santé publique du Québec, 2026-12-29: label and answer stand in two boxes beside each other."""
+    PAGE = """<div class="njnContentContainer"><h1>Conseillère scientifique</h1>{}<p>""" + "Analyse des données de santé. " * 9 + "</p></div>"
+
+    def test_a_job(self):
+        facts = {"Numéro du poste\u00a0:": "J1226-0068", "Lieu d\u2019affichage\u00a0:": "Québec ou Montréal", "Domaine d'emploi :": "Science",
+                 "Date d'affichage :": "Le 9 décembre 2026", "Date de retrait :": "Le 9 janvier 2027", "Salaire :": "30,72 $ - 57,61 $/heure"}
+        boxes = "".join(f"""<div class="tombstoneleftcolumn"><span class="tombstonelabel">{k}</span></div>
+            <div class="tombstonerightcolumn"><span class="tombstonevalue">{v}</span></div>""" for k, v in facts.items())
+        job = njoyn.parse_job_page(self.PAGE.format(boxes), "https://inspq.njoyn.com/x")
+        self.assertEqual((job["location"], job["category"], job["posted_date"], job["closing_date"], job["salary_text"]),
+                         ("Québec ou Montréal", "Science", "2026-12-09", "2027-01-09", "30,72 $ - 57,61 $/heure"))
+        with self.assertRaises(njoyn.ParseError):
+            njoyn.parse_job_page(self.PAGE.format(""), "https://inspq.njoyn.com/x")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -111,6 +111,8 @@ The goal is to get every job from employers' official job sites, as long as it i
   robots.txt says no (`robots_allows` in `pipeline/fetch.py`), and `hiring_platform` stops at "noindex". The owner is about to change how pages are read,
   so this comes with the new scraper: inside its box (`pipeline/own_scraper.py`) neither stops a reader any more. On GitHub they still do, until
   collection moves (step 5 of `docs/SCRAPER_PLAN.md`).
+- **One employer at a time, already now (2026-12-25):** an entry in `sources.json` with `"read_anyway": "<day of the owner's yes>"` is read although robots.txt or
+  "noindex" says no (`pipeline/anyway.py`). Chat 5 uses it for public employers; how: "Sites that refuse automatic readers" in `docs/PUBLIC.md`.
 - **Employers left out for a refusal** are named all over `docs/PUBLIC.md`, `docs/PRIVATE.md`, `docs/NONPROFITS.md` and in the `note` of entries in
   `sources.json`. Those lines record what happened then. They are now the list of employers to try again, not a "no".
 - **History:** the owner had told chat 2 "Don't bypass robot checks, "forbidden" pages or robots.txt" (2026-12-22) and changed that on 2026-12-24.
