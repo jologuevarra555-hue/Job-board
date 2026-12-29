@@ -4,7 +4,10 @@ Status (2026-12-27): **steps 1 to 3 are done**, all tested on the owner's Window
 employers of 47 kinds of site from the beginning in 21 minutes (801 pages by download, 10 in the browser, none stopped for safety). 49 gave at least as many jobs
 as Job Finder had; the last (University of Victoria) had them all too, but 4 texts waited for the next run because of its `max_pages_per_run`.
 The code is in the fork `jologuevarra555-hue/Scrapling`, branch `job-scraper`, folder `jobs/`; its `README.md` has the Windows instructions. Job Finder's side is
-`pipeline/own_scraper.py`: a switch that is on only inside the scraper's Docker box, so collection on GitHub is unchanged. Steps 4 to 7 are not built.
+`pipeline/own_scraper.py`: a switch that is on only inside the scraper's Docker box, so collection on GitHub is unchanged.
+**Step 5 comes before step 4** (owner's choice, 2026-12-29), in two halves. The first is built and waits for its run on the owner's computer: `scraper practice` reads
+every employer once, starting from the saved jobs on `main`, and publishes nothing; its report is `practice.txt`. The second half (the computer collects for real,
+GitHub's schedule goes off) comes after that report. It must also respect the owner's holds (`JF_SOURCE_HOLDS`), which only GitHub can see today.
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
 moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
