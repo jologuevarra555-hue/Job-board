@@ -129,6 +129,14 @@ def _place(text, shown=None):
     return None
 
 
+NOT_A_PLACE = re.compile(r"(?:^|[,\s]+)\(?(?:PT|FT|IT|HR)\)?$")
+
+
+def place_of_part(part: str):
+    """The place one part of a title names ("Cook - Regina, SK"). "Custodian, PT" is part-time, not Portugal; "Analyst - IT" is not Italy."""
+    return _place("", NOT_A_PLACE.sub("", part.strip()))
+
+
 def _is_pdf(url) -> bool:
     return urlsplit(url).path.lower().endswith(".pdf")
 

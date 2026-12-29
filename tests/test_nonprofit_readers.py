@@ -49,6 +49,17 @@ class EasyApply(unittest.TestCase):
         with self.assertRaises(easyapply.ParseError):
             easyapply.parse_list("<html>Not found</html>", self.HOME)
 
+    def test_a_job_page_without_hidden_data_is_read_as_a_visitor_sees_it(self):
+        page = ('<main><div class="row"><div class="col-lg-7 mt-5"><h1>Crisis Responder</h1><span class="tag"><i class="icon-map-marker"></i>Vancouver, BC</span>'
+                f'<span class="tag">$28.05/hour</span><button>Apply Now</button><h2>About the Role</h2><p>{"Answers calls. " * 20}</p></div>'
+                '<div class="col-lg-5"><form id="job_application_form">Your name</form></div></div></main>')
+        job = easyapply.parse_job(page)
+        self.assertEqual((job["title"], job["location"], job["salary_text"]), ("Crisis Responder", "Vancouver, BC", "$28.05/hour"))
+        self.assertTrue(job["text"].startswith("About the Role"))
+        self.assertNotIn("Your name", job["text"])
+        with self.assertRaises(easyapply.ParseError):                       # no form: it may be closed
+            easyapply.parse_job(page.replace("job_application_form", "login-form"))
+
     def test_the_newer_layout(self):
         """Jarlette's care homes (2026-12-23): the whole row is the link, and the arrow to the next page has no label."""
         row = ('<a class="border_bottom job_row job_apply_link" href="https://easyapply.co/job/psw-13"><button><span>Apply</span></button>'
@@ -612,6 +623,24 @@ class OnePage(unittest.TestCase):
         self.assertNotIn("Our address", rows[1]["text"])
         rows = one_page.parse_page(self.block("Support Worker (Click to Expand)"), self.URL, self.SRC)
         self.assertEqual(rows[0]["title"], "Support Worker")
+
+    def test_the_menu_of_the_site_is_not_part_of_the_only_job(self):
+        menu = "<ul><li>Shop</li><li>Donate</li></ul>"
+        page = (f"<div><a href='#main'>Skip to content</a><header><nav>{menu}</nav>Cart 0</header><main><header>Posted by the office</header>"
+                f"<h3>Cook</h3><p>{LONG}</p></main><footer>Our address</footer></div>")
+        src = {k: v for k, v in self.SRC.items() if "selector" not in k}
+        text = one_page.parse_page(page, self.URL, dict(src, heading_selector="h3"))[0]["text"]
+        self.assertIn("Posted by the office", text)
+        for gone in ("Shop", "Skip to content", "Cart 0", "Our address"):
+            self.assertNotIn(gone, text)
+        page = f"<div><footer>{menu}<h3>Cook</h3><p>{LONG}</p></footer></div>"            # the job itself stands in the footer
+        self.assertEqual([r["title"] for r in one_page.parse_page(page, self.URL, dict(src, heading_selector="h3"))], ["Cook"])
+
+    def test_part_time_in_a_title_is_not_a_country(self):
+        for title, place in (("Custodian, PT", None), ("Elementary EA - PT", None), ("Analyst - IT", None), ("Cook - Regina, SK", "Regina, SK")):
+            row = one_page.parse_page(self.block(title), self.URL, self.SRC)[0]
+            self.assertEqual((row["title"], row["location"]), (title, place))
+        self.assertIsNone(pdf_list.place_in_title("Elementary EA - PT"))
 
     def test_a_job_marked_as_filled_is_left_out(self):
         page = self.block("Cook") + self.block("Navigator").replace("<p>", "<p>(POSITION FILLED)</p><p>", 1)

@@ -145,6 +145,37 @@ class ThroughNormalize(unittest.TestCase):
         self.assertEqual(closing(None, "2030-12-29")[0], "2030-12-29")                          # a GC Jobs inventory
 
 
+class FrenchDeadline(unittest.TestCase):
+    """2026-12-29: 257 saved jobs named their last day only in French, and the board did not show it; 90 of them were over."""
+
+    def job(self, text, first_seen="2026-12-25", posted=None):
+        p = raw("Cuisinier", "https://e.ca/1", text)
+        p.update(first_seen=first_seen, structured={"posted_date": posted, "closing_date": None, "closing_date_text": None})
+        j = build_job(p, {"id": "t", "company": "T"}, {})
+        return j["closing_date"], j["closing_date_text"]
+
+    def test_the_last_day_is_read(self):
+        for text, day, said in (
+                ("Date limite pour postuler : 8 janvier 2027\nEntrée en poste : 29 janvier 2027", "2027-01-08", "8 janvier 2027"),
+                ("Date limite :\n1er février 2027", "2027-02-01", "1er février 2027"),
+                ("Faites parvenir votre CV à rh@org.ca au plus tard le vendredi 15 janvier 2027.", "2027-01-15", "15 janvier 2027"),
+                ("Les personnes intéressées doivent soumettre leur candidature\navant le 20 janvier 2027", "2027-01-20", "20 janvier 2027")):
+            self.assertEqual(self.job(text), (day, said))
+
+    def test_another_day_is_not_the_last_day(self):
+        for text in ("Postulez dès maintenant! Contrat jusqu'au 31 mars 2027.", "Entrée en fonction au plus tard le 5 janvier 2027",
+                     "Date limite d'inscription : 3 mars 2027", "Date limite pour postuler : 31 février 2027",
+                     "Postuler maintenant\nDurée du poste: Jusqu'au 31 décembre 2027"):
+            self.assertEqual(self.job(text), (None, None), text)
+
+    def test_last_years_number_does_not_hide_the_job(self):
+        text = "Date limite pour postuler : 5 janvier 2026"
+        self.assertEqual(self.job(text), (None, "5 janvier 2026"))
+        self.assertEqual(self.job(text, posted="2026-12-18"), (None, "5 janvier 2026"))
+        self.assertEqual(self.job("Date limite pour postuler : 30 mars 2026")[0], "2026-03-30")                  # nobody took it down
+        self.assertEqual(self.job("Date limite pour postuler : 5 janvier 2025")[0], "2025-01-05")
+
+
 class InternalDeadline(unittest.TestCase):
     """2026-12-25: the last day for the employer's own staff was shown as the last day for everyone (AgeCare, Paladin, Vernon, Baycrest)."""
 

@@ -20,6 +20,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import extract_fields
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots
+from ..htmltext import html_to_text
 from . import listed_jobs, schema_jobs
 from .listed_jobs import ParseError
 
@@ -67,8 +68,31 @@ def parse_own_list(html: str) -> list:
     return [{"url": u, "job_id": None, "title": None} for u in dict.fromkeys(urls) if OWN_LINK.match(u)]
 
 
+def _shown(html: str) -> dict:
+    """A job page that takes applications but has no JobPosting data (Crisis Centre of BC, 2026-12-29): what a visitor sees, in the
+    column of the title. Town and pay stand in tags. Without the application form the job may be closed: not read."""
+    soup = BeautifulSoup(html, "html.parser")
+    head = soup.select_one("main h1")
+    box = head and head.find_parent("div", class_=re.compile(r"^col-"))
+    if not box or not soup.select_one("form#job_application_form"):
+        raise ParseError("no job data (JobPosting) on the page")
+    pin = box.select_one(".tag i.icon-map-marker")
+    title, place = _t(head), _t(pin.parent) if pin else ""
+    pay = next((_t(x) for x in box.select(".tag") if "$" in _t(x)), None)
+    for x in [head] + box.find_all(["script", "style", "nav", "form", "button", "noscript"]) + box.select(".tag"):
+        x.decompose()
+    text = html_to_text(str(box)).strip()
+    if len(text) < 200:
+        raise ParseError("the job's text was not found in the page: the site layout may have changed")
+    return {"source_job_id": None, "title": title, "category": None, "employment_status": None, "department": None, "classification": None,
+            "location": place or None, "salary_text": pay, "posted_date": None, "text": text}
+
+
 def parse_job(html: str) -> dict:
-    job = schema_jobs.parse_job_page(html)
+    try:
+        job = schema_jobs.parse_job_page(html)
+    except schema_jobs.ParseError:
+        job = _shown(html)
     found, _ = extract_fields(job["text"])
     job.pop("application_url", None)
     job.update(closing_date=found["closing_date"], closing_date_text=found["closing_date_text"],

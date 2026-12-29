@@ -107,6 +107,31 @@ FILLED = re.compile(r"[\s:*\-–—.|]*((?:(?:remains?\s+)?open\s+)?until\s+(?:(
                     r"(?:filled|a\s+suitable\s+candidate(?:\s+is\s+found)?))", re.I)
 
 
+# French deadlines. The day must have its year. "Au plus tard le", "avant le" and "jusqu'au" also stand before the first day of work or the end of
+# a contract, so they count only in a sentence that asks for the application.
+_MOIS = ("janvier", "f[ée]vrier", "mars", "avril", "mai", "juin", "juillet", "ao[ûu]t", "septembre", "octobre", "novembre", "d[ée]cembre")
+_JOUR = rf"(?:(?:lun|mar|mercre|jeu|vendre|same)di\s+|dimanche\s+)?(\d{{1,2}})(?:\s?er)?\s+({'|'.join(_MOIS)})\.?,?\s+(20\d\d)\b"
+_SAME = r"(?:(?!\n\s*\n|[.!?;]\s+(?:[A-ZÀ-Ý]|$)|(?i:\b(?:dur[ée]e|contrat|mandat|entr[ée]e\s+en)\b))[\s\S])"
+FR_CLOSE = re.compile(
+    rf"(?i:\bdate\s+(?:limite|de\s+fermeture|de\s+cl[ôo]ture)\b(?!\s+(?:d['’]inscription|de\s+remise|de\s+livraison|du\s+(?:contrat|mandat|projet))))"
+    rf"{_SAME}{{0,120}}?(?i:{_JOUR})"
+    rf"|(?i:\b(?:postul\w+|candidatures?|curriculum|c\.?\s?v\.?|cv|dossiers?|int[ée]ress[ée]\S*))(?!\w){_SAME}{{0,260}}?"
+    rf"(?i:\b(?:au\s+plus\s+tard|avant|jusqu['’]au|d['’]ici)\s+(?:le\s+)?{_JOUR})")
+
+
+def french_closing(text: str):
+    """(iso_date, text as written) of the last day to apply in a French posting, or (None, None)."""
+    for m in FR_CLOSE.finditer(text):
+        first = 1 if m[1] else 4
+        day, month, year = m.group(first, first + 1, first + 2)
+        try:
+            iso = date(int(year), next(i for i, x in enumerate(_MOIS, 1) if re.fullmatch(x, month, re.I)), int(day)).isoformat()
+        except ValueError:
+            continue
+        return iso, _collapse(text[m.start(first):m.end()])
+    return None, None
+
+
 def extract_closing(text: str, labels: dict):
     """Returns (iso_date or None, text as written or None, method or None)."""
     for key in CLOSE_LABELS:
@@ -129,6 +154,9 @@ def extract_closing(text: str, labels: dict):
         if iso:
             return iso, raw, "prose"
         year_less = year_less or raw
+    iso, raw = french_closing(text)
+    if iso:
+        return iso, raw, "prose"
     m = OPEN_RE.search(text)
     if m:
         return None, _collapse(m.group(0)).capitalize(), "prose"

@@ -36,11 +36,12 @@ from ..htmltext import html_to_text
 from ..urls import same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .own_pages import _place, _said, _text, says
+from .own_pages import _place, _said, _text, place_of_part, says
 from .pdf_list import parse_document
 
 MIN_TEXT = 200          # shorter than this is a notice, not a posting
 END_DATE = re.compile(r"^Posting End Date\s*:\s*([^\n]{6,40})$", re.I | re.M)      # Conservation Halton
+SKIP_LINK = re.compile(r"(?:skip|jump) to |aller au |passer au ", re.I)
 APPLY = re.compile(r"apply|view (?:the |full )?(?:job|posting)|full (?:job )?(?:posting|description)", re.I)
 
 
@@ -49,11 +50,21 @@ def _slug(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or "job"
 
 
+def _drop_menus(soup, marks: set) -> None:
+    """Takes out the site's own menu, header and footer: on a page with one job, that job's text is the whole page. One that holds a job stays."""
+    outside = [x for x in soup.find_all(["header", "footer"]) if not x.find_parent(["main", "article", "section"])]
+    links = [a for a in soup.select('a[href^="#"]') if SKIP_LINK.match(_text(a))]
+    for x in soup.find_all("nav") + outside + links:
+        if id(x) not in marks and not any(id(y) in marks for y in x.find_all(True)):
+            x.extract()
+
+
 def split_at_headings(soup, source) -> list:
     """(title, block) for each heading: what stands between it and the next one, however deep each of them is nested."""
     ends = soup.select(source["until"]) if source.get("until") else []
     heads = [h for h in soup.select(source["heading_selector"]) if _text(h)]
     marks = {id(x) for x in heads + ends}
+    _drop_menus(soup, marks)
 
     def holds_mark(el):
         return id(el) in marks or (isinstance(el, Tag) and any(id(x) in marks for x in el.find_all(True)))
@@ -139,7 +150,7 @@ def parse_page(html: str, url: str, source) -> list:
             # "no_form_links": the form is on another company's site (Conservation Halton), so the job opens on the employer's own page.
             "application_url": next((u for u, words in links if u.startswith("https://") and APPLY.search(words)
                                      and not source.get("no_form_links")), None),
-            "location": _place(text, named[0].strip() if named else None) or _place("", re.split(r" [-–—] ", title)[-1]), "department": _said(text, "Department"),
+            "location": _place(text, named[0].strip() if named else None) or place_of_part(re.split(r" [-–—] ", title)[-1]), "department": _said(text, "Department"),
             "employment_status": found.get("employment_status") or _said(text, "Type", "Job Type", "Employment Type", "Position Type"),
             "salary_text": found.get("salary_text"), "closing_date": found.get("closing_date"),
             "closing_text": found.get("closing_date_text")})

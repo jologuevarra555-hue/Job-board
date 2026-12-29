@@ -22,7 +22,7 @@ from html import unescape
 from pathlib import Path
 
 from .abroad import abroad, places_here
-from .extract import check_fields, extract_fields
+from .extract import check_fields, extract_fields, french_closing
 from .fetch import utcnow
 from .left_out import left_out
 from .storage import PostingTexts, read_json, read_list, with_texts, without_texts, write_jobs, write_json_atomic
@@ -51,6 +51,15 @@ def _year_typo(posted, closing) -> bool:
         return False
 
 
+def _old_year(first_seen, closing) -> bool:
+    """The same slip when the posting has no date of its own: "closes January 5, 2026", first seen on December 21, 2026. Only when one year
+    later is at most five weeks ahead: with any other old deadline (March 2026) it is a posting nobody took down."""
+    try:
+        return 330 <= (date.fromisoformat(str(first_seen)[:10]) - date.fromisoformat(closing)).days <= 366
+    except (TypeError, ValueError):
+        return False
+
+
 def _no_deadline(posted, closing) -> bool:
     """A deadline 20 years or more after the job was posted is a site's way to say that it has none (Accor: 100 years to the
     second). GC Jobs' inventories really stay open for some years, so only such a date is left out."""
@@ -74,7 +83,10 @@ def build_job(p: dict, source: dict, raw_meta: dict) -> dict:
         if st.get("work_address") and re.fullmatch(r"\d+ possible locations", st.get("location") or "", re.I):
             fields["document_location"] = st["work_address"]      # National Bank: read before avature.py used the towns its page names
         fields = {k: None if isinstance(v, str) and not v.strip() else v for k, v in fields.items()}   # blank = not given
-        if _year_typo(st.get("posted_date"), fields["closing_date"]):
+        if text and not fields["closing_date"] and not fields["closing_date_text"]:      # "Date limite pour postuler : 8 janvier 2027"
+            fields["closing_date"], fields["closing_date_text"] = french_closing(text)
+        if _year_typo(st.get("posted_date"), fields["closing_date"]) or (
+                not st.get("posted_date") and _old_year(p.get("first_seen"), fields["closing_date"])):
             fields["closing_date_text"] = fields["closing_date_text"] or fields["closing_date"]
             fields["closing_date"] = None
         if _no_deadline(st.get("posted_date"), fields["closing_date"]):

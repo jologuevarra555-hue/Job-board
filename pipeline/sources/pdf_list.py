@@ -40,7 +40,7 @@ from ..locations import REGIONAL, resolve
 from ..urls import absolute, page_base, same_site
 from . import listed_jobs
 from .listed_jobs import ParseError
-from .own_pages import _file_title, _place, _said, _text, says
+from .own_pages import _file_title, _place, _said, _text, place_of_part, says
 from .vpd_civilian import ExtractError, pdf_to_text
 
 DOCUMENT = r"\.(?:pdf|docx?)$"
@@ -109,7 +109,7 @@ def _town(text: str, employer: str = ""):
 def place_in_title(title: str):
     """"Cook - Relief - Rosewood, Surrey, BC (#26-RS-045)" names its town in the last part that is a place."""
     parts = re.split(r" [-–—|] ", re.sub(r"\s*\([^)]*\d[^)]*\)\s*$", "", title or ""))
-    return next((p for p in reversed(parts[1:]) if _place("", p)), None)
+    return next((p for p in reversed(parts[1:]) if place_of_part(p)), None)
 
 
 def docx_to_text(body: bytes) -> str:
