@@ -2,8 +2,59 @@
   "source_id": "quesnel",
   "company": "City of Quesnel",
   "listing_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities",
-  "retrieved_at": "2026-12-26T20:00:09+00:00",
-  "listing_sha256": "24c1db1c24cea767329ad3df7a363e0d382576d66810d87d25d0a337783561aa",
+  "retrieved_at": "2026-12-29T16:06:22+00:00",
+  "listing_sha256": "7244b4d90fac3829510e79f41e5d7b1d9c93593cb8bf4af1d51a45fd873b2bcb",
   "listing_count": 2,
-  "postings": []
+  "postings": [
+    {
+      "canonical_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities/rcmp-steno-clerk-ii",
+      "source_job_id": null,
+      "title": "Rcmp steno clerk ii",
+      "section": null,
+      "company": "City of Quesnel",
+      "posting_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities/rcmp-steno-clerk-ii",
+      "listing_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities",
+      "application_url": null,
+      "first_seen": "2026-12-29T16:06:22+00:00",
+      "last_seen": "2026-12-29T16:06:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "Scrapling backup has used its time for this run",
+      "structured": null,
+      "listing_row": {
+        "category": null,
+        "closing_date": null,
+        "closing_text": null,
+        "employment_status": null
+      }
+    },
+    {
+      "canonical_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities/rcmp-watch-clerk-trainee-program",
+      "source_job_id": null,
+      "title": "Rcmp watch clerk trainee program",
+      "section": null,
+      "company": "City of Quesnel",
+      "posting_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities/rcmp-watch-clerk-trainee-program",
+      "listing_url": "https://www.quesnel.ca/city-hall/careers/current-opportunities",
+      "application_url": null,
+      "first_seen": "2026-12-29T16:06:22+00:00",
+      "last_seen": "2026-12-29T16:06:22+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "Scrapling backup has used its time for this run",
+      "structured": null,
+      "listing_row": {
+        "category": null,
+        "closing_date": null,
+        "closing_text": null,
+        "employment_status": null
+      }
+    }
+  ]
 }
