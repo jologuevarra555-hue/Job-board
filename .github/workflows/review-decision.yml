@@ -69,10 +69,19 @@ jobs:
         run: |
           if git push -q --force-with-lease="refs/heads/$BRANCH:$SHA" origin ":refs/heads/$BRANCH"; then
             echo "Rejected: $BRANCH was deleted." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif left=$(git ls-remote origin "refs/heads/$BRANCH") && [ -z "$left" ]; then
+            echo "$BRANCH was already gone." | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "::error::$BRANCH was not deleted: it changed since you reviewed it (or is already gone). Review it again on the dashboard."
+            echo "::error::$BRANCH was not deleted: it changed since you reviewed it. Review it again on the dashboard."
             exit 1
           fi
+
+      # At once, because the merge robot can be busy for a long time. If it goes wrong, the robot still updates the list later.
+      - name: Reject - take it off the dashboard's list
+        if: inputs.decision == 'reject'
+        env:
+          REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
+        run: python3 scripts/review_check.py refresh || echo "::warning::The dashboard's list was not updated now; the merge robot will do it."
 
       # The approval is only a note that names the commit and carries the dashboard's signature. It gives no rights by itself:
       # the merge robot checks the signature again, and it counts for that one commit.

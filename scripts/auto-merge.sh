@@ -82,14 +82,21 @@ old_approvals() {
 # Publish the list of held branches (signed with REVIEW_KEY) to the review-queue branch, if it changed or was signed
 # with an older key.
 publish_queue() {
-  local file blob tree parent commit; file=$(mktemp)
-  python3 "$REVIEW" queue "$QLINES" >"$file" || return 0
-  if git show origin/review-queue:queue.json >"$file.old" 2>/dev/null && python3 "$REVIEW" up-to-date "$file.old" "$file"; then return 0; fi
-  blob=$(git hash-object -w "$file") && tree=$(printf '100644 blob %s\tqueue.json\n' "$blob" | git mktree) || return 0
-  parent=$(git rev-parse -q --verify origin/review-queue 2>/dev/null)
-  commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Review queue: $(grep -c . "$QLINES") waiting") || return 0
-  git push -q origin "$commit:refs/heads/review-queue" && echo "Updated the dashboard's review list." \
-    || echo "Could not update the dashboard's review list."
+  local file blob tree parent commit try; file=$(mktemp)
+  for try in 1 2 3; do
+    # A branch the owner rejected during this run is gone and must not come back on the list; a decision may also have
+    # changed the list meanwhile (review_check.py refresh), so start from the newest one every time.
+    git ls-remote origin 'refs/heads/chat/*' >"$file.refs" || { echo "Could not update the dashboard's review list."; return 0; }
+    sed 's#^.*refs/heads/##' "$file.refs" >"$file.live"
+    git fetch -q origin +refs/heads/review-queue:refs/remotes/origin/review-queue 2>/dev/null
+    python3 "$REVIEW" queue "$QLINES" "$file.live" >"$file" || return 0
+    if git show origin/review-queue:queue.json >"$file.old" 2>/dev/null && python3 "$REVIEW" up-to-date "$file.old" "$file"; then return 0; fi
+    blob=$(git hash-object -w "$file") && tree=$(printf '100644 blob %s\tqueue.json\n' "$blob" | git mktree) || return 0
+    parent=$(git rev-parse -q --verify origin/review-queue 2>/dev/null)
+    commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Review queue updated") || return 0
+    git push -q origin "$commit:refs/heads/review-queue" && { echo "Updated the dashboard's review list."; return 0; }
+  done
+  echo "Could not update the dashboard's review list."
 }
 
 failing_tests() { grep -E '^(FAIL|ERROR): ' "$1" | sed -E 's/^(FAIL|ERROR): //' | sort -u; }

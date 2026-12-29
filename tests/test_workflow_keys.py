@@ -55,6 +55,8 @@ class Keys(unittest.TestCase):
         text = code(flow("review-decision.yml"))
         self.assertIn("group: review-decision-${{ inputs.branch }}", text)
         self.assertLess(text.index("review_check.py verify"), text.index("refs/approvals/"))
+        self.assertLess(text.index("review_check.py verify"), text.index("review_check.py refresh"))
+        self.assertLess(text.index("review_check.py refresh"), text.index("gh workflow run auto-merge.yml"))
         self.assertLess(text.index("refs/approvals/"), text.index("gh workflow run auto-merge.yml"))
 
 
