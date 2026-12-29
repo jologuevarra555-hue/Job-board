@@ -140,9 +140,12 @@
   const today = {at: 0, for: null, num: 0};
   const shortDay = new Intl.DateTimeFormat(undefined, {month: "short", day: "numeric", timeZone: "UTC"});
   const fmt = s => shortDay.format(dayNum(s) * 864e5);
-  const over = j => !!j.saved || !!j.closing_date && dayNum(j.closing_date) < todayNum();
+  // The owner can hide every job from the private dashboard: the site is then published without any (scripts/build_site.py). Saved
+  // copies stay in people's accounts, and are not called closed.
+  const HIDDEN = "Job postings are hidden for now. Please check back later.";
+  const over = j => !!j.saved && !state.data.paused || !!j.closing_date && dayNum(j.closing_date) < todayNum();
   function closes(j) {
-    if (j.saved && !(j.closing_date && dayNum(j.closing_date) < todayNum())) return {text: "No longer listed", cls: ""};
+    if (j.saved && !state.data.paused && !(j.closing_date && dayNum(j.closing_date) < todayNum())) return {text: "No longer listed", cls: ""};
     if (!j.closing_date) return {text: j.closing_text || "Open until filled", cls: ""};
     const n = dayNum(j.closing_date) - todayNum();
     if (n < 0) return {text: `Closed ${fmt(j.closing_date)}`, cls: "past"};
@@ -1112,7 +1115,8 @@
       counted = found.done;                    // otherwise the count follows when the search is through
     }
     announce();
-    if (counted) {
+    if (state.data.paused && !starred()) $("count").textContent = "";
+    else if (counted) {
       const unsure = !starred() && (f.province || f.place || f.nearby) ? search.unsure.length : 0;
       $("count").textContent = (list.length === 1 ? "1 job" : `${list.length} jobs`) + (closed ? ` · ${closed} closed` : "") + (!starred() && state.q ? ` matching “${state.q}”` : "")
         + (!starred() && (state.q || f.keywords.length) && hits.waiting ? " · checking posting text…" : "")
@@ -1129,7 +1133,7 @@
     const job = current() ? linked : previewJob;
     showRows(visible, job);
     const empty = starred() ? (stageStatus === "reconnect" ? "Reconnect Google Drive to see your starred jobs." : stars === guest ? "Sign in with Google, then tap the star beside a job to save it here." :
-      "Tap the star beside a job to save it here.") : "No jobs match. Clear your search or adjust Job Lens.";
+      "Tap the star beside a job to save it here.") : state.data.paused ? HIDDEN : "No jobs match. Clear your search or adjust Job Lens.";
     if (!list.length) $("rows").append(el("li", {class: "none muted"}, empty));
     $("more").hidden = starred() || list.length <= state.shown;
     $("more").textContent = counted ? `Show more (${list.length - state.shown} left)` : "Show more";
@@ -1139,7 +1143,7 @@
       if (job) { texts.failed.delete(job.key); loadText(job); }     // one that could not be fetched before is tried again
       $("pane").replaceChildren(job ? detail(job) :
         el("div", {class: "empty muted"}, icon(starred() ? "star" : "search"),
-          current() ? "That job has closed or is no longer listed." : empty));
+          current() && !state.data.paused ? "That job has closed or is no longer listed." : empty));
       $("pane").scrollTop = 0;
     }
     document.title = current() && linked ? `${linked.title} · Job Finder` : starred() ? "Starred · Job Finder" : "Job Finder";
@@ -1151,7 +1155,7 @@
 
   // The numbers under the headline, with the first page that is drawn: the loading scene (critters.js) lifts when it sees them.
   function announce() {
-    const said = load.failed ? "Some jobs couldn’t be loaded. Reload to try again."
+    const said = state.data.paused ? HIDDEN : load.failed ? "Some jobs couldn’t be loaded. Reload to try again."
       : `${state.data.open} open jobs from ${state.data.sources.length} employers`;
     if ($("made").textContent !== said) $("made").textContent = said;
   }
@@ -1270,7 +1274,7 @@
     const href = here ? (stars.has(item.key) ? "#/starred" : "#") + "/job/" + encodeURIComponent(item.key) : item.url;
     const title = href ? el("a", {class: "t", href, target: here ? null : "_blank",
       rel: here ? null : "noopener noreferrer"}, item.title) : el("span", {class: "t"}, item.title);
-    const c = item.job ? closes(item.job) : {text: "Posting closed", cls: "past-post"};
+    const c = item.job ? closes(item.job) : {text: state.data.paused ? "Not shown for now" : "Posting closed", cls: "past-post"};
     const progress = el("div", {class: "tk-progress", "aria-hidden": "true"},
       ...[0, 1, 2, 3].map(i => el("i", {class: i <= STEP[item.stage] ? "on" : null})));
     const open = editing.has(item.key);
@@ -1311,7 +1315,7 @@
     // Left of the actions: the closing date while you prepare, then the day you applied (tap to change it).
     const lead = item.stage === "preparing" ? el("span", {class: "cl " + c.cls}, c.text) :
       item.stage === "applied" ? datePill("applied", "Applied", item.applied, value => record(item, {applied: value}), f("appliedOn"), editable) :
-      el("span", {class: "tk-dates"}, item.applied ? "Applied " + fmt(item.applied) : item.job ? c.text.replace(/ · .*/, "") : "Posting closed");
+      el("span", {class: "tk-dates"}, item.applied ? "Applied " + fmt(item.applied) : c.text.replace(/ · .*/, ""));
 
     const card = el("li", {class: "tk-card stage-" + item.stage + (open ? " open" : ""), id: name},
       progress,
@@ -1783,7 +1787,7 @@
         locationText ? el("span", null, icon("pin"), locationText) : null,
         el("span", {class: "cl " + c.cls}, icon("calendar"), c.text)),
       facts(j),
-      j.saved ? el("div", {class: "notice kept"}, el("p", null, "This posting is no longer on the board. " +
+      j.saved ? el("div", {class: "notice kept"}, el("p", null, (state.data.paused ? HIDDEN + " " : "This posting is no longer on the board. ") +
         (j.description ? "This is the copy saved to your account" + (j.savedOn ? " on " + fmt(j.savedOn) : "") + ". It stays until you unstar the job." :
           "Its details are saved to your account until you unstar the job."))) : null,
       j.check ? el("div", {class: "notice check"}, el("p", null, "Check before applying: " + j.check.join("; ") + "."),
@@ -1980,8 +1984,10 @@
     $("updated").title = "Edmonton time";
     const f = state.filters;
     const active = id => state.names.has(id);
-    f.include = f.include.filter(active);
-    f.exclude = f.exclude.filter(active);
+    if (!data.paused) {                        // with every job hidden no employer is known: keep the visitor's choices for later
+      f.include = f.include.filter(active);
+      f.exclude = f.exclude.filter(active);
+    }
     f.keywords = (Array.isArray(f.keywords) ? f.keywords : []).map(some => [some].flat().filter(k => k && typeof k === "string")).filter(some => some.length);
     f.sectors = f.sectors.filter(id => SECTORS.some(s => s.id === id));
     // Filters kept from before there were categories: "everyone except these" ticks all three, and "only these" needs no exceptions.
@@ -1990,7 +1996,7 @@
     f.province = $("province").value;
     fillSelect($("region"), "All locations", Object.entries(data.provinces), f.province);
     $("region").disabled = false;
-    if (f.place && data.towns) {
+    if (f.place && data.towns && !data.paused) {
       cityOptions(f.province, f.place);
       f.place = $("place").value;
     }

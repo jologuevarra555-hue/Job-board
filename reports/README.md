@@ -58,6 +58,12 @@ The inbox requires owner sign-in and the existing authenticator. The first visit
 
 Use a portal export for bulk editing. Import the first sheet of an XLSX or a UTF-8 CSV with the same headers and at most 250 changed rows. Keep the Source ID for existing entries. Leave it blank to propose a new source. Blank fields do not erase values. Use the profile for clearing a field. Use YYYY-MM-DD text for dates. Only a configured source with saved postings, a posting history or open jobs moves to Existing. Adding a prospect never starts a scraper. A match by normalized name or domain carries forward private edits. Check shared domains and similarly named employers.
 
+### Show or hide jobs
+
+The Show or hide jobs tab takes every posting off the site, or puts them back. It sets the repository variable JF_BOARD_HIDDEN to yes or no with SOURCE_VARIABLE_TOKEN (below), then starts Publish site with GITHUB_REVIEW_TOKEN. Every publish reads the variable, so the jobs stay hidden through later collections until the owner shows them again. While hidden, the site is built without any job, employer name, posting text or health.json; visitors read that postings are hidden for now. Collection continues. The switch refuses to change anything until the publish-site.yml that reads the variable is on main. showing.txt on the site says yes or no, and the tab compares it with the setting. Without the dashboard, change JF_BOARD_HIDDEN under Settings > Secrets and variables > Actions > Variables and run Publish site.
+
+Hiding covers the site only. The saved postings in data/ and their history stay readable in the public repository.
+
 ### Collection controls
 
 Merge the three workflow updates and the collector change together through owner review. Then add SOURCE_VARIABLE_TOKEN to the owner Apps Script project properties. Use a fine-grained GitHub token limited to Job-board with Variables read and write. Leave the review token unchanged. Never enter credentials into the spreadsheet. The portal manages the JF_SOURCE_HOLDS repository variable exclusively. Do not edit it by hand. It contains only held source IDs and the domains of held prospects. Requests requiring a hold fail visibly if controls cannot be configured.

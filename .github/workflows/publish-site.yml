@@ -5,6 +5,9 @@ name: Publish site
 # After every Collect jobs run (and whenever the page code changes, or you press Run workflow), this publishes the job
 # board: every open job from every employer, as board.json. No passkey: the jobs are public postings.
 #
+# While the repository variable JF_BOARD_HIDDEN is "yes" the site is published without any job. The private dashboard sets it
+# (the tab "Show or hide jobs"); every run reads it, so the jobs stay hidden until the owner shows them again.
+#
 # Needs Settings > Pages > Source set to "GitHub Actions".
 on:
   workflow_dispatch:
@@ -39,6 +42,8 @@ jobs:
     outputs:
       publish: ${{ steps.compare.outputs.publish }}
     runs-on: ubuntu-24.04
+    env:
+      BOARD_HIDDEN: ${{ vars.JF_BOARD_HIDDEN }}
     timeout-minutes: 30      # about 2 now; it grows with the number of jobs (free: GitHub allows up to 360)
     steps:
       - name: Get the interface and build code
@@ -63,6 +68,7 @@ jobs:
       # Save only generated data on a miss. Never reuse HTML, scripts or account settings.
       - name: Restore matching job files
         id: cache
+        if: vars.JF_BOARD_HIDDEN != 'yes'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         continue-on-error: true
         with:

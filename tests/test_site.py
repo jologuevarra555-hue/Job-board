@@ -101,6 +101,32 @@ class PublishedSite(unittest.TestCase):
             self.assertIn('data-board="board.json"', s)
             self.assertNotRegex(s, r'(?:href|src)="/')       # GitHub Pages serves the site under /<repo>/
 
+    def test_hiding_every_job_leaves_none_in_the_published_files(self):
+        """The owner's switch (JF_BOARD_HIDDEN) must take the jobs away, not cover them: nobody can download them either."""
+        self.assertEqual((self.out / "showing.txt").read_text(), "yes\n")
+        out = self.tmp / "hidden"
+        shutil.copytree(self.out, out)                               # a full site in the way is replaced
+        with patch.object(self.mod, "BOARD_HIDDEN", True), patch.object(self.mod, "build_board", side_effect=AssertionError):
+            self.assertEqual(self.mod.main(["build_site", str(out)]), 0)
+        self.assertEqual((out / "showing.txt").read_text(), "no\n")
+        self.assertFalse((out / "health.json").exists())             # it names every employer
+        board = json.loads((out / "board.json").read_text(encoding="utf-8"))
+        self.assertTrue(board["paused"])
+        self.assertEqual([board["count"], board["sources"], board["parts"]], [0, [], []])
+        self.assertEqual(sorted(set(self.board) - set(board) - {"byline"}), [])      # the page finds every part it reads
+        texts = [json.loads(p.read_text(encoding="utf-8")) for p in (out / "text").glob("*.json")]
+        self.assertFalse(any(texts))
+        published = "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.json") if "ui" not in p.parts and p.name != "labour.json")
+        self.assertNotIn("http", published)
+        for source in self.data["sources"]:
+            self.assertNotIn(json.dumps(source["name"], ensure_ascii=False), published)
+
+    def test_the_publish_workflow_obeys_the_switch_every_time(self):
+        flow = (ROOT / ".github/workflows/publish-site.yml").read_text(encoding="utf-8")
+        self.assertIn("BOARD_HIDDEN: ${{ vars.JF_BOARD_HIDDEN }}", flow)
+        cache = flow.split("- name: Restore matching job files", 1)[1].split("- name:", 1)[0]
+        self.assertIn("if: vars.JF_BOARD_HIDDEN != 'yes'", cache)    # saved jobs are not put back, nor an empty board saved
+
     def test_design_cache_version(self):
         version = self.mod.design_version()
         for page in self.mod.PAGES:

@@ -102,6 +102,10 @@ function review(action, data) {
       lock.releaseLock();
       return sourceLive_();
     }
+    if (action === "postings" || action === "postingsSet") {
+      lock.releaseLock();
+      return action === "postings" ? postings_() : setPostings_(data.hide);
+    }
     if (action === "code" || action === "decide" || action === "health" || action === "security") {  // these pages wait on GitHub: free the lock
       lock.releaseLock();
       return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) :
@@ -259,7 +263,8 @@ function health_() {
         problem = "The collection health file could not be read. It is rebuilt after the next collection.";
       }
     } else problem = code === 404 ? "Collection health is not published yet. It appears after the next site update " +
-      "(after the next collection, or press Run workflow on Publish site in GitHub's Actions tab)."
+      "(after the next collection, or press Run workflow on Publish site in GitHub's Actions tab). It is also left out while your " +
+      "job postings are hidden."
       : "Could not reach your site (error " + code + "). Try again in a minute.";
   } catch (_) { problem = "Could not reach your site. Try again in a minute."; }
   let runs = [], runsProblem = "";
@@ -292,6 +297,35 @@ function runs_() {
   out.sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
   try { cache.put("healthRuns",JSON.stringify(out),1200); } catch (_) { /* too big to cache: read it fresh next time */ }
   return out;
+}
+// ---- Show or hide jobs: one switch for every posting on the site ---------------------------------------------------
+// The switch is the repository variable JF_BOARD_HIDDEN ("yes" or "no"). Publish site reads it at every run and, while it is
+// "yes", publishes the site without any job (scripts/build_site.py). showing.txt on the site tells what visitors get now.
+const SWITCH = "JF_BOARD_HIDDEN";
+function postings_() {
+  let live = "";
+  try {
+    const res = UrlFetchApp.fetch(SITE + "showing.txt?t=" + Date.now(),{muteHttpExceptions:true});
+    const said = res.getResponseCode() === 200 ? res.getContentText().trim() : "";
+    if (said === "yes" || said === "no") live = said;
+  } catch (_) { /* the page says that the site could not be checked */ }
+  if (!variableToken_()) return {ready:false,live,hidden:null};
+  const res = variable_("/" + SWITCH,{}), code = res.getResponseCode();
+  if (code !== 200 && code !== 404) throw Error("Could not read the switch from GitHub (error " + code +
+    "). SOURCE_VARIABLE_TOKEN may have expired, or it needs Variables: Read and write.");
+  return {ready:true,live,hidden:code === 200 && JSON.parse(res.getContentText()).value === "yes"};
+}
+function setPostings_(hide) {
+  if (typeof hide !== "boolean") throw Error("Invalid change.");
+  if (!variableToken_()) throw Error("Nothing was changed. Add SOURCE_VARIABLE_TOKEN in Script properties first (see the setup guide).");
+  const flow = UrlFetchApp.fetch("https://raw.githubusercontent.com/" + REPO + "/main/.github/workflows/publish-site.yml",
+    {muteHttpExceptions:true});
+  if (flow.getResponseCode() !== 200 || !flow.getContentText().includes("vars." + SWITCH))
+    throw Error("Nothing was changed. The new Publish site file is not merged on GitHub yet, so the switch would do nothing.");
+  saveVariable_(SWITCH,hide ? "yes" : "no");
+  const code = github_("/actions/workflows/publish-site.yml/dispatches",{method:"post",contentType:"application/json",
+    payload:JSON.stringify({ref:"main"})}).getResponseCode();
+  return {hidden:hide,started:code === 204,code};
 }
 // ---- Security: the last full security check and what the project's robots did most recently (reports/public/security.js) ----
 function security_() {

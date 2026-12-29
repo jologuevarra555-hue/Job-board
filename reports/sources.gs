@@ -26,13 +26,23 @@ function blockedSource_(fields) {
   return STOP_SOURCE.includes(fields.permission) || fields.removal==="Requested" ||
     ["Paused","Discontinued","Completed"].includes(fields.mode);
 }
+// The settings GitHub's robots read: repository variables, reached with SOURCE_VARIABLE_TOKEN.
+function variableToken_() {
+  return PropertiesService.getScriptProperties().getProperty("SOURCE_VARIABLE_TOKEN") || "";
+}
+function variable_(path,options) {
+  return UrlFetchApp.fetch("https://api.github.com/repos/"+REPO+"/actions/variables"+path,{...options,muteHttpExceptions:true,
+    headers:{Authorization:"Bearer "+variableToken_(),Accept:"application/vnd.github+json"}});
+}
+function saveVariable_(name,value) {
+  const code=variable_("/"+name,{}).getResponseCode(), create=code===404;
+  if(!create && code!==200) throw Error("Could not read the setting on GitHub (error "+code+"). Check that SOURCE_VARIABLE_TOKEN has Variables access and has not expired.");
+  const res=variable_(create?"":"/"+name,{method:create?"post":"patch",contentType:"application/json",payload:JSON.stringify({name,value})});
+  if (![201,204].includes(res.getResponseCode())) throw Error("GitHub refused the change (error "+res.getResponseCode()+"). No changes saved.");
+}
 // Only source IDs or domain names go to GitHub. No permission reasons, contacts or messages.
 function syncHolds_(all) {
-  const token = PropertiesService.getScriptProperties().getProperty("SOURCE_VARIABLE_TOKEN");
-  if (!token) throw Error("No changes saved. Set up source controls in Apps Script before pausing or blocking collection.");
-  const headers = {Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
-  const base = "https://api.github.com/repos/"+REPO;
-  const name = "JF_SOURCE_HOLDS", url = base+"/actions/variables";
+  if (!variableToken_()) throw Error("No changes saved. Set up source controls in Apps Script before pausing or blocking collection.");
   const holds = new Set();
   for (const [id,row] of all) if (blockedSource_(row.fields)) holds.add(holdKey_(id,row.fields));
   const value = JSON.stringify([...holds].sort());
@@ -42,12 +52,7 @@ function syncHolds_(all) {
     if(res.getResponseCode()!==200||!res.getContentText().includes("vars.JF_SOURCE_HOLDS"))
       throw Error("Source controls are not installed in all three workflows. No changes saved.");
   }
-  const current=UrlFetchApp.fetch(url+"/"+name,{headers,muteHttpExceptions:true});
-  const create=current.getResponseCode()===404;
-  if(!create && current.getResponseCode()!==200) throw Error("Could not read source controls. Check Variables access.");
-  const res=UrlFetchApp.fetch(create?url:url+"/"+name,{headers,method:create?"post":"patch",muteHttpExceptions:true,
-    contentType:"application/json",payload:JSON.stringify({name,value})});
-  if (![201,204].includes(res.getResponseCode())) throw Error("GitHub refused the collection change. No changes saved.");
+  saveVariable_("JF_SOURCE_HOLDS",value);
 }
 function sourceRecords_(action,data) {
   const book=SpreadsheetApp.openById(SHEET_ID);

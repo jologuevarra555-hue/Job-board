@@ -35,6 +35,8 @@ def digest(site):
 def restore(site, marker, expected):
     try:
         board = json.loads((site / "board.json").read_bytes())
+        if board.get("paused"):           # built while the owner hid every job: never a stand-in for the jobs
+            return False
         if board["today"] != get_today().isoformat() or not (site / "newest.json").is_file():
             return False
         if marker.read_text() != expected + " " + digest(site):
