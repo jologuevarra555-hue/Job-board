@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Finder for employers</title>
 <meta name="claude:search" content="A letter from Job Finder, a Canadian job board, that asks employers for permission to list their public job postings. It holds a working example of the job board with 800,000 made-up sample jobs across Canada, explains how a listing works and says how to reply. Sky, lake and deep green, like the job board itself.">
@@ -39,11 +40,24 @@
   </section>
 </div>
 
+  <section class="wrap why">
+    <h2>Looking for work is hard enough. Finding real jobs shouldn’t be the hardest part.</h2>
+    <div>
+      <p>Behind every application is a person. A parent starting over. A student hoping for a first chance. A newcomer who doesn’t yet know
+        where to look. Too often they lose time, and sometimes personal information, to postings that closed long ago or were never real.</p>
+      <p>We’re building Job Finder to change that: one simple, accessible place to find real jobs, for all Canadians and for anyone looking
+        for work in Canada.</p>
+      <p><strong>We’re not doing this to make money.</strong> Job Finder is free for job seekers and employers. It has no advertising, and
+        we never sell anyone’s information.</p>
+      <p>Somewhere in Canada, someone is looking for the job you’re trying to fill. Your yes helps them find it.</p>
+    </div>
+  </section>
+
   <section class="wrap how">
     <h2>How it works</h2>
     <ol>
-      <li><h3>We read your public job page</h3><p>Several times a day, we check the careers page anyone can visit. There is nothing for you to
-        send us or set up.</p></li>
+      <li><h3>We read your public job page</h3><p>Several times a day, we check the careers page anyone can visit. There is nothing you need to
+        set up.</p></li>
       <li><h3>Job seekers find your posting</h3><p>They can search by job title, employer, place, pay, job type and education, or look on a map
         of Canada.</p></li>
       <li><h3>They apply with you</h3><p>The main button on every job opens your original posting. We never take applications or résumés.</p></li>
@@ -70,7 +84,10 @@
           <li>Your applicants. They apply to you, not to us.</li>
           <li>The decision. You can change your answer at any time.</li>
         </ul>
-        <p>Job Finder has no advertising, and we don’t sell job seekers’ information.</p>
+        <h3>Do you have a job feed or an API?</h3>
+        <p>Many hiring systems offer a public link that lists every open job (XML, RSS or JSON). If yours does, please send it to us. It is
+          lighter on your website than reading each page, and keeps your postings exact. Whoever looks after your careers site will know.
+          If you don’t have one, your careers page is all we need.</p>
       </div>
     </div>
   </section>
@@ -80,9 +97,8 @@
       <h2>Yes or no, just reply</h2>
       <p>Reply to the email that brought you here, or write to
         <a href="mailto:easyjobfind.support@gmail.com">easyjobfind.support@gmail.com</a>.</p>
-      <p>If you say no, we’ll leave your jobs off the site.</p>
-      <p>Job Finder is already online at <a href="https://www.easyjobfind.ca/">www.easyjobfind.ca</a> and shows public postings from many
-        employers. If yours are among them and you’d rather they weren’t, tell us and we’ll take them down.</p>
+      <p>If you say no, your jobs won’t appear on Job Finder.</p>
+      <p>Please don’t email passwords or private keys. A public link is all we use.</p>
     </div>
     <div class="template">
       <h3>A reply you can copy</h3>
@@ -90,6 +106,7 @@
 
 Organization:
 Careers page:
+Job feed or API link, if you have one:
 Your name and role:</pre>
       <button id="copy" type="button">Copy reply</button>
       <span id="copied" role="status"></span>

@@ -25,7 +25,7 @@ def digest(site):
     result = hashlib.sha256()
     for path in sorted(site.rglob("*")):
         name = path.relative_to(site)
-        if name.parts[0] == "ui" or name.suffix != ".json":
+        if name.parts[0] in ("ui", "employers") or name.suffix != ".json":
             continue
         result.update(name.as_posix().encode() + b"\0")
         result.update(hashlib.sha256(path.read_bytes()).digest())

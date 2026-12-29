@@ -116,10 +116,28 @@ class PublishedSite(unittest.TestCase):
         self.assertEqual(sorted(set(self.board) - set(board) - {"byline"}), [])      # the page finds every part it reads
         texts = [json.loads(p.read_text(encoding="utf-8")) for p in (out / "text").glob("*.json")]
         self.assertFalse(any(texts))
-        published = "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.json") if "ui" not in p.parts and p.name != "labour.json")
+        self.assertTrue((out / "employers" / "index.html").is_file())
+        published = "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.json")
+                            if not {"ui", "employers"} & set(p.relative_to(out).parts) and p.name != "labour.json")
         self.assertNotIn("http", published)
         for source in self.data["sources"]:
             self.assertNotIn(json.dumps(source["name"], ensure_ascii=False), published)
+
+    def test_the_page_for_employers_shows_only_made_up_jobs(self):
+        page = self.out / "employers"
+        for name in ("index.html", "letter.css", "letter.js", "example/index.html", "example/sample.js", "example/samples.json",
+                     "example/towns.json", "example/ui/board.js", "example/ui/towns.json"):
+            self.assertTrue((page / name).is_file(), name)
+        for gone in ("example/board.json", "example/board", "example/text", "example/search", "example/ui/account.js"):
+            self.assertFalse((page / gone).exists(), gone)
+        letter = (page / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Content-Security-Policy", letter)
+        self.assertNotIn("www.easyjobfind.ca", letter)               # the owner's wish: the letter does not send employers to the board
+        with tempfile.TemporaryDirectory() as temp, patch.object(self.mod, "FIREBASE_API_KEY", "AIza" + "a" * 35):
+            self.mod.write_interface(Path(temp) / "site", showing=False)                    # there while every job is hidden, too
+            example = (Path(temp) / "site/employers/example/index.html").read_text(encoding="utf-8")
+        for service in ("data-project", "data-reports", "data-inbox", "google"):            # no sign-in and nothing sent
+            self.assertNotIn(service, example)
 
     def test_the_publish_workflow_obeys_the_switch_every_time(self):
         flow = (ROOT / ".github/workflows/publish-site.yml").read_text(encoding="utf-8")

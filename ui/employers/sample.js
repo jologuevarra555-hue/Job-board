@@ -1,4 +1,4 @@
-// Runs before the job board in the example site (mock/build.py). It makes 800,000 SAMPLE jobs, spread across Canada, in the visitor's
+// Runs before the job board in the example site (scripts/employers_page.py). It makes 800,000 SAMPLE jobs, spread across Canada, in the visitor's
 // own browser: nothing that size is downloaded. Every job is worked out from its number, so none of them takes room until it is looked at.
 // It also says what sign-in and links to an employer would do on the real site, and keeps nothing in the browser.
 "use strict";

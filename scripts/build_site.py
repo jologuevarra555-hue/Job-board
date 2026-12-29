@@ -15,6 +15,7 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
     search/000.json ...     which jobs' posting text has which word: the page fetches the one it needs when someone searches
                             (all of these are made by pipeline/site_data.py, which picks the number of files and how they are
                             packed from the size of the site, anew each time)
+    employers/              the letter to employers with 800,000 made-up jobs (scripts/employers_page.py), also while jobs are hidden
     showing.txt             "yes", or "no" while the owner has hidden every job (below): the private dashboard reads it
     health.json             collection health for the owner's private dashboard (pipeline/health.py): per-employer
                             status counted from the saved files, which are public in the repository anyway
@@ -39,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 from pipeline import health, injection, site_check  # noqa: E402
 from pipeline.board import DISPLAY_ZONE, PROVINCE_NAMES, Refusal, build_board, get_today  # noqa: E402
 from pipeline.site_data import advice, publish  # noqa: E402
+from scripts import employers_page  # noqa: E402
 
 # The published pages use local assets. Only configured service access is added to connect-src. No
 # inline script, so even a hostile job posting that slipped through could not run code (tests/test_security.py).
@@ -90,8 +92,8 @@ def design_version() -> str:
     return digest.hexdigest()[:16]
 
 
-def page(src: Path) -> str:
-    """One page, ready to publish: reads the jobs from board.json, with the site's CSP."""
+def page(src: Path, services=True) -> str:
+    """One page, ready to publish: reads the jobs from board.json, with the site's CSP. Without services: no sign-in, no reports."""
     s = relink(src.read_text(encoding="utf-8"))
     s = replace_once(s, '<html lang="en">', '<html lang="en" data-board="board.json">', src.name)
     s = replace_once(s, 'href="ui/board.css"', f'href="ui/board.css?v={design_version()}"', src.name)
@@ -99,7 +101,7 @@ def page(src: Path) -> str:
     s = replace_once(s, 'src="ui/board.js"', f'src="ui/board.js?v={script_version}"', src.name)
     s = replace_once(s, 'src="ui/look.js"', f'src="ui/look.js?v={design_version()}"', src.name)
     policy = CSP
-    if FIREBASE_API_KEY:
+    if FIREBASE_API_KEY and services:
         if not (re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", FIREBASE_PROJECT)
                 and re.fullmatch(r"AIza[\w-]{35}", FIREBASE_API_KEY)):
             raise ValueError("Invalid Firebase web configuration")
@@ -110,7 +112,7 @@ def page(src: Path) -> str:
         policy = policy.replace("connect-src 'self'", "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com "
                                 "https://www.googleapis.com/drive/v3/ https://www.googleapis.com/upload/drive/v3/ https://accounts.google.com/gsi/")
         policy = policy.replace("object-src", f"frame-src https://{FIREBASE_PROJECT}.firebaseapp.com https://accounts.google.com/gsi/; object-src")
-    if REPORTS or INBOX:
+    if (REPORTS or INBOX) and services:
         if REPORTS == INBOX or not all(re.fullmatch(r"[A-Za-z0-9_-]{20,200}", v) for v in (REPORTS, INBOX)):
             raise ValueError("Two separate Apps Script deployment IDs are required")
         base = "https://script.google.com/macros/s/"
@@ -152,10 +154,22 @@ def history(kilobytes: str) -> list:
 
 def write_interface(out: Path, showing=True):
     """Render the current pages and assets alongside the generated job files."""
-    (out / "ui").mkdir(parents=True)
+    write_board(out)
     (out / "showing.txt").write_text("yes\n" if showing else "no\n", encoding="ascii")
+    (out / ".nojekyll").write_text("")
+    (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
+    try:       # a problem with this page must never stop the job board from publishing (tests/test_site.py builds it before every merge)
+        labour = ROOT / "data" / "labour.json"          # not downloaded when saved job files are used again: then it is among those
+        employers_page.add(write_board, out / "employers", labour if labour.is_file() else out / "labour.json")
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        shutil.rmtree(out / "employers", ignore_errors=True)
+        print(f"::warning title=The page for employers is missing::{type(e).__name__}: {e}")
+
+
+def write_board(out: Path, services=True):
+    (out / "ui").mkdir(parents=True)
     for name, src in PAGES.items():
-        (out / name).write_text(page(src), encoding="utf-8")
+        (out / name).write_text(page(src, services), encoding="utf-8")
     for name in UI_FILES:
         dest = out / "ui" / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -173,8 +187,6 @@ def write_interface(out: Path, showing=True):
         bad = LEFTOVER.search(f.read_text(encoding="utf-8"))
         if bad:
             raise SystemExit(f"build_site: {f.relative_to(out)} still links to {bad.group(0)!r}, which breaks on GitHub Pages")
-    (out / ".nojekyll").write_text("")
-    (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
 
 
 def hidden_board() -> dict:
