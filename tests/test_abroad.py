@@ -28,7 +28,8 @@ class PlaceTest(unittest.TestCase):
         for p in ("Shanghai, China Mainland", "Rottendorf, Germany", "Beaverton, Oregon", "Chicago, IL; New York, NY", "Park City, UT",
                   "Mercedes, TX, US, 78570", "Marratxi, Baleares, ES, 7141", "Houston, TX, USA", "Welwyn, Hertfordshire, United Kingdom",
                   "United States", "Hong Kong Science Park, HK", "Remote - United States", "Karnataka, India", "Fremont, CA",
-                  "BENGALURU, IN-KA", "Cologne, DE-NW", "Remote US", "US Remote", "DE", "Remote USA; Austin, TX"):
+                  "BENGALURU, IN-KA", "Cologne, DE-NW", "Remote US", "US Remote", "DE", "Remote USA; Austin, TX",
+                  "Cheadle, Greater Manchester", "Birmingham, West Midlands", "Omdurman, Khartoum", "Aden, Aden Governorate"):
             self.assertTrue(abroad(p), p)
 
     def test_canadian_or_not_said(self):
@@ -36,7 +37,7 @@ class PlaceTest(unittest.TestCase):
                   "Hoboken, NJ, US, 07030 +20 more…", "2 Locations", "Remote", "Remote - Canada", "Toronto, CA", "Vancouver", "Waterloo, CA", "Laval, CA-QC", "CA", "QC", "Remote Canada", "US/Canada - Remote", "Remote US or Canada", "Canada Remote",
                   "VAUGHAN DC - 7275", "Belo Horizonte, Minas Gerais, CA", "Dieppe, Nouveau-Brunswick, CA, E1A 7Y7", "Tsawwassen, B.C",
                   "New York; London; Toronto", "Toronto, New York", "Windsor, Ont", "00000 Canadian Headquarters", "St. John's, NL",
-                  "Charlottetown, PE", "", None):
+                  "Charlottetown, PE", "Manchester", "Birmingham", "", None):
             self.assertFalse(abroad(p), p)
 
     def test_every_canadian_town_stays(self):
