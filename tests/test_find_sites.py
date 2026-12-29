@@ -240,7 +240,10 @@ class FindSites(unittest.TestCase):
         self.assertEqual(seen("<script src='https://x-foundation.breezy.hr/embed/js?inline=true'></script>")[0][0], "breezy")
         self.assertEqual(seen(r'{"collageUrl":"https:\/\/api.collage.co\/v1\/positions\/xrail"}'), [("collage", "api.collage.co/v1/positions/xrail")])
         self.assertEqual(seen('<a href="https://x.easyapply.co/">Jobs</a>')[0][0], "easyapply")
-        self.assertEqual(seen('<a href="https://ats.rippling.com/x/jobs">Jobs</a>')[0][0], "no_reader")
+        self.assertEqual(seen('<a href="https://ats.rippling.com/x/jobs">Jobs</a>')[0][0], "rippling")
+        self.assertEqual(seen('<a href="https://x.talentnest.com/en">Jobs</a>')[0][0], "talentnest")
+        self.assertEqual(seen('<a href="https://careers.risepeople.com/x/en">Jobs</a>')[0][0], "no_reader")
+        self.assertEqual(seen('<link href="https://api.digitalrecruiters.com/careers/v1/careers-sites/jobs.x.com/css">')[0][0], "digital_recruiters")
         self.assertEqual(seen('<a href="https://x.bamboohr.com/careers">Jobs</a>'), [("bamboohr", "https://x.bamboohr.com/careers")])
         for page in ('<a href="https://www.bamboohr.com/">Our HR system</a>', '<style>.BambooHR-ATS-board a{}</style>', '<img src="https://assets-cdn.breezy.hr/x.png">'):
             self.assertEqual(seen(page), [], page)

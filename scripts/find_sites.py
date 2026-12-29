@@ -99,10 +99,14 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("avanti", r"https?://[a-z0-9-]+\.avanti\.ca" + URL),
     ("pinpoint", r"https?://(?!www\.)[a-z0-9-]+\.pinpointhq\.com" + URL),
     ("hrsmart", r"https?://[a-z0-9-]+\.[a-z]+\.(?:hrsmart|hrdepartment)\.com" + URL),       # only with "read_anyway": robots.txt allows nobody
+    ("rippling", r"https?://ats\.rippling\.com/" + URL),
+    ("hibob", r"https?://(?!www\.)[a-z0-9-]+\.careers\.hibob\.com" + URL),
+    ("talentnest", r"https?://(?!www\.)[a-z0-9-]+\.talentnest\.com" + URL),        # the paged_jobs reader (see pomeroylodging)
+    ("digital_recruiters", r"api\.digitalrecruiters\.com/careers/v1/careers-sites/[a-z0-9.-]+"),
     # systems without a reader, or that may not be read (docs/NONPROFITS.md): named, so that nobody has to look again
     ("applytojobs", r"https?://(?!www\.)[a-z0-9-]+\.applytojobs\.ca\b" + URL),       # schema_jobs, where its robots.txt allows it
-    ("no_reader", r"https?://[a-z0-9.-]*(?:risepeople\.com|ats\.rippling\.com|recruitingbypaycor\.com|recruiting\.paylocity\.com|ukgready\.(?:ca|com)|"
-                  r"saashr\.com|hrmdirect\.com|talentnest\.com|startdate\.ca|criterionhcm\.com|sigma-rh\.net|curos\.ca)" + URL),
+    ("no_reader", r"https?://[a-z0-9.-]*(?:risepeople\.com|recruitingbypaycor\.com|recruiting\.paylocity\.com|ukgready\.(?:ca|com)|"
+                  r"saashr\.com|hrmdirect\.com|startdate\.ca|criterionhcm\.com|sigma-rh\.net|curos\.ca)" + URL),
     ("schema_jobposting", r'"@type"\s*:\s*"JobPosting"'),
 ]
 CAREER_WORDS = re.compile(r"career|jobs?\b|employment|emploi|carri[eè]re|work(?:ing)? (?:with|for|at) |work-(?:with|for)-us|join (?:our|the) team|"
