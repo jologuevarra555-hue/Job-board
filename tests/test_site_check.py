@@ -36,7 +36,11 @@ class StrangeAddresses(Base):
         with self.assertRaises(FetchError):
             self.arrive("https://b.co.uk/", url="https://a.co.uk/", source={"id": "a", "url": "https://a.co.uk/", "official_domain": "a.co.uk"})
 
-    def test_a_pdf_may_come_from_a_file_service_but_a_page_may_not(self):
+    def test_a_document_may_come_from_a_file_service_but_a_page_may_not(self):
+        for body in (b"%PDF-1.7", b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):                   # 2026-12-27: Wix keeps employers' files there
+            self.arrive("https://7bd9.filesusr.com/ugd/a.doc", body=body)
+        with self.assertRaises(FetchError):
+            self.arrive("https://7bd9.filesusr.com/ugd/a.html", body=b"<html>")
         self.arrive("https://x.cloudfront.net/job.pdf", body=b"%PDF-1.7")
         with self.assertRaises(FetchError):
             self.arrive("https://x.cloudfront.net/job")

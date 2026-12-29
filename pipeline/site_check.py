@@ -26,10 +26,11 @@ UNSAFE = "unsafe site"            # in every reason; scrapling_fetch.worth_backi
 NOTES = Path("data") / "unsafe_sites.json"
 LOOKUP = "https://security.cloudflare-dns.com/dns-query?type=A&name="
 GIVE_UP = 5                       # failed lookups before the rest of the run goes without
-# Where employers' own sites keep their files (Squarespace, Google Drive, ...): a PDF may come from there, a page may not.
+# Where employers' own sites keep their files (Squarespace, Wix, Google Drive, ...): a document may come from there, a page may not.
 FILE_HOSTS = ("squarespace.com", "squarespace-cdn.com", "amazonaws.com", "cloudfront.net", "windows.net", "azureedge.net",
               "googleusercontent.com", "docs.google.com", "drive.google.com", "sharepoint.com", "website-files.com", "wixstatic.com",
-              "ctfassets.net", "cloudinary.com", "wsimg.com", "wasabisys.com")
+              "ctfassets.net", "cloudinary.com", "wsimg.com", "wasabisys.com", "filesusr.com")
+DOCUMENT = (b"%PDF-", b"PK\x03\x04", b"\xd0\xcf\x11\xe0")        # PDF, Word (.docx), old Word (.doc: the readers never open it)
 # Names that many different owners share, so the part before them counts too ("a.gov.on.ca" and "b.gov.on.ca")
 SHARED = {"gc", "gov", "gouv", "co", "com", "org", "net", "edu", "ac",
           "ab", "bc", "mb", "nb", "nf", "nl", "ns", "nt", "nu", "on", "pe", "qc", "sk", "yk"}
@@ -110,7 +111,7 @@ def arrived(url, final, body=b"") -> None:
         return
     if _family(got) == _family(asked) or trusted_host(got, source) or any(_under(got, h) for h in _named(source)):
         return
-    if body[:5] == b"%PDF-" and any(_under(got, h) for h in FILE_HOSTS):
+    if body.startswith(DOCUMENT) and any(_under(got, h) for h in FILE_HOSTS):
         return
     refuse(url, f"it sends the reader on to {got}, which is not the employer's own site or a known hiring system")
 
