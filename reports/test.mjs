@@ -111,6 +111,40 @@ test("server enforces lock, token, replay protection and expiry",()=>{
   other.review("lock");
   assert.throws(()=>other.review("list"),/Locked/);
 });
+test("the owner can reset the lock timer and choose its length, only while unlocked",()=>{
+  const {owner,advance}=fixture();                       // unlocked at 59 s for 15 minutes, now 60 s
+  advance(800000);
+  assert.equal(owner.review("extend").minutes,15);
+  advance(899999);
+  owner.review("list");                                  // past the first 15 minutes, inside the new ones
+  assert.equal(owner.review("extend",{minutes:60}).minutes,60);
+  advance(3599999);
+  owner.review("list");
+  for (const minutes of [0,4,481,7.5,"60",null,Infinity])
+    assert.throws(()=>owner.review("extend",{minutes}),/Choose/);
+  assert.throws(()=>owner.review("extend",{token:"a".repeat(64)}),/Locked/);
+  advance(1);
+  for (const op of ["list","extend"]) assert.throws(()=>owner.review(op),/Locked/);   // too late to reset
+  const other=fixture().owner;
+  other.review("extend",{minutes:5});                    // a shorter choice applies at once
+  assert.equal(other.PropertiesService.getScriptProperties().getProperty("until"),String(60000+300000));
+  other.review("lock");
+  assert.throws(()=>other.review("extend"),/Locked/);
+});
+test("the chosen length is used at the next unlock",()=>{
+  fixture((owner,secret,props)=>{
+    props.set("minutes","120");
+    const real=owner.review;
+    owner.review=(op,data)=>{
+      const got=real(op,data);
+      if (op==="unlock") {
+        assert.equal(got.minutes,120);
+        assert.equal(props.get("until"),String(59000+120*60000));
+      }
+      return got;
+    };
+  });
+});
 test("failed codes trigger cooldown",()=>{
   const {owner}=fixture();
   for(let i=0;i<4;i++) assert.throws(()=>owner.review("unlock",{}),/fresh/);

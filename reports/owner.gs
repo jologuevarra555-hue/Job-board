@@ -13,7 +13,13 @@ const columns = ["id","created","kind","reason","details","job","title","employe
 function record_(values) {
   return Object.fromEntries(columns.map((name,i)=>[name,values[i]]));
 }
-const ttl = 15 * 60000;
+const ttl = 15 * 60000;   // unfinished setup and the wait after five wrong codes; the inbox's own timer is minutes_()
+// How long the inbox stays open: the owner picks it in the header, and it is remembered for the next unlock.
+const validMinutes_ = n => Number.isSafeInteger(n) && n >= 5 && n <= 480;
+function minutes_(store) {
+  const saved = Number(store.getProperty("minutes"));
+  return validMinutes_(saved) ? saved : 15;
+}
 function digest_(value) {
   return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,value));
 }
@@ -61,16 +67,23 @@ function authorize_(action,data) {
       }
       throw Error(attempts === 5 ? "Too many attempts. Try again in 15 minutes." : "Use a fresh code from your authenticator.");
     }
-    store.setProperties({key:secret,last:String(step),attempts:"0",hash,until:String(now+ttl)});
+    const minutes = minutes_(store);
+    store.setProperties({key:secret,last:String(step),attempts:"0",hash,until:String(now+minutes*60000)});
     if (!key) {
       store.deleteProperty("pending");
       store.deleteProperty("pendingUntil");
     }
-    return {warning:Number(store.getProperty("warning"))};
+    return {warning:Number(store.getProperty("warning")),minutes};
   }
   if (!key || hash !== store.getProperty("hash") || !(now < Number(store.getProperty("until"))))
     throw Error("Locked");
   if (action === "lock") { store.deleteProperty("hash"); return {locked:true}; }
+  if (action === "extend") {              // only an unlocked inbox gets here: start the timer again, maybe with a new length
+    if (data.minutes !== undefined && !validMinutes_(data.minutes)) throw Error("Choose between 5 minutes and 8 hours.");
+    const minutes = data.minutes ?? minutes_(store);
+    store.setProperties({minutes:String(minutes),until:String(now+minutes*60000)});
+    return {minutes};
+  }
 }
 function review(action, data) {
   owner_();

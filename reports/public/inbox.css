@@ -14,7 +14,17 @@ p,summary,small{color:#536d68}
 summary,button{cursor:pointer}
 button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #b9ccc6;padding:10px 14px;border-radius:10px;max-width:100%}
 button,small,label{font-weight:600}
-#lock{background:transparent;font-size:15px}
+#session{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:15px}
+#session[hidden],#timerNote:empty{display:none}
+#session button,#session select{background:transparent;padding:8px 12px}
+#session option{color:#173433;background:white}
+#session label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
+#session select{width:auto;margin:0}
+#session :disabled{opacity:.6}
+#timer{color:inherit;margin:0}
+#left{font-variant-numeric:tabular-nums}
+#timer.soon{background:#ffcb79;color:#3b2600;border-radius:8px;padding:4px 10px}
+#timerNote{position:sticky;top:0;z-index:5;margin:0 0 16px;padding:8px 12px;border-radius:10px;font-weight:600;color:#3b2600;background:#ffe2b0}
 .primary{background:#086451;color:white;border-color:transparent}
 button:hover{box-shadow:inset 0 0 0 2px #6fb29d}
 label{display:block;margin:18px 0}

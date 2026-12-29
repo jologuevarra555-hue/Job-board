@@ -4,7 +4,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reports · Job Finder</title>
 <link rel="stylesheet" href="/inbox.css">
-<header><strong><span>⚑</span> Job Finder</strong><button id="lock" hidden>Lock inbox</button></header>
+<header><strong><span>⚑</span> Job Finder</strong>
+  <div id="session" hidden>
+    <span id="timer" role="timer">Locks in <b id="left"></b></span>
+    <button id="extend">Reset timer</button>
+    <label>Lock after <select id="minutes">
+      <option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+      <option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option>
+      <option value="480">8 hours</option></select></label>
+    <button id="lock">Lock inbox</button>
+  </div></header>
 <main>
 <section id="gate"><h1>Private inbox</h1>
   <div id="enroll" hidden>
@@ -17,12 +26,13 @@
     </div>
   </div>
   <form id="verify" hidden>
-    <p>Enter a new code from your authenticator. The inbox locks after 15 minutes.</p>
+    <p>Enter a new code from your authenticator. The inbox locks by itself when its timer runs out.</p>
     <label>Six-digit code<input id="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{3} ?[0-9]{3}" maxlength="7"></label>
     <button class="primary" id="unlock" disabled>Unlock inbox</button>
   </form>
 </section>
 <p role="status" id="message"></p>
+<p role="status" id="timerNote"></p>
 <section id="desk" hidden>
   <div id="warning" role="alert"></div><div id="flood" role="alert"></div>
   <nav class="tabs" aria-label="Dashboard pages">

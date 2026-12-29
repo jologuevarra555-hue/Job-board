@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-let reports = [], selected, hidden = false, token, deadline = 0;
+let reports = [], selected, hidden = false, token, deadline = 0, ticking;
 const say = text => { $("message").textContent = text; };
 function api(action, data={}) {
   return new Promise((resolve,reject) => {
@@ -20,12 +20,14 @@ function expired() {
 function hide() {
   if (hidden) return;
   hidden = true;
+  clearInterval(ticking);
   const previous = token;
   token = selected = null;
   reports = [];
   health = healthRequest = null;
   window.jobSources?.clear();
-  $("desk").hidden = $("lock").hidden = true;
+  $("desk").hidden = $("session").hidden = true;
+  $("timerNote").textContent = "";
   $("desk").replaceChildren();
   $("gate").replaceChildren("Locked. Reopen the inbox to verify again.");
   $("gate").hidden = false;
@@ -33,6 +35,43 @@ function hide() {
   if (previous) google.script.run.withFailureHandler(()=>{}).review("lock",{token:previous});
 }
 $("lock").onclick = hide;
+// The lock timer. The server keeps its own end time, so the countdown only starts again once the server has agreed.
+// Counting from when the request was sent keeps the page from showing more time than the server gives.
+function startTimer(minutes,from) {
+  deadline = from + minutes*60000;
+  if (![...$("minutes").options].some(o => o.value === String(minutes)))
+    $("minutes").add(new Option(minutes + " minutes",minutes));
+  $("minutes").value = String(minutes);
+  $("timerNote").textContent = "";
+  clearInterval(ticking);
+  ticking = setInterval(tick,1000);
+  tick();
+}
+function tick() {
+  if (hidden || expired()) return;
+  const seconds = Math.ceil((deadline-Date.now())/1000), two = n => String(n).padStart(2,"0");
+  const hours = Math.floor(seconds/3600), minutes = Math.floor(seconds/60)%60;
+  $("left").textContent = (hours ? hours + ":" + two(minutes) : minutes) + ":" + two(seconds%60);
+  const soon = seconds <= 120;
+  $("timer").classList.toggle("soon",soon);
+  if (soon && !$("timerNote").textContent)
+    $("timerNote").textContent = "Less than 2 minutes left. Press Reset timer to stay in, and save any notes.";
+}
+async function extend(minutes) {
+  const from = Date.now(), before = $("minutes").dataset.saved;
+  $("extend").disabled = $("minutes").disabled = true;
+  try {
+    const got = await api("extend",minutes ? {minutes} : {});
+    startTimer(got.minutes,from);
+    $("minutes").dataset.saved = got.minutes;
+    say("");
+  } catch (e) {
+    $("minutes").value = before;
+    say("The timer was not changed. " + e.message);
+  } finally { $("extend").disabled = $("minutes").disabled = false; }
+}
+$("extend").onclick = () => extend();
+$("minutes").onchange = () => extend(Number($("minutes").value));
 window.addEventListener("pagehide",hide);
 document.addEventListener("visibilitychange",expired);
 const randomHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)),
@@ -78,13 +117,13 @@ $("verify").onsubmit = async e=>{
   token = randomHex(32);
   const started = Date.now();
   try {
-    const {warning} = await api("unlock",{code});
-    deadline = started + 900000;
-    if (expired()) return;
-    setTimeout(hide,deadline-Date.now());
+    const {warning,minutes} = await api("unlock",{code});
+    startTimer(minutes,started);
+    $("minutes").dataset.saved = minutes;
+    if (hidden) return;
     $("gate").replaceChildren();
     $("gate").hidden = true;
-    $("desk").hidden = $("lock").hidden = false;
+    $("desk").hidden = $("session").hidden = false;
     if (warning) $("warning").textContent = "Five failed verification attempts on " + new Date(warning).toLocaleString();
     refresh();
     loadCode(true);                       // shows how many changes are waiting on the Code review tab
