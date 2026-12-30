@@ -8,6 +8,7 @@
                                                      scrollbars take up room (`browser`: one that shows them)
     tabs(browser, base, check)                      a slow computer: the tabs on the employers' screen, pressed one after another
     instant(browser, base, check)                   signed in (a stand-in): stars and Tracker steps change at the tap, not after a helper
+    moves(browser, base, check)                     a slow computer: dragging and zooming the map never freezes and never shows an empty edge
     mends(browser, base, check)                     files that do not come, faults in a script, damaged settings: the page puts it right
     published_again(browser, base, check)            the site is published again while a page is open: the page notices when it
                                                      needs a file, and changes to the new list by itself
@@ -236,6 +237,69 @@ def instant(browser, base: str, check):
     page.wait_for_timeout(1500)                            # the beaver comes after it all
     check("without script errors", not errors, errors[:3])
     context.close()
+
+
+def moves(browser, base: str, check):
+    ready = "!document.getElementById('map').disabled && document.querySelector('.row')"
+    page, errors = browser.new_page(viewport={"width": 1280, "height": 900}), []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.add_init_script(WATCH + """window.seen = [];
+        window.look = () => { if (!window.seen) return;
+            const map = document.getElementById("mapCanvas").getBoundingClientRect(), drawn = document.getElementById("mapScene").getBoundingClientRect();
+            seen.push(Math.max(drawn.left - map.left, map.right - drawn.right, drawn.top - map.top, map.bottom - drawn.bottom) > 1);
+            requestAnimationFrame(look); };""")
+    page.goto(base)
+    until(page, ready)
+    page.click("#map")
+    if not until(page, "document.querySelector('.map-point')", 30):      # hardly any jobs: nothing to move
+        return page.close()
+    page.wait_for_timeout(1500)
+    page.context.new_cdp_session(page).send("Emulation.setCPUThrottlingRate", {"rate": SLOW})
+    box = page.locator("#mapCanvas").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+
+    def drag():
+        for way in (1, -1, 1):
+            page.mouse.move(x - way * 230, y - way * 90)
+            page.mouse.down()
+            for i in range(1, 26):
+                page.mouse.move(x - way * 230 + way * 460 * i / 25, y - way * 90 + way * 180 * i / 25)
+                page.wait_for_timeout(12)
+            page.mouse.up()
+
+    def zoom():
+        for way in (-120, 120):
+            for _ in range(8):
+                page.mouse.wheel(0, way)
+                page.wait_for_timeout(50)
+        for button in ("#zoomIn", "#zoomOut"):
+            page.click(button)
+            page.wait_for_timeout(300)
+
+    for name, act, before in (("dragging the map", drag, None), ("zooming it", zoom, None), ("dragging the heat map", drag, "#mapHeat")):
+        if before:
+            page.click(before)
+        page.wait_for_timeout(600)
+        page.evaluate("freezes.length = seen.length = 0; look()")
+        act()
+        page.wait_for_timeout(500)
+        froze, empty = page.evaluate("[Math.round(Math.max(0, ...freezes)), seen.filter(Boolean).length / seen.length]")
+        page.evaluate("window.seen = null")
+        page.wait_for_timeout(60)
+        page.evaluate("window.seen = []")
+        check(f"{name} does not freeze the page", froze < 120, f"{froze} ms")        # 130 to 350 when the page drew it all itself
+        check(f"{name} shows no empty edges", empty < .1, f"{empty:.0%} of the time")
+    check("the map moves without script errors", not errors, errors[:3])
+    page.close()
+
+    # where the background script cannot run, the page draws the map itself
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page.route("**/streets.js*", lambda route: route.abort())
+    page.goto(base)
+    until(page, ready)
+    page.click("#map")
+    check("without its background script the map is still drawn", until(page, "document.querySelector('.map-point') && document.getElementById('mapGround').width > 500", 30))
+    page.close()
 
 
 def mends(browser, base: str, check):

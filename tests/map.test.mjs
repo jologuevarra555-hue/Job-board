@@ -106,7 +106,7 @@ test("the map made ready in slices has the same groups and counts as in one go",
   const many = Array.from({length: 3000}, (_, i) => ({name: "E" + i % 170, _cities: [names[i * 7 % 400], ...(i % 5 ? [] : [names[i * 11 % 400], names[i * 13 % 400]])]}));
   const make = () => locations(many, {}, towns, j => j.name, setImmediate, () => true);
   const [plain, sliced] = [await make(), await make()];
-  const others = await prepare(sliced, {}, Supercluster, setImmediate, () => true);
+  const others = await prepare(sliced, Supercluster, setImmediate, () => true);
   assert.deepEqual([...sliced.levels.keys()], [2, 3]);
   await others();
   const told = points => points.map(p => [p.x, p.y, p.jobs, p.employers, p.members.map(t => t.label)]);
@@ -114,7 +114,7 @@ test("the map made ready in slices has the same groups and counts as in one go",
     assert.deepEqual(told(sliced.levels.get(level)), told(groups(plain, Supercluster, level)));
     for (const p of sliced.levels.get(level)) assert.equal(p.jobs, new Set(p.members.flatMap(t => t.jobs)).size);
   }
-  assert.equal(await prepare(await make(), {}, Supercluster, setImmediate, () => false), undefined);      // closed meanwhile
+  assert.equal(await prepare(await make(), Supercluster, setImmediate, () => false), undefined);      // closed meanwhile
 });
 
 test("cluster counts are distinct within a group and split back into individual towns", async () => {

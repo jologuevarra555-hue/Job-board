@@ -50,7 +50,7 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
        'style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'self\'; '
        'object-src \'none\'; base-uri \'none\'; form-action \'none\'; upgrade-insecure-requests">\n'
        '<meta name="referrer" content="strict-origin-when-cross-origin">')
-UI_FILES = ("board.js", "map.js", "clusters.js", "canada.json", "map-detail.json", "towns.gz",
+UI_FILES = ("board.js", "map.js", "mapart.js", "clusters.js", "canada.json", "map-detail.json", "towns.gz",
             "streets.js", "vector-tile.js",
             "board.css", "range.svg", "reasons.js", "account.js", "drive.js",
             "privacy.html", "look.js", "glass.css", "care.js", "smooth.js", "sky.js", "labour.js", "critters.js",

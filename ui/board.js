@@ -1026,6 +1026,7 @@
   let geography, mapDetail, mapRun = 0;
   // Search objects are replaced for each new query, job list or filter combination.
   const mappedSearches = new WeakMap();
+  const loadShapes = () => geography ??= insist(() => getJson("/ui/canada.json", {}, false), [800, 2500]).catch(e => { geography = null; throw e; });
   function loadDetail() {
     return mapDetail ??= getJson("/ui/map-detail.json", {}, false).catch(() => {
       mapDetail = null;  // keep the base map usable and retry on the next visit
@@ -1041,20 +1042,28 @@
     $("mapStatus").textContent = "Loading map…";
     mapDialog.showModal();
     const active = () => mapDialog.open && run === mapRun;
+    const failed = () => {
+      painter?.stop();
+      if (!active()) return;
+      $("mapBody").hidden = true;
+      $("mapStatus").hidden = false;
+      $("mapStatus").textContent = "Couldn’t load the map. Check your connection and reopen it.";
+    };
+    let painter, begun = false;
     try {
       const currentSearch = search;
-      const [module, towns, shapes, {default: Supercluster}] = await insist(again => Promise.all([
-        import("./map.js" + again), townCentres(), geography ?? getJson("/ui/canada.json", {}, false), import("./clusters.js" + again)
+      const [module, towns, {default: Supercluster}] = await insist(again => Promise.all([
+        import("./map.js" + again), townCentres(), import("./clusters.js" + again)
       ]), [800, 2500]);
       if (!active()) return;
-      geography = shapes;
+      painter = module.painter(loadShapes, loadDetail);        // it gets the land ready meanwhile
       let layers = mappedSearches.get(currentSearch);
       if (!layers) {
         const {local, open} = currentSearch, f = {...currentSearch.f, within: state.data.within};
         layers = {places: await module.locations(local, f, towns, employerOf, soon, active),
           open: module.unconfirmed(open, f, towns, state.data.provinces, employerOf)};
       }
-      const others = await module.prepare(layers.places, shapes, Supercluster, soon, active);
+      const others = await module.prepare(layers.places, Supercluster, soon, active);
       if (!active()) return;
       mappedSearches.set(currentSearch, layers);
       if (!layers.places.towns.length && !layers.open.total) {
@@ -1063,14 +1072,11 @@
       }
       $("mapStatus").hidden = true;
       $("mapBody").hidden = false;
-      module.showMap({$, el, icon, plain, number, employerOf, ...layers, shapes, Supercluster, loadDetail, soon});
+      module.showMap({$, el, icon, plain, number, employerOf, ...layers, Supercluster, painter, failed});
+      begun = true;
       if (others) whenIdle(others);
-    } catch {
-      if (!active()) return;
-      $("mapBody").hidden = true;
-      $("mapStatus").hidden = false;
-      $("mapStatus").textContent = "Couldn’t load the map. Check your connection and reopen it.";
-    }
+    } catch { failed(); }
+    finally { if (!begun) painter?.stop(); }
   };
 
   function showFilters(f) {

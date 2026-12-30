@@ -1,7 +1,10 @@
-// Dedicated worker. The only information leaving this worker is the public tile path.
-// Decode once and keep paths in the same Lambert coordinates as the local hiring data.
+// Draws the hiring map away from the page (a worker), so that dragging and zooming never wait for it: ui/map.js says what to
+// draw (planned there), this sends the picture back. With streets it answers twice: first with what is at hand, then in full.
+// The only information leaving this worker is the public tile path.
+// Tiles are decoded once; their paths are kept in the same Lambert coordinates as the local hiring data.
 import {PbfReader, VectorTile} from "./vector-tile.js";
 import {project, streetTiles} from "./map.js";
+import {picture} from "./mapart.js";
 
 const source = "https://tiles.openfreemap.org/planet";
 const cache = new Map(), pending = new Map();
@@ -124,9 +127,10 @@ function decode(buffer, z, col, row) {
   return {paths, clip, labels};
 }
 
+// The tiles of a view, without names: {canvas, view, names}.
 function render(view, tiles) {
-  const {w,h,scale,cx,cy,ratio,dark,id} = view;
-  const image = new OffscreenCanvas(Math.round(w*ratio),Math.round(h*ratio));
+  const {w,h,scale,cx,cy,ratio,dark} = view;
+  const image = canvas(Math.round(w*ratio),Math.round(h*ratio));
   const ctx = image.getContext("2d",{alpha:false});
   const colour = (light,night) => dark ? night : light;
   ctx.fillStyle = colour("#f6f5ef","#1c2c36");
@@ -181,8 +185,7 @@ function render(view, tiles) {
     }
   }
   labels.sort((a,b)=>a.rank-b.rank || b.span-a.span);
-  const bitmap = image.transferToImageBitmap();
-  self.postMessage({id,bitmap,labels:labels.slice(0,1800)},[bitmap]);
+  return {image,view,names:labels.slice(0,1800)};
 }
 
 async function tile(key) {
@@ -204,23 +207,73 @@ async function tile(key) {
   return pending.get(key);
 }
 
+const canvas = (w, h) => new OffscreenCanvas(w, h);
+const here = name => new URL(name, import.meta.url);
+const file = async (name, waits=[]) => {
+  try {
+    const response = await fetch(here(name));
+    if (!response.ok) throw Error(response.status);
+    return await response.json();
+  } catch (e) {
+    if (!waits.length) throw e;
+    await new Promise(done => setTimeout(done,waits[0]));
+    return file(name,waits.slice(1));
+  }
+};
+const land = {project};
+const ready = Promise.all([
+  file("canada.json",[800,2500]).then(shapes => { land.shapes = shapes; }),
+  // the names look the same as on the page; without the font they are drawn in another one
+  new FontFace("dm-sans",`url(${here("dm-sans.woff2")})`,{weight:"100 900"}).load().then(font => self.fonts.add(font)).catch(()=>{})
+]);
+ready.catch(()=>{});                               // told when a picture is asked for
+let held, extra;
+
+function send(view, streets, full=false) {
+  const image = canvas(Math.round(view.w*view.ratio),Math.round(view.h*view.ratio));
+  picture(image.getContext("2d",{alpha:false}),view,land,streets,canvas);
+  const bitmap = image.transferToImageBitmap();
+  self.postMessage({id:view.id,bitmap,full},[bitmap]);
+}
+// What was drawn in full before, held in place under the new pins until sharper tiles arrive.
+function before(view) {
+  if (!held || held.view.dark !== view.dark || view.scale < 1.1) return;
+  const {image,view:was} = held, factor = view.scale/was.scale;
+  if (factor <= .45 || factor >= 4) return;
+  const dx = (was.cx-view.cx)*view.scale, dy = (was.cy-view.cy)*view.scale;
+  return {draw: ctx => ctx.drawImage(image,dx+(view.w-was.w*factor)/2,dy+(view.h-was.h*factor)/2,was.w*factor,was.h*factor)};
+}
+function streets(view, tiles) {
+  held = render(view,tiles);
+  send(view,{names:held.names,draw:ctx => ctx.drawImage(held.image,0,0,view.w,view.h)},true);
+}
+
 self.onmessage = async ({data:view}) => {
   current = view.id;
+  try { await ready; } catch { self.postMessage({id:view.id,unable:true}); return; }
+  if (current !== view.id) return;
   try {
-    const keys = streetTiles(view);
-    if (!keys.length) throw Error("Outside coverage");
-    template ??= await catalogue();
-    if (current !== view.id) return;
-    const tiles = [];
-    // Limit downloads and stop scheduling stale work immediately after a camera change.
-    async function next() {
-      while (current === view.id && keys.length) tiles.push(await tile(keys.shift()));
+    // While a finger is still moving the map (`quick`), new streets would come too late.
+    const keys = view.quick ? [] : streetTiles(view);
+    if (keys.length && keys.every(key => cache.has(key))) return streets(view,await Promise.all(keys.map(tile)));
+    send(view,before(view));
+    // Mountains, rivers and roads come after the first picture.
+    extra ??= file("map-detail.json").then(detail => { land.detail = detail; },() => { extra = null; });
+    if (!land.detail) extra?.then(() => { if (current === view.id && land.detail && !(held?.view.id === view.id)) send(view,before(view)); });
+    if (!keys.length) return;
+    try {
+      template ??= await catalogue();
+      const tiles = [];
+      // Limit downloads and stop scheduling stale work immediately after a camera change.
+      async function next() {
+        while (current === view.id && keys.length) tiles.push(await tile(keys.shift()));
+      }
+      await Promise.all(Array.from({length:4}, next));
+      if (current !== view.id) return;
+      if (!tiles.some(t=>Object.keys(t.paths).length)) throw Error("No street detail");
+      streets(view,tiles);
+    } catch {
+      if (current === view.id) self.postMessage({id:view.id,failed:true});
     }
-    await Promise.all(Array.from({length:4}, next));
-    if (current !== view.id) return;
-    if (!tiles.some(t=>Object.keys(t.paths).length)) throw Error("No street detail");
-    render(view,tiles);
-  } catch {
-    if (current === view.id) self.postMessage({id:view.id,failed:true});
-  }
+  } catch { self.postMessage({id:view.id,unable:true}); }
 };

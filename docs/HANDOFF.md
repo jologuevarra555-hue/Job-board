@@ -335,7 +335,12 @@ Keep it that way:
 - **Nothing a visitor taps waits for a helper** (the owner's choice, 2026-12-30). Jobs, stars and Tracker steps used to change under the
   fox's or the beaver's paw, 0.3 s after the tap; now they change at the tap (0.04 s) and the helpers come after it. `_use` (jobs) and
   `instant` (stars, Tracker, with a stand-in for the sign-in) in `e2e/growth.py` check it.
-- **The map gets everything ready before it draws** (`prepare` in `ui/map.js`), in slices of 8 ms: outlines, groups of towns and their
+- **The map is drawn away from the page** (2026-12-30; dragging and zooming used to freeze it). `ui/map.js` plans a view (pins, places for
+  names), `ui/streets.js` (a background script) draws its picture with `ui/mapart.js` and sends it back; the page only shifts and
+  stretches what is there, and swaps in the next picture when it has come. Never draw on the page while a finger waits. Browsers without
+  background drawing let the page do it (`painter`), without streets. Buttons and wheel notches glide (`fly`). `moves` in
+  `e2e/growth.py` checks it. Browser slowed down 4 times, freezes over five drags: 2,100 to 2,700 ms before, none after; heat map 4,100 to 6,100, none.
+- **The map gets everything ready before it opens** (`prepare` in `ui/map.js`), in slices of 8 ms: groups of towns and their
   totals. A town's `shared` jobs are those that are in other towns too; only they need care against counting twice.
 - Measured on a browser slowed down 4 times without a graphics chip, 92,573 jobs, all freezes after an action added up: six tabs
   pressed quickly 1,434 ms before, 57 after; the employers' list opening 789, 75; opening the map 1,028 (longest gap 600), 656 (233).

@@ -1,4 +1,5 @@
-// Lazy-loaded Canadian hiring map. Both layers use the same projection and the same town groups.
+// Lazy-loaded Canadian hiring map. Its picture (land, heat, names) is drawn away from the page by ui/streets.js; the pins on it
+// are buttons made here. Both use the same projection and the same town groups.
 // Lambert azimuthal equal-area, centred on Canada. Positions and distances here are in km.
 export function project(lat, lon) {
   const rad = Math.PI / 180, phi = lat * rad, delta = (lon + 96) * rad;
@@ -139,11 +140,9 @@ export function slices(soon, active) {
 }
 
 // Everything the first picture needs, made before it in slices of 8 ms, so that the page never stands still while the map opens:
-// the groups of towns at each level (as Supercluster's own load does, one level at a time), what they add up to, and the coasts.
-export async function prepare(places, shapes, Supercluster, soon, active) {
+// the groups of towns at each level (as Supercluster's own load does, one level at a time) and what they add up to.
+export async function prepare(places, Supercluster, soon, active) {
   const pause = slices(soon, active);
-  for (const name of ["neighbours", "canada", "lakes"]) await outlines(shapes[name], true, pause);
-  if (!active()) return;
   if (!places.index) {
     // its own load() makes every level in one go: with no levels asked for it only takes the towns in
     const index = new Supercluster({radius: 70, maxZoom: LEVELS, minZoom: LEVELS + 1}).load(pointsOf(places.towns));
@@ -181,104 +180,6 @@ export function groups(places, Supercluster, level) {
   return places.levels.get(level);
 }
 
-// Keep paths in map coordinates. Cull whole features before rasterizing at city scale.
-const paths = new WeakMap();
-function feature(line, closed) {
-  const path = new Path2D();
-  let west = Infinity, east = -Infinity, north = Infinity, south = -Infinity;
-  for (let i = 0; i < line.length; i += 2) {
-    const {x, y} = project(line[i + 1], line[i]);
-    west = Math.min(x, west); east = Math.max(x, east);
-    north = Math.min(y, north); south = Math.max(y, south);
-    if (i) path.lineTo(x, y); else path.moveTo(x, y);
-  }
-  if (closed) path.closePath();
-  return {path, west, east, north, south};
-}
-function features(lines, closed) {
-  if (!paths.has(lines)) paths.set(lines, lines.map(line => feature(line, closed)));
-  return paths.get(lines);
-}
-
-// The same, a few outlines at a time.
-async function outlines(lines, closed, pause) {
-  if (!lines || paths.has(lines)) return;
-  const made = [];
-  for (const line of lines) { made.push(feature(line, closed)); if (!await pause()) return; }
-  paths.set(lines, made);
-}
-
-// Natural Earth 1:50m Admin 1, lakes and rivers, 1:10m mountain ranges, roads and urban areas.
-// Only the initial geography is required. Extra layers arrive after the map opens.
-function basemap(ctx, shapes, detail, view, dark) {
-  const {cx, cy, scale, w, h} = view, dx = w / (2 * scale), dy = h / (2 * scale);
-  const water = dark ? "#103442" : "#c4e1eb";
-  ctx.fillStyle = water;
-  ctx.fillRect(0, 0, w, h);
-  ctx.save();
-  ctx.translate(w / 2 - cx * scale, h / 2 - cy * scale);
-  ctx.scale(scale, scale);
-  ctx.lineJoin = ctx.lineCap = "round";
-  function layer(lines, fill, stroke, width = 1) {
-    if (!lines) return;
-    ctx.lineWidth = width / scale;
-    if (fill) ctx.fillStyle = fill;
-    if (stroke) ctx.strokeStyle = stroke;
-    for (const f of features(lines, !!fill)) {
-      if (f.east < cx - dx || f.west > cx + dx || f.south < cy - dy || f.north > cy + dy) continue;
-      if (fill) ctx.fill(f.path);
-      if (stroke) ctx.stroke(f.path);
-    }
-  }
-  layer(shapes.neighbours, dark ? "#213338" : "#e5e9e1");
-  layer(shapes.canada, dark ? "#2d4947" : "#f6f6eb", dark ? "#67867d" : "#a2baad");
-  layer(detail?.ranges, dark ? "#335945" : "#d7e8d1");
-  if (scale > .4) layer(detail?.urban, dark ? "#465857" : "#e3e3dc");
-  layer(shapes.lakes, water);
-  layer(detail?.rivers, null, dark ? "#366677" : "#a6d4e7", scale > 1 ? 1.4 : .75);
-  if (scale > .35) {
-    if (scale > 1) layer(detail?.roads, null, dark ? "#64726a" : "#d8ceba", 1.1);
-    layer(detail?.highways, null, dark ? "#a59674" : "#edbc75", scale > 1 ? 2 : 1);
-    if (scale > 2) layer(detail?.highways, null, dark ? "#514f43" : "#fff7da", 1);
-  }
-  ctx.restore();
-}
-
-// Sequential indigo to yellow ramp. The heat field always uses individual towns, never cluster centres.
-const colours = [[65,48,132], [45,104,161], [26,159,148], [121,206,98], [255,228,80]];
-function density(ctx, layer, points, width, height) {
-  const step = 3, w = Math.ceil(width / step), h = Math.ceil(height / step);
-  if (layer.width !== w || layer.height !== h) {
-    layer.width = w; layer.height = h;
-  }
-  const grid = new Float32Array(w * h);
-  let peak = 1;
-  const r = Math.min(15, Math.max(8, width / 85));
-  for (const {px, py, count} of points) {
-    const x = px / step, y = py / step;
-    for (let j = Math.max(0, Math.ceil(y - r)); j <= Math.min(h - 1, y + r); j++) {
-      const base = 1 - ((j - y) / r) ** 2;
-      for (let i = Math.max(0, Math.ceil(x - r)); i <= Math.min(w - 1, x + r); i++) {
-        const d = base - ((i - x) / r) ** 2;
-        if (d <= 0) continue;
-        const v = grid[j * w + i] += count * d * d * d * d;
-        peak = Math.max(peak, v);
-      }
-    }
-  }
-  const surface = layer.getContext("2d"), img = surface.createImageData(w, h);
-  const scale = 4 / Math.log1p(peak);
-  for (let i = 0; i < grid.length; i++) {
-    const value = grid[i];
-    if (!value) continue;
-    const t = Math.log1p(value) * scale, index = Math.min(3, Math.floor(t)), mix = t - index;
-    for (let k = 0; k < 3; k++) img.data[i * 4 + k] = colours[index][k] * (1 - mix) + colours[index + 1][k] * mix;
-    img.data[i * 4 + 3] = Math.min(245, 245 * value, 45 + t * 70);
-  }
-  surface.putImageData(img, 0, 0);
-  ctx.drawImage(layer, -step / 2, -step / 2, w * step, h * step);
-}
-
 const provinces = [
   ["BC",54,-125], ["AB",56,-115], ["SK",55,-106], ["MB",55,-98], ["ON",51,-86],
   ["QC",52,-71], ["NL",54,-61], ["NB",46.7,-66.5], ["NS",45,-62.7], ["PE",46.4,-63.3],
@@ -289,86 +190,52 @@ const AROUND = [0, 20, 40, 60].flatMap(r => Array.from({length: r ? 12 : 1}, (_,
 const compact = new Intl.NumberFormat("en-CA", {notation: "compact", maximumFractionDigits: 1});
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
+// Whoever draws the picture. {draw(view), told: called with {id, bitmap or canvas, full, failed}, stop()}. `full`: with its streets.
+// A background script does it, so the page stays free to follow a finger. Where that cannot be (an old browser), the page itself
+// does, without streets. `loadShapes`, `loadDetail`: the outlines, for that case only.
+export function painter(loadShapes, loadDetail) {
+  let worker, waiting, art;
+  const self = {told: null, failed: null,
+    draw(view) { waiting = view; if (worker) worker.postMessage(view); else here(); },
+    stop() { worker?.terminate(); worker = waiting = self.told = self.failed = null; }};
+  async function here() {
+    try {
+      art ??= Promise.all([import("./mapart.js"), loadShapes()]);
+      const [{picture}, shapes] = await art, view = waiting;
+      if (!view || !self.told) return;
+      waiting = null;
+      const detail = await loadDetail();
+      const make = (w, h) => Object.assign(document.createElement("canvas"), {width: w, height: h});
+      const canvas = make(Math.round(view.w * view.ratio), Math.round(view.h * view.ratio));
+      picture(canvas.getContext("2d", {alpha: false}), view, {shapes, detail, project}, null, make);
+      self.told?.({id: view.id, canvas, failed: true});
+    } catch { art = null; self.failed?.(); }
+  }
+  function without() {
+    worker?.terminate();
+    worker = null;
+    if (waiting && self.told) here();
+  }
+  try {
+    worker = new Worker(new URL("./streets.js", import.meta.url), {type: "module"});
+    worker.onerror = without;
+    worker.onmessage = ({data}) => { if (data.unable) without(); else { if (data.id === waiting?.id) waiting = null; self.told?.(data); } };
+  } catch { worker = null; }
+  return self;
+}
+
 const REMEMBERED = "jf-map-unconfirmed";
-export function showMap({$, el, icon, plain, number, employerOf, places, open, shapes, Supercluster, loadDetail, soon}) {
+export function showMap({$, el, icon, plain, number, employerOf, places, open, Supercluster, painter, failed}) {
   const modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
   const {towns, mapped} = places, unsure = $("mapUnsure");
-  const surface = $("mapSurface"), ctx = surface.getContext("2d");
-  const ground = $("mapGround"), base = ground.getContext("2d",{alpha:false});
-  const layer = document.createElement("canvas"), tip = $("mapTip"), heat = $("mapHeat");
+  const tip = $("mapTip"), heat = $("mapHeat");
   const find = $("mapSearch"), list = $("mapList"), back = $("mapBack"), markers = $("mapMarkers");
   const unit = (n, word) => number(n) + " " + word + (n === 1 ? "" : "s");
   const countText = n => unit(n, companies ? "employer" : "job");
   let companies = $("mapEmployers").getAttribute("aria-pressed") === "true";
-  let selected, company, region, detail, width, height, scale, cx, cy, frame, timer, snapshot, disposed = false;
-  let visible = [], data = [], previousView;
-  let worker, streets, streetTimer, pendingView, request = 0, drawStreetNames;
+  let selected, company, region, width, height, scale, cx, cy, disposed = false;
+  let data = [], previousView;
   const local = $("mapLocal"), levelText = $("mapLevel");
-  function stopStreets() {
-    clearTimeout(streetTimer);
-    worker?.terminate();
-    worker = pendingView = null;
-    streets?.bitmap.close();
-    streets = null;
-    request++;
-  }
-  function unavailable() {
-    stopStreets();
-    levelText.textContent = "Street detail unavailable";
-    $("mapSources").hidden = true;
-    if (snapshot) basemap(base, shapes, detail, snapshot, snapshot.dark);
-  }
-  function background(view) {
-    const {cx,cy,w,h,scale,dark} = view;
-    const same = a => a && ["cx","cy","scale","w","h","dark","ratio"].every(k => a[k] === view[k]);
-    const area = scale >= 1.1 && streetTiles(view).length;
-    local.hidden = !area;
-    $("mapSources").hidden = !area;
-    if (!area) {
-      if (worker || pendingView) stopStreets();
-      basemap(base,shapes,detail,view,dark);
-      return;
-    }
-    const [lat,lon] = coordinates(cx,cy);
-    const north = project(lat+.001,lon);
-    $("mapCompass").style.transform = "rotate("+Math.atan2(north.x-cx,cy-north.y)+"rad)";
-    const exact = same(streets);
-    if (!exact) basemap(base,shapes,detail,view,dark);
-    if (streets && streets.dark === dark) {
-      // Hold the previous detail in place under the new markers until sharper tiles arrive.
-      const factor = scale/streets.scale, dx = (streets.cx-cx)*scale, dy = (streets.cy-cy)*scale;
-      if (factor > .45 && factor < 4) {
-        base.drawImage(streets.bitmap,dx+(w-streets.w*factor)/2,dy+(h-streets.h*factor)/2,
-          streets.w*factor,streets.h*factor);
-      }
-    }
-    if (same(pendingView)) return;
-    clearTimeout(streetTimer);
-    const id = ++request;
-    pendingView = null;
-    if (exact) {
-      drawStreetNames(streets.labels);
-      levelText.textContent = scale >= 160 ? "Streets" : scale >= 12 ? "Neighbourhoods" : "Region";
-      return;
-    }
-    pendingView = {...view,id};
-    levelText.textContent = "Loading detail…";
-    streetTimer = setTimeout(() => {
-      try {
-        worker ??= new Worker(new URL("./streets.js",import.meta.url),{type:"module"});
-        worker.onerror = unavailable;
-        worker.onmessage = ({data}) => {
-          if (disposed || request !== data.id) { data.bitmap?.close(); return; }
-          if (data.failed) return unavailable();
-          streets?.bitmap.close();
-          streets = {...pendingView,...data};
-          pendingView = null;
-          background(snapshot);
-        };
-        worker.postMessage(pendingView);
-      } catch { unavailable(); }
-    }, 90);
-  }
   $("mapSummary").hidden = false;
   find.value = "";
   tip.hidden = true;
@@ -447,7 +314,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
     more();
   }
   function highlight(town) {
-    for (const point of visible) point.button?.classList.toggle("highlight", !!town && point.members.includes(town));
+    for (const point of shown?.visible || []) point.button?.classList.toggle("highlight", !!town && point.members.includes(town));
   }
   const rank = (a, b) => b.count - a.count || a.label.localeCompare(b.label);
   // How many jobs have no pin at all, while they are not listed.
@@ -514,67 +381,114 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
     $("mapTown").focus({preventScroll: true});
     redraw();
   }
+
+  // ---------- the picture and the camera ----------
+  // `cx`, `cy` and `scale` are where the map is looking. What is on screen is a `scene`: a picture with its pins, somewhat larger than
+  // the screen, made for one view. While the map moves, that scene is only shifted and stretched as a whole, which costs next to
+  // nothing, and the next one is drawn meanwhile (see painter) and takes its place once it is there. Nothing is ever drawn while
+  // a finger waits. Every change of what the map shows (not of where it looks) raises `turn`; a scene from an older turn is dropped.
+  let shown, asked, held;                       // the scene on screen, the one being drawn, one that is drawn but too small yet
+  let again = false, moving = false, turn = 0, serial = 0, frame, timer, flight, coming, at;
+  const camera = () => ({cx, cy, scale});
+  const same = (a, b) => a.cx === b.cx && a.cy === b.cy && a.scale === b.scale;
+  // How far a scene still reaches past the edges of the screen (in its own margins: 1 is all of it, below 0 it no longer covers).
+  function reach(s, c = camera()) {
+    const factor = c.scale / s.view.scale;
+    return Math.min(((s.view.w * factor - width) / 2 - Math.abs(s.view.cx - c.cx) * c.scale) / s.px,
+      ((s.view.h * factor - height) / 2 - Math.abs(s.view.cy - c.cy) * c.scale) / s.py);
+  }
+  function place() {
+    at = camera();
+    const factor = scale / shown.view.scale, dx = (shown.view.cx - cx) * scale, dy = (shown.view.cy - cy) * scale;
+    scene.style.transform = same(at, shown.view) ? "" : "translate3d(" + dx + "px," + dy + "px,0) scale(" + factor + ")";
+  }
+  function ask(view, quick) {
+    if (shown?.turn === turn && same(shown.view, view) && (quick || !shown.quick)) return;     // it is there
+    if (asked) { again ||= quick || asked.quick || !same(asked.view, view); return; }
+    asked = plan(view, quick);
+    painter.draw(asked.view);
+  }
+  painter.told = data => {
+    const late = [shown, held].find(s => s && s.view.id === data.id);
+    if (data.id !== asked?.view.id) {            // the streets of a scene that is there already
+      if (!late || late.turn !== turn) return data.bitmap?.close();
+      Object.assign(late, data);
+      if (late === shown) paint();
+      return;
+    }
+    const s = Object.assign(asked, data);
+    asked = null;
+    if (s.turn !== turn) drop(s);
+    else if (shown && (moving ? reach(s) < 0 && reach(shown) >= 0 : !same(s.view, camera()) && shown.turn === turn)) {
+      if (moving) { drop(held); held = s; } else drop(s);
+    } else show(s);
+    if (again || s.turn !== turn) { again = false; if (!moving) ask(camera(), false); }
+  };
+  painter.failed = failed;
+  const drop = s => { s?.bitmap?.close(); if (s) s.bitmap = null; };
   function redraw() {
+    turn++;
+    tip.hidden = true;
+    flight = null;
+    moving = false;
+    clearTimeout(timer);
+    cancelAnimationFrame(coming);
+    coming = requestAnimationFrame(() => { if (!disposed && width && height) ask(camera(), false); });
+  }
+  // The map moves: once a picture at most, and only the scene as a whole.
+  function move() {
+    moving = true;
     tip.hidden = true;
     clearTimeout(timer);
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(paint);
+    timer = setTimeout(settle, 115);
+    frame ??= requestAnimationFrame(step);
+  }
+  function step(now) {
+    frame = null;
+    if (disposed || !shown || !moving) return;
+    if (flight) {
+      const {from, to, start, ms} = flight, t = Math.min(1, Math.max(0, now - start) / ms), eased = 1 - (1 - t) ** 3;
+      if (t === 1) { ({cx, cy, scale} = to); flight = null; }
+      else {                                     // a point that stays where it is on the screen does so all the way
+        scale = from.scale * (to.scale / from.scale) ** eased;
+        const part = from.scale === to.scale ? 1 - eased : (1 / scale - 1 / to.scale) / (1 / from.scale - 1 / to.scale);
+        cx = to.cx + (from.cx - to.cx) * part;
+        cy = to.cy + (from.cy - to.cy) * part;
+      }
+    }
+    if (held && reach(held) >= 0) { const s = held; held = null; show(s); }
+    else place();
+    if (flight) { frame = requestAnimationFrame(step); clearTimeout(timer); timer = setTimeout(settle, 115); }
+    const factor = scale / shown.view.scale;
+    if (moving && !asked && !held && (reach(shown) < .55 || factor > 1.5 || factor < .72)) ask(flight?.to || camera(), true);
+  }
+  function settle() {
+    if (flight || disposed) return;
+    clearTimeout(timer);
+    moving = false;
+    if (held) { const s = held; held = null; show(s); } else if (shown) place();
+    ask(camera(), false);
+  }
+  // Glides to a view close by; one further away is there at once, as soon as it is drawn.
+  function fly(to, ms) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !shown) { ({cx, cy, scale} = to); return move(); }
+    flight = {from: camera(), to, start: performance.now(), ms};
+    move();
+    ask(to, true);                               // drawn while it is on its way
   }
 
-  // Keep the last scene on its own composited layer. During gestures move that layer once per
-  // frame. Repaint only when we run out of the extra margin, or after the gesture settles.
-  function move() {
-    tip.hidden = true;
-    clearTimeout(timer);
-    timer = setTimeout(redraw, 115);
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      if (!snapshot) return paint();
-      const factor = scale / snapshot.scale;
-      const dx = (snapshot.cx - cx) * scale, dy = (snapshot.cy - cy) * scale;
-      if (Math.abs(dx) * 2 + width > snapshot.w * factor ||
-          Math.abs(dy) * 2 + height > snapshot.h * factor || factor > 1.85) return paint();
-      scene.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(" + factor + ")";
-    });
-  }
-  function paint() {
-    frame = null;
-    if (disposed || !width || !height) return;
-    tip.hidden = true;
-    hovered = null;
-    const dark = document.documentElement.classList.contains("dark");
+  // Everything about a scene but its picture: which pins and names it has and where they stand.
+  function plan(at, quick) {
+    const {cx, cy, scale} = at, dark = document.documentElement.classList.contains("dark"), dense = heat.checked;
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3500000 / (width * height * 2)));
     const px = Math.min(210, Math.round(width * .32)), py = Math.min(170, Math.round(height * .32));
     const w = width + 2 * px, h = height + 2 * py;
     const x = v => (v - cx) * scale + w / 2, y = v => (v - cy) * scale + h / 2;
-    snapshot = {cx, cy, scale, w, h, ratio, dark};
-    Object.assign(scene.style, {transform: "", left: -px + "px", top: -py + "px", width: w + "px", height: h + "px"});
-    if (surface.width !== Math.round(w * ratio) || surface.height !== Math.round(h * ratio)) {
-      surface.width = Math.round(w * ratio);
-      surface.height = Math.round(h * ratio);
-      ground.width = surface.width;
-      ground.height = surface.height;
-    }
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.clearRect(0,0,w+1,h+1);
-    base.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const dense = heat.checked;
-    $("mapScale").hidden = !dense;
-    $("mapKey").hidden = dense;
-    $("mapKeyText").textContent = (companies ? "Employers" : "Jobs") + (scale >= 12 ? " by town" : " per group");
-    const step = distanceStep(scale);
-    $("mapDistance").textContent = step.km < 1 ? number(step.km*1000)+" m" : number(step.km)+" km";
-    $("mapDistance").style.width = step.width + "px";
-    $("zoomIn").disabled = scale >= maxScale;
-    $("zoomOut").disabled = scale <= Math.min(width / 8500, height / 6000);
     const points = [];
     for (const town of data) {
       const tx = x(town.x), ty = y(town.y);
-      if (tx < -50 || ty < -50 || tx > w + 50 || ty > h + 50) continue;
-      points.push({town, px: tx, py: ty, count: town.count});
+      if (dense && !(tx < -50 || ty < -50 || tx > w + 50 || ty > h + 50)) points.push({town, px: tx, py: ty, count: town.count});
     }
-    if (dense) density(ctx, layer, points, w, h);
 
     // The Lambert view spans roughly 23,000 km around a parallel at 55° N.
     const level = clamp(Math.round(Math.log2(scale * 23000 / 512) + (width < 500 ? .75 : 0)), 0, 14);
@@ -587,10 +501,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
       }
       candidates.sort((a,b) => b.count - a.count);
     }
-    const focused = markers.contains(document.activeElement);
-    markers.replaceChildren();
-    if (focused) canvas.focus({preventScroll: true});
-    visible = [];
+    let visible = [];
     const boxes = [[px + width - 65, py, px + width, py + 208],
       [px, py + height - 50, px + (unsure.checked ? Math.min(345, width - 90) : 218), py + height], [px + width - 115, py + height - 50, px + width, py + height]];
     if (scale >= 1.1) boxes.push([px,py,px+176,py+56]);
@@ -609,151 +520,135 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
     }
     if (dense && selected && !selected.unsure) visible.push({members: [selected], px: x(selected.x), py: y(selected.y), count: selected.count});
     for (const p of visible) {
-      const group = p.members.length > 1, active = selected && p.members.includes(selected);
+      p.active = !!selected && p.members.includes(selected);
       if (p.joined) p.count = totals(p.members)[companies ? "employers" : "jobs"];
       // A selected town can still belong to a cluster at this zoom. Show its own
       // location and total, while keeping the group available to explore on click.
-      if (active) {
+      if (p.active) {
         p.px = x(selected.x);
         p.py = y(selected.y);
         p.count = selected.count;
       }
-      const where = active ? selected.label : group ? unit(p.members.length, "town") : p.members[0].label;
-      const description = where + " · " + countText(p.count);
-      const button = el("button", {class: "map-point" + (group ? " cluster" : "") + (active ? " picked" : ""),
-        "aria-label": description + (group ? " · Explore " + unit(p.members.length,"town") : ""), onclick: () => explore(p)},
-        el("span", null, !active && p.count >= 1000 ? compact.format(p.count) : number(p.count)));
-      button.style.left = p.px + "px";
-      button.style.top = p.py + "px";
-      if (p.px < px || p.px > px + width || p.py < py || p.py > py + height) button.tabIndex = -1;
-      button.onfocus = button.onpointerenter = () => showTip(description, p.px - px, p.py - py);
-      button.onblur = button.onpointerleave = () => { tip.hidden = true; };
-      p.button = button;
-      markers.append(button);
-      reserve(p.px, p.py, active ? 37 : 25, 25);
+      reserve(p.px, p.py, p.active ? 37 : 25, 25);
     }
     // Not a place on the map: a count for the whole province, with its letters and a dashed outline, never merged with the town pins.
     // On a map so small that they would stand in a neighbouring province, they are in the list only until you zoom in.
-    const counted = unsure.checked && !dense && scale >= .1 && scale < 2.5;
-    const written = new Set();
-    provinceBoxes = [];
+    const counted = unsure.checked && !dense && scale >= .1 && scale < 2.5, counts = [];
     for (const [code, lat, lon] of counted ? provinces : []) {
       const group = open.groups.find(g => g.code === code), at = project(lat, lon);
       if (!group) continue;
       const spot = AROUND.map(([a,b]) => [x(at.x) + a, y(at.y) + b]).find(([a,b]) => free(a, b, 33, 15) &&
         a > px + 33 && a < px + width - 33 && b > py + 15 && b < py + height - 15);
       if (!spot) continue;
-      const description = group.label + " · " + countText(group.count) + " with an unconfirmed location";
-      const button = el("button", {class: "map-point unsure" + (group === selected ? " picked" : ""), "aria-label": description, onclick: () => select(group)},
-        el("span", null, code + " " + (group.count >= 1000 ? compact.format(group.count) : number(group.count))));
-      written.add(code);
-      button.style.left = spot[0] + "px";
-      button.style.top = spot[1] + "px";
-      button.onfocus = button.onpointerenter = () => showTip(description, spot[0] - px, spot[1] - py);
-      button.onblur = button.onpointerleave = () => { tip.hidden = true; };
-      markers.append(button);
       reserve(spot[0], spot[1], 33, 15);
-      provinceBoxes.push({group, x: spot[0] - px, y: spot[1] - py});
+      counts.push({code, group, px: spot[0], py: spot[1]});
     }
-    $("mapKeyUnsure").hidden = !written.size;
 
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.lineJoin = "round";
-    function label(text, tx, ty, colour, font) {
-      ctx.font = font;
-      const half = ctx.measureText(text).width / 2 + 4;
-      if (!free(tx, ty, half, 10)) return false;
-      if (tx > px && tx < w - px && (tx - half < px || tx + half > w - px)) return false;
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = dark ? "#193339" : "#fffffa";
-      ctx.fillStyle = colour;
-      ctx.strokeText(text, tx, ty);
-      ctx.fillText(text, tx, ty);
-      reserve(tx, ty, half + 4, 14);
-      return true;
-    }
-    const ink = dark ? "#f1faf5" : "#203f40";
-    if (selected && !selected.unsure && !label(selected.label, x(selected.x), y(selected.y) - 39, ink, "bold 14px dm-sans, sans-serif")) {
-      label(selected.label, x(selected.x), y(selected.y) + 39, ink, "bold 14px dm-sans, sans-serif");
-    }
+    // The names to try, most important first; ui/mapart.js finds room for them.
+    const ink = dark ? "#f1faf5" : "#203f40", texts = [];
+    if (selected && !selected.unsure) texts.push({text: selected.label, x: x(selected.x), ys: [y(selected.y) - 39, y(selected.y) + 39], colour: ink, font: "bold 14px"});
     for (const [name, lat, lon] of scale < 2 ? provinces : []) {
-      if (written.has(name) || scale < .35 && ["NS","NB","PE"].includes(name)) continue;
+      if (counts.some(c => c.code === name) || scale < .35 && ["NS","NB","PE"].includes(name)) continue;
       const p = project(lat, lon);
-      label(name, x(p.x), y(p.y), dark ? "#b8d4ce" : "#577771", "bold 12px dm-sans, sans-serif");
+      texts.push({text: name, x: x(p.x), ys: [y(p.y)], colour: dark ? "#b8d4ce" : "#577771", font: "bold 12px"});
     }
-    let budget = Math.max(4, Math.floor(width * height / 38500));
-    const labels = dense ? points : visible.map(p => ({
-      ...p, town: p.members.reduce((a,b) => a.count > b.count ? a : b)
-    }));
-    for (const p of labels) {
-      if (p.px < px || p.py < py || p.px > px + width || p.py > py + height) continue;
-      if (p.town === selected) continue;
-      const name = p.town.label.slice(0,-4);
-      const text = dense ? name + " · " + number(p.count) : name;
-      const font = "600 13px dm-sans, sans-serif";
-      const offset = dense ? 12 : 37;
-      if (label(text, p.px, p.py - offset, ink, font) || label(text, p.px, p.py + offset, ink, font)) {
-        if (--budget <= 0) break;
-      }
+    const used = selected && !selected.unsure ? [selected.label.slice(0,-4)] : [];
+    for (const p of dense ? points : visible) {
+      const town = p.town || p.members.reduce((a,b) => a.count > b.count ? a : b), name = town.label.slice(0,-4), offset = dense ? 12 : 37;
+      used.push(name);
+      if (town === selected || p.px < px || p.py < py || p.px > px + width || p.py > py + height) continue;
+      texts.push({text: dense ? name + " · " + number(p.count) : name, x: p.px, ys: [p.py - offset, p.py + offset], colour: ink, font: "600 13px", counted: true});
     }
-    if (dense) visible = points.map(p => ({...p, members:[p.town]}));
-    // Label the detailed layer last, so the job counts and selected town always have priority.
-    drawStreetNames = names => {
-      const used = new Set(selected && !selected.unsure ? [selected.label.slice(0,-4)] : []);
-      for (const p of labels) if (p.town) used.add(p.town.label.slice(0,-4));
-      let left = Math.max(6, Math.floor(width*height/(dense ? 21000 : 9000)));
-      for (const {x:mapX,y:mapY,type,text,angle,span} of names) {
-        if (used.has(text)) continue;
-        const tx = x(mapX), ty = y(mapY), place = type === "place", road = type === "road";
-        if (tx < px || tx > w-px || ty < py || ty > h-py) continue;
-        const name = place && scale >= 12 ? text.toUpperCase() : text;
-        base.font = (place ? "650 12px" : road ? "500 12px" : "italic 600 12px")+" dm-sans, sans-serif";
-        const half = base.measureText(name).width/2 + 5;
-        if (half*2 > span*scale) continue;
-        const a = Math.abs(Math.cos(angle))*half + 8, b = Math.abs(Math.sin(angle))*half + 11;
-        if (tx-a < px || tx+a > w-px || ty-b < py || ty+b > h-py || !free(tx,ty,a,b)) continue;
-        base.save();
-        base.translate(tx,ty);
-        base.rotate(angle);
-        base.textAlign = "center";
-        base.textBaseline = "middle";
-        base.lineWidth = 3;
-        base.lineJoin = "round";
-        base.strokeStyle = dark ? "#1c2c36dd" : "#fffffbea";
-        base.fillStyle = dark ? (type==="water" ? "#9ddae9" : "#d9e5e8") :
-          type==="water" ? "#30758e" : type==="landmark" ? "#43745a" : place ? "#485f63" : "#5e646e";
-        base.strokeText(name,0,0);
-        base.fillText(name,0,0);
-        base.restore();
-        used.add(text);
-        reserve(tx,ty,a+6,b+4);
-        if (!--left) break;
-      }
+    return {quick, turn, px, py, visible, counts, points: dense ? points : null,
+      view: {id: ++serial, quick, cx, cy, scale, w, h, ratio, dark, boxes, texts, used, inner: [px, py, px + width, py + height],
+        budget: Math.max(4, Math.floor(width * height / 38500)), streetNames: Math.max(6, Math.floor(width*height/(dense ? 21000 : 9000))),
+        heat: dense ? Float32Array.from(points.flatMap(p => [p.px, p.py, p.count])) : null}};
+  }
+
+  // The picture of the scene on screen, and what the corner says about its streets.
+  function paint() {
+    let ground = $("mapGround");
+    if (shown.canvas) { shown.canvas.id = "mapGround"; shown.canvas.setAttribute("aria-hidden", "true"); ground.replaceWith(shown.canvas); shown.canvas = null; }
+    else if (shown.bitmap) { ground.getContext("bitmaprenderer", {alpha: false}).transferFromImageBitmap(shown.bitmap); shown.bitmap = null; }
+    const {view} = shown, area = view.scale >= 1.1 && streetTiles(view).length > 0;
+    local.hidden = !area;
+    $("mapSources").hidden = !area || !!shown.failed;
+    if (!area) return;
+    const [lat,lon] = coordinates(view.cx,view.cy), north = project(lat+.001,lon);
+    $("mapCompass").style.transform = "rotate("+Math.atan2(north.x-view.cx,view.cy-north.y)+"rad)";
+    if (!view.quick || !levelText.textContent) levelText.textContent = shown.failed ? "Street detail unavailable" : !shown.full ? "Loading detail…" :
+      view.scale >= 160 ? "Streets" : view.scale >= 12 ? "Neighbourhoods" : "Region";
+  }
+  function show(s) {
+    drop(shown);
+    shown = s;
+    hovered = null;
+    const {view: {scale: size, w, h}, px, py, visible, counts} = s;
+    Object.assign(scene.style, {left: -px + "px", top: -py + "px", width: w + "px", height: h + "px"});
+    place();
+    paint();
+    $("mapScale").hidden = !heat.checked;
+    $("mapKey").hidden = heat.checked;
+    $("mapKeyText").textContent = (companies ? "Employers" : "Jobs") + (size >= 12 ? " by town" : " per group");
+    $("mapKeyUnsure").hidden = !counts.length;
+    const step = distanceStep(size);
+    $("mapDistance").textContent = step.km < 1 ? number(step.km*1000)+" m" : number(step.km)+" km";
+    $("mapDistance").style.width = step.width + "px";
+    $("zoomIn").disabled = size >= maxScale;
+    $("zoomOut").disabled = size <= farthest();
+
+    const pin = (cls, text, description, label, x, y, onclick) => {
+      const button = el("button", {class: "map-point" + cls, "aria-label": label, onclick}, el("span", null, text));
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+      if (x < px || x > px + width || y < py || y > py + height) button.tabIndex = -1;
+      button.onfocus = button.onpointerenter = () => showTip(description, x - px, y - py);
+      button.onblur = button.onpointerleave = () => { tip.hidden = true; };
+      return button;
     };
-    background(snapshot);
+    for (const p of visible) {
+      const group = p.members.length > 1;
+      const description = (p.active ? selected.label : group ? unit(p.members.length, "town") : p.members[0].label) + " · " + countText(p.count);
+      p.button = pin((group ? " cluster" : "") + (p.active ? " picked" : ""), !p.active && p.count >= 1000 ? compact.format(p.count) : number(p.count),
+        description, description + (group ? " · Explore " + unit(p.members.length,"town") : ""), p.px, p.py, () => explore(p));
+    }
+    for (const c of counts) {
+      const description = c.group.label + " · " + countText(c.group.count) + " with an unconfirmed location";
+      c.button = pin(" unsure" + (c.group === selected ? " picked" : ""), c.code + " " + (c.group.count >= 1000 ? compact.format(c.group.count) : number(c.group.count)),
+        description, description, c.px, c.py, () => select(c.group));
+    }
+    const focused = markers.contains(document.activeElement);
+    markers.replaceChildren(...visible.map(p => p.button), ...counts.map(c => c.button));
+    if (focused) canvas.focus({preventScroll: true});
+    if (s.points) s.visible = s.points.map(p => ({...p, members: [p.town]}));
   }
   function showTip(description, x, y) {
-    if (pointers.size || scene.style.transform) return;
+    if (pointers.size || moving || scene.style.transform) return;
     tip.textContent = description;
     tip.hidden = false;
     tip.style.left = clamp(x, 110, width - 110) + "px";
     tip.style.top = (y < 75 ? y + 48 : y - 48) + "px";
   }
-  function zoom(factor, x = width / 2, y = height / 2) {
-    const next = clamp(scale * factor, Math.min(width / 8500, height / 6000), maxScale);
-    cx += (x - width / 2) * (1 / scale - 1 / next);
-    cy += (y - height / 2) * (1 / scale - 1 / next);
-    scale = next;
+  const farthest = () => Math.min(width / 8500, height / 6000);
+  // `ms`: glide there; without it the map is there at once (it follows a finger or a trackpad).
+  function zoom(factor, x = width / 2, y = height / 2, ms = 0) {
+    const from = flight?.to || camera(), next = clamp(from.scale * factor, farthest(), maxScale), by = 1 / from.scale - 1 / next;
+    const to = {cx: from.cx + (x - width / 2) * by, cy: from.cy + (y - height / 2) * by, scale: next};
+    if (ms) return fly(to, ms);
+    flight = null;
+    ({cx, cy, scale} = to);
     move();
   }
-  function pan(dx, dy) {
-    cx -= dx / scale;
-    cy -= dy / scale;
+  function pan(dx, dy, ms) {
+    const from = flight?.to || camera(), to = {cx: from.cx - dx / from.scale, cy: from.cy - dy / from.scale, scale: from.scale};
+    if (ms) return fly(to, ms);
+    flight = null;
+    ({cx, cy, scale} = to);
     move();
   }
-  $("zoomIn").onclick = () => { zoom(2); redraw(); };
-  $("zoomOut").onclick = () => { zoom(.5); redraw(); };
+  const GLIDE = 240;
+  $("zoomIn").onclick = () => zoom(2, undefined, undefined, GLIDE);
+  $("zoomOut").onclick = () => zoom(.5, undefined, undefined, GLIDE);
   $("mapFit").onclick = reset;
   function expand(on) {
     modal.classList.toggle("map-full", on);
@@ -773,32 +668,36 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
   canvas.onwheel = e => {
     e.preventDefault();
     const {x,y} = position(e);
-    zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? .04 : .003), -.7, .7)), x, y);
+    // a mouse wheel turns in notches, a trackpad sends many small steps
+    zoom(Math.exp(clamp(-e.deltaY * (e.deltaMode ? .04 : .003), -.7, .7)), x, y, e.deltaMode || Math.abs(e.deltaY) >= 50 ? 150 : 0);
   };
   canvas.ondblclick = e => {
     if (e.target.closest("button")) return;
     const {x,y} = position(e);
-    zoom(2,x,y);
+    zoom(2, x, y, GLIDE);
   };
   canvas.onkeydown = e => {
     const steps = {ArrowLeft: [60,0], ArrowRight: [-60,0], ArrowUp: [0,60], ArrowDown: [0,-60]};
-    if (Object.hasOwn(steps,e.key)) pan(...steps[e.key]);
-    else if (e.key === "+" || e.key === "=") zoom(2);
-    else if (e.key === "-") zoom(.5);
+    if (Object.hasOwn(steps,e.key)) pan(...steps[e.key], 120);
+    else if (e.key === "+" || e.key === "=") zoom(2, undefined, undefined, GLIDE);
+    else if (e.key === "-") zoom(.5, undefined, undefined, GLIDE);
     else return;
     e.preventDefault();
   };
-  function nearest(x, y) {
-    if (!snapshot || scene.style.transform) return;
-    let best, distance = 23;
-    for (const p of visible) {
-      const d = Math.hypot(p.px - x - (snapshot.w - width) / 2, p.py - y - (snapshot.h - height) / 2);
-      if (d < distance) { best = p; distance = d; }
+  // The pin or count nearest to a point on the screen, also while the scene is still on its way there.
+  function nearest(list, x, y, a = 23, b = 0) {
+    if (!shown) return;
+    const {view} = shown, factor = at.scale / view.scale;
+    const left = view.w / 2 + ((x - width / 2) - (view.cx - at.cx) * at.scale) / factor, top = view.h / 2 + ((y - height / 2) - (view.cy - at.cy) * at.scale) / factor;
+    let best, distance = Infinity;
+    for (const p of list) {
+      const dx = Math.abs(p.px - left) * factor, dy = Math.abs(p.py - top) * factor, d = Math.hypot(dx, dy);
+      if ((b ? dx <= a && dy <= b : d < a) && d < distance) { best = p; distance = d; }
     }
     return best;
   }
   const pointers = new Map();
-  let dragged, start, hovered, provinceBoxes = [];
+  let dragged, start, hovered;
   function gesture() {
     const [a, b = a] = pointers.values();
     return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, span: Math.hypot(a.x - b.x, a.y - b.y)};
@@ -807,6 +706,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
     if (e.button !== 0) return;
     pointers.set(e.pointerId, position(e));
     start = gesture();
+    if (flight) { flight = null; move(); }        // a finger stops a glide where it is
     dragged = pointers.size > 1;
     canvas.setPointerCapture(e.pointerId);
     tip.hidden = true;
@@ -815,7 +715,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
     const {x, y} = position(e);
     if (!pointers.has(e.pointerId)) {
       if (!heat.checked || e.pointerType !== "mouse") return;
-      const point = nearest(x, y);
+      const point = moving ? null : nearest(shown?.visible || [], x, y);
       if (hovered === point) return;
       hovered = point;
       if (point) showTip(point.town.label + " · " + countText(point.count), x, y);
@@ -833,13 +733,13 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
   canvas.onpointerup = e => {
     if (pointers.delete(e.pointerId) && !dragged) {
       const {x, y} = position(e);                 // the map itself gets every tap, so that dragging can start on a pin
-      const box = provinceBoxes.find(b => Math.abs(b.x - x) <= 33 && Math.abs(b.y - y) <= 18), point = box ? null : nearest(x, y);
+      const box = nearest(shown?.counts || [], x, y, 33, 18), point = box ? null : nearest(shown?.visible || [], x, y);
       if (box) select(box.group);
       else if (point) explore(point);
     }
-    if (!pointers.size && dragged) redraw();
+    if (!pointers.size && dragged) settle();
   };
-  canvas.onpointercancel = e => { pointers.delete(e.pointerId); redraw(); };
+  canvas.onpointercancel = e => { pointers.delete(e.pointerId); settle(); };
   canvas.onpointerleave = () => { tip.hidden = true; hovered = null; };
 
   function size() {
@@ -854,18 +754,14 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
   observer.observe(canvas);
   size();
   category(companies);
-  loadDetail().then(async extra => {
-    if (disposed || !extra) return;
-    const pause = slices(soon, () => !disposed);
-    for (const name of ["ranges", "urban", "rivers", "roads", "highways"]) await outlines(extra[name], name === "ranges" || name === "urban", pause);
-    if (!disposed) { detail = extra; redraw(); }
-  });
   modal.addEventListener("close", () => {
     disposed = true;
-    stopStreets();
+    painter.stop();
+    for (const s of [shown, asked, held]) drop(s);
     observer.disconnect();
     clearTimeout(timer);
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(coming);
     expand(false);
     modal.oncancel = null;
     $("mapSummary").hidden = true;
@@ -873,8 +769,9 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
     find.oninput = heat.onchange = unsure.onchange = null;
     canvas.onpointerdown = canvas.onpointermove = canvas.onpointerup = canvas.onpointercancel = canvas.onpointerleave = null;
     canvas.onkeydown = canvas.onwheel = canvas.ondblclick = null;
-    ground.width = ground.height = 0;
-    surface.width = surface.height = 0;
+    const ground = $("mapGround");
+    ground.replaceWith(Object.assign(ground.cloneNode(), {width: 0, height: 0}));     // gives its memory back
+    scene.style.transform = "";
     markers.replaceChildren();
     list.replaceChildren();
   }, {once: true});
