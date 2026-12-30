@@ -40,6 +40,7 @@ from urllib.parse import quote, urljoin, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline import own_scraper  # noqa: E402
 from pipeline.fetch import Fetched, FetchError, crawl_delay, fetch, robots_allows  # noqa: E402
 
 MAX_REQUESTS = 8
@@ -237,10 +238,11 @@ def own_site(c: dict, most: int = 10):
     for domain in c["try"]:
         if len(seen) >= most:
             return None
-        try:
-            socket.getaddrinfo(domain, 443, type=socket.SOCK_STREAM)
-        except OSError:
-            continue
+        if not own_scraper.on():                  # inside the owner's scraper only its gateway can look up names: fetch() says so there
+            try:
+                socket.getaddrinfo(domain, 443, type=socket.SOCK_STREAM)
+            except OSError:
+                continue
         try:
             if not robots_allows(f"https://{domain}/"):
                 continue
@@ -267,6 +269,8 @@ def own_site(c: dict, most: int = 10):
                 town = said == "name" and c.get("city") and f" {plain_words(c['city'])} " in f" {plain_words(re.sub(r'<[^>]+>', ' ', html))} "
                 maybe.append(f"{host} ({'name and town' if town else said}): {' '.join(htmllib.unescape(title[1]).split())[:80] if title else ''}")
         except FetchError as e:
+            if "could not be found" in str(e):    # no such address
+                continue
             maybe.append(f"{domain} ({str(e).removeprefix(f'https://{domain}/: ')[:60]})")
     return None
 
@@ -284,7 +288,8 @@ def find_by_name(c: dict):
     return find_one({k: c.get(k) for k in ("name", "kind", "province", "city")} | {"domain": got[0], "proof": got[1]})
 
 
-def find(c: dict) -> dict:
+def find(c: dict, keep=None) -> dict:
+    """keep: a dictionary that gets every page that was read, {address: HTML} (scripts/look_up.py makes the employer's settings from them)."""
     domain = c["domain"].lower()
     result = {**c, "status": "not_found", "careers_url": None, "platforms": [], "found_on": None, "pages": [],
               "links": [], "problems": []}
@@ -300,7 +305,10 @@ def find(c: dict) -> dict:
             raise FetchError(f"{url}: robots.txt does not allow it")
         page = fetch(url, timeout=15, retries=0, max_bytes=4_000_000)
         result["pages"].append(page.final_url)
-        return page.body.decode("utf-8", errors="replace"), page.final_url
+        html = page.body.decode("utf-8", errors="replace")
+        if keep is not None:
+            keep[page.final_url] = html
+        return html, page.final_url
 
     home = None
     for start in (f"https://www.{domain}/", f"https://{domain}/"):

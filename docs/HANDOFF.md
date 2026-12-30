@@ -435,6 +435,11 @@ Keep it that way:
 - Up to three browsers at once (`BROWSERS`), with their own time (`CHECK_BUDGET`). It is not enough for all of them in one run, so these employers take
   turns through `data/last_tried.json`. Look for "showed a robot check" in the log. Data feeds (RSS, JSON) behind a check are not opened this way yet.
 
+## Pending employers: found by the owner's scraper (2026-12-30)
+The searcher on the owner's computer works through every pending employer and leaves what it found in `job-inbox` (branch `found`). To add them:
+`python3 scripts/add_found.py`, then `--show read`, then `--add`, then `scripts/safe-push.sh`. Details: "Step 4" in `docs/SCRAPER_PLAN.md`.
+An employer leaves the pending list when it is in `sources.json`. Do not look them up on GitHub any more ("Find job sites" is still good for one odd page).
+
 ## Lists that turned empty (2026-12-30)
 - An empty list used to keep its old jobs open for ever: 14 employers, 35 jobs (AIG 15). `pipeline/emptied.py` now closes them after three
   empty readings in a row over at least one day when the site's own list says it holds none, or a week when we only found none on a page

@@ -1,0 +1,264 @@
+"""Works through the employers that are not collected yet, inside the owner's own scraper (docs/SCRAPER_PLAN.md, step 4).
+
+    look_up.run(root, state, hours)      begun by jobs/discover.py of the scraper; it goes on where the last run stopped
+
+Who: first the employers of sources.json that are switched off (most waited for a reader that may read them), then every employer in
+the chats' lists (discover/candidates*.json and names*.json) that sources.json does not have, the ones with a known careers page first.
+What, for each: its official website -> its careers page -> the hiring system or the page's own list (pipeline/new_sites.py) -> a trial
+with those settings, exactly as a collection would read it, into a folder that is thrown away.
+Nothing is switched on here. found.json holds what was found; scripts/add_found.py checks it and adds it to sources.json in a chat.
+
+Everybody stays on the list until sources.json has them: who had nothing open is looked at again after some days (AGAIN), so an
+employer is found as soon as it posts its first job."""
+import json
+import re
+import shutil
+import sys
+import tempfile
+import threading
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pipeline import abroad, new_sites, normalize, site_check, trust, validate  # noqa: E402
+from pipeline.run import run_source  # noqa: E402
+from pipeline.storage import read_json, write_json_atomic  # noqa: E402
+from scripts import find_sites  # noqa: E402
+
+PARALLEL = 8
+PAGES = 8                    # job pages opened in a trial
+TRIALS = 5                   # settings tried for one employer
+# days until an employer is looked at again, by what the last look showed. "found" ones wait for a chat to add them.
+AGAIN = {"ready": 30, "empty": 30, "read": 30, "watch": 7, "old": 14, "abroad": 30, "failed": 4, "crashed": 7, "no careers page": 30, "no website": 60}
+FOUND = ("ready", "empty", "read")
+# switched off for a reason that a trial cannot see
+KEEP_OFF = re.compile(r"\b(?:describes? the one person|volunteer|job bank|permission|the owner (?:does not|said no)|board of other|not real|twice|same jobs as|replaced by)\b", re.I)
+SCHOOLS_AND_PUBLIC = ("private", "company", "health", "education", "university", "municipal", "city", "province", "federal", "public", "agency", "police")
+
+
+def plain(text) -> str:
+    return "".join(new_sites._words(text))
+
+
+def _domain(text) -> str:
+    return (text or "").lower().strip().removeprefix("www.")
+
+
+def leads(root: Path) -> list:
+    """The employers of the lists that sources.json does not have, by name or website (as reports/candidates.mjs does for the portal)."""
+    configured = json.loads((root / "sources.json").read_text(encoding="utf-8"))["sources"]
+    names = {plain(s["company"]) for s in configured}
+    domains = {_domain(s.get("official_domain")) for s in configured} - {""}
+    known = read_json(root / "discover" / "known_careers_pages.json", default=None) or {}
+    out = []
+    files = sorted(f for p in ("candidates*.json", "names*.json") for f in (root / "discover").glob(p))
+    for file in files:
+        for c in json.loads(file.read_text(encoding="utf-8")).get("candidates", []):
+            name, domain = " ".join(c["name"].split()), _domain(c.get("domain"))
+            key = plain(name)
+            if not key or key in names or domain in domains:
+                continue
+            names.add(key)
+            if domain:
+                domains.add(domain)
+            start = [u for u in [known.get(domain), *(c.get("start") or [])] if u]
+            out.append({"key": f"new:{domain or key}", "name": name, "domain": domain, "start": start[:3], "kind": c.get("kind") or "",
+                        "location": ", ".join(x for x in (c.get("city"), c.get("province")) if x), "nonprofit": file.name.startswith("names"),
+                        **({"ask": c} if not domain else {})})
+    return out
+
+
+def switched_off(root: Path) -> list:
+    out = []
+    for s in json.loads((root / "sources.json").read_text(encoding="utf-8"))["sources"]:
+        note = " ".join(str(s.get(k) or "") for k in ("note", "off_note"))
+        if s.get("enabled") is False and s["adapter"] != "job_bank" and not KEEP_OFF.search(note):
+            out.append({"key": f"off:{s['id']}", "name": s["company"], "domain": _domain(s.get("official_domain")), "entry": s})
+    return out
+
+
+def _order(lead) -> tuple:
+    """Easiest and largest first."""
+    return (0 if "entry" in lead else 1 if lead["start"] else 2 if lead["domain"] else 3, lead.get("kind") not in SCHOOLS_AND_PUBLIC)
+
+
+def due(everybody, state, today) -> list:
+    def waits(lead):
+        row = state.get(lead["key"])
+        return bool(row) and (today - date.fromisoformat(row["day"])).days < AGAIN.get(row["status"], 7)
+    return sorted((x for x in everybody if not waits(x)), key=lambda x: (x["key"] in state, *_order(x)))
+
+
+# ------------------------------------------------------------------ one employer
+def trial(entry, run=run_source) -> dict:
+    """What a collection with these settings gives: the verdict (new_sites.verdict) and some of the jobs."""
+    box = Path(tempfile.mkdtemp())
+    try:
+        source = {**entry, "enabled": True, "max_pages_per_run": min(PAGES, entry.get("max_pages_per_run") or PAGES)}
+        result = run(source, box)
+        raw = read_json(box / "raw" / entry["id"] / "postings.json", default=None) or {}
+        jobs = []
+        for p in raw.get("postings", []):
+            try:
+                j = normalize.build_job(p, source, raw)
+                bad = validate.validate_job(j)
+                jobs.append({"title": j.get("title") or "", "location": j.get("location"), "text": p.get("document_text") or "", "closes": j.get("closing_date"),
+                             "abroad": bool(abroad.abroad(j.get("location"))), "trusted": not bad and trust.check_job(j, source)[0] != "hide",
+                             "listed": p.get("listed_now", True)})
+            except (KeyError, TypeError, ValueError, AttributeError):
+                continue
+        own = entry["adapter"] in ("own_pages", "one_page", "pdf_list", "schema_jobs", "wp_job_feed") and new_sites.on_site(entry["url"], entry["official_domain"])
+        said = new_sites.verdict(result.status, jobs, own, find_sites.about_one_person)
+        shown = sorted(jobs, key=lambda j: not j["text"])[:10]
+        said["sample"] = [[" ".join(j["title"].split())[:110], " ".join(str(j["location"] or "").split())[:60], len(j["text"]), j["closes"]] for j in shown]
+        if said["verdict"] in ("failed", "nothing"):
+            said["why"] = " ".join(str(result.message).split())[:200]
+        return said
+    finally:
+        shutil.rmtree(box, ignore_errors=True)
+
+
+def _in_canada(entry) -> dict:
+    """The same settings, asking for the jobs in Canada only. {} when this system has no such setting."""
+    more = new_sites.CANADA_ONLY.get(entry["adapter"])
+    if not more or any(k in entry for k in more):
+        return {}
+    if entry["adapter"] == "workday":
+        named = [f for f in find_sites.canada_filters(entry) if isinstance(f, tuple) and len(f) == 3]
+        return {"applied_facets": {named[0][0]: [named[0][1]]}, "applied_facets_note": "Canada only: it lists jobs in several countries."} if named else {}
+    return more
+
+
+RANK = {"ready": 0, "read": 1, "empty": 2, "old": 3, "abroad": 4, "nothing": 5, "failed": 6}
+
+
+def best_of(entries, run=run_source) -> "tuple | None":
+    """(verdict, entry) of the settings that work best. The first with jobs ends the search."""
+    best = None
+    for entry in entries[:TRIALS]:
+        said = trial(entry, run)
+        if said["abroad"] and (more := _in_canada(entry)):
+            again = trial({**entry, **more}, run)
+            if RANK[again["verdict"]] <= RANK[said["verdict"]]:
+                said, entry = again, {**entry, **more}
+        if best is None or RANK[said["verdict"]] < RANK[best[0]["verdict"]]:
+            best = said, entry
+        if said["verdict"] in ("ready", "read"):
+            break
+    return best
+
+
+def settings_from(result, pages, domain) -> list:
+    """[(settings, the official page that led there)], the hiring systems first."""
+    careers = {u: h for u, h in pages.items() if u != result["pages"][0]} if len(pages) > 1 else pages
+    own = [u for u in careers if new_sites.on_site(u, domain)]
+    texts = [result.get("careers_url") or "", *(p["evidence"] for p in result["platforms"]), *result["links"], *careers.values()]
+    # "found_on" is always a page of the employer's own: the last one read before its hiring system
+    from_page = next((u for u in reversed(own) if u == result.get("found_on")), own[0] if own else result.get("found_on") or f"https://{domain}/")
+    out = [(s, from_page) for s in new_sites.systems(texts)]
+    for url in own + [u for u in careers if u not in own and u == result.get("careers_url")]:
+        out += [(s, from_page) for s in new_sites.page_systems(careers[url], url)]
+    for url in own:
+        out += [(s, url) for s in new_sites.own_page_settings(careers[url], url, domain)]
+    seen = set()
+    return [x for x in out if not (json.dumps(x[0], sort_keys=True) in seen or seen.add(json.dumps(x[0], sort_keys=True)))]
+
+
+def look(lead, run=run_source) -> dict:
+    """What is known about one employer after this look: {"status", "url", "entry", ...}."""
+    if "entry" in lead:
+        said, entry = best_of([lead["entry"]], run)
+        kind = said["verdict"] if said["verdict"] != "nothing" else "watch"
+        return {"status": kind, "url": entry["url"], "id": entry["id"], "settings": {k: v for k, v in entry.items() if lead["entry"].get(k) != v}, "trial": said}
+    proof = ""
+    with site_check.reading({"id": new_sites.make_id(lead), "company": lead["name"], "official_domain": lead["domain"]}):
+        if not lead["domain"]:
+            asked = {**lead["ask"], "maybe": []}
+            with site_check.reading(None):         # every address is somebody else's until the page proves whose it is
+                got = find_sites.own_site(asked)
+            if not got:
+                return {"status": "no website", "maybe": asked["maybe"][:3]}
+            lead, proof = {**lead, "domain": got[0]}, got[1]
+    with site_check.reading({"id": new_sites.make_id(lead), "company": lead["name"], "official_domain": lead["domain"]}):
+        pages = {}
+        result = find_sites.find({"name": lead["name"], "domain": lead["domain"], "start": lead["start"]}, keep=pages)
+    if not pages:
+        why = " ".join((result["problems"] or [""])[-1].split())[:200]
+        gone = result["problems"] and all("could not be found" in p for p in result["problems"])
+        return {"status": "no website" if gone else "failed", "why": why, "domain": lead["domain"]}
+    if not result["careers_url"]:
+        return {"status": "no careers page", "domain": lead["domain"]}
+    town = new_sites.town_of(pages.values(), lead["location"])
+    entries = [new_sites.entry_for(lead, s, page, town) for s, page in settings_from(result, pages, lead["domain"])]
+    seen = {"url": result["careers_url"], "domain": lead["domain"], **({"proof": proof} if proof else {}),
+            "systems": sorted({p["platform"] for p in result["platforms"]})}
+    best = best_of(entries, run)
+    if not best:
+        return {"status": "watch", **seen}
+    said, entry = best
+    if said["verdict"] in FOUND and not new_sites.belongs(entry, lead["name"], lead["domain"]):
+        said["flags"] = [*said["flags"], "another name on the board"]
+        said["verdict"] = "read"
+    kind = said["verdict"] if said["verdict"] != "nothing" else "watch"
+    return {"status": kind, **seen, **({"entry": entry} if kind != "watch" else {}), "trial": said}
+
+
+# ------------------------------------------------------------------ the whole list
+def report(everybody, state) -> dict:
+    counts = Counter(state[x["key"]]["status"] if x["key"] in state else "not looked at yet" for x in everybody)
+    return {"employers": len(everybody), **dict(counts.most_common())}
+
+
+def save(folder: Path, everybody, state, clock=lambda: datetime.now(timezone.utc)) -> None:
+    here = {x["key"] for x in everybody}
+    names = {x["key"]: x["name"] for x in everybody}
+    write_json_atomic(folder / "state.json", state)
+    found = {k: {"name": names[k], **row} for k, row in state.items() if k in here and row["status"] in FOUND}
+    others = {k: {"name": names[k], **{f: row[f] for f in ("status", "url", "why", "systems", "maybe", "settings", "entry", "trial") if row.get(f)}}
+              for k, row in state.items() if k in here and row["status"] not in (*FOUND, "no website", "no careers page")}
+    write_json_atomic(folder / "found.json", {"made": clock().isoformat(timespec="seconds"), "counts": report(everybody, state), "found": found, "others": others})
+
+
+def run(root: Path, folder: Path, hours: float, *, say=print, look_at=look, today=None, parallel=PARALLEL) -> int:
+    """Looks at everybody who is due, for so many hours. Returns how many it looked at."""
+    folder.mkdir(parents=True, exist_ok=True)
+    today = today or date.today()
+    state = read_json(folder / "state.json", default=None) or {}
+    everybody = switched_off(root) + leads(root)
+    todo, end, lock, done = due(everybody, state, today), time.monotonic() + hours * 3600, threading.Lock(), [0]
+    say(f"{len(everybody)} employers are not collected yet; {len(todo)} to look at now.")
+    save(folder, everybody, state)
+
+    def one(lead):
+        if time.monotonic() > end:
+            return
+        try:
+            row = look_at(lead)
+        except Exception as e:                     # noqa: BLE001 - one odd site never stops the others
+            row = {"status": "crashed", "why": f"{type(e).__name__}: {e}"[:200]}
+        with lock:
+            row["day"] = today.isoformat()
+            state[lead["key"]] = row
+            done[0] += 1
+            jobs = (row.get("trial") or {}).get("jobs")
+            say(f"{done[0]:>6} of {len(todo)}  {row['status']:<16}{lead['name'][:60]}" + (f" ({jobs} jobs)" if jobs else ""))
+            if done[0] % 25 == 0:
+                save(folder, everybody, state)
+
+    with ThreadPoolExecutor(parallel) as pool:
+        list(pool.map(one, todo))
+    save(folder, everybody, state)
+    say("So far: " + ", ".join(f"{n} {what}" for what, n in report(everybody, state).items()))
+    return done[0]
+
+
+def next_due(root: Path, folder: Path, today=None) -> int:
+    """Days until somebody is due again."""
+    state, today = read_json(folder / "state.json", default=None) or {}, today or date.today()
+    days = [AGAIN.get(r["status"], 7) - (today - date.fromisoformat(r["day"])).days for r in state.values()]
+    return max(0, min(days, default=0))

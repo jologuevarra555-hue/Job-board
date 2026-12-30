@@ -139,12 +139,23 @@ Each step can be used by itself. Collection on GitHub goes on unchanged until st
 | 1. Fork and box | the fork, Docker, and one command that reads one page on the owner's computer | it reads 5 real job sites on Windows |
 | 2. Safety | `safety.py`, the list of known bad sites, and a wall between pages in the browser and the home network (the other settings above are in step 1) | tests prove that home-network addresses, bad certificates, downloads and known bad sites are refused |
 | 3. Reader | the steps above, pace, memory, report; `fetch.py` uses it; robots.txt and "noindex" no longer stop a reader | all Job Finder tests pass, and 50 employers give at least as many jobs as today |
-| 4. Discovery | `discover.py` | it finds the job list of 20 known employers without help |
+| 4. Discovery (built 2026-12-30, see below) | `discover.py`; Job Finder's `scripts/look_up.py` and `add_found.py` | it finds the job list of 20 known employers without help |
 | 5. Move the collection | the owner's computer collects on a schedule; GitHub's schedule is switched off | a week without gaps; then Firecrawl and its key are removed |
 | 6. Try the refused employers again | the lists in `docs/PUBLIC.md`, `PRIVATE.md`, `NONPROFITS.md` | each one is on, or has a new reason |
 | 7. Server | the same Docker box on a rented server | a week without gaps |
 
 In step 6, begin with employers that only robots.txt kept out (UKG lists, for example): nothing has to be gone around there, so they are likely the easiest.
+
+**Step 4, finding employers (built 2026-12-30; the owner wants every pending employer of the portal's Job sources set up for collection by the scraper):**
+- *Who:* the employers of `sources.json` that are switched off (671 that day; many only waited for the owner's own reader), then everyone in `discover/candidates*.json` and
+  `names*.json` that `sources.json` does not have (13,252; the same list as the portal's "Pending").
+- *How:* the scraper's third box, `searcher`, runs `jobs/discover.py`, which fetches the newest `main` and runs `scripts/look_up.py`: website, careers page, hiring system
+  or the page's own list (`pipeline/new_sites.py` makes the settings), then a trial exactly as a collection reads. It remembers where it was; nothing open: again after a week.
+- `discover/known_careers_pages.json` holds the 4,960 careers pages that the chats' earlier look-ups found (from the run logs of Find job sites), so it starts from those.
+- *Result:* `found.json` on the branch `found` of `job-inbox`, sent every hour. **A chat then runs `python3 scripts/add_found.py`** (numbers), `--show read` (those a person must look
+  at: another name on the board, words about one person, odd titles) and `--add`, and saves with `safe-push.sh`. Nothing from that file is believed: see the script's own notes.
+- *Measured* on 1,180 saved careers pages of employers whose settings were made by hand: the same or some of the same jobs on about 70%, no settings on about 25%.
+  Those go on the weekly list ("watch"); better patterns in `new_sites.py` reach the scraper at its next turn, without a new set-up.
 
 **For step 5:**
 - Only one place may collect at a time. The hourly Workday catch-up moves too.
