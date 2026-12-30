@@ -1075,8 +1075,8 @@
     const active = () => mapDialog.open && run === mapRun;
     try {
       const currentSearch = search;
-      const [module, towns, shapes, {default: Supercluster}] = await insist(() => Promise.all([
-        import("./map.js"), townCentres(), geography ?? getJson("/ui/canada.json", {}, false), import("./clusters.js")
+      const [module, towns, shapes, {default: Supercluster}] = await insist(again => Promise.all([
+        import("./map.js" + again), townCentres(), geography ?? getJson("/ui/canada.json", {}, false), import("./clusters.js" + again)
       ]), [800, 2500]);
       if (!active()) return;
       geography = shapes;
@@ -1142,11 +1142,13 @@
     const on = () => { clearTimeout(timer); removeEventListener("online", on); go(); }, timer = setTimeout(on, ms);
     addEventListener("online", on);
   });
+  // `get` is told what to put after the address of a script: many browsers remember that one did not come and never ask for it
+  // again under the same address.
   async function insist(get, waits = [500, 2000]) {
-    for (const ms of waits) {
-      try { return await get(); } catch { await later(ms); }
+    for (let n = 0; n < waits.length; n++) {
+      try { return await get(n ? "?again=" + n : ""); } catch { await later(waits[n]); }
     }
-    return get();
+    return get("?again=" + waits.length);
   }
 
   const desktop = matchMedia("(min-width: 860px)");
@@ -1785,7 +1787,7 @@
     reason.onchange();
     modal.showModal();
     try {
-      const {reasons} = await import("./reasons.js");
+      const {reasons} = await insist(again => import("./reasons.js" + again));
       for (const label of reasons[kind]) reason.add(new Option(label, label));
       send.disabled = false;
     } catch {
@@ -2108,7 +2110,7 @@
     connect.asked = true;
     $("account").hidden = false;
     $("syncStatus").textContent = "Connecting…";
-    insist(() => import("./account.js")).then(module => module.connect(config, (keys, settled) => {
+    insist(again => import("./account.js" + again)).then(module => module.connect(config, (keys, settled) => {
       stars = keys ? new Set(keys) : guest;
       starsSettled = !!keys && !!settled;
       if (!keys) { copied.clear(); copyNote = ""; }

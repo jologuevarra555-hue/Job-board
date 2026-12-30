@@ -192,8 +192,11 @@ def mends(browser, base: str, check):
 
     def dropped(route):
         url = route.request.url
+        if url.endswith("/map.js"):              # some browsers never ask again under an address that failed once: as if all did so
+            return route.abort()
+        url = url.split("?")[0]
         asked[url] = asked.get(url, 0) + 1
-        if asked[url] <= (1 if "/board.json" in url else 2):
+        if asked[url] <= (1 if "/board.json" in url or "/map.js" in url else 2):
             return route.abort()
         route.continue_()
     page.route(lambda url: any(part in url for part in ("/board.json", "/board/", "/text/", "/search/", "/map.js")), dropped)
