@@ -64041,6 +64041,38 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "coquitlam-own",
+      "company": "City of Coquitlam",
+      "adapter": "offer_list",
+      "url": "https://careers.coquitlam.ca/?offerlist",
+      "job_url": "https://careers.coquitlam.ca/?offerid={id}",
+      "official_domain": "coquitlam.ca",
+      "found_on": "https://www.coquitlam.ca/",
+      "enabled": false,
+      "default_location": "Coquitlam, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "yorku-own",
+      "company": "York University",
+      "adapter": "offer_list",
+      "url": "https://jobs-ca.technomedia.com/yorkuniversity/?offerlist",
+      "job_url": "https://jobs-ca.technomedia.com/yorkuniversity/?offerid={id}",
+      "official_domain": "yorku.ca",
+      "found_on": "https://www.yorku.ca/",
+      "also_official": [
+        "jobs-ca.technomedia.com"
+      ],
+      "also_official_note": "York University's own job site is hosted there, under /yorkuniversity/ (checked 2026-12-30).",
+      "enabled": false,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
     }
   ]
 }
