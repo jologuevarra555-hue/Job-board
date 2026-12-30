@@ -16,7 +16,8 @@ The owner wants the employers on University Affairs, the Municipal Information N
   Calgary, Okotoks, Shawinigan (`own_pages`), Campbell River (`smartrecruiters`),
   MacEwan (`macewan`), St. Albert (`njoyn`), Sunshine Coast (`pdf_list`).
   `list_changed` closes the old copies from the board once the new list was read in full.
-- UVic's and Concordia's own lists showed staff jobs in the trial; their professors' jobs came from University Affairs and may stand on other pages of theirs.
+- UVic's and Concordia's hiring systems hold staff jobs only. Their professors' jobs are read from their own pages under `uvicfaculty` and `concordiafaculty` (`own_pages`).
+- Kingston's list answers with an hCaptcha (Radware). Manitoba's portal is DLGL's VIP in English, its list on pages that open only by pressing a number (`MAY_PRESS`: ask the owner).
 - **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
 - Drumheller's own page shows only seats on council boards (checked again 2026-12-30), so it stays on Alberta Municipalities for now.
 - Coquitlam (careers.coquitlam.ca) and York (jobs-ca.technomedia.com) share one system, Technomedia, without a reader yet. MacEwan's page fills its list

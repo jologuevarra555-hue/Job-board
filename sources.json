@@ -33152,11 +33152,10 @@
       "official_domain": "uvic.ca",
       "found_on": "https://www.uvic.ca/faculty-staff/careers/faculty-and-librarian-postings/index.php",
       "job_path": "/faculty-and-librarian-postings/current/[^/]+\\.php$",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Victoria, BC",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Its professors' and librarians' jobs (the staff jobs are under \"uvic\"). Off until its trial, 2026-12-30."
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "umanitoba",
@@ -33256,6 +33255,26 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "list_changed": "2026-12-30T04:40"
+    },
+    {
+      "id": "concordiafaculty",
+      "company": "Concordia University",
+      "adapter": "own_pages",
+      "url": "https://www.concordia.ca/artsci/about/jobs.html",
+      "more_urls": [
+        "https://www.concordia.ca/finearts/about/jobs.html",
+        "https://www.concordia.ca/ginacody/about/jobs.html",
+        "https://www.concordia.ca/jmsb/about/jobs.html",
+        "https://www.concordia.ca/hr/jobs/openings/crc.html"
+      ],
+      "official_domain": "concordia.ca",
+      "found_on": "https://www.concordia.ca/hr/jobs/openings.html",
+      "job_path": "^(?:/content/shared/en)?/jobs/[^/]+/[^/]+\\.html$",
+      "enabled": false,
+      "default_location": "Montreal, QC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Its professors' jobs, listed per faculty (the staff jobs are under \"concordia\"). Off until its trial, 2026-12-30."
     },
     {
       "id": "suncor",
@@ -63978,112 +63997,6 @@
       "deadline_unreliable": true
     },
     {
-      "id": "uvic-own",
-      "company": "University of Victoria",
-      "adapter": "hrsmart",
-      "url": "https://uvic.mua.hrdepartment.com/hr/ats/JobSearch/viewAll",
-      "official_domain": "uvic.ca",
-      "found_on": "https://www.uvic.ca/",
-      "also_official": [
-        "uvic.mua.hrdepartment.com"
-      ],
-      "also_official_note": "uvic.ca's own careers pages lead to uvic.mua.hrdepartment.com, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "Victoria, BC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
-      "id": "mtroyal-own",
-      "company": "Mount Royal University",
-      "adapter": "hrsmart",
-      "url": "https://mtroyalca.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
-      "official_domain": "mtroyal.ca",
-      "found_on": "https://www.mtroyal.ca/EmploymentCareers/",
-      "also_official": [
-        "mtroyalca.hua.hrsmart.com"
-      ],
-      "also_official_note": "mtroyal.ca's own careers pages lead to mtroyalca.hua.hrsmart.com, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "Calgary, AB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
-      "id": "kamloops-own",
-      "company": "City of Kamloops",
-      "adapter": "hrsmart",
-      "url": "https://kamloops.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
-      "official_domain": "kamloops.ca",
-      "found_on": "https://www.kamloops.ca/city-hall/career-opportunities",
-      "also_official": [
-        "kamloops.hua.hrsmart.com"
-      ],
-      "also_official_note": "kamloops.ca's own careers pages lead to kamloops.hua.hrsmart.com, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "Kamloops, BC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
-      "id": "concordia-own",
-      "company": "Concordia University",
-      "adapter": "sf_xml",
-      "url": "https://career17.sapsf.com/career?company=universitc",
-      "official_domain": "concordia.ca",
-      "found_on": "https://www.concordia.ca/hr/jobs/openings.html",
-      "also_official": [
-        "career17.sapsf.com"
-      ],
-      "also_official_note": "concordia.ca's own careers pages lead to career17.sapsf.com, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "Montreal, QC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
-      "id": "troisrivieres-own",
-      "company": "Ville de Trois-Rivières",
-      "adapter": "sf_xml",
-      "url": "https://career17.sapsf.com/career?company=villedetro",
-      "official_domain": "v3r.net",
-      "found_on": "https://www.v3r.net/",
-      "also_official": [
-        "career17.sapsf.com"
-      ],
-      "also_official_note": "v3r.net's own careers pages lead to career17.sapsf.com, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "Trois-Rivières, QC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Trois-Rivières QC"
-    },
-    {
-      "id": "ualberta-own",
-      "company": "University of Alberta",
-      "adapter": "camh_oracle",
-      "url": "https://iaejup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UOA-Careers/jobs",
-      "official_domain": "ualberta.ca",
-      "found_on": "https://www.ualberta.ca/en/careers.html",
-      "also_official": [
-        "iaejup.fa.ocs.oraclecloud.com"
-      ],
-      "also_official_note": "ualberta.ca's own careers pages lead to iaejup.fa.ocs.oraclecloud.com, checked 2026-12-30.",
-      "host": "iaejup.fa.ocs.oraclecloud.com",
-      "site_number": "CX_1",
-      "site_name": "UOA-Careers",
-      "enabled": false,
-      "default_location": "Edmonton, AB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
       "id": "westkelowna-own",
       "company": "City of West Kelowna",
       "adapter": "camh_oracle",
@@ -64126,20 +64039,6 @@
       "found_on": "https://umanitoba.ca/careers/",
       "enabled": false,
       "default_location": "Winnipeg, MB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
-      "id": "macewan-own",
-      "company": "MacEwan University",
-      "adapter": "macewan",
-      "url": "https://www.macewan.ca/about-macewan/careers/opportunities/",
-      "data_url": "https://www.macewan.ca/data/careers/queries/all-active-postings.json",
-      "official_domain": "macewan.ca",
-      "found_on": "https://www.macewan.ca/about-macewan/careers/opportunities/",
-      "enabled": false,
-      "default_location": "Edmonton, AB",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
