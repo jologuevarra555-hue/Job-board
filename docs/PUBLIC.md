@@ -19,20 +19,15 @@ The owner wants the employers on University Affairs, the Municipal Information N
 - UVic's and Concordia's hiring systems hold staff jobs only. Their professors' jobs are read from their own pages under `uvicfaculty` and `concordiafaculty` (`own_pages`).
 - **Manitoba, York and Coquitlam switched on 2026-12-30** (trial: 135, 70 and 9 jobs, every opened page with its full text). Manitoba is `vip_jobs` with "paged": its page numbers are
   pressed, each job opens at `/default.aspx?REQ_ID=<number>`. York and Coquitlam are `offer_list` (`?offerlist`): nothing is pressed there; York's own "More results" link gives the jobs after the first 50.
-<<<<<<< HEAD
   York's list holds staff jobs only; its professors' jobs are PDFs on its Vice-Provost Faculty page: `yorkufaculty` (`own_pages`, 10 of 10 with text).
-=======
-<<<<<<< HEAD
-  York's list holds staff jobs only; its professors' jobs are PDFs on its Vice-Provost Faculty page: `yorkufaculty` (`own_pages`, 10 of 10 with text).
-=======
->>>>>>> origin/main
->>>>>>> origin/main
 - Kingston's list answers with an hCaptcha (Radware).
 - **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
 - Drumheller's own page shows only seats on council boards (checked again 2026-12-30), so it stays on Alberta Municipalities for now.
 - MacEwan's page fills its list
   from /data/careers/queries/all-active-postings.json. West Kelowna's own list (Oracle, `westkelowna-own`) said "no results" on 2026-12-30: try again later.
-- Laval refused every way of reading on 2026-12-30. An employer whose own site cannot be read stays on its board until the owner decides.
+- Laval refused every way of reading on 2026-12-30. An employer whose own site cannot be read stays on its board.
+- **Owner's decision (2026-12-30):** Saguenay, Longueuil, Laval, Drumheller, West Kelowna, Chilliwack and Kingston stay on the shared boards, and their own
+  sites are tried again every week (a scheduled task). One that can be read is switched after a good trial, like the others.
 
 ## Start here (handoff written 2026-12-23 at Build 228, brought up to date the same day)
 Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 228; a second one took over on 2026-12-23.
