@@ -33160,21 +33160,19 @@
     {
       "id": "umanitoba",
       "company": "University of Manitoba",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "University of Manitoba",
+      "adapter": "vip_jobs",
+      "url": "https://viprecprod.ad.umanitoba.ca/default",
       "official_domain": "umanitoba.ca",
-      "also_official": [
-        "universityaffairs.ca"
-      ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "found_on": "https://umanitoba.ca/careers/",
       "enabled": true,
       "default_location": "Winnipeg, MB",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "paged": true,
+      "job_url": "/default.aspx?REQ_ID={id}",
+      "province": "MB",
+      "list_changed": "2026-12-30T15:19",
+      "max_pages_per_run": 60
     },
     {
       "id": "uregina",
@@ -33206,21 +33204,23 @@
     {
       "id": "yorku",
       "company": "York University",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "York University",
+      "adapter": "offer_list",
+      "url": "https://jobs-ca.technomedia.com/yorkuniversity/?offerlist",
+      "job_url": "https://jobs-ca.technomedia.com/yorkuniversity/?offerid={id}",
       "official_domain": "yorku.ca",
+      "found_on": "https://www.yorku.ca/",
       "also_official": [
-        "universityaffairs.ca"
+        "jobs-ca.technomedia.com"
       ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "also_official_note": "York University's own job site is hosted there, under /yorkuniversity/ (checked 2026-12-30).",
       "enabled": true,
       "default_location": "Toronto, ON",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "towns": {
+        "Markham Campus": "Markham, ON"
+      },
+      "list_changed": "2026-12-30T15:19"
     },
     {
       "id": "dalhousie",
@@ -34479,21 +34479,17 @@
     {
       "id": "coquitlam",
       "company": "City of Coquitlam",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "city-of-coquitlam",
+      "adapter": "offer_list",
+      "url": "https://careers.coquitlam.ca/?offerlist",
+      "job_url": "https://careers.coquitlam.ca/?offerid={id}",
       "official_domain": "coquitlam.ca",
-      "also_official": [
-        "municipalinfonet.com"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "found_on": "https://www.coquitlam.ca/",
       "enabled": true,
       "default_location": "Coquitlam, BC",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "towns": {},
+      "list_changed": "2026-12-30T15:19"
     },
     {
       "id": "chilliwack",
@@ -64028,58 +64024,6 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
-      "id": "umanitoba-own",
-      "company": "University of Manitoba",
-      "adapter": "vip_jobs",
-      "url": "https://viprecprod.ad.umanitoba.ca/default",
-      "official_domain": "umanitoba.ca",
-      "found_on": "https://umanitoba.ca/careers/",
-      "enabled": false,
-      "default_location": "Winnipeg, MB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "paged": true,
-      "job_url": "/default.aspx?REQ_ID={id}",
-      "province": "MB"
-    },
-    {
-      "id": "coquitlam-own",
-      "company": "City of Coquitlam",
-      "adapter": "offer_list",
-      "url": "https://careers.coquitlam.ca/?offerlist",
-      "job_url": "https://careers.coquitlam.ca/?offerid={id}",
-      "official_domain": "coquitlam.ca",
-      "found_on": "https://www.coquitlam.ca/",
-      "enabled": false,
-      "default_location": "Coquitlam, BC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "towns": {}
-    },
-    {
-      "id": "yorku-own",
-      "company": "York University",
-      "adapter": "offer_list",
-      "url": "https://jobs-ca.technomedia.com/yorkuniversity/?offerlist",
-      "job_url": "https://jobs-ca.technomedia.com/yorkuniversity/?offerid={id}",
-      "official_domain": "yorku.ca",
-      "found_on": "https://www.yorku.ca/",
-      "also_official": [
-        "jobs-ca.technomedia.com"
-      ],
-      "also_official_note": "York University's own job site is hosted there, under /yorkuniversity/ (checked 2026-12-30).",
-      "enabled": false,
-      "default_location": "Toronto, ON",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "towns": {
-        "Markham Campus": "Markham, ON"
-      }
     }
   ]
 }

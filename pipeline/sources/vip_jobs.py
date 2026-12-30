@@ -26,7 +26,6 @@ from .listed_jobs import ParseError
 ROW = "tr[recno]"
 NEXT_PAGE = '.pagingNumberContainer a[selected] + a[clk="1"]'         # the page number after the one that is open
 MONTHS = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
-CAMPUS = re.compile(r"\bCampus(?: \[\d+\])?$")                  # "Fort Garry Campus [011]" names no town: default_location is used
 NOT_THE_POSTING = {"foire aux questions"}                    # a frame of the site's own menu
 
 
@@ -40,6 +39,17 @@ def _day(v):
         return f"{m[3]}-{m[2]}-{m[1]}"
     m = re.fullmatch(r"([A-Z][a-z]{2})/(\d\d)/(\d{4})", v or "")                      # Manitoba: "Dec/23/2026"
     return f"{m[3]}-{MONTHS[m[1].lower()]:02d}-{m[2]}" if m and m[1].lower() in MONTHS else None
+
+
+def _place(said, province):
+    """'Victoriaville' -> 'Victoriaville, QC'. Manitoba numbers its places: "Fort Garry Campus [011]" names no town (default_location is
+    used), "Off Campus within Manitoba [033]" and "MANITOBA [001]" only the province, "Off Campus out of province [044]" neither."""
+    if not said:
+        return None
+    name = re.sub(r"\s*\[\d+\]$", "", said[-1])
+    if name == said[-1]:
+        return f"{name}, {province}"
+    return None if name.endswith("Campus") else "Manitoba" if name.lower().endswith("manitoba") else name
 
 
 def _after(lines, label):
@@ -76,7 +86,7 @@ def parse_list(html: str, url: str, job_url: str = "/rep.aspx?REQ_ID={id}&Langua
         closing = " ".join(said["closing"]) or None
         rows.append({"url": f"{url}#{number}", "posting_url": urljoin(url, job_url.format(id=number)), "job_id": _after(facts, "concours") or number, "title": title,
                      "category": _after(facts, "Catégorie|Category"), "employment_status": " ".join(said["kind"]) or None,
-                     "location": f"{said['place'][-1]}, {province}" if said["place"] and not CAMPUS.search(said["place"][-1]) else None, "posted_date": _day(" ".join(said["posted"])),
+                     "location": _place(said["place"], province), "posted_date": _day(" ".join(said["posted"])),
                      "closing_text": closing, "closing_date": _day(closing)})
     return rows
 

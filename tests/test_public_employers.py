@@ -312,6 +312,8 @@ class PublicEmployers(unittest.TestCase):
             lines = "".join(f'<tr recno="{i}">' + cell(0, title, f"Requisition No: {number} - Category: STUDENTS") + cell(1, "Part Time - Temporary")
                             + cell(2, "Manitoba", place) + cell(3, "Dec/23/2026") + cell(4) + "</tr>" for i, (number, title, place) in enumerate(jobs, 1))
             return f"<table><thead><tr>{heads}</tr></thead><tbody>{lines}</tbody></table>"
+        self.assertEqual([vip_jobs._place(["Manitoba", x], "MB") for x in ("Off Campus within Manitoba [033]", "MANITOBA [001]", "Off Campus out of province [044]")],
+                         ["Manitoba", "Manitoba", "Off Campus out of province"])
         seen = [page((52554, "Assistant", "Fort Garry Campus [011]"), (52549, "Marker", "Glenlea")), page((52549, "Marker", "Glenlea"), (52506, "Tutor", "Bannatyne Campus [021]"))]
         source = {"id": "x", "company": "U", "url": url, "paged": True, "job_url": "/default.aspx?REQ_ID={id}", "province": "MB", "default_location": "Winnipeg, MB"}
         asked = []

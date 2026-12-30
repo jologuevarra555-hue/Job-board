@@ -17,10 +17,12 @@ The owner wants the employers on University Affairs, the Municipal Information N
   MacEwan (`macewan`), St. Albert (`njoyn`), Sunshine Coast (`pdf_list`).
   `list_changed` closes the old copies from the board once the new list was read in full.
 - UVic's and Concordia's hiring systems hold staff jobs only. Their professors' jobs are read from their own pages under `uvicfaculty` and `concordiafaculty` (`own_pages`).
-- Kingston's list answers with an hCaptcha (Radware). Manitoba's portal is DLGL's VIP in English, its list on pages that open only by pressing a number (allowed 2026-12-30).
+- **Manitoba, York and Coquitlam switched on 2026-12-30** (trial: 135, 70 and 9 jobs, every opened page with its full text). Manitoba is `vip_jobs` with "paged": its page numbers are
+  pressed, each job opens at `/default.aspx?REQ_ID=<number>`. York and Coquitlam are `offer_list` (`?offerlist`): nothing is pressed there; York's own "More results" link gives the jobs after the first 50.
+- Kingston's list answers with an hCaptcha (Radware).
 - **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
 - Drumheller's own page shows only seats on council boards (checked again 2026-12-30), so it stays on Alberta Municipalities for now.
-- Coquitlam (careers.coquitlam.ca) and York (jobs-ca.technomedia.com) share one system, Technomedia, without a reader yet. MacEwan's page fills its list
+- MacEwan's page fills its list
   from /data/careers/queries/all-active-postings.json. West Kelowna's own list (Oracle, `westkelowna-own`) said "no results" on 2026-12-30: try again later.
 - Laval refused every way of reading on 2026-12-30. An employer whose own site cannot be read stays on its board until the owner decides.
 
