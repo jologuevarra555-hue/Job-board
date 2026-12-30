@@ -108,6 +108,7 @@
         <button id="mapEmployers" aria-pressed="false"><span data-icon="building"></span>Employers</button>
       </div>
       <label><input type="checkbox" role="switch" id="mapHeat">Heat map</label>
+      <label><input type="checkbox" role="switch" id="mapUnsure"><span>Unconfirmed location <b id="mapUnsureCount"></b><span class="sr-only"> jobs</span></span></label>
     </div>
     <div class="map-area">
       <div id="mapCanvas" tabindex="0" role="group" aria-label="Hiring locations. Arrow keys pan, plus and minus zoom. Select a group to explore, or choose from the list.">
@@ -130,7 +131,7 @@
         <span id="mapLevel" role="status"></span>
       </div>
       <div id="mapScale" hidden><strong id="mapMetric"></strong> Low <span></span> High</div>
-      <div id="mapKey"></div>
+      <div id="mapKey"><span id="mapKeyText"></span><span id="mapKeyUnsure" hidden>Unconfirmed, by province</span></div>
       <span id="mapDistance"></span>
       <div id="mapTip" hidden></div>
     </div>
@@ -186,7 +187,7 @@
               </div>
               <p class="hint" role="status" id="nearStatus"></p>
               <label class="include-unsure"><input type="checkbox" id="includeUnconfirmed" aria-describedby="unsureHelp">Include unconfirmed locations</label>
-              <small id="unsureHelp">Also show jobs with multiple locations when we can’t confirm a match in your area. These appear last.</small>
+              <small id="unsureHelp">Also show jobs that may be in your area but don’t say so clearly: remote, province only, or several places not named. These appear last. The hiring map lists the same jobs.</small>
               <small>Distance is measured in a straight line to the nearest listed town centre. Your location stays on this device.</small>
             </fieldset>
             <fieldset>

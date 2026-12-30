@@ -3,7 +3,7 @@
     python e2e/board_check.py              # needs: pip install playwright && python -m playwright install chromium
 
 Builds the site from the saved jobs (scripts/build_site.py, with a test passkey), serves it on this machine, and uses it in
-Chromium at desktop and phone sizes: no passkey, the list, search, the employer filter, opening a posting with its text, a
+Chromium at desktop and phone sizes: no passkey, the list, search, the employer filter, the hiring map, opening a posting with its text, a
 posting without text, the back link and an old list.html#/job/ link. Then it makes sure the board stays smooth as it grows and
 on slow computers (e2e/growth.py). Screenshots and a summary go to e2e-output/.
 Exits 1 if any check fails."""
@@ -116,6 +116,48 @@ def advanced_filter(pg, everything):
     check("clearing them brings every job back", shows(pg, everything), pg.inner_text("#count"))
 
 
+def hiring_map(pg, shown):
+    """The map pins confirmed towns only. The jobs without one are behind the "Unconfirmed location" switch, off until someone asks."""
+    number = lambda text: int(re.sub(r"\D", "", text) or 0)
+    unsure, off = sum(bool(j["unsure"]) for j in shown), sum(not any(j["regions"].values()) for j in shown)
+    switch, groups = pg.locator("#mapUnsure"), pg.locator("#mapList .map-location.unsure")
+    pg.click("#map")
+    pg.wait_for_selector("#mapList .map-location", timeout=30000)
+    check("the map says how many jobs are on it", number(pg.inner_text("#mapSummary").split(" in ")[0]) == len(shown) - off, pg.inner_text("#mapSummary"))
+    check("the unconfirmed switch is off at first and shows its count", not switch.is_checked() and number(pg.inner_text("#mapUnsureCount")) == unsure,
+          pg.inner_text("#mapUnsureCount"))
+    check("a note says how many jobs are not shown", number(pg.inner_text("#mapOmitted")) == off and "not shown" in pg.inner_text("#mapOmitted")
+          and not groups.count(), pg.inner_text("#mapOmitted"))
+    switch.focus()
+    pg.keyboard.press("Space")
+    names = groups.locator("span:nth-child(2)").all_inner_texts()
+    names = [n.split("\n")[0] for n in names]
+    check("the switch lists provinces, then Remote and Canada", switch.is_checked() and names[-2:] == ["Remote", "Canada"] and names[:-2] == sorted(names[:-2]), names)
+    check("a province's unconfirmed jobs do not look like a town", growth.until(pg, "document.querySelector('.map-point.unsure')", 5)
+          and pg.evaluate("getComputedStyle(document.querySelector('.map-point.unsure span')).borderStyle") == "dashed")
+    province = pg.locator(".map-point.unsure").first
+    named = province.get_attribute("aria-label").split(" · ")[0]
+    province.click()
+    check("a province's dashed count opens its jobs", pg.inner_text("#mapTown") == named, named)
+    pg.click("#mapBack")
+    groups.first.click()
+    check("each unconfirmed job says why", pg.locator("#mapList a").count() > 0 and pg.locator("#mapList a").count() == pg.locator("#mapList .map-why").count())
+    pg.click("#mapBack")
+    pg.click("#mapEmployers")
+    check("the switch stays on in the Employers view", switch.is_checked() and groups.count() == len(names))
+    pg.click("#mapJobs")
+    pg.click("#closeMap")
+    pg.reload()
+    wait_for_jobs(pg)
+    shows(pg, len(shown))
+    pg.click("#map")
+    pg.wait_for_selector("#mapList .map-location", timeout=30000)
+    check("the map remembers the switch", switch.is_checked() and groups.count() == len(names))
+    pg.locator("#mapUnsure").uncheck()
+    check("off again, the list has towns only", not groups.count())
+    pg.click("#closeMap")
+
+
 def main():
     from playwright.sync_api import sync_playwright
     OUT.mkdir(exist_ok=True)
@@ -127,10 +169,11 @@ def main():
     shown = [j for j in data["jobs"] if not j["closing_date"] or j["closing_date"] >= today]
     with_text = next(j for j in shown if len(j["description"]) > 400 and (j["closing_date"] or "9") > today)
     without = next((j for j in shown if not j["description"]), None)
-    # the word of its title that the fewest titles have: with a common one ("account") the job stands below the rows that are drawn at first
-    words = lambda job: set(re.findall(r"[^\W\d_]{4,}", job["title"].lower())) or {job["title"].split()[0].lower()}
-    common = Counter(w for j in shown for w in words(j))
-    word = min(sorted(words(with_text)), key=common.__getitem__)
+    # the word of its title that the fewest postings have, in their text too: with a common one ("account", "step") the job stands below the
+    # rows that are drawn at first
+    words = sorted(set(re.findall(r"[^\W\d_]{4,}", with_text["title"].lower())) or {with_text["title"].split()[0].lower()})
+    common = Counter(w for j in shown for w in words if w in f"{j['title']} {j['company']} {j['description']}".lower())
+    word = min(words, key=common.__getitem__)
     with sync_playwright() as p:
         browser = p.chromium.launch(**({"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}))
 
@@ -201,12 +244,14 @@ def main():
         pg.click("#lens")
         pg.check("#includeUnconfirmed")
         pg.click("#apply")
-        expected = sum("Edmonton" in j["regions"].get("AB", []) or j["unresolved"] for j in shown)
+        expected = sum("Edmonton" in j["regions"].get("AB", []) or bool(j["unsure"]) and "AB" in (j["unsure"].partition(":")[2] or "AB")
+                       for j in shown)
         check("optional multi-site jobs count only once", shows(pg, expected), pg.inner_text("#count"))
         pg.click("#lens")
         pg.click("#clear")
         check("clearing filters resets unconfirmed locations", not pg.is_checked("#includeUnconfirmed"))
         pg.click("#apply")
+        hiring_map(pg, shown)
         advanced_filter(pg, len(shown))
         # Stars need a Google sign-in. This test site has no sign-in set up, so tapping a star explains that and
         # stars nothing, and stars an older version kept in the browser are cleared on load.

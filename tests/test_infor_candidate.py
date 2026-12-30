@@ -33,7 +33,7 @@ class InforCandidate(unittest.TestCase):
             "posted_date": "2026-11-02", "closing_date": "2026-12-29", "closing_text": "2026-12-29",
             "posting_url": PAGE + "?context.dataarea=hcm&webappname=CandidateSelfService&context.session.key.HROrganization=1"
                            "&context.session.key.JobBoard=EXTERNAL&_saveKeys=true&JobPost=2&JobReq=17806&context.session.key.noheader=true"})
-        self.assertEqual(resolve("unityhealth", rows[0]["location"], ""), ({"ON": ["Toronto"]}, False))
+        self.assertEqual(resolve("unityhealth", rows[0]["location"], ""), ({"ON": ["Toronto"]}, ""))
         self.assertEqual(infor.parse_list(listed(), SOURCE), [])
         for odd in ([], [(ASKED_LIST, "<html>Sign in</html>")], [(ASKED_LIST, '{"error": "x"}')], listed(("", "1", "Clerk")), listed(("7", "1", ""))):
             with self.assertRaises(infor.ParseError):

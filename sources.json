@@ -239,7 +239,10 @@
       "tenant": "investquebec",
       "site": "ext",
       "max_pages_per_run": 150,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec(?: - .+)?": "Québec, QC"
+      }
     },
     {
       "id": "psp",
@@ -1845,7 +1848,8 @@
       },
       "places": {
         "Saint-Anselme": "Saint-Anselme, QC",
-        "LaSalle": "Montréal, QC"
+        "LaSalle": "Montréal, QC",
+        "Qu[ée]bec": "Québec, QC"
       }
     },
     {
@@ -2786,7 +2790,10 @@
       "max_pages_per_run": 300,
       "refresh_hours": 168,
       "enabled": true,
-      "skip_talent_pools": true
+      "skip_talent_pools": true,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "ubisoft",
@@ -5913,7 +5920,8 @@
       "places": {
         "Concord": "Concord, ON",
         "Cornwall": "Cornwall, ON",
-        "St-Georges-de-Beauce": "Saint-Georges, QC"
+        "St-Georges-de-Beauce": "Saint-Georges, QC",
+        "Qu[ée]bec": "Québec, QC"
       }
     },
     {
@@ -8178,7 +8186,10 @@
       "skip_talent_pools": true,
       "board": "LinenChest",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "nielseniq",
@@ -8204,7 +8215,10 @@
       "skip_talent_pools": true,
       "board": "Wabtec",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "invesco",
@@ -10672,7 +10686,10 @@
       "place_wording": {
         "^Ville Mont-Royal$": "Mont-Royal, QC"
       },
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec(?: - .+)?": "Québec, QC"
+      }
     },
     {
       "id": "boartlongyear",
@@ -10997,7 +11014,10 @@
       "skip_talent_pools": true,
       "board": "Leger2",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "oiglass",
@@ -11873,7 +11893,10 @@
       "skip_talent_pools": true,
       "board": "Renaud-Bray",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "oliverbonacini",
@@ -13663,7 +13686,10 @@
       "skip_talent_pools": true,
       "board": "QSL",
       "max_pages_per_run": 300,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "egis",
@@ -15892,7 +15918,10 @@
         "^Bedford$": "Bedford, NS",
         "^Lloydminster$": "Lloydminster, AB"
       },
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "sodexo",
@@ -15915,7 +15944,10 @@
         "^Thompson$": "Thompson, MB",
         "^Abitibi Regional County Municipality$": "Abitibi, QC"
       },
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "hm",
@@ -16653,7 +16685,10 @@
       "canadian_places_only_note": "It also hires in Belgium, Ireland, Spain and elsewhere; only places that are Canadian by their own words are shown.",
       "skip_locations": "^Guildford$",
       "skip_locations_note": "Its studio in Guildford, England; Surrey, BC has a Guildford too.",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "zebra",
@@ -38349,7 +38384,8 @@
       "crawl_delay": 5,
       "slow_note": "Workday's wd3 server refuses GitHub's computers after a few requests: read a little every hour (Workday catch-up workflow) and stop at the first refusal; the whole list is covered over many runs.",
       "places": {
-        "Saint-Agathe-des-Monts": "Sainte-Agathe-des-Monts, QC"
+        "Saint-Agathe-des-Monts": "Sainte-Agathe-des-Monts, QC",
+        "Qu[ée]bec": "Québec, QC"
       }
     },
     {
@@ -38364,6 +38400,9 @@
       "official_domain": "caasco.com",
       "found_on": "https://jobs.caaclubgroup.ca/",
       "enabled": true,
+      "places": {
+        "WAHA-ON, ON, CA, L3T 7P9": "Thornhill, ON"
+      },
       "refresh_hours": 168
     },
     {
@@ -39026,7 +39065,7 @@
       "found_on": "https://kwsphumane.ca/careers",
       "enabled": true,
       "refresh_hours": 168,
-      "home": "Kitchener ON",
+      "home": "ON",
       "places": {
         "Stratford Centre": "Stratford, ON"
       }
@@ -54182,6 +54221,7 @@
     {
       "id": "lrchildcare",
       "company": "Lambton Rural Child Care",
+      "home": "ON",
       "adapter": "one_page",
       "url": "https://lrchildcare.com/employment-opportunities/",
       "official_domain": "lrchildcare.com",
@@ -59541,7 +59581,10 @@
       "default_location": "Victoria, BC",
       "home": "BC",
       "refresh_hours": 168,
-      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around. Its job pages give the place, the hours and the closing date; the full ad is a PDF that its robots.txt says not to read, so people open it on the site."
+      "note": "Its site showed a robot check on an earlier visit and opened normally on 2026-12-23. The owner decided that day to show such sites' jobs; it is read on the visits where the page opens, and the check itself is not solved or gone around. Its job pages give the place, the hours and the closing date; the full ad is a PDF that its robots.txt says not to read, so people open it on the site.",
+      "places": {
+        "Beckley Farm Lodge.*": "Victoria, BC"
+      }
     },
     {
       "id": "genomebc",
@@ -59808,6 +59851,7 @@
     {
       "id": "fredvictor",
       "company": "Fred Victor",
+      "home": "Toronto ON",
       "adapter": "pdf_list",
       "url": "https://www.fredvictor.org/about-us/join-our-team/",
       "list_selector": ".join-team-job-postings",
@@ -60544,7 +60588,7 @@
       "category": "public",
       "refresh_hours": 168,
       "skip_talent_pools": true,
-      "home": "Toronto ON"
+      "home": "Scarborough ON"
     },
     {
       "id": "prhc",
@@ -61784,7 +61828,7 @@
       "found_on": "https://careers.northernhealth.ca/",
       "enabled": true,
       "default_location": "British Columbia",
-      "home": "Prince George BC",
+      "home": "BC",
       "category": "public",
       "refresh_hours": 168,
       "old_host": "expectmore.northernhealth.ca"
@@ -63787,7 +63831,10 @@
       "category": "public",
       "refresh_hours": 168,
       "read_anyway": "2026-12-25",
-      "note": "2026-12-29: the head office's own list. Its jobs also stand in the list of the parks and hotels (id sepaq), which leaves them out by place."
+      "note": "2026-12-29: the head office's own list. Its jobs also stand in the list of the parks and hotels (id sepaq), which leaves them out by place.",
+      "places": {
+        "Qu[ée]bec": "Québec, QC"
+      }
     },
     {
       "id": "scc",

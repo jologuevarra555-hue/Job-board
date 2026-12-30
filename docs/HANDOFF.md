@@ -359,6 +359,23 @@ Keep it that way:
 - Never read `data/normalized/jobs.json` or `data/matches.json` with plain `json.load`: that is only the first part once there are
   more. Use `read_jobs` or `read_list`.
 
+## Where a job is on the map (2026-12-29; owner's rules)
+**A missing pin is better than a wrong pin.** A job stands in every town its posting names as the place of work, or under "Unconfirmed location".
+- **Order of proof** (`resolve` in `pipeline/locations.py`): the location or address field, the listed location, a clear work-site sentence, the title, the
+  posting's web address. A town in the description counts only when the text says the work is there, not an office, client, benefit or travel.
+- **Names** (`pipeline/gazetteer.py`): `pipeline/canada.tsv` says what each name is: a town, a hamlet, a district with a pin of its own (North York,
+  Scarborough) or a neighbourhood, which counts for its city. Two real places with one name are kept apart: "Bellevue" is the town in Crowsnest Pass, and the lesser
+  ones are "Name (near City)". Postal code, province and the other towns listed decide between them.
+- **Do not edit the lists by hand.** `python3 scripts/build_places.py` writes `canada.tsv`, `postal.tsv`, `abroad.tsv` and `ui/towns.gz` from GeoNames, so the board,
+  the place filter, the distance search and the map always agree. Exceptions (old names, districts) stand at the top of that script and of `gazetteer.py`.
+- **Why a job has no town:** `unsure` on each job is a reason (`none, country, province, town, several, more, remote`), with the provinces that are known
+  ("province:AB"). "more" jobs have pins too: the posting names some towns and says there are others.
+- **Employers:** `"home": "Kamloops BC"` in `sources.json` is used only when a posting says nothing else, and only for an employer that truly works in one town. Use
+  `"home": "BC"` for the rest. `"places"` says which town a building is in, once the employer's own site confirms it. The Employers view uses the same pins as the jobs;
+  head office is never a stand-in.
+- **Check it:** `python3 scripts/audit_locations.py` (about a minute) lists shared names, pins inside big cities, pins outside the posting's province, towns found only in
+  the text, foreign cities, and employers pinned at a default home. `--save FILE` before a change and `--compare FILE` after it show every job that moved.
+
 ## Collect jobs: failures looked into (2026-12-29)
 - **Workday without a Country filter** (Canopy Growth, Intelcom, Fednav; seen on their sites): the reader now picks the Canadian places from the
   site's own list. Function Point and Lumine Group fail the same way but could not be looked at (429); if they still fail, the message names their filters.

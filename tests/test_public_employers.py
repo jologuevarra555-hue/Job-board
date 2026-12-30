@@ -26,7 +26,7 @@ class PublicEmployers(unittest.TestCase):
                 ("legalaidon", "Ontario", {"ON": []}),
                 ("sha", "Melfort, SK", {"SK": ["Melfort"]}),
                 ("saugeenshores", "Port Elgin, Ontario", {"ON": ["Port Elgin"]})]:
-            self.assertEqual(resolve(source, written, ""), (expected, False), written)
+            self.assertEqual(resolve(source, written, ""), (expected, "" if any(expected.values()) else "province:ON"), written)
 
     def test_a_list_longer_than_the_limit_closes_nothing(self):
         """Saskatchewan Health Authority lists more jobs than the reader's limit."""

@@ -48,8 +48,14 @@ export function distanceStep(scale) {
   return {km, width:Math.round(km*scale)};
 }
 
+// Whether a pin for this town belongs on the map: it has coordinates and lies in the chosen area.
+// `within`: the city of each district that has a pin of its own ({"ON|Scarborough": "ON|Toronto"}).
+const inView = (key, filter, coords) => !!coords[key] && (filter.nearby ? filter.nearby.map.get(key) <= filter.nearby.km
+  : filter.place ? key === filter.place || filter.within?.[key] === filter.place : !filter.province || key.startsWith(filter.province + "|"));
+
 // One job can appear in many towns, but only once in each. Match Job Lens's grouping by employer name.
-export async function locations(jobs, filter, coords, employerOf, soon, active, homes) {
+// An employer stands in every town where it has a job, so the Employers view uses these same towns.
+export async function locations(jobs, filter, coords, employerOf, soon, active) {
   const byTown = new Map(), employers = new Set();
   let mapped = 0, checked = 0, until = performance.now() + 8;
   for (const job of jobs) {
@@ -59,11 +65,8 @@ export async function locations(jobs, filter, coords, employerOf, soon, active, 
       until = performance.now() + 8;
     }
     let included = false, name;
-    const home = homes?.get(job.source);
-    for (const key of home ? [home] : job._cities) {
-      if (!coords[key]) continue;
-      if (filter.nearby ? !(filter.nearby.map.get(key) <= filter.nearby.km)
-          : filter.place ? filter.place !== key : filter.province && !key.startsWith(filter.province + "|")) continue;
+    for (const key of job._cities) {
+      if (!inView(key, filter, coords)) continue;
       let town = byTown.get(key);
       if (!town) {
         const label = key.slice(3) + ", " + key.slice(0, 2);
@@ -80,6 +83,32 @@ export async function locations(jobs, filter, coords, employerOf, soon, active, 
     if (included) mapped++;
   }
   return {towns: [...byTown.values()], mapped, employerCount: employers.size};
+}
+
+// Why a job's place is not (fully) confirmed. pipeline/locations.py (resolve) writes these words, then the provinces the
+// rest may be in: "several:AB,ON". Without a province it is somewhere in Canada.
+export const REASONS = {none: "No location given", country: "Canada only", province: "Province only", town: "Town not confirmed",
+  several: "Several locations, not named", more: "More locations, not named", remote: "Remote"};
+export const reasonOf = job => REASONS[job.unsure.split(":")[0]] || REASONS.town;
+
+// The jobs with an unconfirmed location by province, then "Remote" and "Canada". A job open in two provinces stands in both
+// and counts once in `total`. `off`: how many of them have no pin on the map.
+export function unconfirmed(jobs, filter, coords, names, employerOf) {
+  const groups = new Map();
+  let off = 0;
+  for (const job of jobs) {
+    const [why, within] = job.unsure.split(":"), name = employerOf(job);
+    if (!job._cities.some(key => inView(key, filter, coords))) off++;
+    for (const code of why === "remote" ? ["Remote"] : within ? within.split(",") : ["Canada"]) {
+      if (!groups.has(code)) groups.set(code, {code, label: names[code] || code, unsure: true, jobs: [], employers: new Map()});
+      const group = groups.get(code);
+      group.jobs.push(job);
+      if (!group.employers.has(name)) group.employers.set(name, []);
+      group.employers.get(name).push(job);
+    }
+  }
+  const last = group => ["Remote", "Canada"].indexOf(group.code);
+  return {total: jobs.length, off, groups: [...groups.values()].sort((a, b) => last(a) - last(b) || a.label.localeCompare(b.label))};
 }
 
 // A posting or employer with several sites counts once inside a cluster, just as it does in a town.
@@ -205,12 +234,15 @@ const provinces = [
   ["QC",52,-71], ["NL",54,-61], ["NB",46.7,-66.5], ["NS",45,-62.7], ["PE",46.4,-63.3],
   ["YT",64,-136], ["NT",64,-118], ["NU",65,-96]
 ];
+// Where a province's dashed count may stand: on its letters, or else the nearest free spot around them.
+const AROUND = [0, 20, 40, 60].flatMap(r => Array.from({length: r ? 12 : 1}, (_, i) => [r * 1.25 * Math.cos(i * Math.PI / 6), r * Math.sin(i * Math.PI / 6)]));
 const compact = new Intl.NumberFormat("en-CA", {notation: "compact", maximumFractionDigits: 1});
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
-export function showMap({$, el, icon, plain, number, employerOf, places, employerPlaces, shapes, Supercluster, loadDetail, total}) {
-  const jobPlaces = places, modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
-  let {towns, mapped} = places;
+const REMEMBERED = "jf-map-unconfirmed";
+export function showMap({$, el, icon, plain, number, employerOf, places, open, shapes, Supercluster, loadDetail}) {
+  const modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
+  const {towns, mapped} = places, unsure = $("mapUnsure");
   const surface = $("mapSurface"), ctx = surface.getContext("2d");
   const ground = $("mapGround"), base = ground.getContext("2d",{alpha:false});
   const layer = document.createElement("canvas"), tip = $("mapTip"), heat = $("mapHeat");
@@ -294,7 +326,8 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     if (town && !selected) previousView = {cx, cy, scale, top: list.scrollTop};
     selected = town;
     company = name;
-    if (town) {
+    if (town?.unsure) {                        // a list, not a point: the map stays where it is
+    } else if (town) {
       cx = town.x; cy = town.y;
       const span = town.jobs.length < 100 ? 5 : 10;
       scale = Math.max(scale, Math.min(150, Math.max(55, Math.min(width,height) / span)));
@@ -310,25 +343,36 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     const query = plain(find.value.trim());
     $("mapFind").hidden = !!selected || !!region;
     $("mapDetail").hidden = !selected && !region;
-    back.setAttribute("aria-label", company ? "Back to employers" : selected ? "Back to towns" : "All locations");
+    back.setAttribute("aria-label", company ? "Back to employers" : selected?.unsure ? "Back to unconfirmed locations" : selected ? "Back to towns" : "All locations");
     $("mapTown").textContent = company || selected?.label || (region ? "Towns in this group" : "");
+    const before = [];
     let items, row;
     if (!selected) {
       items = region || (query ? data.filter(t => plain(t.label).includes(query)) : data);
       $("mapCount").textContent = items.length ? unit(items.length, "town") + " · Most " + (companies ? "employers" : "jobs") + " first"
-        : "No towns found. Try another name.";
+        : query ? "No towns found. Try another name." : "No confirmed towns for these results.";
       row = t => {
         const jobs = unit(t.jobs.length, "job"), employers = unit(t.employers.size, "employer");
-        const button = el("button", {class: "map-location", onclick: () => select(t)},
-          el("span", {class: "map-symbol"}, icon("pin")),
+        const button = el("button", {class: "map-location" + (t.unsure ? " unsure" : ""), onclick: () => select(t)},
+          el("span", {class: "map-symbol"}, icon(t.unsure ? "help" : "pin")),
           el("span", null, t.label, el("small", null, companies ? jobs : employers)),
           el("b", null, companies ? employers : jobs), icon("next"));
+        if (t.unsure) return button;
         button.onpointerenter = () => highlight(t);
         button.onpointerleave = () => highlight(null);
         button.onfocus = () => highlight(t);
         button.onblur = () => highlight(null);
         return button;
       };
+      if (!region && unsure.checked && open.total) {
+        const found = open.groups.filter(g => !query || plain(g.label).includes(query));
+        if (found.length) before.push(el("h3", null, "Unconfirmed location"), ...found.map(row));
+        if (found.length && items.length) before.push(el("h3", null, "Towns"));
+        $("mapCount").textContent = unit(open.total, "job") + " with an unconfirmed location · " + unit(items.length, "town");
+      } else if (!region && !items.length && !query && open.total) {
+        before.push(el("button", {class: "map-location", onclick: () => { unsure.checked = true; unsure.onchange(); unsure.focus(); }},
+          "List " + unit(open.total, "job") + " with an unconfirmed location"));
+      }
     } else if (companies && !company) {
       items = [...selected.employers].sort(([a], [b]) => a.localeCompare(b));
       $("mapCount").textContent = countText(items.length) + " · " + unit(selected.jobs.length, "job");
@@ -338,17 +382,17 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
       $("mapCount").textContent = (company ? selected.label + " · " : "") + unit(items.length, "job");
       if (!company) $("mapCount").textContent += " · " + unit(selected.employers.size,"employer");
       row = j => el("a", {href: "#/job/" + encodeURIComponent(j.key), onclick: () => modal.close()},
-        j.title, el("small", null, employerOf(j)));
+        j.title, el("small", null, employerOf(j)),
+        selected.unsure ? el("small", {class: "map-why"}, reasonOf(j), j._cities.length ? " · Also in " + j._where : null) : null);
     }
-    list.replaceChildren();
+    list.replaceChildren(...before);
     list.scrollTop = 0;
     let start = 0;
     function more() {
-      const first = start;
-      start += 40;
-      list.append(...items.slice(first, start).map(row));
+      const first = start, rows = items.slice(first, start += 40).map(row);
+      list.append(...rows);
       if (start < items.length) list.append(el("button", {onclick: e => { e.currentTarget.remove(); more(); }}, "Show more"));
-      if (first) list.children[first].focus();
+      if (first) rows[0].focus();
     }
     more();
   }
@@ -356,19 +400,28 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     for (const point of visible) point.button?.classList.toggle("highlight", !!town && point.members.includes(town));
   }
   const rank = (a, b) => b.count - a.count || a.label.localeCompare(b.label);
+  // How many jobs have no pin at all, while they are not listed.
+  function note() {
+    $("mapOmitted").textContent = !open.off || unsure.checked ? "" :
+      unit(open.off, "job") + (open.off === 1 ? " has no confirmed town and is not shown." : " have no confirmed town and are not shown.");
+  }
+  unsure.onchange = () => {
+    try { localStorage.setItem(REMEMBERED, unsure.checked ? "1" : ""); } catch { /* this visit only */ }
+    if (selected || region) selected = company = region = previousView = null;
+    note();
+    results();
+    redraw();
+  };
+  try { unsure.checked = localStorage.getItem(REMEMBERED) === "1"; } catch { unsure.checked = false; }
+  $("mapUnsureCount").textContent = number(open.total);
+  note();
   function category(employers) {
-    places = employers ? employerPlaces : jobPlaces;
-    ({towns, mapped} = places);
-    const gap = total - mapped;
-    $("mapOmitted").textContent = gap ? unit(gap, "job") + " without a confirmed town in this view." : "";
-    if (selected) selected = towns.find(t => t.label === selected.label);
-    if (region) region = towns.filter(t => region.some(old => old.label === t.label));
     companies = employers;
     company = null;
     $("mapJobs").setAttribute("aria-pressed", String(!companies));
     $("mapEmployers").setAttribute("aria-pressed", String(companies));
     modal.classList.toggle("map-employers", companies);
-    for (const t of towns) t.count = companies ? t.employers.size : t.jobs.length;
+    for (const t of [...towns, ...open.groups]) t.count = companies ? t.employers.size : t.jobs.length;
     data = [...towns].sort(rank);
     region?.sort(rank);
     const count = companies ? places.employerCount : mapped;
@@ -459,7 +512,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     const dense = heat.checked;
     $("mapScale").hidden = !dense;
     $("mapKey").hidden = dense;
-    $("mapKey").textContent = (companies ? "Employers" : "Jobs") + (scale >= 12 ? " by town" : " per group");
+    $("mapKeyText").textContent = (companies ? "Employers" : "Jobs") + (scale >= 12 ? " by town" : " per group");
     const step = distanceStep(scale);
     $("mapDistance").textContent = step.km < 1 ? number(step.km*1000)+" m" : number(step.km)+" km";
     $("mapDistance").style.width = step.width + "px";
@@ -490,7 +543,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     if (focused) canvas.focus({preventScroll: true});
     visible = [];
     const boxes = [[px + width - 65, py, px + width, py + 208],
-      [px, py + height - 50, px + 218, py + height], [px + width - 115, py + height - 50, px + width, py + height]];
+      [px, py + height - 50, px + (unsure.checked ? Math.min(345, width - 90) : 218), py + height], [px + width - 115, py + height - 50, px + width, py + height]];
     if (scale >= 1.1) boxes.push([px,py,px+176,py+56]);
     function reserve(tx, ty, a, b) { boxes.push([tx - a, ty - b, tx + a, ty + b]); }
     function free(tx, ty, a, b) {
@@ -505,7 +558,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
         other.joined = true;
       } else visible.push(point);
     }
-    if (dense && selected) visible.push({members: [selected], px: x(selected.x), py: y(selected.y), count: selected.count});
+    if (dense && selected && !selected.unsure) visible.push({members: [selected], px: x(selected.x), py: y(selected.y), count: selected.count});
     for (const p of visible) {
       const group = p.members.length > 1, active = selected && p.members.includes(selected);
       if (p.joined) p.count = totals(p.members)[companies ? "employers" : "jobs"];
@@ -530,6 +583,30 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
       markers.append(button);
       reserve(p.px, p.py, active ? 37 : 25, 25);
     }
+    // Not a place on the map: a count for the whole province, with its letters and a dashed outline, never merged with the town pins.
+    // On a map so small that they would stand in a neighbouring province, they are in the list only until you zoom in.
+    const counted = unsure.checked && !dense && scale >= .1 && scale < 2.5;
+    const written = new Set();
+    provinceBoxes = [];
+    for (const [code, lat, lon] of counted ? provinces : []) {
+      const group = open.groups.find(g => g.code === code), at = project(lat, lon);
+      if (!group) continue;
+      const spot = AROUND.map(([a,b]) => [x(at.x) + a, y(at.y) + b]).find(([a,b]) => free(a, b, 33, 15) &&
+        a > px + 33 && a < px + width - 33 && b > py + 15 && b < py + height - 15);
+      if (!spot) continue;
+      const description = group.label + " · " + countText(group.count) + " with an unconfirmed location";
+      const button = el("button", {class: "map-point unsure" + (group === selected ? " picked" : ""), "aria-label": description, onclick: () => select(group)},
+        el("span", null, code + " " + (group.count >= 1000 ? compact.format(group.count) : number(group.count))));
+      written.add(code);
+      button.style.left = spot[0] + "px";
+      button.style.top = spot[1] + "px";
+      button.onfocus = button.onpointerenter = () => showTip(description, spot[0] - px, spot[1] - py);
+      button.onblur = button.onpointerleave = () => { tip.hidden = true; };
+      markers.append(button);
+      reserve(spot[0], spot[1], 33, 15);
+      provinceBoxes.push({group, x: spot[0] - px, y: spot[1] - py});
+    }
+    $("mapKeyUnsure").hidden = !written.size;
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -548,11 +625,11 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
       return true;
     }
     const ink = dark ? "#f1faf5" : "#203f40";
-    if (selected && !label(selected.label, x(selected.x), y(selected.y) - 39, ink, "bold 14px dm-sans, sans-serif")) {
+    if (selected && !selected.unsure && !label(selected.label, x(selected.x), y(selected.y) - 39, ink, "bold 14px dm-sans, sans-serif")) {
       label(selected.label, x(selected.x), y(selected.y) + 39, ink, "bold 14px dm-sans, sans-serif");
     }
     for (const [name, lat, lon] of scale < 2 ? provinces : []) {
-      if (scale < .35 && ["NS","NB","PE"].includes(name)) continue;
+      if (written.has(name) || scale < .35 && ["NS","NB","PE"].includes(name)) continue;
       const p = project(lat, lon);
       label(name, x(p.x), y(p.y), dark ? "#b8d4ce" : "#577771", "bold 12px dm-sans, sans-serif");
     }
@@ -574,7 +651,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     if (dense) visible = points.map(p => ({...p, members:[p.town]}));
     // Label the detailed layer last, so the job counts and selected town always have priority.
     drawStreetNames = names => {
-      const used = new Set(selected ? [selected.label.slice(0,-4)] : []);
+      const used = new Set(selected && !selected.unsure ? [selected.label.slice(0,-4)] : []);
       for (const p of labels) if (p.town) used.add(p.town.label.slice(0,-4));
       let left = Math.max(6, Math.floor(width*height/(dense ? 21000 : 9000)));
       for (const {x:mapX,y:mapY,type,text,angle,span} of names) {
@@ -672,7 +749,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     return best;
   }
   const pointers = new Map();
-  let dragged, start, hovered;
+  let dragged, start, hovered, provinceBoxes = [];
   function gesture() {
     const [a, b = a] = pointers.values();
     return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, span: Math.hypot(a.x - b.x, a.y - b.y)};
@@ -706,9 +783,10 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
   };
   canvas.onpointerup = e => {
     if (pointers.delete(e.pointerId) && !dragged) {
-      const {x, y} = position(e);
-      const point = nearest(x, y);
-      if (point) explore(point);
+      const {x, y} = position(e);                 // the map itself gets every tap, so that dragging can start on a pin
+      const box = provinceBoxes.find(b => Math.abs(b.x - x) <= 33 && Math.abs(b.y - y) <= 18), point = box ? null : nearest(x, y);
+      if (box) select(box.group);
+      else if (point) explore(point);
     }
     if (!pointers.size && dragged) redraw();
   };
@@ -738,7 +816,7 @@ export function showMap({$, el, icon, plain, number, employerOf, places, employe
     modal.oncancel = null;
     $("mapSummary").hidden = true;
     for (const id of ["mapJobs","mapEmployers","mapBack","mapExpand","zoomIn","zoomOut","mapFit"]) $(id).onclick = null;
-    find.oninput = heat.onchange = null;
+    find.oninput = heat.onchange = unsure.onchange = null;
     canvas.onpointerdown = canvas.onpointermove = canvas.onpointerup = canvas.onpointercancel = canvas.onpointerleave = null;
     canvas.onkeydown = canvas.onwheel = canvas.ondblclick = null;
     ground.width = ground.height = 0;

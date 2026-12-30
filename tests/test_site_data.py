@@ -15,7 +15,7 @@ from pipeline import site_data
 def job(key, **more):
     return {"key": key, "url": key, "title": "Clerk", "source": "calgary", "company": "City of Calgary", "location": "Calgary, AB",
             "regions": {"AB": ["Calgary"]}, "places": ["Calgary"], "employment": "", "salary": "", "department": "", "closing_date": None, "closing_text": "",
-            "first_seen": "2026-12-01", "unresolved": False, "description": "", **more}
+            "first_seen": "2026-12-01", "unsure": "", "description": "", **more}
 
 
 def board(*jobs):
@@ -43,7 +43,7 @@ def unpack(columns, board):
         url = c["url"].get(n, key)
         j = {"key": key, "url": url, "title": title, "source": board["sources"][c["source"][n]]["id"],
              "types": [t for i, t in enumerate(board["types"]) if c["types"][n] >> i & 1], "edu": board["education"][c["edu"][n]],
-             "unresolved": n in c["unresolved"]}
+             "unsure": c["unsure"].get(n, "")}
         for field in ("company", "location", "regions", "employment", "salary", "department", "closing_date", "closing_text", "first_seen"):
             j[field] = of(c[field], n)
         for field in ("email", "check", "lang", "browser_checked"):
@@ -132,7 +132,7 @@ class Facets(unittest.TestCase):
 class PublishedFiles(unittest.TestCase):
     JOBS = [job("https://x.ca/jobs/1", description="Registered Nurse. Nursing in Montréal!"),
             job("https://x.ca/jobs/2", url="https://x.ca/en/2", title="Welder", source="bell", company="Bell", regions={"AB": ["Calgary"], "BC": []},
-                salary="$30 per hour", email="a@x.ca", closing_date="2026-12-31", unresolved=True, employment="Casual"),
+                salary="$30 per hour", email="a@x.ca", closing_date="2026-12-31", unsure="more:BC", employment="Casual"),
             job("https://y.ca/3", description="nurse, this position has been filled", apply_url="https://y.ca/apply", lang="fr")]
 
     def published(self, *jobs, **how):

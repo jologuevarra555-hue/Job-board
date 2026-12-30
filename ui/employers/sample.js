@@ -82,7 +82,7 @@
     get closing_date() { return CLOSES[closesIn(this._n)]; }
     get first_seen() { return SEEN[seenAgo(this._n)]; }
   }
-  Object.assign(Job.prototype, {unresolved: false, closing_text: "", apply_url: "", email: "", filled: false, textApart: true, description: ""});
+  Object.assign(Job.prototype, {unsure: "", closing_text: "", apply_url: "", email: "", filled: false, textApart: true, description: ""});
 
   function text(n) {
     const o = occupations[occupationNumber(n)], e = employers[employerNumber(n)], t = townOf(n), list = items => items.map(x => "• " + x).join("\n");
