@@ -1,26 +1,43 @@
 {
-  "read_at": "2026-12-28T22:19:00+00:00",
+  "read_at": "2026-12-30T04:38:16+00:00",
   "complete": false,
-  "sha": "891a7adbf344feefef69ec48a199161797f207b7560d2b3e0f39cf4c9a2b9f02",
+  "sha": "59bfd73a4568bc592eb941928d41327f0b507a63781b8989246da1abfd2f5b56",
   "next_page": null,
-  "listed": 440,
+  "listed": 550,
   "rows": [
     {
-      "url": "https://careers.wholefoods.com/bakery-team-member-service-counter-part-time/job/Req-202503097495",
-      "job_id": "Req-202503097495",
-      "title": "Bakery Team Member (Service Counter) - Part Time",
+      "url": "https://careers.wholefoods.com/bakery-production-team-member-food-preparation-full-time/job/Req-202503101899",
+      "job_id": "Req-202503101899",
+      "title": "Bakery Production Team Member (Food Preparation) - Full Time",
       "countries": [
         "Canada"
       ],
       "places": [
         {
           "country": "Canada",
-          "town": "Mississauga, ON",
-          "street": "155 Square One Drive"
+          "town": "Victoria, BC",
+          "street": "3587 Blanshard St"
         }
       ],
-      "employment_status": "Part Time",
-      "location": "Mississauga, ON"
+      "employment_status": "Full Time",
+      "location": "Victoria, BC"
+    },
+    {
+      "url": "https://careers.wholefoods.com/bakery-team-member-service-counter-full-time/job/Req-202503101860",
+      "job_id": "Req-202503101860",
+      "title": "Bakery Team Member (Service Counter) - Full Time",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Victoria, BC",
+          "street": "3587 Blanshard St"
+        }
+      ],
+      "employment_status": "Full Time",
+      "location": "Victoria, BC"
     },
     {
       "url": "https://careers.wholefoods.com/bakery-venue-service-team-member-coffee-bar-part-time/job/Req-202503127917",
@@ -38,6 +55,23 @@
       ],
       "employment_status": "Part Time",
       "location": "North Vancouver, BC"
+    },
+    {
+      "url": "https://careers.wholefoods.com/cake-decorator-part-time/job/Req-202503101916",
+      "job_id": "Req-202503101916",
+      "title": "Cake Decorator - Part Time",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Victoria, BC",
+          "street": "3587 Blanshard St"
+        }
+      ],
+      "employment_status": "Part Time",
+      "location": "Victoria, BC"
     },
     {
       "url": "https://careers.wholefoods.com/cake-decorator-part-time/job/Req-202503097509",
@@ -91,26 +125,9 @@
       "location": "Vancouver, BC"
     },
     {
-      "url": "https://careers.wholefoods.com/cashier-team-member-front-end-service-part-time/job/Req-202503094859",
-      "job_id": "Req-202503094859",
-      "title": "Cashier Team Member (Front End Service) - Part Time",
-      "countries": [
-        "Canada"
-      ],
-      "places": [
-        {
-          "country": "Canada",
-          "town": "Vancouver, BC",
-          "street": "510 West 8th Avenue"
-        }
-      ],
-      "employment_status": "Part Time",
-      "location": "Vancouver, BC"
-    },
-    {
-      "url": "https://careers.wholefoods.com/cashier-team-member-front-end-service-part-time/job/Req-202503029321",
-      "job_id": "Req-202503029321",
-      "title": "Cashier Team Member (Front End Service) - Part Time",
+      "url": "https://careers.wholefoods.com/grocery-order-writer-buyer-inventory-replenishment-full-time/job/Req-202503029286",
+      "job_id": "Req-202503029286",
+      "title": "Grocery Order Writer (Buyer / Inventory Replenishment) - Full Time",
       "countries": [
         "Canada"
       ],
@@ -121,8 +138,25 @@
           "street": "120 13th St E"
         }
       ],
-      "employment_status": "Part Time",
+      "employment_status": "Full Time",
       "location": "North Vancouver, BC"
+    },
+    {
+      "url": "https://careers.wholefoods.com/grocery-team-member-stocker-inventory-floor-service-customer-service-part-time/job/Req-202503106829",
+      "job_id": "Req-202503106829",
+      "title": "Grocery Team Member (Stocker, Inventory, Floor Service, Customer Service) - Part Time",
+      "countries": [
+        "Canada"
+      ],
+      "places": [
+        {
+          "country": "Canada",
+          "town": "Vancouver, BC",
+          "street": "2285 West 4th Avenue"
+        }
+      ],
+      "employment_status": "Part Time",
+      "location": "Vancouver, BC"
     }
   ]
 }
