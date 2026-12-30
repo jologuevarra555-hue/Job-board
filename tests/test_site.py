@@ -113,7 +113,7 @@ class PublishedSite(unittest.TestCase):
         board = json.loads((out / "board.json").read_text(encoding="utf-8"))
         self.assertTrue(board["paused"])
         self.assertEqual([board["count"], board["sources"], board["parts"]], [0, [], []])
-        self.assertEqual(sorted(set(self.board) - set(board) - {"byline"}), [])      # the page finds every part it reads
+        self.assertEqual(sorted(set(self.board) - set(board) - {"byline", "fit"}), [])      # the page finds every part it reads ("fit" is the build's own report)
         texts = [json.loads(p.read_text(encoding="utf-8")) for p in (out / "text").glob("*.json")]
         self.assertFalse(any(texts))
         self.assertTrue((out / "employers" / "index.html").is_file())
