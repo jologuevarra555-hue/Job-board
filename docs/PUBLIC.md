@@ -19,6 +19,10 @@ The owner wants the employers on University Affairs, the Municipal Information N
 - UVic's and Concordia's hiring systems hold staff jobs only. Their professors' jobs are read from their own pages under `uvicfaculty` and `concordiafaculty` (`own_pages`).
 - **Manitoba, York and Coquitlam switched on 2026-12-30** (trial: 135, 70 and 9 jobs, every opened page with its full text). Manitoba is `vip_jobs` with "paged": its page numbers are
   pressed, each job opens at `/default.aspx?REQ_ID=<number>`. York and Coquitlam are `offer_list` (`?offerlist`): nothing is pressed there; York's own "More results" link gives the jobs after the first 50.
+<<<<<<< HEAD
+  York's list holds staff jobs only; its professors' jobs are PDFs on its Vice-Provost Faculty page: `yorkufaculty` (`own_pages`, 10 of 10 with text).
+=======
+>>>>>>> origin/main
 - Kingston's list answers with an hCaptcha (Radware).
 - **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
 - Drumheller's own page shows only seats on council boards (checked again 2026-12-30), so it stays on Alberta Municipalities for now.

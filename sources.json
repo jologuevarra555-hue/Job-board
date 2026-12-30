@@ -33223,6 +33223,19 @@
       "list_changed": "2026-12-30T15:19"
     },
     {
+      "id": "yorkufaculty",
+      "company": "York University",
+      "adapter": "own_pages",
+      "url": "https://www.yorku.ca/unit/vpf/full-time-faculty-positions/",
+      "official_domain": "yorku.ca",
+      "found_on": "https://www.yorku.ca/unit/vpf/faculty-recruitment/",
+      "job_path": "^/unit/vpf/wp-content/uploads/.*\\.pdf$",
+      "enabled": true,
+      "default_location": "Toronto, ON",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24"
+    },
+    {
       "id": "dalhousie",
       "company": "Dalhousie University",
       "adapter": "peopleadmin",
