@@ -172,7 +172,7 @@
     if (copies.from !== stages) { copies.from = stages; copies.jobs.clear(); }
     if (copies.jobs.has(key)) return copies.jobs.get(key);
     const e = stages?.[key];
-    if (!e) return held.get(key)?.job || null;     // just unstarred: it stays in place until the helper's paw comes down
+    if (!e) return null;
     const p = e.posting || {};
     const j = {key, saved: true, savedOn: validDay(p.saved), title: e.title || "Untitled job", employer: e.employer || e.source || "Employer",
       source: e.source || "", company: "", regions: {}, location: p.where || "", employment: p.employment || "", salary: p.salary || "",
@@ -852,21 +852,15 @@
   let month, selected = "";
   const iso = date => date.toISOString().slice(0, 10);
 
-  // A tapped star is saved at once, but what it shows can wait for a helper: the board asks (event "jobstar") and, if the
-  // beaver takes the job, the star keeps showing what it was, glowing softly, until the beaver's paw comes down on it,
-  // then it changes under the paw. If no helper takes it (they are off, still, busy or the star is off screen) it changes
-  // straight away, and it never waits longer than the helper said it would need.
-  const held = new Map();                         // job key -> {shown: what the star shows meanwhile, by: the tap}
-  const shownOn = key => held.has(key) ? held.get(key).shown : stars.has(key);
-
+  // A tapped star changes at the tap itself, before it is saved; the beaver only comes after it (critters.js). Nothing a visitor
+  // taps may wait for a helper (the owner's choice, 2026-12-30).
   function star(j) {
-    return el("button", {class: "star" + (held.has(j.key) ? " star-waiting" : ""), "aria-pressed": String(shownOn(j.key)),
+    return el("button", {class: "star", "aria-pressed": String(stars.has(j.key)),
       "data-key": j.key, "aria-label": "Star " + j.title, onclick: e => {
         if (stars !== guest) {
           // the synced list confirms the change a moment later; if it could not be saved, it is put back
           const key = j.key, on = stars.has(key), mine = stars;
           if (on && j.saved && !sureToDelete(j.title)) return;
-          const again = held.delete(key);          // tapped again before the paw came down: it simply switches back
           if (on) stars.delete(key); else stars.add(key);
           account.toggle(key, on).then(ok => {
             // the copy and the stage go only once the job is really unstarred
@@ -876,42 +870,22 @@
             }
             if (ok !== false || stars !== mine || stars.has(key) === on) return;
             if (on) stars.add(key); else stars.delete(key);
-            held.delete(key);
             showStars();
+            if (starred()) draw();
           });
-          if (again) {                             // the helpers hear of it, so it is not taken for a new tap
-            document.dispatchEvent(new CustomEvent("jobstar", {detail: {key, cancel: true}}));
-            return showStars();
-          }
-          const ask = {button: e.currentTarget, key, on: !on, title: j.title, wait: 0, isOn: () => stars.has(key)};
-          ask.show = pressed => {                  // the paw is down (or the helper is not coming)
-            if (held.get(key)?.by !== ask) return;
-            held.delete(key);
-            showStars();
-            const visible = [...document.querySelectorAll(".star[data-key]")].filter(b => b.dataset.key === key && b.getClientRects().length);
-            for (const b of pressed?.isConnected ? [pressed] : visible) pop(b, stars.has(key));
-            if (starred()) draw();               // a job unstarred on the Starred page leaves it now
-          };
-          held.set(key, {shown: on, by: ask, job: j.saved ? j : null});
           showStars();
-          document.dispatchEvent(new CustomEvent("jobstar", {detail: ask}));
-          if (ask.wait) setTimeout(ask.show, ask.wait); else ask.show(e.currentTarget);
+          pop(e.currentTarget, !on);
+          if (starred()) draw();                 // a job unstarred on the Starred page leaves it now
         }
         else if (account) account.signInAndStar(j.key);
         else alert("Starring jobs needs a Google sign-in, which isn't available right now. Please try again later.");
       }}, icon("star"));
   }
-  // Every star button on the page (in the list and on the open posting) and the Starred count show the star list, as
-  // far as the helpers have got with it.
+  // Every star button on the page (in the list and on the open posting) and the Starred count show the star list.
   function showStars() {
     const count = $("saved"), before = count.textContent;
-    let n = [...stars].filter(onHand).length;
-    for (const [key, h] of held) n += (h.shown ? 1 : 0) - (stars.has(key) && onHand(key) ? 1 : 0);
-    count.textContent = n;
-    for (const b of document.querySelectorAll(".star[data-key]")) {
-      b.setAttribute("aria-pressed", String(shownOn(b.dataset.key)));
-      b.classList.toggle("star-waiting", held.has(b.dataset.key));
-    }
+    count.textContent = [...stars].filter(onHand).length;
+    for (const b of document.querySelectorAll(".star[data-key]")) b.setAttribute("aria-pressed", String(stars.has(b.dataset.key)));
     if (before !== count.textContent && state.data && !calm.matches) {
       count.animate([{transform: "scale(1)"}, {transform: "scale(1.35)", offset: .35}, {transform: "scale(1)"}],
         {duration: 420, easing: "cubic-bezier(.3, 1.5, .5, 1)"});
@@ -1180,7 +1154,7 @@
     document.querySelector(".sort").hidden = starred();
     let list, closed = 0, counted = true;
     if (starred()) {
-      const mine = [...new Set([...stars, ...held.keys()])].filter(shownOn).map(key => state.byKey.get(key) || copyOf(key)).filter(Boolean);
+      const mine = [...stars].map(key => state.byKey.get(key) || copyOf(key)).filter(Boolean);
       const open = mine.filter(j => !over(j)).sort((a, b) => (a.closing_date || "9999").localeCompare(b.closing_date || "9999") || a._n - b._n);
       const past = mine.filter(over).sort((a, b) => (b.closing_date || "").localeCompare(a.closing_date || ""));   // latest first
       calendar(open, mine.length);
@@ -1262,7 +1236,7 @@
   function trackedJobs() {
     const keys = new Set([...stars, ...Object.keys(stages || {})]);
     return [...keys].map(key => {
-      const saved = steps.has(key) ? steps.get(key).saved : (stages || {})[key];
+      const saved = (stages || {})[key];
       const job = state.byKey.get(key);
       if (!job && !saved) return null;
       const stage = STAGES.some(s => s.id === saved?.stage) ? saved.stage : "preparing";
@@ -1280,34 +1254,7 @@
       a.title.localeCompare(b.title));
   }
 
-  // A step on the Tracker (the buttons under a card: applied, an interview, an outcome) waits for the beaver, as a star
-  // does: it is saved at once, but the card keeps showing what it was, its button glowing softly, while the board asks
-  // (event "jobmove") and the beaver bounds over; as its paw comes down the card glides to its new stage. If no helper
-  // takes it (they are off, still, or the button is off screen) the card moves at once, and it never waits longer than
-  // the helper said it would need. A second tap moves it now.
-  const steps = new Map();                        // job key -> {saved: the entry the card shows meanwhile, by: the tap}
-  function step(e, item, changes, f) {
-    const now = steps.get(item.key)?.by;
-    now?.show();
-    if (now?.f === f) return;
-    const ask = {button: e.currentTarget, key: item.key, f, stage: changes.stage, title: item.title, card: viewNames.get(item.key), wait: 0};
-    document.dispatchEvent(new CustomEvent("jobmove", {detail: ask}));
-    if (ask.wait) {
-      ask.show = () => {                          // the paw is down (or the helper is not coming after all)
-        if (steps.get(item.key)?.by !== ask) return;
-        steps.delete(item.key);
-        deciding = null;
-        movedKey = item.key;
-        redraw();
-      };
-      steps.set(item.key, {saved: stages?.[item.key], by: ask});
-      setTimeout(ask.show, ask.wait);
-    } else deciding = null;
-    record(item, changes);
-    if (ask.wait) draw();                         // the button glows
-  }
-
-  // Saves the whole entry for one job: its stage, its dates, and a snapshot of the posting.
+  // Saves the whole entry for one job: its stage, its dates, and a snapshot of the posting. The card moves at once, before it is saved.
   async function record(item, changes) {
     const next = {...item, ...changes};
     const j = item.job;
@@ -1341,13 +1288,13 @@
       el("b", null, value ? fmt(value) : "Set date"), input);
   }
 
-  const viewNames = new Map();
+  const cardIds = new Map();
   const editing = new Set();
   let deciding = null;
   function trackerCard(item, editable) {
     const stage = STAGES.find(s => s.id === item.stage);
-    if (!viewNames.has(item.key)) viewNames.set(item.key, "tk" + viewNames.size);
-    const name = viewNames.get(item.key);
+    if (!cardIds.has(item.key)) cardIds.set(item.key, "tk" + cardIds.size);
+    const name = cardIds.get(item.key);
     const f = what => item.key + "|" + what;
     const here = item.job || item.saved?.posting;   // on the board, or a saved copy to read here
     const href = here ? (stars.has(item.key) ? "#/starred" : "#") + "/job/" + encodeURIComponent(item.key) : item.url;
@@ -1375,8 +1322,8 @@
 
     // The one obvious next step for each stage.
     const go = (label, changes, primary, key) => el("button", {"data-f": f(key), disabled: !editable,
-      class: (primary ? "go primary" : "go") + (steps.get(item.key)?.by.f === f(key) ? " go-waiting" : ""),
-      onclick: e => step(e, item, changes, f(key))},
+      class: primary ? "go primary" : "go",
+      onclick: () => { deciding = null; record(item, changes); }},
       label, primary ? icon("arrow") : null);
     const today = todayIso();
     let actions;
@@ -1409,7 +1356,6 @@
       rounds,
       open ? editor(item, editable) : null,
       el("div", {class: "tk-foot"}, lead, el("div", {class: "acts"}, ...actions)));
-    card.style.viewTransitionName = name;
     return card;
   }
 
@@ -1457,7 +1403,7 @@
 
   function showCard(item) {
     if (trackerTab !== "all" && trackerTab !== item.stage) { trackerTab = "all"; draw(); }
-    const card = $(viewNames.get(item.key));
+    const card = $(cardIds.get(item.key));
     if (!card) return;
     card.scrollIntoView({behavior: calm.matches ? "auto" : "smooth", block: "center"});
     card.classList.remove("flash");
@@ -1563,13 +1509,21 @@
     if (focused) document.querySelector(`[data-f="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
   }
 
-  // A card that changes stage glides to its new place (where the browser supports view transitions and motion is welcome).
+  // A card that changes stage glides to its new place, and those it passes make room (where motion is welcome). They are in
+  // their new places from the start and only drawn on the way there, so taps count meanwhile (a view transition swallows them).
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   function redraw() {
-    const glide = movedKey && !steps.has(movedKey) && tracking() && document.startViewTransition && !calm.matches;
+    const glide = movedKey && tracking() && !calm.matches && !document.documentElement.classList.contains("save-extras");
+    const places = () => new Map(glide ? [...document.querySelectorAll(".tk-card")].map(card => [card.id, card.getBoundingClientRect()]) : []);
+    const was = places(), moved = cardIds.get(movedKey), seen = r => r.bottom > 0 && r.top < innerHeight;
     movedKey = null;
-    if (glide) document.startViewTransition(() => draw());
-    else draw();
+    draw();
+    for (const [id, to] of places()) {
+      const from = was.get(id), x = from?.left - to.left, y = from?.top - to.top;
+      if (!from || !x && !y || !seen(from) && !seen(to)) continue;
+      const zIndex = id === moved ? 1 : 0;
+      $(id).animate([{transform: `translate(${x}px, ${y}px)`, zIndex}, {transform: "none", zIndex}], {duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)"});
+    }
   }
 
   // Posting text: one line per paragraph as saved; short lines without a full stop read as headings, "•"/"-" as bullets.
@@ -1859,7 +1813,7 @@
         el("div", {class: "org"}, monogram(j),
           el("div", null, el("strong", null, employerOf(j)),
             j.first_seen ? el("small", null, "First seen " + fmt(j.first_seen)) : null)),
-        j.saved ? null : copyLink(j), !j.saved || shownOn(j.key) ? star(j) : null),
+        j.saved ? null : copyLink(j), !j.saved || stars.has(j.key) ? star(j) : null),
       j.lang === "fr" ? languageBar(j) : null,
       el("h2", {lang}, translated ? translated.title : j.title),
       el("div", {class: "meta"},

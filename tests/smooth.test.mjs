@@ -131,9 +131,9 @@ test("a page in the background is not measured, and storage that is off or damag
 const every = (from, to, late) => Array.from({ length: Math.floor((to - from) / 1000) }, (_, n) => [from + n * 1000, late]);
 
 test("taps that keep being answered late switch effects off until they are quick, though the pictures are smooth", () => {
-  const b = browser(() => FAST), late = off => off.includes("extras") ? 90 : 320;
+  const b = browser(() => FAST), late = off => off.includes("glass") ? 90 : 320;
   const first = b.visit({ taps: every(6000, 30000, late) });
-  assert.deepEqual(first.end.sort(), ["extras", "helpers"]);                           // the helpers' waiting goes first
+  assert.deepEqual(first.end.sort(), ["extras", "glass"]);                             // the likeliest goes first
   assert.deepEqual(b.visit({ taps: every(6000, 20000, late) }).history, []);           // remembered
   b.days(1.1);
   assert.deepEqual(b.visit({ taps: every(6000, 20000, 60) }).end, []);                 // given back, and not needed any more
@@ -146,7 +146,7 @@ test("one late tap, or those while the page is still loading, change nothing", (
 
 test("what went because of slow taps goes again, for longer, when they are slow again", () => {
   const b = browser(() => FAST), taps = every(6000, 9000, 400);
-  assert.deepEqual(b.visit({ taps }).end, ["helpers"]);
+  assert.deepEqual(b.visit({ taps }).end, ["extras"]);
   b.days(1.1);
-  assert.deepEqual([b.visit({ taps }).end, b.known().wait], [["helpers"], 2]);
+  assert.deepEqual([b.visit({ taps }).end, b.known().wait], [["extras"], 2]);
 });

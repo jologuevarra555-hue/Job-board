@@ -330,8 +330,9 @@ Keep it that way:
   The employers' list stands in blocks of 30; only blocks within a screen of the visible part have rows (`listEmployers`,
   `fillEmployers` in `ui/board.js`), so a tab takes as long for 3,000 employers as for 30. Do not go back to appending the rest in slices:
   that kept the page busy after every tab. A check must not count the rows; `tabs` in `e2e/growth.py` scrolls through all of them.
-- **A tapped job opens at once** (the owner's choice, 2026-12-30): 0.04 s instead of 0.3 on an ordinary computer. The fox comes after it.
-  Stars and Tracker steps still wait up to 0.3 s for the beaver's paw, except on slow devices. `_use` in `e2e/growth.py` checks the job.
+- **Nothing a visitor taps waits for a helper** (the owner's choice, 2026-12-30). Jobs, stars and Tracker steps used to change under the
+  fox's or the beaver's paw, 0.3 s after the tap; now they change at the tap (0.04 s) and the helpers come after it. `_use` (jobs) and
+  `instant` (stars, Tracker, with a stand-in for the sign-in) in `e2e/growth.py` check it.
 - **The map gets everything ready before it draws** (`prepare` in `ui/map.js`), in slices of 8 ms: outlines, groups of towns and their
   totals. A town's `shared` jobs are those that are in other towns too; only they need care against counting twice.
 - Measured on a browser slowed down 4 times without a graphics chip, 92,573 jobs, all freezes after an action added up: six tabs

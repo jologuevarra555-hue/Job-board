@@ -7,6 +7,7 @@
     steady(browser, base, check)                     opening and closing Job Lens leaves the page behind it where it is, also where
                                                      scrollbars take up room (`browser`: one that shows them)
     tabs(browser, base, check)                      a slow computer: the tabs on the employers' screen, pressed one after another
+    instant(browser, base, check)                   signed in (a stand-in): stars and Tracker steps change at the tap, not after a helper
     mends(browser, base, check)                     files that do not come, faults in a script, damaged settings: the page puts it right
     published_again(browser, base, check)            the site is published again while a page is open: the page notices when it
                                                      needs a file, and changes to the new list by itself
@@ -187,6 +188,55 @@ def tabs(browser, base: str, check):
     }""")
     check("scrolling to the end shows every employer", seen["seen"] == seen["said"] > 0, seen)
     page.close()
+
+
+SIGNED_IN = """export function connect(config, onStars, onStages) {
+  const keys = new Set(), stages = {}, soon = () => new Promise(done => setTimeout(() => done(true), 1500));      // saving takes a while
+  const tell = () => { onStars([...keys], true); onStages({...stages}, "ready"); };
+  setTimeout(tell, 0);
+  return {inDrive: () => false, keepCopies: soon,
+    toggle(key, on) { on ? keys.delete(key) : keys.add(key); tell(); return soon(); },
+    setStage(key, entry) { if (entry) stages[key] = entry; else delete stages[key]; tell(); return soon(); }};
+}"""
+
+
+def instant(browser, base: str, check):
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page, errors = context.new_page(), []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.route("**/account.js*", lambda route: route.fulfill(content_type="text/javascript", body=SIGNED_IN))
+    page.add_init_script("""new MutationObserver((_, seen) => { if (document.documentElement) { seen.disconnect();
+        document.documentElement.dataset.project = "stand-in"; } }).observe(document, {childList: true});
+        window.taps = []; addEventListener("click", () => {
+          const at = performance.now(), before = now(); let n = 0;
+          const look = () => { if (now() !== before) taps.push(performance.now() - at); else if (n++ < 300) setTimeout(look, 4); };
+          setTimeout(look, 0);
+        }, true);
+        const now = () => document.getElementById("saved").textContent + document.getElementById("trackerBoard").textContent;""")
+    page.goto(base)
+    until(page, "document.querySelectorAll('.rows .star').length > 3 && document.getElementById('syncStatus').textContent !== 'Connecting…'")
+    page.wait_for_timeout(2500)                            # the helpers are awake and could come
+    for n in (0, 1, 2):
+        page.locator(".rows .star").nth(n).click()
+    check("quick stars all count", until(page, "document.getElementById('saved').textContent === '3'", 2), page.inner_text("#saved"))
+    page.locator(".rows .star").nth(2).click()
+    check("and one tapped again goes", until(page, "document.getElementById('saved').textContent === '2'", 2), page.inner_text("#saved"))
+    page.goto(base + "#/tracker")
+    until(page, "document.querySelectorAll('.tk-card .go').length === 2")
+    check("a Tracker step's card glides to its place, and a tap meanwhile still counts", page.evaluate("""(() => {
+        document.querySelector(".tk-card .go").click();
+        const r = document.querySelector(".tk-tabs button").getBoundingClientRect();
+        return [...document.querySelectorAll(".tk-card")].some(card => card.getAnimations().length)
+            && !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest(".tk-tabs"); })()"""))
+    check("the step moved its card", until(page, "document.querySelectorAll('.tk-card.stage-applied').length === 1", 2))
+    page.locator(".tk-card.stage-preparing .go").first.click()
+    check("and the next one too", until(page, "document.querySelectorAll('.tk-card.stage-applied').length === 2", 2))
+    until(page, "taps.length === 6", 2)
+    taps = [round(t) for t in page.evaluate("taps")]
+    check("stars and Tracker steps change at the tap", len(taps) == 6 and max(taps) < 150, taps)     # waiting for a helper took 250 and more
+    page.wait_for_timeout(1500)                            # the beaver comes after it all
+    check("without script errors", not errors, errors[:3])
+    context.close()
 
 
 def mends(browser, base: str, check):

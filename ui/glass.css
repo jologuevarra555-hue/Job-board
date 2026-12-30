@@ -39,7 +39,6 @@ body { position: relative; isolation: isolate; }
 /* On a device that needs it (ui/smooth.js): no large shadows, nothing glides. */
 .save-extras { --lift: 0 1px 2px rgb(6 40 36 / .12); }
 .save-extras :is(.row, .btn, .more, .controls, .pulse-card) { transition-duration: 0s; animation-duration: 0s; }
-.save-extras::view-transition-group(*) { animation-duration: 0s; }
 .save-extras .row { box-shadow: none; }
 /* The painted scenery sits on its own fixed layer, so scrolling only slides the page over it (no repainting).
    100lvh: it already covers the screen when a phone's toolbar slides away, so nothing has to redraw then. */
@@ -190,10 +189,6 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 }
 /* a press is felt at once, before the page changes */
 .row:active { scale: .985; transition-duration: .08s; }
-/* a Tracker step tapped, glowing softly while a helper bounds over to press it (board.js "jobmove") */
-.go.go-waiting { outline: 2px solid light-dark(rgb(8 100 81 / .3), rgb(131 221 192 / .4)); outline-offset: 3px;
-  animation: row-wait .6s ease-in-out infinite alternate; }
-@keyframes row-wait { to { outline-color: light-dark(rgb(8 100 81 / .6), rgb(131 221 192 / .8)); } }
 .row.sel {
   border-color: light-dark(rgb(8 100 81 / .55), rgb(131 221 192 / .55));
   box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 3px light-dark(rgb(8 100 81 / .1), rgb(131 221 192 / .1)), var(--lift);

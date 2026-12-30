@@ -12,13 +12,13 @@
 // An effect that is off is a class on <html> ("save-glass" ...) that the files drawing it look for:
 //     glass     the header's live blur (glass.css: denser glass instead)
 //     sky       the sky's motion and the aurora (glass.css, sky.js: the same sky, standing still)
-//     helpers   stars and Tracker steps waiting for the beaver, and the helpers' fidgeting (critters.js: they come after the tap instead)
+//     helpers   the fox's and the beaver's fidgeting while they stand about (critters.js: fewer pictures a second)
 //     extras    the large soft shadows, and cards and buttons gliding when touched (glass.css: flat, and at once)
 // To add one, give it a class like these and put it in SAVERS. All of this stays in the visitor's browser (localStorage).
 (() => {
   "use strict";
   const SAVERS = ["glass", "sky", "helpers", "extras"];   // in the order they are tried where nothing is known yet
-  const FOR_TAPS = ["helpers", "extras", "glass", "sky"]; // and where it is the taps that are slow
+  const FOR_TAPS = ["extras", "glass", "sky", "helpers"]; // and where it is the taps that are slow
   const LATE = 200, TAPS = 6;                             // a tap answered later than this is slow; three of the last six are too many
   const SMOOTH = 21, ROUGH = 25;                          // thousandths of a second from one picture to the next: about 48 and 40 a second
   const HELPS = .06;                                      // an effect that makes less difference than this may stay

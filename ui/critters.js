@@ -157,7 +157,7 @@
       this.lying = new Spring(0, 40, 1);
       this.springs = [this.turn, this.crouch, this.stretch, this.pitch, this.head, this.tail, this.lag, this.lying, ...this.legs];
       this.k = 1; this.hw = 32; this.memo = new Map();
-      this.queue = Promise.resolve(); this.pending = 0; this.token = 0; this.hurry = false; this.scene = false; this.asleep = false;
+      this.queue = Promise.resolve(); this.pending = 0; this.token = 0; this.scene = false; this.asleep = false;
     }
     size() { const w = this.el.offsetWidth || 64; this.hw = w / 2; this.k = w / 64; }
     free() { return !this.pending && !this.scene && !this.goal && !this.pose && !this.asleep && this.ground && !this.perch && !this.prep; }
@@ -176,9 +176,8 @@
     // Head for a place; resolves true on arrival, false if it went away or another errand took over.
     go(at, o = {}) {
       this.arrive(false);
-      if (this.hurry) return Promise.resolve(false);       // dropped for something more pressing (see do)
       return new Promise(resolve => {
-        this.goal = { at, resolve, pace: o.speed || "errand", lift: o.lift, reach: o.reach, quick: o.quick,
+        this.goal = { at, resolve, pace: o.speed || "errand", lift: o.lift, reach: o.reach,
                       jump: o.lift != null, lost: 0 };
         crew.start();
       });
@@ -187,7 +186,6 @@
     // A short movement of the body (a paw, a nod, a play bow…); resolves when it ends.
     act(name, ms) {
       this.endPose(false);
-      if (this.hurry) return Promise.resolve(false);
       return new Promise(resolve => {
         this.pose = { name, t0: performance.now(), dur: still.matches ? 1 : ms, resolve, done: false };
         if (name === "cheer" || name === "startle") this.hop((name === "cheer" ? 28 : 20) * this.k);
@@ -202,14 +200,13 @@
       if (t) this.launch(at, lift, { x: this.x, y: t.y });
     }
     // Take off on a ballistic arc that lands on `t`: high enough to clear the way, quick enough to look athletic.
-    // `most`: the longest the flight may take (a quick errand dashes there in one snappy leap, under stronger gravity)
-    launch(at, lift, t, most = .82) {
+    launch(at, lift, t) {
       const m = this.m, k = this.k, x0 = this.x, y0 = this.y, dx = t.x - x0;
       const rise = lift ?? (16 * k + Math.abs(dx) * m.arc + Math.abs(t.y - y0) * .06);
       const high = Math.max(y0, t.y) + 8 * k;              // the arc tops out below the top of the screen
       const top = clamp(Math.max(y0, t.y) + rise, high, Math.max(high, floorTop() - 54 * k));
       let G = m.gravity;
-      const T = Math.sqrt(2 * (top - y0) / G) + Math.sqrt(2 * (top - t.y) / G), dur = clamp(T, Math.min(.26, most), most);
+      const T = Math.sqrt(2 * (top - y0) / G) + Math.sqrt(2 * (top - t.y) / G), dur = clamp(T, .26, .82);
       G *= (T / dur) ** 2;
       this.vy = Math.sqrt(2 * G * (top - y0)); this.vx = dx / dur;
       this.flight = { at, g: G, y0, t: 0, T: dur };
@@ -246,10 +243,7 @@
       for (const s of this.springs) s.step(h);
       const m = this.m, k = this.k, g = this.goal;
       if (g) { if (this.gv) g.lost = 0; else if ((g.lost += h) > .35) this.arrive(false); }
-      if (this.flight) {                             // the visitor is waiting: turn round in the air, never finish a leap first
-        if (g?.quick && this.gv && this.flight.at !== g.at) this.launch(g.at, g.lift, this.gv, g.quick);
-        return this.fly(h);
-      }
+      if (this.flight) return this.fly(h);
       if (this.perch) {                              // ride along with what it stands on; fall if it goes away
         const p = this.pv;
         if (!p) { this.fall(); return this.fly(h); }
@@ -267,8 +261,8 @@
           }
         } else if (!this.perch && adx > (g.reach ?? m.reach) * k) { want = sign(dx) * this.cruise(g.pace, adx); steer = true; }
         else if (!this.prep) {                         // gather itself, then jump: a beat when running, longer from a stand
-          this.prep = { at: g.at, lift: g.lift, most: g.quick,
-                        left: g.quick ? .03 : (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
+          this.prep = { at: g.at, lift: g.lift,
+                        left: (Math.abs(this.vx) > m.play * k * .45 ? .07 : .15) * m.prep };
         }
       }
       if (this.prep) {
@@ -276,7 +270,7 @@
         this.vx *= Math.exp(-h * 6);
         if ((p.left -= h) <= 0) {
           this.prep = null;
-          if (this.goal && this.goal.at === p.at && this.gv) this.launch(p.at, p.lift, this.gv, p.most);
+          if (this.goal && this.goal.at === p.at && this.gv) this.launch(p.at, p.lift, this.gv);
         }
       } else {
         let a = steer ? clamp((want - this.vx) * 12, -m.accel * k, m.accel * k) : -this.vx * 10;
@@ -457,17 +451,14 @@
       bump(target);
     }
     // errands from the visitor run one after another; if clicks come faster than it can run, extra ones are skipped.
-    // An `urgent` one (the visitor is waiting on it) is never skipped: whatever it is doing is cut short, every step
-    // still to come of earlier errands ends at once, and it starts as soon as they have.
-    do(task, urgent) {
-      if (this.pending > 1 && !urgent) return;
+    do(task) {
+      if (this.pending > 1) return;
       this.pending++;
       this.token++; this.scene = false;
-      if (urgent) { this.hurry = true; this.arrive(false); this.endPose(false); }
       clearTimeout(this.homeT);
       if (this.asleep) wakeAll();
       crew.start();
-      this.queue = this.queue.then(() => { if (urgent) this.hurry = false; return crew.can() ? task() : null; }).catch(() => {})
+      this.queue = this.queue.then(() => crew.can() ? task() : null).catch(() => {})
         .finally(() => { this.pending--; this.homeSoon(); });
     }
     // back down to the bottom of the screen, near its friend, once nothing else is asked of it
@@ -772,14 +763,13 @@
 
   // ---------- what they do for you ----------
   const element = t => typeof t === "function" ? t() : t;
-  // bound up onto it and press it with a paw; `contact` runs the moment the paw comes down
-  async function tap(c, target, rel, contact, how) {
-    if (!await c.go(spot(target, rel), how)) return false;
-    const done = c.act("tap", how?.quick ? 230 : 380);
-    await wait(still.matches ? 0 : how?.quick ? 55 : 150);
+  // bound up onto it and press it with a paw
+  async function tap(c, target, rel) {
+    if (!await c.go(spot(target, rel))) return false;
+    const done = c.act("tap", 380);
+    await wait(still.matches ? 0 : 150);
     ripple(c.x, floorTop() - c.y);
     bump(element(target));
-    contact?.();
     await done;
     return true;
   }
@@ -806,8 +796,13 @@
   function react(t, at) {
     const rel = el => at == null ? null : at - el.getBoundingClientRect().left;
     if (t.matches(".star")) {
-      if (performance.now() - starAsked < 400) return;     // the board asked for this one (below)
-      return beaver.do(() => tap(beaver, t));            // signed out: the sign-in comes up, the beaver pats the star
+      // the board has changed the star already; a job just starred is hauled up to Starred. The list may be redrawn
+      // meanwhile, so the star is found again by its job.
+      const label = "★ " + titleNear(t), live = () => (t.isConnected && t.getClientRects().length ? t : null)
+        || [...document.querySelectorAll(".star")].find(b => b.dataset.key === t.dataset.key && b.getClientRects().length);
+      return beaver.do(async () => {
+        if (await tap(beaver, live) && live()?.getAttribute("aria-pressed") === "true") await carry(beaver, live, document.getElementById("library"), label);
+      });
     }
     if (t.matches("a.row")) {
       const pane = document.getElementById("pane");
@@ -819,73 +814,21 @@
       return fox.do(() => wide ? carry(fox, row, pane, label, r) : tap(fox, () => document.querySelector(".reading .post h2")));
     }
     if (t.matches(".go")) {
-      if (performance.now() - moveAsked < 400) return;     // the board asked for this one (below)
-      const stage = (t.dataset.f || "").split("|").pop();
-      const tab = document.querySelector(`.tk-tabs .stage-${CSS.escape(stage)}`);
-      const label = t.closest(".tk-card")?.querySelector(".t")?.textContent?.trim() || "Job";
-      return beaver.do(() => tab ? carry(beaver, t, tab, label) : tap(beaver, t));
+      // a step on the Tracker: the card is on its way to its new stage, and the beaver hauls the job into that stage's tab;
+      // with the tabs scrolled away it cheers at the card's new place
+      const stage = (t.dataset.f || "").split("|").pop(), id = t.closest(".tk-card")?.id, label = titleNear(t);
+      const tab = () => document.querySelector(`.tk-tabs .stage-${CSS.escape(stage)}`), card = () => document.getElementById(id);
+      return beaver.do(async () => {
+        await wait(140);
+        const r = visible(tab());
+        if (r && r.bottom > headBottom() + 8) return carry(beaver, card() && card, tab, label);     // clear of the sticky header
+        if (await tap(beaver, card) && tab()) await beaver.act("cheer", 560);
+      });
     }
     if (t.matches(".actions a")) return fox.do(async () => { if (await tap(fox, t, rel(t))) await fox.act("cheer", 560); });
     if (t.matches("input[type=search], input[type=text]")) return;          // typing is handled below
     fox.do(() => tap(fox, t, rel(t)));
   }
-  // A tap the visitor makes that waits for a paw (a star, a step on the Tracker): the board asks, holding
-  // the change, and sets nothing if no helper comes (they are off, still, or the thing is off screen), so it happens at
-  // once. Otherwise the helper drops whatever it is doing, dashes over in one quick leap (shorter the closer it is) and
-  // presses it, and `ask.show` makes the change under its paw; then `after` runs. The visitor is waiting, so all of it
-  // takes about a third of a second (the tap still feels answered at once), and the board never waits longer than `wait`.
-  function press(c, ask, target, rel, after) {
-    ask.wait = 650;
-    c.do(async () => {
-      const at = spot(target, rel)(), far = at ? Math.hypot(at.x - c.x, at.y - c.y) : 0;
-      const how = { reach: 4000, quick: clamp(.13 + far / 5200, .15, .26) };
-      if (!await tap(c, target, rel, () => ask.show(element(target)), how)) return ask.show();
-      await after?.();
-    }, true);
-  }
-  const ready = el => helpersOn() && !booting && !still.matches && visible(el);
-  // On a device that needs it to stay smooth ("save-helpers", smooth.js) nothing waits for them: the change comes first and
-  // they come after it (react).
-  const slow = () => root.classList.contains("save-helpers");
-
-  // A star (the board's "jobstar"): the beaver presses it, the star turns on (or off) under its paw, and a job starred
-  // is hauled up to Starred. The list may be redrawn meanwhile, so the star is found again by its job key.
-  let starAsked = 0;
-  document.addEventListener("jobstar", e => {
-    if (slow()) return;
-    const ask = e.detail, key = ask.key;
-    starAsked = performance.now();
-    if (ask.cancel || !ready(ask.button)) return;   // a second tap before the paw came down: the trip ends in a pat
-    const live = () => (ask.button.isConnected && ask.button.getClientRects().length ? ask.button : null)
-      || [...document.querySelectorAll(".star")].find(b => b.dataset.key === key && b.getClientRects().length);
-    press(beaver, ask, live, null, async () => {
-      if (ask.on && ask.isOn()) await carry(beaver, live, document.getElementById("library"), "★ " + ask.title);
-    });
-  });
-
-  // A step on the Tracker (the board's "jobmove": applied, an interview, an outcome): the beaver presses the button,
-  // the card glides to its new stage under its paw, and the beaver picks the job up and hauls it into that stage's tab;
-  // with the tabs scrolled away, after the card to its new place; if the card stayed put, it gives a little cheer.
-  let moveAsked = 0;
-  document.addEventListener("jobmove", e => {
-    if (slow()) return;
-    const ask = e.detail;
-    moveAsked = performance.now();
-    if (!ready(ask.button)) return;
-    const live = () => ask.button.isConnected ? ask.button : document.querySelector(`[data-f="${CSS.escape(ask.f)}"]`);
-    const tab = () => document.querySelector(`.tk-tabs .stage-${CSS.escape(ask.stage)}`);   // redrawn with the board
-    // on screen and clear of the sticky header (where a tab can be tucked away)
-    const shows = el => { const r = visible(el); return r && r.bottom > headBottom() + 8 ? r : null; };
-    const card = () => document.getElementById(ask.card), top = r => r ? r.top + scrollY : null, was = top(shows(card()));
-    press(beaver, ask, live, null, async () => {
-      await wait(140);                       // the card is on its way to its new place
-      const now = top(shows(card()));
-      const to = shows(tab()) ? tab : now != null && was != null && Math.abs(now - was) > 30 ? card : null;
-      if (to) await carry(beaver, null, to, ask.title);
-      else await beaver.act("cheer", 560);
-    });
-  });
-
   let typingT;
   document.addEventListener("input", e => {
     if (!helpersOn() || booting || still.matches || !e.target.matches("#q")) return;
