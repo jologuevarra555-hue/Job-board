@@ -8,6 +8,8 @@ name: Publish site
 # While the repository variable JF_BOARD_HIDDEN is "yes" the site is published without any job. The private dashboard sets it
 # (the tab "Show or hide jobs"); every run reads it, so the jobs stay hidden until the owner shows them again.
 #
+# JF_EMPLOYER_CHOICES takes single employers off the board (the list on that tab; pipeline/employer_choices.py).
+#
 # Needs Settings > Pages > Source set to "GitHub Actions".
 on:
   workflow_dispatch:
@@ -44,6 +46,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       BOARD_HIDDEN: ${{ vars.JF_BOARD_HIDDEN }}
+      EMPLOYER_CHOICES: ${{ vars.JF_EMPLOYER_CHOICES }}
     timeout-minutes: 30      # about 2 now; it grows with the number of jobs (free: GitHub allows up to 360)
     steps:
       - name: Get the interface and build code
