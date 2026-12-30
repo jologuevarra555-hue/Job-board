@@ -248,6 +248,46 @@ function makeReviewKey() {
   return "Saved. Copy the key from the log below into GitHub.";
 }
 
+// ---- The timer of "Take in jobs" ------------------------------------------------------------------------------------
+// The owner's computer leaves its jobs in the public project job-inbox. GitHub's own timer often runs hours late, so this one looks
+// every 15 minutes (set up once with setupJobTimer) and starts the workflow when a delivery waits there. The two notes are only
+// compared: the workflow checks everything itself (scripts/take_in.py).
+const RAW = "https://raw.githubusercontent.com/";
+function deliveryNumber_(place) {
+  const res = UrlFetchApp.fetch(RAW + place + "?t=" + Date.now(),{muteHttpExceptions:true}), code = res.getResponseCode();
+  if (code === 404) return "";
+  if (code !== 200) throw Error("error " + code);
+  const {id} = JSON.parse(res.getContentText());
+  if (!/^\d{8}T\d{6}$/.test(id)) throw Error("no proper number");
+  return id;
+}
+function checkForNewJobs() {
+  let made, taken;
+  try {
+    made = deliveryNumber_("jologuevarra555-hue/job-inbox/main/delivery.json");
+    taken = deliveryNumber_(REPO + "/main/data/delivery.json");
+  } catch (e) {
+    console.warn("The delivery could not be read (" + e.message + "). Trying again in 15 minutes.");
+    return;
+  }
+  if (!made || made === taken) return;
+  const store = PropertiesService.getScriptProperties(), last = (store.getProperty("takeIn") || "").split(" ");
+  if (last[0] === made && Date.now() - Number(last[1]) < 55 * 60000) return;      // it is being taken in: once an hour is enough
+  const code = github_("/actions/workflows/take-in.yml/dispatches",{method:"post",contentType:"application/json",
+    payload:JSON.stringify({ref:"main"})}).getResponseCode();
+  // Google emails the owner about a timer that fails, so an expired key is noticed.
+  if (code !== 204) throw Error("GitHub did not start Take in jobs (error " + code + "). GITHUB_REVIEW_TOKEN may have expired.");
+  store.setProperty("takeIn",made + " " + Date.now());
+}
+function setupJobTimer() {
+  owner_();
+  for (const t of ScriptApp.getProjectTriggers())
+    if (t.getHandlerFunction() === "checkForNewJobs") ScriptApp.deleteTrigger(t);
+  ScriptApp.newTrigger("checkForNewJobs").timeBased().everyMinutes(15).create();
+  checkForNewJobs();
+  console.log("Done: new jobs from your computer are looked for every 15 minutes.");
+}
+
 // ---- Collection health --------------------------------------------------------------------------------
 // The numbers come from health.json, which the site build writes after every collection (pipeline/health.py: the same
 // checks as the Collection health page Codex made for your PC). Run history comes from GitHub's list of workflow runs.

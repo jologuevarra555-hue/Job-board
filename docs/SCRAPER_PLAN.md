@@ -18,7 +18,9 @@ moves to a server later. Scrapling becomes the only reader and Firecrawl is drop
 **Step 5, second half (built 2026-12-30, waits for the switch):**
 - `scraper start` on the owner's computer collects every 3 hours (`jobs/collect.py` in the fork). A box of its own (`jobs/courier.py`) leaves the jobs in the public
   project `job-inbox`. Its deploy key opens that project only, so a stolen key changes neither Job Finder nor the site.
-- `scripts/take_in.py` checks a delivery and puts it into `data/`; the workflow "Take in jobs" looks for one three times an hour, saves it and publishes.
+- `scripts/take_in.py` checks a delivery and puts it into `data/`; the workflow "Take in jobs" saves it and publishes.
+- GitHub runs its timers only a few times a day, so the owner's dashboard starts "Take in jobs" (`checkForNewJobs` in `reports/owner.gs`, every 15 minutes).
+- A delivery taken in late does not shut out the next one: `versions` in `data/delivery.json` says which saved versions are the computer's own.
 - **The switch** is the branch with the workflow files ("Switch: the owner's computer collects"), which the owner merges by hand **after** the first delivery lies in `job-inbox`.
   It ends the schedules of Collect jobs and Workday catch-up; both can still be started by hand. The owner does not want GitHub as a standby (2026-12-30): when the
   computer is off, nothing is collected. "New employers" still reads an employer once on GitHub when a chat adds it.

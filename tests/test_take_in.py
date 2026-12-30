@@ -75,6 +75,23 @@ class TakeIn(unittest.TestCase):
         self.assertEqual(self.take(), ["beta"])
         self.assertEqual(len(self.read(NAME)["postings"]), 3)
 
+    def test_a_delivery_taken_in_late_does_not_shut_out_the_next_one(self):
+        """The computer began its next rounds before GitHub took in the last one, so all of them say the same first version."""
+        empty = "data/empty_lists.json"
+        for n in (2, 3, 4):
+            wait = {"since": "2026-12-29T01:00:00+00:00", "readings": n}
+            self.deliver({NAME: jobs("acme", *range(n)), empty: {"beta": wait}})
+            self.assertEqual(self.take(), ["acme"])
+            self.assertEqual((len(self.read(NAME)["postings"]), self.read(empty)), (n, {"beta": wait}))
+            subprocess.run(["git", "-C", str(self.root), "add", "-A"], check=True)
+            if n == 3:                       # the save leaves out a file in which nothing real changed: the version before it stays
+                subprocess.run(["git", "-C", str(self.root), "checkout", "-q", "HEAD", "--", NAME], check=True)
+            self.commit(self.root, {})
+        self.commit(self.root, {NAME: jobs("acme", 7)})            # now somebody else did save it
+        self.deliver({NAME: jobs("acme", *range(5)), empty: {"beta": wait}})
+        self.assertEqual(self.take(), [])
+        self.assertEqual(len(self.read(NAME)["postings"]), 1)
+
     def test_unknown_switched_off_and_paused_employers_are_left_out(self):
         self.deliver({f"data/raw/{s}/postings.json": jobs(s, 1) for s in ("who", "off")} | {NAME: jobs("acme", 1, 2)})
         self.assertEqual(self.take(JF_SOURCE_HOLDS='["acme"]'), [])

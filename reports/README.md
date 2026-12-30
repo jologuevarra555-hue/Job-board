@@ -34,6 +34,13 @@ Setup, once:
    properties, add it as `GITHUB_REVIEW_TOKEN`. Renew it before it expires.
 5. Run `setupCodeReviewEmails` once in the editor to get an email when something new is waiting.
 
+## The timer of "Take in jobs"
+
+`checkForNewJobs` looks every 15 minutes whether the owner's computer delivered jobs and starts the workflow "Take in jobs" with
+`GITHUB_REVIEW_TOKEN`. GitHub's own timer is only the reserve: it runs a few times a day at best (measured 2026-12-30).
+Setup, once: paste the newest owner code (or only this section, at the end), save, and run `setupJobTimer` in the editor.
+A timer uses the saved code, so no new deployment is needed.
+
 ## Collection health (owner dashboard)
 
 The Collection health tab shows the same checks as the Collection health page Codex made for the owner's PC

@@ -258,6 +258,40 @@ test("new held changes are emailed once",()=>{
   assert.match(mails[0].subject,/1 change waiting/);
   assert.match(mails[0].body,/Reaches for passwords or keys/);
 });
+test("a waiting delivery of the owner's computer is taken in, once an hour at most",()=>{
+  const {owner} = codeFixture([]);
+  const started = [], ids = {inbox:"20261230T072344",main:"20261230T051322"};
+  let code = 204, now = 1800000000000;
+  owner.Date.now = () => now;
+  owner.console = {warn(){},log(){}};
+  const answer = (code,text="") => ({getResponseCode:()=>code,getContentText:()=>text});
+  owner.UrlFetchApp = {fetch:(url,options)=>{
+    if (url.endsWith("/take-in.yml/dispatches")) { started.push(options); return answer(code); }
+    const id = ids[url.includes("/job-inbox/") ? "inbox" : "main"];
+    return id ? answer(200,JSON.stringify({id})) : answer(404);
+  }};
+  const runs = () => { owner.checkForNewJobs(); return started.length; };
+  assert.equal(runs(),1);
+  assert.deepEqual(JSON.parse(started[0].payload),{ref:"main"});
+  assert.equal(started[0].headers.Authorization,"Bearer github_pat_x");
+  now += 15 * 60000;
+  assert.equal(runs(),1);                                                  // still being taken in
+  now += 45 * 60000;
+  assert.equal(runs(),2);                                                  // it failed: again
+  ids.main = ids.inbox;
+  now += 3600000;
+  assert.equal(runs(),2);
+  ids.inbox = "20261230T102344"; code = 403;
+  assert.throws(runs,/expired/);                                           // Google emails the owner about it
+  code = 204;
+  assert.equal(runs(),4);                                                  // and the next check tries again
+  for (const id of ["","../x"]) { ids.inbox = id; assert.equal(runs(),4); }
+  const timers = ["checkForNewJobs","checkCodeReviewAndEmail"].map(name => ({getHandlerFunction:()=>name})), made = [];
+  owner.ScriptApp = {getProjectTriggers:()=>[...timers],deleteTrigger:t=>timers.splice(timers.indexOf(t),1),
+    newTrigger:name=>({timeBased:()=>({everyMinutes:n=>({create:()=>made.push([name,n])})})})};
+  owner.setupJobTimer();
+  assert.deepEqual([made,timers.length],[[["checkForNewJobs",15]],1]);
+});
 test("makeReviewKey saves a long random key for the owner only",()=>{
   const {owner} = fixture();
   let n = 0;

@@ -11,7 +11,9 @@ key can leave jobs there and nothing more. That is why nothing in a delivery is 
  * an employer whose jobs somebody else saved meanwhile keeps THEIR version; the computer gets it back before its next round;
  * a delivery in which most jobs have disappeared is not taken in at all.
 data/delivery.json says which delivery was taken in last. The computer waits for it before it begins afresh, and reads there which
-employers the owner paused (JF_SOURCE_HOLDS)."""
+employers the owner paused (JF_SOURCE_HOLDS). Its "versions" are for a delivery that was taken in late: by then the computer had begun
+its next round from the version before it, so what is saved here is its own earlier work, and not somebody else's."""
+import hashlib
 import json
 import os
 import re
@@ -87,6 +89,16 @@ def wait(note):
     return kept
 
 
+def short(blob) -> str:
+    return (blob or "")[:12]
+
+
+def blob_of(path: Path) -> str:
+    """The name git gives to this file's content."""
+    body = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(body) + body, usedforsecurity=False).hexdigest()
+
+
 def files_of(box) -> dict:
     """{name: blob} of the plain files in the delivery. A link, a program or a file that is too large ends it."""
     found = {}
@@ -126,6 +138,13 @@ def take(root=ROOT, inbox=INBOX, say=print) -> list:
             raise NotTaken(f"unexpected file {strange[0][:80]!r}")
 
         ours = save_data.files_in(root, "HEAD")
+        earlier = (read_json(root / TAKEN, default=None) or {}).get("versions") or {}
+
+        def its_own(name) -> bool:
+            """What is saved here is the version the computer began from, or what its deliveries since then made of that version."""
+            line = earlier.get(name) or [None]
+            return ours.get(name) == made_from[name] or (line[0] == short(made_from[name]) and short(ours.get(name)) in line)
+
         sources = cli.collection_sources(root)
         employers = {}
         for name in made_from:
@@ -136,7 +155,7 @@ def take(root=ROOT, inbox=INBOX, say=print) -> list:
             if sources.get(sid, {}).get("enabled", sid in sources) is False or sid not in sources:
                 say(f"{sid}: left out (not in sources.json, switched off or paused)")
                 continue
-            if any(ours.get(f) != made_from[f] for f in names):
+            if not all(its_own(f) for f in names):
                 say(f"{sid}: somebody else saved a newer version meanwhile. Theirs is kept.")
                 continue
             docs = {f: doc(f) for f in names}
@@ -149,9 +168,16 @@ def take(root=ROOT, inbox=INBOX, say=print) -> list:
             ready[sid] = docs
         if before >= MANY and after < before / 2:
             raise NotTaken(f"it would leave {after} of {before} jobs: that looks like a fault of the collection")
+        versions = {}
+
+        def put(name, value):
+            write_json_atomic(root / name, value)
+            line = [short(made_from[name]), short(ours.get(name)), short(blob_of(root / name))]
+            versions[name] = list(dict.fromkeys(line))
+
         for docs in ready.values():
             for name, value in docs.items():
-                write_json_atomic(root / name, value)
+                put(name, value)
 
         if TRIED in there:
             tried = {**cli.last_tried(root)}
@@ -163,11 +189,12 @@ def take(root=ROOT, inbox=INBOX, say=print) -> list:
             write_json_atomic(root / UNSAFE, {
                 sid: {"why": " ".join(str(row.get("why")).split())[:300], "since": str(row.get("since"))[:10]}
                 for sid, row in sorted(doc(UNSAFE).items()) if sid in sources and isinstance(row, dict)})
-        if EMPTY in there and ours.get(EMPTY) == made_from[EMPTY]:      # else a collection on GitHub counted meanwhile: its count stays
+        if EMPTY in there and its_own(EMPTY):      # else a collection on GitHub counted meanwhile: its count stays
             lines = {sid: wait(line) for sid, line in sorted(doc(EMPTY).items()) if sid in sources}
-            write_json_atomic(root / EMPTY, {sid: line for sid, line in lines.items() if line})
+            put(EMPTY, {sid: line for sid, line in lines.items() if line})
         holds = json.loads(os.environ.get("JF_SOURCE_HOLDS") or "[]")
-        write_json_atomic(root / TAKEN, {"id": n, "made": str(note.get("made"))[:25], "taken": utcnow(), "holds": holds})
+        write_json_atomic(root / TAKEN, {"id": n, "made": str(note.get("made"))[:25], "taken": utcnow(), "holds": holds,
+                                         "versions": versions})
     say(f"Delivery {n}: {len(ready)} employers taken in, {len(employers) - len(ready)} left out.")
     return sorted(ready)
 
