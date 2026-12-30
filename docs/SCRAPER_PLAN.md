@@ -25,6 +25,23 @@ moves to a server later. Scrapling becomes the only reader and Firecrawl is drop
 - Owner's holds (`JF_SOURCE_HOLDS`): held employers in a delivery are left out, and the computer learns them from `data/delivery.json`.
 - To go back: put the two schedules back and run `scraper stop`.
 
+## To do when the local collector is ready (the owner's reminder, 2026-12-30)
+Left by the chat that fixed the Workday line and the old jobs, which the owner archived. Tell the owner about the open points when the first round of
+`scraper start` is done, and cross off what is finished.
+1. **Old jobs, before the switch.** `pipeline/emptied.py` (Build 352) closes the jobs of an employer whose list stays empty. It counts in
+   `data/empty_lists.json`, which `scripts/take_in.py` does not know: a delivery with that file is refused as a whole ("unexpected file"), and without it the
+   count is lost, so old jobs never close. Take it in like `last_tried.json`, checked, with a test, and look whether `jobs/collect.py` and `jobs/courier.py` in
+   the fork send it and get it back. Their copy of Job Finder has to be Build 352 or later.
+2. **Then the switch, in this order:** `scraper start`, the first delivery lies in `job-inbox`, the owner merges the branch "Switch: the owner's computer
+   collects" by hand (it holds workflow files), "Take in jobs" takes the delivery in.
+3. **After the first round, check:** `[out_of_time]`, `[server_busy]` and HTTP 429 on Workday (137 employers on wd3; GitHub reads about 60 a run);
+   robot checks (228 on GitHub on 2026-12-29); employers that failed.
+4. **About two days after collecting works again,** look into `data/empty_lists.json`: AIG (15 jobs), rock, clessex, epl, epra, unitedwaycalgary, amex, banff,
+   bgcbigs and discoveryhouse should say "closed"; univcan, fesplanet, mbll and broadmeadcare after a week. Make sure that no employer with jobs was closed.
+5. **Until the switch GitHub collects.** No full collection had finished between 2026-12-29 17:07 UTC and this note: look whether the runs work again.
+6. **Still open:** Ribbon (HTTP 422), InspireHealth (500) and Ruban Rose (526) fail; Alzheimer Niagara's list was not found; St. Lawrence Parks has an expired
+   certificate and must not be read; about 4,700 Workday wd3 jobs had no description yet and fill in run by run.
+
 ## The main decisions
 | Question | Recommendation | Why |
 |---|---|---|
