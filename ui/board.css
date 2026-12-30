@@ -227,6 +227,9 @@ h1 em { color: var(--accent); }
 dialog, #calendar { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 dialog { width: min(500px, 96vw); max-height: 94dvh; }
 dialog::backdrop { background: #071f21a6; }
+/* The scrollbar's room is kept while a dialog hides it. Otherwise the page grows wider and jumps sideways on every computer whose
+   scrollbar takes up room (Windows), and the sky is drawn anew for the new width (sky.js), each time a dialog opens or closes. */
+:root { scrollbar-gutter: stable; }
 body:has(dialog[open]) { overflow: hidden; }
 fieldset { margin: 0; }
 legend, summary { font-weight: 600; }

@@ -175,7 +175,8 @@ def main():
     common = Counter(w for j in shown for w in words if w in f"{j['title']} {j['company']} {j['description']}".lower())
     word = min(words, key=common.__getitem__)
     with sync_playwright() as p:
-        browser = p.chromium.launch(**({"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}))
+        chrome = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
+        browser = p.chromium.launch(**chrome)
 
         # desktop
         pg = browser.new_page(viewport={"width": 1280, "height": 900})
@@ -201,7 +202,7 @@ def main():
         pg.click("#theme")
         pg.fill("#q", word)
         pg.wait_for_timeout(400)
-        titles = pg.locator(".row .t").all_inner_texts()
+        titles = pg.locator(".row .t").all_text_contents()       # inner texts are empty for cards off the screen (glass.css)
         check("search finds the job by a word of its title", any(with_text["title"] in t for t in titles), word)
         pg.fill("#q", "")
         pg.click("#lens")
@@ -336,6 +337,9 @@ def main():
         pg.close()
 
         growth.learns(browser, base, check)
+        with_scrollbars = p.chromium.launch(ignore_default_args=["--hide-scrollbars"], **chrome)
+        growth.steady(with_scrollbars, base, check)
+        with_scrollbars.close()
         growth.published_again(browser, base, check)
         larger = site.parent / "larger"
         shutil.copytree(site, larger, ignore=shutil.ignore_patterns("text", "search", "board", "*.json", "translate-*"))

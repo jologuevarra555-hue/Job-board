@@ -81,6 +81,9 @@ body::before {
   background: linear-gradient(90deg, transparent, rgb(255 252 235 / .95)); }
 /* a still sky is the same sky, stopped: each piece stays where it was on its way */
 .save-sky .sky *, .save-sky .pulse-dot::after { animation-play-state: paused; will-change: auto; }
+/* under an open dialog everything holds still, so that the device has its hands free for the dialog (class: smooth.js; critters.js and
+   sky.js too). Not "body:has(dialog[open]) .sky *": with that, every tick and keystroke makes the browser go over the whole page. */
+.covered .sky *, .covered .pulse-dot::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .sky * { animation-play-state: paused !important; transition: none !important; will-change: auto; } }
 
 /* Glass recipe */
@@ -166,10 +169,11 @@ input, select, #issueForm textarea { background: var(--glass-soft); border-color
 .sort [data-icon=down] { right: 14px; }
 .sort select { color: light-dark(#1f3a37, #dbe9e5); }
 .rows { gap: 12px; }
-/* A long list ("Show more", a few times): cards far off the screen are not drawn until they come near. Only where a card's shadow
-   and a star's sparks may still show past its edge (not in every browser). */
+/* Cards far off the screen are not worked out until they come near: opening or closing a dialog goes over everything on the page,
+   and most of that is cards nobody sees. --card: about how high one is (board.js cardHeight). Only where a card's shadow and a
+   star's sparks may still show past its edge (not in every browser). */
 @supports (content-visibility: auto) and (overflow-clip-margin: 1px) {
-  .rows.long li { content-visibility: auto; contain-intrinsic-size: auto var(--card, 190px); overflow-clip-margin: 40px; }
+  .rows li { content-visibility: auto; contain-intrinsic-size: auto var(--card, 190px); overflow-clip-margin: 40px; }
 }
 .row { transition: border-color .24s, box-shadow .24s, translate .3s cubic-bezier(.2, .8, .2, 1), scale .3s cubic-bezier(.2, .8, .2, 1); }
 @media (hover: hover) {

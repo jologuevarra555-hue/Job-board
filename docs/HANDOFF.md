@@ -320,6 +320,13 @@ Keep it that way:
 - **One live blur (`backdrop-filter`) only, behind the header.** Every other surface is denser glass (top of `ui/glass.css`).
 - **What moves for ever moves by `transform` or `opacity` only.** The sky (`ui/sky.js`) is drawn once and moved by the
   graphics chip; only the aurora is redrawn, small, 10 times a second.
+- **A dialog must not move the page behind it** (2026-12-30; the owner found Job Lens and filtering laggy and buggy). Hiding the page's
+  scrollbar made the page 15 px wider on Windows: it jumped sideways and the whole sky was drawn anew, at every opening and closing. The
+  automatic browser hides scrollbars, so no check saw it. Now the scrollbar's room is kept (`scrollbar-gutter`, `ui/board.css`), the sky and
+  the helpers stand still under a dialog (class `covered`, `ui/smooth.js`), and `steady` in `e2e/growth.py` checks it with scrollbars.
+  Longest click, browser slowed down 4 times: opening Job Lens 195 ms before, 94 after; the employers' list 163, 31; a letter in its search
+  129, 25; applying filters 164, 58.
+- **No style rule like `body:has(...) something *`:** each tick and keystroke then makes the browser go over the whole page. Use a class.
 - The search finds words in posting text from their beginning ("engin" finds "engineer"; "ware" does not find "software");
   titles, employers and places still match anywhere.
 
@@ -328,7 +335,7 @@ Keep it that way:
 |---|---|---|
 | every time the site is published | how many files the list, the posting text and the search are spread over, so that none gets larger; word groups that have grown large ("pro...") are split up; all files are packed once the site nears GitHub Pages' 1 GB | `pipeline/site_data.py`, limits at the top |
 | every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the timer is `timeout-minutes` in `publish-site.yml`) | `pipeline/workers.py` |
-| while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; long lists skip the cards that are off the screen | `ui/board.js` |
+| while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; cards off the screen are skipped, and the list of employers comes a screenful at once, the rest in slices | `ui/board.js` |
 | on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. Nothing is sent anywhere | `ui/smooth.js` |
 | every time the job list is saved | what does not fit in one file (90 MB; GitHub refuses 105) goes into the next: `jobs.json`, `jobs-2.json` ..., the same for `matches.json`. It starts at about 79,000 jobs | `write_list`, `read_list` in `pipeline/storage.py` |
 | when the site is published while a page is open | the page notices at the next file it needs and changes to the new list | `renew` in `ui/board.js`, `stamp` in `site_data.py` |

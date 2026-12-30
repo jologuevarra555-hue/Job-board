@@ -4,6 +4,8 @@
                                                      action may freeze the page for long, or for much longer than it does today
     learns(browser, base, check)                     ui/smooth.js in a real browser: on a computer that one effect slows down, that
                                                      effect goes, the others stay, and the next visit starts without it
+    steady(browser, base, check)                     opening and closing Job Lens leaves the page behind it where it is, also where
+                                                     scrollbars take up room (`browser`: one that shows them)
     published_again(browser, base, check)            the site is published again while a page is open: the page notices when it
                                                      needs a file, and changes to the new list by itself
 
@@ -66,6 +68,9 @@ def _use(browser, base: str) -> dict:
     step("sorting by new posts", lambda: page.select_option("#sort", "new"), "document.querySelectorAll('.row').length > 0", rest=600)
     step("choosing a province", lambda: page.select_option("#region", "ON"), f"{jobs} > 0 && {jobs} < {total}")
     step("opening Job Lens", lambda: page.click("#lens"), "/Show \\d/.test(document.getElementById('apply').textContent)")
+    step("choosing employers", lambda: page.click("#choose"), "document.querySelectorAll('#companies .employer').length > 20", rest=600)
+    step("looking up an employer", lambda: page.fill("#lookup", "c"), "!!document.querySelector('#companies h3')", rest=600)
+    page.click("#pickBack")
     page.click("#cancel")
     page.locator(".row").nth(1).click()
     page.wait_for_selector(".post .text", timeout=15000)
@@ -112,6 +117,30 @@ def learns(browser, base: str, check):
     page.wait_for_selector(".rows .row", state="attached")
     check("the next visit starts with what was learned", page.evaluate(off) == "save-glass", page.evaluate(off))
     context.close()
+
+
+def steady(browser, base: str, check):
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page.goto(base)
+    page.wait_for_selector(".sky-air > *", state="attached")
+    until(page, "document.querySelector('.rows .row') && !document.querySelector('.boot')")
+    page.wait_for_timeout(1500)
+    where = "[...document.querySelectorAll('.top, .controls, .rows .row')].slice(0, 3).map(e => Math.round(e.getBoundingClientRect().left * 10))"
+    check("this browser shows its scrollbar", page.evaluate("innerWidth > document.documentElement.clientWidth"))
+    before = page.evaluate(where)
+    page.evaluate("document.querySelector('.sky-air').firstElementChild.id = 'the-same-sky'")
+    page.click("#lens")
+    page.wait_for_timeout(700)
+    check("the page does not jump when Job Lens opens", page.evaluate(where) == before, f"{before}, then {page.evaluate(where)}")
+    check("and holds still behind it", page.evaluate(
+        "document.getAnimations().filter(a => a.playState === 'running' && a.effect.target?.closest('.sky')).length") == 0)
+    page.click("#cancel")
+    page.wait_for_timeout(700)
+    check("nor when it closes", page.evaluate(where) == before, f"{before}, then {page.evaluate(where)}")
+    check("the sky was not drawn anew for it", page.evaluate("!!document.getElementById('the-same-sky')"))
+    check("and moves again", page.evaluate(
+        "document.getAnimations().some(a => a.playState === 'running' && a.effect.target?.closest('.sky'))"))
+    page.close()
 
 
 def published_again(browser, base: str, check):

@@ -20,6 +20,12 @@
   const PICTURES = 50, DAY = 864e5, KEY = "jf-smooth";
   const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)");
 
+  // ---------- while a dialog is open ----------
+  // The page behind it holds still, on every device: the class "covered" on <html> stops the sky (glass.css) and the helpers
+  // (critters.js), which would otherwise be drawn anew behind it all the time and slow the dialog down.
+  const cover = () => root.classList.toggle("covered", !!document.querySelector("dialog[open]"));
+  new MutationObserver(cover).observe(root, { subtree: true, attributes: true, attributeFilter: ["open"] });
+
   // ---------- what is known about this device ----------
   // {off: the effects switched off, gain: {effect: how much smoother it is without}, kind: {effect: how that was measured},
   //  wait: days until the next try, next: when}

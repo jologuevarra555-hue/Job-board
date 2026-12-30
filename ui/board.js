@@ -645,10 +645,33 @@
     $("summary").textContent = pickedText();
     $("pickAll").textContent = picked.sectors.size || picked.include.size ? "Clear" : "Select all";
   }
-  // The list on the employers' own screen: over a thousand long, so a row is made when it is first shown.
+  // The list on the employers' own screen: thousands long. A row is made when it is first listed, and only what fits the screen
+  // comes at once (listEmployers); the rest follows in slices.
   // The search looks through all three categories, or only the one whose tab is pressed.
   const employerRow = e => e.row ??= el("label", {class: "employer"}, el("span", null, e.name),
     el("small", {"aria-label": e.count === 1 ? "1 job" : number(e.count) + " jobs"}, number(e.count)), el("input", {type: "checkbox", "data-employer": e.ids[0]}));
+  const tickRow = e => tick(e.row.lastChild, isPicked(e) ? "all" : "none");
+  const tickWhole = row => tick(row.lastChild, sectorState(row.lastChild.dataset.sector));
+  function listEmployers(all) {                         // employers, and what else stands between them
+    const turn = listEmployers.turn = (listEmployers.turn || 0) + 1;
+    let i = 0;
+    const some = goOn => {
+      const rows = [];
+      for (; i < all.length && goOn(); i++) {
+        const e = all[i], own = !(e instanceof Node);
+        rows.push(own ? employerRow(e) : e);
+        if (own) tickRow(e); else if (e.matches(".whole")) tickWhole(e);
+      }
+      return rows;
+    };
+    $("companies").replaceChildren(...some(() => i < 30));
+    if (i < all.length) soon(function more() {
+      if (turn !== listEmployers.turn) return;          // another list by now
+      const until = performance.now() + SLICE;
+      $("companies").append(...some(() => performance.now() < until));
+      if (i < all.length) soon(more);
+    });
+  }
   function showEmployers() {
     const q = plain($("lookup").value.trim());
     const tab = SECTORS.find(s => s.id === sectorTab), kind = tab ? tab.name.toLowerCase() + " " : "";
@@ -656,18 +679,15 @@
     $("lookup").placeholder = tab ? `Search ${kind}employers` : "Search all employers";
     $("lookup").setAttribute("aria-label", $("lookup").placeholder);
     const lists = (tab ? [tab] : SECTORS).map(s => [s, inSector(s.id).filter(e => e.plain.includes(q))]).filter(([, some]) => some.length);
-    $("companies").replaceChildren(...lists.flatMap(([s, some]) => [q ? el("h3", null, s.name) :
+    listEmployers(lists.length ? lists.flatMap(([s, some]) => [q ? el("h3", null, s.name) :
       el("label", {class: "employer whole"}, el("span", null, `All ${number(some.length)} ${s.name.toLowerCase()} employers`),
-        el("small", {"aria-label": number(sectorJobs(s.id)) + " jobs"}, number(sectorJobs(s.id))), sectorBox(s.id)), ...some.map(employerRow)]));
-    if (!lists.length) $("companies").append(el("p", {class: "nobody"},
-      `No ${kind}employer by that name has open jobs. Try a shorter word${tab ? ", or press All to search every category" : ""}.`));
-    tickEmployers();
+        el("small", {"aria-label": number(sectorJobs(s.id)) + " jobs"}, number(sectorJobs(s.id))), sectorBox(s.id)), ...some])
+      : [el("p", {class: "nobody"},
+        `No ${kind}employer by that name has open jobs. Try a shorter word${tab ? ", or press All to search every category" : ""}.`)]);
   }
   function tickEmployers() {
-    const first = new Map(employerList().map(e => [e.ids[0], e]));
-    for (const box of $("companies").querySelectorAll("input")) {
-      tick(box, box.dataset.sector ? sectorState(box.dataset.sector) : isPicked(first.get(box.dataset.employer)) ? "all" : "none");
-    }
+    $("companies").querySelectorAll(".whole").forEach(tickWhole);
+    for (const e of employerList()) if (e.row?.isConnected) tickRow(e);
   }
   function pickScreen(open) {
     $("lensMain").hidden = open;
@@ -969,14 +989,16 @@
       return card.li;
     });
     cards = now;
-    const rows = $("rows"), long = list.length > 2 * PAGE;
-    // on a long list the browser skips the cards that are off the screen (glass.css): it needs to know about how high one is
-    if (long && !rows.classList.contains("long") && rows.children.length > 10) rows.style.setProperty("--card", Math.round(rows.offsetHeight / rows.children.length - 12) + "px");
-    rows.classList.toggle("long", long);
-    const shown = rows.children;
+    const rows = $("rows"), shown = rows.children;
     let same = 0;
     while (same < shown.length && shown[same] === list[same]) same++;
     if (same === shown.length) rows.append(...list.slice(same)); else rows.replaceChildren(...list);
+  }
+
+  // The browser skips the cards that are off the screen (glass.css). It needs to know about how high one is: as the first ones here.
+  function cardHeight() {
+    const heights = Array.from($("rows").children).slice(0, 4).map(li => li.offsetHeight).filter(Boolean);
+    if (heights.length) $("rows").style.setProperty("--card", Math.round(heights.reduce((a, b) => a + b) / heights.length) + "px");
   }
 
   function applyFilters(f) {
@@ -1071,7 +1093,7 @@
   }
 
   const desktop = matchMedia("(min-width: 860px)");
-  desktop.addEventListener("change", () => draw());
+  desktop.addEventListener("change", () => { draw(); whenIdle(cardHeight); });
 
   // Not everything a page shows may be here yet: while the jobs come in, or while a search goes through them. The page then
   // stays as it is, and is drawn as soon as that has changed. `late`: such a page waits (and what draw was called with).
@@ -1900,6 +1922,7 @@
     if (!search.done) goOn();
     connect();
     draw();
+    for (const part of [cardHeight, cities, employerList]) whenIdle(() => part());       // so that Job Lens opens at once
     warmUp();
   }
   const NEWER = new Error("published again since");      // a file is for another list than the one it was asked for

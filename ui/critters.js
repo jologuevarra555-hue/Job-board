@@ -494,9 +494,15 @@
   const helpersOn = () => store.get("helpers-shown") !== "off";
   try { localStorage.removeItem("helpers"); } catch { /* storage off */ }
   let booting = root.classList.contains("booting"), scrollV = 0;
+  let covered = root.classList.contains("covered");      // under an open dialog (smooth.js) they hold still
+  new MutationObserver(() => {
+    if (covered === root.classList.contains("covered")) return;
+    covered = !covered;
+    crew.start();
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
   const crew = {
     list: [], raf: 0, pause: 0, last: 0,
-    can() { return helpersOn() && !still.matches && !document.hidden && !booting; },
+    can() { return !still.matches && !document.hidden && !booting && !covered && helpersOn(); },
     start() {
       if (this.raf || !this.can()) return;
       for (const c of this.list) c.el.classList.remove("dozing");
