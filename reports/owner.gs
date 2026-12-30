@@ -106,6 +106,10 @@ function review(action, data) {
       lock.releaseLock();
       return action === "postings" ? postings_() : setPostings_(data.hide);
     }
+    if (action === "employers" || action === "employersSet") {
+      lock.releaseLock();
+      return action === "employers" ? employers_() : setEmployers_(data);
+    }
     if (action === "code" || action === "decide" || action === "health" || action === "security") {  // these pages wait on GitHub: free the lock
       lock.releaseLock();
       return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) :
@@ -318,14 +322,54 @@ function postings_() {
 function setPostings_(hide) {
   if (typeof hide !== "boolean") throw Error("Invalid change.");
   if (!variableToken_()) throw Error("Nothing was changed. Add SOURCE_VARIABLE_TOKEN in Script properties first (see the setup guide).");
+  return {hidden:hide,...publishWith_(SWITCH,hide ? "yes" : "no")};
+}
+// Saves a setting that Publish site reads, then starts it.
+function publishWith_(name,value) {
   const flow = UrlFetchApp.fetch("https://raw.githubusercontent.com/" + REPO + "/main/.github/workflows/publish-site.yml",
     {muteHttpExceptions:true});
-  if (flow.getResponseCode() !== 200 || !flow.getContentText().includes("vars." + SWITCH))
+  if (flow.getResponseCode() !== 200 || !flow.getContentText().includes("vars." + name))
     throw Error("Nothing was changed. The new Publish site file is not merged on GitHub yet, so the switch would do nothing.");
-  saveVariable_(SWITCH,hide ? "yes" : "no");
+  saveVariable_(name,value);
   const code = github_("/actions/workflows/publish-site.yml/dispatches",{method:"post",contentType:"application/json",
     payload:JSON.stringify({ref:"main"})}).getResponseCode();
-  return {hidden:hide,started:code === 204,code};
+  return {started:code === 204,code};
+}
+// ---- The same for single employers (reports/public/employers.js) --------------------------------------------------------
+// JF_EMPLOYER_CHOICES holds {"rest":"show" or "hide","except":[employers that get the opposite]}; pipeline/employer_choices.py
+// reads it and explains how an employer is written. employer-choices.txt on the site is the fingerprint of what is live.
+const CHOICES = "JF_EMPLOYER_CHOICES";
+function fingerprint_(text) {
+  return Array.from(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,text)).map(b=>((b+256)%256).toString(16).padStart(2,"0")).join("");
+}
+function savedChoices_() {
+  const res = variable_("/" + CHOICES,{}), code = res.getResponseCode();
+  if (code === 404) return "";
+  if (code !== 200) throw Error("Could not read your employer choices from GitHub (error " + code +
+    "). SOURCE_VARIABLE_TOKEN may have expired, or it needs Variables: Read and write.");
+  return JSON.parse(res.getContentText()).value;
+}
+function employers_() {
+  if (!variableToken_()) return {ready:false};
+  const text = savedChoices_(), saved = text ? JSON.parse(text) : {rest:"show",except:[]};
+  let live = null;                                       // null: the site could not be checked
+  try {
+    const res = UrlFetchApp.fetch(SITE + "employer-choices.txt?t=" + Date.now(),{muteHttpExceptions:true});
+    const said = res.getResponseCode() === 200 ? res.getContentText().trim() : "";
+    if (/^[0-9a-f]{64}$/.test(said)) live = said === fingerprint_(text);
+  } catch (_) { /* the page says so */ }
+  return {ready:true,rest:saved.rest,except:saved.except,version:fingerprint_(text),live};
+}
+function setEmployers_({rest,except,version}) {
+  if (!["show","hide"].includes(rest) || !Array.isArray(except) || new Set(except).size !== except.length ||
+      !except.every(e => typeof e === "string" && e.length <= 200 && /^(?:[a-z0-9][a-z0-9-]*|@[a-z0-9.-]+|=[a-z0-9]+)$/.test(e)))
+    throw Error("Invalid change.");
+  if (!variableToken_()) throw Error("Nothing was changed. Add SOURCE_VARIABLE_TOKEN in Script properties first (see the setup guide).");
+  const text = JSON.stringify({rest,except:[...except].sort()});
+  if (text.length > 47000) throw Error("Nothing was changed. That is more separate choices than GitHub can keep (about 3,000). " +
+    "Use Hide all or Show all first, then change only the exceptions.");
+  if (fingerprint_(savedChoices_()) !== version) throw Error("Nothing was changed. The choices were changed in another window. Press Refresh first.");
+  return {...publishWith_(CHOICES,text),version:fingerprint_(text)};
 }
 // ---- Security: the last full security check and what the project's robots did most recently (reports/public/security.js) ----
 function security_() {

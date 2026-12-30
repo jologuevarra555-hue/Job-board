@@ -17,11 +17,13 @@ The site is the job board (pipeline/board.py, ui/board.*): every open job from e
                             packed from the size of the site, anew each time)
     employers/              the letter to employers with 800,000 made-up jobs (scripts/employers_page.py), also while jobs are hidden
     showing.txt             "yes", or "no" while the owner has hidden every job (below): the private dashboard reads it
+    employer-choices.txt    a fingerprint of the owner's choices per employer (below): the dashboard sees whether they are live
     health.json             collection health for the owner's private dashboard (pipeline/health.py): per-employer
                             status counted from the saved files, which are public in the repository anyway
 
 With BOARD_HIDDEN=yes (the owner's switch on the private dashboard, kept in the repository variable JF_BOARD_HIDDEN) the site is
 published without a single job, employer name or health report. The saved jobs in data/ are not touched, and collection goes on.
+EMPLOYER_CHOICES (the variable JF_EMPLOYER_CHOICES) takes single employers off the board: see pipeline/employer_choices.py.
 """
 import hashlib
 import json
@@ -37,7 +39,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from pipeline import emptied, health, injection, site_check  # noqa: E402
+from pipeline import emptied, employer_choices, health, injection, site_check  # noqa: E402
 from pipeline.board import DISPLAY_ZONE, PROVINCE_NAMES, Refusal, build_board, get_today  # noqa: E402
 from pipeline.site_data import advice, publish  # noqa: E402
 from scripts import employers_page  # noqa: E402
@@ -59,6 +61,7 @@ UI_FILES = ("board.js", "map.js", "clusters.js", "canada.json", "map-detail.json
 FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
 BOARD_HIDDEN = os.environ.get("BOARD_HIDDEN", "").strip().lower() == "yes"
+EMPLOYER_CHOICES = os.environ.get("EMPLOYER_CHOICES", "")
 PROJECT_KB = os.environ.get("PROJECT_KB", "")            # the project's size as GitHub counts it, from publish-site.yml
 REPORTS = "AKfycbwYWXWkg7W4W8SclON0r_lsHTk92C5Neoa-yiUcXCxrx5M-4BFCr7ee2PXnBNQMBl3E"  # Public Apps Script deployment ID
 INBOX = "AKfycbwhO1lIgW1M5d0bPuX6edDaMtAXPdIrrc7FyzMJyZfNLuKiuWz5syCyu-jchLZy8UVs"  # Owner-only Apps Script deployment ID
@@ -156,6 +159,7 @@ def write_interface(out: Path, showing=True):
     """Render the current pages and assets alongside the generated job files."""
     write_board(out)
     (out / "showing.txt").write_text("yes\n" if showing else "no\n", encoding="ascii")
+    (out / "employer-choices.txt").write_text(employer_choices.fingerprint(EMPLOYER_CHOICES) + "\n", encoding="ascii")
     (out / ".nojekyll").write_text("")
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     try:       # a problem with this page must never stop the job board from publishing (tests/test_site.py builds it before every merge)
@@ -211,6 +215,10 @@ def build_hidden(out: Path) -> dict:
 def build(out: Path) -> dict:
     began = time.monotonic()
     try:
+        choices = employer_choices.parse(EMPLOYER_CHOICES)
+    except ValueError as e:       # stop: the site stays as it is, and nobody the owner hid comes back by accident
+        raise SystemExit(f"build_site: the owner's choices per employer (JF_EMPLOYER_CHOICES) could not be read ({e}). Nothing was published.")
+    try:
         data = build_board(ROOT, workers=None)
     except Refusal as e:
         raise SystemExit(f"build_site: {e}")
@@ -221,9 +229,11 @@ def build(out: Path) -> dict:
     labour = ROOT / "data" / "labour.json"      # Statistics Canada figures (pipeline/labour.py), when saved
     if labour.is_file():
         shutil.copyfile(labour, out / "labour.json")
+    everything = data                                # collection health also covers the employers visitors do not see
+    data = employer_choices.only_shown(data, json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))["sources"], choices)
     data = {**data, "fit": publish(data, out)}       # a copy: the board itself stays as it came, or building it again would publish "fit"
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
-        report = health.report(ROOT, data=data)
+        report = health.report(ROOT, data=everything)
         report["recommendations"][:0] = (injection.to_review(data["hidden"]) + site_check.to_review(ROOT) + emptied.to_review(ROOT) + advice(data["fit"])
                                            + slow(time.monotonic() - began, minutes_allowed())
                                            + history(PROJECT_KB))

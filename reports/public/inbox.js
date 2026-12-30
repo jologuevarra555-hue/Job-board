@@ -26,6 +26,7 @@ function hide() {
   reports = [];
   health = healthRequest = null;
   window.jobSources?.clear();
+  window.employerSwitches?.clear();
   window.houseSecurity?.clear();
   $("desk").hidden = $("session").hidden = true;
   $("timerNote").textContent = "";
@@ -242,7 +243,7 @@ function page(which) {
     $(tab).setAttribute("aria-pressed", String(name === which));
   }
   if (which === "code" && !codeLoaded) loadCode();
-  if (which === "postings") loadPostings();
+  if (which === "postings") { loadPostings(); window.employerSwitches.open(); }
   if (which === "sources") window.jobSources.open();
   if (which === "security") window.houseSecurity.open();
   if (which === "health") {
@@ -483,7 +484,7 @@ function renderHealth() {
     when(m.newest) + " · Edmonton time" : health.problem;
   $("healthCards").replaceChildren(...(r ? [
     ["Needs attention", attention, fmt(m.employers) + " employers"],
-    ["Open jobs on the board", m.open, "Shown to visitors now"],
+    ["Open jobs on the board", m.open, "Hidden employers included"],
     ["New in the last day", m.day, "First seen in 24 hours"],
     ["New in the last week", m.week, "Includes the last day"],
     ["No description", m.missing, "Open jobs without posting text"]] : []).map(([label,value,caption]) => {

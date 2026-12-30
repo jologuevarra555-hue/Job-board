@@ -45,13 +45,17 @@
   </nav>
   <div id="postingsPage" hidden>
     <div class="row"><h1>Show or hide jobs</h1><button id="postingsRefresh">Refresh</button></div>
+    <h2>Every job at once</h2>
     <section class="flag" id="postingsState"><h2 id="postingsTitle" role="status">Checking your site…</h2><p id="postingsText"></p>
       <div class="decide"><button id="postingsHide" class="reject" hidden>Hide all job postings</button>
         <button id="postingsShow" class="primary" hidden>Show job postings again</button></div>
       <p id="postingsSaid" role="status"></p></section>
+    <h2>One employer at a time</h2>
+    <div id="employerSwitches"></div>
     <h2>What hiding does</h2>
     <ul>
-      <li>Every job, employer name and posting text is taken off your site. Visitors read “Job postings are hidden for now.”</li>
+      <li>Hide an employer: its name, jobs and posting text are taken off your site. All other employers stay as they are.</li>
+      <li>Hide all job postings: the same for everybody, whatever the list of employers says. Visitors read “Job postings are hidden for now.”</li>
       <li>Your site stays online. Accounts, stars and trackers stay as they are, and people who starred a job still see their own saved copy of it.</li>
       <li>Collection keeps running, so the board is up to date when you show it again.</li>
       <li>It can take about 10 minutes to reach every visitor. A page that is already open keeps its jobs until it is reloaded.</li>
@@ -123,6 +127,7 @@
 <link rel="stylesheet" href="/sources.css">
 <script src="/inbox.js"></script>
 <script src="/sources.js"></script>
+<script src="/employers.js"></script>
 <link rel="stylesheet" href="/security.css">
 <script src="/security.js"></script>
 </html>

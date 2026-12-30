@@ -328,11 +328,46 @@ test("the switch changes nothing it cannot carry out, and says so",()=>{
   assert.equal(switchFixture({live:"<html>"}).owner.review("postings",{}).live,"");
   assert.throws(()=>switchFixture({value:"yes",read:500}).owner.review("postings",{}),/error 500/);
 });
+const plainCopy = value => JSON.parse(JSON.stringify(value));
+test("employers are shown or hidden one by one: the choices are saved, then the site is published",()=>{
+  const {owner,calls,state} = switchFixture({flow:"vars.JF_EMPLOYER_CHOICES"});
+  const first = plainCopy(owner.review("employers",{}));
+  assert.deepEqual([first.ready,first.rest,first.except,first.live],[true,"show",[],null]);         // no answer from the site
+  const except = ["zeta","acme","@example.ca","=cityofsomewhere"];
+  assert.equal(owner.review("employersSet",{rest:"show",except,version:first.version}).started,true);
+  assert.equal(state.value,'{"rest":"show","except":["=cityofsomewhere","@example.ca","acme","zeta"]}');
+  assert.match(calls.at(-1).url,/publish-site\.yml\/dispatches$/);
+  const made = calls.find(c => c.options.method === "post" && c.url.endsWith("/actions/variables"));
+  assert.equal(JSON.parse(made.options.payload).name,"JF_EMPLOYER_CHOICES");
+  const now = plainCopy(owner.review("employers",{}));
+  assert.deepEqual(now.except,["=cityofsomewhere","@example.ca","acme","zeta"]);
+  assert.equal(now.version,createHash("sha256").update(state.value).digest("hex"));      // the same as pipeline/employer_choices.py
+  assert.throws(()=>owner.review("employersSet",{rest:"hide",except:[],version:first.version}),/another window/);
+  assert.equal(owner.review("employersSet",{rest:"hide",except:[],version:now.version}).started,true);
+  const fetch = owner.UrlFetchApp.fetch;
+  for (const [said,live] of [[state.value,true],["older",false]]) {
+    owner.UrlFetchApp.fetch = (url,options) => url.includes("employer-choices.txt") ? {getResponseCode:()=>200,
+      getContentText:()=>createHash("sha256").update(said).digest("hex") + "\n"} : fetch(url,options);
+    assert.equal(owner.review("employers",{}).live,live);
+  }
+});
+test("choices for employers that cannot be kept or carried out change nothing",()=>{
+  const {owner,state,calls} = switchFixture({flow:"vars.JF_BOARD_HIDDEN"});
+  const {version} = owner.review("employers",{});
+  assert.throws(()=>owner.review("employersSet",{rest:"show",except:["acme"],version}),/not merged/);
+  for (const bad of [{rest:"all",except:[]},{rest:"show"},{rest:"show",except:["a","a"]},{rest:"show",except:["A b"]},{rest:"show",except:[1]}])
+    assert.throws(()=>owner.review("employersSet",{...bad,version}),/Invalid/);
+  const lots = Array.from({length:5000},(_,i)=>"employer-" + i);
+  assert.throws(()=>owner.review("employersSet",{rest:"show",except:lots,version}),/more separate choices/);
+  assert.equal(state.value,null);
+  assert.ok(!calls.some(c => c.url.includes("dispatches")));
+});
 test("only the unlocked owner reaches the switch",()=>{
   const {owner,calls} = switchFixture();
-  for (const op of ["postings","postingsSet"]) assert.throws(()=>owner.review(op,{hide:true,token:"a".repeat(64)}),/Locked/);
+  const switches = ["postings","postingsSet","employers","employersSet"];
+  for (const op of switches) assert.throws(()=>owner.review(op,{hide:true,token:"a".repeat(64)}),/Locked/);
   owner.user = "visitor@example.org";
-  for (const op of ["postings","postingsSet"]) assert.throws(()=>owner.review(op,{hide:true}),/Owner/);
+  for (const op of switches) assert.throws(()=>owner.review(op,{hide:true}),/Owner/);
   assert.equal(calls.length,0);
 });
 

@@ -1,6 +1,7 @@
 """Reuse only generated public data. Always render pages and scripts from this checkout."""
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +19,8 @@ def key(root=ROOT):
         "git", "ls-tree", "HEAD", "--", "data", "pipeline", "sources.json", "filters.toml",
         "scripts/build_site.py", "scripts/site_cache.py", ".github/workflows/publish-site.yml",
     ], cwd=root)
-    return f"jobs-{get_today(root=root)}-{hashlib.sha256(inputs).hexdigest()}"
+    choices = os.environ.get("EMPLOYER_CHOICES", "").strip().encode()     # other employers hidden: other files
+    return f"jobs-{get_today(root=root)}-{hashlib.sha256(inputs + choices).hexdigest()}"
 
 
 def digest(site):

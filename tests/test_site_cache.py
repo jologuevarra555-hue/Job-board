@@ -74,6 +74,8 @@ class SiteCache(unittest.TestCase):
             (root / "ui/file").write_text("two")
             git("commit", "-qam", "interface")
             self.assertEqual(first, site_cache.key(root))
+            with patch.dict("os.environ", EMPLOYER_CHOICES='{"rest":"hide","except":[]}'):
+                self.assertNotEqual(first, site_cache.key(root))              # a hidden employer never comes back from saved files
             (root / "data/file").write_text("two")
             git("commit", "-qam", "job")
             self.assertNotEqual(first, site_cache.key(root))

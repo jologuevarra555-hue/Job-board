@@ -73,7 +73,7 @@ window.jobSources=(()=>{
     for(const s of live.config){
       const f=feeds.get(s.id),b=counts.get(s.id),old=base.get(s.id)||{},open=b?.count??(s.enabled?null:0);
       const existing=!!(old.existing||f?.saved_at&&f.saved>0||open>0);
-      add({...old,...s,sector:s.sector||b?.category||old.sector,website:old.website||"https://"+s.domain+"/",
+      add({...old,...s,company:s.name,sector:s.sector||b?.category||old.sector,website:old.website||"https://"+s.domain+"/",
         type:old.type||"Direct employer",notes:old.notes||s.note,existing,open,saved:f?.saved,at:f?.saved_at,health:f?.status||"Unknown",
         next:f?.next,issue:f?.issue||"No matching health record",frequency:s.slow?"3 hours + hourly catch-up":"Every 3 hours",
         status:!s.enabled?"Paused":f?.status==="Healthy"?"Active":f?.status==="Waiting"?"Waiting":f?.status==="Failed"?"Failed":existing?"Needs Attention":"Pending",
@@ -104,23 +104,33 @@ window.jobSources=(()=>{
     }
     rows=result;
   }
+  // Fills rows; false when the portal locked meanwhile. One request at a time, also when two pages ask.
+  let fetching;
+  function load(){return fetching??=fetchRows().finally(()=>{fetching=null})}
+  async function fetchRows(){
+    const [encoded,directory,records,h]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live)]);
+    if(encoded){
+      const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const decoded=await new Response(stream).json();
+      if(hidden||expired())return false;
+      seed=decoded;
+    }
+    if(hidden||expired()){clear();return false}
+    live=directory;store=records;
+    merge();notice=h.problem||"";return true;
+  }
   async function refresh(){
     if(loading)return;
     loading=true;root.replaceChildren(el("p","Loading sources and collection records…"));
-    try{
-      const [encoded,directory,records,h]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live)]);
-      if(encoded){
-        const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
-        const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-        const decoded=await new Response(stream).json();
-        if(hidden||expired())return;
-        seed=decoded;
-      }
-      if(hidden||expired())return clear();
-      live=directory;store=records;
-      merge();selected.clear();notice=h.problem||"";render();
-    }catch(e){if(!hidden)root.replaceChildren(el("p",e.message),button("Retry",refresh))}
+    try{if(await load()){selected.clear();render()}}
+    catch(e){if(!hidden)root.replaceChildren(el("p",e.message),button("Retry",refresh))}
     finally{loading=false}
+  }
+  // For the list of employers on the Show or hide jobs page: those in sources.json (they have a company) and the planned ones.
+  async function list(fresh){
+    if((fresh||!live)&&!await load())return [];
+    return rows.filter(r=>r.company||r.enabled===undefined);
   }
   function clear(){seed=live=store=null;rows=[];selected.clear();savedViews.clear();root.replaceChildren()}
   function go(i,f="",s=""){
@@ -446,5 +456,5 @@ window.jobSources=(()=>{
       }catch(e){notice=e.message;render()}
     };file.click()
   }
-  return {open:()=>{if(!live)refresh();else if(!loading)render()},clear};
+  return {open:()=>{if(!live)refresh();else if(!loading)render()},clear,list,normalize};
 })();

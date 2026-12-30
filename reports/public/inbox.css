@@ -92,3 +92,19 @@ td button{border:none;padding:0;background:none;font-weight:700;text-align:left;
   #hRows td[data-label]::before{content:attr(data-label) ": ";color:#536d68}
   .evidence[hidden]{display:none}
   .card b{font-size:22px}.trend{grid-template-columns:1fr auto}.trend progress{grid-column:1/-1}}
+
+/* Show or hide jobs: the list of employers */
+.es-list{background:white;border:1px solid #d7e2de;border-radius:14px;overflow:hidden}
+.es-list>p{padding:4px 16px}
+.es-item{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #e4ece9}
+.es-item:last-child{border-bottom:0}
+.es-item strong,.es-item small{display:block;overflow-wrap:anywhere}
+.es-item small{font-weight:400;color:#536d68}
+#employerSwitches .filters{margin-top:16px}
+.es-item .status{justify-self:start}
+.es-bar{position:sticky;bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 16px;border-radius:14px;background:#103f38;color:white}
+.es-bar[hidden],#employerSwitches .decide[hidden]{display:none}
+.es-bar strong{flex:1 1 200px}
+.es-bar button{color:#173433}
+.es-bar .primary{background:#ffcb79}
+@media(max-width:480px){.es-item{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.es-item>div{grid-column:1/-1}.es-item button{padding:8px 18px}}

@@ -27,6 +27,7 @@ export function bundles(sheet, email, inventory = {}) {
   const html = read("public/index.html")
     .replace('<link rel="stylesheet" href="/sources.css">',()=>"<style>"+read("public/sources.css")+"</style>")
     .replace('<script src="/sources.js"></script>',()=>"<script>"+read("public/exchange.js")+"\n"+read("public/sources.js")+"</script>")
+    .replace('<script src="/employers.js"></script>',()=>"<script>"+read("public/employers.js")+"</script>")
     .replace('<div id="securityPage" hidden></div>',()=>read("public/security.html").trim())
     .replace('<link rel="stylesheet" href="/security.css">',()=>"<style>"+read("public/security.css")+"</style>")
     .replace('<script src="/security.js"></script>',()=>"<script>const HOUSE = "+JSON.stringify(trials()).replace(/</g,"\\u003c")+";\n"+
