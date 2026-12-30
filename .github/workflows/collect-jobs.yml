@@ -1,11 +1,9 @@
 name: Collect jobs
 
-# Runs by itself every 3 hours in Edmonton time (at 2:37, 5:37, 8:37, ... 23:37), and whenever you press
-# Run workflow in the Actions tab. Each run reads every site's job list in full, but opens only the postings it does not
-# have yet (or whose closing date changed, or whose saved copy is over a week old), so most runs are short. A newly
-# added site fills in over its first few runs (sources.json "max_pages_per_run"), then only new postings are read. The time zone is set on each schedule line, so GitHub handles daylight
-# saving itself and the local times stay the same all year. (Without it GitHub would use UTC.)
-# Scheduled runs always use the latest version of this file on the default branch.
+# Only when you press Run workflow in the Actions tab: a collection on GitHub's own computers, as it was until the owner's computer
+# took over (workflow "Take in jobs", docs/SCRAPER_PLAN.md step 5; the owner does not want GitHub as a standby, 2026-12-30). Each run
+# reads every site's job list in full, but opens only the postings it does not have yet (or whose closing date changed, or whose saved
+# copy is over a week old).
 on:
   workflow_dispatch:
     inputs:
@@ -13,11 +11,6 @@ on:
         description: "Test the Scrapling backup: also read two City of Grande Prairie postings with Scrapling alone (nothing extra is saved)"
         type: boolean
         default: false
-  schedule:
-    # Every 3 hours (owner's choice, 2026-12-21: the repository is public, so Actions minutes are free and new
-    # postings show up within hours). Minute 37 keeps clear of the busy top of the hour and the hourly catch-up at :17.
-    - cron: "37 2-23/3 * * *"
-      timezone: "America/Edmonton"
 
 # The only permission this workflow gets: to save the data files it produces.
 permissions:
