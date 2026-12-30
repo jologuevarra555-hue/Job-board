@@ -590,7 +590,7 @@
   // unticked; an employer can be ticked on its own as well. Nothing chosen means everyone. One employer can have several feeds
   // (ids) and is shown once. They are listed by name.
   const picked = {sectors: new Set(), include: new Set(), exclude: new Set()};
-  let employers = null, sectorTab = "private";
+  let employers = null, sectorTab = "";          // the category looked at on the employers' own screen; "" is all three
   function employerList() {
     if (employers) return employers;
     const byEmployer = new Map();
@@ -634,7 +634,7 @@
   function showSectors() {
     if (!$("sectors").children.length) {
       $("sectors").replaceChildren(...SECTORS.map(s => el("label", {class: "sector"}, icon(s.icon), el("b", null, s.name), el("small"), sectorBox(s.id))));
-      $("sectorTabs").replaceChildren(...SECTORS.map(s => el("button", {type: "button", "data-tab": s.id}, s.name)));
+      $("sectorTabs").replaceChildren(...[{id: "", name: "All"}, ...SECTORS].map(s => el("button", {type: "button", "data-tab": s.id}, s.name)));
     }
     SECTORS.forEach((s, n) => {
       const label = $("sectors").children[n], how = sectorState(s.id), whole = picked.sectors.has(s.id);
@@ -645,22 +645,22 @@
     $("summary").textContent = pickedText();
     $("pickAll").textContent = picked.sectors.size || picked.include.size ? "Clear" : "Select all";
   }
-  // The list on the employers' own screen: over a thousand long, so a row is made when its category is first looked at.
+  // The list on the employers' own screen: over a thousand long, so a row is made when it is first shown.
+  // The search looks through all three categories, or only the one whose tab is pressed.
   const employerRow = e => e.row ??= el("label", {class: "employer"}, el("span", null, e.name),
     el("small", {"aria-label": e.count === 1 ? "1 job" : number(e.count) + " jobs"}, number(e.count)), el("input", {type: "checkbox", "data-employer": e.ids[0]}));
   function showEmployers() {
     const q = plain($("lookup").value.trim());
-    $("sectorTabs").hidden = !!q;
+    const tab = SECTORS.find(s => s.id === sectorTab), kind = tab ? tab.name.toLowerCase() + " " : "";
     for (const b of $("sectorTabs").children) b.setAttribute("aria-pressed", String(b.dataset.tab === sectorTab));
-    if (q) {
-      const found = SECTORS.map(s => [s, inSector(s.id).filter(e => e.plain.includes(q))]).filter(([, some]) => some.length);
-      $("companies").replaceChildren(...found.flatMap(([s, some]) => [el("h3", null, s.name), ...some.map(employerRow)]));
-      if (!found.length) $("companies").append(el("p", {class: "nobody"}, "No employer by that name has open jobs. Try a shorter word."));
-    } else {
-      const s = SECTORS.find(s => s.id === sectorTab), all = inSector(s.id);
-      $("companies").replaceChildren(el("label", {class: "employer whole"}, el("span", null, `All ${number(all.length)} ${s.name.toLowerCase()} employers`),
-        el("small", {"aria-label": number(sectorJobs(s.id)) + " jobs"}, number(sectorJobs(s.id))), sectorBox(s.id)), ...all.map(employerRow));
-    }
+    $("lookup").placeholder = tab ? `Search ${kind}employers` : "Search all employers";
+    $("lookup").setAttribute("aria-label", $("lookup").placeholder);
+    const lists = (tab ? [tab] : SECTORS).map(s => [s, inSector(s.id).filter(e => e.plain.includes(q))]).filter(([, some]) => some.length);
+    $("companies").replaceChildren(...lists.flatMap(([s, some]) => [q ? el("h3", null, s.name) :
+      el("label", {class: "employer whole"}, el("span", null, `All ${number(some.length)} ${s.name.toLowerCase()} employers`),
+        el("small", {"aria-label": number(sectorJobs(s.id)) + " jobs"}, number(sectorJobs(s.id))), sectorBox(s.id)), ...some.map(employerRow)]));
+    if (!lists.length) $("companies").append(el("p", {class: "nobody"},
+      `No ${kind}employer by that name has open jobs. Try a shorter word${tab ? ", or press All to search every category" : ""}.`));
     tickEmployers();
   }
   function tickEmployers() {
@@ -674,7 +674,7 @@
     $("lensPick").hidden = !open;
     if (open) {
       $("lookup").value = "";
-      sectorTab = (SECTORS.find(s => sectorState(s.id) !== "none") || {id: sectorTab}).id;
+      sectorTab = picked.sectors.size === 1 ? [...picked.sectors][0] : "";          // one category chosen: look in that one
       showEmployers();
       $("companies").scrollTop = 0;
     }
@@ -683,7 +683,7 @@
   $("choose").onclick = () => pickScreen(true);
   $("pickBack").onclick = $("pickDone").onclick = () => pickScreen(false);
   $("sectorTabs").onclick = e => {
-    if (!e.target.dataset.tab) return;
+    if (e.target.dataset.tab === undefined) return;
     sectorTab = e.target.dataset.tab;
     showEmployers();
     $("companies").scrollTop = 0;

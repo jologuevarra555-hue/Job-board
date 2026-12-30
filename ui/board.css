@@ -769,6 +769,8 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
   .sector small { font-size: 13px; }
   .sector input { top: 13px; right: 10px; }
   .seg > * { padding: 0 10px; }
+  #sectorTabs { grid-auto-columns: auto; }
+  #sectorTabs button { padding: 0 6px; white-space: nowrap; }
 }
 @media (max-width: 350px) {
   .places-pair { grid-template-columns: 1fr; }
