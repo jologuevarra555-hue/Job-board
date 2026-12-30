@@ -33270,11 +33270,10 @@
       "official_domain": "concordia.ca",
       "found_on": "https://www.concordia.ca/hr/jobs/openings.html",
       "job_path": "^(?:/content/shared/en)?/jobs/[^/]+/[^/]+\\.html$",
-      "enabled": false,
+      "enabled": true,
       "default_location": "Montreal, QC",
       "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Its professors' jobs, listed per faculty (the staff jobs are under \"concordia\"). Off until its trial, 2026-12-30."
+      "read_anyway": "2026-12-24"
     },
     {
       "id": "suncor",
