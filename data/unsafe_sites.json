@@ -1,4 +1,8 @@
 {
+  "maisonsdelapaix": {
+    "why": "it sends the reader on to login.microsoftonline.com, which is not the employer's own site or a known hiring system",
+    "since": "2026-12-30"
+  },
   "stlawrenceparks": {
     "why": "its security certificate is broken",
     "since": "2026-12-28"
