@@ -125,7 +125,7 @@ class PublishedSite(unittest.TestCase):
 
     def test_the_page_for_employers_shows_only_made_up_jobs(self):
         page = self.out / "employers"
-        for name in ("index.html", "letter.css", "letter.js", "map-light.webp", "map-phone-dark.webp", "example/index.html", "example/sample.js", "example/samples.json",
+        for name in ("index.html", "letter.css", "letter.js", "example/map-only.js", "example/map-only.css", "example/index.html", "example/sample.js", "example/samples.json",
                      "example/towns.json", "example/ui/board.js", "example/ui/towns.json"):
             self.assertTrue((page / name).is_file(), name)
         for gone in ("example/board.json", "example/board", "example/text", "example/search", "example/ui/account.js"):

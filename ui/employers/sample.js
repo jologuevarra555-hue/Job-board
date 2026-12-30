@@ -6,7 +6,7 @@
   const TOTAL = 800000, FIRST = 2000, PART = 10000, FILES = 2048;       // FIRST and PART as in pipeline/site_data.py
 
   // The example may be on the same address as the real site: never read or change a visitor's real filters there.
-  const kept = new Map();
+  const kept = new Map(new URLSearchParams(location.search).has("map") ? [["look", "classic"]] : []);      // the map alone needs no moving sky
   Object.defineProperty(window, "localStorage", {value: {
     getItem: k => kept.has(k) ? kept.get(k) : null, setItem: (k, v) => { kept.set(k, String(v)); }, removeItem: k => { kept.delete(k); }}});
 

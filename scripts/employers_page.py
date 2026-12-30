@@ -8,7 +8,7 @@ The example is the real job board (ui/board.*) with 800,000 made-up SAMPLE jobs 
 browser. None of the real jobs are in it. The sources are in ui/employers/:
 
     index.html, letter.css, letter.js    the letter
-    map-*.webp                           pictures of the example's map, for light and dark, wide screens and phones
+    map-only.js, map-only.css            the example's hiring map alone, which the letter shows in a frame of its own (example/index.html?map)
     sample.js                            makes the jobs, and explains what sign-in and links would do on the real site
     samples.json                         the made-up kinds of employers and the jobs they offer
     towns.json                           the towns, and each one's share of the jobs (from the real board, 2026-12-29, evened out)
@@ -21,7 +21,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "ui" / "employers"
 
-MAPS = ("map-light.webp", "map-dark.webp", "map-phone-light.webp", "map-phone-dark.webp")
 NOT_NEEDED = ("translate", "account.js", "drive.js", "reasons.js")        # no French postings, sign-in or reports here
 BOARD = [   # what the example's copy of board.js does differently: each must be found exactly once, so a change there is noticed here
     ('"ui/towns.gz", {}, true', '"ui/towns.json", {}, false'),            # some hosts turn packed files away
@@ -51,7 +50,7 @@ def add(write_board, out: Path, labour: Path):
     write_board(example, services=False)                              # nothing is sent from the example, and nobody signs in
     for extra in [example / "list.html", *(f for f in ui.iterdir() if f.name.startswith(NOT_NEEDED))]:
         extra.unlink()
-    edit(example / "index.html", ('<script src="ui/look.js', '<script src="sample.js"></script>\n<script src="ui/look.js'))
+    edit(example / "index.html", ('<script src="ui/look.js', '<script src="sample.js"></script>\n<script src="map-only.js"></script>\n<script src="ui/look.js'))
     edit(ui / "board.js", *BOARD)
     # The real board hides itself inside another page, to protect signed-in visitors. The example has no sign-in, and the letter shows it
     # in a frame.
@@ -60,9 +59,9 @@ def add(write_board, out: Path, labour: Path):
     (ui / "towns.gz").unlink()
     if labour.is_file():
         shutil.copyfile(labour, example / "labour.json")
-    for name in ("sample.js", "samples.json", "towns.json"):
+    for name in ("sample.js", "samples.json", "towns.json", "map-only.js", "map-only.css"):
         shutil.copyfile(SOURCE / name, example / name)
-    for name in ("index.html", "letter.css", "letter.js", *MAPS):
+    for name in ("index.html", "letter.css", "letter.js"):
         shutil.copyfile(SOURCE / name, out / name)
 
 

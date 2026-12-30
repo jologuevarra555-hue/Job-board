@@ -43,35 +43,26 @@
   <section class="wrap vision">
     <div class="pair">
       <h2>Our vision: every open job in Canada, on one map.</h2>
-      <div>
-        <p>Open the map, zoom in on any town and see who is hiring there. A big city and a small northern community get the same place
-          on it.</p>
-        <button id="mapOpen" type="button">Explore the map</button>
-      </div>
+      <p>This is the working map from Job Finder. Click or tap it, zoom in on any town, right down to its streets, and see who is hiring
+        there. A big city and a small northern community get the same place on it.</p>
     </div>
-    <figure>
-      <picture>
-        <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="map-phone-dark.webp" width="927" height="862">
-        <source media="(max-width: 760px)" srcset="map-phone-light.webp" width="927" height="862">
-        <source media="(prefers-color-scheme: dark)" srcset="map-dark.webp" width="1864" height="1190">
-        <img src="map-light.webp" width="1864" height="1190" loading="lazy" alt="Map of Canada with the number of sample jobs in each area, from Vancouver and Whitehorse to Iqaluit and St. John’s">
-      </picture>
-      <figcaption>The numbers are SAMPLE jobs, to show the idea. Map: Natural Earth, and
-        <a href="https://www.geonames.org/" rel="noopener noreferrer" target="_blank">GeoNames</a>
-        (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>).</figcaption>
-    </figure>
+    <div id="mapBox"><iframe id="mapFrame" data-src="example/index.html?map" title="Hiring map of Canada with sample jobs"></iframe></div>
+    <p class="note">All 800,000 jobs and employers on the map are made-up SAMPLES.</p>
   </section>
 
   <section class="wrap pair why">
     <h2>Looking for work is hard enough. Finding real jobs shouldn’t be the hardest part.</h2>
     <div>
-      <p>Behind every application is a person. A parent starting over. A student hoping for a first chance. A newcomer who doesn’t yet know
-        where to look. Too often they lose time, and sometimes personal information, to postings that closed long ago or were never real.</p>
-      <p>We’re building Job Finder to change that: one simple, accessible place to find real jobs, for all Canadians and for anyone looking
-        for work in Canada.</p>
-      <p><strong>We’re not doing this to make money.</strong> Job Finder is free for job seekers and employers. It has no advertising,
-        and nobody can pay to be shown first.</p>
-      <p>Somewhere in Canada, someone is looking for the job you’re trying to fill. Your yes helps them find it.</p>
+      <p>Anyone who has looked for work knows the feeling. You spend an evening on an application, then find out the job closed months ago.
+        Or it was a scam, and now a stranger has your phone number and address.</p>
+      <p>The safest place to look is an employer’s own career site, but those can be hard to find, and every one works differently. So we’re
+        bringing those jobs together in one place that’s easy to search. Every posting comes from the employer’s official career site or the
+        hiring system it uses, and people apply directly with the employer.</p>
+      <p>We’re not doing this to make money. Job Finder is free for job seekers and employers. There are no ads, and nobody can pay to be
+        shown first.</p>
+      <p>We’re doing it because we care about the people who are looking: the parent going back to work, the student trying to get a first
+        job, the newcomer who doesn’t know where to start. One of them may be right for the job you’re trying to fill. If you say yes, we
+        can help them find it.</p>
     </div>
   </section>
 
@@ -87,19 +78,39 @@
   </section>
 
   <section class="wrap own">
-    <div class="pair">
-      <h2>A job search is personal. It should stay in the job seeker’s hands.</h2>
-      <p>Many people look for work quietly, while they still have a job. On Job Finder, they decide what is saved and where it is kept, and they can
-        change their mind or delete it at any time.</p>
+    <h2>We care about job seekers’ privacy. What they save is up to them.</h2>
+    <div class="privacy">
+      <figure>
+        <div class="window">
+          <h3>Your data, your choice</h3>
+          <p>Your stars, saved postings and application dates are personal, so you decide where they’re kept. You can switch at any time and
+            we’ll move everything for you.</p>
+          <div class="places">
+            <div>
+              <h4>Your Google Drive <span>Most private</span></h4>
+              <p>Everything is saved to a file in your own Drive, straight from your browser. We don’t keep a copy. Job Finder can open only
+                the file it creates, never anything else in your Drive.</p>
+              <p class="small">Google asks you to reconnect about once an hour while you use the site.</p>
+              <b class="main">Use my Google Drive</b>
+            </div>
+            <div>
+              <h4>Job Finder <span>Simplest</span></h4>
+              <p>We store it for you and keep all your devices in step. Other visitors can’t see it, we never sell it or share it with
+                employers, and you can delete it whenever you like.</p>
+              <b>Keep it with Job Finder</b>
+            </div>
+          </div>
+          <p class="small">With either choice, we keep your Google sign-in (name and email) so you can sign in.</p>
+        </div>
+        <figcaption class="note">What job seekers see when they choose where to save.</figcaption>
+      </figure>
+      <ul>
+        <li><h3>No account needed</h3><p>Anyone can search every job without signing in or telling us who they are.</p></li>
+        <li><h3>Their own Google Drive, if they like</h3><p>We help them set it up. Their saved jobs stay in their Drive, not with us.</p></li>
+        <li><h3>Free to change their mind</h3><p>They can switch, or delete everything, at any time.</p></li>
+        <li><h3>Never sold, never shared</h3><p>Not with employers, not with advertisers. We ask only for what the site needs to work.</p></li>
+      </ul>
     </div>
-    <dl>
-      <div><dt>Save nothing</dt><dd>Anyone can search every job without an account. We keep nothing about them in our database.</dd></div>
-      <div><dt>Save it in their own Google Drive</dt><dd>The jobs they star and the applications they track go into a file in their own Drive.
-        We don’t keep a copy, and that file is the only one we can open. We keep only their Google sign-in.</dd></div>
-      <div><dt>Save it with Job Finder</dt><dd>We store it for them. Employers and other visitors can’t see it.</dd></div>
-    </dl>
-    <p class="promise">We ask only for what the site needs to work. We never sell it, never share it with employers and never use it for
-      advertising.</p>
   </section>
 
   <section class="ask">
@@ -122,10 +133,10 @@
           <li>Your applicants. They apply to you, not to us.</li>
           <li>The decision. You can change your answer at any time.</li>
         </ul>
-        <h3>Do you have a job feed or an API?</h3>
-        <p>Many hiring systems offer a public link that lists every open job (XML, RSS or JSON). If yours does, please send it to us. It is
-          lighter on your website than reading each page, and keeps your postings exact. Whoever looks after your careers site will know.
-          If you don’t have one, your careers page is all we need.</p>
+        <h3>Can you send us a link to all your open jobs?</h3>
+        <p>Some hiring systems have one, usually called a job feed or an API. It lets us get your jobs all at once instead of opening every
+          page on your site, and it helps us keep your postings accurate. The person who runs your careers site should know if you have one.</p>
+        <p>If you don’t, that’s fine. We can use your public careers page.</p>
       </div>
     </div>
   </section>
