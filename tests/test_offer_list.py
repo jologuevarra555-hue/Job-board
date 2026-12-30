@@ -82,6 +82,33 @@ class OfferList(unittest.TestCase):
         self.assertEqual(offer_list._place("Canada / 06-Montréal"), "Montréal")
         self.assertEqual(offer_list._place("Canada / - 01-Bas-Saint-Laurent - 02-Saguenay-Lac-St-Jean - 03-Capitale-Nationale - 04-Mauricie - 05-Estrie - 06-Montréal"), "QC")
 
+    def test_york_shows_the_rest_behind_more_results(self):
+        row = lambda n: f'<tr><td><a href="?_4x1F&amp;offerid={n}">115{n}</a></td><td><a href="?_4x1F&amp;offerid={n}">Advisor {n}</a></td></tr>'
+        first = (f'<input id="hidNbJob" value="3"><div id="joblistresult"><table>{row(100)}{row(101)}</table></div><div id="loadMoreJob">More results</div>'
+                 '<script>myUrl="?_4xAB&amp;pagenumber="+iNextPage+"&amp;tuid="+uuid;</script>')
+        source = dict(SOURCE, url="https://jobs.example/yorku/?offerlist", job_url="https://jobs.example/yorku/?offerid={id}", towns={"Markham Campus": "Markham, ON"})
+
+        def run(second):
+            asked = []
+
+            def fetch(url, **kw):
+                asked.append(url)
+                if "pagenumber" in url and second is None:
+                    raise offer_list.FetchError("HTTP 500")
+                html = (second if "pagenumber" in url else first if url.endswith("offerlist")
+                        else page(place="Canada / Ontario / " + ("*New* Markham Campus" if "101" in url else "Keele Campus")))
+                return SimpleNamespace(body=html.encode(), sha256="s", final_url=url, fetched_at="2026-12-30T00:00:00+00:00")
+            with tempfile.TemporaryDirectory() as tmp:
+                return offer_list.fetch_source(source, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None), asked
+        result, asked = run(row(102))
+        self.assertEqual(asked[1], "https://jobs.example/yorku/?_4xAB&pagenumber=2")
+        self.assertEqual(sorted((p["title"], p["structured"].get("location", "")) for p in result.postings),
+                         [("Advisor 100", ""), ("Advisor 101", "Markham, ON"), ("Advisor 102", "")])
+        result, asked = run(None)
+        self.assertEqual(len(result.postings), 2)
+        self.assertIn("Page 2 of the list could not be read", result.message)
+        self.assertFalse(offer_list.parse_list(first, source["job_url"])[1])               # 2 of 3 jobs: none is called closed
+
 
 if __name__ == "__main__":
     unittest.main()

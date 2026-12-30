@@ -302,6 +302,35 @@ class PublicEmployers(unittest.TestCase):
             self.assertEqual(run(html, ok=False).status, "blocked_by_robots")
             self.assertEqual(len(asked), 2)
 
+    def test_vip_in_english(self):
+        """University of Manitoba: ten jobs a page; the page numbers are pressed (allowed by the owner), and a campus is no town."""
+        url = "https://viprecprod.ad.umanitoba.ca/default"
+        cell = lambda n, *said: f'<td colidx="{n}">' + "".join(f'<span cor="1">{x}</span>' for x in said) + "</td>"
+        heads = "".join(f"<td colidx={n}>{h}</td>" for n, h in enumerate(("Job Title", "Job Type", "Region Location", "Posting Date", "Share")))
+
+        def page(*jobs):
+            lines = "".join(f'<tr recno="{i}">' + cell(0, title, f"Requisition No: {number} - Category: STUDENTS") + cell(1, "Part Time - Temporary")
+                            + cell(2, "Manitoba", place) + cell(3, "Dec/23/2026") + cell(4) + "</tr>" for i, (number, title, place) in enumerate(jobs, 1))
+            return f"<table><thead><tr>{heads}</tr></thead><tbody>{lines}</tbody></table>"
+        seen = [page((52554, "Assistant", "Fort Garry Campus [011]"), (52549, "Marker", "Glenlea")), page((52549, "Marker", "Glenlea"), (52506, "Tutor", "Bannatyne Campus [021]"))]
+        source = {"id": "x", "company": "U", "url": url, "paged": True, "job_url": "/default.aspx?REQ_ID={id}", "province": "MB", "default_location": "Winnipeg, MB"}
+        asked = []
+
+        class Visit:
+            def parts(self, address, **kw):
+                fields = f'<span>Expected Start Date :</span><input value="Feb/01/2027"><span>Posting End Date :</span><input value="Dec/30/2026"><input value="{address[-5:]}">'
+                return address, [fields, "<html><body><p>You will help students with their work.</p></body></html>"]
+        with tempfile.TemporaryDirectory() as tmp:
+            run = lambda s: vip_jobs.fetch_source(s, tmp, robots_fn=lambda u: True, visit=lambda: contextlib.nullcontext(Visit()),
+                                                  render=lambda u, **kw: asked.append(kw) or seen)
+            jobs = run(source).postings
+            self.assertEqual(run(dict(source, url="https://emplois.blainville.ca/default")).status, "fetch_failed")       # pressing was not allowed there
+        self.assertEqual(asked, [{"wait_for": "tr[recno]", "next_button": vip_jobs.NEXT_PAGE}])
+        self.assertEqual(sorted((j["source_job_id"], j["structured"].get("location", "")) for j in jobs), [("52506", ""), ("52549", "Glenlea, MB"), ("52554", "")])
+        first = next(j for j in jobs if j["source_job_id"] == "52554")
+        self.assertEqual((first["posting_url"], first["structured"]["posted_date"], first["structured"]["closing_date"], first["document_text"]),
+                         ("https://viprecprod.ad.umanitoba.ca/default.aspx?REQ_ID=52554", "2026-12-23", "2026-12-30", "You will help students with their work."))
+
     def test_the_full_posting_behind_a_summary(self):
         """MD of Greenview: the job's page is a summary that links to the whole posting as a PDF."""
         url = "https://town.example/job/lifeguard/"

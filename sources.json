@@ -64033,14 +64033,17 @@
       "id": "umanitoba-own",
       "company": "University of Manitoba",
       "adapter": "vip_jobs",
-      "url": "https://viprecprod.ad.umanitoba.ca/",
+      "url": "https://viprecprod.ad.umanitoba.ca/default",
       "official_domain": "umanitoba.ca",
       "found_on": "https://umanitoba.ca/careers/",
       "enabled": false,
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "paged": true,
+      "job_url": "/default.aspx?REQ_ID={id}",
+      "province": "MB"
     },
     {
       "id": "coquitlam-own",
@@ -64054,7 +64057,8 @@
       "default_location": "Coquitlam, BC",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "towns": {}
     },
     {
       "id": "yorku-own",
@@ -64072,7 +64076,10 @@
       "default_location": "Toronto, ON",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "towns": {
+        "Markham Campus": "Markham, ON"
+      }
     }
   ]
 }
