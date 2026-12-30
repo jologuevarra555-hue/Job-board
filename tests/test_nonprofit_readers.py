@@ -138,6 +138,9 @@ class OwnPages(unittest.TestCase):
                           ("https://care.example.org/careers/cook", "Cook")])
 
     def test_job_page(self):
+        row = own_pages.parse_listing('<div class="job"><a href="/careers/commis/">En savoir plus</a><p class="day">Date limite : 4 janvier 2027 à 16 h 30</p></div>',
+                                      self.HOME, {**self.SRC, "row_selector": ".job", "row_closing": ".day"})[0]
+        self.assertEqual((row["title"], row["closing_date"]), ("Commis", "2027-01-04"))
         j = own_pages.parse_job_page(self.AIDE, self.HOME, self.SRC)
         self.assertEqual(j["title"], "Health Care Aide")
         self.assertEqual((j["employment_status"], j["department"], j["location"]), ("Part-Time", "Clinical", "Calgary, AB"))
@@ -430,6 +433,13 @@ class PdfList(unittest.TestCase):
         self.assertEqual(pdf_list.parse_document(pdf(*self.DUTIES), rows[3])["closing_date"], "2026-10-01")
         with self.assertRaises(pdf_list.ParseError):
             pdf_list.parse_document(pdf(*self.DUTIES), rows[0])
+        # a card that names the public's last day and pay that stands among other amounts (Sunshine Coast Regional District)
+        cards = {**self.SRC, "job_selector": ".card", "row_closing": r"Closing date: (.+?)\s*$"}
+        row = pdf_list.parse_listing('<div class="card"><h3>Cook</h3><a href="/f.pdf">here</a><p>Closing date: 4:30pm on Monday, January 4 2027</p></div>',
+                                     self.URL, cards)[0]
+        job = pdf_list.parse_document(pdf("Internal Closing Date: December 21, 2026", "up to $1250 for massage", "a wage rate of $ 36.24 per hour",
+                                          *self.DUTIES), row, pay_pattern=r"wage rate of\s+(\$\s*[\d.]+\s+per hour)")
+        self.assertEqual((job["closing_date"], job["salary_text"]), ("2027-01-04", "$36.24 per hour"))
         named = pdf_list.parse_document(pdf("APPLICATIONS ARE INVITED FOR THE POSITION OF", "Nutrition Officer", *self.DUTIES), rows[0],
                                         title_pattern=r"POSITION OF\s+(.+?)\n")
         self.assertEqual(named["title"], "Nutrition Officer")

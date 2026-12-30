@@ -15,6 +15,7 @@ hiring system or standard job data behind it. One reader for all of them; what d
    North Bay, Timmins, Ontario").
  * "row_selector" and "row_location" (CSS): the careers page's row around a job's link, and the part of that row with the
    town, for job pages that do not name it (Pan American Silver, White Spot).
+ * "row_closing" (CSS), with "row_selector": the part of the row with the last day, for job pages that do not label it (Shawinigan).
  * "title_prefix": a pattern cut from the start of titles ("Careers: "); "title_suffix": one cut from their end
    (Collingwood Neighbourhood House: "Internal/External Job Posting #HC01-26-06").
  * "more_urls": other lists of the same employer (YM Inc.: one for its offices, one for its shops); all are read;
@@ -74,7 +75,7 @@ NOT_THE_JOBS = re.compile(r"(?:open|closed|active|this posting|accepting applica
 # a line with only the pay (Collage)
 PAY_LINE = re.compile(r"^\$[\d,.]+ ?[-–] ?\$[\d,.]+(?: CAD)? per (?:year|hour)$", re.I | re.M)
 VAGUE = re.compile(r"(?:learn|read|find out) more|apply(?: now\b.*)?|(?:view|see)(?: (?:the|full|job))* ?(?:details|posting|job|description)?|"
-                   r"more (?:info|information|details)|details", re.I)
+                   r"more (?:info|information|details)|details|en savoir plus", re.I)
 # the same for a PDF, which is often linked as "Posting" or "Detailed Job Description" under a heading with the job's title
 VAGUE_PDF = re.compile(r"(?:(?:view|see|read|download|full|detailed|complete|external|printable|the|this|for|please|click|to|job) )*"
                        r"(?:posting|description|advertisement|ad|details|(?:more )?information|here|pdf|download)[.:]?|"
@@ -230,7 +231,11 @@ def parse_listing(html: str, base_url: str, source) -> list:
         row = rows.setdefault(url, {"url": url, "job_id": None, "title": "", "category": None, "employment_status": None,
                                     "department": None, "closing_text": None, "closing_date": None})
         if source.get("row_selector") and (around := a.css.closest(source["row_selector"])):
-            row["location"] = re.sub(r"^(?:location|lieu|city|ville)\s*:\s*", "", _text(around.select_one(source["row_location"])).replace(" ,", ","), flags=re.I) or None
+            if source.get("row_closing") and (day := around.select_one(source["row_closing"])):
+                row["closing_text"] = re.sub(r"^[^:]*:\s*", "", _text(day)) or None
+                row["closing_date"] = french_day(row["closing_text"])
+            if source.get("row_location"):
+                row["location"] = re.sub(r"^(?:location|lieu|city|ville)\s*:\s*", "", _text(around.select_one(source["row_location"])).replace(" ,", ","), flags=re.I) or None
         if pdf:
             row["said"] = f"{row.get('said', '')} {said}".strip()
             headings.setdefault(url, "" if source.get("pdf_titles") == "file" else _heading_above(a, source.get("heading_selector")))

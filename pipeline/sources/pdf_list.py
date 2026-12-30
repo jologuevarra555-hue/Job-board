@@ -17,6 +17,9 @@ reader for all of them; what differs is said in sources.json:
    can also be one big link with the title, town and hours in it (Water First).
  * "places": {"Balsillie Branch": "Peterborough, ON"}, for an organization with branches in several towns: the town of the branch
    (a pattern) that the start of the document names (YMCA of Central East Ontario).
+ * "row_closing", with "job_selector": a pattern whose first group is the last day a card names ("Closing date: (.+)"). It goes before
+   the document's own, which may also give an earlier day for the employer's staff (Sunshine Coast Regional District).
+ * "pay_pattern": a pattern whose first group is the pay in the document, where other amounts stand near it; without a match, no pay.
  * "title_prefix" and "title_suffix": patterns cut from the start ("Competition 26-80 – ", "39-") and the end of titles.
  * "pages", "skip_titles", "empty_text": as in one_page.py and listed_jobs.py.
 A page made with WordPress Download Manager (Town of Bonnyville) needs no setting: its "Download" buttons carry the document's address
@@ -171,7 +174,7 @@ def parse_listing(html: str, url: str, source) -> list:
     path = re.compile(source.get("doc_path") or DOCUMENT, re.I)
     skip = re.compile(source.get("skip_links") or r"(?!)", re.I)
     heads = source.get("title_selector") or "h1, h2, h3, h4, h5, h6"
-    rows, order = {}, {}
+    rows, order, last_day = {}, {}, {}
 
     def is_document(link):
         s = urlsplit(link)
@@ -179,6 +182,7 @@ def parse_listing(html: str, url: str, source) -> list:
     if source.get("job_selector"):
         for card in soup.select(source["job_selector"]):
             title = next((t for t in map(_text, card.select(heads)) if t and not VAGUE.fullmatch(t)), "")
+            day = source.get("row_closing") and re.search(source["row_closing"], _text(card))
             for el in [card] if card.name == "a" and card.get("href") else card.find_all("a", href=True):
                 link = absolute(base, el["href"].strip()).partition("#")[0]
                 if link.startswith("http://") and same_site(link, url):      # TravelBrands: old links to its own, now secure, site
@@ -187,6 +191,7 @@ def parse_listing(html: str, url: str, source) -> list:
                     link = quote(link, safe="%/:?&=~+,;@!$'()*")
                     if link not in rows:                  # a second job that links to the first one's document by mistake
                         rows[link], order[link] = title, ""
+                        last_day[link] = day[1].strip() if day else None
                     break
         parts = []
     for part in parts:
@@ -225,24 +230,25 @@ def parse_listing(html: str, url: str, source) -> list:
         number, by = NUMBERED.match(title), APPLY_BY.search(title)
         title = tidy_title(APPLY_BY.sub("", NUMBERED.sub("", title)).strip(" +–—|:"))
         out.append({"url": link, "posting_url": link if same_site(link, url) else url, "title": title or None,
-                    "job_id": number[1] if number else None, "closing_text": by[1] if by else None})
+                    "job_id": number[1] if number else None, "closing_text": last_day.get(link) or (by[1] if by else None), "card_closing": bool(last_day.get(link))})
     return out
 
 
-def parse_document(body: bytes, row: dict, places=None, employer="", title_pattern=None) -> dict:
+def parse_document(body: bytes, row: dict, places=None, employer="", title_pattern=None, pay_pattern=None) -> dict:
     text = document_text(body)
     branch = next((place for name, place in (places or {}).items() if re.search(name, text[:400], re.I)), None)
     found, _ = extract_fields(text)
     named = title_pattern and re.search(title_pattern, text[:2000], re.S)
     title = row.get("title") or (re.sub(r"\s+", " ", named[1]).strip() if named else "") or \
         tidy_title(_value(_said(text, "Position Title", "Job Title", "Position", "Title")))
-    if not found.get("closing_date") and row.get("closing_text"):
+    pay = pay_pattern and re.search(pay_pattern, text)
+    if row.get("closing_text") and (row.get("card_closing") or not found.get("closing_date")):
         found.update({k: v for k, v in extract_fields(f"Closing date: {row['closing_text']}")[0].items() if k.startswith("closing_date")})
     if not title or VAGUE.fullmatch(title):
         raise ParseError("neither the careers page nor the document names the job")
     return {"title": title, "text": text, "location": branch or _value(_town(text, employer)) or place_in_title(title), "department": _said(text, "Department"),
             "employment_status": _value(found.get("employment_status") or _said(text, "Employment Type", "Job Type", "Position Type", "Status")),
-            "salary_text": _pay(found.get("salary_text"), text), "closing_date": found.get("closing_date"),
+            "salary_text": (re.sub(r"(?<=\$) | (?=\d,\d{3}\b)(?<=\d )", "", " ".join(pay[1].split())) if pay else None) if pay_pattern else _pay(found.get("salary_text"), text), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text")}
 
 
@@ -272,7 +278,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "Saved postings were kept unchanged.")
 
     def read(row):
-        return parse_document(get(row["url"]).body, row, source.get("places"), source["id"], source.get("title_pattern"))
+        return parse_document(get(row["url"]).body, row, source.get("places"), source["id"], source.get("title_pattern"), source.get("pay_pattern"))
 
     return listed_jobs.save(source, out_root, list(rows.values()), read=read,
                             listing_sha=sha, complete=not unread, limit=limit, note="".join(f" {e}." for e in unread))

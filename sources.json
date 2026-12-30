@@ -33079,21 +33079,19 @@
     {
       "id": "ucalgary",
       "company": "University of Calgary",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "University of Calgary(?: - .*)?",
+      "adapter": "own_pages",
+      "url": "https://careers.ucalgary.ca/jobs/search",
       "official_domain": "ucalgary.ca",
-      "also_official": [
-        "universityaffairs.ca"
-      ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "found_on": "https://careers.ucalgary.ca/",
+      "job_path": "^/jobs/\\d+-[^/]+$",
+      "more_pages": "https://careers.ucalgary.ca/jobs/search?page={page}",
+      "max_pages_per_run": 150,
       "enabled": true,
       "default_location": "Calgary, AB",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "text_selector": ".job-description",
+      "list_changed": "2026-12-30T06:42"
     },
     {
       "id": "mtroyal",
@@ -64105,23 +64103,6 @@
       "home": "West Kelowna BC"
     },
     {
-      "id": "ucalgary-own",
-      "company": "University of Calgary",
-      "adapter": "own_pages",
-      "url": "https://careers.ucalgary.ca/jobs/search",
-      "official_domain": "ucalgary.ca",
-      "found_on": "https://careers.ucalgary.ca/",
-      "job_path": "^/jobs/\\d+-[^/]+$",
-      "more_pages": "https://careers.ucalgary.ca/jobs/search?page={page}",
-      "max_pages_per_run": 150,
-      "enabled": false,
-      "default_location": "Calgary, AB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "text_selector": ".job-description"
-    },
-    {
       "id": "scrd-own",
       "company": "Sunshine Coast Regional District",
       "adapter": "pdf_list",
@@ -64134,7 +64115,12 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Sechelt BC"
+      "home": "Sechelt BC",
+      "job_selector": ".accordion-item",
+      "title_selector": ".accordion-button",
+      "title_prefix": "#V\\d+ ",
+      "row_closing": "Closing date: (.+?)\\s*$",
+      "pay_pattern": "(?:wage\\s+rate\\s+of|paid\\s+at|hours\\s+per\\s+week\\s+at|Salary\\s*:?)\\s+(\\$\\s*[\\d,.]*\\d(?:\\s+(?:per\\s+hour|up\\s+to\\s+a\\s+merit\\s+maximum\\s+of\\s+\\$[\\d,]*\\d(?:\\s+\\d,\\d{3})?))?)"
     },
     {
       "id": "okotoks-own",
@@ -64148,7 +64134,8 @@
       "default_location": "Okotoks, AB",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "text_selector": ".layout-content .views-field-field-closing-date, .layout-content .views-field-field-position-type, .layout-content .views-field-field-compensation, .layout-content .views-field-field-work-location, article.node--type-job-posting"
     },
     {
       "id": "shawinigan-own",
@@ -64163,7 +64150,11 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Shawinigan QC"
+      "home": "Shawinigan QC",
+      "title_selector": ".tri-offre-emploi-titre",
+      "text_selector": ".tri-offre-emploi-single-wrapper",
+      "row_selector": ".tri-offre-emploi",
+      "row_closing": ".tri-offre-emploi-date-limite"
     },
     {
       "id": "stalbert-own",
@@ -64207,6 +64198,21 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "campbellriver-own",
+      "company": "City of Campbell River",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/CityOfCampbellRiver",
+      "board": "CityOfCampbellRiver",
+      "official_domain": "campbellriver.ca",
+      "found_on": "https://www.campbellriver.ca/government/careers/employment-opportunities",
+      "enabled": false,
+      "default_location": "Campbell River, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Campbell River BC"
     }
   ]
 }
