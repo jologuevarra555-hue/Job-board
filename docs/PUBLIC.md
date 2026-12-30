@@ -10,11 +10,12 @@ collide with the other chats.
 
 ## From the shared boards to the employers' own sites (owner, 2026-12-30)
 The owner wants the employers on University Affairs, the Municipal Information Network and Alberta Municipalities read from their own job sites.
-- **Switched after a trial:** UVic, Mount Royal, Kamloops (`hrsmart`), Concordia, Trois-Rivières (`sf_xml`), U of Alberta (`camh_oracle`).
+- **Switched after a trial:** UVic, Mount Royal, Kamloops (`hrsmart`), Concordia, Trois-Rivières (`sf_xml`), U of Alberta (`camh_oracle`),
+  Lethbridge, Dalhousie, Regina, Kelowna (`peopleadmin`, new), Leduc County (`startdate`), Drummondville, Saint-Jérôme (`own_pages`).
   `list_changed` closes the old copies from the board once the new list was read in full.
 - UVic's and Concordia's own lists showed staff jobs in the trial; their professors' jobs came from University Affairs and may stand on other pages of theirs.
-- **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id. New reader
-  `peopleadmin`: Lethbridge, Dalhousie, Regina, Kelowna.
+- **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
+- Drumheller's own page shows only seats on council boards (checked again 2026-12-30), so it stays on Alberta Municipalities for now.
 - Laval refused every way of reading on 2026-12-30. An employer whose own site cannot be read stays on its board until the owner decides.
 
 ## Start here (handoff written 2026-12-23 at Build 228, brought up to date the same day)

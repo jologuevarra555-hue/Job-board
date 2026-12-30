@@ -3,7 +3,7 @@ open job (a .vidcruiter-job-item each); each job has its own page, /processes/<i
 real pages of 2026-12-22 (tests/fixtures/hiring_platform_*).
 
 The platform's robots.txt allows /list/ and /processes/, and adds that a "noindex" tag on a page overrides that. So a
-page that carries the tag is treated as forbidden: nothing on it is used (the City of Maple Ridge has it on every page).
+page that carries the tag is treated as forbidden, except for an employer with "read_anyway" (the City of Maple Ridge has the tag on every page).
 
 The fetching rules (robots.txt, waiting, what counts as closed) are html_pages.fetch_source's, unchanged. No HTTP happens
 in the parse functions."""
@@ -67,7 +67,7 @@ def parse_job_page(html, url):
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, delay=1.0, **kw):
     def allowed(url, **options):
         page = fetch_fn(url, **options)
-        if noindex(page.body) and not own_scraper.on():      # inside the owner's own scraper it is no longer a "no"
+        if noindex(page.body) and not own_scraper.on() and not source.get("read_anyway"):      # the owner's rule of 2026-12-24
             raise FetchError("blocked by robots: the page carries a noindex tag, which the site's robots.txt says to follow")
         return page
 

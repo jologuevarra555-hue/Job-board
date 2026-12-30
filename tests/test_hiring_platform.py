@@ -42,12 +42,12 @@ class HiringPlatform(unittest.TestCase):
         with self.assertRaises(hp.ParseError):         # a second page of jobs must not look like closed jobs
             hp.parse_listing(page("list").replace('class="paginate">', 'class="paginate"><a href="?page=2">2</a>'), SITE)
 
-    def run_with(self, listing, job):
+    def run_with(self, listing, job, **more):
         def fetch(url, **kw):
             body = listing if "/list/" in url else job
             return Fetched(url, url, 200, "text/html", body.encode(), "sha", "2026-12-22T04:00:00+00:00")
         with tempfile.TemporaryDirectory() as tmp:
-            r = hp.fetch_source(SRC, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            r = hp.fetch_source({**SRC, **more}, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
             return r, list(Path(tmp).rglob("*.html"))
 
     def test_a_noindex_tag_is_followed(self):
@@ -58,6 +58,8 @@ class HiringPlatform(unittest.TestCase):
         r, _ = self.run_with(page("list"), page("job").replace("<head>", NOINDEX))
         self.assertFalse(any(p["document_text"] for p in r.postings))
         self.assertTrue(all("noindex" in p["retrieval_error"] for p in r.postings))
+        r, _ = self.run_with(page("list").replace("<head>", NOINDEX), page("job").replace("<head>", NOINDEX), read_anyway="2026-12-24")
+        self.assertEqual((r.status, sum(bool(p["document_text"]) for p in r.postings)), ("ok", 3))       # the owner's rule: Maple Ridge
 
 
 class AutomaticDeadline(unittest.TestCase):
