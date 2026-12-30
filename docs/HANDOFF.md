@@ -392,6 +392,9 @@ Keep it that way:
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
   that had trouble; the data was still saved. Runs the unit tests first.
+  It runs them all in one process, the merge robot runs each test file by itself (`scripts/run_tests.py`): a test that changes
+  something the next file uses passes the robot and then stops every collection (2026-12-29, `fit` in the shared board). Four
+  test files read today's `data/` (test_site, test_health, test_security, test_workers), so job data alone could stop it, too.
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
   and are read one after another, because Workday answers HTTP 429 when read at once. Within a lane the employer that waited
   longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).

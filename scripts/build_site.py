@@ -221,7 +221,7 @@ def build(out: Path) -> dict:
     labour = ROOT / "data" / "labour.json"      # Statistics Canada figures (pipeline/labour.py), when saved
     if labour.is_file():
         shutil.copyfile(labour, out / "labour.json")
-    data["fit"] = publish(data, out)
+    data = {**data, "fit": publish(data, out)}       # a copy: the board itself stays as it came, or building it again would publish "fit"
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
         report = health.report(ROOT, data=data)
         report["recommendations"][:0] = (injection.to_review(data["hidden"]) + site_check.to_review(ROOT) + advice(data["fit"])
