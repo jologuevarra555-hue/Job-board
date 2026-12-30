@@ -189,7 +189,12 @@ class PublicEmployers(unittest.TestCase):
         self.assertEqual(count, (1 + 1 + 3, 4 + 1))             # each address is read as a page, only the one without an address is pressed again
 
     def test_only_sites_with_the_owners_yes_are_pressed(self):
-        self.assertEqual(browser.MAY_PRESS, {"www.ere.gnb.ca"})
+        self.assertEqual(browser.MAY_PRESS, {"www.ere.gnb.ca",                        # yes of 2026-12-23
+                                             "viprecprod.ad.umanitoba.ca", "jobs-ca.technomedia.com/yorkuniversity/", "careers.coquitlam.ca"})   # 2026-12-30
+        self.assertTrue(browser.may_press("https://jobs-ca.technomedia.com/yorkuniversity/?x=1"))
+        for other in ("https://jobs-ca.technomedia.com/another/", "https://jobs-ca.technomedia.com/yorkuniversity2/", "https://jobs-ca.technomedia.com/",
+                      "http://careers.coquitlam.ca/", "https://careers.coquitlam.ca.example.com/", "https://umanitoba.ca/"):
+            self.assertFalse(browser.may_press(other), other)
         with self.assertRaisesRegex(FetchError, "the owner has not allowed"):
             browser.Visit(None, ValueError).press_title("https://jobs.example.ca/", "a", rows="a")
 

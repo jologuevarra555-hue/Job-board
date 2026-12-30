@@ -29,8 +29,17 @@ _ONE_AT_A_TIME = threading.Lock()     # sources run in parallel lanes; one brows
 SKIP_TYPES = {"image", "font", "media"}
 # The only sites where press_title may open a job by pressing its title. The owner says yes for each site by name: ask before adding one.
 # (Victoriaville and Blainville have a yes of 2026-12-23 too, but their jobs turned out to open at their own address: nothing to press.)
-MAY_PRESS = {"www.ere.gnb.ca"}
+# An entry with a path covers only that part of the site: other employers share York's address.
+# University of Manitoba, York University and the City of Coquitlam: page numbers and job titles, the owner's yes of 2026-12-30.
+MAY_PRESS = {"www.ere.gnb.ca", "viprecprod.ad.umanitoba.ca", "jobs-ca.technomedia.com/yorkuniversity/", "careers.coquitlam.ca"}
 TIMEOUT_MS = 60_000
+
+
+def may_press(url) -> bool:
+    """Did the owner allow pressing on this site (MAY_PRESS)?"""
+    s = urlsplit(url)
+    return s.scheme == "https" and any(s.hostname == host and (s.path or "/").startswith(f"/{path}")
+                                       for host, _, path in (m.partition("/") for m in MAY_PRESS))
 
 
 def _checked(url, pages: list) -> list:
@@ -255,7 +264,7 @@ class Visit:
         in it]) of what then shows, in the same window or a new one. `rows`: the items of the list, waited for first; `scroll`: load
         them all by scrolling. The list is opened anew for each job, so nothing else on the job's page is ever pressed.
         Only for the sites in MAY_PRESS, where the owner allowed it."""
-        if urlsplit(url).hostname not in MAY_PRESS:
+        if not may_press(url):
             raise FetchError(f"{url}: the owner has not allowed opening jobs by pressing them on this site")
         opened, before = [], len(self._ctx.pages)
         try:

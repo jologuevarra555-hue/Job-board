@@ -1,0 +1,7 @@
+# Manitoba, York and Coquitlam: pressing page numbers and job titles (the owner's yes of 2026-12-30). only = dump:dump_urls_own9
+ANYWAY PRESS https://jobs-ca.technomedia.com/yorkuniversity/ => #liNEWS_INTERNAL_JOBS a
+ANYWAY PRESS https://jobs-ca.technomedia.com/yorkuniversity/ => .viewOfferCarousel >> visible=true
+ANYWAY PRESS https://careers.coquitlam.ca/ => #liNEWS_INTERNAL_JOBS a
+ANYWAY PRESS https://careers.coquitlam.ca/ => .viewOfferCarousel >> visible=true
+ANYWAY PRESS https://viprecprod.ad.umanitoba.ca/default => .pagingNumberContainer a:nth-of-type(2)
+ANYWAY FRAMES https://viprecprod.ad.umanitoba.ca/rep.aspx?REQ_ID=52554&Language=1
