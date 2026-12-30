@@ -9,6 +9,17 @@
   };
   full.onclick = () => open(!stage.classList.contains("open"));
   $("try").onclick = () => open(true);
+  $("mapOpen").onclick = () => {                                        // the example's own map, as soon as its jobs are there
+    open(true);
+    const map = () => $("example").contentDocument?.getElementById("map");
+    let tries = 0;
+    const wait = setInterval(() => {
+      const button = map();
+      if (button && !button.disabled) button.click();
+      else if (++tries < 100 && stage.classList.contains("open")) return;
+      clearInterval(wait);
+    }, 100);
+  };
   addEventListener("keydown", e => { if (e.key === "Escape" && stage.classList.contains("open")) open(false); });
 
   // On a phone the small example is a picture: only the full-screen one takes taps, so it never catches the page's own scrolling.

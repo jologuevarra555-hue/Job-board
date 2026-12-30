@@ -8,6 +8,7 @@ The example is the real job board (ui/board.*) with 800,000 made-up SAMPLE jobs 
 browser. None of the real jobs are in it. The sources are in ui/employers/:
 
     index.html, letter.css, letter.js    the letter
+    map-*.webp                           pictures of the example's map, for light and dark, wide screens and phones
     sample.js                            makes the jobs, and explains what sign-in and links would do on the real site
     samples.json                         the made-up kinds of employers and the jobs they offer
     towns.json                           the towns, and each one's share of the jobs (from the real board, 2026-12-29, evened out)
@@ -20,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "ui" / "employers"
 
+MAPS = ("map-light.webp", "map-dark.webp", "map-phone-light.webp", "map-phone-dark.webp")
 NOT_NEEDED = ("translate", "account.js", "drive.js", "reasons.js")        # no French postings, sign-in or reports here
 BOARD = [   # what the example's copy of board.js does differently: each must be found exactly once, so a change there is noticed here
     ('"ui/towns.gz", {}, true', '"ui/towns.json", {}, false'),            # some hosts turn packed files away
@@ -60,7 +62,7 @@ def add(write_board, out: Path, labour: Path):
         shutil.copyfile(labour, example / "labour.json")
     for name in ("sample.js", "samples.json", "towns.json"):
         shutil.copyfile(SOURCE / name, example / name)
-    for name in ("index.html", "letter.css", "letter.js"):
+    for name in ("index.html", "letter.css", "letter.js", *MAPS):
         shutil.copyfile(SOURCE / name, out / name)
 
 

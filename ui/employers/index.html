@@ -40,15 +40,37 @@
   </section>
 </div>
 
-  <section class="wrap why">
+  <section class="wrap vision">
+    <div class="pair">
+      <h2>Our vision: every open job in Canada, on one map.</h2>
+      <div>
+        <p>Open the map, zoom in on any town and see who is hiring there. A big city and a small northern community get the same place
+          on it.</p>
+        <button id="mapOpen" type="button">Explore the map</button>
+      </div>
+    </div>
+    <figure>
+      <picture>
+        <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="map-phone-dark.webp" width="927" height="862">
+        <source media="(max-width: 760px)" srcset="map-phone-light.webp" width="927" height="862">
+        <source media="(prefers-color-scheme: dark)" srcset="map-dark.webp" width="1864" height="1190">
+        <img src="map-light.webp" width="1864" height="1190" loading="lazy" alt="Map of Canada with the number of sample jobs in each area, from Vancouver and Whitehorse to Iqaluit and St. John’s">
+      </picture>
+      <figcaption>The numbers are SAMPLE jobs, to show the idea. Map: Natural Earth, and
+        <a href="https://www.geonames.org/" rel="noopener noreferrer" target="_blank">GeoNames</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>).</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap pair why">
     <h2>Looking for work is hard enough. Finding real jobs shouldn’t be the hardest part.</h2>
     <div>
       <p>Behind every application is a person. A parent starting over. A student hoping for a first chance. A newcomer who doesn’t yet know
         where to look. Too often they lose time, and sometimes personal information, to postings that closed long ago or were never real.</p>
       <p>We’re building Job Finder to change that: one simple, accessible place to find real jobs, for all Canadians and for anyone looking
         for work in Canada.</p>
-      <p><strong>We’re not doing this to make money.</strong> Job Finder is free for job seekers and employers. It has no advertising, and
-        we never sell anyone’s information.</p>
+      <p><strong>We’re not doing this to make money.</strong> Job Finder is free for job seekers and employers. It has no advertising,
+        and nobody can pay to be shown first.</p>
       <p>Somewhere in Canada, someone is looking for the job you’re trying to fill. Your yes helps them find it.</p>
     </div>
   </section>
@@ -62,6 +84,22 @@
         of Canada.</p></li>
       <li><h3>They apply with you</h3><p>The main button on every job opens your original posting. We never take applications or résumés.</p></li>
     </ol>
+  </section>
+
+  <section class="wrap own">
+    <div class="pair">
+      <h2>A job search is personal. It should stay in the job seeker’s hands.</h2>
+      <p>Many people look for work quietly, while they still have a job. On Job Finder, they decide what is saved and where it is kept, and they can
+        change their mind or delete it at any time.</p>
+    </div>
+    <dl>
+      <div><dt>Save nothing</dt><dd>Anyone can search every job without an account. We keep nothing about them in our database.</dd></div>
+      <div><dt>Save it in their own Google Drive</dt><dd>The jobs they star and the applications they track go into a file in their own Drive.
+        We don’t keep a copy, and that file is the only one we can open. We keep only their Google sign-in.</dd></div>
+      <div><dt>Save it with Job Finder</dt><dd>We store it for them. Employers and other visitors can’t see it.</dd></div>
+    </dl>
+    <p class="promise">We ask only for what the site needs to work. We never sell it, never share it with employers and never use it for
+      advertising.</p>
   </section>
 
   <section class="ask">
@@ -106,7 +144,7 @@
 
 Organization:
 Careers page:
-Job feed or API link, if you have one:
+API link (if you have one):
 Your name and role:</pre>
       <button id="copy" type="button">Copy reply</button>
       <span id="copied" role="status"></span>
