@@ -16,8 +16,8 @@ class Smooth(unittest.TestCase):
 
     def test_every_effect_it_can_switch_off_is_looked_for_by_the_files_that_draw_it(self):
         ui = {name: (ROOT / "ui" / name).read_text(encoding="utf-8") for name in ("glass.css", "sky.js", "critters.js", "smooth.js")}
-        self.assertIn('const SAVERS = ["glass", "sky", "helpers"];', ui["smooth.js"])
-        for effect, files in (("glass", ["glass.css"]), ("sky", ["glass.css", "sky.js"]), ("helpers", ["critters.js"])):
+        self.assertIn('const SAVERS = ["glass", "sky", "helpers", "extras"];', ui["smooth.js"])
+        for effect, files in (("glass", ["glass.css"]), ("sky", ["glass.css", "sky.js"]), ("helpers", ["critters.js"]), ("extras", ["glass.css"])):
             for name in files:
                 self.assertIn("save-" + effect, ui[name], name)
 

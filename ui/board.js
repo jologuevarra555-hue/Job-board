@@ -36,6 +36,11 @@
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
     state.filters = {...defaults, place: saved.place || "", include: saved.source ? [saved.source] : [], ...saved.filters};
+    // Something damaged among them must not stop the page: that one starts afresh.
+    for (const [name, usual] of Object.entries(defaults)) {
+      const kept = state.filters[name], whole = Array.isArray(usual) ? Array.isArray(kept) : typeof kept === "string";
+      if (!whole) state.filters[name] = usual;
+    }
     if (saved.sort === "new") state.sort = "new";
     // Older versions kept stars in the browser without a sign-in: remove them.
     if ("stars" in saved) { delete saved.stars; localStorage.setItem(STORE, JSON.stringify(saved)); }
@@ -354,7 +359,16 @@
       hits.waiting = true;
       if (file === undefined) {
         hits.files.set(n, null);                 // on its way
-        getJson(`search/${fileName(n)}?v=${version}`).catch(() => ({stamp: board.stamp, words: [], jobs: []})).then(got => {
+        insist(() => getJson(`search/${fileName(n)}?v=${version}`), [500, 2000, 5000]).catch(() => {
+          later(20000).then(() => {              // without it for now; asked for again when it is next needed
+            if (state.data !== board) return;
+            hits.files.delete(n);
+            hits.words.clear();
+            hits.version++;
+            if (state.q || state.filters.keywords.length) draw();
+          });
+          return {stamp: board.stamp, words: [], jobs: []};
+        }).then(got => {
           if (state.data !== board) return;
           if (got.stamp !== board.stamp) {       // its numbers are for a newer list than this one
             if (renew()) return;
@@ -645,33 +659,50 @@
     $("summary").textContent = pickedText();
     $("pickAll").textContent = picked.sectors.size || picked.include.size ? "Clear" : "Select all";
   }
-  // The list on the employers' own screen: thousands long. A row is made when it is first listed, and only what fits the screen
-  // comes at once (listEmployers); the rest follows in slices.
+  // The list on the employers' own screen: thousands long, in blocks of 30. Only the blocks on and near the screen have their
+  // rows; every other one is an empty box as tall as they are, so a tab or a search takes as long for 3,000 employers as for 30.
   // The search looks through all three categories, or only the one whose tab is pressed.
   const employerRow = e => e.row ??= el("label", {class: "employer"}, el("span", null, e.name),
     el("small", {"aria-label": e.count === 1 ? "1 job" : number(e.count) + " jobs"}, number(e.count)), el("input", {type: "checkbox", "data-employer": e.ids[0]}));
-  const tickRow = e => tick(e.row.lastChild, isPicked(e) ? "all" : "none");
+  const tickRow = e => tick(employerRow(e).lastChild, isPicked(e) ? "all" : "none");
   const tickWhole = row => tick(row.lastChild, sectorState(row.lastChild.dataset.sector));
+  const BLOCK = 30, ROW = 56;                          // ROW: the height of a row (.employer), until a block has been seen
+  let blocks = [];
   function listEmployers(all) {                         // employers, and what else stands between them
-    const turn = listEmployers.turn = (listEmployers.turn || 0) + 1;
-    let i = 0;
-    const some = goOn => {
-      const rows = [];
-      for (; i < all.length && goOn(); i++) {
-        const e = all[i], own = !(e instanceof Node);
-        rows.push(own ? employerRow(e) : e);
-        if (own) tickRow(e); else if (e.matches(".whole")) tickWhole(e);
+    blocks = [];
+    for (let i = 0; i < all.length; i += BLOCK) blocks.push({all: all.slice(i, i + BLOCK), box: el("div"), full: false});
+    blocks.forEach(b => { b.box.style.height = b.all.length * ROW + "px"; });
+    if (blocks.length) fillBlock(blocks[0]);
+    $("companies").replaceChildren(...blocks.map(b => b.box));
+    $("companies").scrollTop = 0;
+    requestAnimationFrame(fillEmployers);                // the block after it, and more on a very tall screen
+  }
+  function fillBlock(b) {
+    b.full = true;
+    b.box.style.height = "";
+    b.box.replaceChildren(...b.all.map(e => {
+      const own = !(e instanceof Node);
+      if (own) tickRow(e); else if (e.matches(".whole")) tickWhole(e);
+      return own ? e.row : e;
+    }));
+  }
+  // On every scroll: first everything is measured, then the blocks within a screen of this one get their rows, and those far away
+  // lose them again (not the one the keyboard is in).
+  function fillEmployers() {
+    const list = $("companies"), top = list.scrollTop, tall = list.clientHeight;
+    if (!tall) return;
+    const at = blocks.map(b => [b.box.offsetTop, b.box.offsetHeight]);
+    blocks.forEach((b, n) => {
+      const [from, height] = at[n], away = Math.max(from - top - tall, top - from - height);
+      if (!b.full && away < tall) fillBlock(b);
+      else if (b.full && away > 4 * tall && !b.box.contains(document.activeElement)) {
+        b.full = false;
+        b.box.style.height = height + "px";
+        b.box.replaceChildren();
       }
-      return rows;
-    };
-    $("companies").replaceChildren(...some(() => i < 30));
-    if (i < all.length) soon(function more() {
-      if (turn !== listEmployers.turn) return;          // another list by now
-      const until = performance.now() + SLICE;
-      $("companies").append(...some(() => performance.now() < until));
-      if (i < all.length) soon(more);
     });
   }
+  $("companies").addEventListener("scroll", fillEmployers, {passive: true});
   function showEmployers() {
     const q = plain($("lookup").value.trim());
     const tab = SECTORS.find(s => s.id === sectorTab), kind = tab ? tab.name.toLowerCase() + " " : "";
@@ -687,7 +718,7 @@
   }
   function tickEmployers() {
     $("companies").querySelectorAll(".whole").forEach(tickWhole);
-    for (const e of employerList()) if (e.row?.isConnected) tickRow(e);
+    for (const b of blocks) if (b.full) for (const e of b.all) if (!(e instanceof Node)) tickRow(e);
   }
   function pickScreen(open) {
     $("lensMain").hidden = open;
@@ -696,17 +727,29 @@
       $("lookup").value = "";
       sectorTab = picked.sectors.size === 1 ? [...picked.sectors][0] : "";          // one category chosen: look in that one
       showEmployers();
-      $("companies").scrollTop = 0;
     }
     $(open ? "pickBack" : "choose").focus({preventScroll: true});
   }
   $("choose").onclick = () => pickScreen(true);
+  // Something in this file went wrong (ui/care.js noticed): what is on screen is drawn afresh from what is known.
+  document.addEventListener("repair", () => {
+    if (!state.data) return;
+    cards.clear();
+    search = {};
+    employers = null;
+    $("pane").dataset.key = "";
+    draw();
+    if ($("filters").open) preview();
+  });
+  addEventListener("online", () => {             // a posting that could not be fetched, still on screen
+    const job = state.byKey.get($("pane").dataset.key);
+    if (job && texts.failed.delete(job.key)) loadText(job);
+  });
   $("pickBack").onclick = $("pickDone").onclick = () => pickScreen(false);
   $("sectorTabs").onclick = e => {
     if (e.target.dataset.tab === undefined) return;
     sectorTab = e.target.dataset.tab;
     showEmployers();
-    $("companies").scrollTop = 0;
   };
   $("pickAll").onclick = () => {
     const on = !picked.sectors.size && !picked.include.size;
@@ -1032,9 +1075,9 @@
     const active = () => mapDialog.open && run === mapRun;
     try {
       const currentSearch = search;
-      const [module, towns, shapes, {default: Supercluster}] = await Promise.all([
+      const [module, towns, shapes, {default: Supercluster}] = await insist(() => Promise.all([
         import("./map.js"), townCentres(), geography ?? getJson("/ui/canada.json", {}, false), import("./clusters.js")
-      ]);
+      ]), [800, 2500]);
       if (!active()) return;
       geography = shapes;
       let layers = mappedSearches.get(currentSearch);
@@ -1043,6 +1086,7 @@
         layers = {places: await module.locations(local, f, towns, employerOf, soon, active),
           open: module.unconfirmed(open, f, towns, state.data.provinces, employerOf)};
       }
+      const others = await module.prepare(layers.places, shapes, Supercluster, soon, active);
       if (!active()) return;
       mappedSearches.set(currentSearch, layers);
       if (!layers.places.towns.length && !layers.open.total) {
@@ -1051,7 +1095,8 @@
       }
       $("mapStatus").hidden = true;
       $("mapBody").hidden = false;
-      module.showMap({$, el, icon, plain, number, employerOf, ...layers, shapes, Supercluster, loadDetail});
+      module.showMap({$, el, icon, plain, number, employerOf, ...layers, shapes, Supercluster, loadDetail, soon});
+      if (others) whenIdle(others);
     } catch {
       if (!active()) return;
       $("mapBody").hidden = true;
@@ -1090,6 +1135,18 @@
       applyFilters({...defaults});
       $("lens").focus({preventScroll: true});
     }}, "Clear filters"));
+  }
+
+  // A file that does not come is asked for again, a little later each time (`waits`, in ms), and at once when the connection is back.
+  const later = ms => new Promise(go => {
+    const on = () => { clearTimeout(timer); removeEventListener("online", on); go(); }, timer = setTimeout(on, ms);
+    addEventListener("online", on);
+  });
+  async function insist(get, waits = [500, 2000]) {
+    for (const ms of waits) {
+      try { return await get(); } catch { await later(ms); }
+    }
+    return get();
   }
 
   const desktop = matchMedia("(min-width: 860px)");
@@ -1177,7 +1234,7 @@
 
   // The numbers under the headline, with the first page that is drawn: the loading scene (critters.js) lifts when it sees them.
   function announce() {
-    const said = state.data.paused ? HIDDEN : load.failed ? "Some jobs couldn’t be loaded. Reload to try again."
+    const said = state.data.paused ? HIDDEN : load.failed ? "Some jobs couldn’t be loaded. Trying again…"
       : `${state.data.open} open jobs from ${state.data.sources.length} employers`;
     if ($("made").textContent !== said) $("made").textContent = said;
   }
@@ -1905,30 +1962,47 @@
       const r = await (published && !again && window.jobsDownload || fetch(published || "/api/board", {cache: "no-cache"}));
       if (!r.ok && published) throw new Error("The jobs aren’t published yet. Run the Publish site workflow on GitHub.");
       board = await r.json(); if (!r.ok) throw new Error(board.error || "Couldn’t load jobs.");
-    } catch (e) { $("made").textContent = e.message || "Couldn’t load jobs."; return; }
+    } catch (e) {
+      const said = e instanceof TypeError ? "" : e.message;          // that would be the browser's own words for a lost connection
+      $("made").textContent = `${said || "Couldn’t load jobs."} Trying again…`;
+      await later(wait());
+      return load(true);
+    }
     const {columns, jobs, parts = [], ...about} = board;
     show(empty(about));
+    load.failed = false;
     setUp();
     await add(state, jobs || columns);
     route();
-    try {
-      await rest(state, parts, () => { if (late !== null) draw(); else goOn(); });
-      complete(state);
-    } catch (e) {
-      if (e === NEWER && !again) return load(true);
-      load.failed = true;
+    for (let first = true; !state.whole; first = false) {
+      try {
+        await rest(state, parts, () => { if (late !== null) draw(); else goOn(); });
+        complete(state);
+        if (!first) {                            // what was worked out without the missing jobs is worked out again
+          employers = state.cities = towns.of = null;
+          hits.version++;
+        }
+      } catch (e) {
+        if (e === NEWER && (!again || !first)) return load(true);
+        load.failed = true;
+        if (first) { connect(); if (!search.done) goOn(); }
+        draw();
+        await later(e === NEWER ? 60000 : wait());
+      }
     }
+    load.failed = false;
     if ($("filters").open) preview();
     if (!search.done) goOn();
-    connect();
+    if (!connect.asked) connect();
     draw();
     for (const part of [cardHeight, cities, employerList]) whenIdle(() => part());       // so that Job Lens opens at once
     warmUp();
   }
+  const wait = () => [3000, 8000, 20000, 60000][Math.min(wait.n = (wait.n ?? -1) + 1, 3)];       // between one try and the next
   const NEWER = new Error("published again since");      // a file is for another list than the one it was asked for
   const allIn = () => state.whole || load.failed;
   const empty = about => ({data: {...about, jobs: [], open: about.count}, names: new Map(about.sources.map(s => [s.id, s.name])),
-    byKey: new Map(), at: [], whole: false, newest: null, cities: null});
+    byKey: new Map(), at: [], here: 0, whole: false, newest: null, cities: null});
   function show(board) {
     Object.assign(state, board);
     Object.assign(hits, {files: new Map(), words: new Map(), version: 0, waiting: false});
@@ -1937,13 +2011,14 @@
   async function rest(board, parts, added = () => {}) {
     const files = [], {stamp, packed} = board.data;
     const get = n => getJson(`board/${fileName(n + 1)}?v=${parts[n]}`, {}, packed);
-    const ask = n => files[n] ??= get(n).catch(() => get(n));                      // a dropped connection gets a second try
-    for (let n = 0; n < parts.length; n++) {
+    const ask = n => files[n] ??= insist(() => get(n));
+    for (let n = board.here; n < parts.length; n++) {      // after a failure: from where it stopped
       for (let k = n; k < Math.min(n + 4, parts.length); k++) ask(k).catch(() => { /* told when its turn comes */ });
       const part = await ask(n);
       files[n] = true;                           // no longer needed
       if (part.stamp !== stamp) throw NEWER;
       await add(board, part.columns);
+      board.here = n + 1;
       added();
     }
   }
@@ -1996,7 +2071,7 @@
       complete(board);
       show(board);
       employers = towns.of = null;
-      if ($("filters").open) { showSectors(); if (!$("lensPick").hidden) showEmployers(); }
+      if ($("filters").open) { showSectors(); if (!$("lensPick").hidden) { const at = $("companies").scrollTop; showEmployers(); $("companies").scrollTop = at; } }
     })().catch(() => { hits.files.clear(); }).finally(() => { renew.on = false; hits.version++; draw(); if ($("filters").open) preview(); });
     return true;
   }
@@ -2029,10 +2104,11 @@
   }
   function connect() {
     const config = document.documentElement.dataset;
-    if (!config.project) return;
+    if (!config.project || connect.asked) return;
+    connect.asked = true;
     $("account").hidden = false;
     $("syncStatus").textContent = "Connecting…";
-    import("./account.js").then(module => module.connect(config, (keys, settled) => {
+    insist(() => import("./account.js")).then(module => module.connect(config, (keys, settled) => {
       stars = keys ? new Set(keys) : guest;
       starsSettled = !!keys && !!settled;
       if (!keys) { copied.clear(); copyNote = ""; }
@@ -2096,7 +2172,7 @@
   function loadText(j, priority = "high") {
     if (!j || j.description || !j.textApart || texts.coming.has(j.key)) return;
     const n = partOf(j.key, state.data.text.length);
-    texts.coming.set(j.key, getJson(`text/${fileName(n)}?v=${state.data.text[n]}`, {priority}).then(found => {
+    texts.coming.set(j.key, insist(() => getJson(`text/${fileName(n)}?v=${state.data.text[n]}`, {priority})).then(found => {
       j.description = found[j.key] || "";
       if (!j.description) throw new Error("no text");
       texts.failed.delete(j.key);

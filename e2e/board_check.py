@@ -337,6 +337,8 @@ def main():
         pg.close()
 
         growth.learns(browser, base, check)
+        growth.tabs(browser, base, check)
+        growth.mends(browser, base, check)
         with_scrollbars = p.chromium.launch(ignore_default_args=["--hide-scrollbars"], **chrome)
         growth.steady(with_scrollbars, base, check)
         with_scrollbars.close()

@@ -73,7 +73,7 @@ test("multi-town jobs only count inside the chosen province, town or distance", 
 
 const lib = readFileSync(new URL("../ui/clusters.js", import.meta.url), "utf8");
 const {default: Supercluster} = await import("data:text/javascript," + encodeURIComponent(lib));
-const {groups, totals, project, coordinates, streetTiles, distanceStep} =
+const {groups, totals, prepare, project, coordinates, streetTiles, distanceStep} =
   await import("data:text/javascript," + encodeURIComponent(code));
 
 test("street tiles cover the same town centres as the projected hiring map", () => {
@@ -99,6 +99,22 @@ test("country overview needs no tiles and street distances stay readable down to
   assert.deepEqual(streetTiles({...view,scale:50,cx:20000}),[]);
   assert.deepEqual(distanceStep(1500),{km:.05,width:75});
   assert.deepEqual(distanceStep(60),{km:1,width:60});
+});
+
+test("the map made ready in slices has the same groups and counts as in one go", async () => {
+  const names = Object.keys(towns).slice(0, 400);
+  const many = Array.from({length: 3000}, (_, i) => ({name: "E" + i % 170, _cities: [names[i * 7 % 400], ...(i % 5 ? [] : [names[i * 11 % 400], names[i * 13 % 400]])]}));
+  const make = () => locations(many, {}, towns, j => j.name, setImmediate, () => true);
+  const [plain, sliced] = [await make(), await make()];
+  const others = await prepare(sliced, {}, Supercluster, setImmediate, () => true);
+  assert.deepEqual([...sliced.levels.keys()], [2, 3]);
+  await others();
+  const told = points => points.map(p => [p.x, p.y, p.jobs, p.employers, p.members.map(t => t.label)]);
+  for (let level = 2; level <= 14; level++) {
+    assert.deepEqual(told(sliced.levels.get(level)), told(groups(plain, Supercluster, level)));
+    for (const p of sliced.levels.get(level)) assert.equal(p.jobs, new Set(p.members.flatMap(t => t.jobs)).size);
+  }
+  assert.equal(await prepare(await make(), {}, Supercluster, setImmediate, () => false), undefined);      // closed meanwhile
 });
 
 test("cluster counts are distinct within a group and split back into individual towns", async () => {

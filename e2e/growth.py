@@ -6,6 +6,8 @@
                                                      effect goes, the others stay, and the next visit starts without it
     steady(browser, base, check)                     opening and closing Job Lens leaves the page behind it where it is, also where
                                                      scrollbars take up room (`browser`: one that shows them)
+    tabs(browser, base, check)                      a slow computer: the tabs on the employers' screen, pressed one after another
+    mends(browser, base, check)                     files that do not come, faults in a script, damaged settings: the page puts it right
     published_again(browser, base, check)            the site is published again while a page is open: the page notices when it
                                                      needs a file, and changes to the new list by itself
 
@@ -141,6 +143,115 @@ def steady(browser, base: str, check):
     check("and moves again", page.evaluate(
         "document.getAnimations().some(a => a.playState === 'running' && a.effect.target?.closest('.sky'))"))
     page.close()
+
+
+def tabs(browser, base: str, check):
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page.add_init_script(WATCH)
+    page.context.new_cdp_session(page).send("Emulation.setCPUThrottlingRate", {"rate": SLOW})
+    page.goto(base)
+    until(page, "document.querySelector('.rows .row') && !document.querySelector('.boot')")
+    page.click("#lens")
+    page.click("#choose")
+    page.wait_for_timeout(1500)
+    page.evaluate("freezes.length = 0")
+    tab = page.locator("#sectorTabs button")
+    for n in (1, 2, 0, 1, 2, 3, 0):
+        tab.nth(n).click()
+    page.wait_for_timeout(500)
+    worst = page.evaluate("Math.max(0, ...freezes)")
+    check("going from one category of employers to another never freezes the page", worst <= FREEZE / 2, worst)
+    rows = "document.querySelectorAll('#companies .employer').length"
+    said = "[...document.querySelectorAll('#companies .whole span')].map(e => e.textContent.replace(/[^0-9]/g, '')).reduce((a, b) => a + +b, 0)"
+    until(page, f"{rows} > 0")
+    check("only the employers near the screen are drawn", page.evaluate(rows) <= 200, page.evaluate(rows))
+    # to the very end, a screen at a time: every employer comes by once, in order, with none left out
+    seen = page.evaluate("""async () => {
+        const list = document.getElementById("companies"), seen = [], had = new Set();
+        const wholes = new Map();
+        for (;;) {
+            for (const row of list.querySelectorAll(".employer")) {
+                const key = row.querySelector("input").dataset.employer || "whole " + row.querySelector("input").dataset.sector;
+                if (key.startsWith("whole ")) wholes.set(key, +row.querySelector("span").textContent.replace(/[^0-9]/g, ""));
+                else if (!had.has(key)) { had.add(key); seen.push(key); }
+            }
+            const before = list.scrollTop;
+            list.scrollTop += list.clientHeight;
+            await new Promise(done => requestAnimationFrame(() => setTimeout(done, 0)));
+            if (list.scrollTop === before) return {seen: seen.length, said: [...wholes.values()].reduce((a, b) => a + b, 0)};
+        }
+    }""")
+    check("scrolling to the end shows every employer", seen["seen"] == seen["said"] > 0, seen)
+    page.close()
+
+
+def mends(browser, base: str, check):
+    # 1. the connection drops: each file fails before it comes
+    page, asked, errors = browser.new_page(viewport={"width": 1280, "height": 900}), {}, []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def dropped(route):
+        url = route.request.url
+        asked[url] = asked.get(url, 0) + 1
+        if asked[url] <= (1 if "/board.json" in url else 2):
+            return route.abort()
+        route.continue_()
+    page.route(lambda url: any(part in url for part in ("/board.json", "/board/", "/text/", "/search/", "/map.js")), dropped)
+    page.goto(base)
+    ready = "/^\\d+ jobs/.test(document.getElementById('count').textContent) && !document.querySelector('.boot')"
+    check("the jobs come by themselves after a lost connection", until(page, ready, 40), page.inner_text("#made"))
+    page.locator(".row").nth(1).click()
+    check("so does a posting", until(page, "document.querySelector('.post .text')", 20))
+    page.fill("#q", "nurse")
+    check("and what the search needs", until(page, "/matching “nurse”$/.test(document.getElementById('count').textContent)", 20), page.inner_text("#count"))
+    until(page, "!document.getElementById('map').disabled")
+    page.click("#map")
+    check("and the map", until(page, "document.querySelector('.map-point') || /No matching/.test(document.getElementById('mapStatus').textContent)", 20),
+          page.inner_text("#mapStatus"))
+    check("without script errors", not errors, errors[:2])
+    page.close()
+
+    # part of the list stays away longer than the page asks for it at once
+    page, away = browser.new_page(viewport={"width": 1280, "height": 900}), [True]
+    page.route("**/board/*.json*", lambda route: route.abort() if away[0] else route.continue_())
+    page.goto(base)
+    if page.evaluate("fetch('board.json').then(r => r.json()).then(b => (b.parts || []).length)"):
+        said = "document.getElementById('made').textContent"
+        check("with a part of the jobs missing, the others show and it says so",
+              until(page, f"/Trying again/.test({said}) && document.querySelector('.rows .row')", 20), page.inner_text("#made"))
+        away[0] = False
+        page.evaluate("dispatchEvent(new Event('online'))")
+        check("and they join by themselves", until(page, f"/^\\d+ open jobs/.test({said})", 20), page.inner_text("#made"))
+        check("every one of them", until(page, f"document.getElementById('count').textContent.split(' ')[0] === {said}.split(' ')[0]", 20),
+              page.inner_text("#count") + " / " + page.inner_text("#made"))
+    page.close()
+
+    # 2. a decoration that keeps failing goes, and the board stays
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.route("**/critters.js*", lambda route: route.fulfill(content_type="text/javascript",
+               body="addEventListener('click', () => { throw new Error('made on purpose'); }); throw new Error('made on purpose');"))
+    page.goto(base)
+    until(page, ready)
+    page.locator(".row").nth(2).click()
+    check("a helper that keeps failing is taken away", until(page, "document.documentElement.classList.contains('gone-helpers')", 5))
+    check("and the job opens all the same", until(page, "location.hash.includes('/job/') && document.querySelector('.post h2')", 10))
+    page.reload()
+    until(page, ready)
+    check("the next visit does without it", not page.evaluate("!!document.querySelector('script[src*=\"critters.js\"]')"))
+    context.close()
+
+    # 3. a fault in the board itself, and settings that are damaged
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.add_init_script("""if (!localStorage.getItem("jf-board"))
+        localStorage.setItem("jf-board", '{"filters":{"include":7,"types":null,"keywords":"x","province":{}},"sort":3}');""")
+    page.goto(base)
+    check("damaged settings do not stop the board", until(page, ready, 30), page.inner_text("#made"))
+    page.evaluate("""document.getElementById("rows").replaceChildren();
+        window.dispatchEvent(new ErrorEvent("error", {message: "made on purpose", filename: new URL("ui/board.js", location.href).href}))""")
+    check("after a fault the list is drawn afresh", until(page, "document.querySelectorAll('.rows .row').length > 0", 5))
+    context.close()
 
 
 def published_again(browser, base: str, check):

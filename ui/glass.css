@@ -36,6 +36,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 body { position: relative; isolation: isolate; }
+/* On a device that needs it (ui/smooth.js): no large shadows, nothing glides. */
+.save-extras { --lift: 0 1px 2px rgb(6 40 36 / .12); }
+.save-extras :is(.row, .btn, .more, .controls, .pulse-card) { transition-duration: 0s; animation-duration: 0s; }
+.save-extras::view-transition-group(*) { animation-duration: 0s; }
+.save-extras .row { box-shadow: none; }
 /* The painted scenery sits on its own fixed layer, so scrolling only slides the page over it (no repainting).
    100lvh: it already covers the screen when a phone's toolbar slides away, so nothing has to redraw then. */
 body::before {
@@ -48,6 +53,9 @@ body::before {
 }
 .sky { position: fixed; z-index: -2; top: 0; left: 0; right: 0; height: calc(var(--horizon) + 150px); overflow: hidden;
   contain: strict; pointer-events: none; }
+.sky.changing > * { opacity: 0; }                    /* day turning into night: the old sky goes at once, the new one comes in */
+.sky > * { transition: opacity .35s; }
+.sky.changing > * { transition: none; }
 .sky-air { position: absolute; inset: 0 0 150px; overflow: hidden; }
 .sky-lake { position: absolute; inset: auto 0 0; height: 150px; overflow: hidden; }
 .sky canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -439,7 +447,7 @@ details { border-color: var(--glass-line); }
 @keyframes critterBump { 35% { scale: 1.12; } }
 .critter-press { animation: critterPress .5s cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes critterPress { 30% { scale: .975; } }
-.helpers-off .critters { display: none; }
+.helpers-off .critters, .gone-helpers .critters, .gone-sky .sky, .gone-card .pulse { display: none; }   /* gone: ui/care.js */
 @media (max-width: 859px) {
   .critters .critter { width: 48px; height: 36px; }
 }

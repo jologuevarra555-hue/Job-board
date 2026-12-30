@@ -70,15 +70,16 @@ export async function locations(jobs, filter, coords, employerOf, soon, active) 
       let town = byTown.get(key);
       if (!town) {
         const label = key.slice(3) + ", " + key.slice(0, 2);
-        town = {...project(...coords[key]), coordinates: [...coords[key]].reverse(), label, jobs: [], employers: new Map()};
+        town = {...project(...coords[key]), coordinates: [...coords[key]].reverse(), label, jobs: [], shared: [], employers: new Map()};
         byTown.set(key, town);
       }
       if (town.jobs.at(-1) === job) continue;
       town.jobs.push(job);
+      if (included) { if (included !== true) included.shared.push(job); town.shared.push(job); }
       if (!included) { name = employerOf(job); employers.add(name); }
       if (!town.employers.has(name)) town.employers.set(name, []);
       town.employers.get(name).push(job);
-      included = true;
+      included = included ? true : town;       // its only town so far, then: it is in several, and in `shared` of each
     }
     if (included) mapped++;
   }
@@ -112,50 +113,99 @@ export function unconfirmed(jobs, filter, coords, names, employerOf) {
 }
 
 // A posting or employer with several sites counts once inside a cluster, just as it does in a town.
+// Only a town's `shared` jobs (those in other towns too) can be there twice, and most are not.
 export function totals(towns) {
   const jobs = new Set(), employers = new Set();
+  let single = 0;
   for (const town of towns) {
-    for (const job of town.jobs) jobs.add(job);
+    single += town.jobs.length - town.shared.length;
+    for (const job of town.shared) jobs.add(job);
     for (const name of town.employers.keys()) employers.add(name);
   }
-  return {jobs: jobs.size, employers: employers.size};
+  return {jobs: single + jobs.size, employers: employers.size};
 }
 
-export function groups(places, Supercluster, level) {
-  // Supercluster expects longitude first. Use the same Lambert projection as the base map for display.
-  places.index ??= new Supercluster({radius: 70, maxZoom: 13}).load(places.towns.map(town => ({
-    type: "Feature", properties: {town}, geometry: {type: "Point", coordinates: town.coordinates}
-  })));
-  places.levels ??= new Map();
-  if (!places.levels.has(level)) {
-    const points = places.index.getClusters([-180, -90, 180, 90], level).map(feature => {
-      const {town, cluster_id: id} = feature.properties;
-      if (town) return {x: town.x, y: town.y, members: [town], jobs: town.jobs.length, employers: town.employers.size};
-      const members = places.index.getLeaves(id, Infinity).map(f => f.properties.town);
-      const [lon, lat] = feature.geometry.coordinates;
-      return {...project(lat, lon), members};
-    });
-    places.levels.set(level, points);
+// Supercluster expects longitude first. Use the same Lambert projection as the base map for display.
+const LEVELS = 13;
+const pointsOf = towns => towns.map(town => ({type: "Feature", properties: {town}, geometry: {type: "Point", coordinates: town.coordinates}}));
+
+// To be awaited between small pieces of work: lets the page draw and answer whenever 8 ms have gone by. False: stop, the map has closed.
+export function slices(soon, active) {
+  let until = performance.now() + 8;
+  return async () => {
+    if (performance.now() >= until) { await new Promise(soon); until = performance.now() + 8; }
+    return active();
+  };
+}
+
+// Everything the first picture needs, made before it in slices of 8 ms, so that the page never stands still while the map opens:
+// the groups of towns at each level (as Supercluster's own load does, one level at a time), what they add up to, and the coasts.
+export async function prepare(places, shapes, Supercluster, soon, active) {
+  const pause = slices(soon, active);
+  for (const name of ["neighbours", "canada", "lakes"]) await outlines(shapes[name], true, pause);
+  if (!active()) return;
+  if (!places.index) {
+    // its own load() makes every level in one go: with no levels asked for it only takes the towns in
+    const index = new Supercluster({radius: 70, maxZoom: LEVELS, minZoom: LEVELS + 1}).load(pointsOf(places.towns));
+    index.options.minZoom = 0;
+    for (let level = LEVELS; level >= 0; level--) {
+      if (!await pause()) return;
+      index.trees[level] = index._createTree(index._cluster(index.trees[level + 1], level));
+    }
+    places.index = index;
   }
+  // The whole country is one of the first levels. The rest is made while the visitor looks at that, before they zoom in.
+  const make = async (from, to) => {
+    for (let level = from; level <= to; level++) {
+      if (places.levels?.has(level)) continue;
+      const points = [];
+      for (const feature of places.index.getClusters(WORLD, level)) { points.push(group(places, feature)); if (!await pause()) return; }
+      (places.levels ??= new Map()).set(level, points);
+    }
+  };
+  await make(2, 3);
+  return () => make(4, LEVELS + 1);
+}
+
+const WORLD = [-180, -90, 180, 90];
+function group(places, feature) {
+  const {town, cluster_id: id} = feature.properties;
+  if (town) return {x: town.x, y: town.y, members: [town], jobs: town.jobs.length, employers: town.employers.size};
+  const members = places.index.getLeaves(id, Infinity).map(f => f.properties.town), [lon, lat] = feature.geometry.coordinates;
+  return {...project(lat, lon), members, ...totals(members)};
+}
+export function groups(places, Supercluster, level) {
+  places.index ??= new Supercluster({radius: 70, maxZoom: LEVELS}).load(pointsOf(places.towns));
+  places.levels ??= new Map();
+  if (!places.levels.has(level)) places.levels.set(level, places.index.getClusters(WORLD, level).map(f => group(places, f)));
   return places.levels.get(level);
 }
 
 // Keep paths in map coordinates. Cull whole features before rasterizing at city scale.
 const paths = new WeakMap();
+function feature(line, closed) {
+  const path = new Path2D();
+  let west = Infinity, east = -Infinity, north = Infinity, south = -Infinity;
+  for (let i = 0; i < line.length; i += 2) {
+    const {x, y} = project(line[i + 1], line[i]);
+    west = Math.min(x, west); east = Math.max(x, east);
+    north = Math.min(y, north); south = Math.max(y, south);
+    if (i) path.lineTo(x, y); else path.moveTo(x, y);
+  }
+  if (closed) path.closePath();
+  return {path, west, east, north, south};
+}
 function features(lines, closed) {
-  if (!paths.has(lines)) paths.set(lines, lines.map(line => {
-    const path = new Path2D();
-    let west = Infinity, east = -Infinity, north = Infinity, south = -Infinity;
-    for (let i = 0; i < line.length; i += 2) {
-      const {x, y} = project(line[i + 1], line[i]);
-      west = Math.min(x, west); east = Math.max(x, east);
-      north = Math.min(y, north); south = Math.max(y, south);
-      if (i) path.lineTo(x, y); else path.moveTo(x, y);
-    }
-    if (closed) path.closePath();
-    return {path, west, east, north, south};
-  }));
+  if (!paths.has(lines)) paths.set(lines, lines.map(line => feature(line, closed)));
   return paths.get(lines);
+}
+
+// The same, a few outlines at a time.
+async function outlines(lines, closed, pause) {
+  if (!lines || paths.has(lines)) return;
+  const made = [];
+  for (const line of lines) { made.push(feature(line, closed)); if (!await pause()) return; }
+  paths.set(lines, made);
 }
 
 // Natural Earth 1:50m Admin 1, lakes and rivers, 1:10m mountain ranges, roads and urban areas.
@@ -240,7 +290,7 @@ const compact = new Intl.NumberFormat("en-CA", {notation: "compact", maximumFrac
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 const REMEMBERED = "jf-map-unconfirmed";
-export function showMap({$, el, icon, plain, number, employerOf, places, open, shapes, Supercluster, loadDetail}) {
+export function showMap({$, el, icon, plain, number, employerOf, places, open, shapes, Supercluster, loadDetail, soon}) {
   const modal = $("jobMap"), canvas = $("mapCanvas"), scene = $("mapScene");
   const {towns, mapped} = places, unsure = $("mapUnsure");
   const surface = $("mapSurface"), ctx = surface.getContext("2d");
@@ -533,7 +583,6 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
       for (const group of groups(places, Supercluster, level)) {
         const tx = x(group.x), ty = y(group.y);
         if (tx < -30 || ty < -30 || tx > w + 30 || ty > h + 30) continue;
-        if (group.jobs === undefined) Object.assign(group, totals(group.members));
         candidates.push({...group, px: tx, py: ty, count: companies ? group.employers : group.jobs});
       }
       candidates.sort((a,b) => b.count - a.count);
@@ -805,7 +854,12 @@ export function showMap({$, el, icon, plain, number, employerOf, places, open, s
   observer.observe(canvas);
   size();
   category(companies);
-  loadDetail().then(extra => { if (!disposed && extra) { detail = extra; redraw(); } });
+  loadDetail().then(async extra => {
+    if (disposed || !extra) return;
+    const pause = slices(soon, () => !disposed);
+    for (const name of ["ranges", "urban", "rivers", "roads", "highways"]) await outlines(extra[name], name === "ranges" || name === "urban", pause);
+    if (!disposed) { detail = extra; redraw(); }
+  });
   modal.addEventListener("close", () => {
     disposed = true;
     stopStreets();

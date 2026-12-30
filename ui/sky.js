@@ -274,6 +274,14 @@
   }
 
   build();
+  // Day and night: the page changes first, and the new sky is made once that has been drawn, so the button answers at once.
+  function turnOver() {
+    dark = !dark;
+    clearTimeout(aurora.timer); cancelAnimationFrame(aurora.frame); cancelAnimationFrame(turnOver.frame); clearTimeout(turnOver.t);
+    scene.classList.add("changing");
+    const made = () => { build(); scene.classList.remove("changing"); };
+    turnOver.frame = requestAnimationFrame(() => { turnOver.t = setTimeout(made, 0); });
+  }
   const resized = () => {
     clearTimeout(resized.t);
     resized.t = setTimeout(() => { const s = size(); if (s.w !== W || Math.abs(s.h - LAKE - sea) > 1) build(); }, 80);
@@ -303,7 +311,7 @@
   still.addEventListener("change", runAurora);
   let stopped = root.classList.contains("save-sky");
   new MutationObserver(() => {
-    if (dark !== root.classList.contains("dark")) build();
+    if (dark !== root.classList.contains("dark")) turnOver();
     if (stopped !== root.classList.contains("save-sky")) { stopped = !stopped; runAurora(); }
   })
     .observe(root, { attributes: true, attributeFilter: ["class"] });

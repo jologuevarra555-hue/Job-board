@@ -326,6 +326,14 @@ Keep it that way:
   the helpers stand still under a dialog (class `covered`, `ui/smooth.js`), and `steady` in `e2e/growth.py` checks it with scrollbars.
   Longest click, browser slowed down 4 times: opening Job Lens 195 ms before, 94 after; the employers' list 163, 31; a letter in its search
   129, 25; applying filters 164, 58.
+- **A long list in a dialog draws only what is near the screen** (2026-12-30; the owner found the tabs All, Public and Private laggy).
+  The employers' list stands in blocks of 30; only blocks within a screen of the visible part have rows (`listEmployers`,
+  `fillEmployers` in `ui/board.js`), so a tab takes as long for 3,000 employers as for 30. Do not go back to appending the rest in slices:
+  that kept the page busy after every tab. A check must not count the rows; `tabs` in `e2e/growth.py` scrolls through all of them.
+- **The map gets everything ready before it draws** (`prepare` in `ui/map.js`), in slices of 8 ms: outlines, groups of towns and their
+  totals. A town's `shared` jobs are those that are in other towns too; only they need care against counting twice.
+- Measured on a browser slowed down 4 times without a graphics chip, 92,573 jobs, all freezes after an action added up: six tabs
+  pressed quickly 1,434 ms before, 57 after; the employers' list opening 789, 75; opening the map 1,028 (longest gap 600), 656 (233).
 - **No style rule like `body:has(...) something *`:** each tick and keystroke then makes the browser go over the whole page. Use a class.
 - The search finds words in posting text from their beginning ("engin" finds "engineer"; "ware" does not find "software");
   titles, employers and places still match anywhere.
@@ -336,12 +344,15 @@ Keep it that way:
 | every time the site is published | how many files the list, the posting text and the search are spread over, so that none gets larger; word groups that have grown large ("pro...") are split up; all files are packed once the site nears GitHub Pages' 1 GB | `pipeline/site_data.py`, limits at the top |
 | every time the site is published | the job list is worked out by all processors of the computer (3 minutes became 1; the timer is `timeout-minutes` in `publish-site.yml`) | `pipeline/workers.py` |
 | while someone uses the site | more jobs, or a slower computer, make more slices of work, not longer freezes; cards off the screen are skipped, and the list of employers comes a screenful at once, the rest in slices | `ui/board.js` |
-| on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. Nothing is sent anywhere | `ui/smooth.js` |
+| on each visitor's device | measures how smoothly it draws; switches off the one effect that slows this device down, checks that it helped, remembers it, and gives it back later to see whether it is still needed. When three of the last six taps were answered late (over 0.2 s) an effect goes at once. Nothing is sent anywhere | `ui/smooth.js` |
+| when something goes wrong on a visitor's page | files that do not come are asked for again, later and later, and at once when the connection is back (`insist`, `later`, `load` in `ui/board.js`); a decoration whose script fails twice is left out for a day; after a fault in the board itself the page is drawn afresh, or loaded once more if no job was showing yet; damaged saved filters start afresh. All of it a few times at most. Nothing is sent anywhere | `ui/care.js`, errors noted from the start by `ui/look.js` |
 | every time the job list is saved | what does not fit in one file (90 MB; GitHub refuses 105) goes into the next: `jobs.json`, `jobs-2.json` ..., the same for `matches.json`. It starts at about 79,000 jobs | `write_list`, `read_list` in `pipeline/storage.py` |
 | when the site is published while a page is open | the page notices at the next file it needs and changes to the new list | `renew` in `ui/board.js`, `stamp` in `site_data.py` |
 | after every change to the app | the browser check rehearses four times today's jobs on a slowed-down browser and turns red if anything freezes longer than it does today | `e2e/growth.py`, run by `e2e/board_check.py` |
 
 - Every published data file that counts on the order of the list carries the list's `stamp`. A new one must too.
+- `ui/care.js` cannot repair a mistake in the code, only keep the board usable in spite of it. `mends` in `e2e/growth.py` breaks
+  files, scripts and settings on purpose and checks that. A new decoration in a file of its own goes in `PARTS` there and in `look.js`.
 - A new costly effect: give it a class `save-<name>` that switches it off and add it to `SAVERS` in `ui/smooth.js`.
 - Measured with 4 times the jobs (258,464) on a browser slowed down 4 times, longest freeze: loading 2,106 ms before, 120 after;
   "New posts" 970, 75; opening Job Lens 357, 157; typing a search 365, 97.

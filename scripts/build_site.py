@@ -53,7 +53,7 @@ CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'
 UI_FILES = ("board.js", "map.js", "clusters.js", "canada.json", "map-detail.json", "towns.gz",
             "streets.js", "vector-tile.js",
             "board.css", "range.svg", "reasons.js", "account.js", "drive.js",
-            "privacy.html", "look.js", "glass.css", "smooth.js", "sky.js", "labour.js", "critters.js",
+            "privacy.html", "look.js", "glass.css", "care.js", "smooth.js", "sky.js", "labour.js", "critters.js",
             "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt",
             "translate.js", "translate-engine.js", "translate-engine.gz", "translate-model.gz", "translate-words.gz",
             "translate-vocab.gz", "translate.txt")
@@ -90,7 +90,7 @@ def design_version() -> str:
     """Invalidate the stylesheet and its dependencies together on design changes."""
     digest = hashlib.sha256()
     for name in UI_FILES:
-        if name.endswith((".css", ".svg", ".woff2")) or name in ("look.js", "smooth.js", "sky.js", "labour.js", "critters.js"):
+        if name.endswith((".css", ".svg", ".woff2")) or name in ("look.js", "care.js", "smooth.js", "sky.js", "labour.js", "critters.js"):
             digest.update((ROOT / "ui" / name).read_bytes())
     return digest.hexdigest()[:16]
 

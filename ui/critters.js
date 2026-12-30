@@ -491,7 +491,7 @@
   layer.append(floorProbe);
   // The choice made with the Settings switch. An earlier version had a small "hide" button by the helpers that was
   // easy to tap by accident, so what it remembered ("helpers") is forgotten once and they come back.
-  const helpersOn = () => store.get("helpers-shown") !== "off";
+  const helpersOn = () => store.get("helpers-shown") !== "off" && !root.classList.contains("gone-helpers");
   try { localStorage.removeItem("helpers"); } catch { /* storage off */ }
   let booting = root.classList.contains("booting"), scrollV = 0;
   let covered = root.classList.contains("covered");      // under an open dialog (smooth.js) they hold still
