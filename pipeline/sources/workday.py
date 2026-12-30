@@ -220,6 +220,9 @@ def named(facets: dict, names: dict) -> dict:
 
 
 SLOW_LIST_PAGES = 5      # list pages a "slow" employer reads per run besides the first (newest jobs)
+# The owner's computer reads each employer some 8 times a day instead of every hour, from an address that Workday trusts more: it takes
+# more each time (2026-12-30). It still stops at the first refusal.
+OWN_SCRAPER = {"list_pages_per_run": 15, "max_pages_per_run": 30}
 
 
 def list_offsets(source, now, total):
@@ -242,11 +245,14 @@ def list_offsets(source, now, total):
 
 def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep,
                  limit=None, delay=1.0, post_fn=post_json, clock=time.monotonic, now=time.time):
+    from .. import own_scraper
     from ..run import RunResult
     base = api_base(source)
     page_url = lambda path: page_base(source) + path   # noqa: E731
     delay = max(delay, float(source.get("crawl_delay", 2)))      # Workday is shared by many employers: go gently
     slow = bool(source.get("slow"))
+    if slow and own_scraper.on():
+        source = {**source, **OWN_SCRAPER}
     # With the backup at hand, a refused question goes there at once. Waiting 15 + 30 + 45 seconds first hardly ever helped and took
     # three quarters of the wd3 lane's time (2026-12-28). The pauses between pages stay; cli.py rests between employers.
     from .. import scrapling_fetch

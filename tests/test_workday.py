@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from pipeline.fetch import Fetched, FetchError
@@ -210,6 +211,26 @@ class Workday(unittest.TestCase):
             self.assertEqual(len(asked), 3)                         # the newest page + a 2-page slice
             covered.update(asked)
         self.assertEqual(covered, set(range(0, 200, 20)))           # the whole list within 10 runs
+
+    def test_the_owners_computer_reads_larger_portions(self):
+        asked, gets = [], []
+
+        def post(url, payload, **kw):
+            o = payload["offset"]
+            asked.append(o)
+            return fetched({"total": 1000 if o == 0 else 0, "jobPostings": [
+                {"title": f"J{i}", "externalPath": f"/job/x_R{i}", "bulletFields": [f"R{i}"]} for i in range(o, o + 20)]})
+
+        def get(url, **kw):
+            gets.append(url)
+            return fetched(DETAIL, url)
+        for own, lists, jobs in ((None, 6, 15), ("1", 16, 30)):
+            asked.clear()
+            gets.clear()
+            with tempfile.TemporaryDirectory() as tmp, mock.patch("pipeline.own_scraper.on", return_value=bool(own)):
+                workday.fetch_source(dict(SRC, slow=True, max_pages_per_run=15), tmp, fetch_fn=get, robots_fn=lambda u: True,
+                                     sleep=lambda s: None, post_fn=post, now=lambda: 0)
+            self.assertEqual((len(asked), len(gets)), (lists, jobs))
 
     def test_slow_mode_stops_at_the_first_refusal(self):
         from pipeline.fetch import FetchError

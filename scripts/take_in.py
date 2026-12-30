@@ -34,7 +34,7 @@ INBOX = "https://github.com/jologuevarra555-hue/job-inbox.git"
 NOTE = "https://raw.githubusercontent.com/jologuevarra555-hue/job-inbox/main/delivery.json"
 TAKEN = Path("data") / "delivery.json"
 FILE = re.compile(r"data/raw/([a-z0-9][a-z0-9-]{0,39})/(postings|elsewhere|list)\.json")
-TRIED, UNSAFE = "data/last_tried.json", "data/unsafe_sites.json"
+TRIED, UNSAFE, EMPTY = "data/last_tried.json", "data/unsafe_sites.json", "data/empty_lists.json"
 ID = re.compile(r"\d{8}T\d{6}")
 DAY = re.compile(r"20\d\d-\d\d-\d\d[0-9T:+.Z-]{0,24}")
 LARGEST = 95_000_000
@@ -75,6 +75,18 @@ def listed(doc) -> int:
     return sum(1 for p in (doc or {}).get("postings", []) if isinstance(p, dict) and p.get("listed_now", True))
 
 
+def wait(note):
+    """One employer's line of data/empty_lists.json (pipeline/emptied.py), or None when it has another form."""
+    if not isinstance(note, dict) or not DAY.fullmatch(str(note.get("since"))) or type(note.get("readings")) is not int:
+        return None
+    kept = {"since": note["since"], "readings": note["readings"]}
+    if "closed" in note:
+        if not DAY.fullmatch(str(note["closed"])) or type(note.get("jobs")) is not int:
+            return None
+        kept.update(closed=note["closed"], jobs=note["jobs"], sure=note.get("sure") is True)
+    return kept
+
+
 def files_of(box) -> dict:
     """{name: blob} of the plain files in the delivery. A link, a program or a file that is too large ends it."""
     found = {}
@@ -109,7 +121,7 @@ def take(root=ROOT, inbox=INBOX, say=print) -> list:
         n, made_from = number(note), note.get("files")
         if not isinstance(made_from, dict) or set(made_from) != set(there) - {"delivery.json"}:
             raise NotTaken("its list of files does not fit the files")
-        strange = [f for f in made_from if f not in (TRIED, UNSAFE) and not FILE.fullmatch(f)]
+        strange = [f for f in made_from if f not in (TRIED, UNSAFE, EMPTY) and not FILE.fullmatch(f)]
         if strange:
             raise NotTaken(f"unexpected file {strange[0][:80]!r}")
 
@@ -151,6 +163,9 @@ def take(root=ROOT, inbox=INBOX, say=print) -> list:
             write_json_atomic(root / UNSAFE, {
                 sid: {"why": " ".join(str(row.get("why")).split())[:300], "since": str(row.get("since"))[:10]}
                 for sid, row in sorted(doc(UNSAFE).items()) if sid in sources and isinstance(row, dict)})
+        if EMPTY in there and ours.get(EMPTY) == made_from[EMPTY]:      # else a collection on GitHub counted meanwhile: its count stays
+            lines = {sid: wait(line) for sid, line in sorted(doc(EMPTY).items()) if sid in sources}
+            write_json_atomic(root / EMPTY, {sid: line for sid, line in lines.items() if line})
         holds = json.loads(os.environ.get("JF_SOURCE_HOLDS") or "[]")
         write_json_atomic(root / TAKEN, {"id": n, "made": str(note.get("made"))[:25], "taken": utcnow(), "holds": holds})
     say(f"Delivery {n}: {len(ready)} employers taken in, {len(employers) - len(ready)} left out.")

@@ -92,6 +92,17 @@ class TakeIn(unittest.TestCase):
         self.assertEqual(len(self.read(NAME)["postings"]), 1)
         self.assertFalse((self.root / "data/delivery.json").exists())
 
+    def test_the_wait_of_employers_with_an_empty_list_comes_along(self):
+        name = "data/empty_lists.json"
+        good = {"since": "2026-12-29T01:00:00+00:00", "readings": 2}
+        shut = {**good, "readings": 3, "closed": "2026-12-30", "jobs": 4, "sure": True}
+        self.deliver({name: {"acme": {**good, "more": "<b>"}, "beta": shut, "who": good, "off": {"since": "<b>", "readings": 1}}})
+        self.take()
+        self.assertEqual(self.read(name), {"acme": good, "beta": shut})
+        self.commit(self.root, {name: {"beta": good}})                # GitHub counted meanwhile
+        self.take()
+        self.assertEqual(self.read(name), {"beta": good})
+
     def test_a_link_or_a_wrong_list_of_files_ends_it(self):
         self.deliver({NAME: jobs("acme", 1)}, instead={"data/raw/beta/list.json": None})
         with self.assertRaises(NotTaken):
