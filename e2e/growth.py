@@ -72,7 +72,8 @@ def _use(browser, base: str) -> dict:
     step("choosing a province", lambda: page.select_option("#region", "ON"), f"{jobs} > 0 && {jobs} < {total}")
     step("opening Job Lens", lambda: page.click("#lens"), "/Show \\d/.test(document.getElementById('apply').textContent)")
     step("choosing employers", lambda: page.click("#choose"), "document.querySelectorAll('#companies .employer').length > 20", rest=600)
-    step("looking up an employer", lambda: page.fill("#lookup", "c"), "!!document.querySelector('#companies h3')", rest=600)
+    step("looking up an employer", lambda: page.fill("#lookup", "c"),
+         "(rows => rows.length > 0 && rows.every(e => /c/i.test(e.textContent.normalize('NFD'))))([...document.querySelectorAll('#companies .employer span')])", rest=600)
     page.click("#pickBack")
     page.click("#cancel")
     page.evaluate("""document.querySelector(".rows").addEventListener("click", () => {
@@ -167,23 +168,21 @@ def tabs(browser, base: str, check):
     worst = page.evaluate("Math.max(0, ...freezes)")
     check("going from one category of employers to another never freezes the page", worst <= FREEZE / 2, worst)
     rows = "document.querySelectorAll('#companies .employer').length"
-    said = "[...document.querySelectorAll('#companies .whole span')].map(e => e.textContent.replace(/[^0-9]/g, '')).reduce((a, b) => a + +b, 0)"
     until(page, f"{rows} > 0")
     check("only the employers near the screen are drawn", page.evaluate(rows) <= 200, page.evaluate(rows))
     # to the very end, a screen at a time: every employer comes by once, in order, with none left out
     seen = page.evaluate("""async () => {
         const list = document.getElementById("companies"), seen = [], had = new Set();
-        const wholes = new Map();
         for (;;) {
             for (const row of list.querySelectorAll(".employer")) {
-                const key = row.querySelector("input").dataset.employer || "whole " + row.querySelector("input").dataset.sector;
-                if (key.startsWith("whole ")) wholes.set(key, +row.querySelector("span").textContent.replace(/[^0-9]/g, ""));
-                else if (!had.has(key)) { had.add(key); seen.push(key); }
+                const key = row.querySelector("input").dataset.employer;
+                if (!had.has(key)) { had.add(key); seen.push(key); }
             }
             const before = list.scrollTop;
             list.scrollTop += list.clientHeight;
             await new Promise(done => requestAnimationFrame(() => setTimeout(done, 0)));
-            if (list.scrollTop === before) return {seen: seen.length, said: [...wholes.values()].reduce((a, b) => a + b, 0)};
+            if (list.scrollTop === before) return {seen: seen.length,
+                said: +document.getElementById("summary").textContent.replace(/[^0-9]/g, "")};
         }
     }""")
     check("scrolling to the end shows every employer", seen["seen"] == seen["said"] > 0, seen)

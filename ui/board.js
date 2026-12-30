@@ -665,10 +665,9 @@
   const employerRow = e => e.row ??= el("label", {class: "employer"}, el("span", null, e.name),
     el("small", {"aria-label": e.count === 1 ? "1 job" : number(e.count) + " jobs"}, number(e.count)), el("input", {type: "checkbox", "data-employer": e.ids[0]}));
   const tickRow = e => tick(employerRow(e).lastChild, isPicked(e) ? "all" : "none");
-  const tickWhole = row => tick(row.lastChild, sectorState(row.lastChild.dataset.sector));
   const BLOCK = 30, ROW = 56;                          // ROW: the height of a row (.employer), until a block has been seen
   let blocks = [];
-  function listEmployers(all) {                         // employers, and what else stands between them
+  function listEmployers(all) {                         // employers, or a line that says there are none
     blocks = [];
     for (let i = 0; i < all.length; i += BLOCK) blocks.push({all: all.slice(i, i + BLOCK), box: el("div"), full: false});
     blocks.forEach(b => { b.box.style.height = b.all.length * ROW + "px"; });
@@ -682,7 +681,7 @@
     b.box.style.height = "";
     b.box.replaceChildren(...b.all.map(e => {
       const own = !(e instanceof Node);
-      if (own) tickRow(e); else if (e.matches(".whole")) tickWhole(e);
+      if (own) tickRow(e);
       return own ? e.row : e;
     }));
   }
@@ -709,15 +708,12 @@
     for (const b of $("sectorTabs").children) b.setAttribute("aria-pressed", String(b.dataset.tab === sectorTab));
     $("lookup").placeholder = tab ? `Search ${kind}employers` : "Search all employers";
     $("lookup").setAttribute("aria-label", $("lookup").placeholder);
-    const lists = (tab ? [tab] : SECTORS).map(s => [s, inSector(s.id).filter(e => e.plain.includes(q))]).filter(([, some]) => some.length);
-    listEmployers(lists.length ? lists.flatMap(([s, some]) => [q ? el("h3", null, s.name) :
-      el("label", {class: "employer whole"}, el("span", null, `All ${number(some.length)} ${s.name.toLowerCase()} employers`),
-        el("small", {"aria-label": number(sectorJobs(s.id)) + " jobs"}, number(sectorJobs(s.id))), sectorBox(s.id)), ...some])
-      : [el("p", {class: "nobody"},
+    // One list from A to Z, nothing else in it (the owner's wish): a whole category is ticked on Job Lens's first screen.
+    const some = (tab ? inSector(tab.id) : employerList()).filter(e => e.plain.includes(q));
+    listEmployers(some.length ? some : [el("p", {class: "nobody"},
         `No ${kind}employer by that name has open jobs. Try a shorter word${tab ? ", or press All to search every category" : ""}.`)]);
   }
   function tickEmployers() {
-    $("companies").querySelectorAll(".whole").forEach(tickWhole);
     for (const b of blocks) if (b.full) for (const e of b.all) if (!(e instanceof Node)) tickRow(e);
   }
   function pickScreen(open) {
@@ -834,7 +830,7 @@
     }
     if (sector) pickSector(sector, !picked.sectors.has(sector));
     if (employer) pickEmployer(employerList().find(one => one.ids[0] === employer));
-    if ((sector || employer) && !$("lensPick").hidden) tickEmployers();
+    if (employer) tickEmployers();
     preview();
   };
   $("keywords").onkeydown = e => { if (e.key === "Enter" && e.target.dataset.keyword) { e.preventDefault(); e.target.blur(); } };
