@@ -45692,7 +45692,7 @@
       "heading_selector": "h3",
       "title_prefix": "JOB POSTING\\s*",
       "skip_text": "(?i)september 21,? 2026",
-      "empty_text": "SEPTEMBER 21, 2026"
+      "empty_text": "SEPTEMBER 21, 2026|No Current Openings"
     },
     {
       "id": "fondationreneverrier",
@@ -51228,7 +51228,8 @@
       "default_location": "Winnipeg, MB",
       "refresh_hours": 168,
       "job_selector": ".event",
-      "title_selector": "h3"
+      "title_selector": "h3",
+      "empty_text": "There are no positions available at this time"
     },
     {
       "id": "kennedyhouse",
