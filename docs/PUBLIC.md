@@ -22,6 +22,10 @@ The owner wants the employers on University Affairs, the Municipal Information N
 <<<<<<< HEAD
   York's list holds staff jobs only; its professors' jobs are PDFs on its Vice-Provost Faculty page: `yorkufaculty` (`own_pages`, 10 of 10 with text).
 =======
+<<<<<<< HEAD
+  York's list holds staff jobs only; its professors' jobs are PDFs on its Vice-Provost Faculty page: `yorkufaculty` (`own_pages`, 10 of 10 with text).
+=======
+>>>>>>> origin/main
 >>>>>>> origin/main
 - Kingston's list answers with an hCaptcha (Radware).
 - **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
