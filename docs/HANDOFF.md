@@ -405,6 +405,14 @@ Keep it that way:
 - Up to three browsers at once (`BROWSERS`), with their own time (`CHECK_BUDGET`). It is not enough for all of them in one run, so these employers take
   turns through `data/last_tried.json`. Look for "showed a robot check" in the log. Data feeds (RSS, JSON) behind a check are not opened this way yet.
 
+## Lists that turned empty (2026-12-30)
+- An empty list used to keep its old jobs open for ever: 14 employers, 35 jobs (AIG 15). `pipeline/emptied.py` now closes them after three
+  empty readings in a row over at least one day when the site's own list says it holds none, or a week when we only found none on a page
+  (then a job with a closing date still to come stays until that date). Never after one: Broadmead Care was read well and then empty.
+- The wait is in `data/empty_lists.json`. A closed job is kept and opens again when the list shows it. The dashboard names what was closed.
+- The merge robot runs each test file by itself, but Collect jobs runs all tests in one process. A test that changes something shared can
+  pass the first and stop every collection (Build 344 to 2026-12-30: `tests/real_board.py`).
+
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site

@@ -37,7 +37,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from pipeline import health, injection, site_check  # noqa: E402
+from pipeline import emptied, health, injection, site_check  # noqa: E402
 from pipeline.board import DISPLAY_ZONE, PROVINCE_NAMES, Refusal, build_board, get_today  # noqa: E402
 from pipeline.site_data import advice, publish  # noqa: E402
 from scripts import employers_page  # noqa: E402
@@ -224,7 +224,7 @@ def build(out: Path) -> dict:
     data = {**data, "fit": publish(data, out)}       # a copy: the board itself stays as it came, or building it again would publish "fit"
     try:       # the dashboard's Collection health tab; a problem here must never stop the job board from publishing
         report = health.report(ROOT, data=data)
-        report["recommendations"][:0] = (injection.to_review(data["hidden"]) + site_check.to_review(ROOT) + advice(data["fit"])
+        report["recommendations"][:0] = (injection.to_review(data["hidden"]) + site_check.to_review(ROOT) + emptied.to_review(ROOT) + advice(data["fit"])
                                            + slow(time.monotonic() - began, minutes_allowed())
                                            + history(PROJECT_KB))
         (out / "health.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -252,7 +252,7 @@ def main(argv):
           f"Took {took:.0f} seconds.")
     if data["unsorted"]:
         print("Shown as private in Job Lens, but on no list that says so (pipeline/categories.py): " + ", ".join(data["unsorted"]))
-    for note in injection.to_review(data["hidden"]) + site_check.to_review(ROOT) + advice(fit) + slow(took, minutes_allowed()) + history(PROJECT_KB):
+    for note in injection.to_review(data["hidden"]) + site_check.to_review(ROOT) + emptied.to_review(ROOT) + advice(fit) + slow(took, minutes_allowed()) + history(PROJECT_KB):
         print(f"::warning title={note['title']}::{note['why']}")
     return 0
 

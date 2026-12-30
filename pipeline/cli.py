@@ -24,7 +24,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from . import injection, scrapling_fetch, site_check
+from . import emptied, injection, scrapling_fetch, site_check
 from .budget import deadline
 from .fetch import utcnow
 from .run import run_source
@@ -184,10 +184,17 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
         except (Exception, SystemExit) as e:      # a broken collector must not stop the other sources
             traceback.print_exc()
             status, msg = "crashed", f"{e.__class__.__name__}: {e}. Kept its saved postings unchanged."
+        closed = 0
+        if not only_new:                          # that run can overlap another
+            try:
+                if closed := emptied.after_reading(root, s["id"], status, msg):
+                    msg += f" The list has stayed empty: closed {closed} saved jobs."
+            except Exception:                     # a problem here must not stop the other sources
+                traceback.print_exc()
         say(f"[{status}] {s['id']}: {msg}", flush=True)
         outcome = "success" if status == "ok" else \
             "empty" if status == "no_postings_found" and not has_listed_jobs(root, s) else "failure"
-        if on_read and outcome == "success":
+        if on_read and (outcome == "success" or closed):
             on_read(s["id"])
         return (s["id"], name, outcome, f"[{status}] {msg}")
 
