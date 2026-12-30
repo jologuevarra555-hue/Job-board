@@ -12,7 +12,7 @@ function sourceLive_() {
     note:s.off_note||s.note||"",sector:s.category||""})),counts:board.sources,open:board.count,stamp:board.made,
     controls:!!PropertiesService.getScriptProperties().getProperty("SOURCE_VARIABLE_TOKEN")};
 }
-const SOURCE_FIELDS = ("name website url email legal partner contact terms location type sector person priority owner "+
+const SOURCE_FIELDS = ("name website url email legal partner phone address contact terms location type sector person priority owner "+
   "estimate difficulty target progress blockers reason stage permission first last follow response expires restrictions evidence "+
   "notes tags mode method industry removal").split(" ");
 const STOP_SOURCE = ["Do Not Collect","Permission Denied","Permission Revoked"];
@@ -87,6 +87,7 @@ function sourceRecords_(action,data) {
       if(v && ["website","url","contact","terms","evidence"].includes(k)&&!/^https?:\/\/[^@\s/]+(?:[/?#][^\s]*)?$/i.test(v))
         throw Error("Use full http or https links.");
       if(v && ["email","legal","partner"].includes(k)&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw Error("Check the email address.");
+      if(v && k==="phone"&&!/^[\d(][\d ().x-]{6,39}$/.test(v))throw Error("Write the phone number like 416-555-0100.");
       if(v && ["target","first","last","follow","expires"].includes(k)&&!/^\d{4}-\d{2}-\d{2}$/.test(v))throw Error("Use YYYY-MM-DD for dates.");
       if(k==="mode"&&!["","Scheduled","Paused","Completed","Discontinued"].includes(v))throw Error("Invalid collection setting.");
       if(k==="permission"&&!["Not Reviewed","Not Contacted","Ready to Contact","Contacted","Awaiting Response","Follow-Up Required",

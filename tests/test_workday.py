@@ -55,7 +55,7 @@ class Workday(unittest.TestCase):
         self.assertIsNone(workday_place.place("https://x.wd3.myworkdayjobs.com/Careers"))
         job = "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Toronto-40-King-St-W-Corp/Principal_R1"
         self.assertEqual(resolve("accenture", "", "", job, "Principal")[0], {"ON": ["Toronto"]})
-        self.assertEqual(resolve("accenture", "3 Locations", "", job, "Principal"), ({"ON": ["Toronto"]}, True))      # and others, not named yet
+        self.assertEqual(resolve("accenture", "3 Locations", "", job, "Principal"), ({"ON": ["Toronto"]}, "more"))      # and others, not named yet
         self.assertEqual(resolve("accenture", "Halifax, NS", "", job, "Principal")[0], {"NS": ["Halifax"]})
 
     def test_shared_workday_address(self):

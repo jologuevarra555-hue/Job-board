@@ -1,0 +1,1667 @@
+# The first half of each postal code, from GeoNames (CA_full.csv.zip), written by scripts/build_places.py: area, latitude, longitude, province, town
+# https://download.geonames.org/export/ | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+A0A	47.543	-53.105	NL	Bay Roberts
+A0B	47.328	-53.450	NL	Mount Carmel
+A0C	48.371	-53.889	NL	Bunyans Cove
+A0E	47.293	-54.947	NL	Baine Harbour
+A0G	49.067	-54.214	NL	Aspen Cove
+A0H	47.902	-55.749	NL	Pools Cove
+A0J	49.508	-56.168	NL	Brighton
+A0K	50.598	-56.610	NL	Conche
+A0L	48.956	-58.042	NL	Lark Harbour
+A0M	47.677	-58.398	NL	Rose Blanche
+A0N	48.217	-58.821	NL	Port Au Port
+A0P	54.216	-60.249	NL	Happy Valley-Goose Bay
+A0R	53.218	-65.442	NL	Wabush
+A1A	47.597	-52.708	NL	St. John's
+A1B	47.567	-52.741	NL	St. John's
+A1C	47.565	-52.714	NL	St. John's
+A1E	47.538	-52.751	NL	St. John's
+A1G	47.509	-52.756	NL	St. John's
+A1H	47.494	-52.819	NL	St. John's
+A1K	47.656	-52.732	NL	Torbay
+A1L	47.536	-52.875	NL	Paradise
+A1M	47.610	-52.845	NL	Portugal Cove-St Philips
+A1N	47.518	-52.809	NL	Mount Pearl
+A1S	47.456	-52.770	NL	Goulds
+A1V	48.959	-54.612	NL	Gander
+A1W	47.519	-52.938	NL	Conception Bay South
+A1X	47.494	-53.014	NL	Conception Bay South
+A1Y	47.734	-53.232	NL	Carbonear
+A2A	48.935	-55.651	NL	Grand Falls-Windsor
+A2B	48.953	-55.664	NL	Grand Falls-Windsor
+A2H	48.951	-57.953	NL	Corner Brook
+A2N	48.551	-58.585	NL	Stephenville
+A2V	52.940	-66.919	NL	Labrador City
+A5A	48.163	-53.967	NL	Clarenville
+A8A	49.182	-57.426	NL	Deer Lake
+B0C	46.708	-60.508	NS	Dingwall
+B0E	46.221	-61.002	NS	Louisdale
+B0H	45.304	-61.618	NS	Isaacs Harbour
+B0J	44.649	-63.795	NS	Mahone Bay
+B0K	45.574	-62.635	NS	Trenton
+B0L	45.806	-64.048	NS	River Hebert East
+B0M	45.579	-63.948	NS	Collingwood Corner
+B0N	45.065	-63.424	NS	Windsor
+B0P	45.023	-64.697	NS	Greenwood
+B0R	44.450	-64.675	NS	Lahave
+B0S	44.785	-65.143	NS	Middleton
+B0T	43.981	-65.207	NS	Lockeport
+B0V	44.555	-65.846	NS	Little River
+B0W	44.024	-65.813	NS	Barrington
+B1A	46.193	-59.961	NS	Glace Bay
+B1B	46.129	-59.936	NS	Port Morien
+B1C	45.934	-59.972	NS	Louisbourg
+B1E	46.182	-60.017	NS	Reserve Mines
+B1G	46.211	-60.023	NS	Dominion
+B1H	46.247	-60.089	NS	New Waterford
+B1J	45.966	-60.463	NS	Northside East Bay
+B1K	45.982	-60.181	NS	Albert Bridge
+B1L	46.073	-60.261	NS	Sydney
+B1M	46.116	-60.122	NS	Sydney
+B1N	46.160	-60.184	NS	Sydney
+B1P	46.136	-60.177	NS	Sydney
+B1R	46.132	-60.219	NS	Sydney
+B1S	46.112	-60.205	NS	Sydney
+B1T	45.968	-60.707	NS	Christmas Island
+B1V	46.241	-60.229	NS	Sydney Mines
+B1W	45.931	-60.645	NS	Eskasoni
+B1X	46.234	-60.425	NS	Big Bras D'Or
+B1Y	46.248	-60.293	NS	Florence
+B2A	46.206	-60.259	NS	North Sydney
+B2C	45.967	-60.833	NS	Iona
+B2E	45.753	-60.606	NS	Loch Lomond
+B2G	45.623	-62.000	NS	Antigonish
+B2H	45.589	-62.645	NS	New Glasgow
+B2J	45.717	-60.376	NS	Framboise
+B2N	45.363	-63.277	NS	Truro
+B2R	44.777	-63.586	NS	Waverley
+B2S	44.988	-63.506	NS	Elmsdale
+B2T	44.859	-63.592	NS	Fall River
+B2V	44.662	-63.484	NS	Dartmouth
+B2W	44.679	-63.511	NS	Dartmouth
+B2X	44.698	-63.542	NS	Dartmouth
+B2Y	44.668	-63.553	NS	Dartmouth
+B2Z	44.690	-63.419	NS	Lawrencetown
+B3A	44.678	-63.579	NS	Dartmouth
+B3B	44.705	-63.593	NS	Dartmouth
+B3E	44.738	-63.344	NS	Porters Lake
+B3G	44.614	-63.469	NS	Eastern Passage
+B3H	44.638	-63.587	NS	Halifax
+B3J	44.646	-63.575	NS	Halifax
+B3K	44.661	-63.599	NS	Halifax
+B3L	44.650	-63.612	NS	Halifax
+B3M	44.673	-63.658	NS	Halifax
+B3N	44.644	-63.632	NS	Halifax
+B3P	44.623	-63.611	NS	Halifax
+B3R	44.602	-63.614	NS	Halifax
+B3S	44.657	-63.670	NS	Halifax
+B3T	44.590	-63.730	NS	Timberlea
+B3V	44.529	-63.604	NS	Williamswood
+B3Z	44.668	-63.885	NS	Upper Tantallon
+B4A	44.726	-63.669	NS	Bedford
+B4B	44.734	-63.749	NS	Hammonds Plains
+B4C	44.769	-63.677	NS	Lower Sackville
+B4E	44.790	-63.702	NS	Middle Sackville
+B4G	44.828	-63.681	NS	Beaver Bank
+B4H	45.830	-64.207	NS	Amherst
+B4N	45.075	-64.489	NS	Kentville
+B4P	45.088	-64.360	NS	Wolfville
+B4R	45.062	-64.585	NS	Coldbrook
+B4V	44.372	-64.524	NS	Bridgewater
+B5A	43.838	-66.114	NS	Yarmouth
+B6L	45.382	-63.251	NS	Valley
+B9A	45.619	-61.357	NS	Port Hawkesbury
+C0A	46.248	-63.165	PE	Cornwall
+C0B	46.529	-63.992	PE	Kensington
+C1A	46.244	-63.130	PE	Charlottetown
+C1B	46.218	-63.076	PE	Stratford
+C1C	46.280	-63.104	PE	Charlottetown
+C1E	46.283	-63.171	PE	Charlottetown
+C1N	46.402	-63.788	PE	Summerside
+E1A	46.100	-64.737	NB	Dieppe
+E1B	46.059	-64.800	NB	Riverview
+E1C	46.098	-64.799	NB	Moncton
+E1E	46.080	-64.811	NB	Moncton
+E1G	46.122	-64.870	NB	Moncton
+E1H	46.148	-64.777	NB	Moncton
+E1J	46.026	-64.808	NB	Lower Coverdale
+E1K	46.096	-64.698	NB	Moncton
+E1N	47.026	-65.461	NB	Miramichi
+E1V	47.011	-65.566	NB	Miramichi
+E1W	47.520	-64.914	NB	Bas-Caraquet
+E1X	47.473	-64.954	NB	Tracadie-Sheila
+E2A	47.617	-65.670	NB	Bathurst
+E2E	45.407	-65.980	NB	Quispamsis
+E2G	45.443	-65.930	NB	Quispamsis
+E2H	45.352	-66.012	NB	Rothesay
+E2J	45.292	-66.011	NB	Saint John
+E2K	45.285	-66.081	NB	Saint John
+E2L	45.274	-66.057	NB	Saint John
+E2M	45.255	-66.104	NB	Saint John
+E2N	45.328	-65.933	NB	Saint John
+E2P	45.249	-65.998	NB	Saint John
+E2R	45.274	-66.011	NB	Saint John
+E2S	45.377	-65.832	NB	Willow Grove
+E2V	45.841	-66.478	NB	Oromocto
+E3A	45.978	-66.625	NB	Fredericton
+E3B	45.942	-66.645	NB	Fredericton
+E3C	45.902	-66.694	NB	Fredericton
+E3E	45.889	-66.824	NB	Upper Kingsclear
+E3G	46.002	-66.708	NB	Fredericton
+E3L	45.198	-67.291	NB	St Stephen
+E3N	47.999	-66.684	NB	Campbellton
+E3V	47.372	-68.333	NB	Edmundston
+E3Y	47.050	-67.725	NB	Dsl De Drummond
+E3Z	47.042	-67.742	NB	Grand-Sault/Grand Falls
+E4A	46.165	-65.874	NB	Cumberland Bay
+E4B	46.073	-66.065	NB	Minto
+E4C	45.856	-65.965	NB	Cambridge-Narrows
+E4E	45.718	-65.498	NB	Sussex
+E4G	45.791	-65.478	NB	Penobsquis
+E4H	45.851	-64.726	NB	Hillsborough
+E4J	46.025	-65.042	NB	Salisbury
+E4K	45.975	-64.554	NB	Memramcook
+E4L	45.902	-64.370	NB	Sackville
+E4M	46.124	-64.021	NB	Baie Verte
+E4N	46.217	-64.278	NB	Cap-Pele
+E4P	46.222	-64.509	NB	Shediac
+E4R	46.327	-64.576	NB	Grande-Digue
+E4S	46.471	-64.790	NB	Bouctouche
+E4T	46.425	-65.074	NB	Saint-Paul
+E4V	46.364	-64.757	NB	Notre-Dame
+E4W	46.669	-64.884	NB	Richibucto
+E4X	46.742	-65.044	NB	Saint-Louis
+E4Y	46.731	-65.396	NB	Rogersville
+E4Z	45.934	-65.183	NB	Elgin
+E5A	45.303	-67.070	NB	Rollingdam
+E5B	45.083	-67.049	NB	St Andrews
+E5C	45.130	-66.832	NB	St George
+E5E	44.895	-66.928	NB	Wilsons Beach
+E5G	44.691	-66.773	NB	Grand Manan
+E5H	45.105	-66.727	NB	Pennfield
+E5J	45.151	-66.410	NB	Lepreau
+E5K	45.331	-66.206	NB	Grand Bay-Westfield
+E5L	45.668	-66.604	NB	Hoyt
+E5M	45.556	-66.144	NB	Gagetown
+E5N	45.520	-65.827	NB	Hampton
+E5P	45.725	-65.633	NB	Belleisle Creek
+E5R	45.358	-65.609	NB	Bains Corner
+E5S	45.392	-66.094	NB	Summerville
+E5T	45.651	-65.933	NB	Norton
+E5V	44.983	-66.969	NB	Fairhaven
+E6A	46.440	-66.599	NB	Boiestown
+E6B	46.198	-66.679	NB	Stanley
+E6C	46.177	-66.607	NB	Durham Bridge
+E6E	46.045	-67.233	NB	Millville
+E6G	45.969	-67.261	NB	Nackawic
+E6H	45.804	-67.468	NB	Canterbury
+E6J	45.594	-67.325	NB	Mcadam
+E6K	45.733	-67.005	NB	Harvey York Co
+E6L	46.052	-66.919	NB	Burtts Corner
+E7A	47.304	-68.605	NB	Saint-Francois-De-Madawaska
+E7B	47.430	-68.381	NB	Saint-Jacques
+E7C	47.356	-68.218	NB	Saint-Basile
+E7E	47.183	-67.925	NB	Sainte-Anne-De-Madawaska
+E7G	46.913	-67.487	NB	New Denmark
+E7H	46.748	-67.704	NB	Perth-Andover
+E7J	46.326	-67.679	NB	Johnville
+E7K	46.475	-67.690	NB	Centreville
+E7L	46.455	-67.568	NB	Florenceville-Bristol
+E7M	46.153	-67.586	NB	Woodstock
+E7N	46.054	-67.564	NB	Grafton
+E7P	46.303	-67.516	NB	Hartland
+E8A	47.514	-67.391	NB	Saint-Quentin
+E8B	47.648	-67.343	NB	Kedgwick
+E8C	48.060	-66.376	NB	Dalhousie
+E8E	47.984	-66.345	NB	Charlo
+E8G	47.913	-66.018	NB	Belledune
+E8J	47.784	-65.729	NB	Petit-Rocher
+E8K	47.700	-65.710	NB	Beresford
+E8L	47.589	-65.186	NB	Allardville
+E8M	47.825	-65.011	NB	Saint-Isidore
+E8N	47.760	-65.005	NB	Maisonnette
+E8P	47.668	-65.056	NB	Pokemouche
+E8R	47.739	-64.722	NB	Paquetville
+E8S	47.742	-64.707	NB	Shippagan
+E8T	47.823	-64.624	NB	Lameque
+E9A	47.067	-64.976	NB	Baie-Sainte-Anne
+E9B	46.723	-65.834	NB	Blackville
+E9C	46.549	-66.152	NB	Doaktown
+E9E	46.925	-65.813	NB	Sunny Corner
+E9G	47.260	-65.078	NB	Neguac
+E9H	47.370	-64.981	NB	Tabusintac
+G0A	46.983	-71.275	QC	Portneuf
+G0C	48.163	-65.250	QC	New Richmond
+G0E	49.212	-65.728	QC	Mont-Louis
+G0G	50.299	-62.414	QC	Riviere-Saint-Jean
+G0H	49.123	-68.391	QC	Betsiamites
+G0J	48.550	-67.490	QC	Saint-Jean-De-Cherbourg
+G0K	48.337	-68.405	QC	Sainte-Luce
+G0L	47.763	-69.167	QC	Pohenegamook
+G0M	45.961	-70.707	QC	Lambton
+G0N	46.078	-71.199	QC	East Broughton Station
+G0P	46.021	-71.802	QC	Saint-Norbert-D'Arthabaska
+G0R	46.774	-70.422	QC	L'Islet
+G0S	46.476	-71.443	QC	Lourdes
+G0T	48.232	-69.719	QC	Notre-Dame-Des-Monts
+G0V	48.419	-70.876	QC	Petit-Saguenay
+G0W	48.694	-72.056	QC	Larouche
+G0X	46.564	-72.566	QC	Saint-Elie-De-Caxton
+G0Y	45.657	-71.035	QC	Milan
+G0Z	46.201	-72.197	QC	Sainte-Eulalie
+G1A	46.809	-71.214	QC	Quebec
+G1B	46.903	-71.207	QC	Quebec
+G1C	46.881	-71.198	QC	Quebec
+G1E	46.858	-71.197	QC	Quebec
+G1G	46.876	-71.282	QC	Quebec
+G1H	46.854	-71.257	QC	Quebec
+G1J	46.838	-71.225	QC	Quebec
+G1K	46.813	-71.230	QC	Quebec
+G1L	46.831	-71.241	QC	Quebec
+G1M	46.817	-71.267	QC	Quebec
+G1N	46.807	-71.246	QC	Quebec
+G1P	46.813	-71.311	QC	Quebec
+G1R	46.809	-71.219	QC	Quebec
+G1S	46.794	-71.247	QC	Quebec
+G1T	46.776	-71.261	QC	Quebec
+G1V	46.781	-71.291	QC	Quebec
+G1W	46.762	-71.287	QC	Quebec
+G1X	46.772	-71.323	QC	Quebec
+G1Y	46.754	-71.356	QC	Quebec
+G2A	46.858	-71.364	QC	Quebec
+G2B	46.843	-71.354	QC	Quebec
+G2C	46.830	-71.326	QC	Quebec
+G2E	46.806	-71.357	QC	L'Ancienne-Lorette
+G2G	46.782	-71.375	QC	Quebec
+G2J	46.844	-71.282	QC	Quebec
+G2K	46.849	-71.303	QC	Quebec
+G2L	46.882	-71.256	QC	Quebec
+G2M	46.905	-71.310	QC	Quebec
+G2N	46.900	-71.325	QC	Quebec
+G3A	46.740	-71.447	QC	Saint-Augustin-De-Desmaures
+G3B	46.949	-71.296	QC	Lac-Beauport
+G3C	47.017	-71.365	QC	Stoneham-Et-Tewkesbury
+G3E	46.872	-71.333	QC	Quebec
+G3G	46.895	-71.370	QC	Quebec
+G3H	46.754	-71.691	QC	Pont-Rouge
+G3J	46.863	-71.435	QC	Quebec
+G3K	46.845	-71.415	QC	Quebec
+G3L	46.891	-71.827	QC	Saint-Raymond
+G3M	46.677	-71.730	QC	Donnacona
+G3N	46.863	-71.612	QC	Ste-Catherine-De-La-J-Cartier
+G3S	46.864	-71.431	QC	Shannon
+G3Z	47.443	-70.509	QC	Baie-Saint-Paul
+G4A	47.694	-70.226	QC	Clermont
+G4R	50.217	-66.380	QC	Sept-Iles
+G4S	50.266	-66.408	QC	Sept-Iles
+G4T	47.380	-61.877	QC	L'Etang-Du-Nord
+G4V	49.127	-66.480	QC	Sainte-Anne-Des-Monts
+G4W	48.845	-67.531	QC	Matane
+G4X	48.833	-64.479	QC	Gaspe
+G4Z	49.213	-68.169	QC	Baie-Comeau
+G5A	47.654	-70.151	QC	La Malbaie
+G5B	50.025	-66.879	QC	Port-Cartier
+G5C	49.194	-68.270	QC	Baie-Comeau
+G5H	48.587	-68.191	QC	Mont-Joli
+G5J	48.466	-67.429	QC	Amqui
+G5L	48.441	-68.525	QC	Rimouski
+G5M	48.505	-68.460	QC	Rimouski
+G5N	48.414	-68.509	QC	Rimouski
+G5R	47.829	-69.534	QC	Riviere-Du-Loup
+G5T	47.547	-68.644	QC	Degelis
+G5V	46.979	-70.557	QC	Montmagny
+G5X	46.210	-70.778	QC	Beauceville
+G5Y	46.117	-70.669	QC	Saint-Georges
+G5Z	46.111	-70.638	QC	Saint-Georges
+G6A	46.139	-70.672	QC	Saint-Georges
+G6B	45.581	-70.888	QC	Lac-Megantic
+G6C	46.764	-71.128	QC	Levis
+G6E	46.443	-71.024	QC	Sainte-Marie
+G6G	46.102	-71.297	QC	Thetford Mines
+G6H	46.061	-71.360	QC	Thetford Mines
+G6J	46.656	-71.313	QC	Levis
+G6K	46.694	-71.289	QC	Levis
+G6L	46.215	-71.782	QC	Plessisville
+G6P	46.055	-71.954	QC	Victoriaville
+G6R	46.032	-71.969	QC	Saint-Christophe-D'Arthabaska
+G6S	46.054	-71.920	QC	Victoriaville
+G6T	46.077	-71.978	QC	Victoriaville
+G6V	46.814	-71.171	QC	Levis
+G6W	46.758	-71.226	QC	Levis
+G6X	46.717	-71.269	QC	Levis
+G6Y	46.812	-71.140	QC	Levis
+G6Z	46.722	-71.201	QC	Levis
+G7A	46.709	-71.333	QC	Levis
+G7B	48.330	-70.885	QC	La Baie
+G7G	48.446	-71.066	QC	Chicoutimi
+G7H	48.417	-71.054	QC	Chicoutimi
+G7J	48.420	-71.086	QC	Chicoutimi
+G7K	48.393	-71.116	QC	Chicoutimi
+G7N	48.319	-71.120	QC	Laterriere
+G7P	48.551	-71.316	QC	Saint-Ambroise
+G7S	48.419	-71.179	QC	Jonquiere
+G7T	48.406	-71.210	QC	Jonquiere
+G7X	48.415	-71.243	QC	Jonquiere
+G7Y	48.386	-71.267	QC	Jonquiere
+G7Z	48.429	-71.265	QC	Jonquiere
+G8A	48.415	-71.265	QC	Jonquiere
+G8B	48.550	-71.647	QC	Alma
+G8C	48.532	-71.652	QC	Alma
+G8E	48.627	-71.686	QC	Alma
+G8G	48.422	-71.871	QC	Metabetchouan-Lac-A-La-Croix
+G8H	48.514	-72.228	QC	Roberval
+G8J	48.596	-72.339	QC	Saint-Prime
+G8K	48.652	-72.448	QC	Saint-Felicien
+G8L	48.883	-72.215	QC	Dolbeau-Mistassini
+G8M	48.840	-72.522	QC	Normandin
+G8N	48.392	-71.680	QC	Hebertville
+G8P	49.915	-74.369	QC	Chibougamau
+G8T	46.373	-72.527	QC	Trois-Rivieres
+G8V	46.398	-72.527	QC	Trois-Rivieres
+G8W	46.391	-72.576	QC	Trois-Rivieres
+G8Y	46.360	-72.599	QC	Trois-Rivieres
+G8Z	46.347	-72.567	QC	Trois-Rivieres
+G9A	46.342	-72.549	QC	Trois-Rivieres
+G9B	46.312	-72.621	QC	Trois-Rivieres
+G9C	46.391	-72.663	QC	Trois-Rivieres
+G9H	46.327	-72.409	QC	Becancour
+G9N	46.565	-72.743	QC	Shawinigan
+G9P	46.520	-72.747	QC	Shawinigan-Sud
+G9R	46.595	-72.794	QC	Saint-Gerard-Des-Laurentides
+G9T	46.615	-72.696	QC	Grand-Mere
+G9X	47.436	-72.781	QC	La Tuque
+H0M	45.049	-74.513	QC	Akwesasne
+H1A	45.669	-73.498	QC	Pointe-Aux-Trembles
+H1B	45.641	-73.503	QC	Pointe-Aux-Trembles
+H1C	45.660	-73.557	QC	Montreal
+H1E	45.638	-73.588	QC	Montreal
+H1G	45.610	-73.625	QC	Montreal-Nord
+H1H	45.589	-73.639	QC	Montreal-Nord
+H1J	45.610	-73.576	QC	Anjou
+H1K	45.607	-73.546	QC	Anjou
+H1L	45.601	-73.521	QC	Montreal
+H1M	45.587	-73.556	QC	Montreal
+H1N	45.576	-73.538	QC	Montreal
+H1P	45.596	-73.593	QC	Saint-Leonard
+H1R	45.585	-73.607	QC	Saint-Leonard
+H1S	45.580	-73.582	QC	Saint-Leonard
+H1T	45.572	-73.571	QC	Montreal
+H1V	45.555	-73.537	QC	Montreal
+H1W	45.545	-73.545	QC	Montreal
+H1X	45.556	-73.573	QC	Montreal
+H1Y	45.549	-73.580	QC	Montreal
+H1Z	45.571	-73.620	QC	Montreal
+H2A	45.561	-73.599	QC	Montreal
+H2B	45.574	-73.651	QC	Montreal
+H2C	45.560	-73.658	QC	Montreal
+H2E	45.552	-73.612	QC	Montreal
+H2G	45.544	-73.593	QC	Montreal
+H2H	45.537	-73.574	QC	Montreal
+H2J	45.529	-73.582	QC	Montreal
+H2K	45.531	-73.555	QC	Montreal
+H2L	45.520	-73.561	QC	Montreal
+H2M	45.551	-73.642	QC	Montreal
+H2N	45.540	-73.652	QC	Montreal
+H2P	45.543	-73.634	QC	Montreal
+H2R	45.541	-73.621	QC	Montreal
+H2S	45.535	-73.608	QC	Montreal
+H2T	45.524	-73.592	QC	Montreal
+H2V	45.518	-73.610	QC	Outremont
+H2W	45.518	-73.579	QC	Montreal
+H2X	45.512	-73.568	QC	Montreal
+H2Y	45.504	-73.556	QC	Montreal
+H2Z	45.506	-73.562	QC	Montreal
+H3A	45.504	-73.574	QC	Montreal
+H3B	45.502	-73.569	QC	Montreal
+H3C	45.492	-73.562	QC	Montreal
+H3E	45.462	-73.546	QC	Verdun
+H3G	45.499	-73.580	QC	Montreal
+H3H	45.494	-73.582	QC	Montreal
+H3J	45.487	-73.573	QC	Montreal
+H3K	45.480	-73.562	QC	Montreal
+H3L	45.548	-73.669	QC	Montreal
+H3M	45.538	-73.694	QC	Montreal
+H3N	45.529	-73.630	QC	Montreal
+H3P	45.521	-73.638	QC	Mont-Royal
+H3R	45.511	-73.648	QC	Mont-Royal
+H3S	45.507	-73.629	QC	Montreal
+H3T	45.500	-73.621	QC	Montreal
+H3V	45.495	-73.615	QC	Montreal
+H3W	45.490	-73.633	QC	Montreal
+H3X	45.481	-73.641	QC	Montreal
+H3Y	45.488	-73.605	QC	Westmount
+H3Z	45.483	-73.594	QC	Westmount
+H4A	45.474	-73.617	QC	Montreal
+H4B	45.464	-73.634	QC	Montreal
+H4C	45.477	-73.587	QC	Montreal
+H4E	45.457	-73.593	QC	Montreal
+H4G	45.463	-73.570	QC	Verdun
+H4H	45.448	-73.581	QC	Verdun
+H4J	45.532	-73.709	QC	Montreal
+H4K	45.523	-73.728	QC	Montreal
+H4L	45.519	-73.683	QC	Saint-Laurent
+H4M	45.502	-73.686	QC	Saint-Laurent
+H4N	45.529	-73.667	QC	Saint-Laurent
+H4P	45.500	-73.659	QC	Montreal
+H4R	45.507	-73.712	QC	Saint-Laurent
+H4S	45.493	-73.746	QC	Saint-Laurent
+H4T	45.486	-73.698	QC	Saint-Laurent
+H4V	45.468	-73.649	QC	Montreal
+H4W	45.466	-73.666	QC	Cote Saint-Luc
+H4X	45.454	-73.652	QC	Montreal-Ouest
+H4Y	45.458	-73.747	QC	Dorval
+H4Z	45.513	-73.534	QC	Montreal
+H5A	45.501	-73.565	QC	Montreal
+H5B	45.507	-73.562	QC	Montreal
+H7A	45.668	-73.585	QC	Laval
+H7B	45.685	-73.630	QC	Laval
+H7C	45.613	-73.650	QC	Laval
+H7E	45.596	-73.672	QC	Laval
+H7G	45.575	-73.683	QC	Laval
+H7H	45.642	-73.756	QC	Laval
+H7J	45.678	-73.701	QC	Laval
+H7K	45.622	-73.740	QC	Laval
+H7L	45.604	-73.781	QC	Laval
+H7M	45.602	-73.719	QC	Laval
+H7N	45.560	-73.706	QC	Laval
+H7P	45.578	-73.805	QC	Laval
+H7R	45.553	-73.866	QC	Laval
+H7S	45.573	-73.731	QC	Laval
+H7T	45.557	-73.769	QC	Laval
+H7V	45.545	-73.737	QC	Laval
+H7W	45.535	-73.760	QC	Laval
+H7X	45.526	-73.809	QC	Laval
+H7Y	45.523	-73.852	QC	Laval
+H8N	45.437	-73.621	QC	Lasalle
+H8P	45.426	-73.605	QC	Lasalle
+H8R	45.428	-73.645	QC	Lasalle
+H8S	45.440	-73.676	QC	Lachine
+H8T	45.442	-73.706	QC	Lachine
+H8Y	45.506	-73.805	QC	Pierrefonds
+H8Z	45.507	-73.843	QC	Pierrefonds
+H9A	45.496	-73.829	QC	Dollard-Des-Ormeaux
+H9B	45.491	-73.799	QC	Dollard-Des-Ormeaux
+H9C	45.498	-73.874	QC	L'Ile-Bizard
+H9E	45.483	-73.897	QC	L'Ile-Bizard
+H9G	45.476	-73.838	QC	Dollard-Des-Ormeaux
+H9H	45.474	-73.859	QC	Pierrefonds
+H9J	45.453	-73.878	QC	Kirkland
+H9K	45.459	-73.894	QC	Pierrefonds
+H9P	45.455	-73.767	QC	Dorval
+H9R	45.457	-73.811	QC	Pointe-Claire
+H9S	45.442	-73.763	QC	Dorval
+H9W	45.432	-73.867	QC	Beaconsfield
+H9X	45.413	-73.927	QC	Baie-D'Urfe
+J0A	45.839	-71.930	QC	Warwick
+J0B	45.365	-71.820	QC	Stanstead
+J0C	45.952	-72.488	QC	Saint-Lucien
+J0E	45.291	-72.511	QC	Waterloo
+J0G	46.005	-72.823	QC	Pierreville
+J0H	45.662	-72.777	QC	La Presentation
+J0J	45.184	-73.162	QC	Saint-Blaise-Sur-Richelieu
+J0K	46.179	-73.504	QC	Saint-Damien
+J0L	45.494	-73.366	QC	Sainte-Clotilde-De-Chateauguay
+J0M	58.711	-76.908	QC	Salluit
+J0N	45.529	-73.933	QC	Pointe-Calumet
+J0P	45.358	-74.241	QC	Coteau-Du-Lac
+J0R	45.886	-74.151	QC	Saint-Sauveur
+J0S	45.129	-74.043	QC	Melocheville
+J0T	46.140	-74.481	QC	Saint-Faustin-Lac-Carre
+J0V	45.737	-74.781	QC	Grenville-Sur-La-Rouge
+J0W	46.669	-75.604	QC	Lac-Des-Ecorces
+J0X	45.789	-76.145	QC	Messines
+J0Y	48.606	-77.874	QC	Em-1-A-Sarcelle-Rupert
+J0Z	48.150	-79.117	QC	Rouyn-Noranda
+J1A	45.134	-71.805	QC	Coaticook
+J1C	45.467	-71.941	QC	Sherbrooke
+J1E	45.417	-71.876	QC	Sherbrooke
+J1G	45.404	-71.864	QC	Sherbrooke
+J1H	45.391	-71.897	QC	Sherbrooke
+J1J	45.407	-71.920	QC	Sherbrooke
+J1K	45.386	-71.934	QC	Sherbrooke
+J1L	45.403	-71.955	QC	Sherbrooke
+J1M	45.368	-71.863	QC	Sherbrooke
+J1N	45.372	-71.984	QC	Sherbrooke
+J1R	45.394	-72.008	QC	Sherbrooke
+J1S	45.573	-72.002	QC	Windsor
+J1T	45.774	-71.931	QC	Asbestos
+J1X	45.274	-72.148	QC	Magog
+J1Z	45.933	-72.443	QC	Saint-Cyrille-De-Wendover
+J2A	45.834	-72.421	QC	Drummondville
+J2B	45.867	-72.481	QC	Drummondville
+J2C	45.888	-72.506	QC	Drummondville
+J2E	45.907	-72.535	QC	Drummondville
+J2G	45.405	-72.734	QC	Granby
+J2H	45.422	-72.713	QC	Granby
+J2J	45.399	-72.758	QC	Granby
+J2K	45.211	-72.752	QC	Cowansville
+J2L	45.303	-72.662	QC	Bromont
+J2M	45.361	-72.615	QC	Shefford
+J2N	45.284	-72.977	QC	Farnham
+J2R	45.645	-72.921	QC	Saint-Hyacinthe
+J2S	45.626	-72.958	QC	Saint-Hyacinthe
+J2T	45.620	-72.935	QC	Saint-Hyacinthe
+J2W	45.354	-73.292	QC	Saint-Jean-Sur-Richelieu
+J2X	45.305	-73.237	QC	Saint-Jean-Sur-Richelieu
+J2Y	45.319	-73.325	QC	Saint-Jean-Sur-Richelieu
+J3A	45.334	-73.275	QC	Saint-Jean-Sur-Richelieu
+J3B	45.305	-73.264	QC	Saint-Jean-Sur-Richelieu
+J3E	45.583	-73.335	QC	Sainte-Julie
+J3G	45.566	-73.214	QC	Beloeil
+J3H	45.550	-73.192	QC	Mont-Saint-Hilaire
+J3L	45.444	-73.287	QC	Chambly
+J3M	45.433	-73.163	QC	Marieville
+J3N	45.525	-73.291	QC	Saint-Basile-Le-Grand
+J3P	46.033	-73.108	QC	Sorel-Tracy
+J3R	46.028	-73.141	QC	Sorel-Tracy
+J3T	46.233	-72.608	QC	Nicolet
+J3V	45.528	-73.345	QC	Saint-Bruno
+J3X	45.681	-73.425	QC	Varennes
+J3Y	45.489	-73.422	QC	Saint-Hubert
+J3Z	45.481	-73.387	QC	Saint-Hubert
+J4B	45.598	-73.445	QC	Boucherville
+J4G	45.563	-73.478	QC	Longueuil
+J4H	45.535	-73.504	QC	Longueuil
+J4J	45.532	-73.482	QC	Longueuil
+J4K	45.518	-73.497	QC	Longueuil
+J4L	45.518	-73.460	QC	Longueuil
+J4M	45.536	-73.448	QC	Longueuil
+J4N	45.551	-73.457	QC	Longueuil
+J4P	45.507	-73.509	QC	Saint-Lambert
+J4R	45.494	-73.502	QC	Saint-Lambert
+J4S	45.481	-73.496	QC	Saint-Lambert
+J4T	45.498	-73.468	QC	Saint-Hubert
+J4V	45.488	-73.474	QC	Greenfield Park
+J4W	45.469	-73.482	QC	Brossard
+J4X	45.446	-73.486	QC	Brossard
+J4Y	45.446	-73.460	QC	Brossard
+J4Z	45.468	-73.450	QC	Brossard
+J5A	45.377	-73.577	QC	Saint-Constant
+J5B	45.377	-73.543	QC	Delson
+J5C	45.397	-73.564	QC	Sainte-Catherine
+J5J	45.829	-73.938	QC	Sainte-Sophie
+J5K	45.750	-74.124	QC	Saint-Colomban
+J5L	45.793	-74.060	QC	Saint-Jerome
+J5M	45.855	-73.760	QC	Saint-Lin-Laurentides
+J5N	45.764	-73.815	QC	Sainte-Anne-Des-Plaines
+J5R	45.402	-73.497	QC	La Prairie
+J5T	45.888	-73.288	QC	Lavaltrie
+J5V	46.255	-72.946	QC	Louiseville
+J5W	45.838	-73.424	QC	L'Assomption
+J5X	45.852	-73.492	QC	L'Epiphanie
+J5Y	45.774	-73.424	QC	Repentigny
+J5Z	45.755	-73.475	QC	Repentigny
+J6A	45.742	-73.458	QC	Repentigny
+J6E	46.030	-73.445	QC	Joliette
+J6J	45.370	-73.742	QC	Chateauguay
+J6K	45.353	-73.727	QC	Chateauguay
+J6N	45.315	-73.863	QC	Beauharnois
+J6R	45.312	-73.741	QC	Mercier
+J6S	45.264	-74.128	QC	Salaberry-De-Valleyfield
+J6T	45.249	-74.133	QC	Salaberry-De-Valleyfield
+J6V	45.716	-73.519	QC	Terrebonne
+J6W	45.701	-73.632	QC	Terrebonne
+J6X	45.717	-73.670	QC	Terrebonne
+J6Y	45.693	-73.752	QC	Terrebonne
+J6Z	45.669	-73.771	QC	Bois-Des-Filion
+J7A	45.639	-73.797	QC	Rosemere
+J7B	45.657	-73.815	QC	Blainville
+J7C	45.676	-73.881	QC	Blainville
+J7E	45.642	-73.839	QC	Sainte-Therese
+J7G	45.615	-73.834	QC	Boisbriand
+J7H	45.624	-73.859	QC	Boisbriand
+J7J	45.699	-73.931	QC	Mirabel
+J7K	45.748	-73.605	QC	Mascouche
+J7L	45.740	-73.656	QC	Mascouche
+J7M	45.771	-73.725	QC	Terrebonne
+J7N	45.645	-74.048	QC	Mirabel
+J7P	45.573	-73.878	QC	Saint-Eustache
+J7R	45.553	-73.905	QC	Deux-Montagnes
+J7T	45.392	-74.126	QC	Saint-Lazare
+J7V	45.387	-73.995	QC	Vaudreuil-Dorion
+J7W	45.373	-73.970	QC	Pincourt
+J7X	45.270	-74.222	QC	Les Coteaux
+J7Y	45.792	-74.012	QC	Saint-Jerome
+J7Z	45.775	-73.993	QC	Saint-Jerome
+J8A	45.914	-74.001	QC	Saint-Hippolyte
+J8B	45.953	-74.136	QC	Sainte-Adele
+J8C	46.048	-74.283	QC	Sainte-Agathe-Des-Monts
+J8E	46.136	-74.596	QC	Mont-Tremblant
+J8G	45.679	-74.411	QC	Brownsburg-Chatham
+J8H	45.654	-74.342	QC	Lachute
+J8L	45.583	-75.416	QC	Gatineau
+J8M	45.533	-75.482	QC	Gatineau
+J8N	45.664	-75.678	QC	Val-Des-Monts
+J8P	45.490	-75.641	QC	Gatineau
+J8R	45.506	-75.640	QC	Gatineau
+J8T	45.477	-75.706	QC	Gatineau
+J8V	45.500	-75.741	QC	Gatineau
+J8X	45.432	-75.717	QC	Gatineau
+J8Y	45.445	-75.740	QC	Gatineau
+J8Z	45.471	-75.760	QC	Gatineau
+J9A	45.426	-75.763	QC	Gatineau
+J9B	45.536	-75.821	QC	Chelsea
+J9E	46.379	-75.975	QC	Maniwaki
+J9H	45.396	-75.838	QC	Gatineau
+J9J	45.423	-75.832	QC	Gatineau
+J9L	46.551	-75.498	QC	Mont-Laurier
+J9P	48.100	-77.793	QC	Val-D'Or
+J9T	48.573	-78.115	QC	Amos
+J9V	47.332	-79.440	QC	Ville-Marie
+J9X	48.237	-79.020	QC	Rouyn-Noranda
+J9Y	48.198	-79.034	QC	Rouyn-Noranda
+J9Z	48.802	-79.203	QC	La Sarre
+K0A	45.280	-75.466	ON	Embrun
+K0B	45.516	-74.715	ON	Curran
+K0C	45.148	-74.891	ON	Maxville
+K0E	44.745	-75.632	ON	Iroquois
+K0G	44.888	-76.121	ON	Kemptville
+K0H	44.633	-76.717	ON	Denbigh
+K0J	45.565	-77.361	ON	Barrys Bay
+K0K	44.195	-77.422	ON	Picton
+K0L	44.454	-78.148	ON	Lakefield
+K0M	44.767	-78.699	ON	Minden
+K1A	45.419	-75.700	ON	Ottawa
+K1B	45.425	-75.603	ON	Gloucester
+K1C	45.464	-75.531	ON	Orleans
+K1E	45.473	-75.505	ON	Orleans
+K1G	45.396	-75.632	ON	Ottawa
+K1H	45.387	-75.660	ON	Ottawa
+K1J	45.447	-75.607	ON	Gloucester
+K1K	45.438	-75.648	ON	Ottawa
+K1L	45.438	-75.663	ON	Vanier
+K1M	45.445	-75.679	ON	Ottawa
+K1N	45.429	-75.683	ON	Ottawa
+K1P	45.420	-75.700	ON	Ottawa
+K1R	45.410	-75.706	ON	Ottawa
+K1S	45.401	-75.687	ON	Ottawa
+K1T	45.349	-75.631	ON	Gloucester
+K1V	45.356	-75.671	ON	Ottawa
+K1W	45.437	-75.526	ON	Orleans
+K1X	45.285	-75.627	ON	Gloucester
+K1Y	45.400	-75.728	ON	Ottawa
+K1Z	45.385	-75.741	ON	Ottawa
+K2A	45.380	-75.761	ON	Ottawa
+K2B	45.362	-75.790	ON	Ottawa
+K2C	45.361	-75.749	ON	Ottawa
+K2E	45.352	-75.717	ON	Nepean
+K2G	45.337	-75.747	ON	Nepean
+K2H	45.330	-75.819	ON	Nepean
+K2J	45.274	-75.753	ON	Nepean
+K2K	45.332	-75.909	ON	Kanata
+K2L	45.301	-75.886	ON	Kanata
+K2M	45.289	-75.859	ON	Kanata
+K2P	45.416	-75.692	ON	Ottawa
+K2R	45.281	-75.805	ON	Nepean
+K2S	45.267	-75.918	ON	Stittsville
+K2T	45.315	-75.927	ON	Kanata
+K2V	45.291	-75.902	ON	Stittsville
+K2W	45.361	-75.980	ON	Kanata
+K4A	45.472	-75.479	ON	Orleans
+K4B	45.416	-75.391	ON	Navan
+K4C	45.503	-75.399	ON	Cumberland
+K4K	45.548	-75.282	ON	Rockland
+K4M	45.227	-75.680	ON	Manotick
+K4P	45.252	-75.570	ON	Greely
+K4R	45.259	-75.356	ON	Russell
+K6A	45.606	-74.605	ON	Hawkesbury
+K6H	45.028	-74.715	ON	Cornwall
+K6J	45.021	-74.747	ON	Cornwall
+K6K	45.060	-74.767	ON	Cornwall
+K6T	44.612	-75.763	ON	Elizabethtown
+K6V	44.595	-75.690	ON	Brockville
+K7A	44.900	-76.019	ON	Smiths Falls
+K7C	45.139	-76.143	ON	Carleton Place
+K7G	44.330	-76.164	ON	Gananoque
+K7H	44.900	-76.249	ON	Perth
+K7K	44.244	-76.488	ON	Kingston
+K7L	44.231	-76.498	ON	Kingston
+K7M	44.240	-76.564	ON	Kingston
+K7N	44.223	-76.647	ON	Amherstview
+K7P	44.260	-76.583	ON	Kingston
+K7R	44.247	-76.954	ON	Napanee
+K7S	45.435	-76.358	ON	Arnprior
+K7V	45.473	-76.685	ON	Renfrew
+K8A	45.822	-77.120	ON	Pembroke
+K8B	45.807	-77.082	ON	Pembroke
+K8H	45.896	-77.272	ON	Petawawa
+K8N	44.172	-77.372	ON	Belleville
+K8P	44.171	-77.396	ON	Belleville
+K8R	44.140	-77.458	ON	Belleville
+K8V	44.106	-77.579	ON	Trenton
+K9A	43.964	-78.171	ON	Cobourg
+K9H	44.316	-78.323	ON	Peterborough
+K9J	44.292	-78.330	ON	Peterborough
+K9K	44.285	-78.366	ON	Peterborough
+K9L	44.329	-78.300	ON	Peterborough
+K9V	44.356	-78.740	ON	Lindsay
+L0A	44.087	-78.519	ON	Bethany
+L0B	44.062	-78.795	ON	Nestleton Station
+L0C	44.189	-79.103	ON	Sunderland
+L0E	44.277	-79.311	ON	Sutton West
+L0G	44.040	-79.608	ON	Tottenham
+L0H	43.911	-79.158	ON	Locust Hill
+L0J	43.831	-79.669	ON	Kleinburg
+L0K	44.699	-79.558	ON	Warminster
+L0L	44.455	-79.740	ON	Tiny
+L0M	44.336	-79.991	ON	Angus
+L0N	44.079	-80.199	ON	Shelburne
+L0P	43.598	-79.935	ON	Campbellville
+L0R	43.177	-79.813	ON	Beamsville
+L0S	43.038	-79.199	ON	Fonthill
+L1A	43.955	-78.298	ON	Port Hope
+L1B	43.914	-78.590	ON	Newcastle
+L1C	43.914	-78.687	ON	Bowmanville
+L1E	43.906	-78.796	ON	Courtice
+L1G	43.914	-78.865	ON	Oshawa
+L1H	43.893	-78.844	ON	Oshawa
+L1J	43.893	-78.881	ON	Oshawa
+L1K	43.930	-78.843	ON	Oshawa
+L1L	43.955	-78.891	ON	Oshawa
+L1M	43.961	-78.960	ON	Whitby
+L1N	43.881	-78.938	ON	Whitby
+L1P	43.898	-78.972	ON	Whitby
+L1R	43.912	-78.938	ON	Whitby
+L1S	43.841	-79.022	ON	Ajax
+L1T	43.869	-79.046	ON	Ajax
+L1V	43.833	-79.114	ON	Pickering
+L1W	43.819	-79.088	ON	Pickering
+L1X	43.853	-79.096	ON	Pickering
+L1Y	43.968	-79.110	ON	Pickering
+L1Z	43.873	-79.012	ON	Ajax
+L2A	42.908	-78.927	ON	Fort Erie
+L2E	43.105	-79.080	ON	Niagara Falls
+L2G	43.078	-79.094	ON	Niagara Falls
+L2H	43.094	-79.130	ON	Niagara Falls
+L2J	43.127	-79.106	ON	Niagara Falls
+L2M	43.194	-79.220	ON	St Catharines
+L2N	43.195	-79.249	ON	St Catharines
+L2P	43.154	-79.214	ON	St Catharines
+L2R	43.167	-79.246	ON	St Catharines
+L2S	43.145	-79.260	ON	St Catharines
+L2T	43.134	-79.226	ON	St Catharines
+L2V	43.119	-79.205	ON	Thorold
+L2W	43.169	-79.278	ON	St Catharines
+L3B	42.984	-79.240	ON	Welland
+L3C	43.000	-79.263	ON	Welland
+L3J	43.172	-79.473	ON	Lincoln
+L3K	42.890	-79.255	ON	Port Colborne
+L3L	43.868	-79.586	ON	Woodbridge
+L3M	43.195	-79.558	ON	Grimsby
+L3P	43.880	-79.261	ON	Markham
+L3R	43.855	-79.326	ON	Markham
+L3S	43.842	-79.273	ON	Markham
+L3T	43.821	-79.396	ON	Thornhill
+L3V	44.608	-79.420	ON	Orillia
+L3X	44.040	-79.476	ON	Newmarket
+L3Y	44.058	-79.460	ON	Newmarket
+L3Z	44.112	-79.570	ON	Bradford
+L4A	43.976	-79.259	ON	Stouffville
+L4B	43.853	-79.401	ON	Richmond Hill
+L4C	43.873	-79.439	ON	Richmond Hill
+L4E	43.942	-79.454	ON	Richmond Hill
+L4G	43.998	-79.468	ON	Aurora
+L4H	43.826	-79.592	ON	Woodbridge
+L4J	43.807	-79.451	ON	Thornhill
+L4K	43.807	-79.500	ON	Concord
+L4L	43.791	-79.576	ON	Woodbridge
+L4M	44.401	-79.678	ON	Barrie
+L4N	44.369	-79.700	ON	Barrie
+L4P	44.227	-79.467	ON	Keswick
+L4R	44.748	-79.883	ON	Midland
+L4S	43.897	-79.414	ON	Richmond Hill
+L4T	43.716	-79.644	ON	Mississauga
+L4V	43.697	-79.620	ON	Mississauga
+L4W	43.635	-79.616	ON	Mississauga
+L4X	43.619	-79.584	ON	Mississauga
+L4Y	43.604	-79.595	ON	Mississauga
+L4Z	43.614	-79.646	ON	Mississauga
+L5A	43.585	-79.608	ON	Mississauga
+L5B	43.578	-79.630	ON	Mississauga
+L5C	43.562	-79.653	ON	Mississauga
+L5E	43.582	-79.564	ON	Mississauga
+L5G	43.564	-79.583	ON	Mississauga
+L5H	43.541	-79.612	ON	Mississauga
+L5J	43.517	-79.633	ON	Mississauga
+L5K	43.529	-79.663	ON	Mississauga
+L5L	43.535	-79.693	ON	Mississauga
+L5M	43.567	-79.718	ON	Mississauga
+L5N	43.586	-79.757	ON	Mississauga
+L5P	43.690	-79.624	ON	Mississauga
+L5R	43.603	-79.668	ON	Mississauga
+L5S	43.682	-79.671	ON	Mississauga
+L5T	43.657	-79.668	ON	Mississauga
+L5V	43.594	-79.691	ON	Mississauga
+L5W	43.633	-79.720	ON	Mississauga
+L6A	43.860	-79.516	ON	Maple
+L6B	43.885	-79.233	ON	Markham
+L6C	43.891	-79.335	ON	Markham
+L6E	43.899	-79.269	ON	Markham
+L6G	43.847	-79.332	ON	Markham
+L6H	43.477	-79.704	ON	Oakville
+L6J	43.467	-79.662	ON	Oakville
+L6K	43.440	-79.685	ON	Oakville
+L6L	43.408	-79.710	ON	Oakville
+L6M	43.441	-79.739	ON	Oakville
+L6P	43.783	-79.705	ON	Brampton
+L6R	43.755	-79.754	ON	Brampton
+L6S	43.733	-79.733	ON	Brampton
+L6T	43.716	-79.701	ON	Brampton
+L6V	43.705	-79.761	ON	Brampton
+L6W	43.681	-79.737	ON	Brampton
+L6X	43.681	-79.785	ON	Brampton
+L6Y	43.659	-79.752	ON	Brampton
+L6Z	43.725	-79.791	ON	Brampton
+L7A	43.702	-79.824	ON	Brampton
+L7B	43.933	-79.532	ON	King City
+L7C	43.799	-79.877	ON	Caledon
+L7E	43.881	-79.741	ON	Bolton
+L7G	43.648	-79.913	ON	Georgetown
+L7J	43.633	-80.038	ON	Acton
+L7K	43.866	-79.996	ON	Caledon Village
+L7L	43.372	-79.759	ON	Burlington
+L7M	43.379	-79.813	ON	Burlington
+L7N	43.347	-79.779	ON	Burlington
+L7P	43.355	-79.838	ON	Burlington
+L7R	43.334	-79.799	ON	Burlington
+L7S	43.325	-79.807	ON	Burlington
+L7T	43.312	-79.841	ON	Burlington
+L8B	43.337	-79.912	ON	Waterdown
+L8E	43.228	-79.729	ON	Stoney Creek
+L8G	43.217	-79.752	ON	Stoney Creek
+L8H	43.246	-79.795	ON	Hamilton
+L8J	43.190	-79.787	ON	Stoney Creek
+L8K	43.228	-79.800	ON	Hamilton
+L8L	43.258	-79.846	ON	Hamilton
+L8M	43.247	-79.837	ON	Hamilton
+L8N	43.251	-79.862	ON	Hamilton
+L8P	43.253	-79.882	ON	Hamilton
+L8R	43.262	-79.876	ON	Hamilton
+L8S	43.258	-79.917	ON	Hamilton
+L8T	43.220	-79.831	ON	Hamilton
+L8V	43.229	-79.849	ON	Hamilton
+L8W	43.201	-79.851	ON	Hamilton
+L9A	43.231	-79.869	ON	Hamilton
+L9B	43.205	-79.894	ON	Hamilton
+L9C	43.232	-79.903	ON	Hamilton
+L9E	43.507	-79.839	ON	Milton
+L9G	43.219	-79.984	ON	Ancaster
+L9H	43.267	-79.960	ON	Dundas
+L9J	44.378	-79.688	ON	Barrie
+L9K	43.226	-79.943	ON	Ancaster
+L9L	44.099	-78.952	ON	Port Perry
+L9M	44.775	-79.934	ON	Penetanguishene
+L9N	44.109	-79.496	ON	Holland Landing
+L9P	44.105	-79.126	ON	Uxbridge
+L9R	44.156	-79.866	ON	Alliston
+L9S	44.321	-79.560	ON	Innisfil
+L9T	43.517	-79.869	ON	Milton
+L9V	44.113	-80.201	ON	Melancthon
+L9W	43.916	-80.103	ON	Orangeville
+L9X	44.447	-79.773	ON	Minesing
+L9Y	44.498	-80.222	ON	Collingwood
+L9Z	44.492	-80.044	ON	Wasaga Beach
+M1B	43.806	-79.212	ON	Scarborough
+M1C	43.788	-79.153	ON	Scarborough
+M1E	43.764	-79.190	ON	Scarborough
+M1G	43.769	-79.218	ON	Scarborough
+M1H	43.766	-79.239	ON	Scarborough
+M1J	43.746	-79.238	ON	Scarborough
+M1K	43.731	-79.263	ON	Scarborough
+M1L	43.709	-79.285	ON	Scarborough
+M1M	43.726	-79.233	ON	Scarborough
+M1N	43.695	-79.264	ON	Scarborough
+M1P	43.760	-79.271	ON	Scarborough
+M1R	43.748	-79.304	ON	Scarborough
+M1S	43.793	-79.270	ON	Scarborough
+M1T	43.780	-79.302	ON	Scarborough
+M1V	43.818	-79.283	ON	Scarborough
+M1W	43.799	-79.321	ON	Scarborough
+M1X	43.825	-79.226	ON	Scarborough
+M2H	43.801	-79.360	ON	North York
+M2J	43.780	-79.349	ON	North York
+M2K	43.776	-79.383	ON	North York
+M2L	43.754	-79.382	ON	North York
+M2M	43.791	-79.413	ON	North York
+M2N	43.769	-79.409	ON	North York
+M2P	43.750	-79.399	ON	North York
+M2R	43.779	-79.442	ON	North York
+M3A	43.753	-79.326	ON	North York
+M3B	43.745	-79.358	ON	North York
+M3C	43.728	-79.343	ON	North York
+M3H	43.752	-79.446	ON	North York
+M3J	43.763	-79.491	ON	North York
+M3K	43.733	-79.469	ON	North York
+M3L	43.737	-79.511	ON	North York
+M3M	43.729	-79.494	ON	North York
+M3N	43.757	-79.519	ON	North York
+M4A	43.728	-79.311	ON	North York
+M4B	43.706	-79.305	ON	East York
+M4C	43.691	-79.314	ON	East York
+M4E	43.679	-79.294	ON	Toronto
+M4G	43.708	-79.369	ON	East York
+M4H	43.704	-79.346	ON	East York
+M4J	43.686	-79.337	ON	East York
+M4K	43.679	-79.351	ON	Toronto
+M4L	43.670	-79.317	ON	Toronto
+M4M	43.662	-79.341	ON	Toronto
+M4N	43.726	-79.396	ON	Toronto
+M4P	43.711	-79.392	ON	Toronto
+M4R	43.714	-79.405	ON	Toronto
+M4S	43.703	-79.388	ON	Toronto
+M4T	43.690	-79.387	ON	Toronto
+M4V	43.687	-79.401	ON	Toronto
+M4W	43.676	-79.380	ON	Toronto
+M4X	43.668	-79.369	ON	Toronto
+M4Y	43.666	-79.381	ON	Toronto
+M5A	43.656	-79.365	ON	Toronto
+M5B	43.658	-79.379	ON	Toronto
+M5C	43.651	-79.376	ON	Toronto
+M5E	43.648	-79.374	ON	Toronto
+M5G	43.657	-79.386	ON	Toronto
+M5H	43.650	-79.384	ON	Toronto
+M5J	43.642	-79.379	ON	Toronto
+M5K	43.648	-79.381	ON	Toronto
+M5L	43.649	-79.382	ON	Toronto
+M5M	43.732	-79.418	ON	North York
+M5N	43.711	-79.419	ON	Toronto
+M5P	43.697	-79.413	ON	Toronto
+M5R	43.673	-79.403	ON	Toronto
+M5S	43.664	-79.400	ON	Toronto
+M5T	43.653	-79.398	ON	Toronto
+M5V	43.644	-79.396	ON	Toronto
+M5W	43.647	-79.376	ON	Toronto
+M5X	43.649	-79.382	ON	Toronto
+M6A	43.722	-79.443	ON	North York
+M6B	43.708	-79.445	ON	North York
+M6C	43.691	-79.431	ON	York
+M6E	43.689	-79.449	ON	York
+M6G	43.668	-79.420	ON	Toronto
+M6H	43.665	-79.437	ON	Toronto
+M6J	43.648	-79.418	ON	Toronto
+M6K	43.640	-79.431	ON	Toronto
+M6L	43.713	-79.488	ON	North York
+M6M	43.692	-79.476	ON	York
+M6N	43.675	-79.481	ON	York
+M6P	43.661	-79.463	ON	Toronto
+M6R	43.647	-79.450	ON	Toronto
+M6S	43.653	-79.484	ON	Toronto
+M7A	43.662	-79.389	ON	Toronto
+M7R	43.637	-79.616	ON	Mississauga
+M7Y	43.664	-79.314	ON	Toronto
+M8V	43.604	-79.500	ON	Etobicoke
+M8W	43.601	-79.540	ON	Etobicoke
+M8X	43.651	-79.510	ON	Etobicoke
+M8Y	43.635	-79.497	ON	Etobicoke
+M8Z	43.629	-79.517	ON	Etobicoke
+M9A	43.665	-79.529	ON	Etobicoke
+M9B	43.652	-79.552	ON	Etobicoke
+M9C	43.645	-79.575	ON	Etobicoke
+M9L	43.758	-79.564	ON	North York
+M9M	43.737	-79.538	ON	North York
+M9N	43.706	-79.517	ON	York
+M9P	43.693	-79.530	ON	Etobicoke
+M9R	43.688	-79.556	ON	Etobicoke
+M9V	43.741	-79.590	ON	Etobicoke
+M9W	43.721	-79.576	ON	Etobicoke
+N0A	42.829	-80.108	ON	Port Dover
+N0B	43.520	-80.481	ON	Wellesley
+N0C	44.261	-80.497	ON	Priceville
+N0E	42.932	-80.429	ON	St George Brant
+N0G	43.984	-81.040	ON	Mount Forest
+N0H	44.580	-81.090	ON	Port Elgin
+N0J	43.002	-80.668	ON	Norwich
+N0K	43.523	-81.081	ON	Rostock
+N0L	42.810	-81.410	ON	Dorchester
+N0M	43.324	-81.506	ON	Exeter
+N0N	43.031	-82.119	ON	Lambton Shores
+N0P	42.358	-82.233	ON	Comber
+N0R	42.139	-82.792	ON	Pelee Island
+N1A	42.906	-79.617	ON	Dunnville
+N1C	43.498	-80.236	ON	Guelph
+N1E	43.562	-80.243	ON	Guelph
+N1G	43.520	-80.234	ON	Guelph
+N1H	43.542	-80.265	ON	Guelph
+N1K	43.527	-80.285	ON	Guelph
+N1L	43.515	-80.190	ON	Guelph
+N1M	43.706	-80.378	ON	Fergus
+N1P	43.339	-80.294	ON	Cambridge
+N1R	43.361	-80.307	ON	Cambridge
+N1S	43.353	-80.328	ON	Cambridge
+N1T	43.392	-80.290	ON	Cambridge
+N2A	43.440	-80.432	ON	Kitchener
+N2B	43.460	-80.451	ON	Kitchener
+N2C	43.425	-80.452	ON	Kitchener
+N2E	43.411	-80.496	ON	Kitchener
+N2G	43.447	-80.489	ON	Kitchener
+N2H	43.456	-80.484	ON	Kitchener
+N2J	43.471	-80.513	ON	Waterloo
+N2K	43.495	-80.500	ON	Waterloo
+N2L	43.468	-80.537	ON	Waterloo
+N2M	43.438	-80.510	ON	Kitchener
+N2N	43.423	-80.540	ON	Kitchener
+N2P	43.393	-80.430	ON	Kitchener
+N2R	43.391	-80.471	ON	Kitchener
+N2T	43.452	-80.564	ON	Waterloo
+N2V	43.495	-80.563	ON	Waterloo
+N2Z	44.173	-81.632	ON	Kincardine
+N3A	43.384	-80.705	ON	New Hamburg
+N3B	43.596	-80.563	ON	Elmira
+N3C	43.428	-80.307	ON	Cambridge
+N3E	43.424	-80.359	ON	Cambridge
+N3H	43.396	-80.355	ON	Cambridge
+N3L	43.195	-80.386	ON	Paris
+N3P	43.184	-80.236	ON	Brantford
+N3R	43.168	-80.268	ON	Brantford
+N3S	43.141	-80.249	ON	Brantford
+N3T	43.141	-80.275	ON	Brantford
+N3V	43.172	-80.297	ON	Brantford
+N3W	43.065	-79.950	ON	Caledonia
+N3Y	42.837	-80.308	ON	Simcoe
+N4B	42.851	-80.492	ON	Delhi
+N4G	42.865	-80.731	ON	Tillsonburg
+N4K	44.569	-80.942	ON	Owen Sound
+N4L	44.607	-80.596	ON	Meaford
+N4N	44.151	-81.024	ON	Hanover
+N4S	43.132	-80.752	ON	Woodstock
+N4T	43.150	-80.733	ON	Woodstock
+N4V	43.114	-80.744	ON	Woodstock
+N4W	43.733	-80.952	ON	Listowel
+N4X	43.261	-81.142	ON	St Marys
+N4Z	43.365	-81.003	ON	Stratford
+N5A	43.370	-80.980	ON	Stratford
+N5C	43.038	-80.884	ON	Ingersoll
+N5H	42.772	-80.985	ON	Aylmer
+N5L	42.665	-81.216	ON	Port Stanley
+N5P	42.784	-81.184	ON	St Thomas
+N5R	42.770	-81.180	ON	St Thomas
+N5V	43.009	-81.172	ON	London
+N5W	42.992	-81.191	ON	London
+N5X	43.035	-81.257	ON	London
+N5Y	43.009	-81.231	ON	London
+N5Z	42.972	-81.208	ON	London
+N6A	42.994	-81.253	ON	London
+N6B	42.984	-81.238	ON	London
+N6C	42.963	-81.244	ON	London
+N6E	42.935	-81.227	ON	London
+N6G	43.007	-81.299	ON	London
+N6H	42.982	-81.301	ON	London
+N6J	42.957	-81.273	ON	London
+N6K	42.952	-81.330	ON	London
+N6L	42.918	-81.254	ON	London
+N6M	42.961	-81.169	ON	London
+N6N	42.916	-81.185	ON	London
+N6P	42.912	-81.306	ON	London
+N7A	43.739	-81.710	ON	Goderich
+N7G	42.956	-81.623	ON	Strathroy
+N7L	42.413	-82.199	ON	Chatham
+N7M	42.397	-82.180	ON	Chatham
+N7S	42.985	-82.364	ON	Sarnia
+N7T	42.972	-82.395	ON	Sarnia
+N7V	43.000	-82.388	ON	Sarnia
+N7W	42.973	-82.327	ON	Sarnia
+N7X	43.024	-82.309	ON	Sarnia
+N8A	42.595	-82.384	ON	Wallaceburg
+N8H	42.048	-82.600	ON	Leamington
+N8M	42.172	-82.824	ON	Essex
+N8N	42.315	-82.881	ON	Windsor
+N8P	42.326	-82.907	ON	Windsor
+N8R	42.306	-82.914	ON	Windsor
+N8S	42.330	-82.947	ON	Windsor
+N8T	42.306	-82.955	ON	Windsor
+N8V	42.268	-82.958	ON	Windsor
+N8W	42.295	-82.986	ON	Windsor
+N8X	42.298	-83.017	ON	Windsor
+N8Y	42.319	-82.993	ON	Windsor
+N9A	42.315	-83.033	ON	Windsor
+N9B	42.299	-83.053	ON	Windsor
+N9C	42.292	-83.071	ON	Windsor
+N9E	42.265	-83.026	ON	Windsor
+N9G	42.250	-82.996	ON	Windsor
+N9H	42.240	-83.030	ON	Windsor
+N9J	42.234	-83.088	ON	Windsor
+N9K	42.294	-82.877	ON	Windsor
+N9V	42.104	-83.105	ON	Amherstburg
+N9Y	42.036	-82.738	ON	Kingsville
+P0A	45.567	-79.377	ON	Katrine
+P0B	45.157	-79.529	ON	Utterson
+P0C	45.090	-79.718	ON	Rosseau
+P0E	44.843	-79.427	ON	Kilworthy
+P0G	45.627	-80.218	ON	Mckellar
+P0H	46.282	-79.646	ON	Loring
+P0J	47.649	-79.811	ON	Cobalt
+P0K	48.173	-80.250	ON	Iroquois Falls A
+P0L	49.604	-82.036	ON	Hearst
+P0M	46.578	-81.305	ON	Chelmsford
+P0N	48.533	-81.207	ON	South Porcupine
+P0P	45.908	-82.166	ON	Manitowaning
+P0R	46.314	-83.265	ON	Thessalon
+P0S	47.035	-84.471	ON	Dubreuilville
+P0T	49.051	-88.266	ON	Atikokan
+P0V	51.075	-92.330	ON	Kasabonika
+P0W	48.723	-94.085	ON	Devlin
+P0X	49.726	-94.334	ON	Keewatin
+P0Y	49.786	-95.117	ON	Ingolf
+P1A	46.290	-79.440	ON	North Bay
+P1B	46.321	-79.460	ON	North Bay
+P1C	46.341	-79.439	ON	North Bay
+P1H	45.327	-79.219	ON	Huntsville
+P1L	45.044	-79.312	ON	Bracebridge
+P1P	44.920	-79.373	ON	Gravenhurst
+P2A	45.348	-80.031	ON	Parry Sound
+P2B	46.368	-79.925	ON	Sturgeon Falls
+P2N	48.148	-80.032	ON	Kirkland Lake
+P3A	46.522	-80.945	ON	Sudbury
+P3B	46.491	-80.955	ON	Sudbury
+P3C	46.495	-81.006	ON	Sudbury
+P3E	46.468	-80.999	ON	Sudbury
+P3G	46.420	-80.991	ON	Sudbury
+P3L	46.552	-80.868	ON	Garson
+P3N	46.611	-81.009	ON	Val Caron
+P3P	46.649	-80.956	ON	Hanmer
+P3Y	46.423	-81.138	ON	Lively
+P4N	48.478	-81.335	ON	Timmins
+P4P	48.498	-81.349	ON	Timmins
+P4R	48.476	-81.376	ON	Timmins
+P5A	46.377	-82.655	ON	Elliot Lake
+P5E	46.256	-81.770	ON	Espanola
+P5N	49.417	-82.419	ON	Kapuskasing
+P6A	46.512	-84.298	ON	Sault Ste. Marie
+P6B	46.524	-84.316	ON	Sault Ste. Marie
+P6C	46.535	-84.367	ON	Sault Ste. Marie
+P7A	48.453	-89.214	ON	Thunder Bay
+P7B	48.432	-89.245	ON	Thunder Bay
+P7C	48.391	-89.257	ON	Thunder Bay
+P7E	48.374	-89.279	ON	Thunder Bay
+P7G	48.471	-89.303	ON	Thunder Bay
+P7J	48.326	-89.357	ON	Thunder Bay
+P7K	48.368	-89.366	ON	Thunder Bay
+P7L	48.199	-89.569	ON	Neebing
+P8N	49.781	-92.835	ON	Dryden
+P8T	50.095	-91.914	ON	Sioux Lookout
+P9A	48.612	-93.393	ON	Fort Frances
+P9N	49.769	-94.482	ON	Kenora
+R0A	49.452	-96.666	MB	Niverville
+R0B	55.124	-97.726	MB	Berens River
+R0C	50.969	-97.619	MB	Gimli
+R0E	50.206	-96.325	MB	Oakbank
+R0G	49.461	-97.919	MB	Altona
+R0H	50.106	-98.439	MB	Alonsa
+R0J	50.521	-100.206	MB	Angusville
+R0K	49.579	-99.678	MB	Alexander
+R0L	51.692	-100.450	MB	Grandview
+R0M	49.741	-100.862	MB	Hamiota
+R1A	50.137	-96.888	MB	Selkirk
+R1B	50.081	-96.933	MB	Lockport
+R1C	50.027	-96.952	MB	Narol
+R1N	49.974	-98.292	MB	Portage La Prairie
+R2C	49.899	-97.004	MB	Winnipeg
+R2E	49.973	-97.026	MB	East St Paul
+R2G	49.942	-97.068	MB	Winnipeg
+R2H	49.881	-97.118	MB	Winnipeg
+R2J	49.863	-97.076	MB	Winnipeg
+R2K	49.921	-97.086	MB	Winnipeg
+R2L	49.908	-97.103	MB	Winnipeg
+R2M	49.841	-97.111	MB	Winnipeg
+R2N	49.811	-97.099	MB	Winnipeg
+R2P	49.955	-97.170	MB	Winnipeg
+R2R	49.938	-97.206	MB	Winnipeg
+R2V	49.945	-97.124	MB	Winnipeg
+R2W	49.920	-97.136	MB	Winnipeg
+R2X	49.931	-97.164	MB	Winnipeg
+R2Y	49.891	-97.300	MB	Winnipeg
+R3A	49.902	-97.147	MB	Winnipeg
+R3B	49.897	-97.140	MB	Winnipeg
+R3C	49.890	-97.140	MB	Winnipeg
+R3E	49.907	-97.175	MB	Winnipeg
+R3G	49.885	-97.174	MB	Winnipeg
+R3H	49.902	-97.207	MB	Winnipeg
+R3J	49.881	-97.245	MB	Winnipeg
+R3K	49.875	-97.299	MB	Winnipeg
+R3L	49.867	-97.139	MB	Winnipeg
+R3M	49.867	-97.162	MB	Winnipeg
+R3N	49.865	-97.195	MB	Winnipeg
+R3P	49.844	-97.207	MB	Winnipeg
+R3R	49.857	-97.288	MB	Winnipeg
+R3S	49.839	-97.263	MB	Winnipeg
+R3T	49.812	-97.154	MB	Winnipeg
+R3V	49.767	-97.160	MB	Winnipeg
+R3W	49.911	-97.040	MB	Winnipeg
+R3X	49.833	-97.062	MB	Winnipeg
+R3Y	49.812	-97.199	MB	Winnipeg
+R4A	50.004	-97.096	MB	West St Paul
+R4G	49.774	-97.323	MB	Oak Bluff
+R4H	49.873	-97.378	MB	Headingley
+R4J	49.862	-97.419	MB	Headingley
+R4K	49.843	-97.672	MB	Cartier
+R4L	49.966	-97.618	MB	St Francois Xavier
+R5A	49.715	-97.090	MB	St Adolphe
+R5G	49.527	-96.687	MB	Steinbach
+R5H	49.669	-96.647	MB	Ste Anne
+R5J	49.743	-96.587	MB	Ste Genevieve
+R5K	49.740	-96.875	MB	Lorette
+R5L	49.881	-96.623	MB	Anola
+R5M	50.018	-96.773	MB	Cooks Creek
+R5N	49.939	-96.842	MB	Oakbank
+R5P	49.886	-96.843	MB	Dugald
+R5T	49.856	-97.004	MB	Navin
+R6M	49.192	-98.105	MB	Morden
+R6P	49.124	-97.920	MB	Stanley
+R6T	49.179	-97.881	MB	Stanley
+R6W	49.179	-97.940	MB	Winkler
+R7A	49.844	-99.945	MB	Brandon
+R7B	49.840	-99.975	MB	Brandon
+R7C	49.876	-99.957	MB	Brandon
+R7N	51.150	-100.049	MB	Dauphin
+R8A	54.769	-101.857	MB	Flin Flon
+R8N	55.743	-97.863	MB	Thompson
+R9A	53.827	-101.254	MB	The Pas
+S0A	51.364	-102.886	SK	Melville
+S0C	49.386	-103.088	SK	Alameda
+S0E	52.943	-103.710	SK	Arborfield
+S0G	50.491	-103.999	SK	Craven
+S0H	50.044	-106.224	SK	Central Butte
+S0J	53.491	-106.014	SK	Shellbrook
+S0K	52.268	-106.240	SK	Warman
+S0L	51.492	-108.469	SK	Kindersley
+S0M	53.688	-108.612	SK	Beauval
+S0N	50.035	-108.515	SK	Abbey
+S0P	55.050	-102.188	SK	Creighton
+S2V	50.779	-104.930	SK	Buena Vista
+S3N	51.210	-102.467	SK	Yorkton
+S4A	49.143	-102.991	SK	Estevan
+S4H	49.664	-103.850	SK	Weyburn
+S4L	50.440	-104.396	SK	White City
+S4M	50.432	-104.761	SK	Regina
+S4N	50.453	-104.572	SK	Regina
+S4P	50.447	-104.607	SK	Regina
+S4R	50.479	-104.620	SK	Regina
+S4S	50.415	-104.623	SK	Regina
+S4T	50.459	-104.641	SK	Regina
+S4V	50.431	-104.546	SK	Regina
+S4W	50.437	-104.650	SK	Regina
+S4X	50.491	-104.674	SK	Regina
+S4Y	50.479	-104.695	SK	Regina
+S4Z	50.452	-104.532	SK	Regina
+S6H	50.395	-105.545	SK	Moose Jaw
+S6J	50.416	-105.540	SK	Moose Jaw
+S6K	50.379	-105.584	SK	Moose Jaw
+S6V	53.196	-105.750	SK	Prince Albert
+S6W	53.178	-105.751	SK	Prince Albert
+S6X	53.192	-105.704	SK	Prince Albert
+S7B	52.103	-106.439	SK	Tuscan Ridge
+S7C	51.821	-106.405	SK	Shields
+S7H	52.114	-106.621	SK	Saskatoon
+S7J	52.099	-106.631	SK	Saskatoon
+S7K	52.161	-106.646	SK	Saskatoon
+S7L	52.140	-106.698	SK	Saskatoon
+S7M	52.121	-106.700	SK	Saskatoon
+S7N	52.136	-106.602	SK	Saskatoon
+S7P	52.196	-106.643	SK	Saskatoon
+S7R	52.192	-106.688	SK	Saskatoon
+S7S	52.157	-106.592	SK	Saskatoon
+S7T	52.067	-106.646	SK	Saskatoon
+S7V	52.105	-106.563	SK	Saskatoon
+S7W	52.153	-106.559	SK	Saskatoon
+S9A	52.780	-108.296	SK	North Battleford
+S9H	50.287	-107.798	SK	Swift Current
+S9V	53.274	-110.001	SK	Lloydminster
+S9X	54.128	-108.433	SK	Meadow Lake
+T0A	54.203	-111.927	AB	Sturgeon County
+T0B	53.122	-111.718	AB	Tofield
+T0C	52.685	-113.237	AB	Stettler
+T0E	53.577	-114.923	AB	Onoway
+T0G	54.901	-114.513	AB	Slave Lake
+T0H	55.854	-118.084	AB	Clairmont
+T0J	51.138	-112.025	AB	Drumheller
+T0K	49.542	-112.717	AB	Brocket
+T0L	50.624	-113.990	AB	Coalhurst
+T0M	51.859	-114.104	AB	Blackfalds
+T0P	56.449	-111.099	AB	Fort Chipewyan
+T0V	59.868	-111.633	AB	Fitzgerald
+T1A	50.035	-110.680	AB	Medicine Hat
+T1B	50.007	-110.646	AB	Medicine Hat
+T1C	50.060	-110.676	AB	Medicine Hat
+T1G	49.788	-112.145	AB	Taber
+T1H	49.714	-112.818	AB	Lethbridge
+T1J	49.692	-112.828	AB	Lethbridge
+T1K	49.677	-112.817	AB	Lethbridge
+T1L	51.179	-115.570	AB	Banff
+T1M	49.725	-112.619	AB	Coaldale
+T1P	51.048	-113.392	AB	Strathmore
+T1R	50.569	-111.892	AB	Brooks
+T1S	50.722	-113.962	AB	Foothills
+T1V	50.579	-113.875	AB	High River
+T1W	51.086	-115.355	AB	Canmore
+T1X	51.031	-113.831	AB	Chestermere
+T1Y	51.082	-113.959	AB	Calgary
+T1Z	51.092	-113.864	AB	Rocky View County
+T2A	51.050	-113.964	AB	Calgary
+T2B	51.025	-113.981	AB	Calgary
+T2C	50.986	-114.001	AB	Calgary
+T2E	51.067	-114.044	AB	Calgary
+T2G	51.036	-114.044	AB	Calgary
+T2H	50.992	-114.060	AB	Calgary
+T2J	50.940	-114.041	AB	Calgary
+T2K	51.103	-114.072	AB	Calgary
+T2L	51.090	-114.122	AB	Calgary
+T2M	51.071	-114.082	AB	Calgary
+T2N	51.058	-114.112	AB	Calgary
+T2P	51.048	-114.070	AB	Calgary
+T2R	51.041	-114.077	AB	Calgary
+T2S	51.024	-114.073	AB	Calgary
+T2T	51.027	-114.101	AB	Calgary
+T2V	50.976	-114.090	AB	Calgary
+T2W	50.948	-114.109	AB	Calgary
+T2X	50.901	-114.048	AB	Calgary
+T2Y	50.911	-114.094	AB	Calgary
+T2Z	50.919	-113.975	AB	Calgary
+T3A	51.119	-114.150	AB	Calgary
+T3B	51.090	-114.188	AB	Calgary
+T3C	51.043	-114.137	AB	Calgary
+T3E	51.023	-114.136	AB	Calgary
+T3G	51.134	-114.189	AB	Calgary
+T3H	51.044	-114.189	AB	Calgary
+T3J	51.114	-113.951	AB	Calgary
+T3K	51.146	-114.076	AB	Calgary
+T3L	51.120	-114.239	AB	Calgary
+T3M	50.887	-113.970	AB	Calgary
+T3N	51.156	-113.958	AB	Calgary
+T3P	51.177	-114.112	AB	Calgary
+T3R	51.167	-114.164	AB	Calgary
+T3S	50.960	-113.912	AB	Calgary
+T3Z	51.064	-114.310	AB	Calgary
+T4A	51.281	-113.988	AB	Airdrie
+T4B	51.286	-114.025	AB	Airdrie
+T4C	51.192	-114.468	AB	Cochrane
+T4E	52.225	-113.814	AB	Red Deer County
+T4G	52.022	-113.953	AB	Innisfail
+T4H	51.792	-114.114	AB	Olds
+T4J	52.679	-113.580	AB	Ponoka
+T4L	52.468	-113.731	AB	Lacombe
+T4M	51.261	-113.989	AB	Blackfalds
+T4N	52.266	-113.812	AB	Red Deer
+T4P	52.296	-113.821	AB	Red Deer
+T4R	52.249	-113.773	AB	Red Deer
+T4S	52.304	-114.092	AB	Sylvan Lake
+T4T	52.377	-114.925	AB	Rocky Mountain House
+T4V	53.016	-112.836	AB	Camrose
+T4X	53.354	-113.416	AB	Beaumont
+T5A	53.595	-113.423	AB	Edmonton
+T5B	53.571	-113.466	AB	Edmonton
+T5C	53.598	-113.454	AB	Edmonton
+T5E	53.595	-113.491	AB	Edmonton
+T5G	53.568	-113.494	AB	Edmonton
+T5H	53.551	-113.489	AB	Edmonton
+T5J	53.543	-113.494	AB	Edmonton
+T5K	53.539	-113.513	AB	Edmonton
+T5L	53.586	-113.546	AB	Edmonton
+T5M	53.561	-113.550	AB	Edmonton
+T5N	53.545	-113.561	AB	Edmonton
+T5P	53.544	-113.592	AB	Edmonton
+T5R	53.520	-113.583	AB	Edmonton
+T5S	53.553	-113.640	AB	Edmonton
+T5T	53.516	-113.641	AB	Edmonton
+T5V	53.577	-113.597	AB	Edmonton
+T5W	53.571	-113.414	AB	Edmonton
+T5X	53.621	-113.517	AB	Edmonton
+T5Y	53.613	-113.394	AB	Edmonton
+T5Z	53.627	-113.475	AB	Edmonton
+T6A	53.547	-113.431	AB	Edmonton
+T6B	53.522	-113.426	AB	Edmonton
+T6C	53.522	-113.459	AB	Edmonton
+T6E	53.509	-113.484	AB	Edmonton
+T6G	53.518	-113.525	AB	Edmonton
+T6H	53.493	-113.523	AB	Edmonton
+T6J	53.465	-113.519	AB	Edmonton
+T6K	53.463	-113.452	AB	Edmonton
+T6L	53.457	-113.413	AB	Edmonton
+T6M	53.487	-113.642	AB	Edmonton
+T6N	53.454	-113.482	AB	Edmonton
+T6P	53.504	-113.367	AB	Edmonton
+T6R	53.462	-113.578	AB	Edmonton
+T6S	53.574	-113.320	AB	Edmonton
+T6T	53.471	-113.380	AB	Edmonton
+T6V	53.612	-113.554	AB	Edmonton
+T6W	53.419	-113.549	AB	Edmonton
+T6X	53.422	-113.459	AB	Edmonton
+T6Y	53.527	-113.546	AB	Edmonton
+T7A	53.221	-114.969	AB	Drayton Valley
+T7E	53.586	-116.443	AB	Yellowhead County
+T7N	54.120	-114.397	AB	Barrhead
+T7P	54.155	-113.857	AB	Westlock
+T7S	54.140	-115.671	AB	Whitecourt
+T7V	53.402	-117.572	AB	Hinton
+T7X	53.552	-113.900	AB	Spruce Grove
+T7Y	53.451	-113.886	AB	Parkland County
+T7Z	53.527	-114.001	AB	Stony Plain
+T8A	53.526	-113.294	AB	Sherwood Park
+T8B	53.485	-113.295	AB	Sherwood Park
+T8C	53.483	-113.197	AB	Sherwood Park
+T8E	53.535	-113.120	AB	Ardrossan
+T8G	53.512	-113.017	AB	Sherwood Park
+T8H	53.552	-113.278	AB	Sherwood Park
+T8L	53.702	-113.216	AB	Fort Saskatchewan
+T8N	53.641	-113.621	AB	St. Albert
+T8R	53.790	-113.635	AB	Sturgeon County
+T8S	56.235	-117.293	AB	Peace River
+T8T	53.807	-113.448	AB	Sturgeon County
+T8V	55.172	-118.792	AB	Grande Prairie
+T8W	55.145	-118.801	AB	Grande Prairie
+T8X	55.179	-118.766	AB	Grande Prairie
+T9A	52.969	-113.376	AB	Wetaskiwin
+T9C	53.496	-112.053	AB	Vegreville
+T9E	53.264	-113.545	AB	Leduc
+T9G	53.357	-113.726	AB	Devon
+T9H	56.717	-111.367	AB	Fort Mcmurray
+T9J	56.708	-111.371	AB	Fort Mcmurray
+T9K	56.741	-111.452	AB	Fort Mcmurray
+T9M	54.439	-110.199	AB	Cold Lake
+T9N	54.266	-110.732	AB	Bonnyville
+T9S	54.719	-113.287	AB	Athabasca
+T9V	53.275	-110.017	AB	Lloydminster
+T9W	52.837	-110.854	AB	Wainwright
+T9X	53.353	-110.852	AB	Vermilion
+V0A	50.964	-116.458	BC	Golden
+V0B	49.481	-115.856	BC	Creston
+V0C	56.217	-120.963	BC	Baldonnel
+V0E	50.831	-119.337	BC	Armstrong
+V0G	49.692	-117.487	BC	Nakusp
+V0H	49.344	-119.305	BC	Summerland
+V0J	54.685	-125.766	BC	Smithers
+V0K	51.351	-121.305	BC	Lone Butte
+V0L	52.125	-123.424	BC	Likely
+V0M	49.257	-121.978	BC	Agassiz
+V0N	49.725	-123.612	BC	Gibsons
+V0P	50.209	-125.535	BC	Mansons Landing
+V0R	48.987	-124.040	BC	Chemainus
+V0S	48.540	-124.176	BC	Port Renfrew
+V0T	53.243	-129.988	BC	Queen Charlotte
+V0V	54.176	-129.993	BC	Port Edward
+V0W	59.571	-133.631	BC	Atlin
+V0X	49.269	-120.760	BC	Keremeos
+V1A	49.680	-115.982	BC	Kimberley
+V1B	50.232	-119.248	BC	Coldstream
+V1C	49.507	-115.762	BC	Cranbrook
+V1E	50.699	-119.270	BC	Salmon Arm
+V1G	55.759	-120.236	BC	Dawson Creek
+V1H	50.245	-119.351	BC	Vernon
+V1J	56.246	-120.836	BC	Fort St. John
+V1K	50.113	-120.777	BC	Merritt
+V1L	49.492	-117.286	BC	Nelson
+V1M	49.168	-122.635	BC	Langley
+V1N	49.317	-117.658	BC	Castlegar
+V1P	49.874	-119.350	BC	Kelowna
+V1R	49.097	-117.708	BC	Trail
+V1S	50.646	-120.368	BC	Kamloops
+V1T	50.265	-119.269	BC	Vernon
+V1V	49.923	-119.438	BC	Kelowna
+V1W	49.830	-119.481	BC	Kelowna
+V1X	49.891	-119.392	BC	Kelowna
+V1Y	49.884	-119.483	BC	Kelowna
+V1Z	49.864	-119.553	BC	West Kelowna
+V2A	49.488	-119.584	BC	Penticton
+V2B	50.705	-120.364	BC	Kamloops
+V2C	50.672	-120.319	BC	Kamloops
+V2E	50.656	-120.344	BC	Kamloops
+V2G	52.133	-122.142	BC	Williams Lake
+V2H	50.701	-120.314	BC	Kamloops
+V2J	52.977	-122.493	BC	Quesnel
+V2K	53.982	-122.789	BC	Prince George
+V2L	53.908	-122.749	BC	Prince George
+V2M	53.920	-122.794	BC	Prince George
+V2N	53.872	-122.777	BC	Prince George
+V2P	49.172	-121.949	BC	Chilliwack
+V2R	49.110	-121.970	BC	Chilliwack
+V2S	49.047	-122.285	BC	Abbotsford
+V2T	49.049	-122.338	BC	Abbotsford
+V2V	49.142	-122.309	BC	Mission
+V2W	49.198	-122.536	BC	Maple Ridge
+V2X	49.219	-122.618	BC	Maple Ridge
+V2Y	49.128	-122.656	BC	Langley
+V2Z	49.059	-122.601	BC	Langley
+V3A	49.088	-122.659	BC	Langley
+V3B	49.277	-122.762	BC	Port Coquitlam
+V3C	49.255	-122.783	BC	Port Coquitlam
+V3E	49.293	-122.784	BC	Coquitlam
+V3G	49.059	-122.228	BC	Abbotsford
+V3H	49.281	-122.852	BC	Port Moody
+V3J	49.260	-122.866	BC	Coquitlam
+V3K	49.242	-122.856	BC	Coquitlam
+V3L	49.220	-122.906	BC	New Westminster
+V3M	49.204	-122.934	BC	New Westminster
+V3N	49.222	-122.934	BC	Burnaby
+V3R	49.198	-122.812	BC	Surrey
+V3S	49.114	-122.769	BC	Surrey
+V3T	49.190	-122.851	BC	Surrey
+V3V	49.177	-122.874	BC	Surrey
+V3W	49.136	-122.856	BC	Surrey
+V3X	49.111	-122.858	BC	Surrey
+V3Y	49.220	-122.687	BC	Pitt Meadows
+V3Z	49.230	-122.621	BC	Surrey
+V4A	49.036	-122.838	BC	Surrey
+V4B	49.026	-122.799	BC	White Rock
+V4C	49.154	-122.908	BC	Delta
+V4E	49.124	-122.903	BC	Delta
+V4G	49.138	-123.013	BC	Delta
+V4K	49.090	-123.074	BC	Delta
+V4L	49.023	-123.062	BC	Delta
+V4M	49.018	-123.082	BC	Delta
+V4N	49.171	-122.764	BC	Surrey
+V4P	49.056	-122.827	BC	Surrey
+V4R	49.228	-122.561	BC	Maple Ridge
+V4S	49.177	-122.362	BC	Mission
+V4T	49.839	-119.625	BC	West Kelowna
+V4V	50.049	-119.404	BC	Lake Country
+V4W	49.060	-122.493	BC	Aldergrove
+V4X	49.074	-122.415	BC	Abbotsford
+V4Z	49.128	-121.848	BC	Chilliwack
+V5A	49.264	-122.947	BC	Burnaby
+V5B	49.275	-122.980	BC	Burnaby
+V5C	49.277	-123.010	BC	Burnaby
+V5E	49.227	-122.958	BC	Burnaby
+V5G	49.247	-123.002	BC	Burnaby
+V5H	49.230	-122.999	BC	Burnaby
+V5J	49.214	-122.994	BC	Burnaby
+V5K	49.279	-123.044	BC	Vancouver
+V5L	49.278	-123.066	BC	Vancouver
+V5M	49.260	-123.042	BC	Vancouver
+V5N	49.256	-123.067	BC	Vancouver
+V5P	49.224	-123.068	BC	Vancouver
+V5R	49.240	-123.040	BC	Vancouver
+V5S	49.220	-123.039	BC	Vancouver
+V5T	49.262	-123.095	BC	Vancouver
+V5V	49.249	-123.090	BC	Vancouver
+V5W	49.233	-123.094	BC	Vancouver
+V5X	49.217	-123.094	BC	Vancouver
+V5Y	49.254	-123.110	BC	Vancouver
+V5Z	49.253	-123.120	BC	Vancouver
+V6A	49.280	-123.093	BC	Vancouver
+V6B	49.279	-123.115	BC	Vancouver
+V6C	49.286	-123.117	BC	Vancouver
+V6E	49.284	-123.128	BC	Vancouver
+V6G	49.289	-123.136	BC	Vancouver
+V6H	49.259	-123.132	BC	Vancouver
+V6J	49.261	-123.147	BC	Vancouver
+V6K	49.265	-123.165	BC	Vancouver
+V6L	49.250	-123.168	BC	Vancouver
+V6M	49.234	-123.148	BC	Vancouver
+V6N	49.234	-123.179	BC	Vancouver
+V6P	49.216	-123.136	BC	Vancouver
+V6R	49.265	-123.193	BC	Vancouver
+V6S	49.250	-123.188	BC	Vancouver
+V6T	49.267	-123.242	BC	Vancouver
+V6V	49.185	-123.072	BC	Richmond
+V6W	49.156	-123.066	BC	Richmond
+V6X	49.183	-123.121	BC	Richmond
+V6Y	49.158	-123.131	BC	Richmond
+V6Z	49.277	-123.126	BC	Vancouver
+V7A	49.139	-123.117	BC	Richmond
+V7B	49.191	-123.152	BC	Richmond
+V7C	49.159	-123.168	BC	Richmond
+V7E	49.135	-123.174	BC	Richmond
+V7G	49.318	-122.955	BC	North Vancouver
+V7H	49.316	-122.999	BC	North Vancouver
+V7J	49.327	-123.034	BC	North Vancouver
+V7K	49.344	-123.038	BC	North Vancouver
+V7L	49.317	-123.062	BC	North Vancouver
+V7M	49.321	-123.080	BC	North Vancouver
+V7N	49.340	-123.074	BC	North Vancouver
+V7P	49.324	-123.110	BC	North Vancouver
+V7R	49.348	-123.099	BC	North Vancouver
+V7S	49.350	-123.143	BC	West Vancouver
+V7T	49.332	-123.146	BC	West Vancouver
+V7V	49.338	-123.178	BC	West Vancouver
+V7W	49.353	-123.264	BC	West Vancouver
+V7X	49.288	-123.116	BC	Vancouver
+V7Y	49.282	-123.125	BC	Vancouver
+V7Z	49.474	-123.769	BC	Sechelt
+V8A	49.843	-124.523	BC	Powell River
+V8B	49.717	-123.144	BC	Squamish
+V8C	54.058	-128.647	BC	Kitimat
+V8E	49.765	-123.136	BC	Whistler
+V8G	54.517	-128.589	BC	Terrace
+V8J	54.313	-130.316	BC	Prince Rupert
+V8K	48.857	-123.504	BC	Salt Spring Island
+V8L	48.649	-123.410	BC	Sidney
+V8M	48.580	-123.421	BC	Saanichton
+V8N	48.477	-123.319	BC	Victoria
+V8P	48.459	-123.334	BC	Victoria
+V8R	48.436	-123.324	BC	Victoria
+V8S	48.419	-123.326	BC	Victoria
+V8T	48.438	-123.355	BC	Victoria
+V8V	48.417	-123.359	BC	Victoria
+V8W	48.426	-123.363	BC	Victoria
+V8X	48.472	-123.367	BC	Victoria
+V8Y	48.516	-123.372	BC	Victoria
+V8Z	48.472	-123.397	BC	Victoria
+V9A	48.436	-123.400	BC	Victoria
+V9B	48.452	-123.497	BC	Victoria
+V9C	48.421	-123.497	BC	Victoria
+V9E	48.518	-123.430	BC	Victoria
+V9G	48.994	-123.814	BC	Ladysmith
+V9H	49.940	-125.198	BC	Campbell River
+V9J	49.779	-125.078	BC	Courtenay
+V9K	49.349	-124.454	BC	Qualicum Beach
+V9L	48.783	-123.704	BC	Duncan
+V9M	49.681	-124.924	BC	Comox
+V9N	49.686	-124.993	BC	Courtenay
+V9P	49.318	-124.319	BC	Parksville
+V9R	49.159	-123.947	BC	Nanaimo
+V9S	49.186	-123.965	BC	Nanaimo
+V9T	49.212	-124.006	BC	Nanaimo
+V9V	49.239	-124.032	BC	Nanaimo
+V9W	50.008	-125.243	BC	Campbell River
+V9X	49.105	-123.885	BC	Nanaimo
+V9Y	49.247	-124.802	BC	Port Alberni
+V9Z	48.382	-123.724	BC	Sooke
+X0A	68.769	-77.962	NU	Iqaluit
+X0B	68.635	-95.856	NU	Cambridge Bay
+X0C	63.341	-92.086	NU	Baker Lake
+X0E	63.144	-117.388	NT	Hay River
+X0G	60.245	-123.442	NT	Fort Liard
+X1A	62.450	-114.375	NT	Yellowknife
+Y0A	60.168	-131.293	YT	Teslin
+Y0B	62.105	-136.289	YT	Mayo
+Y1A	60.722	-135.069	YT	Whitehorse

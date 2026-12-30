@@ -81,6 +81,7 @@
     clock: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 7v5l3 2",
     building: "M3 21h18M6 21V4h12v17M10 8h.2m3.6 0h.2m-4 4h.2m3.6 0h.2M11 21v-5h2v5",
     mail: "M3 5h18v14H3Zm0 1 9 7 9-7",
+    help: "M8.5 9a3.5 3.5 0 1 1 5.2 3.1c-1.2.7-1.7 1.3-1.7 2.6M12 18.4v.2",
     track: "M4 4h4.5v16H4Zm5.75 0h4.5v11h-4.5ZM15.5 4H20v7h-4.5Z",
     arrow: "M5 12h14m-6-6 6 6-6 6",
     plus: "M12 5v14M5 12h14",
@@ -239,7 +240,7 @@
     const f = state.filters, asked = JSON.stringify([f, state.q, state.sort, todayNum(), hits.version, state.data.stamp]);
     if (search.asked !== asked) {
       hits.waiting = false;
-      search = {asked, f, fits: test(f), i: 0, local: [], unsure: [], done: false};
+      search = {asked, f, fits: test(f), i: 0, local: [], unsure: [], open: [], done: false};
       lookOn(search);
     }
     if (!search.done) goOn();
@@ -254,7 +255,11 @@
     while (s.i < from.length && performance.now() < until) {
       for (const end = Math.min(s.i + 100, from.length); s.i < end; s.i++) {
         const j = from[s.i];
-        if (j && s.fits(j)) (localMatch(j, s.f) ? s.local : s.unsure).push(j);
+        if (!j) continue;
+        const here = localMatch(j, s.f), open = openMatch(j, s.f);
+        if (!(here || open) || !s.fits.wanted(j)) continue;
+        if (here) s.local.push(j); else if (s.f.includeUnconfirmed) s.unsure.push(j);
+        if (open) s.open.push(j);              // the map lists these, whether or not the list shows them
       }
     }
     s.done = allIn() && s.i >= from.length;
@@ -280,17 +285,17 @@
     return new Set(state.data.sources.filter(s =>
       !exclude.includes(s.id) && (!some || sectors.includes(s.category)) || include.includes(s.id)).map(s => s.id));
   }
-  // A quick yes or no for one job after another.
+  // A quick yes or no for one job after another. `wanted` is the same without looking at the place.
   function test(f) {
     const day = todayIso(), wanted = wantedEmployers(f);
     const low = Number(f.low), high = Number(f.high), pay = !!(f.low || f.high);
     const asked = mentions(state.q), keywords = f.keywords.map(some => some.map(mentions));
-    return j => (!j.closing_date || j.closing_date >= day) &&
-      (!wanted || wanted.has(j.source)) &&
-      (localMatch(j, f) || (f.includeUnconfirmed && j.unresolved)) && (!f.edu || f.edu === j.edu) &&
+    const rest = j => (!j.closing_date || j.closing_date >= day) &&
+      (!wanted || wanted.has(j.source)) && (!f.edu || f.edu === j.edu) &&
       (!f.types.length || f.types.some(t => j.types.includes(t))) &&
       (!pay || payOf(j.salary).some(([unit, lo, hi]) => unit === f.period && hi >= low && (!f.high || lo <= high))) &&
       asked(j) && keywords.every(some => some.some(mentioned => mentioned(j)));
+    return Object.assign(j => (localMatch(j, f) || (f.includeUnconfirmed && openMatch(j, f))) && rest(j), {wanted: rest});
   }
   // Whether a job has every word of a text, in its posting or in what the list says about it.
   function mentions(text) {
@@ -430,15 +435,8 @@
   // Keep only town distances in memory. The search cache uses the request number
   // because JSON.stringify skips Map entries, even after a new location fix.
   let nearby = null, request = 0, centres;
-  // The extra GeoNames entries cover local spellings and areas used by the board's place resolver.
-  async function townCentres() {
-    if (centres) return centres;
-    const [base, extra] = await Promise.all([
-      getJson("/ui/towns.gz", {}, true), getJson("/ui/town-centres.json", {}, false)
-    ]);
-    centres = Object.assign(base, extra);
-    return centres;
-  }
+  // Every town the board can name has its centre here: both come from scripts/build_places.py.
+  const townCentres = async () => centres ??= await getJson("/ui/towns.gz", {}, true);
   function distances({latitude, longitude}, towns) {
     const rad = Math.PI / 180, map = new Map();
     for (const [town, [lat, lon]] of Object.entries(towns)) {
@@ -484,8 +482,16 @@
 
   function localMatch(j, f) {
     if (f.nearby) return j._cities.some(town => f.nearby.map.get(town) <= f.nearby.km);
-    if (f.place) return j._cities.includes(f.place);
+    // "Toronto" finds the jobs in Scarborough too
+    if (f.place) return j._cities.some(town => town === f.place || state.data.within?.[town] === f.place);
     return !f.province || Object.hasOwn(j.regions, f.province);
+  }
+  // Whether a job with an unconfirmed location may be in the chosen area. "Include unconfirmed locations" and the map's
+  // "Unconfirmed location" both ask this, so they always mean the same jobs. j.unsure: see REASONS in map.js.
+  function openMatch(j, f) {
+    if (!j.unsure) return false;
+    const code = f.nearby ? "" : f.province || f.place.slice(0, 2), within = j.unsure.split(":")[1];
+    return !code || !within || within.split(",").includes(code);
   }
 
   // Every town with a job, by name: only Job Lens needs them.
@@ -942,7 +948,7 @@
       el("span", {class: "meta"},
         where ? el("span", null, icon("pin"), where, near && Number.isFinite(distance) ? " · ≈" + Math.round(distance) + " km" : null) : null,
         j.employment && j.employment.length < 45 ? el("span", null, icon("job"), j.employment) : null),
-      uncertain ? el("span", {class: "uncertain"}, "Multiple locations · selected area unconfirmed") : null,
+      uncertain ? el("span", {class: "uncertain"}, "Unconfirmed location · may be in your area") : null,
       j.salary && j.salary.length < 65 ? el("span", {class: "pay"}, icon("pay"), j.salary) : null,
       el("span", {class: "cl " + c.cls}, icon("clock"), c.text),
       j.saved || hasText(j) ? null : el("span", {class: "notext"}, "Posting text on employer site"));
@@ -1011,25 +1017,19 @@
       geography = shapes;
       let layers = mappedSearches.get(currentSearch);
       if (!layers) {
-        const args = [currentSearch.local, currentSearch.f, towns, employerOf, soon, active];
-        const homes = new Map(state.data.sources.filter(s => s.homeTown).map(s => [s.id,s.homeTown]));
-        const jobs = await module.locations(...args);
-        if (!active()) return;
-        layers = [jobs, await module.locations(...args, homes)];
+        const {local, open} = currentSearch, f = {...currentSearch.f, within: state.data.within};
+        layers = {places: await module.locations(local, f, towns, employerOf, soon, active),
+          open: module.unconfirmed(open, f, towns, state.data.provinces, employerOf)};
       }
       if (!active()) return;
-      const [places, employerPlaces] = layers;
       mappedSearches.set(currentSearch, layers);
-      if (!places.towns.length && !employerPlaces.towns.length) {
-        $("mapStatus").textContent = listOf(currentSearch).length
-          ? "No confirmed towns for these results. Try a wider area in Job Lens."
-          : "No matching jobs. Clear your search or adjust Job Lens.";
+      if (!layers.places.towns.length && !layers.open.total) {
+        $("mapStatus").textContent = "No matching jobs. Clear your search or adjust Job Lens.";
         return;
       }
       $("mapStatus").hidden = true;
       $("mapBody").hidden = false;
-      module.showMap({$, el, icon, plain, number, employerOf, places, employerPlaces, shapes, Supercluster, loadDetail,
-        total: listOf(currentSearch).length});
+      module.showMap({$, el, icon, plain, number, employerOf, ...layers, shapes, Supercluster, loadDetail});
     } catch {
       if (!active()) return;
       $("mapBody").hidden = true;
@@ -2031,7 +2031,7 @@
   function unpack(c, board) {
     const n = c.title.length;
     const marked = places => { const all = new Uint8Array(n); for (const i of places) all[i] = 1; return all; };
-    const unresolved = marked(c.unresolved), filled = marked(c.filled), textless = marked(c.textless);
+    const filled = marked(c.filled), textless = marked(c.textless);
     const [[folders, folder], names] = c.key, coded = field => i => c[field][0][c[field][1][i]];
     const [company, location, regions, employment, salary, department, closing_date, closing_text, first_seen] = ["company", "location",
       "regions", "employment", "salary", "department", "closing_date", "closing_text", "first_seen"].map(coded);
@@ -2045,7 +2045,7 @@
     return i => {
       const key = folders[folder[i]] + names[i], url = c.url[i] ?? key;
       return {_n: 0, key, title: c.title[i], company: company(i), source: board.sources[c.source[i]].id, location: location(i),
-        regions: regions(i), unresolved: !!unresolved[i], employment: employment(i), salary: salary(i), department: department(i),
+        regions: regions(i), unsure: c.unsure[i] || "", employment: employment(i), salary: salary(i), department: department(i),
         closing_date: closing_date(i), closing_text: closing_text(i), first_seen: first_seen(i), url,
         apply_url: applyTo(c.apply_url[i], url), email: c.email[i] || "", types: typesOf(c.types[i]), edu: board.education[c.edu[i]],
         filled: !!filled[i], textApart: !textless[i], description: "", lang: c.lang[i], check: c.check[i],

@@ -436,6 +436,7 @@ test("the source ledger needs an unlocked owner and protects revisions, text and
   assert.throws(()=>save([record(0)]),/Changed elsewhere/);
   assert.throws(()=>save([record(1),record(1)]),/repeated/);
   assert.throws(()=>save([record(1,{contact:"javascript:bad"})]),/full http/);
+  assert.throws(()=>save([record(1,{phone:"call me"})]),/phone number/);
   assert.throws(()=>save([record(1,{permission:"Do Not Collect"})]),/Set up/);
   assert.equal(ledger.length,2);
   owner.PropertiesService.getScriptProperties().setProperty("SOURCE_VARIABLE_TOKEN","test");
@@ -453,6 +454,7 @@ test("the source ledger needs an unlocked owner and protects revisions, text and
   save([record(0,{mode:"Paused",website:"https://www.example.org/"},"manual-abc")]);
   assert.equal(published[2],'["@example.org"]');
   assert.equal(owner.review("sourceList",{}).history.edmonton.length,3);
+  assert.equal(save([record(0,{phone:"1-800-263-4597",address:"1 Main St, Toronto"},"ess")])[0].fields.phone,"1-800-263-4597");
   owner.review("lock",{});
   for(const action of ["sourceLive","sourceList","sourceSeed","sourceSave","sourceLog"])
     assert.throws(()=>owner.review(action,{}),/Locked/);

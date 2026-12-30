@@ -31,6 +31,7 @@ from collections import defaultdict
 from os.path import commonprefix
 from pathlib import Path
 
+from .gazetteer import CITY_OF
 from .workers import spread
 
 FIRST_JOBS = 2000                  # in board.json itself: the first screens, on a phone's connection in a moment
@@ -208,9 +209,8 @@ def pack(board: dict, jobs: list) -> dict:
         "edu": [edu[job["edu"]] for job in jobs],
         "url": {n: job["url"] for n, job in enumerate(jobs) if job["url"] != job["key"]},       # most are the same
         "apply_url": {n: _ending(job["url"], job["apply_url"]) for n, job in enumerate(jobs) if job.get("apply_url")},
-        "email": some("email"), "check": some("check"), "lang": some("lang"),
+        "email": some("email"), "check": some("check"), "lang": some("lang"), "unsure": some("unsure"),
         "browser_checked": some("browser_checked"),
-        "unresolved": [n for n, job in enumerate(jobs) if job["unresolved"]],
         "filled": [n for n, job in enumerate(jobs) if job.get("filled")],
         "textless": [n for n, job in enumerate(jobs) if not job.get("description")],
     }
@@ -239,7 +239,7 @@ def write_list(board: dict, out: Path, more: dict, packed=False) -> int:
     kept = {k: v for k, v in board.items() if k not in ("jobs", "locations")}
     towns = sorted({f"{code}|{town}" for job in board["jobs"] for code, names in job["regions"].items() for town in names})
     (out / "board.json").write_bytes(_dump({
-        **kept, "stamp": mark, "towns": towns, "newest": _write(out / "newest.json", _body({"stamp": mark, "order": order}, packed)),
+        **kept, "stamp": mark, "towns": towns, "within": {t: CITY_OF[t] for t in towns if t in CITY_OF}, "newest": _write(out / "newest.json", _body({"stamp": mark, "order": order}, packed)),
         "parts": parts, **more, "columns": pack(board, jobs)}))
     return len(parts) + 1
 

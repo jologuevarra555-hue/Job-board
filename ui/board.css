@@ -802,17 +802,18 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
 #mapBody { display: grid; grid-template-columns: 1fr clamp(280px, 31%, 350px);
   grid-template-rows: auto clamp(300px, 94dvh - 198px, 700px) auto; }
 .map-options, .map-note { grid-column: 1 / -1; }
-.map-options { padding: 4px 22px 14px; }
-.map-options :is([role=group], button, label), #mapDetail, #mapScale, #mapKey { display: flex; align-items: center; }
+.map-options { padding: 4px 22px 14px; flex-wrap: wrap; }
+.map-options :is([role=group], button, label), #mapDetail, #mapScale, #mapKey, #mapKey span { display: flex; align-items: center; }
 .map-options [role=group] { padding: 3px; background: var(--bg); border-radius: 13px; }
 .map-options button, .map-options label { font-size: 15px; font-weight: 600; gap: 8px; padding: 0 16px; border-radius: 10px; min-height: 44px; }
-.map-options button:hover { color: var(--accent); }
+.map-options button[aria-pressed=false]:hover { color: var(--accent); }
 .map-options [aria-pressed=true] { color: var(--pin-text); background: var(--pin); }
 .map-options label { cursor: pointer; padding: 0; }
-#mapHeat { appearance: none; cursor: pointer; min-height: 0; height: 24px; width: 42px; border-radius: 20px; padding: 3px; margin: 0; border-color: var(--edge); }
-#mapHeat::before { content: ""; display: block; border-radius: 50%; background: var(--muted); width: 16px; height: 16px; }
-#mapHeat:checked { border-color: var(--pin); background: var(--pin); }
-#mapHeat:checked::before { transform: translateX(18px); background: var(--pin-text); }
+.map-options label b { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.map-options [role=switch] { flex: none; appearance: none; cursor: pointer; min-height: 0; height: 24px; width: 42px; border-radius: 20px; padding: 3px; margin: 0; border-color: var(--edge); }
+.map-options [role=switch]::before { content: ""; display: block; border-radius: 50%; background: var(--muted); width: 16px; height: 16px; }
+.map-options [role=switch]:checked { border-color: var(--pin); background: var(--pin); }
+.map-options [role=switch]:checked::before { transform: translateX(18px); background: var(--pin-text); }
 .map-area, .map-places { border-block: 1px solid var(--line); min-width: 0; position: relative; }
 .map-area { overflow: hidden; background: light-dark(#c4e1eb,#103442); }
 #mapCanvas { position: absolute; inset: 0; cursor: grab; touch-action: none; outline-offset: -4px; user-select: none; contain: strict; }
@@ -836,6 +837,11 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
   color: var(--pin-text); background: var(--pin); border: 2px solid var(--card); font-size: 14px; box-shadow: 0 4px 10px #082b2945; }
 .map-point.picked::after { content: ""; position: absolute; bottom: 3px; width: 8px; height: 8px;
   background: var(--pin); border: solid var(--card); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* A province's unconfirmed jobs: a dashed box, so it is never taken for a town's round pin. */
+.map-point.unsure span, .map-point.unsure.picked span { height: 25px; min-width: 40px; padding: 0 6px; white-space: nowrap; border-radius: 7px; border: 2px dashed var(--ink); background: var(--card);
+  color: var(--ink); box-shadow: none; }
+.map-point.unsure.picked::after { display: none; }
+.map-point.unsure:is(:hover,:focus-visible,.picked) span { background: #ffce7c; color: #183035; border-color: #183035; }
 .map-zoom, #mapScale, #mapKey, #mapTip { position: absolute; background: var(--card); border-radius: 10px; box-shadow: 0 2px 12px #082b2929; }
 .map-zoom { display: grid; right: 12px; top: 12px; overflow: hidden; }
 .map-zoom button { display: grid; place-items: center; width: 44px; outline-offset: -4px; }
@@ -844,7 +850,11 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
 .map-zoom button:hover, #mapList > :hover { background: var(--sel); }
 #mapScale, #mapKey, #mapTip { font-size: 13px; font-weight: 600; padding: 7px 11px; pointer-events: none; }
 #mapScale, #mapKey { left: 12px; bottom: 12px; gap: 8px; }
-#mapKey::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--pin); }
+#mapKey { gap: 14px; }
+#mapKey span { gap: 8px; }
+#mapKey [hidden] { display: none; }
+#mapKey span::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--pin); }
+#mapKey #mapKeyUnsure::before { width: 15px; border-radius: 3px; background: none; border: 1.5px dashed var(--ink); }
 #mapScale span { width: 76px; height: 9px; border-radius: 8px; background: linear-gradient(90deg,#413084,#2d68a1,#1a9f94,#79ce62,#ffe450); }
 #mapDistance { position: absolute; right: 14px; bottom: 16px; font-size: 12px; line-height: 20px; text-align: center;
   font-weight: 650; text-shadow: 0 1px 2px var(--card), 1px 0 2px var(--card), -1px 0 2px var(--card);
@@ -869,6 +879,9 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
 #mapList .map-symbol { width: 33px; height: 33px; flex: none; display: grid; place-items: center; border-radius: 50%;
   background: color-mix(in srgb, var(--pin) 10%, var(--card)); color: var(--pin); }
 #mapList small { margin: 0; }
+#mapList h3 { min-height: 0; justify-content: flex-start; padding-block: 12px 8px; font-size: 13px; color: var(--muted); background: var(--bg); }
+#mapList .unsure .map-symbol { border-radius: 9px; border: 1.5px dashed var(--edge); background: none; color: var(--muted); }
+#mapList .map-why { color: var(--ink); font-weight: 600; }
 #mapList a { display: block; font-weight: 600; text-decoration: none; }
 .map-note { padding: 9px 18px; font-size: 12px; line-height: 1.5; }
 .map-note a { text-underline-offset: 2px; }
@@ -898,10 +911,11 @@ fieldset:has(> #period) legend { float: left; margin: 13px 0 0; }
   #jobMap header { padding: 4px 8px 0 14px; }
   #mapTitle { font-size: 23px; }
   #mapSummary { display: none; }
-  #mapBody { grid-template-columns: 100%; grid-template-rows: auto clamp(210px, 42dvh, 450px) clamp(141px, 54dvh - 210px, 385px) auto; }
-  .map-options { padding: 4px 10px 10px; gap: 4px; }
-  .map-options button, .map-options label { font-size: 13px; gap: 4px; }
-  .map-options button { padding-inline: clamp(5px, 2.3vw, 14px); }
+  #mapBody { grid-template-columns: 100%; grid-template-rows: auto clamp(200px, 38dvh, 450px) clamp(141px, 55dvh - 210px, 385px) auto; }
+  .map-options { padding: 4px 12px 6px; gap: 0 12px; }
+  .map-options [role=group] { flex: 1 0 100%; }
+  .map-options button { flex: 1; justify-content: center; }
+  .map-options button, .map-options label { font-size: 14px; gap: 7px; }
   .map-options [data-icon] { display: none; }
   .map-places { padding-top: 8px; border-top: none; }
   #mapCount { padding-block: 5px; }

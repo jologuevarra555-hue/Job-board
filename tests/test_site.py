@@ -113,7 +113,7 @@ class PublishedSite(unittest.TestCase):
         board = json.loads((out / "board.json").read_text(encoding="utf-8"))
         self.assertTrue(board["paused"])
         self.assertEqual([board["count"], board["sources"], board["parts"]], [0, [], []])
-        self.assertEqual(sorted(set(self.board) - set(board) - {"byline"}), [])      # the page finds every part it reads
+        self.assertEqual(sorted(set(self.board) - set(board) - {"byline", "fit"}), [])      # the page finds every part it reads ("fit" is the build's own report)
         texts = [json.loads(p.read_text(encoding="utf-8")) for p in (out / "text").glob("*.json")]
         self.assertFalse(any(texts))
         self.assertTrue((out / "employers" / "index.html").is_file())
@@ -125,7 +125,7 @@ class PublishedSite(unittest.TestCase):
 
     def test_the_page_for_employers_shows_only_made_up_jobs(self):
         page = self.out / "employers"
-        for name in ("index.html", "letter.css", "letter.js", "example/index.html", "example/sample.js", "example/samples.json",
+        for name in ("index.html", "letter.css", "letter.js", "example/map-only.js", "example/map-only.css", "example/index.html", "example/sample.js", "example/samples.json",
                      "example/towns.json", "example/ui/board.js", "example/ui/towns.json"):
             self.assertTrue((page / name).is_file(), name)
         for gone in ("example/board.json", "example/board", "example/text", "example/search", "example/ui/account.js"):

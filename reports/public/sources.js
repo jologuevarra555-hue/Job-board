@@ -1,7 +1,7 @@
 "use strict";
 window.jobSources=(()=>{
   const root=$("sourcesPage"),el=node,fmt=n=>n==null?"—":n.toLocaleString("en-CA");
-  const tabs=["Overview","Existing sources","Pending sources","Permissions & outreach"];
+  const tabs=["Overview","Existing sources","Pending sources","Permissions & outreach","No email"];
   const stages=["Backlog","Pending","Researching","In Progress","Testing","Blocked","Awaiting Permission","Ready to Launch","Rejected","Archived"];
   const permissions=["Not Reviewed","Not Contacted","Ready to Contact","Contacted","Awaiting Response","Follow-Up Required","Permission Granted",
     "Permission Granted with Conditions","Permission Denied","Permission Revoked","Do Not Collect","Requires Legal Review"];
@@ -13,10 +13,12 @@ window.jobSources=(()=>{
   const collator=new Intl.Collator("en",{numeric:true});
   const email=r=>r.email||r.partner||(!r.noticeOnly&&r.legal);
   const restricted=r=>["Do Not Collect","Permission Denied","Permission Revoked"].includes(r.permission)||r.removal==="Requested";
+  // On the board, with no address of any kind to write to: the owner phones these or uses their contact page.
+  const noEmail=r=>r.enabled&&!restricted(r)&&!r.email&&!r.partner&&!r.legal;
   const needs=r=>restricted(r)||["Needs Attention","Failed"].includes(r.status)||r.follow&&r.follow<=date()||r.expires&&r.expires<=date()||r.permission==="Follow-Up Required";
   const labels={name:"Employer or job site",status:"Collection",stage:"Development",priority:"Priority",owner:"Assigned to",open:"Open jobs",
     total:"Historical keys",health:"Health",at:"Last save",location:"Location",permission:"Permission",email:"General email",legal:"Copyright or legal",
-    partner:"Partnership email",recruit:"Recruiting only",contact:"Contact page",website:"Website",url:"Job site",terms:"Terms",provider:"Listing provider",
+    partner:"Partnership email",recruit:"Recruiting only",contact:"Contact page",phone:"Phone",address:"Address",website:"Website",url:"Job site",terms:"Terms",provider:"Listing provider",
     providerEmail:"Provider email",providerContact:"Provider page",type:"Source type",sector:"Sector",industry:"Industry",method:"Collector",frequency:"Frequency",
     saved:"Saved jobs",issue:"Health detail",added:"Date added",id:"Source ID",notes:"Notes",target:"Target date",progress:"Progress (%)",blockers:"Blockers",
     estimate:"Estimated jobs",difficulty:"Difficulty",reason:"Reason to add",person:"Contact person",first:"First contacted",last:"Last contacted",
@@ -63,7 +65,7 @@ window.jobSources=(()=>{
       if(r.existing)r.stage="Integrated";
       if(restricted(r)||r.mode==="Paused")r.status="Paused";
       else if(["Completed","Discontinued"].includes(r.mode))r.status=r.mode;
-      r.search=normalize([r.name,r.id,r.website,r.url,r.tags,r.location,r.provider,r.owner,r.email,r.legal,r.partner,r.method,r.sector,r.industry].join(" "));
+      r.search=normalize([r.name,r.id,r.website,r.url,r.tags,r.location,r.provider,r.owner,r.email,r.legal,r.partner,r.phone,r.address,r.method,r.sector,r.industry].join(" "));
       const name=normalize(r.name),same=names.get(name)||domains.get(r.domain);
       if(same)same.duplicate=r.duplicate=true;
       result.push(r);ids.add(r.id);names.set(name,r);if(r.domain)domains.set(r.domain,r);
@@ -124,7 +126,8 @@ window.jobSources=(()=>{
   function go(i,f="",s=""){
     view=i;query="";filter=f;status=s;offset=0;selected.clear();boardMode=false;notice="";
     sort=i===1?"open":i===3?"follow":"name";direction=i===1?-1:1;
-    columns=i===1?["status","health","open","at","legal","legalScope","email"]:i===2?["stage","priority","owner","target","email","url"]:["permission","legal","legalScope","email","contact","follow"];
+    columns=i===1?["status","health","open","at","legal","legalScope","email"]:i===2?["stage","priority","owner","target","email","url"]:
+      i===4?["website","url","phone","contact","address","notes"]:["permission","legal","legalScope","email","contact","follow"];
     render();
   }
   const filters={"Needs attention":needs,"Missing outreach email":r=>!email(r),"With outreach email":r=>!!email(r),
@@ -137,7 +140,7 @@ window.jobSources=(()=>{
   function render(){
     if(hidden||expired())return;
     const nav=box("js-nav");
-    tabs.forEach((t,i)=>{const b=button(t,()=>go(i));b.setAttribute("aria-pressed",String(view===i));nav.append(b)});
+    tabs.forEach((t,i)=>{const b=button(i===4?t+" ("+fmt(rows.filter(noEmail).length)+")":t,()=>go(i));b.setAttribute("aria-pressed",String(view===i));nav.append(b)});
     const actions=box("js-actions",button("Refresh",refresh),button("Add source",()=>profile(),"primary"));
     root.replaceChildren(box("row",el("h1","Job sources"),actions),nav);
     if(notice){const note=el("p",notice,"js-note");note.setAttribute("role","status");root.append(note)}
@@ -194,7 +197,8 @@ window.jobSources=(()=>{
   function directory(){
     const search=el("input");search.type="search";search.placeholder="Search employers, sites, tags or owners";search.value=query;
     search.setAttribute("aria-label","Search job sources");
-    const key=view===1?"status":view===2?"stage":"permission",list=rows.filter(r=>view===3||r.existing===(view===1));
+    const key=view===1?"status":view===2?"stage":"permission",list=rows.filter(view===4?noEmail:r=>view===3||r.existing===(view===1));
+    if(view===4)root.append(el("p","Employers on the board with no email saved. Phone them or use their contact page. Select a name to save an email, and the employer leaves this list."));
     const values=[...new Set(list.flatMap(r=>[r[key],r.type]).filter(Boolean))].sort();
     if(status&&!values.includes(status))values.push(status);
     const tools=box("js-actions"),results=box("js-results");
@@ -254,7 +258,7 @@ window.jobSources=(()=>{
         tools.append(bulk,button("Clear selection",()=>{selected.clear();draw()}))
       }
       results.replaceChildren(box("row",el("strong",fmt(matches.length)+" records"+(selected.size?" · "+selected.size+" selected":"")),tools));
-      if(!matches.length){results.append(el("p","No sources match these filters."));return}
+      if(!matches.length){results.append(el("p",view===4&&!list.length?"Every employer on the board has an email.":"No sources match these filters."));return}
       if(boardMode){
         const kanban=box("js-kanban");
         for(const stage of stages){
@@ -293,6 +297,7 @@ window.jobSources=(()=>{
           else if(["status","stage","permission","priority","health"].includes(k))td.append(badge(v));
           else if(/^https?:\/\//.test(v))td.append(link(v,labels[k]));
           else if(["legal","partner","email","recruit","providerEmail"].includes(k))td.append(copy(v));
+          else if(k==="phone"){const a=el("a",v);a.href="tel:"+v.split("x")[0].replace(/\D/g,"");td.append(a)}
           else td.textContent=["at","updated","next"].includes(k)?v.slice(0,16).replace("T"," ")+" UTC":fmt(v);
         }
       }
@@ -303,7 +308,7 @@ window.jobSources=(()=>{
   const limits={stage:stages,priority:priorities,permission:permissions,difficulty:["Low","Medium","High"],removal:["None","Requested","Resolved"],mode:["Scheduled","Paused","Completed","Discontinued"]};
   const sections=[
     ["Source",["name","type","website","url","location","industry","tags","notes"]],
-    ["Permissions & outreach",["permission","legal","email","partner","person","contact","terms","first","last","follow","response","restrictions","expires","removal","evidence"]],
+    ["Permissions & outreach",["permission","legal","email","partner","person","phone","address","contact","terms","first","last","follow","response","restrictions","expires","removal","evidence"]],
     ["Development",["stage","priority","owner","estimate","method","difficulty","target","progress","reason","blockers"]]
   ];
   const editable=new Set(sections.flatMap(x=>x[1]));
@@ -371,13 +376,14 @@ window.jobSources=(()=>{
       if(["first","last","follow","target","expires"].includes(k))input.type="date";
       if(["email","legal","partner"].includes(k))input.type="email";
       if(["website","url","terms","contact","evidence"].includes(k))input.type="url";
+      if(k==="phone")input.type="tel";
       if(k==="name")input.required=true;
       if(["estimate","progress"].includes(k)){input.type="number";input.min=0;if(k==="progress")input.max=100}
       input.name=k;label.append(input);wrap.append(label);fields[k]=[input,input.value]
     }
     for(const [title,keys] of sections){
       const section=el("details"),grid=box("js-grid");
-      section.open=title===(view===3?"Permissions & outreach":view===2&&record?"Development":"Source");
+      section.open=title===(view>=3?"Permissions & outreach":view===2&&record?"Development":"Source");
       section.append(el("summary",title),grid);
       for(const k of keys){
         if(k==="stage"&&r.existing||k==="method"&&r.enabled!==undefined)continue;

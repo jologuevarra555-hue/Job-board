@@ -359,6 +359,23 @@ Keep it that way:
 - Never read `data/normalized/jobs.json` or `data/matches.json` with plain `json.load`: that is only the first part once there are
   more. Use `read_jobs` or `read_list`.
 
+## Where a job is on the map (2026-12-29; owner's rules)
+**A missing pin is better than a wrong pin.** A job stands in every town its posting names as the place of work, or under "Unconfirmed location".
+- **Order of proof** (`resolve` in `pipeline/locations.py`): the location or address field, the listed location, a clear work-site sentence, the title, the
+  posting's web address. A town in the description counts only when the text says the work is there, not an office, client, benefit or travel.
+- **Names** (`pipeline/gazetteer.py`): `pipeline/canada.tsv` says what each name is: a town, a hamlet, a district with a pin of its own (North York,
+  Scarborough) or a neighbourhood, which counts for its city. Two real places with one name are kept apart: "Bellevue" is the town in Crowsnest Pass, and the lesser
+  ones are "Name (near City)". Postal code, province and the other towns listed decide between them.
+- **Do not edit the lists by hand.** `python3 scripts/build_places.py` writes `canada.tsv`, `postal.tsv`, `abroad.tsv` and `ui/towns.gz` from GeoNames, so the board,
+  the place filter, the distance search and the map always agree. Exceptions (old names, districts) stand at the top of that script and of `gazetteer.py`.
+- **Why a job has no town:** `unsure` on each job is a reason (`none, country, province, town, several, more, remote`), with the provinces that are known
+  ("province:AB"). "more" jobs have pins too: the posting names some towns and says there are others.
+- **Employers:** `"home": "Kamloops BC"` in `sources.json` is used only when a posting says nothing else, and only for an employer that truly works in one town. Use
+  `"home": "BC"` for the rest. `"places"` says which town a building is in, once the employer's own site confirms it. The Employers view uses the same pins as the jobs;
+  head office is never a stand-in.
+- **Check it:** `python3 scripts/audit_locations.py` (about a minute) lists shared names, pins inside big cities, pins outside the posting's province, towns found only in
+  the text, foreign cities, and employers pinned at a default home. `--save FILE` before a change and `--compare FILE` after it show every job that moved.
+
 ## Collect jobs: failures looked into (2026-12-29)
 - **Workday without a Country filter** (Canopy Growth, Intelcom, Fednav; seen on their sites): the reader now picks the Canadian places from the
   site's own list. Function Point and Lumine Group fail the same way but could not be looked at (429); if they still fail, the message names their filters.
@@ -388,10 +405,21 @@ Keep it that way:
 - Up to three browsers at once (`BROWSERS`), with their own time (`CHECK_BUDGET`). It is not enough for all of them in one run, so these employers take
   turns through `data/last_tried.json`. Look for "showed a robot check" in the log. Data feeds (RSS, JSON) behind a check are not opened this way yet.
 
+## Lists that turned empty (2026-12-30)
+- An empty list used to keep its old jobs open for ever: 14 employers, 35 jobs (AIG 15). `pipeline/emptied.py` now closes them after three
+  empty readings in a row over at least one day when the site's own list says it holds none, or a week when we only found none on a page
+  (then a job with a closing date still to come stays until that date). Never after one: Broadmead Care was read well and then empty.
+- The wait is in `data/empty_lists.json`. A closed job is kept and opens again when the list shows it. The dashboard names what was closed.
+- The merge robot runs each test file by itself, but Collect jobs runs all tests in one process. A test that changes something shared can
+  pass the first and stop every collection (Build 344 to 2026-12-30: `tests/real_board.py`).
+
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
   that had trouble; the data was still saved. Runs the unit tests first.
+  It runs them all in one process, the merge robot runs each test file by itself (`scripts/run_tests.py`): a test that changes
+  something the next file uses passes the robot and then stops every collection (2026-12-29, `fit` in the shared board). Four
+  test files read today's `data/` (test_site, test_health, test_security, test_workers), so job data alone could stop it, too.
   Sources run in parallel "lanes" (`JF_PARALLEL`, default 6); employers on one Workday server (`wd1`, `wd3`…) share a lane
   and are read one after another, because Workday answers HTTP 429 when read at once. Within a lane the employer that waited
   longest goes first, so when the time runs out it is not always the same ones that are skipped (2026-12-22).

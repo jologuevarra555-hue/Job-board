@@ -1,0 +1,12 @@
+# Own job sites to replace University Affairs and the municipal boards (owner, 2026-12-30). only = dump:dump_urls_own1
+ANYWAY https://uleth.peopleadmin.ca/postings/search => /postings/\d+$
+ANYWAY https://uleth.peopleadmin.ca/postings/all_jobs.atom
+ANYWAY https://dal.peopleadmin.ca/postings/search
+ANYWAY https://dal.peopleadmin.ca/postings/all_jobs.atom
+ANYWAY https://urcareers.uregina.ca/postings/search
+ANYWAY https://urcareers.uregina.ca/postings/all_jobs.atom
+ANYWAY BROWSER https://iaejup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UOA-Careers/jobs
+ANYWAY https://careers.ucalgary.ca/jobs/search
+ANYWAY https://www.macewan.ca/about-macewan/careers/opportunities/postings/
+ANYWAY https://umanitoba.ca/careers/
+ANYWAY BROWSER https://jobs-ca.technomedia.com/yorkuniversity/

@@ -3,10 +3,9 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {gunzipSync} from "node:zlib";
 const code = readFileSync(new URL("../ui/map.js", import.meta.url), "utf8");
-const {locations} = await import("data:text/javascript," + encodeURIComponent(code));
+const {locations, unconfirmed, reasonOf} = await import("data:text/javascript," + encodeURIComponent(code));
 
 const towns = JSON.parse(gunzipSync(readFileSync(new URL("../ui/towns.gz", import.meta.url))));
-Object.assign(towns, JSON.parse(readFileSync(new URL("../ui/town-centres.json", import.meta.url), "utf8")));
 const jobs = [
   {name: "College", _cities: ["AB|Edmonton", "AB|Edmonton", "ON|Sudbury"]},
   {name: "College", _cities: ["AB|Edmonton", "AB|Acheson"]},
@@ -16,12 +15,42 @@ const jobs = [
 ];
 const group = filter => locations(jobs, filter, towns, j => j.name, setImmediate, () => true);
 
-test("local employers use their verified town and national employers use hiring sites", async () => {
-  const roles = [{source:"city", name:"City", _cities:["AB|Acheson"]},
-    {source:"national", name:"National", _cities:["AB|Edmonton","ON|Sudbury"]}];
-  const result = await locations(roles, {}, towns, j=>j.name, setImmediate, ()=>true, new Map([["city","AB|Edmonton"]]));
-  assert.deepEqual(result.towns.map(t=>[t.label,[...t.employers.keys()]]),
-    [["Edmonton, AB",["City","National"]],["Sudbury, ON",["National"]]]);
+test("an employer stands in every town where it has a job, and nowhere else", async () => {
+  const roles = [{name: "Northern Health", _cities: ["BC|Terrace"]}, {name: "Northern Health", _cities: ["BC|Fort St. John"]},
+    {name: "Northern Health", _cities: []}, {name: "National", _cities: ["AB|Edmonton", "ON|Sudbury"]}];
+  const result = await locations(roles, {}, towns, j => j.name, setImmediate, () => true);
+  assert.deepEqual(result.towns.map(t => [t.label, [...t.employers.keys()]]),
+    [["Terrace, BC", ["Northern Health"]], ["Fort St. John, BC", ["Northern Health"]], ["Edmonton, AB", ["National"]], ["Sudbury, ON", ["National"]]]);
+  assert.equal(result.employerCount, 2);
+});
+
+test("a city's search also shows its districts", async () => {
+  const roles = [{name: "A", _cities: ["ON|Scarborough"]}, {name: "B", _cities: ["ON|Toronto"]}, {name: "C", _cities: ["ON|Ottawa"]}];
+  const result = await locations(roles, {place: "ON|Toronto", within: {"ON|Scarborough": "ON|Toronto"}}, towns, j => j.name, setImmediate, () => true);
+  assert.deepEqual(result.towns.map(t => t.label), ["Scarborough, ON", "Toronto, ON"]);
+});
+
+test("jobs with an unconfirmed location are listed by province, then remote, then Canada, and never get a pin", () => {
+  const open = [{name: "A", unsure: "province:ON", _cities: []}, {name: "A", unsure: "several:AB,ON", _cities: []},
+    {name: "B", unsure: "remote:ON", _cities: []}, {name: "C", unsure: "none", _cities: []},
+    {name: "C", unsure: "more:AB", _cities: ["AB|Edmonton"]}];
+  const result = unconfirmed(open, {}, towns, {AB: "Alberta", ON: "Ontario"}, j => j.name);
+  assert.deepEqual(result.groups.map(g => [g.label, g.jobs.length, g.employers.size]),
+    [["Alberta", 2, 2], ["Ontario", 2, 1], ["Remote", 1, 1], ["Canada", 1, 1]]);
+  assert.equal(result.total, 5);                           // the job open in two provinces counts once
+  assert.equal(result.off, 4);                             // one of them has a pin for the town that is named
+  assert.deepEqual(open.map(reasonOf),
+    ["Province only", "Several locations, not named", "Remote", "No location given", "More locations, not named"]);
+});
+
+test("every place the board can name has a centre on the map", () => {
+  const rows = readFileSync(new URL("../pipeline/canada.tsv", import.meta.url), "utf8").split("\n").filter(row => row && row[0] !== "#");
+  for (const row of rows) {
+    const [code, name, lat, lon, kind, , , near] = row.split("\t"), id = `${code}|${name}${near ? ` (near ${near})` : ""}`;
+    if (kind === "part") continue;                         // a neighbourhood counts as its city
+    assert.ok(towns[id], id);
+    assert.ok(Math.abs(towns[id][0] - lat) < .001 && Math.abs(towns[id][1] - lon) < .001, id);
+  }
 });
 
 test("one placement per listed town and one employer per town, regardless of posting count", async () => {
@@ -87,7 +116,7 @@ test("cluster counts are distinct within a group and split back into individual 
 });
 
 test("two names for the same location can be explored together without double counting", async () => {
-  const job = {name: "College", _cities: ["ON|Sudbury", "ON|Greater Sudbury"]};
+  const job = {name: "College", _cities: ["ON|Trenton", "ON|Quinte West"]};
   const result = await locations([job], {}, towns, j => j.name, setImmediate, () => true);
   const [group] = groups(result, Supercluster, 11);
   assert.equal(group.members.length, 2);

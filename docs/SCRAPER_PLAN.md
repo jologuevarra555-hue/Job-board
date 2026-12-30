@@ -10,10 +10,37 @@ every employer once, starting from the saved jobs on `main`, and publishes nothi
 Result of 2026-12-29: 3,438 of 3,462 employers in 2 hours 8 minutes, none left out for lack of time (GitHub's run of the same hour: 77 not reached, and it takes 90 minutes
 of reading). Of the 24 others, 5 were faults of the scraper, fixed the same day (Imperva's script taken for a robot check; Dropbox gives a browser an empty list); the
 rest fail on GitHub too, most because their list is empty. The second half (the computer collects for real,
-GitHub's schedule goes off) comes after that report. It must also respect the owner's holds (`JF_SOURCE_HOLDS`), which only GitHub can see today.
+GitHub's schedule goes off) comes after that report. 
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
 moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
+
+**Step 5, second half (built 2026-12-30, waits for the switch):**
+- `scraper start` on the owner's computer collects every 3 hours (`jobs/collect.py` in the fork). A box of its own (`jobs/courier.py`) leaves the jobs in the public
+  project `job-inbox`. Its deploy key opens that project only, so a stolen key changes neither Job Finder nor the site.
+- `scripts/take_in.py` checks a delivery and puts it into `data/`; the workflow "Take in jobs" looks for one three times an hour, saves it and publishes.
+- **The switch** is the branch with the workflow files ("Switch: the owner's computer collects"), which the owner merges by hand **after** the first delivery lies in `job-inbox`.
+  It ends the schedules of Collect jobs and Workday catch-up; both can still be started by hand. The owner does not want GitHub as a standby (2026-12-30): when the
+  computer is off, nothing is collected. "New employers" still reads an employer once on GitHub when a chat adds it.
+- Owner's holds (`JF_SOURCE_HOLDS`): held employers in a delivery are left out, and the computer learns them from `data/delivery.json`.
+- To go back: put the two schedules back and run `scraper stop`.
+
+## To do when the local collector is ready (the owner's reminder, 2026-12-30)
+Left by the chat that fixed the Workday line and the old jobs, which the owner archived. Tell the owner about the open points when the first round of
+`scraper start` is done, and cross off what is finished.
+1. **Old jobs, before the switch.** `pipeline/emptied.py` (Build 352) closes the jobs of an employer whose list stays empty. It counts in
+   `data/empty_lists.json`, which `scripts/take_in.py` does not know: a delivery with that file is refused as a whole ("unexpected file"), and without it the
+   count is lost, so old jobs never close. Take it in like `last_tried.json`, checked, with a test, and look whether `jobs/collect.py` and `jobs/courier.py` in
+   the fork send it and get it back. Their copy of Job Finder has to be Build 352 or later.
+2. **Then the switch, in this order:** `scraper start`, the first delivery lies in `job-inbox`, the owner merges the branch "Switch: the owner's computer
+   collects" by hand (it holds workflow files), "Take in jobs" takes the delivery in.
+3. **After the first round, check:** `[out_of_time]`, `[server_busy]` and HTTP 429 on Workday (137 employers on wd3; GitHub reads about 60 a run);
+   robot checks (228 on GitHub on 2026-12-29); employers that failed.
+4. **About two days after collecting works again,** look into `data/empty_lists.json`: AIG (15 jobs), rock, clessex, epl, epra, unitedwaycalgary, amex, banff,
+   bgcbigs and discoveryhouse should say "closed"; univcan, fesplanet, mbll and broadmeadcare after a week. Make sure that no employer with jobs was closed.
+5. **Until the switch GitHub collects.** No full collection had finished between 2026-12-29 17:07 UTC and this note: look whether the runs work again.
+6. **Still open:** Ribbon (HTTP 422), InspireHealth (500) and Ruban Rose (526) fail; Alzheimer Niagara's list was not found; St. Lawrence Parks has an expired
+   certificate and must not be read; about 4,700 Workday wd3 jobs had no description yet and fill in run by run.
 
 ## The main decisions
 | Question | Recommendation | Why |

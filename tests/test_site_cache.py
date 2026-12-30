@@ -1,3 +1,4 @@
+import json
 import shutil
 import subprocess
 import tempfile
@@ -31,6 +32,23 @@ class SiteCache(unittest.TestCase):
             self.assertEqual((site / "showing.txt").read_text(), "yes\n")
             next((site / "text").glob("*.json")).unlink()
             self.assertFalse(site_cache.restore(site, marker, "example"))
+
+    def test_a_board_that_was_built_before_publishes_the_same_parts(self):
+        """build() used to write its own report ("fit") into the board it was given. The tests share one board, so when they all run in
+        one process (Collect jobs) the next build published that report, and the paused board seemed to miss a part."""
+        shared = board(job("one", description="Repair buses"))
+        before = json.dumps(shared)
+        with tempfile.TemporaryDirectory() as temp:
+            def parts(name):
+                return set(json.loads((Path(temp) / name / "board.json").read_text(encoding="utf-8")))
+            build_site.build_hidden(Path(temp) / "paused")
+            for turn in ("new", "built before"):
+                with self.subTest(turn), patch.object(build_site, "build_board", return_value=shared):
+                    self.assertIn("fit", build_site.build(Path(temp) / turn))      # the run's summary and the dashboard still get it
+                    self.assertEqual(json.dumps(shared), before)
+                    self.assertNotIn("fit", parts(turn))
+                    self.assertEqual(parts(turn) - parts("paused"), set())         # the page finds every part it reads
+            self.assertEqual(parts("new"), parts("built before"))
 
     def test_a_board_hidden_by_the_owner_never_stands_in_for_the_jobs(self):
         with tempfile.TemporaryDirectory() as temp:

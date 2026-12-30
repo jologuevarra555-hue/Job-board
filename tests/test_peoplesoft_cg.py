@@ -78,8 +78,8 @@ class PeopleSoftCG(unittest.TestCase):
         self.assertTrue(all("Page=HRS_APP_SCHJOB_FL" in u or "Page=HRS_APP_JBPST_FL" in u for u in asked))
 
     def test_school_boards_are_placed_in_their_city(self):
-        self.assertEqual(locations.resolve("epsb", "Bannerman", ""), ({"AB": ["Edmonton"]}, False))
-        self.assertEqual(locations.resolve("cbe", "Highfield Building", ""), ({"AB": ["Calgary"]}, False))
+        self.assertEqual(locations.resolve("epsb", "Bannerman", ""), ({"AB": ["Edmonton"]}, ""))
+        self.assertEqual(locations.resolve("cbe", "Highfield Building", ""), ({"AB": ["Calgary"]}, ""))
 
     def test_year_first_dates(self):
         self.assertEqual(ps.us_date("2027/01/24"), "2027-01-24")
