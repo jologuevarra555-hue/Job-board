@@ -1,0 +1,102 @@
+name: Take in jobs
+
+# The owner's own computer collects the jobs (docs/SCRAPER_PLAN.md, step 5) and leaves them in the project job-inbox. This looks
+# there three times an hour. A new delivery is checked (scripts/take_in.py), saved like any collection, and published.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "9,29,49 * * * *"
+
+permissions:
+  contents: write   # save the data files
+  actions: write    # start "Publish site" when there are new jobs
+
+# Never at the same time as a collection on GitHub that somebody starts by hand.
+concurrency:
+  group: collect-jobs
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.look.outputs.found }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline
+            scripts
+          sparse-checkout-cone-mode: true
+      - name: Get the note of the last delivery
+        run: git show HEAD:data/delivery.json > data/delivery.json 2>/dev/null || rm -f data/delivery.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Look for a new delivery
+        id: look
+        run: python scripts/take_in.py --look
+
+  # Only the tests of the steps used below. On a computer of its own that cannot change the project (as in Collect jobs).
+  tests:
+    needs: look
+    if: needs.look.outputs.found == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest tests.test_take_in tests.test_save_data tests.test_injection tests.test_trust tests.test_filtering
+
+  take:
+    needs: tests
+    runs-on: ubuntu-24.04
+    environment: robot      # its secrets are for main only (SECURITY.md, "The merge robot's keys")
+    env:
+      JF_SOURCE_HOLDS: ${{ vars.JF_SOURCE_HOLDS }}
+    timeout-minutes: 45
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          ssh-key: ${{ secrets.ROBOT_KEY }}      # may save to main
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Check the delivery and take it in
+        run: python scripts/take_in.py
+
+      - name: Update the job list
+        run: |
+          python -m pipeline.cli normalize --allow-rejected
+          python -m pipeline.filter_cli run
+
+      - name: Save changed data files
+        run: python scripts/save_data.py
+
+      - name: Publish the board
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-site.yml --ref main

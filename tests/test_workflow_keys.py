@@ -51,6 +51,14 @@ class Keys(unittest.TestCase):
         self.assertIn("persist-credentials: false", tests)
         self.assertIn("needs: tests", collect)
 
+    def test_a_delivery_is_checked_and_its_code_tested_without_a_key(self):
+        jobs = code(flow("take-in.yml")).split("\njobs:", 1)[1]
+        before, take = jobs.split("\n  take:", 1)
+        for word in ("secrets", "write", "environment"):
+            self.assertNotIn(word, before)
+        self.assertIn("needs: tests", take)
+        self.assertLess(take.index("scripts/take_in.py"), take.index("scripts/save_data.py"))
+
     def test_quick_decisions_do_not_cancel_each_other(self):
         text = code(flow("review-decision.yml"))
         self.assertIn("group: review-decision-${{ inputs.branch }}", text)
