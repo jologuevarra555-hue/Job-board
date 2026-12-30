@@ -33059,24 +33059,22 @@
     {
       "id": "ualberta",
       "company": "University of Alberta",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "University of Alberta(?: - .*)?",
+      "adapter": "camh_oracle",
+      "url": "https://iaejup.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UOA-Careers/jobs",
       "official_domain": "ualberta.ca",
+      "found_on": "https://www.ualberta.ca/en/careers.html",
       "also_official": [
-        "universityaffairs.ca"
+        "iaejup.fa.ocs.oraclecloud.com"
       ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "also_official_note": "ualberta.ca's own careers pages lead to iaejup.fa.ocs.oraclecloud.com, checked 2026-12-30.",
+      "host": "iaejup.fa.ocs.oraclecloud.com",
+      "site_number": "CX_1",
+      "site_name": "UOA-Careers",
       "enabled": true,
-      "campuses": {
-        "Augustana": "Camrose, AB"
-      },
       "default_location": "Edmonton, AB",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T04:40"
     },
     {
       "id": "ucalgary",
@@ -33100,21 +33098,19 @@
     {
       "id": "mtroyal",
       "company": "Mount Royal University",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "Mount Royal University",
+      "adapter": "hrsmart",
+      "url": "https://mtroyalca.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
       "official_domain": "mtroyal.ca",
+      "found_on": "https://www.mtroyal.ca/EmploymentCareers/",
       "also_official": [
-        "universityaffairs.ca"
+        "mtroyalca.hua.hrsmart.com"
       ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "also_official_note": "mtroyal.ca's own careers pages lead to mtroyalca.hua.hrsmart.com, checked 2026-12-30.",
       "enabled": true,
       "default_location": "Calgary, AB",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T04:40"
     },
     {
       "id": "ulethbridge",
@@ -33138,21 +33134,19 @@
     {
       "id": "uvic",
       "company": "University of Victoria",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "University of Victoria",
+      "adapter": "hrsmart",
+      "url": "https://uvic.mua.hrdepartment.com/hr/ats/JobSearch/viewAll",
       "official_domain": "uvic.ca",
+      "found_on": "https://www.uvic.ca/",
       "also_official": [
-        "universityaffairs.ca"
+        "uvic.mua.hrdepartment.com"
       ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "also_official_note": "uvic.ca's own careers pages lead to uvic.mua.hrdepartment.com, checked 2026-12-30.",
       "enabled": true,
       "default_location": "Victoria, BC",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T04:40"
     },
     {
       "id": "umanitoba",
@@ -33252,21 +33246,19 @@
     {
       "id": "concordia",
       "company": "Concordia University",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "Concordia University",
+      "adapter": "sf_xml",
+      "url": "https://career17.sapsf.com/career?company=universitc",
       "official_domain": "concordia.ca",
+      "found_on": "https://www.concordia.ca/hr/jobs/openings.html",
       "also_official": [
-        "universityaffairs.ca"
+        "career17.sapsf.com"
       ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "also_official_note": "concordia.ca's own careers pages lead to career17.sapsf.com, checked 2026-12-30.",
       "enabled": true,
       "default_location": "Montreal, QC",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T04:40"
     },
     {
       "id": "suncor",
@@ -34427,21 +34419,19 @@
     {
       "id": "kamloops",
       "company": "City of Kamloops",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "city-of-kamloops",
+      "adapter": "hrsmart",
+      "url": "https://kamloops.hua.hrsmart.com/hr/ats/JobSearch/viewAll",
       "official_domain": "kamloops.ca",
+      "found_on": "https://www.kamloops.ca/city-hall/career-opportunities",
       "also_official": [
-        "municipalinfonet.com"
+        "kamloops.hua.hrsmart.com"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "also_official_note": "kamloops.ca's own careers pages lead to kamloops.hua.hrsmart.com, checked 2026-12-30.",
       "enabled": true,
       "default_location": "Kamloops, BC",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T04:40"
     },
     {
       "id": "kelowna",
@@ -41927,22 +41917,20 @@
     {
       "id": "troisrivieres",
       "company": "Ville de Trois-Rivières",
-      "adapter": "municipal_network",
-      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "employer": "ville-de-trois-rivieres",
+      "adapter": "sf_xml",
+      "url": "https://career17.sapsf.com/career?company=villedetro",
       "official_domain": "v3r.net",
+      "found_on": "https://www.v3r.net/",
       "also_official": [
-        "rimq.qc.ca"
+        "career17.sapsf.com"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "also_official_note": "v3r.net's own careers pages lead to career17.sapsf.com, checked 2026-12-30.",
       "enabled": true,
-      "home": "Trois-Rivières QC",
       "default_location": "Trois-Rivières, QC",
-      "lane": "rimq",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "home": "Trois-Rivières QC",
+      "list_changed": "2026-12-30T04:40"
     },
     {
       "id": "saguenay",
@@ -64132,6 +64120,213 @@
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "ulethbridge-own",
+      "company": "University of Lethbridge",
+      "adapter": "peopleadmin",
+      "url": "https://uleth.peopleadmin.ca/postings/search",
+      "official_domain": "ulethbridge.ca",
+      "found_on": "https://www.ulethbridge.ca/hr/careers",
+      "also_official": [
+        "uleth.peopleadmin.ca"
+      ],
+      "also_official_note": "ulethbridge.ca's own careers pages lead to uleth.peopleadmin.ca, checked 2026-12-30.",
+      "enabled": false,
+      "default_location": "Lethbridge, AB",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "dalhousie-own",
+      "company": "Dalhousie University",
+      "adapter": "peopleadmin",
+      "url": "https://dal.peopleadmin.ca/postings/search",
+      "official_domain": "dal.ca",
+      "found_on": "https://www.dal.ca/",
+      "also_official": [
+        "dal.peopleadmin.ca"
+      ],
+      "also_official_note": "dal.ca's own careers pages lead to dal.peopleadmin.ca, checked 2026-12-30.",
+      "enabled": false,
+      "default_location": "Halifax, NS",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "uregina-own",
+      "company": "University of Regina",
+      "adapter": "peopleadmin",
+      "url": "https://urcareers.uregina.ca/postings/search",
+      "official_domain": "uregina.ca",
+      "found_on": "https://www.uregina.ca/hr/careers/",
+      "enabled": false,
+      "default_location": "Regina, SK",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "kelowna-own",
+      "company": "City of Kelowna",
+      "adapter": "peopleadmin",
+      "url": "https://careeropportunities.kelowna.ca/postings/search",
+      "official_domain": "kelowna.ca",
+      "found_on": "https://www.kelowna.ca/city-hall/careers-volunteering/career-job-opportunities",
+      "enabled": false,
+      "default_location": "Kelowna, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "mapleridge-own",
+      "company": "City of Maple Ridge",
+      "adapter": "hiring_platform",
+      "url": "https://mapleridge.hiringplatform.ca/list/external",
+      "official_domain": "mapleridge.ca",
+      "found_on": "https://www.mapleridge.ca/careers",
+      "also_official": [
+        "mapleridge.hiringplatform.ca"
+      ],
+      "also_official_note": "mapleridge.ca's own careers pages lead to mapleridge.hiringplatform.ca, checked 2026-12-30.",
+      "enabled": false,
+      "default_location": "Maple Ridge, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "westkelowna-own",
+      "company": "City of West Kelowna",
+      "adapter": "camh_oracle",
+      "url": "https://iabwzv.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+      "official_domain": "westkelownacity.ca",
+      "found_on": "https://www.westkelownacity.ca/city-hall/employment/",
+      "also_official": [
+        "iabwzv.fa.ocs.oraclecloud.com"
+      ],
+      "also_official_note": "westkelownacity.ca's own careers pages lead to iabwzv.fa.ocs.oraclecloud.com, checked 2026-12-30.",
+      "host": "iabwzv.fa.ocs.oraclecloud.com",
+      "site_number": "CX_1",
+      "site_name": "CX_1",
+      "enabled": false,
+      "default_location": "West Kelowna, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "West Kelowna BC"
+    },
+    {
+      "id": "leduccounty-own",
+      "company": "Leduc County",
+      "adapter": "startdate",
+      "url": "https://leduccounty.startdate.ca/",
+      "official_domain": "leduc-county.com",
+      "found_on": "https://www.leduc-county.com/county-government/careers",
+      "also_official": [
+        "leduccounty.startdate.ca"
+      ],
+      "also_official_note": "leduc-county.com's own careers pages lead to leduccounty.startdate.ca, checked 2026-12-30.",
+      "enabled": false,
+      "default_location": "Nisku, AB",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Nisku AB"
+    },
+    {
+      "id": "ucalgary-own",
+      "company": "University of Calgary",
+      "adapter": "own_pages",
+      "url": "https://careers.ucalgary.ca/jobs/search",
+      "official_domain": "ucalgary.ca",
+      "found_on": "https://careers.ucalgary.ca/",
+      "job_path": "^/jobs/\\d+-[^/]+$",
+      "more_pages": "https://careers.ucalgary.ca/jobs/search?page={page}",
+      "max_pages_per_run": 150,
+      "enabled": false,
+      "default_location": "Calgary, AB",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "drummondville-own",
+      "company": "Ville de Drummondville",
+      "adapter": "own_pages",
+      "url": "https://www.drummondville.ca/emplois/",
+      "official_domain": "drummondville.ca",
+      "found_on": "https://www.drummondville.ca/emplois/",
+      "job_path": "^/emploi/[^/]+/?$",
+      "enabled": false,
+      "default_location": "Drummondville, QC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Drummondville QC"
+    },
+    {
+      "id": "saintjerome-own",
+      "company": "Ville de Saint-Jérôme",
+      "adapter": "own_pages",
+      "url": "https://www.vsj.ca/emplois/",
+      "official_domain": "vsj.ca",
+      "found_on": "https://www.vsj.ca/emplois/",
+      "job_path": "^/emplois/[^/]+/?$",
+      "enabled": false,
+      "default_location": "Saint-Jérôme, QC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Saint-Jérôme QC"
+    },
+    {
+      "id": "scrd-own",
+      "company": "Sunshine Coast Regional District",
+      "adapter": "pdf_list",
+      "url": "https://www.scrd.ca/careers/",
+      "official_domain": "scrd.ca",
+      "found_on": "https://www.scrd.ca/careers/",
+      "doc_path": "/Competition-V\\d+[^/]*\\.pdf$",
+      "enabled": false,
+      "default_location": "Sechelt, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Sechelt BC"
+    },
+    {
+      "id": "saintlambert-own",
+      "company": "Ville de Saint-Lambert",
+      "adapter": "pdf_list",
+      "url": "https://www.saint-lambert.ca/carrieres/",
+      "official_domain": "saint-lambert.ca",
+      "found_on": "https://www.saint-lambert.ca/carrieres/",
+      "doc_path": "/\\d{4}-\\d+_[^/]*\\.pdf$",
+      "enabled": false,
+      "default_location": "Saint-Lambert, QC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Saint-Lambert QC"
+    },
+    {
+      "id": "drumheller-own",
+      "company": "Town of Drumheller",
+      "adapter": "one_page",
+      "url": "https://www.drumheller.ca/your-municipality/career-opportunities",
+      "official_domain": "drumheller.ca",
+      "found_on": "https://www.drumheller.ca/your-municipality/career-opportunities",
+      "job_selector": ".jobs-list .job__item",
+      "enabled": false,
+      "default_location": "Drumheller, AB",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "home": "Drumheller AB"
     }
   ]
 }
