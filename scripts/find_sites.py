@@ -576,6 +576,21 @@ def pressed_in_browser(url: str, title: str):
     return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
 
 
+def followed_in_browser(url: str, pattern: str):
+    """The page behind a link that is only good for one visit (Technomedia): `pattern` finds the link in the page (its groups, put
+    together, are the address), and it is opened in the same visit. Nothing is pressed; only a link to the same site is followed."""
+    import html as entities
+    from urllib.parse import urljoin
+    from pipeline import browser
+    with browser.visit() as v:
+        m = re.search(pattern, v.html(url))
+        link = urljoin(url, entities.unescape("".join(m.groups()))) if m else ""
+        if urlsplit(link)[:2] != urlsplit(url)[:2]:
+            raise FetchError(f"{url}: no link to this site fits the pattern")
+        address, parts = v.parts(link)
+    return Fetched(url, address, 200, "text/html", NEXT_FRAME.join(parts).encode("utf-8"), "", "")
+
+
 def answers_in_browser(url: str, part: str):
     from pipeline import browser
     with browser.visit() as v:
@@ -593,6 +608,7 @@ def dump_pages(listfile: Path):
     "FRAMES <address>" does the same and also prints the frames in the page, for a posting whose text stands in them.
     "ANSWERS <address> => <part>" opens the page in the real browser and prints the data it asks its own site for while it opens, for the
     addresses that contain <part>: the job list behind a page that is filled in by script.
+    "FOLLOW <address> => <pattern>" opens the link that the pattern finds in the page, in the same browser visit (followed_in_browser).
     "PRESS <address> => <CSS selector>" presses the first item that fits and prints what then shows, frames included; it works only on
     the sites where the owner allowed pressing a job's title (MAY_PRESS in pipeline/browser.py).
     "ANYWAY <address>" (also before BROWSER, FRAMES or ANSWERS) reads a site that refuses automatic readers, the way a source with
@@ -612,6 +628,9 @@ def dump_pages(listfile: Path):
         press = pattern if url.startswith("PRESS ") else ""
         if press:
             url, pattern, in_browser = url.removeprefix("PRESS ").strip(), "", press
+        follow = pattern if url.startswith("FOLLOW ") else ""
+        if follow:
+            url, pattern, in_browser = url.removeprefix("FOLLOW ").strip(), "", follow
         if line.startswith("POST "):
             _, address, form = line.split(None, 2)
             url, pattern = f"{address}#{form}", ""
@@ -635,6 +654,8 @@ def dump_pages(listfile: Path):
                 page = post_form(url.split("#")[0], form.replace("{nonce}", nonce))
             elif press:
                 page = pressed_in_browser(url, press)
+            elif follow:
+                page = followed_in_browser(url, follow)
             elif part:
                 page = answers_in_browser(url, part)
             elif in_browser:

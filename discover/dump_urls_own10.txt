@@ -1,0 +1,6 @@
+# York, Coquitlam: the job list and one job, by their links; Manitoba: one job, by its title (allowed 2026-12-30). only = dump:dump_urls_own10
+ANYWAY FOLLOW https://jobs-ca.technomedia.com/yorkuniversity/ => (?s)id="liNEWS_INTERNAL_JOBS".*?href="(\?[^"]+)"
+ANYWAY FOLLOW https://jobs-ca.technomedia.com/yorkuniversity/ => (?s)\A(?=.*?location\.href = "(\?[^"]+offerid=)" \+ idOffre).*?detailOffre\((\d+)\)
+ANYWAY FOLLOW https://careers.coquitlam.ca/ => (?s)id="liNEWS_INTERNAL_JOBS".*?href="(\?[^"]+)"
+ANYWAY FOLLOW https://careers.coquitlam.ca/ => (?s)\A(?=.*?location\.href = "(\?[^"]+offerid=)" \+ idOffre).*?detailOffre\((\d+)\)
+ANYWAY PRESS https://viprecprod.ad.umanitoba.ca/default => tr[recno="1"] span[cor="1"]
