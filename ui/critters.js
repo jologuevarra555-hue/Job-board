@@ -810,7 +810,6 @@
       return beaver.do(() => tap(beaver, t));            // signed out: the sign-in comes up, the beaver pats the star
     }
     if (t.matches("a.row")) {
-      if (performance.now() - openAsked < 400) return;     // the board asked for this one (below)
       const pane = document.getElementById("pane");
       const wide = innerWidth > 859 && pane && getComputedStyle(pane).display !== "none";
       const label = titleNear(t.querySelector(".t") || t), r = rel(t), href = t.getAttribute("href");
@@ -830,7 +829,7 @@
     if (t.matches("input[type=search], input[type=text]")) return;          // typing is handled below
     fox.do(() => tap(fox, t, rel(t)));
   }
-  // A tap the visitor makes that waits for a paw (a star, a job card, a step on the Tracker): the board asks, holding
+  // A tap the visitor makes that waits for a paw (a star, a step on the Tracker): the board asks, holding
   // the change, and sets nothing if no helper comes (they are off, still, or the thing is off screen), so it happens at
   // once. Otherwise the helper drops whatever it is doing, dashes over in one quick leap (shorter the closer it is) and
   // presses it, and `ask.show` makes the change under its paw; then `after` runs. The visitor is waiting, so all of it
@@ -861,22 +860,6 @@
       || [...document.querySelectorAll(".star")].find(b => b.dataset.key === key && b.getClientRects().length);
     press(beaver, ask, live, null, async () => {
       if (ask.on && ask.isOn()) await carry(beaver, live, document.getElementById("library"), "★ " + ask.title);
-    });
-  });
-
-  // A job opened (the board's "jobopen"): the fox presses its card where it was tapped, the posting opens under its
-  // paw, and the fox hops onto the posting's title.
-  let openAsked = 0;
-  document.addEventListener("jobopen", e => {
-    if (slow()) return;
-    const ask = e.detail, href = ask.link.getAttribute("href"), r0 = visible(ask.link);
-    openAsked = performance.now();
-    if (!ready(ask.link)) return;
-    const row = () => (ask.link.isConnected && ask.link.getClientRects().length ? ask.link : null)
-      || [...document.querySelectorAll("a.row")].find(a => a.getAttribute("href") === href && a.getClientRects().length);
-    press(fox, ask, row, ask.at ? ask.at - r0.left : null, async () => {
-      await wait(160);                       // the posting rises into place
-      await tap(fox, () => [...document.querySelectorAll(".post h2")].find(h => visible(h)));
     });
   });
 

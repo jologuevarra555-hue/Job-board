@@ -12,7 +12,7 @@
 // An effect that is off is a class on <html> ("save-glass" ...) that the files drawing it look for:
 //     glass     the header's live blur (glass.css: denser glass instead)
 //     sky       the sky's motion and the aurora (glass.css, sky.js: the same sky, standing still)
-//     helpers   taps waiting for the fox and the beaver, and their fidgeting (critters.js: they come after the tap instead)
+//     helpers   stars and Tracker steps waiting for the beaver, and the helpers' fidgeting (critters.js: they come after the tap instead)
 //     extras    the large soft shadows, and cards and buttons gliding when touched (glass.css: flat, and at once)
 // To add one, give it a class like these and put it in SAVERS. All of this stays in the visitor's browser (localStorage).
 (() => {

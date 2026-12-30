@@ -857,7 +857,6 @@
   // then it changes under the paw. If no helper takes it (they are off, still, busy or the star is off screen) it changes
   // straight away, and it never waits longer than the helper said it would need.
   const held = new Map();                         // job key -> {shown: what the star shows meanwhile, by: the tap}
-  let opening = null;                             // a job tapped open that waits for the fox (below, "jobopen")
   const shownOn = key => held.has(key) ? held.get(key).shown : stars.has(key);
 
   function star(j) {
@@ -1003,7 +1002,7 @@
     const distance = near && Math.min(...j._cities.map(town => near.map.get(town) ?? Infinity));
     const where = j._cities.length > 3 ? j._cities.length + " municipalities" : j._where || j.location;
     const href = base() + "/job/" + encodeURIComponent(j.key);
-    const a = el("a", {href, class: (active ? "row sel" : "row") + (opening?.href === href ? " row-waiting" : ""),
+    const a = el("a", {href, class: active ? "row sel" : "row",
       "aria-current": active ? "true" : null},
       el("span", {class: "org"}, monogram(j), employerOf(j),
         j.saved ? el("span", {class: "saved-copy"}, "Saved copy") : isNew(j) ? el("span", {class: "new"}, "New") : null, frenchMark(j)),
@@ -1026,7 +1025,6 @@
       if (card?.j !== j || card.like !== page) card = {j, like: page, li: row(j, open === j)};
       const a = card.li.firstChild, active = open === j;
       a.classList.toggle("sel", active);
-      a.classList.toggle("row-waiting", !!opening && a.getAttribute("href") === opening.href);
       if (active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       now.set(j.key, card);
       return card.li;
@@ -1886,32 +1884,13 @@
   const keyOf = link => link ? decodeURIComponent(link.hash.slice(link.hash.indexOf("/job/") + 5)) : null;   // the job a card opens
   // Keep the list position when a phone user returns from a posting.
   let listPosition = null;
-  // Opening a job waits for the fox, as a star waits for the beaver: the board asks (event "jobopen") and, if the fox
-  // takes it, the card glows softly while the fox bounds over, and the posting opens as its paw comes down. Its text
-  // starts loading at the tap, so the wait costs little. A keyboard, a modifier click, a second tap on the card, or no
-  // fox coming (helpers off, reduced motion) opens it at once, and it never waits longer than the fox said it needs.
+  // A job opens at the tap itself; the fox only comes after it (critters.js). It must never wait for a helper (the owner's
+  // choice, 2026-12-30: it used to open under the fox's paw, 0.3 s after the tap).
   $("rows").addEventListener("click", e => {
     const link = e.target.closest(".row");
     if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (!desktop.matches) listPosition = {y: window.scrollY, hash: link.hash, library: starred()};
-    const href = link.getAttribute("href"), again = opening?.href === href;
-    opening?.cancel();
-    if (again || !e.detail) return;              // tapped again, or opened from the keyboard: it opens now
-    const job = state.byKey.get(keyOf(link));
-    loadText(job);
-    const ask = {link, href, at: e.clientX, wait: 0};
-    document.dispatchEvent(new CustomEvent("jobopen", {detail: ask}));
-    if (!ask.wait) return;                       // no fox is coming: the link opens as usual
-    e.preventDefault();
-    const timer = setTimeout(() => ask.show(), ask.wait);
-    ask.cancel = () => { clearTimeout(timer); if (opening === ask) opening = null; showOpening(); };
-    ask.show = () => {                           // the paw is down (or the fox is not coming after all)
-      if (opening !== ask) return;
-      ask.cancel();
-      location.assign(new URL(href, location.href));
-    };
-    opening = ask;
-    showOpening();
+    loadText(state.byKey.get(keyOf(link)));
   });
   // Pointing at a card, or touching it, already fetches its posting text, so it is usually there when the job opens.
   let pointing;
@@ -1919,11 +1898,6 @@
   $("rows").addEventListener("pointerover", e => { clearTimeout(pointing); if (e.pointerType === "mouse") pointing = setTimeout(fetchAhead, 70, e); });
   $("rows").addEventListener("touchstart", fetchAhead, {passive: true});
   $("rows").addEventListener("focusin", fetchAhead);
-  // the card being opened glows; it is found by its link, as the list may be redrawn meanwhile
-  function showOpening() {
-    for (const a of $("rows").querySelectorAll(".row")) a.classList.toggle("row-waiting", a.getAttribute("href") === opening?.href);
-  }
-  window.addEventListener("hashchange", () => opening?.cancel());   // gone elsewhere meanwhile (back, another page)
 
   let lastView = "";
   function route() {

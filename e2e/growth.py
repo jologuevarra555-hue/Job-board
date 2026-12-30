@@ -74,7 +74,11 @@ def _use(browser, base: str) -> dict:
     step("looking up an employer", lambda: page.fill("#lookup", "c"), "!!document.querySelector('#companies h3')", rest=600)
     page.click("#pickBack")
     page.click("#cancel")
+    page.evaluate("""document.querySelector(".rows").addEventListener("click", () => {
+        const at = performance.now(); addEventListener("hashchange", () => { window.waited = performance.now() - at; }, {once: true}); }, {once: true})""")
     page.locator(".row").nth(1).click()
+    if not until(page, "window.waited < 150", 5):              # on the slowed-down browser; the fox once made it wait 250 and more
+        errors.append(f"a tapped job did not open at once: {page.evaluate('window.waited')} ms")
     page.wait_for_selector(".post .text", timeout=15000)
     page.close()
     return {"freezes": found, "errors": errors, "jobs": total}
