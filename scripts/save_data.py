@@ -34,7 +34,7 @@ from pathlib import Path
 PATTERNS = ["data/raw/*/postings.json", "data/raw/*/elsewhere.json", "data/raw/*/list.json",
             "data/normalized/jobs.json", "data/normalized/jobs-*.json", "data/normalized/rejected.json", "data/matches.json",
             "data/matches-*.json", "data/firecrawl_usage.json", "data/labour.json", "data/unsafe_sites.json",
-            "data/last_tried.json"]
+            "data/last_tried.json", "data/delivery.json"]
 DERIVED = re.compile(r"data/(normalized/(jobs(-\d+)?|rejected)|matches(-\d+)?)\.json").fullmatch    # (parts: pipeline/storage.py)
 INPUTS = ("data/raw/", "data/normalized/", "data/matches", "sources.json", "filters.toml")   # of DERIVED
 USAGE = "data/firecrawl_usage.json"

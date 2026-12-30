@@ -10,10 +10,20 @@ every employer once, starting from the saved jobs on `main`, and publishes nothi
 Result of 2026-12-29: 3,438 of 3,462 employers in 2 hours 8 minutes, none left out for lack of time (GitHub's run of the same hour: 77 not reached, and it takes 90 minutes
 of reading). Of the 24 others, 5 were faults of the scraper, fixed the same day (Imperva's script taken for a robot check; Dropbox gives a browser an empty list); the
 rest fail on GitHub too, most because their list is empty. The second half (the computer collects for real,
-GitHub's schedule goes off) comes after that report. It must also respect the owner's holds (`JF_SOURCE_HOLDS`), which only GitHub can see today.
+GitHub's schedule goes off) comes after that report. 
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
 moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
+
+**Step 5, second half (built 2026-12-30, waits for the switch):**
+- `scraper start` on the owner's computer collects every 3 hours (`jobs/collect.py` in the fork). A box of its own (`jobs/courier.py`) leaves the jobs in the public
+  project `job-inbox`. Its deploy key opens that project only, so a stolen key changes neither Job Finder nor the site.
+- `scripts/take_in.py` checks a delivery and puts it into `data/`; the workflow "Take in jobs" looks for one three times an hour, saves it and publishes.
+- **The switch** is the branch with the workflow files ("Switch: the owner's computer collects"), which the owner merges by hand **after** the first delivery lies in `job-inbox`.
+  It ends the schedules of Collect jobs and Workday catch-up; both can still be started by hand. The owner does not want GitHub as a standby (2026-12-30): when the
+  computer is off, nothing is collected. "New employers" still reads an employer once on GitHub when a chat adds it.
+- Owner's holds (`JF_SOURCE_HOLDS`): held employers in a delivery are left out, and the computer learns them from `data/delivery.json`.
+- To go back: put the two schedules back and run `scraper stop`.
 
 ## The main decisions
 | Question | Recommendation | Why |
