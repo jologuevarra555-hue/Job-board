@@ -33145,6 +33145,20 @@
       "list_changed": "2026-12-30T04:40"
     },
     {
+      "id": "uvicfaculty",
+      "company": "University of Victoria",
+      "adapter": "own_pages",
+      "url": "https://www.uvic.ca/faculty-staff/careers/faculty-and-librarian-postings/index.php",
+      "official_domain": "uvic.ca",
+      "found_on": "https://www.uvic.ca/faculty-staff/careers/faculty-and-librarian-postings/index.php",
+      "job_path": "/faculty-and-librarian-postings/current/[^/]+\\.php$",
+      "enabled": false,
+      "default_location": "Victoria, BC",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Its professors' and librarians' jobs (the staff jobs are under \"uvic\"). Off until its trial, 2026-12-30."
+    },
+    {
       "id": "umanitoba",
       "company": "University of Manitoba",
       "adapter": "university_affairs",
@@ -33179,21 +33193,16 @@
     {
       "id": "macewan",
       "company": "MacEwan University",
-      "adapter": "university_affairs",
-      "url": "https://universityaffairs.ca/search-jobs/",
-      "institution": "MacEwan University",
+      "adapter": "macewan",
+      "url": "https://www.macewan.ca/about-macewan/careers/opportunities/",
+      "data_url": "https://www.macewan.ca/data/careers/queries/all-active-postings.json",
       "official_domain": "macewan.ca",
-      "also_official": [
-        "universityaffairs.ca"
-      ],
-      "also_official_note": "The Universities Canada job board, where the university posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://universityaffairs.ca/search-jobs/",
+      "found_on": "https://www.macewan.ca/about-macewan/careers/opportunities/",
       "enabled": true,
       "default_location": "Edmonton, AB",
-      "lane": "universityaffairs",
-      "crawl_delay": 10,
-      "max_pages_per_run": 10,
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T07:10"
     },
     {
       "id": "yorku",
@@ -34375,19 +34384,19 @@
     {
       "id": "stalbert",
       "company": "City of St. Albert",
-      "adapter": "abmunis",
-      "url": "https://www.abmunis.ca/jobs",
-      "organization": "(?:City of )?St\\.? Albert",
+      "adapter": "njoyn",
+      "url": "https://stalbert.njoyn.com/CL4/xweb/xweb.asp?page=joblisting&CLID=67459&lang=1",
       "official_domain": "stalbert.ca",
+      "found_on": "https://stalbert.ca/cosa/careers/opportunities/",
       "also_official": [
-        "abmunis.ca"
+        "stalbert.njoyn.com"
       ],
-      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
-      "found_on": "https://www.abmunis.ca/jobs",
+      "also_official_note": "stalbert.ca's own careers pages lead to stalbert.njoyn.com, checked 2026-12-30.",
       "enabled": true,
       "default_location": "St. Albert, AB",
-      "lane": "abmunis",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T07:10"
     },
     {
       "id": "cn",
@@ -42008,22 +42017,22 @@
     {
       "id": "scrd",
       "company": "Sunshine Coast Regional District",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "sunshine-coast-regional-district",
+      "adapter": "pdf_list",
+      "url": "https://www.scrd.ca/careers/",
       "official_domain": "scrd.ca",
-      "also_official": [
-        "municipalinfonet.com"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "found_on": "https://www.scrd.ca/careers/",
+      "doc_path": "/Competition-V\\d+[^/]*\\.pdf$",
       "enabled": true,
-      "home": "Sechelt BC",
       "default_location": "Sechelt, BC",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "home": "Sechelt BC",
+      "job_selector": ".accordion-item",
+      "title_selector": ".accordion-button",
+      "title_prefix": "#V\\d+ ",
+      "row_closing": "Closing date: (.+?)\\s*$",
+      "pay_pattern": "(?:wage\\s+rate\\s+of|paid\\s+at|hours\\s+per\\s+week\\s+at|Salary\\s*:?)\\s+(\\$\\s*[\\d,.]*\\d(?:\\s+(?:per\\s+hour|up\\s+to\\s+a\\s+merit\\s+maximum\\s+of\\s+\\$[\\d,]*\\d(?:\\s+\\d,\\d{3})?))?)",
+      "list_changed": "2026-12-30T07:10"
     },
     {
       "id": "levis",
@@ -64094,43 +64103,6 @@
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
       "home": "West Kelowna BC"
-    },
-    {
-      "id": "scrd-own",
-      "company": "Sunshine Coast Regional District",
-      "adapter": "pdf_list",
-      "url": "https://www.scrd.ca/careers/",
-      "official_domain": "scrd.ca",
-      "found_on": "https://www.scrd.ca/careers/",
-      "doc_path": "/Competition-V\\d+[^/]*\\.pdf$",
-      "enabled": false,
-      "default_location": "Sechelt, BC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Sechelt BC",
-      "job_selector": ".accordion-item",
-      "title_selector": ".accordion-button",
-      "title_prefix": "#V\\d+ ",
-      "row_closing": "Closing date: (.+?)\\s*$",
-      "pay_pattern": "(?:wage\\s+rate\\s+of|paid\\s+at|hours\\s+per\\s+week\\s+at|Salary\\s*:?)\\s+(\\$\\s*[\\d,.]*\\d(?:\\s+(?:per\\s+hour|up\\s+to\\s+a\\s+merit\\s+maximum\\s+of\\s+\\$[\\d,]*\\d(?:\\s+\\d,\\d{3})?))?)"
-    },
-    {
-      "id": "stalbert-own",
-      "company": "City of St. Albert",
-      "adapter": "njoyn",
-      "url": "https://stalbert.njoyn.com/CL4/xweb/xweb.asp?page=joblisting&CLID=67459&lang=1",
-      "official_domain": "stalbert.ca",
-      "found_on": "https://stalbert.ca/cosa/careers/opportunities/",
-      "also_official": [
-        "stalbert.njoyn.com"
-      ],
-      "also_official_note": "stalbert.ca's own careers pages lead to stalbert.njoyn.com, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "St. Albert, AB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
     },
     {
       "id": "kingston-own",

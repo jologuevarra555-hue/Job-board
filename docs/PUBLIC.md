@@ -13,7 +13,8 @@ The owner wants the employers on University Affairs, the Municipal Information N
 - **Switched after a trial:** UVic, Mount Royal, Kamloops (`hrsmart`), Concordia, Trois-Rivières (`sf_xml`), U of Alberta (`camh_oracle`),
   Lethbridge, Dalhousie, Regina, Kelowna (`peopleadmin`, new), Leduc County (`startdate`), Drummondville, Saint-Jérôme (`own_pages`),
   Maple Ridge (`hiring_platform`), Saint-Lambert (`pdf_list`), Edson (`one_page`),
-  Calgary, Okotoks, Shawinigan (`own_pages`), Campbell River (`smartrecruiters`).
+  Calgary, Okotoks, Shawinigan (`own_pages`), Campbell River (`smartrecruiters`),
+  MacEwan (`macewan`), St. Albert (`njoyn`), Sunshine Coast (`pdf_list`).
   `list_changed` closes the old copies from the board once the new list was read in full.
 - UVic's and Concordia's own lists showed staff jobs in the trial; their professors' jobs came from University Affairs and may stand on other pages of theirs.
 - **Being tried:** the entries whose id ends in `-own` (switched off). After a good trial the entry takes the employer's normal id.
