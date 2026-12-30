@@ -34439,21 +34439,19 @@
     {
       "id": "mapleridge",
       "company": "City of Maple Ridge",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "city-of-maple-ridge",
+      "adapter": "hiring_platform",
+      "url": "https://mapleridge.hiringplatform.ca/list/external",
       "official_domain": "mapleridge.ca",
+      "found_on": "https://www.mapleridge.ca/careers",
       "also_official": [
-        "municipalinfonet.com"
+        "mapleridge.hiringplatform.ca"
       ],
-      "also_official_note": "The Municipal Information Network's job board, where the city posts these jobs itself (checked 2026-12-22). Its own careers site may not be read.",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "also_official_note": "mapleridge.ca's own careers pages lead to mapleridge.hiringplatform.ca, checked 2026-12-30.",
       "enabled": true,
       "default_location": "Maple Ridge, BC",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "list_changed": "2026-12-30T06:10"
     },
     {
       "id": "coquitlam",
@@ -41862,22 +41860,19 @@
     {
       "id": "edson",
       "company": "Town of Edson",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "town-of-edson",
+      "adapter": "one_page",
+      "url": "https://www.edson.ca/town-office/employment",
       "official_domain": "edson.ca",
-      "also_official": [
-        "municipalinfonet.com"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "found_on": "https://www.edson.ca/town-office/employment",
+      "job_selector": "article.articles > div.article",
+      "title_selector": "h2",
+      "skip_titles": "^(?:Current Opportunities|Come work at)",
       "enabled": true,
-      "home": "Edson AB",
       "default_location": "Edson, AB",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "home": "Edson AB",
+      "list_changed": "2026-12-30T06:10"
     },
     {
       "id": "gatineau",
@@ -41987,22 +41982,17 @@
     {
       "id": "saintlambert",
       "company": "Ville de Saint-Lambert",
-      "adapter": "municipal_network",
-      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "employer": "ville-de-saint-lambert",
+      "adapter": "pdf_list",
+      "url": "https://www.saint-lambert.ca/carrieres/",
       "official_domain": "saint-lambert.ca",
-      "also_official": [
-        "rimq.qc.ca"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "found_on": "https://www.saint-lambert.ca/carrieres/",
+      "doc_path": "/\\d{4}-\\d+_[^/]*\\.pdf$",
       "enabled": true,
-      "home": "Saint-Lambert QC",
       "default_location": "Saint-Lambert, QC",
-      "lane": "rimq",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "home": "Saint-Lambert QC",
+      "list_changed": "2026-12-30T06:10"
     },
     {
       "id": "campbellriver",
@@ -64094,23 +64084,6 @@
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
     },
     {
-      "id": "mapleridge-own",
-      "company": "City of Maple Ridge",
-      "adapter": "hiring_platform",
-      "url": "https://mapleridge.hiringplatform.ca/list/external",
-      "official_domain": "mapleridge.ca",
-      "found_on": "https://www.mapleridge.ca/careers",
-      "also_official": [
-        "mapleridge.hiringplatform.ca"
-      ],
-      "also_official_note": "mapleridge.ca's own careers pages lead to mapleridge.hiringplatform.ca, checked 2026-12-30.",
-      "enabled": false,
-      "default_location": "Maple Ridge, BC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
-    },
-    {
       "id": "westkelowna-own",
       "company": "City of West Kelowna",
       "adapter": "camh_oracle",
@@ -64145,7 +64118,8 @@
       "default_location": "Calgary, AB",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
+      "text_selector": ".job-description"
     },
     {
       "id": "scrd-own",
@@ -64161,21 +64135,6 @@
       "read_anyway": "2026-12-24",
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
       "home": "Sechelt BC"
-    },
-    {
-      "id": "saintlambert-own",
-      "company": "Ville de Saint-Lambert",
-      "adapter": "pdf_list",
-      "url": "https://www.saint-lambert.ca/carrieres/",
-      "official_domain": "saint-lambert.ca",
-      "found_on": "https://www.saint-lambert.ca/carrieres/",
-      "doc_path": "/\\d{4}-\\d+_[^/]*\\.pdf$",
-      "enabled": false,
-      "default_location": "Saint-Lambert, QC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Saint-Lambert QC"
     },
     {
       "id": "okotoks-own",
@@ -64207,21 +64166,47 @@
       "home": "Shawinigan QC"
     },
     {
-      "id": "edson-own",
-      "company": "Town of Edson",
-      "adapter": "one_page",
-      "url": "https://www.edson.ca/town-office/employment",
-      "official_domain": "edson.ca",
-      "found_on": "https://www.edson.ca/town-office/employment",
-      "job_selector": "article.articles > div.article",
-      "title_selector": "h2",
-      "skip_titles": "^(?:Current Opportunities|Come work at)",
+      "id": "stalbert-own",
+      "company": "City of St. Albert",
+      "adapter": "njoyn",
+      "url": "https://stalbert.njoyn.com/CL4/xweb/xweb.asp?page=joblisting&CLID=67459&lang=1",
+      "official_domain": "stalbert.ca",
+      "found_on": "https://stalbert.ca/cosa/careers/opportunities/",
+      "also_official": [
+        "stalbert.njoyn.com"
+      ],
+      "also_official_note": "stalbert.ca's own careers pages lead to stalbert.njoyn.com, checked 2026-12-30.",
       "enabled": false,
-      "default_location": "Edson, AB",
+      "default_location": "St. Albert, AB",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Edson AB"
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "kingston-own",
+      "company": "City of Kingston",
+      "adapter": "njoyn",
+      "url": "https://careers.cityofkingston.ca/cl2/xweb/xweb.asp?page=joblisting&CLID=61577&lang=1",
+      "official_domain": "cityofkingston.ca",
+      "found_on": "https://www.cityofkingston.ca/careers-and-volunteering/career-opportunities/current-career-opportunities/",
+      "enabled": false,
+      "default_location": "Kingston, ON",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
+    },
+    {
+      "id": "umanitoba-own",
+      "company": "University of Manitoba",
+      "adapter": "vip_jobs",
+      "url": "https://viprecprod.ad.umanitoba.ca/",
+      "official_domain": "umanitoba.ca",
+      "found_on": "https://umanitoba.ca/careers/",
+      "enabled": false,
+      "default_location": "Winnipeg, MB",
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
     }
   ]
 }

@@ -7,6 +7,7 @@ page that carries the tag is treated as forbidden, except for an employer with "
 
 The fetching rules (robots.txt, waiting, what counts as closed) are html_pages.fetch_source's, unchanged. No HTTP happens
 in the parse functions."""
+import re
 import time
 from dataclasses import replace
 from types import SimpleNamespace
@@ -41,10 +42,14 @@ def parse_listing(html, base_url):
 
 
 def _second_line(item) -> dict:
-    """The line under a job's title: the kind of job (Barrie) or, in Saugeen Shores, "Closing Date: January 22, 2027"."""
+    """The line under a job's title: the kind of job (Barrie) or, in Saugeen Shores, "Closing Date: January 22, 2027",
+    or both: "Regular Full-Time (CUPE) - Closing January 3, 2027" (Maple Ridge)."""
     text = _text(item.select_one(".vidcruiter-job-item-description-title"))
     if text.lower().startswith("closing date"):
         return {"closing_text": text.partition(":")[2].strip()}
+    both = re.fullmatch(r"(.+?)[\s(–-]+Closing:? ([A-Z][a-z]+ \d{1,2}, \d{4})\)?", text)      # Maple Ridge
+    if both:
+        return {"employment_status": both[1], "closing_text": both[2]}
     return {"employment_status": text or None}
 
 

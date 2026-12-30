@@ -50,6 +50,11 @@ class HiringPlatform(unittest.TestCase):
             r = hp.fetch_source({**SRC, **more}, tmp, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
             return r, list(Path(tmp).rglob("*.html"))
 
+    def test_the_kind_of_job_and_the_closing_date_on_one_line(self):
+        for line in ("Regular Full-Time (CUPE) - Closing January 3, 2027", "Regular Full-Time (CUPE) (Closing January 3, 2027)"):
+            row = hp.parse_listing(page("list").replace("Co-op Student - 2 vacancies", line), SITE + "/list/Careers")[0]
+            self.assertEqual((row["employment_status"], row["closing_date"]), ("Regular Full-Time (CUPE)", "2027-01-03"))
+
     def test_a_noindex_tag_is_followed(self):
         r, _ = self.run_with(page("list"), page("job"))
         self.assertEqual((r.status, len(r.postings), sum(bool(p["document_text"]) for p in r.postings)), ("ok", 3, 3))
