@@ -11,7 +11,7 @@ pages have no such rule (careers. sends /robots.txt to jobs.smartrecruiters.com,
  * one job: https://jobs.smartrecruiters.com/<company>/<number>-<title>, with schema.org fields written in the page.
 Groups of another country are left out; a job whose group names no country is opened, and its own country decides.
 "board" in sources.json is the company's name in the address. A job in English and in French with the same reference number
-is shown once ("french_copies": true). robots.txt is honoured. No HTTP happens in the parse functions."""
+is shown once ("french_copies": true). "title_suffix": a pattern cut from the end of titles (Campbell River: " - (26-086) - External Closes Jan 3/27"). robots.txt is honoured. No HTTP happens in the parse functions."""
 import re
 import time
 from urllib.parse import quote
@@ -187,7 +187,12 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     for r in rows:
         if country(r["group"]) and not STREET.match(r["group"]):
             r["location"] = r["group"].rsplit(",", 1)[0].strip()
+
+    def cut(job):
+        if source.get("title_suffix") and job.get("title"):
+            job["title"] = re.sub(rf"(?:{source['title_suffix']})$", "", job["title"]).strip() or job["title"]
+        return job
     return listed_jobs.save_in_countries(
-        source, out_root, rows, wanted=["Canada"], listing_sha=sha, complete=complete, limit=limit, parse_errors=(ParseError,),
-        read=lambda row: parse_job(get(row["posting_url"], expect="html").body.decode("utf-8", errors="replace"),
-                                   source.get("default_location")))
+        source, out_root, [cut(r) for r in rows], wanted=["Canada"], listing_sha=sha, complete=complete, limit=limit, parse_errors=(ParseError,),
+        read=lambda row: cut(parse_job(get(row["posting_url"], expect="html").body.decode("utf-8", errors="replace"),
+                                       source.get("default_location"))))

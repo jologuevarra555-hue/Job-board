@@ -197,5 +197,25 @@ class LabelsInBoxes(unittest.TestCase):
             njoyn.parse_job_page(self.PAGE.format(""), "https://inspq.njoyn.com/x")
 
 
+class StAlbert(unittest.TestCase):
+    """City of St. Albert, 2026-12-30: the kind of work stands under the title; labels in a table; the application's questions below."""
+    URL = "https://stalbert.njoyn.com/CL4/xweb/xweb.asp?page=joblisting&CLID=67459&lang=1"
+
+    def test_the_title_is_the_link(self):
+        rows = njoyn.parse_listing("""<table id="searchtable"><thead><tr><th>Title</th><th>Closing Date</th></tr></thead><tbody><tr>
+            <td><p><a href="xweb.asp?clid=67459&Page=JobDetails&Jobid=J1&BRID=2">Planner</a><br/>Permanent Full Time - Parks</p></td>
+            <td><p>January 8, 2027</p></td></tr></tbody></table>""", self.URL)
+        self.assertEqual((rows[0]["title"], rows[0]["closing_date"]), ("Planner", "2027-01-08"))
+
+    def test_a_job(self):
+        facts = {"Job #": "J1", "Job Type": "Permanent Full-Time", "Closing Date": "January 8, 2027", "Salary/Wage": "116,069.72 - 139,966.84/Year",
+                 "Location": "5 St. Anne Street"}
+        page = '<div class="njnContentContainer"><table>' + "".join(f"<tr><td><strong>{k}:</strong></td><td>{v}</td></tr>" for k, v in facts.items()) \
+            + "</table><p>" + "Plans the parks. " * 15 + '</p><div id="preq">Are you eligible?</div></div>'
+        job = njoyn.parse_job_page(page, self.URL)
+        self.assertEqual((job["closing_date"], job["salary_text"], job["location"]), ("2027-01-08", "116,069.72 - 139,966.84/Year", None))
+        self.assertNotIn("Are you eligible", job["text"])
+
+
 if __name__ == "__main__":
     unittest.main()

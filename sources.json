@@ -34360,19 +34360,17 @@
     {
       "id": "okotoks",
       "company": "Town of Okotoks",
-      "adapter": "abmunis",
-      "url": "https://www.abmunis.ca/jobs",
-      "organization": "(?:Town of )?Okotoks",
+      "adapter": "own_pages",
+      "url": "https://www.okotoks.ca/your-government/your-town-organization/careers/job-postings",
       "official_domain": "okotoks.ca",
-      "also_official": [
-        "abmunis.ca"
-      ],
-      "also_official_note": "Alberta Municipalities' job board, where the municipality posts these jobs itself (checked 2026-12-22). Its own careers site has a robot check.",
-      "found_on": "https://www.abmunis.ca/jobs",
+      "found_on": "https://www.okotoks.ca/your-government/your-town-organization/careers/job-postings",
+      "job_path": "^/careers/job-postings/[^/]+$",
       "enabled": true,
       "default_location": "Okotoks, AB",
-      "lane": "abmunis",
-      "refresh_hours": 168
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "text_selector": ".layout-content .views-field-field-closing-date, .layout-content .views-field-field-position-type, .layout-content .views-field-field-compensation, .layout-content .views-field-field-work-location, article.node--type-job-posting",
+      "list_changed": "2026-12-30T06:57"
     },
     {
       "id": "stalbert",
@@ -41930,22 +41928,21 @@
     {
       "id": "shawinigan",
       "company": "Ville de Shawinigan",
-      "adapter": "municipal_network",
-      "url": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
-      "employer": "ville-de-shawinigan",
+      "adapter": "own_pages",
+      "url": "https://www.shawinigan.ca/ville/offres-demploi/",
       "official_domain": "shawinigan.ca",
-      "also_official": [
-        "rimq.qc.ca"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://rimq.qc.ca/sitemap_jobs_FM.xml",
+      "found_on": "https://www.shawinigan.ca/ville/offres-demploi/",
+      "job_path": "^/ville/emplois-postuler/offre/[^/]+/?$",
       "enabled": true,
-      "home": "Shawinigan QC",
       "default_location": "Shawinigan, QC",
-      "lane": "rimq",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "home": "Shawinigan QC",
+      "title_selector": ".tri-offre-emploi-titre",
+      "text_selector": ".tri-offre-emploi-single-wrapper",
+      "row_selector": ".tri-offre-emploi",
+      "row_closing": ".tri-offre-emploi-date-limite",
+      "list_changed": "2026-12-30T06:57"
     },
     {
       "id": "drummondville",
@@ -41995,22 +41992,18 @@
     {
       "id": "campbellriver",
       "company": "City of Campbell River",
-      "adapter": "municipal_network",
-      "url": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
-      "employer": "city-of-campbell-river",
+      "adapter": "smartrecruiters",
+      "url": "https://careers.smartrecruiters.com/CityOfCampbellRiver",
+      "board": "CityOfCampbellRiver",
       "official_domain": "campbellriver.ca",
-      "also_official": [
-        "municipalinfonet.com"
-      ],
-      "also_official_note": "The Municipal Information Network's job board, where the municipality posts these jobs itself (checked 2026-12-22; the owner said yes to it the same day).",
-      "found_on": "https://municipalinfonet.com/sitemap_jobs_MS.xml",
+      "found_on": "https://www.campbellriver.ca/government/careers/employment-opportunities",
       "enabled": true,
-      "home": "Campbell River BC",
       "default_location": "Campbell River, BC",
-      "lane": "municipalinfonet",
-      "crawl_delay": 20,
-      "max_pages_per_run": 8,
-      "refresh_hours": 336
+      "refresh_hours": 168,
+      "read_anyway": "2026-12-24",
+      "home": "Campbell River BC",
+      "title_suffix": " - \\([\\d-]+\\)(?: - .*)?",
+      "list_changed": "2026-12-30T06:57"
     },
     {
       "id": "scrd",
@@ -64123,40 +64116,6 @@
       "pay_pattern": "(?:wage\\s+rate\\s+of|paid\\s+at|hours\\s+per\\s+week\\s+at|Salary\\s*:?)\\s+(\\$\\s*[\\d,.]*\\d(?:\\s+(?:per\\s+hour|up\\s+to\\s+a\\s+merit\\s+maximum\\s+of\\s+\\$[\\d,]*\\d(?:\\s+\\d,\\d{3})?))?)"
     },
     {
-      "id": "okotoks-own",
-      "company": "Town of Okotoks",
-      "adapter": "own_pages",
-      "url": "https://www.okotoks.ca/your-government/your-town-organization/careers/job-postings",
-      "official_domain": "okotoks.ca",
-      "found_on": "https://www.okotoks.ca/your-government/your-town-organization/careers/job-postings",
-      "job_path": "^/careers/job-postings/[^/]+$",
-      "enabled": false,
-      "default_location": "Okotoks, AB",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "text_selector": ".layout-content .views-field-field-closing-date, .layout-content .views-field-field-position-type, .layout-content .views-field-field-compensation, .layout-content .views-field-field-work-location, article.node--type-job-posting"
-    },
-    {
-      "id": "shawinigan-own",
-      "company": "Ville de Shawinigan",
-      "adapter": "own_pages",
-      "url": "https://www.shawinigan.ca/ville/offres-demploi/",
-      "official_domain": "shawinigan.ca",
-      "found_on": "https://www.shawinigan.ca/ville/offres-demploi/",
-      "job_path": "^/ville/emplois-postuler/offre/[^/]+/?$",
-      "enabled": false,
-      "default_location": "Shawinigan, QC",
-      "refresh_hours": 168,
-      "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Shawinigan QC",
-      "title_selector": ".tri-offre-emploi-titre",
-      "text_selector": ".tri-offre-emploi-single-wrapper",
-      "row_selector": ".tri-offre-emploi",
-      "row_closing": ".tri-offre-emploi-date-limite"
-    },
-    {
       "id": "stalbert-own",
       "company": "City of St. Albert",
       "adapter": "njoyn",
@@ -64200,19 +64159,18 @@
       "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
     },
     {
-      "id": "campbellriver-own",
-      "company": "City of Campbell River",
-      "adapter": "smartrecruiters",
-      "url": "https://careers.smartrecruiters.com/CityOfCampbellRiver",
-      "board": "CityOfCampbellRiver",
-      "official_domain": "campbellriver.ca",
-      "found_on": "https://www.campbellriver.ca/government/careers/employment-opportunities",
+      "id": "macewan-own",
+      "company": "MacEwan University",
+      "adapter": "macewan",
+      "url": "https://www.macewan.ca/about-macewan/careers/opportunities/",
+      "data_url": "https://www.macewan.ca/data/careers/queries/all-active-postings.json",
+      "official_domain": "macewan.ca",
+      "found_on": "https://www.macewan.ca/about-macewan/careers/opportunities/",
       "enabled": false,
-      "default_location": "Campbell River, BC",
+      "default_location": "Edmonton, AB",
       "refresh_hours": 168,
       "read_anyway": "2026-12-24",
-      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs.",
-      "home": "Campbell River BC"
+      "note": "Test entry, 2026-12-30: the employer's own job site, to replace the shared board under the same employer once a trial shows its real jobs."
     }
   ]
 }

@@ -33,12 +33,13 @@ LABELS = ("Job Number", "Job Title", "Position ID", "Competition Number", "Posit
           "Job Type", "Job Category", "Department", "Number of Positions",
           "Number Of Positions", "Date Posted", "Closing Date", "Salary", "Hours of work", "Union", "Physical Location",
           "Location", "Subgroup", "City", "Posting Date", "Employment Type",
+          "Job #", "Salary/Wage",                              # St. Albert, 2026-12-30
           # the French pages of CECCE, Ottawa's French Catholic school board, 2026-12-25
           "No. de concours", "Titre du poste", "Type de poste", "Unité administrative", "Emplacement du poste", "Date d'affichage",
           "Date de fin d'affichage", "Salaire")
 # Employers name the same lines differently ("Job Number", "Position ID", "Competition number"), in any letter case.
 LABEL_RE = re.compile(r"(?mi)^\s*(" + "|".join(re.escape(x) for x in LABELS) + r")\s*:\s*(.+?)\s*$")
-SAME = {"position id": "job number", "competition number": "job number", "position title": "job title",
+SAME = {"position id": "job number", "job #": "job number", "salary/wage": "salary", "competition number": "job number", "position title": "job title",
         "posting date": "date posted", "employment type": "job type",
         "no. de concours": "job number", "titre du poste": "job title", "type de poste": "job type", "unité administrative": "department",
         "emplacement du poste": "physical location", "date d'affichage": "date posted", "date de fin d'affichage": "closing date",
@@ -111,7 +112,9 @@ def parse_listing(html: str, list_url: str) -> list:
         q = {k.lower(): v for k, v in parse_qsl(urlsplit(url).query)}
         cell = lambda i: _t(tds[i]) if i is not None and i < len(tds) else None   # noqa: E731
         closing_text = cell(c_close)
-        rows.append({"url": url, "job_id": q.get("jobid"), "title": cell(c_title) or _t(a),
+        # St. Albert: the title is a link, the kind of work and the department stand under it in the same cell
+        linked = _t(a) if c_title is not None and c_title < len(tds) and a in tds[c_title].find_all("a") and tds[c_title].find("br") else None
+        rows.append({"url": url, "job_id": q.get("jobid"), "title": linked or cell(c_title) or _t(a),
                      "category": cell(c_cat), "employment_status": _kind(cell(c_type)), "department": cell(c_dept),
                      "posted_date": njoyn_date(cell(c_post)), "closing_date": njoyn_date(closing_text),
                      "closing_text": closing_text})
@@ -164,7 +167,7 @@ def parse_job_page(html: str, url: str) -> dict:
         raise ParseError("the Njoyn job text was not found: the site layout may have changed")
     box = max(boxes, key=lambda b: len(b.get_text()))
     for junk in box.select("#agreementsection, .njnbreadcrumb, .a2a_kit, .donotprint, #njnMenuContainer, "
-                            "#njnMobileMenuContainer, .njnMenuContainer"):
+                            "#njnMobileMenuContainer, .njnMenuContainer, #preq"):     # #preq: the application form's questions (St. Albert)
         junk.decompose()
     text = html_to_text(str(box))
     text = re.sub(r"(?m)^\s*To display this page you need a browser with JavaScript support\.\s*$\n?", "", text).strip()
@@ -180,13 +183,16 @@ def parse_job_page(html: str, url: str) -> dict:
     if not labels.get("job number") and not labels.get("job title"):
         raise ParseError("the job's labelled lines (Job Number, Job Title) were not found: the layout may have changed")
     closing = labels.get("closing date")
+    place = labels.get("physical location") or labels.get("location") or labels.get("city")
+    if re.fullmatch(r"\d+ [^,]*", place or ""):              # only a street ("5 St. Anne Street"): it names no town
+        place = None
     return {
         "title": labels.get("job title"),
         "employment_status": _kind(labels.get("job type")),
         "category": labels.get("job category"),
         "department": labels.get("department"),
         "salary_text": labels["salary"] if re.search(r"\d", labels.get("salary") or "") else None,      # "- /heure": nothing filled in
-        "location": labels.get("physical location") or labels.get("location") or labels.get("city"),
+        "location": place,
         "posted_date": njoyn_date(labels.get("date posted")),
         "closing_date": njoyn_date(closing),
         "closing_date_text": closing,

@@ -278,7 +278,9 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
                                               "Saved postings were kept unchanged.")
 
     def read(row):
-        return parse_document(get(row["url"]).body, row, source.get("places"), source["id"], source.get("title_pattern"), source.get("pay_pattern"))
+        # said to be a PDF: a robot check in its place is then read again by the backup (Sunshine Coast, Saint-Lambert)
+        kind = {"expect": "pdf"} if source.get("read_anyway") and urlsplit(row["url"]).path.lower().endswith(".pdf") else {}
+        return parse_document(get(row["url"], **kind).body, row, source.get("places"), source["id"], source.get("title_pattern"), source.get("pay_pattern"))
 
     return listed_jobs.save(source, out_root, list(rows.values()), read=read,
                             listing_sha=sha, complete=not unread, limit=limit, note="".join(f" {e}." for e in unread))
