@@ -323,6 +323,65 @@ class SavingAndMerging(unittest.TestCase):
         self.assertEqual(self.waiting(), ["two"], said)
         self.assertEqual(self.listed(), ["chat/two"], said)
 
+    def during_the_tests(self, lines):
+        """Python lines that main's one test runs, so they happen while the robot is testing. list_now() is what the dashboard shows."""
+        test = self.owner / "tests/test_ok.py"
+        test.write_text(test.read_text() + "        import json, subprocess, time\n"
+                        f"        hub = lambda *a: subprocess.run(['git', '--git-dir', {str(self.dir / 'hub')!r}, *a], capture_output=True, text=True).stdout\n"
+                        "        list_now = lambda: [i['branch'] for i in json.loads(json.loads(hub('show', 'review-queue:queue.json'))['payload'])['items']]\n"
+                        + "".join(f"        {line}\n" for line in lines))
+        self.run_in(self.owner, "git", "commit", "-qam", "Build 1: slow test")
+        self.run_in(self.owner, "git", "push", "-q", "origin", "HEAD:main")
+
+    def test_the_list_is_there_before_the_tests_are_done(self):
+        """2026-12-30: a change waited half an hour to be seen, because the list was made after the tests of all the others."""
+        self.held("one")
+        self.branch("two", (A, B, X))
+        self.push("two")
+        self.during_the_tests(["self.assertEqual(list_now(), ['chat/one'])"])
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual((self.waiting(), self.listed()), (["one"], ["chat/one"]), said)
+
+    def test_a_change_saved_during_the_tests_is_listed_at_once(self):
+        self.held("late")
+        self.hub("update-ref", "refs/later", "refs/heads/chat/late")
+        self.hub("update-ref", "-d", "refs/heads/chat/late")
+        self.branch("two", (A, B, X))
+        self.push("two")
+        self.during_the_tests(["hub('update-ref', 'refs/heads/chat/late', 'refs/later')", "end = time.time() + 20",
+                               "while time.time() < end and not (hub('rev-parse', '-q', '--verify', 'review-queue') and list_now()): time.sleep(.2)",
+                               "self.assertEqual(list_now(), ['chat/late'])"])
+        said = self.robot(REVIEW_KEY=self.KEY, LOOK_EVERY="1")
+        self.assertEqual((self.waiting(), self.listed()), (["late"], ["chat/late"]), said)
+
+    def test_a_newer_save_during_the_tests_is_not_lost(self):
+        """Looking fetches while a test runs. The branch that is removed afterwards must still be the exact commit that was tested."""
+        chat = self.branch("one", (A, B, X))
+        self.push("one")
+        (chat / "notes.md").write_text("more\n")
+        self.run_in(chat, "git", "commit", "-qam", "wip: more")
+        self.run_in(chat, "git", "push", "-q", "origin", "HEAD:refs/heads/later")
+        self.during_the_tests(["hub('update-ref', 'refs/heads/chat/one', 'refs/heads/later')", "time.sleep(4)"])
+        said = self.robot(REVIEW_KEY=self.KEY, LOOK_EVERY="1")
+        self.assertIn("chat/one changed or cleanup failed", said)
+        self.assertEqual(self.waiting(), ["one"], said)
+        self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual((self.waiting(), self.hub("show", "main:notes.md")), ([], "more"))
+
+    def test_a_failed_test_stays_on_the_list_until_it_is_tested_again(self):
+        chat = self.branch("one", (A, B, X))
+        (chat / "sources.json").unlink()
+        self.run_in(chat, "git", "commit", "-qam", "wip: one")
+        self.push("one")
+        self.assertIn("TESTS FAILED", self.robot(REVIEW_KEY=self.KEY))
+        self.assertEqual(self.listed(), ["chat/one"])
+        self.held("two")
+        self.robot(REVIEW_KEY=self.KEY, TIME_LIMIT="-1")
+        self.assertEqual(self.listed(), ["chat/one", "chat/two"])
+        self.robot(REVIEW_KEY="y" * 40, TIME_LIMIT="-1")                        # a list signed by someone else is not believed
+        shown = json.loads(json.loads(self.hub("show", "review-queue:queue.json"))["payload"])["items"]
+        self.assertEqual([i["branch"] for i in shown], ["chat/two"])
+
     def test_an_accept_outlives_a_run_without_time(self):
         """2026-12-26: the owner's Accept was lost because the run was out of time."""
         self.approve("one", self.held("one"))
@@ -368,7 +427,7 @@ class SavingAndMerging(unittest.TestCase):
         self.branch("other", (A, B, Y))
         self.push("other")
         self.robot()
-        self.tool("sleep", f'cd "{self.dir}" && rm -rf robot && git clone -q hub robot && cd robot && bash scripts/auto-merge.sh')
+        self.tool("sleep", f'rm "$0"; cd "{self.dir}" && rm -rf robot && git clone -q hub robot && cd robot && bash scripts/auto-merge.sh')
         said = self.run_in(mine, "bash", "scripts/safe-push.sh", "Add X")
         self.assertIn("MERGED into main (latest is Build 3)", said)
         self.assertEqual(self.hub("show", "main:sources.json") + "\n", text(A, B, Y, X))

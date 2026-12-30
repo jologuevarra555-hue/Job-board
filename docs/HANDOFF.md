@@ -431,6 +431,10 @@ Keep it that way:
   test a chat's work again because of one (`publish_merge` in `scripts/auto-merge.sh`).
 - **A rejected change leaves the dashboard's list at once** (2026-12-29): `review-decision.yml` runs `review_check.py refresh` after deleting the
   branch, and `publish_queue` in `scripts/auto-merge.sh` leaves out branches that went away during its run. An unsigned list is never signed again.
+- **Waiting changes are listed at once, and tests take half as long** (2026-12-30): `look_over` in `scripts/auto-merge.sh` makes the dashboard's
+  list before the first test and again whenever something is saved or accepted while tests run (it was made only at the end of a run). It works
+  in its own copy with its own refs (`refs/look/`), so the merge keeps the exact commit it is testing. `scripts/run_tests.py` lets the test files
+  that need the whole job board share one (`tests/real_board.py`): 1,446 tests in 148 instead of 318 seconds on a four-processor machine.
 - **New employers** (`.github/workflows/new-employers.yml`): after every merge it reads only
   the employers just switched on that have no saved jobs yet (`fetch-enabled --only-new`), then publishes the board.
 - **Find job sites** (`scripts/find_sites.py`, manual): checks `discover/candidates.json` (199 employers) and prints a

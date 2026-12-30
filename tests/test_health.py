@@ -127,7 +127,9 @@ class Health(unittest.TestCase):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         out = self.root / "site"
-        with patch.object(mod, "build_board", real_board), patch.object(mod.health, "report", side_effect=RuntimeError("boom")):
+        board = real_board()
+        some = {**board, "jobs": board["jobs"][::100], "count": len(board["jobs"][::100])}      # tests/test_site.py publishes them all
+        with patch.object(mod, "build_board", return_value=some), patch.object(mod.health, "report", side_effect=RuntimeError("boom")):
             mod.build(out)
         self.assertTrue((out / "board.json").is_file())
         self.assertFalse((out / "health.json").exists())

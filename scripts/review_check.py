@@ -14,6 +14,7 @@ so nobody else, a chat included, can approve anything or slip a fake explanation
     python3 scripts/review_check.py queue LINES_FILE [BRANCHES_FILE]   signed queue.json from the entries (only of branches still there)
     python3 scripts/review_check.py refresh               takes branches that are gone off the published list
     python3 scripts/review_check.py up-to-date OLD_FILE NEW_FILE   exit 0 when the published list need not be signed again
+    python3 scripts/review_check.py failed-tests          from the signed queue.json given to it: its entries for failed tests (JSON lines)
     python3 scripts/review_check.py verify DECISION BRANCH SHA SIGNATURE   exit 0 when the dashboard really signed it
 
 Standard library only. This file is part of the merge rules: a chat branch that changes it waits for the owner.
@@ -355,6 +356,18 @@ def up_to_date(old: str, new: str) -> bool:
         return False
 
 
+def failed_tests(text: str) -> list:
+    """The entries of a published list for branches whose tests failed. None from a list that REVIEW_KEY did not sign."""
+    try:
+        was = json.loads(text)
+        good = signature("queue|" + was["payload"])
+        if not good or not hmac.compare_digest(good, was["signature"]):
+            return []
+        return [i for i in json.loads(was["payload"])["items"] if i["kind"] == "tests"]
+    except (ValueError, KeyError, TypeError):
+        return []
+
+
 def verify(decision: str, branch: str, sha: str, given: str) -> bool:
     key = os.environ.get("REVIEW_KEY", "")
     if len(key) < 32 or decision not in ("accept", "reject") or not BRANCH_RE.fullmatch(branch) \
@@ -387,6 +400,9 @@ def main(argv: list) -> int:
         if len(argv) == 3:
             items = still_there(items, Path(argv[2]).read_text(encoding="utf-8").split())
         sys.stdout.write(queue(items))
+    elif argv == ["failed-tests"]:
+        for entry in failed_tests(sys.stdin.read()):
+            print(json.dumps(entry))
     elif argv == ["refresh"]:
         print(refresh())
     elif argv[:1] == ["up-to-date"] and len(argv) == 3:

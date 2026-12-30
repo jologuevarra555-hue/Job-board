@@ -5,18 +5,22 @@
 Each file runs on its own through `unittest discover -s tests -p FILE`, so together they are exactly the tests that
 `python3 -m unittest discover -s tests` runs, under the same names. A file that stops before its tests finish (a crash,
 or a test that ends the program) counts as an error. The output of files with a failing test comes last.
+The files that need the whole job board share one (JF_TEST_SHARED, tests/real_board.py): a new, empty folder for each run.
 """
+import importlib.util
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 # The slowest files start first, so none of them is left running alone at the end. This only sets the order: every
 # other file runs too, and a name that no longer exists does no harm.
-SLOW_FIRST = ("test_site.py", "test_health.py", "test_closing_zone.py", "test_security.py", "test_safefetch.py")
+# test_site.py builds the shared board; the other two that need it come after the slow ones that don't, so nobody waits long.
+SLOW_FIRST = ("test_site.py", "test_merge_rules.py", "test_review_check.py", "test_health.py", "test_security.py", "test_safefetch.py")
 NO_TESTS = 5            # unittest's exit code for a file without tests (Python 3.12 and newer)
 
 
@@ -25,11 +29,12 @@ def test_files(folder="tests"):
     return sorted(names, key=lambda n: (SLOW_FIRST.index(n) if n in SLOW_FIRST else len(SLOW_FIRST), n))
 
 
-def run_file(name):
+def run_file(name, shared=""):
     """(file name, passed, number of tests, seconds, output)"""
     start = time.monotonic()
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", name],
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                       env={**os.environ, "JF_TEST_SHARED": shared})
     out = p.stdout.decode("utf-8", "replace")
     ran = re.findall(r"^Ran (\d+) tests? in ", out, re.M)
     passed = bool(ran) and p.returncode in (0, NO_TESTS)
@@ -42,8 +47,9 @@ def main():
     files, start = test_files(), time.monotonic()
     at_once = min(4, os.cpu_count() or 1)
     total, failed = 0, []
-    with ThreadPoolExecutor(at_once) as pool:
-        for job in as_completed([pool.submit(run_file, name) for name in files]):
+    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(at_once) as pool:
+        shared = folder if importlib.util.find_spec("fcntl") else ""            # Windows: every file builds its own
+        for job in as_completed([pool.submit(run_file, name, shared) for name in files]):
             name, passed, count, seconds, out = job.result()
             total += count
             print(f"{'ok    ' if passed else 'FAILED'} {name}: {count} tests in {seconds:.1f}s", flush=True)
