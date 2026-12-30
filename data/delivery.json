@@ -1,420 +1,764 @@
 {
-  "id": "20261230T194915",
-  "made": "2026-12-30T19:49:15+00:00",
-  "taken": "2026-12-30T20:03:02+00:00",
+  "id": "20261230T222849",
+  "made": "2026-12-30T22:28:49+00:00",
+  "taken": "2026-12-30T22:33:59+00:00",
   "holds": [],
   "versions": {
+    "data/raw/1password/postings.json": [
+      "165a5db19052",
+      "3760ec83d186"
+    ],
     "data/raw/1password/elsewhere.json": [
       "80a6b35b6816",
-      "d1fd4d9d7a77"
+      "d1fd4d9d7a77",
+      "d04ea03d59bd"
+    ],
+    "data/raw/360kids/postings.json": [
+      "aa2f335f41b5",
+      "4fb6b56a7a78"
     ],
     "data/raw/abercrombie/postings.json": [
       "3dd78e6f408d",
-      "451d34c298cd"
+      "451d34c298cd",
+      "bc7f45add083"
+    ],
+    "data/raw/absorb/postings.json": [
+      "cf33c3cedbc6",
+      "a5ec450382f1"
+    ],
+    "data/raw/absorb/elsewhere.json": [
+      "1404fbab12f2",
+      "bc9622422af2"
     ],
     "data/raw/accenture/postings.json": [
       "675a2da509e2",
-      "2f89a5e7bb7a"
+      "2f89a5e7bb7a",
+      "e4ab0a370b2c"
+    ],
+    "data/raw/accessalliance/postings.json": [
+      "4f3142e91ba4",
+      "20c2f360bc68"
+    ],
+    "data/raw/acehsociety/postings.json": [
+      "6f3a1e85f8cd",
+      "a915d8c9788d"
     ],
     "data/raw/acera/postings.json": [
       "9dcdddf2b4fb",
-      "f8a447d2f3e7"
+      "f8a447d2f3e7",
+      "5402b4281b00"
     ],
     "data/raw/achev/postings.json": [
       "95d17fdd9f17",
-      "da18669045be"
+      "da18669045be",
+      "17699f4ccea8"
+    ],
+    "data/raw/achfoundation/postings.json": [
+      "7b6e43817ca1",
+      "ed3e32b9652c"
     ],
     "data/raw/achievers/postings.json": [
       "c2911ea8d56e",
-      "e319956434c2"
+      "e319956434c2",
+      "61a7238038ed"
     ],
     "data/raw/aecom/postings.json": [
       "a3d56bde9805",
-      "7a43e3b3c924"
+      "7a43e3b3c924",
+      "5f91f03a9867"
     ],
     "data/raw/afdpetroleum/postings.json": [
       "e5503a671fe6",
-      "6c609f27c9b6"
+      "6c609f27c9b6",
+      "6705caa4f0ab"
+    ],
+    "data/raw/afsc/postings.json": [
+      "866538c6df40",
+      "eb76dad2ccec"
     ],
     "data/raw/agatlabs/postings.json": [
       "77d3fbc70825",
-      "e7a30a135b5a"
+      "e7a30a135b5a",
+      "81b44b9b3fbe"
     ],
     "data/raw/agecare/postings.json": [
       "7f839ed362df",
-      "45bf0b15b9bf"
+      "45bf0b15b9bf",
+      "05c8a1e7fab5"
     ],
     "data/raw/agnicoeagle/postings.json": [
       "a65fb0803780",
-      "3baed37d8918"
+      "3baed37d8918",
+      "a44462527b81"
     ],
     "data/raw/agropur/postings.json": [
       "5278c75ec06b",
-      "55f2048e8513"
+      "55f2048e8513",
+      "8f320c06cdf4"
+    ],
+    "data/raw/ags/postings.json": [
+      "a0eb6c5a3b58",
+      "a6d601f62f10"
     ],
     "data/raw/ahs/postings.json": [
       "73c2337aab40",
-      "2d4c4e303882"
+      "2d4c4e303882",
+      "70f9960eac89"
+    ],
+    "data/raw/aimco/postings.json": [
+      "3e411679ba54",
+      "58ceb78b546b"
     ],
     "data/raw/aimhi/postings.json": [
       "4ba1c8f967c7",
-      "d28e5d89be7e"
+      "d28e5d89be7e",
+      "a819ea94252b"
     ],
     "data/raw/airbus/postings.json": [
       "8a0d736c495a",
-      "be05cb11aead"
+      "be05cb11aead",
+      "2c82ed28a2b0"
     ],
     "data/raw/aircanada/postings.json": [
       "aa1da4228a3e",
-      "b1093612fb45"
+      "b1093612fb45",
+      "b7ebfcdf2117"
+    ],
+    "data/raw/airdrie/postings.json": [
+      "0e822660831c",
+      "f7d7d70a25c8"
     ],
     "data/raw/airliquide/postings.json": [
       "cafb4bd14f47",
-      "0da698d6b7d9"
+      "0da698d6b7d9",
+      "48577d740d31"
+    ],
+    "data/raw/ajax/postings.json": [
+      "d5d9115769af",
+      "9d7b3201c10c"
     ],
     "data/raw/alberta/postings.json": [
       "7fbb596cac4f",
-      "267ba1d1d47c"
+      "267ba1d1d47c",
+      "6669c9475b81"
+    ],
+    "data/raw/alcoa/postings.json": [
+      "56ebf24da593",
+      "9b4c91e04028"
     ],
     "data/raw/allstate/postings.json": [
       "bfbd18b9d3b6",
-      "cc5eee8a216e"
+      "cc5eee8a216e",
+      "e3a3b6c61f85"
     ],
     "data/raw/alpac/postings.json": [
       "1acd0dc97ac0",
-      "694b467dcb4a"
+      "694b467dcb4a",
+      "2600b771e4c1"
     ],
     "data/raw/alstom/postings.json": [
       "ea92702caaeb",
-      "f9891ca46125"
+      "f9891ca46125",
+      "322478c192cc"
+    ],
+    "data/raw/amazon/postings.json": [
+      "7bcddaa91a22",
+      "a5dbe70e95ba"
     ],
     "data/raw/americaneagle/postings.json": [
       "590f120a6813",
-      "3f6b2144873e"
+      "3f6b2144873e",
+      "cd1554228900"
+    ],
+    "data/raw/amgen/postings.json": [
+      "12bb1d1adc2a",
+      "a41a165d7d25"
+    ],
+    "data/raw/amhskfla/postings.json": [
+      "10254a4fb742",
+      "ce843e980153"
+    ],
+    "data/raw/amii/postings.json": [
+      "30f568988921",
+      "48cd52c86a5d"
     ],
     "data/raw/analogdevices/postings.json": [
       "ff0968ce1bf3",
-      "19b8b525d672"
+      "19b8b525d672",
+      "40e936dd959c"
+    ],
+    "data/raw/ancnl/postings.json": [
+      "32949a623f4e",
+      "ac41f416ef7a"
     ],
     "data/raw/andrewpeller/postings.json": [
       "a953006c2b98",
-      "298099004fe2"
+      "298099004fe2",
+      "0070379720d5"
     ],
     "data/raw/andritz/postings.json": [
       "d9929d377eda",
-      "3058c26f1df7"
+      "3058c26f1df7",
+      "79292128b6dc"
+    ],
+    "data/raw/anndavis/postings.json": [
+      "1b61492e87cc",
+      "9bedd7c76720"
     ],
     "data/raw/apotex/postings.json": [
       "278551dc037c",
-      "34c498f87073"
+      "34c498f87073",
+      "43dcd50fd1af"
     ],
     "data/raw/applyboard/postings.json": [
       "02fdce9c5ff5",
-      "3f81304ae660"
+      "3f81304ae660",
+      "156f6180aab9"
+    ],
+    "data/raw/archway/postings.json": [
+      "6e238160a81c",
+      "48b89d917ebc"
     ],
     "data/raw/aritzia/postings.json": [
       "80447bb3669b",
-      "c2cdd58324b6"
+      "c2cdd58324b6",
+      "1eb49a609cd1"
     ],
     "data/raw/asana/postings.json": [
       "e2c3c877310d",
-      "326061f84211"
+      "326061f84211",
+      "1df9c0899c2d"
     ],
     "data/raw/askwellness/postings.json": [
       "b06aeaab1403",
-      "b6154ddabf7e"
+      "b6154ddabf7e",
+      "9b9c6924f8d5"
+    ],
+    "data/raw/aspirebakeries/postings.json": [
+      "26b481d8308c",
+      "db630b4be7b0"
+    ],
+    "data/raw/assiniboinepark/postings.json": [
+      "df6546ee5788",
+      "9f34e950c6c5"
     ],
     "data/raw/atco/postings.json": [
       "dea7b27a1a43",
-      "e9b119449f95"
+      "e9b119449f95",
+      "2919c7c3c5cb"
     ],
     "data/raw/aviva/postings.json": [
       "1386de2acd0a",
-      "830cafc12013"
+      "830cafc12013",
+      "3680ce077997"
+    ],
+    "data/raw/badgerinfra/postings.json": [
+      "d784f18d6586",
+      "8f0db7d81562"
     ],
     "data/raw/bakerhughes/postings.json": [
       "44b8da854c31",
-      "a15bc5498e58"
+      "a15bc5498e58",
+      "6c295fb47823"
+    ],
+    "data/raw/bankofcanada/postings.json": [
+      "acec89acbe9e",
+      "f20a32a0060f"
     ],
     "data/raw/bannister/postings.json": [
       "e189e8197477",
-      "82cca3d6f820"
+      "82cca3d6f820",
+      "1629ea78ec22"
     ],
     "data/raw/barrie/postings.json": [
       "16fb9286fdaa",
-      "a0050e5b863f"
+      "a0050e5b863f",
+      "2d4d40a8c615"
     ],
     "data/raw/basspro/postings.json": [
       "02340499af2d",
-      "97f7c4131b9d"
+      "97f7c4131b9d",
+      "18010111997b"
     ],
     "data/raw/bauschhealth/postings.json": [
       "65bcf22f00d8",
-      "760eff0be4d8"
+      "760eff0be4d8",
+      "1433e0dc75c7"
     ],
     "data/raw/bayshore/postings.json": [
       "1308f32b56cd",
-      "f8be84cbf3af"
+      "f8be84cbf3af",
+      "bb1eaf37a729"
     ],
     "data/raw/bba/postings.json": [
       "f088cf4493d7",
-      "f3aef8147cd6"
+      "f3aef8147cd6",
+      "10c1c7e8360f"
     ],
     "data/raw/bbbscanada/postings.json": [
       "2983239517e2",
-      "c222112e28b9"
-    ],
-    "data/raw/bcg/postings.json": [
-      "579cd1ac35e1",
-      "346f747c2496"
+      "c222112e28b9",
+      "c3cbee30d308"
     ],
     "data/raw/bcgov/postings.json": [
       "de15f7f94ac5",
-      "f1530e6c1061"
+      "f1530e6c1061",
+      "8afa4c7d9bac"
+    ],
+    "data/raw/bclc/postings.json": [
+      "5ec739084b41",
+      "f373ecb9ec6a"
     ],
     "data/raw/bcsc/postings.json": [
       "3a15f281e8d4",
-      "fa7069eff6d2"
+      "fa7069eff6d2",
+      "3f5a23a4a232"
+    ],
+    "data/raw/bcspca/postings.json": [
+      "39d16d31d68d",
+      "ddf59a3b7cff"
+    ],
+    "data/raw/bdcanada/postings.json": [
+      "262db0cad266",
+      "b82756f4ef86"
     ],
     "data/raw/bdo/postings.json": [
       "31d5d6d325a7",
-      "e9183ebe721e"
+      "e9183ebe721e",
+      "90b2b2ede332"
     ],
     "data/raw/bechtel/postings.json": [
       "4f44e4903278",
-      "2d711d47fdbb"
+      "2d711d47fdbb",
+      "0323f0eecf5d"
     ],
     "data/raw/bell/postings.json": [
       "74c75c1c72d5",
-      "985aba33322a"
+      "985aba33322a",
+      "57a840908d1a"
+    ],
+    "data/raw/bellflight/elsewhere.json": [
+      "b2f47751cc2c",
+      "dc6132121758"
+    ],
+    "data/raw/beneva/postings.json": [
+      "e2ff6632714e",
+      "b3647d18c1e4"
     ],
     "data/raw/bestbuy/postings.json": [
       "369b68c24171",
-      "86c9bae8e7a8"
+      "86c9bae8e7a8",
+      "c6a13da77410"
+    ],
+    "data/raw/bethany/postings.json": [
+      "a4c73563d1bb",
+      "91f59a966cc0"
+    ],
+    "data/raw/bgcbc/postings.json": [
+      "c57d4a041cb7",
+      "df8c7008230e"
+    ],
+    "data/raw/bgckawarthas/postings.json": [
+      "f293bbd0fb53",
+      "86c6db3827f1"
+    ],
+    "data/raw/bgcokanagan/postings.json": [
+      "1fc7f0314b13",
+      "9f3bae82f166"
     ],
     "data/raw/bgis/postings.json": [
       "af2d68292af5",
-      "e6ba9477a22f"
+      "e6ba9477a22f",
+      "72560fdd886d"
+    ],
+    "data/raw/bimbo/postings.json": [
+      "df4e8191ba43",
+      "22cda41a63a1"
+    ],
+    "data/raw/birdconstruction/postings.json": [
+      "2b33c8b150e5",
+      "cb00cd2d6976"
     ],
     "data/raw/bisontransport/postings.json": [
       "ebeb4320744c",
-      "8193de621b3c"
+      "8193de621b3c",
+      "880660a2aa10"
     ],
     "data/raw/blackbaud/elsewhere.json": [
       "b2b15e278a6f",
-      "b020363e884f"
+      "b020363e884f",
+      "e786453809cf"
     ],
     "data/raw/bloodservices/postings.json": [
       "c79631fda00f",
-      "4a654d944ba9"
+      "4a654d944ba9",
+      "6a23abbc16ba"
     ],
     "data/raw/bluemountain/postings.json": [
       "1186415223a6",
-      "e9ce0e617686"
+      "e9ce0e617686",
+      "6b9a7282e535"
     ],
     "data/raw/bmo/postings.json": [
       "caf625bcc74d",
-      "aa29fc9864d3"
+      "aa29fc9864d3",
+      "fa776740aa9e"
     ],
     "data/raw/boardwalk/postings.json": [
       "80482ecc33be",
-      "3a17614521ed"
+      "3a17614521ed",
+      "8876fd7655c9"
     ],
     "data/raw/boartlongyear/postings.json": [
       "dc1577ddd530",
-      "87ebae2d50d4"
+      "87ebae2d50d4",
+      "4364fbbaa2cc"
     ],
     "data/raw/boirefreres/postings.json": [
       "926b205b4c67",
-      "032ec4df68b6"
+      "032ec4df68b6",
+      "da1f16196835"
+    ],
+    "data/raw/bombardier/postings.json": [
+      "052ca7f23387",
+      "9f2a96a4333d"
     ],
     "data/raw/bonnyville/postings.json": [
       "17f9ab9f3875",
-      "b5d1bd56d658"
+      "b5d1bd56d658",
+      "5e7fef6ec3ab"
+    ],
+    "data/raw/bowvalleycollege/postings.json": [
+      "31c9d7976cec",
+      "6587b3e69d03"
     ],
     "data/raw/bridgestohope/postings.json": [
       "8799c6f96ed5",
-      "700a1847b678"
+      "700a1847b678",
+      "df3e75887ada"
     ],
     "data/raw/brightshores/postings.json": [
       "f6c54f625c23",
-      "ef9eff4f5ee7"
+      "ef9eff4f5ee7",
+      "62f4a0d49173"
     ],
-    "data/raw/brookfield/postings.json": [
-      "0c1eea74f750",
-      "c0dc5bced019"
+    "data/raw/brokerlink/postings.json": [
+      "b322daefa01c",
+      "1032b025828b"
     ],
     "data/raw/brownsshoes/postings.json": [
       "647745a67947",
-      "04870e7ed335"
-    ],
-    "data/raw/brp/postings.json": [
-      "f2b70dc16faf",
-      "28489951408a"
+      "04870e7ed335",
+      "7da6748def4c"
     ],
     "data/raw/bunge/postings.json": [
       "043bfa965bd1",
-      "d1606911628a"
+      "d1606911628a",
+      "bc280493788f"
     ],
     "data/raw/burgerspriest/postings.json": [
       "c6be3f16068a",
-      "39d4e0f72336"
+      "39d4e0f72336",
+      "966f8608c39a"
     ],
     "data/raw/burnaby/postings.json": [
       "8e04e5e96ca6",
-      "28f740adc29c"
+      "28f740adc29c",
+      "18d85c43560b"
     ],
     "data/raw/caaclubgroup/postings.json": [
       "ab4e946214af",
-      "f5fdb4f02477"
+      "f5fdb4f02477",
+      "88349480639b"
+    ],
+    "data/raw/calgary/postings.json": [
+      "66a24b1b31cf",
+      "d85cecb5633a"
+    ],
+    "data/raw/calgarycoop/postings.json": [
+      "43a1b3bc8379",
+      "99808512d38e"
     ],
     "data/raw/calgarydropin/postings.json": [
       "083d450a9dbc",
-      "60901ee534f1"
+      "60901ee534f1",
+      "4feacfddaadb"
     ],
     "data/raw/calian/postings.json": [
       "7aa89aa44f1f",
-      "0b7f17f83acc"
+      "0b7f17f83acc",
+      "0f19b5f5ad40"
+    ],
+    "data/raw/campbells/postings.json": [
+      "f72d1e43bad0",
+      "c35fd9fb4e9a"
+    ],
+    "data/raw/canadacartage/postings.json": [
+      "93c2ab789d6a",
+      "b9be1becfab0"
     ],
     "data/raw/canadalife/postings.json": [
       "aa2c7be1bc46",
-      "9eca9c245b46"
+      "9eca9c245b46",
+      "98a9d129c606"
     ],
     "data/raw/canadapost/postings.json": [
       "906f55a0ff0e",
-      "09918ab3c334"
+      "09918ab3c334",
+      "c10c9e413c2d"
     ],
     "data/raw/canadianlinen/postings.json": [
       "3ac0b7355ea9",
-      "2c4dd3ac68c1"
+      "2c4dd3ac68c1",
+      "3b008ec289e5"
     ],
     "data/raw/canadiantire/postings.json": [
       "0226817d735c",
-      "844efc55b0a5"
+      "844efc55b0a5",
+      "b0827f2efe43"
     ],
     "data/raw/canadinns/postings.json": [
       "2ab690989033",
-      "d7d8a21fcf4e"
+      "d7d8a21fcf4e",
+      "83fb369e1a60"
+    ],
+    "data/raw/cancersociety/postings.json": [
+      "d7c53ee5c655",
+      "aed9a2804c9d"
+    ],
+    "data/raw/capitalauto/postings.json": [
+      "18ae23aef19e",
+      "d2e614789832"
     ],
     "data/raw/carecanada/postings.json": [
       "b139bb72ac93",
-      "b0a42d03ca01"
+      "b0a42d03ca01",
+      "386a7aec88b4"
+    ],
+    "data/raw/carleton/postings.json": [
+      "d943476fc32b",
+      "dc8a0a697391"
+    ],
+    "data/raw/carletonplace/postings.json": [
+      "42e163db2465",
+      "0acad0121dc8"
+    ],
+    "data/raw/carmens/postings.json": [
+      "c68d8d5ce059",
+      "619f21c1c8ac"
     ],
     "data/raw/carters/postings.json": [
       "cc775ad1070a",
-      "e2315f1c6f3b"
+      "e2315f1c6f3b",
+      "1e824cafd4d6"
+    ],
+    "data/raw/carya/postings.json": [
+      "3538a9fd6c09",
+      "17651559b585"
     ],
     "data/raw/cascadeaerospace/postings.json": [
       "0fdcc25136e9",
-      "916baabd8ce9"
+      "916baabd8ce9",
+      "cbb5ffa591be"
     ],
     "data/raw/cascades/postings.json": [
       "dc2887d68339",
-      "bf18705938b1"
+      "bf18705938b1",
+      "a4f8f47a6cf9"
     ],
     "data/raw/catalent/postings.json": [
       "4c18a069dd82",
-      "efc1b9f1e54e"
+      "efc1b9f1e54e",
+      "b81c0afc2486"
+    ],
+    "data/raw/catsa/postings.json": [
+      "a77d7622cba6",
+      "a9c7e483035a"
+    ],
+    "data/raw/cbe/postings.json": [
+      "b796650624ae",
+      "ad53f06393dd"
     ],
     "data/raw/celestica/postings.json": [
       "d44fddfacc32",
-      "0bc2a91d30ec"
+      "0bc2a91d30ec",
+      "99768b41487a"
+    ],
+    "data/raw/centurygroup/postings.json": [
+      "da472b488cdc",
+      "adb561785d13"
     ],
     "data/raw/cfmws/postings.json": [
       "4aad64794088",
-      "fe1870fcba17"
+      "fe1870fcba17",
+      "ef9617f7a562"
     ],
     "data/raw/cgmh/postings.json": [
       "0e43db07f0f4",
-      "01fcf09cbca9"
+      "01fcf09cbca9",
+      "4e0175cea0c9"
     ],
     "data/raw/chartwell/postings.json": [
       "ce1c3d5dfa25",
-      "669c18368b6f"
+      "669c18368b6f",
+      "0c3cfccdb284"
+    ],
+    "data/raw/chubb/postings.json": [
+      "167cc9d79c01",
+      "28356316c983"
     ],
     "data/raw/chudequebec/postings.json": [
       "c97a391b8f89",
-      "2abeb128a122"
+      "2abeb128a122",
+      "a9020f211fd5"
     ],
     "data/raw/cibc/postings.json": [
       "bcd72339b5ba",
-      "b980334ccfbb"
+      "b980334ccfbb",
+      "5fdff6b52a24"
     ],
     "data/raw/cibcmellon/postings.json": [
       "5d74018491d5",
-      "ea591c26545c"
+      "ea591c26545c",
+      "a11420986ad6"
     ],
     "data/raw/cifinancial/postings.json": [
       "6cd7c5ff16d7",
-      "40b379c740af"
+      "40b379c740af",
+      "a096150622c0"
     ],
     "data/raw/cintas/postings.json": [
       "4942c6335c32",
-      "7641609d6de2"
+      "7641609d6de2",
+      "5c6bafd2d509"
+    ],
+    "data/raw/cira/postings.json": [
+      "5a2dca4e7b5c",
+      "1406ecff7537"
     ],
     "data/raw/circlek/postings.json": [
       "9caa16f27161",
-      "1bc8d75d599b"
+      "1bc8d75d599b",
+      "7288be7cfd3f"
+    ],
+    "data/raw/cisco/postings.json": [
+      "c655f5c16e92",
+      "b8f90b6b373c"
     ],
     "data/raw/ciussscentreouest/postings.json": [
       "dbcee9eae646",
-      "7f79e8b83914"
+      "7f79e8b83914",
+      "f2e2d99a012e"
     ],
     "data/raw/ciusssmcq/postings.json": [
       "8d9cf3ec7800",
-      "824f7720db0e"
+      "824f7720db0e",
+      "d1508aa30475"
+    ],
+    "data/raw/civida/postings.json": [
+      "243b2c52f880",
+      "c2b8e9997d7d"
     ],
     "data/raw/clbc/postings.json": [
       "cbe19cb13855",
-      "1b7e082d6bcc"
+      "1b7e082d6bcc",
+      "ebac8d16edfd"
     ],
     "data/raw/cleanharbors/postings.json": [
       "33a42b0400ec",
-      "43702b4f589d"
+      "43702b4f589d",
+      "bea01b31d78f"
+    ],
+    "data/raw/clementscentre/postings.json": [
+      "16a4298def0c",
+      "5741b36481f4"
+    ],
+    "data/raw/climateinstitute/postings.json": [
+      "9e940022b96b",
+      "236014ad42f1"
+    ],
+    "data/raw/clsarnia/postings.json": [
+      "0ee771e37e57",
+      "603956b811e4"
     ],
     "data/raw/cltoronto/postings.json": [
       "8ad49202887f",
-      "af2840c4ef3b"
+      "af2840c4ef3b",
+      "2a4b76bbdcf0"
     ],
     "data/raw/clv/postings.json": [
       "2f2568a3100a",
-      "ca6bea748ee3"
+      "ca6bea748ee3",
+      "7aa45a2b4eca"
     ],
     "data/raw/clydeco/postings.json": [
       "675fec1ad617",
-      "e79d38cba63b"
+      "e79d38cba63b",
+      "92d14bbcbe3c"
     ],
     "data/raw/cmhadurham/postings.json": [
       "15439e4e011f",
-      "0ef1d1ea736f"
+      "0ef1d1ea736f",
+      "ec155e65e547"
+    ],
+    "data/raw/cmhakelowna/postings.json": [
+      "f88788370ace",
+      "19f5b7baf840"
     ],
     "data/raw/cmhakenora/postings.json": [
       "b6de8456972f",
-      "53cf3beb911d"
+      "53cf3beb911d",
+      "df688366e378"
     ],
     "data/raw/cmhc/postings.json": [
       "f547b4694f03",
-      "ea910cd091cd"
+      "ea910cd091cd",
+      "38933d68c38c"
     ],
     "data/raw/cn/postings.json": [
       "523ab088b3a8",
-      "ba047c134c3e"
+      "ba047c134c3e",
+      "9aa711171b6a"
+    ],
+    "data/raw/cn/elsewhere.json": [
+      "2b8495258a94",
+      "721f8fba1373"
     ],
     "data/raw/cnib/postings.json": [
       "cdabe695e772",
-      "d856ad8273f5"
+      "d856ad8273f5",
+      "b062edb6c7ad"
+    ],
+    "data/raw/cnl/postings.json": [
+      "048b400096e6",
+      "76beeb346429"
+    ],
+    "data/raw/cnrl/postings.json": [
+      "13906c9d7b3b",
+      "4902c2a36b3a"
+    ],
+    "data/raw/coasthotels/postings.json": [
+      "05714ad09210",
+      "c28981126fce"
     ],
     "data/raw/cobsbread/postings.json": [
       "8b50552a0afb",
-      "b10c1c0a7d6f"
+      "b10c1c0a7d6f",
+      "0eac92953e35"
     ],
     "data/raw/cocacolacanada/postings.json": [
       "ced00df0d922",
-      "64d3a5f822d5"
+      "64d3a5f822d5",
+      "da3de2b86865"
     ],
     "data/raw/cogeco/postings.json": [
       "c7d65f38c674",
-      "0768dbee5558"
+      "0768dbee5558",
+      "f4d4c6c79a65"
+    ],
+    "data/raw/cohere/postings.json": [
+      "4c4c809af0a3",
+      "cbca95a7deb9"
     ],
     "data/raw/cohere/elsewhere.json": [
       "d1c3ffa91361",
@@ -422,335 +766,518 @@
     ],
     "data/raw/colabor/postings.json": [
       "392cd19c65a2",
-      "52a41b4d54ba"
+      "52a41b4d54ba",
+      "006c7ca20b44"
     ],
     "data/raw/colchester/postings.json": [
       "c7ef1dce64fa",
-      "d79d775c0389"
+      "d79d775c0389",
+      "434b9452c2ab"
     ],
-    "data/raw/colliers/postings.json": [
-      "5b7ae3dfd4d2",
-      "dc4c87677170"
+    "data/raw/collingwoodnh/postings.json": [
+      "b2f8415d38a7",
+      "d584109b0c0d"
+    ],
+    "data/raw/conagra/postings.json": [
+      "2632dc598340",
+      "addc109d2b74"
+    ],
+    "data/raw/conestogacold/postings.json": [
+      "e8cd5c341ff5",
+      "53dc557a0853"
+    ],
+    "data/raw/congebec/postings.json": [
+      "c9df18d3d6e5",
+      "a3c2630c279d"
     ],
     "data/raw/connective/postings.json": [
       "146333263f92",
-      "c12d6b7994e5"
+      "c12d6b7994e5",
+      "62c17a210a9f"
+    ],
+    "data/raw/cooke/postings.json": [
+      "a81426723377",
+      "ef99190a0bbd"
     ],
     "data/raw/cooperequipment/postings.json": [
       "1ae4c0e4cc08",
-      "6caefa3a452d"
+      "6caefa3a452d",
+      "669e42f6f8db"
     ],
     "data/raw/coquitlam/postings.json": [
       "edd149173ff5",
-      "6a8f329e9a06"
+      "6a8f329e9a06",
+      "8afe7bf6bd94"
+    ],
+    "data/raw/cornwallhospital/postings.json": [
+      "be62252b7a96",
+      "47cb9a52c153"
+    ],
+    "data/raw/corus/postings.json": [
+      "b8093c6558f6",
+      "eb5d59e627b2"
     ],
     "data/raw/countrygrocer/postings.json": [
       "a56c4f8d5d8d",
-      "07e58bf7f9ec"
+      "07e58bf7f9ec",
+      "aad9c39ab4ab"
     ],
     "data/raw/countyofessex/postings.json": [
       "b991c5c86db9",
-      "ad63e136857b"
+      "ad63e136857b",
+      "82baa4e3ea28"
     ],
     "data/raw/courtenay/postings.json": [
       "563e710a64c7",
-      "eb13c6d5307e"
+      "eb13c6d5307e",
+      "5899bd4e13b9"
     ],
     "data/raw/covenant/postings.json": [
       "3292be623384",
-      "b8ebfd954993"
+      "b8ebfd954993",
+      "1bf19dd64879"
     ],
     "data/raw/creativeoptions/postings.json": [
       "02eca7085383",
-      "d781382febb2"
+      "d781382febb2",
+      "8e1b32a6205e"
     ],
     "data/raw/creditcounselling/postings.json": [
       "ebbcf15d50f3",
-      "78b3a90cef3d"
+      "78b3a90cef3d",
+      "2a55edd42fa9"
+    ],
+    "data/raw/crna/postings.json": [
+      "7c472765d962",
+      "5265706224a7"
     ],
     "data/raw/crowdstrike/postings.json": [
       "1e87be6258bd",
-      "e487a2daea5f"
+      "e487a2daea5f",
+      "5dccf1af6236"
     ],
     "data/raw/crownautogroup/postings.json": [
       "3d63a9ceb20a",
-      "f4e02a354468"
+      "f4e02a354468",
+      "4e495b94780f"
     ],
     "data/raw/cssalberta/postings.json": [
       "672ed3fc9d53",
-      "ec44a0531840"
+      "ec44a0531840",
+      "7308336aa08b"
     ],
     "data/raw/curtisswright/postings.json": [
       "fc46a56cf9d2",
-      "ab6785529098"
+      "ab6785529098",
+      "d921412f5d8d"
     ],
     "data/raw/cushwake/postings.json": [
       "4b117f370629",
-      "16fc3d892bf4"
+      "16fc3d892bf4",
+      "8de84ddcb795"
+    ],
+    "data/raw/cusm/postings.json": [
+      "f7d91ea1fbf1",
+      "447e4d54c68c"
     ],
     "data/raw/d2l/postings.json": [
       "3c512f550f8f",
-      "8e56c10b172c"
+      "8e56c10b172c",
+      "8e05b00fbada"
+    ],
+    "data/raw/darefoods/postings.json": [
+      "f3045f770ef1",
+      "38fd0be85b01"
     ],
     "data/raw/dasch/postings.json": [
       "b50787045ebe",
-      "26a2a3073137"
+      "26a2a3073137",
+      "8351d5cc4c3e"
     ],
     "data/raw/daveytree/postings.json": [
       "042667a2707b",
-      "dd800cbc1187"
+      "dd800cbc1187",
+      "9f293cb7b7df"
     ],
     "data/raw/dayforce/elsewhere.json": [
       "32c01aa6a996",
-      "d334a767abb7"
+      "d334a767abb7",
+      "5986cdd4455a"
     ],
     "data/raw/dayross/postings.json": [
       "7e14d3cfb969",
-      "a584c40a4f7a"
+      "a584c40a4f7a",
+      "849f37b95226"
+    ],
+    "data/raw/ddo/postings.json": [
+      "4dbb10d05f5e",
+      "ad04aea9a6b6"
     ],
     "data/raw/deerlakeschool/postings.json": [
       "5e7e74203a1e",
-      "1dc2b2d717e4"
+      "1dc2b2d717e4",
+      "9a2094dbd615"
     ],
     "data/raw/definity/postings.json": [
       "f119544a915d",
-      "b0ab6243229b"
+      "b0ab6243229b",
+      "807ffa6144f9"
+    ],
+    "data/raw/dehavilland/postings.json": [
+      "e8854e54c828",
+      "d9e1fb1ebe00"
     ],
     "data/raw/dell/postings.json": [
       "4310c69abbcf",
-      "f2443f22159c"
+      "f2443f22159c",
+      "1206f41f3c44"
     ],
     "data/raw/dennys/postings.json": [
       "e02cc7ad3e04",
-      "3c5598f37efb"
+      "3c5598f37efb",
+      "4ab44c054aa5"
     ],
     "data/raw/dentalcorp/postings.json": [
       "396de3ccf1c9",
-      "1ce3f1bcd43a"
+      "1ce3f1bcd43a",
+      "2b49a90e249b"
+    ],
+    "data/raw/dentist123/postings.json": [
+      "f68ca197ed37",
+      "8435ef1247f9"
+    ],
+    "data/raw/dentsply/postings.json": [
+      "ff74ce7a424a",
+      "7fc384c8a5d2"
     ],
     "data/raw/desjardins/postings.json": [
       "0eb8f774d3d3",
-      "5b2a9275c9ba"
+      "5b2a9275c9ba",
+      "b04986551468"
+    ],
+    "data/raw/developmentaldisabilities/postings.json": [
+      "a4c966b1cde1",
+      "87be30f1acaa"
     ],
     "data/raw/dhl/postings.json": [
       "84f4fd798c50",
-      "508153780356"
+      "508153780356",
+      "cd96f0409f02"
     ],
     "data/raw/diligent/postings.json": [
       "32308cc1387f",
-      "64a0e03d9849"
+      "64a0e03d9849",
+      "cec69ff345b3"
     ],
     "data/raw/dixonhall/postings.json": [
       "c4d8d6502bf7",
-      "344d94d09ad1"
+      "344d94d09ad1",
+      "a4ee6863a7fa"
     ],
     "data/raw/dollarama/postings.json": [
       "aca2a70d8ea9",
-      "eaf5606dc553"
+      "eaf5606dc553",
+      "b95dd739323a"
     ],
     "data/raw/dollartree/postings.json": [
       "86e113ce4ef3",
-      "2609211f8d03"
+      "2609211f8d03",
+      "2348b03481a3"
     ],
     "data/raw/domanbuilding/postings.json": [
       "ac42b2056702",
-      "9543ba3117c9"
+      "9543ba3117c9",
+      "cf3e00f17cfc"
+    ],
+    "data/raw/domtar/postings.json": [
+      "c009996280e3",
+      "7193a4bc45a3"
+    ],
+    "data/raw/dpnchc/postings.json": [
+      "c7ca97e223fa",
+      "7b6ea71da19c"
     ],
     "data/raw/dropbox/postings.json": [
       "58f8b658b093",
-      "c8bbf5678b7f"
-    ],
-    "data/raw/drummondville/postings.json": [
-      "1f3410fe4a24",
-      "4bc2b423339f"
+      "c8bbf5678b7f",
+      "deb526182b62"
     ],
     "data/raw/dynacare/postings.json": [
       "93e8968b29ae",
-      "5c7ad5a526a1"
+      "5c7ad5a526a1",
+      "7723b2e53b2d"
     ],
     "data/raw/eafwr/postings.json": [
       "884fd0ff5db4",
-      "a4b356847e90"
+      "a4b356847e90",
+      "813cabb39c22"
     ],
     "data/raw/eaton/postings.json": [
       "beca28758125",
-      "b276c502bd76"
+      "b276c502bd76",
+      "37c1ad96c7eb"
     ],
     "data/raw/ecobee/postings.json": [
       "35c62e93e580",
-      "bd3ec3da325e"
+      "bd3ec3da325e",
+      "356140e4f628"
     ],
     "data/raw/ecolab/postings.json": [
       "0f7a999ed12c",
-      "368aaf8fb3da"
+      "368aaf8fb3da",
+      "c8fb6c2bc12c"
     ],
     "data/raw/edgewood/postings.json": [
       "c00bbcbe1cac",
-      "1e500383c544"
+      "1e500383c544",
+      "224187737c3b"
     ],
-    "data/raw/eldoradogold/postings.json": [
-      "8a558d5ca386",
-      "d4fb1c2dffc1"
+    "data/raw/efrybc/postings.json": [
+      "dd246e59db4f",
+      "587f943d068f"
     ],
-    "data/raw/electrolux/postings.json": [
-      "6833a9180bd1",
-      "807731d2c8b4"
+    "data/raw/electronicarts/postings.json": [
+      "1d4b771483a9",
+      "7b80f296af67"
     ],
     "data/raw/ellisdon/postings.json": [
       "d0a406b08552",
-      "7ff2b9e6983f"
+      "7ff2b9e6983f",
+      "0be82653aa4c"
     ],
     "data/raw/empirelife/postings.json": [
       "bab246e6a0e2",
-      "5f6176d70ebf"
+      "5f6176d70ebf",
+      "8da437ee4b27"
+    ],
+    "data/raw/empowermentsquared/postings.json": [
+      "e190291ce7c2",
+      "3de8dd61fb9b"
     ],
     "data/raw/emterra/postings.json": [
       "87668ba0ece1",
-      "3b068e809203"
+      "3b068e809203",
+      "e873c1bdd357"
     ],
     "data/raw/enercare/postings.json": [
       "7c0480969aaf",
-      "dc10411ba4eb"
+      "dc10411ba4eb",
+      "32f1bef4b1e1"
     ],
     "data/raw/enerflex/postings.json": [
       "0bf2156d3eb5",
-      "6dfcd40a2924"
+      "6dfcd40a2924",
+      "f8d2447fe647"
     ],
     "data/raw/equifax/postings.json": [
       "8ed670322a1f",
-      "83fd34d0a0ff"
+      "83fd34d0a0ff",
+      "a676e5b9377b"
     ],
     "data/raw/equinix/postings.json": [
       "b5369cc472a8",
-      "6f339719b5bd"
+      "6f339719b5bd",
+      "66d4cdb3b8fb"
+    ],
+    "data/raw/equinoxgold/postings.json": [
+      "b230b5a65eb5",
+      "f7624115f04b"
+    ],
+    "data/raw/erb/postings.json": [
+      "a56ec5a34df7",
+      "b1c9fe7cacbc"
     ],
     "data/raw/ericsson/postings.json": [
       "dcca550c5c89",
-      "a0b11231c57a"
+      "a0b11231c57a",
+      "84ad65682858"
     ],
     "data/raw/esteelauder/postings.json": [
       "64576a4dcbce",
-      "6f9b64640cea"
+      "6f9b64640cea",
+      "ea610a8b39e7"
     ],
     "data/raw/evolutionmining/postings.json": [
       "c065508086ce",
-      "44dcd6fbb8e9"
+      "44dcd6fbb8e9",
+      "1b84eb9b7f35"
     ],
     "data/raw/execulink/postings.json": [
       "89f8b005c030",
-      "b5c761107689"
+      "b5c761107689",
+      "d75a62f2dc96"
     ],
     "data/raw/expglobal/postings.json": [
       "6e6e08e143f3",
-      "79c43acebcd3"
+      "79c43acebcd3",
+      "1abcb141fad9"
     ],
     "data/raw/extendicare/postings.json": [
       "10037262dc1e",
-      "bd1318df8a40"
+      "bd1318df8a40",
+      "bc1fe4ba5ac5"
     ],
     "data/raw/ey/postings.json": [
       "ca617925ab7f",
-      "9d6160601678"
+      "9d6160601678",
+      "e7119f4ea47c"
     ],
     "data/raw/fairstone/postings.json": [
       "b2c230493a3b",
-      "812e0ef678f3"
+      "812e0ef678f3",
+      "c91dcd88ebc0"
+    ],
+    "data/raw/familycentre/postings.json": [
+      "c6bd4af831cc",
+      "56c889c000bb"
     ],
     "data/raw/familydaycare/postings.json": [
       "e824e8fbee4f",
-      "70fee3785698"
+      "70fee3785698",
+      "1c7769efc601"
     ],
     "data/raw/farrow/postings.json": [
       "dcdbb0af8564",
-      "387bae531daa"
+      "387bae531daa",
+      "b66cff9ae23f"
     ],
     "data/raw/fcc/postings.json": [
       "c58fa6010871",
-      "bef6081aca8c"
+      "bef6081aca8c",
+      "fbe93da751c0"
     ],
     "data/raw/fcl/postings.json": [
       "a987b30a4fe3",
-      "d4271028e96f"
+      "d4271028e96f",
+      "0ae055083515"
     ],
     "data/raw/fcm/postings.json": [
       "f03b42122fde",
-      "d2eb838eec9f"
+      "d2eb838eec9f",
+      "e839dc531979"
     ],
     "data/raw/fct/postings.json": [
       "7ed08ea97ff8",
-      "11dc4e28b5c0"
+      "11dc4e28b5c0",
+      "85998c78b1c7"
     ],
     "data/raw/fidelity/postings.json": [
       "578696500ab8",
-      "c12b41b09838"
+      "c12b41b09838",
+      "e6fcf312e1fa"
     ],
     "data/raw/finning/postings.json": [
       "44c61eb2664d",
-      "ea26bcbec8f3"
+      "ea26bcbec8f3",
+      "f68e8b514b8d"
+    ],
+    "data/raw/firstnational/postings.json": [
+      "519f17b426b1",
+      "891e7f6b4b13"
     ],
     "data/raw/firststudent/postings.json": [
       "94064aa9ce95",
-      "2cd3c9dee903"
+      "2cd3c9dee903",
+      "d10c0febd20f"
+    ],
+    "data/raw/firstunited/postings.json": [
+      "bff27fce264b",
+      "229ebfc33c31"
     ],
     "data/raw/firstwestcu/postings.json": [
       "f0b0298020aa",
-      "edab7f3a9ab6"
+      "edab7f3a9ab6",
+      "abe85e1f3e84"
+    ],
+    "data/raw/fondationstejustine/postings.json": [
+      "5fc426836321",
+      "1f191c696c7c"
     ],
     "data/raw/foran/postings.json": [
       "7351e068e802",
-      "24a47ef38145"
+      "24a47ef38145",
+      "65c6103ec562"
+    ],
+    "data/raw/fortisbc/postings.json": [
+      "ad52e86d1e71",
+      "a2fdf77a167c"
     ],
     "data/raw/fredvictor/postings.json": [
       "2f8d8c39a0d3",
-      "d27c1a4d910d"
+      "d27c1a4d910d",
+      "8b84ae04fa81"
     ],
     "data/raw/freson/postings.json": [
       "3df9d6f5eb90",
-      "9bdd6932f2dc"
+      "9bdd6932f2dc",
+      "c08b3f0dc6dd"
     ],
     "data/raw/fsra/postings.json": [
       "13f09fb74db3",
-      "74158bd0b929"
+      "74158bd0b929",
+      "35fb3d8e5e8f"
     ],
     "data/raw/gardaworld/postings.json": [
       "42ed023d67ff",
-      "3a27e6a837ac"
+      "3a27e6a837ac",
+      "e935350fe897"
+    ],
+    "data/raw/gbgh/postings.json": [
+      "97bb65bb73eb",
+      "a4e47b6f2152"
     ],
     "data/raw/gcjobs/postings.json": [
       "307b0407b361",
-      "48dd5989a5fc"
+      "48dd5989a5fc",
+      "640a03fe0d95"
     ],
     "data/raw/geaerospace/postings.json": [
       "4002e17e5a6e",
-      "3a4bb01ac767"
+      "3a4bb01ac767",
+      "f54c6283c4eb"
     ],
     "data/raw/gehealthcare/postings.json": [
       "524a0fa46f36",
-      "d6c3a02ccefb"
+      "d6c3a02ccefb",
+      "e40013486ddf"
+    ],
+    "data/raw/genesys/postings.json": [
+      "4d04a40a8468",
+      "b741f5e146ca"
     ],
     "data/raw/gfl/postings.json": [
       "ba3734a2767d",
-      "2c2c1b551f30"
+      "2c2c1b551f30",
+      "75d64f14bf6b"
     ],
     "data/raw/gfs/postings.json": [
       "72e18c20bd76",
-      "d0994861e3de"
+      "d0994861e3de",
+      "ed59f5123608"
     ],
     "data/raw/ghd/postings.json": [
       "c84994b1e85b",
-      "b699c0fc505e"
+      "b699c0fc505e",
+      "dda4501fa559"
     ],
     "data/raw/gianttiger/postings.json": [
       "07bd41a290e3",
-      "76c6830837a0"
+      "76c6830837a0",
+      "2c8161fd5d01"
+    ],
+    "data/raw/gibson/postings.json": [
+      "9a5295d4dfa3",
+      "0ce1175ecac1"
     ],
     "data/raw/gipi/postings.json": [
       "bbe74a3ee07d",
-      "033d024fc7c1"
+      "033d024fc7c1",
+      "62b421ce36e0"
     ],
     "data/raw/giveandgo/postings.json": [
       "544c806bd49d",
-      "6b5560987b9e"
+      "6b5560987b9e",
+      "4821bf58f186"
     ],
     "data/raw/giveandgo/elsewhere.json": [
       "8214a3ce6679",
@@ -758,55 +1285,108 @@
     ],
     "data/raw/gm/postings.json": [
       "7802d6c53d36",
-      "176e984d270a"
+      "176e984d270a",
+      "59e4766c6353"
     ],
     "data/raw/goodfood/postings.json": [
       "3b2ad90d951d",
-      "2e6a04d9515b"
+      "2e6a04d9515b",
+      "895ab14ab27d"
     ],
     "data/raw/goodlife/postings.json": [
       "57f09060f840",
-      "cebe15c5e79a"
+      "cebe15c5e79a",
+      "ff2e576e8a8e"
+    ],
+    "data/raw/grandriver/postings.json": [
+      "100dec4000a7",
+      "cd6e79b8fac3"
     ],
     "data/raw/greatcanadian/postings.json": [
       "de537b418fb7",
-      "ec3c4da9d6bf"
+      "ec3c4da9d6bf",
+      "097b13ae7f3c"
+    ],
+    "data/raw/greenshield/postings.json": [
+      "a7ac77212612",
+      "d7ab70811662"
+    ],
+    "data/raw/greif/postings.json": [
+      "196b06f50423",
+      "52896d8fcb6e"
     ],
     "data/raw/griffithfoods/postings.json": [
       "56f449e25a6b",
-      "60048fbab96f"
+      "60048fbab96f",
+      "cc963c84f484"
     ],
     "data/raw/groupemaurice/postings.json": [
       "90960f93803f",
-      "8e5b0a9d90d5"
+      "8e5b0a9d90d5",
+      "c2338dac5afc"
+    ],
+    "data/raw/grousemountain/postings.json": [
+      "4ff60fa3d74c",
+      "73d71be3e461"
+    ],
+    "data/raw/gsk/postings.json": [
+      "55c7f96e92db",
+      "c1a989de2478"
+    ],
+    "data/raw/guelphgeneral/postings.json": [
+      "e2048f293030",
+      "70fb4f3effcf"
     ],
     "data/raw/gwal/postings.json": [
       "f8216220c510",
-      "09de0ef8bf53"
+      "09de0ef8bf53",
+      "a7f18c2e3215"
+    ],
+    "data/raw/haldimand/postings.json": [
+      "5903f5cb3ee6",
+      "a175959b1fcd"
     ],
     "data/raw/halton/postings.json": [
       "46305f1e55ba",
-      "a0da07fa7150"
+      "a0da07fa7150",
+      "8b7a87dc5762"
+    ],
+    "data/raw/haltonhealthcare/postings.json": [
+      "937140720e1a",
+      "de48711caf3a"
+    ],
+    "data/raw/hamilton/postings.json": [
+      "e49b08a94471",
+      "bc311e9ac068"
     ],
     "data/raw/harriscomputer/postings.json": [
       "2cbcb8dab0bc",
-      "fb17bfc12869"
+      "fb17bfc12869",
+      "bb32b04c00b8"
     ],
     "data/raw/harryrosen/postings.json": [
       "1e337c6a5f52",
-      "d7a8b0d182a4"
+      "d7a8b0d182a4",
+      "fd917932ef5f"
     ],
     "data/raw/heidelbergmaterials/postings.json": [
       "df567e9ca9c4",
-      "616db749f182"
+      "616db749f182",
+      "6b7438f04045"
     ],
     "data/raw/helcim/postings.json": [
       "6922ecb99a14",
-      "1ac1ec9ac7ea"
+      "1ac1ec9ac7ea",
+      "8ac4a2acb1a0"
+    ],
+    "data/raw/hellofresh/elsewhere.json": [
+      "f204239836f5",
+      "2240a558a0aa"
     ],
     "data/raw/hercrentals/postings.json": [
       "a437157b28ff",
-      "d72c98497fa9"
+      "d72c98497fa9",
+      "03c0645bf472"
     ],
     "data/raw/hercrentals/elsewhere.json": [
       "f32b9cbb45d7",
@@ -814,347 +1394,625 @@
     ],
     "data/raw/hexagon/postings.json": [
       "29b0dc04e4f5",
-      "82812fe36574"
+      "82812fe36574",
+      "dad3d5f215fc"
+    ],
+    "data/raw/hilton/postings.json": [
+      "3d8692a0c189",
+      "616b3cfa3eb8"
+    ],
+    "data/raw/hollyburn/postings.json": [
+      "38a78e652140",
+      "829335576aae"
     ],
     "data/raw/holtrenfrew/postings.json": [
       "cf0dd15dd23f",
-      "e393aab49b78"
+      "e393aab49b78",
+      "5990f0d398cc"
     ],
     "data/raw/homedepot/postings.json": [
       "e2974769efc0",
-      "e2aa5627abf8"
+      "e2aa5627abf8",
+      "dc3c0efc9249"
     ],
     "data/raw/hopeshome/postings.json": [
       "96b1c236897c",
-      "38929a63d4e1"
+      "38929a63d4e1",
+      "5e8c66774b17"
+    ],
+    "data/raw/hopper/postings.json": [
+      "1923e1ca43e5",
+      "ee463d91e2a4"
+    ],
+    "data/raw/hpe/postings.json": [
+      "39e7df7f36c5",
+      "2dc2725e4cc0"
     ],
     "data/raw/hrce/postings.json": [
       "a9568ed5eb1e",
-      "df910fee8442"
+      "df910fee8442",
+      "c418eeb2724f"
     ],
     "data/raw/hubbell/postings.json": [
       "61cf069edf09",
-      "5ac3ff0d217d"
+      "5ac3ff0d217d",
+      "7277d02de43d"
     ],
     "data/raw/hubinternational/postings.json": [
       "ae01024ac81d",
-      "8f9a0017aa26"
+      "8f9a0017aa26",
+      "f1d8127f0a4e"
     ],
     "data/raw/hugoboss/postings.json": [
       "cc7d894d1a55",
-      "4126ea408f42"
+      "4126ea408f42",
+      "242fb8e64348"
     ],
     "data/raw/ia/postings.json": [
       "e3b17578c9ea",
-      "5acd6d8462cd"
+      "5acd6d8462cd",
+      "f2eec9e2073b"
+    ],
+    "data/raw/iamgold/postings.json": [
+      "65e183a7f7ae",
+      "64f04709876d"
     ],
     "data/raw/ieso/postings.json": [
       "171be5bfd05c",
-      "d3462e8efe6c"
+      "d3462e8efe6c",
+      "8e100968ebef"
     ],
     "data/raw/iko/postings.json": [
       "0d4648c1bb47",
-      "41b28bb08176"
+      "41b28bb08176",
+      "ad002fb8d84c"
+    ],
+    "data/raw/impark/postings.json": [
+      "df1e2d03d111",
+      "8c222e4a693e"
     ],
     "data/raw/impgroup/postings.json": [
       "705b050d496e",
-      "5b794f547f23"
+      "5b794f547f23",
+      "378cfbab7da4"
+    ],
+    "data/raw/indigo/postings.json": [
+      "61b61fea3a0f",
+      "6ccf27550873"
+    ],
+    "data/raw/indwell/postings.json": [
+      "d8cc273dc84a",
+      "f6fc454f0618"
     ],
     "data/raw/infrastructureontario/postings.json": [
       "7da7b1cf4ab3",
-      "e3837f1b0f19"
+      "e3837f1b0f19",
+      "97f7468feb83"
+    ],
+    "data/raw/ingrammicro/postings.json": [
+      "40cdad8baaed",
+      "d47322416d67"
     ],
     "data/raw/inlandgroup/postings.json": [
       "7fce71bb3fea",
-      "3899444701c2"
+      "3899444701c2",
+      "a0e9bc3ce93a"
     ],
     "data/raw/innomar/postings.json": [
       "5991ffb558ff",
-      "52fa22cedf0d"
+      "52fa22cedf0d",
+      "f38a7d0c7f91"
     ],
     "data/raw/intact/postings.json": [
       "360d862be47c",
-      "657a2f750b3a"
+      "657a2f750b3a",
+      "13e2efb21f1d"
     ],
     "data/raw/intelcom/postings.json": [
       "611f2886a479",
-      "eaae059d49af"
-    ],
-    "data/raw/interac/postings.json": [
-      "853f9eb11f5a",
-      "037dda296852"
+      "eaae059d49af",
+      "c7d1aad5e10e"
     ],
     "data/raw/interiorhealth/postings.json": [
       "de1470df83d6",
-      "6c7a19fa830c"
+      "6c7a19fa830c",
+      "23fa816e9037"
     ],
     "data/raw/invesco/postings.json": [
       "07a803e1591f",
-      "9a5abc3b18c8"
+      "9a5abc3b18c8",
+      "c942304b3525"
     ],
     "data/raw/irvingoil/postings.json": [
       "6fd909eff08d",
-      "23220316622c"
+      "23220316622c",
+      "f99e80bc5569"
+    ],
+    "data/raw/islengineering/postings.json": [
+      "b2627b953126",
+      "77411ccd2a16"
     ],
     "data/raw/jamppharma/postings.json": [
       "71aa2bcf4fb8",
-      "9143491c1663"
+      "9143491c1663",
+      "372b78a227c6"
+    ],
+    "data/raw/jarlette/postings.json": [
+      "01c2ba1620f5",
+      "6c79cc204fbe"
+    ],
+    "data/raw/jazz/postings.json": [
+      "1a45b9b7d98d",
+      "21955d59b2c3"
     ],
     "data/raw/jdirving/postings.json": [
       "7e3f9156c8c9",
-      "02ccab24d6a4"
+      "02ccab24d6a4",
+      "345f16e52133"
     ],
     "data/raw/jefo/postings.json": [
       "6a88d3f6b549",
-      "776bcf9eb705"
+      "776bcf9eb705",
+      "e4d10671e8c8"
+    ],
+    "data/raw/jhscalgary/postings.json": [
+      "1e37e9a06528",
+      "7ed14e7e3330"
     ],
     "data/raw/jll/postings.json": [
       "f94d8b215a07",
-      "36833ade8047"
+      "36833ade8047",
+      "71d67a4ba2a9"
     ],
     "data/raw/johnsoncontrols/postings.json": [
       "1c0c8ba8c64d",
-      "844a1488c49f"
+      "844a1488c49f",
+      "d77e9a885e1e"
     ],
-    "data/raw/jonassoftware/postings.json": [
-      "8eb4965b9055",
-      "e0efd36a70bd"
+    "data/raw/josephbrant/postings.json": [
+      "f009b5b58e0a",
+      "fd401fd08ae1"
     ],
     "data/raw/jpautogroup/postings.json": [
       "83929bb68dff",
-      "bf6363590f92"
+      "bf6363590f92",
+      "03bdb2baaa00"
     ],
     "data/raw/jysk/postings.json": [
       "9ea8188a9d59",
-      "68632ed5e167"
+      "68632ed5e167",
+      "847c8d1dfe88"
     ],
     "data/raw/kaltire/postings.json": [
       "3f345b5f2e08",
-      "205c9636d286"
+      "205c9636d286",
+      "9a68b9080266"
     ],
     "data/raw/kawarthadairy/postings.json": [
       "904fc35a6366",
-      "bb23aef8cc94"
+      "bb23aef8cc94",
+      "0f6b0548b7ae"
+    ],
+    "data/raw/kawarthalakes/postings.json": [
+      "06fccfa72b3c",
+      "a9a2405178a0"
     ],
     "data/raw/kbl/postings.json": [
       "19d09698591a",
-      "07ad7c5d223a"
+      "07ad7c5d223a",
+      "25810fe513da"
+    ],
+    "data/raw/keyera/postings.json": [
+      "1f80482affcf",
+      "a5075be22de7"
     ],
     "data/raw/kgsgroup/postings.json": [
       "09348e20e6ec",
-      "37f907289cd5"
+      "37f907289cd5",
+      "8696476fedc1"
     ],
     "data/raw/kiewit/postings.json": [
       "209767119494",
-      "e97c79207622"
+      "e97c79207622",
+      "2334a6dd45f2"
     ],
     "data/raw/kinectrics/postings.json": [
       "500ee3bf2da0",
-      "08fe19d0a11d"
+      "08fe19d0a11d",
+      "0e83de455468"
+    ],
+    "data/raw/kingstonchc/postings.json": [
+      "3f9c00ee3b33",
+      "fd1a5613e6e0"
     ],
     "data/raw/kingstonhsc/postings.json": [
       "494e17e976d8",
-      "338c178c84fe"
+      "338c178c84fe",
+      "cc3329fd7958"
     ],
     "data/raw/kinross/postings.json": [
       "98d2ab1ab1fd",
-      "e18fe1ebd9aa"
+      "e18fe1ebd9aa",
+      "da9263a5cb97"
+    ],
+    "data/raw/kinsight/postings.json": [
+      "f213fa849a45",
+      "0a500bcc1794"
     ],
     "data/raw/kone/postings.json": [
       "c28e8bac72eb",
-      "34dcccee01dd"
-    ],
-    "data/raw/kruger/postings.json": [
-      "87498ce25ab1",
-      "9574f42804b8"
+      "34dcccee01dd",
+      "93e4e1c8c5a2"
     ],
     "data/raw/kuehnenagel/postings.json": [
       "3b232da4ff28",
-      "24264268f63e"
+      "24264268f63e",
+      "b90192e0ebe2"
+    ],
+    "data/raw/l3harris/postings.json": [
+      "833d243f1040",
+      "6e6117e4324d"
     ],
     "data/raw/lactalis/postings.json": [
       "3f616a0447cd",
-      "e168aac02c12"
+      "e168aac02c12",
+      "6c5c62c72f43"
     ],
     "data/raw/lakeridgehealth/postings.json": [
       "d4bc348646cf",
-      "872406e9aeed"
+      "872406e9aeed",
+      "72fdd4ec951b"
     ],
     "data/raw/lakesidecontrols/postings.json": [
       "7aee8a1c2bfc",
-      "b30df1ae2f05"
+      "b30df1ae2f05",
+      "3a144929ff7c"
+    ],
+    "data/raw/landinggroup/postings.json": [
+      "f2e5ce82f574",
+      "167f74fb19ae"
     ],
     "data/raw/lasikmd/postings.json": [
       "53a4796bdb05",
-      "ea8b85c40c25"
+      "ea8b85c40c25",
+      "c0c65cf86567"
+    ],
+    "data/raw/laurier/postings.json": [
+      "d8e4beaf018f",
+      "890d0757a5a2"
+    ],
+    "data/raw/leclerc/postings.json": [
+      "09c42caaa863",
+      "c94f2ddbe556"
     ],
     "data/raw/ledcor/postings.json": [
       "0f5edeb9962e",
-      "d389dca2d5b0"
+      "d389dca2d5b0",
+      "980f742dd21a"
+    ],
+    "data/raw/legalaidab/postings.json": [
+      "25fe1c0d559e",
+      "4f201b714f37"
+    ],
+    "data/raw/legbc/postings.json": [
+      "a8f54225779d",
+      "71d3c8112b43"
+    ],
+    "data/raw/lemassif/postings.json": [
+      "25bd37e18229",
+      "6659cbbae154"
+    ],
+    "data/raw/lethbridge/postings.json": [
+      "0fa10ba7ba6d",
+      "5ecacd316a1b"
     ],
     "data/raw/levittsafety/postings.json": [
       "79a0c852ed87",
-      "51ca773f6d9d"
+      "51ca773f6d9d",
+      "a618d266145b"
     ],
     "data/raw/lifelabs/postings.json": [
       "1019d5ff028e",
-      "30ae82ecd6d6"
+      "30ae82ecd6d6",
+      "b4dab909f69a"
     ],
     "data/raw/lifemark/postings.json": [
       "fa26ce71866a",
-      "aab6cfa82a68"
+      "aab6cfa82a68",
+      "c32d5d7152ad"
+    ],
+    "data/raw/lightspeed/postings.json": [
+      "85d59b763ea6",
+      "bcee4c7f1204"
+    ],
+    "data/raw/lihc/postings.json": [
+      "3aa0e58b9bbe",
+      "6b9ba4aac6fe"
     ],
     "data/raw/linamar/postings.json": [
       "8f1e9dbabbd3",
-      "eccd3fd679e6"
+      "eccd3fd679e6",
+      "57af0e75e40b"
     ],
     "data/raw/lineage/postings.json": [
       "6c6c428e4dbd",
-      "d9983bf989c4"
+      "d9983bf989c4",
+      "5ce45416fbcf"
     ],
     "data/raw/linenchest/postings.json": [
       "73f66132d872",
-      "4c670b7ff96d"
+      "4c670b7ff96d",
+      "d8371f2849f8"
+    ],
+    "data/raw/liver/postings.json": [
+      "f44020dd083e",
+      "083b1f527fcd"
     ],
     "data/raw/llbc/postings.json": [
       "9542d1931728",
-      "d83700ac880c"
+      "d83700ac880c",
+      "74040bac342d"
     ],
     "data/raw/loblaw/postings.json": [
       "73d5a6af85d8",
-      "c876743c35ad"
+      "c876743c35ad",
+      "e68d62d0bcf7"
     ],
     "data/raw/lockheedmartin/postings.json": [
       "9022d18f66e5",
-      "6a349e2a728b"
+      "6a349e2a728b",
+      "c84064af6399"
     ],
     "data/raw/london/postings.json": [
       "c1c4c6d8a3ed",
-      "5fb3094ec87a"
+      "5fb3094ec87a",
+      "64243934dcf0"
     ],
     "data/raw/longos/postings.json": [
       "1d7a3636419b",
-      "8c6874d2ca59"
+      "8c6874d2ca59",
+      "de589a22b4ec"
+    ],
+    "data/raw/longview/postings.json": [
+      "ed83693345fd",
+      "8276cd1cfa9e"
     ],
     "data/raw/lordco/postings.json": [
       "6d16912d936a",
-      "8bb69aa5bc1f"
+      "8bb69aa5bc1f",
+      "94f37749147b"
+    ],
+    "data/raw/loreal/postings.json": [
+      "06fdd3c3e843",
+      "58e0a22d3da3"
     ],
     "data/raw/lotoquebec/postings.json": [
       "41e196434ce3",
-      "be9827c9c05c"
+      "be9827c9c05c",
+      "cac3dcd36b3c"
+    ],
+    "data/raw/louisbrier/postings.json": [
+      "62d66411a6ef",
+      "b4b068fc384c"
+    ],
+    "data/raw/lululemon/postings.json": [
+      "17592134d560",
+      "ac77cf4f70ed"
     ],
     "data/raw/macleanengineering/postings.json": [
       "4066d21eddb7",
-      "c3744a6e2859"
+      "c3744a6e2859",
+      "cb0092f5a198"
     ],
     "data/raw/magna/postings.json": [
       "20c299f3983b",
-      "53ebc1f14478"
+      "53ebc1f14478",
+      "cdc3d912a855"
+    ],
+    "data/raw/mainstreet/postings.json": [
+      "274aece2abfd",
+      "2d5cf02402db"
     ],
     "data/raw/makeawish/postings.json": [
       "1e1e3e1337ed",
-      "d61d20dfb37c"
+      "d61d20dfb37c",
+      "de893d34a889"
+    ],
+    "data/raw/mamawi/postings.json": [
+      "624eca68e0f4",
+      "9f8f5e97d51c"
+    ],
+    "data/raw/manitoba/postings.json": [
+      "84997ab4428a",
+      "d86cb12bd533"
     ],
     "data/raw/manulife/postings.json": [
       "69eb6006cd8b",
-      "69e3bca510ac"
+      "69e3bca510ac",
+      "3a302453ad5a"
     ],
     "data/raw/mapleleaf/postings.json": [
       "c1fc271a4a3b",
-      "d3a4d26d1cc6"
+      "d3a4d26d1cc6",
+      "fbc8bfebb502"
+    ],
+    "data/raw/mapleridge/postings.json": [
+      "03959c61688a",
+      "e88a3c48c554"
     ],
     "data/raw/marmon/postings.json": [
       "8a93f4f07072",
-      "745f2485fe64"
+      "745f2485fe64",
+      "ab474bd76042"
     ],
     "data/raw/marriott/postings.json": [
       "568dce396e6b",
-      "c84b46ce32d0"
+      "c84b46ce32d0",
+      "97515a1f274b"
     ],
     "data/raw/mars/postings.json": [
       "073c7c12129a",
-      "275cd83340e5"
+      "275cd83340e5",
+      "0fc31b07800c"
     ],
     "data/raw/marsh/postings.json": [
       "a458dedf06d1",
-      "76694a8e36fa"
+      "76694a8e36fa",
+      "22b419398c28"
+    ],
+    "data/raw/martinrea/postings.json": [
+      "de4add4b14c5",
+      "fed714edf465"
     ],
     "data/raw/marybrowns/postings.json": [
       "551772cac3d8",
-      "7f86bf53a28e"
+      "7f86bf53a28e",
+      "fb474e685a3d"
     ],
-    "data/raw/mascocanada/postings.json": [
-      "5061d1682bb2",
-      "2d9df9f1f455"
+    "data/raw/mattr/postings.json": [
+      "00fe5011b8b3",
+      "1b4550a440b9"
     ],
     "data/raw/mbbluecross/postings.json": [
       "a27a2b9d9423",
-      "05527d9ba7d2"
+      "05527d9ba7d2",
+      "0dac946ee2d2"
     ],
     "data/raw/mccain/postings.json": [
       "fdd7b6edb1bb",
-      "4c1b3c73f764"
+      "4c1b3c73f764",
+      "e0dd6005c733"
+    ],
+    "data/raw/mccormick/postings.json": [
+      "b763ee431a2a",
+      "9e4f34e62d42"
     ],
     "data/raw/mcdonalds/postings.json": [
       "66eeb6c31398",
-      "430851f14e86"
+      "430851f14e86",
+      "60b4da0a3c53"
+    ],
+    "data/raw/mcdougallenergy/postings.json": [
+      "6f4ce4543d2c",
+      "c339c310bd1e"
     ],
     "data/raw/mcgill/postings.json": [
       "f75cf68ffb5e",
-      "7f7ecc60e501"
+      "7f7ecc60e501",
+      "e0dae9e0d876"
     ],
     "data/raw/mci/postings.json": [
       "bf48cdc55533",
-      "6891fc943474"
+      "6891fc943474",
+      "24b1a2bc5f2a"
+    ],
+    "data/raw/mckesson/postings.json": [
+      "4c2986b924db",
+      "1c7f798cd649"
+    ],
+    "data/raw/mcmaster/postings.json": [
+      "e22dca63556d",
+      "18d9156aed0b"
     ],
     "data/raw/mcmasterfaculty/postings.json": [
       "884016e1a1de",
-      "fe8732e6afd4"
+      "fe8732e6afd4",
+      "5811ef605de4"
+    ],
+    "data/raw/meda/postings.json": [
+      "d1d4f074ecb2",
+      "053be4fc3673"
     ],
     "data/raw/medavie/postings.json": [
       "29ea38efadb7",
-      "74ad5572caf1"
+      "74ad5572caf1",
+      "83a14669ca02"
     ],
     "data/raw/medcan/postings.json": [
       "0ae068fdb406",
-      "5ff25c15609f"
+      "5ff25c15609f",
+      "17ed06113daf"
     ],
     "data/raw/medline/postings.json": [
       "aa972fb3c234",
-      "8bb5cac0e347"
+      "8bb5cac0e347",
+      "368392f9d486"
     ],
     "data/raw/metisnationontario/postings.json": [
       "6cf1690f76a1",
-      "1fb6335823eb"
+      "1fb6335823eb",
+      "4ba1f9da3eb1"
+    ],
+    "data/raw/metroscg/postings.json": [
+      "df3e02db5a42",
+      "d87a0eecf251"
+    ],
+    "data/raw/mhalliance/postings.json": [
+      "7de48b285d87",
+      "e1f66cade7a7"
+    ],
+    "data/raw/mhirj/postings.json": [
+      "a35ba697e49b",
+      "11ceebe83426"
     ],
     "data/raw/michaelkors/postings.json": [
       "c1387bf7635c",
-      "a448a0f642c8"
+      "a448a0f642c8",
+      "63ba70f5922f"
     ],
     "data/raw/michaels/postings.json": [
       "31157c0782ff",
-      "b1e00f1d8ba2"
+      "b1e00f1d8ba2",
+      "4f7e2a94654d"
     ],
     "data/raw/millerwaste/postings.json": [
       "367c385306bb",
-      "37cae799ba44"
+      "37cae799ba44",
+      "d068527fe52f"
+    ],
+    "data/raw/mississauga/postings.json": [
+      "9e814e39bfe0",
+      "29983d8d8b90"
+    ],
+    "data/raw/molsoncoors/postings.json": [
+      "214ed8a38a90",
+      "33a2ec5316f9"
     ],
     "data/raw/mondou/postings.json": [
       "80ba375a3db3",
-      "ae231ad71cc1"
+      "ae231ad71cc1",
+      "5e309f643ed2"
     ],
     "data/raw/montfort/postings.json": [
       "ddb4a446d49a",
-      "9afbf7320235"
+      "9afbf7320235",
+      "6069f6fbb854"
     ],
     "data/raw/morganstanley/postings.json": [
       "9ceb37aef785",
-      "f95983085e45"
+      "f95983085e45",
+      "ebd697b1379c"
+    ],
+    "data/raw/mosaic/postings.json": [
+      "52e6b19a6459",
+      "feffdb201bb0"
+    ],
+    "data/raw/motorola/postings.json": [
+      "9362317b5f06",
+      "c99cd0a5c576"
+    ],
+    "data/raw/mozilla/postings.json": [
+      "2a11fbe04fb2",
+      "a018c5385254"
+    ],
+    "data/raw/mpowr/postings.json": [
+      "f9798ee50d17",
+      "0df456f65900"
     ],
     "data/raw/msfcanada/postings.json": [
       "f3e0997541b2",
-      "5586f083f173"
+      "5586f083f173",
+      "f3a28e8440ff"
     ],
     "data/raw/multicolor/elsewhere.json": [
       "d34640d3c309",
@@ -1162,779 +2020,1373 @@
     ],
     "data/raw/multimatic/postings.json": [
       "03c3d27dfd43",
-      "ea9f7264d78f"
+      "ea9f7264d78f",
+      "e81b85b036b1"
     ],
     "data/raw/munichre/postings.json": [
       "f2381940c2c3",
-      "2bae313c4ce1"
+      "2bae313c4ce1",
+      "e8330fb864c7"
+    ],
+    "data/raw/muskoka/postings.json": [
+      "5d9e6d2e0776",
+      "9bd836c00a68"
+    ],
+    "data/raw/nameres/postings.json": [
+      "2613730572d5",
+      "71038a18fcd6"
     ],
     "data/raw/nanaimo/postings.json": [
       "0f3ee3321850",
-      "691274d4aea9"
+      "691274d4aea9",
+      "0d37f2c99a9e"
     ],
     "data/raw/nationalbank/postings.json": [
       "98dde42a6da3",
-      "679a0ffcc916"
+      "679a0ffcc916",
+      "e3c16188c274"
+    ],
+    "data/raw/naturefresh/postings.json": [
+      "2c46f4b3d1a6",
+      "14f4531f1046"
     ],
     "data/raw/nbrhc/postings.json": [
       "ec32a9baa4d3",
-      "e76a2e804122"
+      "e76a2e804122",
+      "d051b11c2237"
     ],
     "data/raw/neighbourly/postings.json": [
       "4b9fe0c2fcd2",
-      "cdf8f5ac8be0"
+      "cdf8f5ac8be0",
+      "31f24c5ca7cd"
     ],
     "data/raw/nestle/postings.json": [
       "c91ed5299e1b",
-      "dc5862c03c45"
+      "dc5862c03c45",
+      "ae307670eebd"
+    ],
+    "data/raw/newbalance/postings.json": [
+      "1f15b54b205c",
+      "dbd5163a2965"
+    ],
+    "data/raw/newdawn/postings.json": [
+      "5fb9b9e9e7bb",
+      "5feba2159d7b"
     ],
     "data/raw/newdirections/postings.json": [
       "00f713a4ab22",
-      "be8cd5553ebd"
+      "be8cd5553ebd",
+      "4595114a416c"
     ],
     "data/raw/newflyer/postings.json": [
       "4182d2ea46bd",
-      "bb40283474a8"
+      "bb40283474a8",
+      "0c9ec0aa2773"
+    ],
+    "data/raw/newlook/postings.json": [
+      "6696762c736a",
+      "f5865534ee30"
     ],
     "data/raw/newmont/postings.json": [
       "75936bce9405",
-      "4e4f106c7d1b"
+      "4e4f106c7d1b",
+      "390bca7327e7"
+    ],
+    "data/raw/nielseniq/postings.json": [
+      "46e10e296d7f",
+      "7b9fa48817d9"
+    ],
+    "data/raw/nlgov/postings.json": [
+      "def61ba9904b",
+      "d1900d772a8e"
+    ],
+    "data/raw/nokia/postings.json": [
+      "a49460666507",
+      "ad8b925e0c68"
     ],
     "data/raw/nordex/postings.json": [
       "6dd696ff1b60",
-      "b8ce308c9373"
+      "b8ce308c9373",
+      "5dbf40c016b3"
     ],
     "data/raw/norr/postings.json": [
       "19c5f8f28e8b",
-      "d3ac9f35bca9"
+      "d3ac9f35bca9",
+      "bb44f367568e"
+    ],
+    "data/raw/northbridge/postings.json": [
+      "db8e27517b34",
+      "b9dea415f89b"
     ],
     "data/raw/northernhealth/postings.json": [
       "ddd3ffd3a329",
-      "01f3a14bd498"
+      "01f3a14bd498",
+      "e17ab53cd80a"
     ],
     "data/raw/novascotia/postings.json": [
       "2e49a5127444",
-      "3ce48a33975a"
+      "3ce48a33975a",
+      "b94ad50865b6"
+    ],
+    "data/raw/nrc/postings.json": [
+      "01a6fc1b3907",
+      "52727c292253"
     ],
     "data/raw/nshealth/postings.json": [
       "39b42d9fadf8",
-      "ae565363ba47"
+      "ae565363ba47",
+      "1e6953fdf926"
     ],
-    "data/raw/nttdata/postings.json": [
-      "060656366b2c",
-      "e08261fdb6f2"
+    "data/raw/nslc/postings.json": [
+      "474799f472c3",
+      "0d74313d6aeb"
+    ],
+    "data/raw/nsnh/postings.json": [
+      "8666bc47b6b3",
+      "638efb863015"
     ],
     "data/raw/nutrien/postings.json": [
       "6704aacaa484",
-      "a502a2af91b6"
+      "a502a2af91b6",
+      "6ea2fb766cce"
+    ],
+    "data/raw/nvidia/postings.json": [
+      "793deaab4294",
+      "d31534dd3f82"
+    ],
+    "data/raw/oakvalleyhealth/postings.json": [
+      "aabdad212f07",
+      "b853e79e10f5"
     ],
     "data/raw/okta/postings.json": [
       "c784a2b9c923",
-      "a00ead5641f7"
+      "a00ead5641f7",
+      "3343a2f4e982"
     ],
     "data/raw/olivegarden/postings.json": [
       "76ab88208f53",
-      "9ce9553a6333"
+      "9ce9553a6333",
+      "e75be24a9cb1"
     ],
     "data/raw/oliverbonacini/postings.json": [
       "8d6f15af558e",
-      "2f901af6b3f7"
+      "2f901af6b3f7",
+      "14bf4cc6e202"
     ],
     "data/raw/olymel/postings.json": [
       "6da4c21784c3",
-      "e50048ff3090"
+      "e50048ff3090",
+      "aafec1453fd7"
     ],
     "data/raw/omers/postings.json": [
       "389888cc0fa0",
-      "b6e9b299ca37"
+      "b6e9b299ca37",
+      "c48cb6927bb5"
+    ],
+    "data/raw/onekidsplace/postings.json": [
+      "b75e08d06d37",
+      "2d7b96565f20"
+    ],
+    "data/raw/onespan/postings.json": [
+      "a39eaeca3b6e",
+      "6358ebd6eaa2"
+    ],
+    "data/raw/ongwanada/postings.json": [
+      "4f40d07917e9",
+      "2438c8bdbb3c"
     ],
     "data/raw/onni/postings.json": [
       "79167c5cd915",
-      "f552135eeb1d"
+      "f552135eeb1d",
+      "c543c8db938b"
+    ],
+    "data/raw/ontarionorthland/postings.json": [
+      "74ddd175a576",
+      "0928caf654f2"
+    ],
+    "data/raw/ontarioshores/postings.json": [
+      "c66dc21fbb24",
+      "3bed04edb140"
+    ],
+    "data/raw/onterris/postings.json": [
+      "a44f4e0fa577",
+      "c1ec2b1fa710"
     ],
     "data/raw/opentext/postings.json": [
       "7dd4ee15e51e",
-      "d7ee038ec4fb"
+      "d7ee038ec4fb",
+      "b424de4e4ba6"
     ],
     "data/raw/optimaliving/postings.json": [
       "f087df6222d1",
-      "b92c5adb60c5"
+      "b92c5adb60c5",
+      "e242061115cd"
+    ],
+    "data/raw/organigram/postings.json": [
+      "ebfa56ddae40",
+      "5d0ddf31dce0"
+    ],
+    "data/raw/osler/postings.json": [
+      "1659dd0fe1eb",
+      "fdeb608b7f84"
     ],
     "data/raw/osmh/postings.json": [
       "c12e0f846e07",
-      "c6add75e7f5d"
+      "c6add75e7f5d",
+      "dd39ddeb6793"
     ],
     "data/raw/ottawa/postings.json": [
       "3f6705da61d0",
-      "2bce42979ef8"
+      "2bce42979ef8",
+      "76ee63ef4ad2"
+    ],
+    "data/raw/owlshead/postings.json": [
+      "1f3842e093c6",
+      "994b99fea558"
     ],
     "data/raw/paladin/postings.json": [
       "c1a7aa332c1e",
-      "ae0be3652fd4"
+      "ae0be3652fd4",
+      "5f238b60f3e5"
     ],
     "data/raw/pallisersd/postings.json": [
       "e59e037608a9",
-      "406de18fb920"
+      "406de18fb920",
+      "ba633f5710fb"
     ],
     "data/raw/paramed/postings.json": [
       "dcb8fce8b93d",
-      "b64fb5f49171"
+      "b64fb5f49171",
+      "be770df75f20"
     ],
     "data/raw/parkland/postings.json": [
       "56261c9e99eb",
-      "92908085cc1b"
+      "92908085cc1b",
+      "333fb53bacd9"
+    ],
+    "data/raw/parklandcounty/postings.json": [
+      "9998d0207ce2",
+      "e7eb2cb19efc"
     ],
     "data/raw/parkplace/postings.json": [
       "c4816d12283e",
-      "3d2bfb5e7052"
+      "3d2bfb5e7052",
+      "14ddecd55bbf"
     ],
     "data/raw/pattisonfood/postings.json": [
       "0e5e5ab1049f",
-      "95e1be356eb7"
+      "95e1be356eb7",
+      "575116928618"
+    ],
+    "data/raw/pattisonmedia/postings.json": [
+      "bb886b43702b",
+      "4b2374d844e7"
     ],
     "data/raw/pavco/postings.json": [
       "a23e58e8c3d7",
-      "98a57ecbd7d6"
+      "98a57ecbd7d6",
+      "36370c6d7345"
+    ],
+    "data/raw/pchs/postings.json": [
+      "727018417287",
+      "6c2994860a89"
     ],
     "data/raw/pcl/postings.json": [
       "66d86db88cdd",
-      "dcc7845cff22"
+      "dcc7845cff22",
+      "9d40a453418d"
+    ],
+    "data/raw/peelpolice/postings.json": [
+      "418c1a4ce214",
+      "5213797920d8"
     ],
     "data/raw/pelmorex/postings.json": [
       "44d45f626757",
-      "34b456e1398f"
+      "34b456e1398f",
+      "86137218e7b9"
+    ],
+    "data/raw/peninsulacoop/postings.json": [
+      "d97e3528e336",
+      "63aa9b7cc929"
     ],
     "data/raw/peoplecorporation/postings.json": [
       "4781d4306bdc",
-      "b038888d5679"
+      "b038888d5679",
+      "66b15906b9d2"
+    ],
+    "data/raw/perimeter/postings.json": [
+      "ebb81d87370c",
+      "5fa9057d4a93"
     ],
     "data/raw/petvalu/postings.json": [
       "5a520f100802",
-      "4c38970b36eb"
+      "4c38970b36eb",
+      "aafe1f6f4a9d"
     ],
     "data/raw/pfaff/postings.json": [
       "18912d4d9db4",
-      "d1262e650158"
+      "d1262e650158",
+      "88454a8c28e7"
+    ],
+    "data/raw/pg/postings.json": [
+      "9f3ea6781ad0",
+      "0f8fac130f5b"
     ],
     "data/raw/pho/postings.json": [
       "cfd22c333497",
-      "4e3c46ef138d"
+      "4e3c46ef138d",
+      "a1fa48b51bc7"
     ],
     "data/raw/phsa/postings.json": [
       "d76c6c64d484",
-      "48b17c731c4e"
+      "48b17c731c4e",
+      "b9f0926c8d09"
     ],
     "data/raw/pointswest/postings.json": [
       "071e1a75e39a",
-      "6ac14f176e5c"
+      "6ac14f176e5c",
+      "7e01f74dac10"
+    ],
+    "data/raw/postmedia/postings.json": [
+      "b316e9015383",
+      "dda9cccdfb17"
     ],
     "data/raw/precisiondrilling/postings.json": [
       "5291281202b4",
-      "1453cac4496f"
+      "1453cac4496f",
+      "8d6892f96427"
     ],
     "data/raw/prhc/postings.json": [
       "ae10c8d73c0a",
-      "12c40648d19a"
+      "12c40648d19a",
+      "f4586df46601"
+    ],
+    "data/raw/primerica/postings.json": [
+      "dafb3c40a116",
+      "fe3224f088c2"
+    ],
+    "data/raw/princegeorge/postings.json": [
+      "98401c4b2491",
+      "32e71e6d6766"
     ],
     "data/raw/princessauto/postings.json": [
       "637b33755205",
-      "cd5829160f6a"
+      "cd5829160f6a",
+      "00abaa46534d"
     ],
     "data/raw/promutuel/postings.json": [
       "a3edee02ee3e",
-      "a16ae1e19f38"
+      "a16ae1e19f38",
+      "c8f2c27f3309"
     ],
     "data/raw/protectchildren/postings.json": [
       "c3977b1fc453",
-      "dfc6055ad012"
+      "dfc6055ad012",
+      "c8614b98c40b"
     ],
     "data/raw/providencecare/postings.json": [
       "fe9e367093c3",
-      "5d3645f0b90e"
-    ],
-    "data/raw/psp/postings.json": [
-      "7a1584eec304",
-      "c0d5aec34af1"
+      "5d3645f0b90e",
+      "19db158c3d0b"
     ],
     "data/raw/puratos/postings.json": [
       "ff475895a0f2",
-      "2773c026dba2"
+      "2773c026dba2",
+      "b29020aee271"
+    ],
+    "data/raw/purecasino/postings.json": [
+      "69bb548ed0d7",
+      "59112de982b2"
     ],
     "data/raw/pureflavor/elsewhere.json": [
       "d9f2a65382f9",
-      "c78a2503183c"
+      "c78a2503183c",
+      "b9d0695af931"
     ],
     "data/raw/purolator/postings.json": [
       "55c7d6c068f8",
-      "ac1da30224c8"
+      "ac1da30224c8",
+      "58d7942f6364"
     ],
     "data/raw/pvh/postings.json": [
       "3e7fef186ca1",
-      "3e2fc7da8196"
+      "3e2fc7da8196",
+      "77445e02f9d4"
     ],
     "data/raw/pwc/postings.json": [
       "e3b21b0a2f0a",
-      "660685a8b785"
+      "660685a8b785",
+      "b134c8bb71e6"
+    ],
+    "data/raw/qehome/postings.json": [
+      "14eba21f8e32",
+      "77216007697b"
     ],
     "data/raw/qsl/postings.json": [
       "416a73170eb1",
-      "b165d92d15bc"
+      "b165d92d15bc",
+      "bd483065f74a"
     ],
     "data/raw/quadreal/postings.json": [
       "626dbc713431",
-      "c467e3cff366"
+      "c467e3cff366",
+      "7e058fa6054e"
     ],
     "data/raw/qualcomm/postings.json": [
       "db5039cbe771",
-      "429bfc60ce49"
+      "429bfc60ce49",
+      "37646319d04f"
+    ],
+    "data/raw/qualico/postings.json": [
+      "838cf5e6c325",
+      "3869ad581c00"
+    ],
+    "data/raw/queensu/postings.json": [
+      "8a619f806539",
+      "4266ad2a7534"
+    ],
+    "data/raw/radiantcare/postings.json": [
+      "967cff29f806",
+      "cb0f4b8c03fc"
     ],
     "data/raw/rbc/postings.json": [
       "6a697fb51896",
-      "fc61e2702fed"
+      "fc61e2702fed",
+      "a75f56615913"
     ],
     "data/raw/rbc/elsewhere.json": [
       "ebb18c9b5d4c",
-      "ebf24e2c4bc8"
+      "ebf24e2c4bc8",
+      "4028e46f9f42"
     ],
     "data/raw/rbglobal/postings.json": [
       "86fd313ee62e",
-      "efae60cc561e"
+      "efae60cc561e",
+      "f4dd97d6c927"
     ],
     "data/raw/rbi/postings.json": [
       "241266288dd3",
-      "cad559b8f4e1"
+      "cad559b8f4e1",
+      "fb5faf77621e"
     ],
-    "data/raw/rcgt/postings.json": [
-      "31cf1761501a",
-      "544dca84c553"
+    "data/raw/receptionhouse/postings.json": [
+      "890924e83a83",
+      "efccd385aab0"
     ],
     "data/raw/recoveryalberta/postings.json": [
       "3b5562ea5d12",
-      "da046e3afb76"
+      "da046e3afb76",
+      "b1f08c24b525"
+    ],
+    "data/raw/redpath/postings.json": [
+      "9f4a333d8465",
+      "591363c5f1ba"
     ],
     "data/raw/regina/postings.json": [
       "1a3997fb3aa8",
-      "e06ed63a782f"
+      "e06ed63a782f",
+      "e3528426df24"
     ],
     "data/raw/regionofwaterloo/postings.json": [
       "5e4535d5ddac",
-      "f81ef89644a0"
+      "f81ef89644a0",
+      "162d3aa9569e"
+    ],
+    "data/raw/reliancehome/postings.json": [
+      "1296a8c753bc",
+      "70df2bfd3aa3"
     ],
     "data/raw/returnit/postings.json": [
       "4388c29a61ee",
-      "31786f6d1010"
+      "31786f6d1010",
+      "627c26d76ccd"
     ],
     "data/raw/revera/postings.json": [
       "bf984c38ecd2",
-      "bf18cfdb94f9"
+      "bf18cfdb94f9",
+      "5cb9cb360fdc"
     ],
-    "data/raw/riotinto/postings.json": [
-      "162d205261d6",
-      "fc8826285595"
+    "data/raw/rexall/postings.json": [
+      "9413d28e1257",
+      "ba13382fc370"
+    ],
+    "data/raw/rga/postings.json": [
+      "36a43fa4a388",
+      "b50f104ac7b0"
     ],
     "data/raw/rmwb/postings.json": [
       "03717cb22e4a",
-      "fe69c6385c06"
+      "fe69c6385c06",
+      "3e75229f9c73"
+    ],
+    "data/raw/robotiq/postings.json": [
+      "31bf995a0f28",
+      "429468c213dd"
     ],
     "data/raw/rockwell/postings.json": [
       "71ee11a80876",
-      "c65d12a335ab"
+      "c65d12a335ab",
+      "caba2ed50697"
     ],
     "data/raw/rockymtn/postings.json": [
       "8b6c06062787",
-      "2f3c8c82cf29"
+      "2f3c8c82cf29",
+      "c0b6f23dc78f"
     ],
     "data/raw/rockyviewschools/postings.json": [
       "d8fb74f594cc",
-      "1a7c2fca4f46"
+      "1a7c2fca4f46",
+      "5a58fc9b1892"
     ],
     "data/raw/rogers/postings.json": [
       "df2b7e8e29c5",
-      "3996afc9899a"
+      "3996afc9899a",
+      "eaf234412441"
+    ],
+    "data/raw/rossmemorial/postings.json": [
+      "2dd34e38980a",
+      "f7bd85580a0d"
     ],
     "data/raw/royalbcmuseum/postings.json": [
       "cb4040809a78",
-      "b1b73595fb85"
-    ],
-    "data/raw/rsmcanada/postings.json": [
-      "1596e84b6eba",
-      "be159c6896d6"
+      "b1b73595fb85",
+      "bf4b3d061274"
     ],
     "data/raw/runningroom/postings.json": [
       "57a77f89ce18",
-      "ceb2b40cc9a7"
+      "ceb2b40cc9a7",
+      "49d5b28857dd"
     ],
     "data/raw/runnymede/postings.json": [
       "521b671c4ceb",
-      "4a80becd4e89"
+      "4a80becd4e89",
+      "b43fa94cd662"
+    ],
+    "data/raw/rvh/postings.json": [
+      "fdb1dc2aa845",
+      "2eb9a7003167"
     ],
     "data/raw/ryder/postings.json": [
       "0807a31fbfd8",
-      "aa37bf77db3f"
+      "aa37bf77db3f",
+      "c60856951a7d"
+    ],
+    "data/raw/sacla/postings.json": [
+      "7806618fa724",
+      "6a1313bd6ce2"
     ],
     "data/raw/sagkeengcfs/postings.json": [
       "22e0432bb1db",
-      "438657f3ebb1"
+      "438657f3ebb1",
+      "c6247e454ef6"
+    ],
+    "data/raw/saintjohn/postings.json": [
+      "1cda51b9d775",
+      "e135971f6e66"
     ],
     "data/raw/salvationarmy/postings.json": [
       "34d4e87e21d2",
-      "897a4e0664c6"
+      "897a4e0664c6",
+      "09cd792a159a"
+    ],
+    "data/raw/samaritanplace/postings.json": [
+      "80855b72af4c",
+      "3851e1fb8509"
     ],
     "data/raw/samsung/postings.json": [
       "86de7df00f21",
-      "adbf4ee89ba4"
+      "adbf4ee89ba4",
+      "e6204d16a47d"
     ],
     "data/raw/sandman/postings.json": [
       "ed9e7dac4ae4",
-      "dd848ed964f6"
-    ],
-    "data/raw/sandvik/postings.json": [
-      "ddd0601ff7cc",
-      "1eaea928c3f8"
+      "dd848ed964f6",
+      "4d917cd85ed8"
     ],
     "data/raw/saputo/postings.json": [
       "de4cb7ff9946",
-      "994dd4b8c039"
+      "994dd4b8c039",
+      "69cb3d16c1c5"
+    ],
+    "data/raw/sarcan/postings.json": [
+      "1d2a1cb34f74",
+      "00e71e129f0d"
     ],
     "data/raw/saskatoon/postings.json": [
       "117eb0ceaf2d",
-      "3b90ccbe74f8"
+      "3b90ccbe74f8",
+      "009a2db811c4"
     ],
     "data/raw/saskgov/postings.json": [
       "1db7c9e3da7c",
-      "384ef073bcb2"
+      "384ef073bcb2",
+      "11fa70e5cfa2"
+    ],
+    "data/raw/saskpower/postings.json": [
+      "6c1809535d9b",
+      "e281a87cce8d"
+    ],
+    "data/raw/saultareahospital/postings.json": [
+      "afbc8b008e97",
+      "d515feccf6d0"
     ],
     "data/raw/saveonfoods/postings.json": [
       "6f1b18aa1aa2",
-      "51061f7d5b63"
+      "51061f7d5b63",
+      "3616658ed7a5"
     ],
     "data/raw/scotiabank/postings.json": [
       "6518083be3ae",
-      "668be04a716f"
+      "668be04a716f",
+      "efe04eb214da"
     ],
     "data/raw/scrd/postings.json": [
       "c1f13e8e1a74",
-      "557b53a5a634"
+      "557b53a5a634",
+      "ad8ded9374d8"
     ],
     "data/raw/seasonsretirement/postings.json": [
       "6c3c3d1d6d08",
-      "5b931a19d82b"
+      "5b931a19d82b",
+      "0ef26547fb0b"
     ],
     "data/raw/securiguard/postings.json": [
       "1fab7006e5b0",
-      "f3e70700b4ff"
+      "f3e70700b4ff",
+      "867852bca1d6"
+    ],
+    "data/raw/securitas/postings.json": [
+      "9e323b5cafd0",
+      "64a7920a8faa"
+    ],
+    "data/raw/seochc/postings.json": [
+      "4a7417881b8c",
+      "ad49d58bee2b"
     ],
     "data/raw/sepaq/postings.json": [
       "d6993fece66f",
-      "2bf05f810e70"
+      "2bf05f810e70",
+      "b99979f40021"
     ],
     "data/raw/sephora/postings.json": [
       "046964be8d16",
-      "43e13805be32"
+      "43e13805be32",
+      "cb915f870afc"
+    ],
+    "data/raw/sfu/postings.json": [
+      "4d3d1d3c6506",
+      "32a6fa929de3"
     ],
     "data/raw/sha/postings.json": [
       "f296e9eb09b7",
-      "7bc6d09f89c6"
+      "7bc6d09f89c6",
+      "56c430c8f9f4"
     ],
     "data/raw/shannex/postings.json": [
       "adece7c2cbcf",
-      "629702c3411e"
+      "629702c3411e",
+      "7276c3939dcd"
+    ],
+    "data/raw/shawinigan/postings.json": [
+      "9038efc21506",
+      "e8b26f71d57e"
+    ],
+    "data/raw/sherwinwilliams/postings.json": [
+      "0f335e7da0dc",
+      "b1a57818d863"
     ],
     "data/raw/shinhan/postings.json": [
       "264ad3262f2c",
-      "c5ca99f721e7"
+      "c5ca99f721e7",
+      "8ffd9015d98a"
     ],
     "data/raw/shipshey/postings.json": [
       "7444d73eeec3",
-      "e4eaa055b475"
+      "e4eaa055b475",
+      "5addded058cb"
     ],
     "data/raw/shn/postings.json": [
       "a42dbbf6be76",
-      "00062658cc48"
+      "00062658cc48",
+      "621c40ebf473"
+    ],
+    "data/raw/shopify/postings.json": [
+      "e7063c11da01",
+      "62493d930dd3"
     ],
     "data/raw/shoppersdrugmart/postings.json": [
       "d4c9cfa2f0f6",
-      "cc70a55fddd5"
+      "cc70a55fddd5",
+      "da97d6e5388c"
     ],
     "data/raw/siemens/postings.json": [
       "2dfcf4d1c984",
-      "4169af7f3a2d"
+      "4169af7f3a2d",
+      "bd221456f510"
     ],
     "data/raw/sienna/postings.json": [
       "7d58d5ad6e3e",
-      "90c7adf5b0ac"
+      "90c7adf5b0ac",
+      "1b568c2d7c50"
     ],
     "data/raw/signet/postings.json": [
       "e3c8391eb59b",
-      "9813ef4abc71"
+      "9813ef4abc71",
+      "e07d6b168c07"
     ],
     "data/raw/sinaihealth/postings.json": [
       "24a197db1d07",
-      "74a7a3ee1bf3"
+      "74a7a3ee1bf3",
+      "6aab8ac042fb"
     ],
     "data/raw/sja/postings.json": [
       "2b6b57313e59",
-      "6f7b0c20bc06"
+      "6f7b0c20bc06",
+      "716dcb97ffba"
     ],
     "data/raw/sjcg/postings.json": [
       "81bff07b70b6",
-      "557467dc7fda"
+      "557467dc7fda",
+      "e48a1c9dbd7e"
+    ],
+    "data/raw/sjhcg/postings.json": [
+      "2ae65713ad88",
+      "9bfc4d8f5d52"
+    ],
+    "data/raw/sjhclondon/postings.json": [
+      "8c6148807b40",
+      "e3661e26e726"
     ],
     "data/raw/skechers/postings.json": [
       "c82d1267529a",
-      "61d9afaed78f"
+      "61d9afaed78f",
+      "02791bd1572b"
     ],
     "data/raw/sleeman/postings.json": [
       "4979bde72188",
-      "20a85cd20032"
+      "20a85cd20032",
+      "19cb28a2365d"
+    ],
+    "data/raw/sndl/postings.json": [
+      "b77540159a4f",
+      "230a7b0022b6"
+    ],
+    "data/raw/snowflake/postings.json": [
+      "32b5cecf6c37",
+      "882694b03b69"
     ],
     "data/raw/sodexo/postings.json": [
       "e337628213f9",
-      "297decbd3087"
+      "297decbd3087",
+      "5ee231beec90"
+    ],
+    "data/raw/solink/postings.json": [
+      "a0fe688d5b1e",
+      "8bd399c34df9"
     ],
     "data/raw/sollio/postings.json": [
       "9147516fdc01",
-      "8e4a9a8f3a9a"
+      "8e4a9a8f3a9a",
+      "2d2d72926a65"
+    ],
+    "data/raw/sonepar/postings.json": [
+      "c96844943cd3",
+      "c16c3043f8e5"
+    ],
+    "data/raw/sonova/postings.json": [
+      "f7a82a463247",
+      "5393f759443f"
     ],
     "data/raw/sophos/postings.json": [
       "18285d6ef2c5",
-      "32737fa1eac7"
+      "32737fa1eac7",
+      "025c9164e19e"
     ],
     "data/raw/sophos/elsewhere.json": [
       "89187732e1ff",
       "8437bad8bd75"
     ],
+    "data/raw/soulpepper/postings.json": [
+      "aeb41cb384a5",
+      "f0c0a3e39fb8"
+    ],
+    "data/raw/southlake/postings.json": [
+      "1d86175d4385",
+      "72e7de81ee74"
+    ],
     "data/raw/spglobal/postings.json": [
       "bd6e6f8b5195",
-      "a7d740d4202b"
+      "a7d740d4202b",
+      "f760088bc867"
     ],
     "data/raw/sqcapitale/postings.json": [
       "cc3364cd0ffe",
-      "5d6941dbfde5"
+      "5d6941dbfde5",
+      "4cae18b120aa"
+    ],
+    "data/raw/sqcentresud/postings.json": [
+      "eccb56f5371d",
+      "595d8daeaf51"
     ],
     "data/raw/sqcotenord/postings.json": [
       "2f58adf0d95f",
-      "934c431ce6d0"
+      "934c431ce6d0",
+      "657a1e242c83"
     ],
     "data/raw/sqlanaudiere/postings.json": [
       "628a0d91816a",
-      "58a34a396f35"
+      "58a34a396f35",
+      "672179bd6c00"
     ],
     "data/raw/sqlaurentides/postings.json": [
       "6903d2794d29",
-      "09e1f523ab00"
+      "09e1f523ab00",
+      "4cb15cc6ea94"
     ],
     "data/raw/sqouestmtl/postings.json": [
       "bc44e8beae2b",
-      "65892e24d4af"
+      "65892e24d4af",
+      "79061324926e"
+    ],
+    "data/raw/squamish/postings.json": [
+      "41c3b196efac",
+      "50c626d5782d"
     ],
     "data/raw/ssrmining/postings.json": [
       "f8b47919653c",
-      "ff4c880f8080"
+      "ff4c880f8080",
+      "87f6a7f3033f"
     ],
     "data/raw/stamant/postings.json": [
       "9fa6651373bf",
-      "d3e4418e0de6"
+      "d3e4418e0de6",
+      "9c15396f69c2"
     ],
     "data/raw/staples/postings.json": [
       "e862bb6b22ce",
-      "08f60c4e98d7"
+      "08f60c4e98d7",
+      "82c541e562ad"
+    ],
+    "data/raw/stars/postings.json": [
+      "f1956819646f",
+      "049073c97864"
     ],
     "data/raw/stellasplace/postings.json": [
       "cc3659e298e0",
-      "ff0b1b415eef"
-    ],
-    "data/raw/steris/postings.json": [
-      "2c9416edd3ca",
-      "611de91d821b"
+      "ff0b1b415eef",
+      "1d711a449bca"
     ],
     "data/raw/sunlife/postings.json": [
       "71b8bf0127ee",
-      "d59f8f1b08dd"
+      "d59f8f1b08dd",
+      "2564ca9e00af"
     ],
     "data/raw/sunnybrook/postings.json": [
       "deb059836fa6",
-      "98c5129430bb"
+      "98c5129430bb",
+      "1e9839df4102"
     ],
     "data/raw/sunrisefarms/postings.json": [
       "c21c90f7b204",
-      "3c621d4a9720"
+      "3c621d4a9720",
+      "ec15c01dad26"
     ],
     "data/raw/sunriseseniorliving/postings.json": [
       "1a442fb8905f",
-      "f4e06c11ad3b"
+      "f4e06c11ad3b",
+      "df1341b69619"
+    ],
+    "data/raw/sunshinevillage/postings.json": [
+      "3c6db783b19a",
+      "69ed8222d64c"
     ],
     "data/raw/supremex/postings.json": [
       "f98118fe5fb0",
-      "6ca1fcedad8c"
+      "6ca1fcedad8c",
+      "5702079f9b81"
     ],
     "data/raw/swarovski/postings.json": [
       "196bfd6cb203",
-      "7fbff05e55cc"
+      "7fbff05e55cc",
+      "cb500ee4dcee"
+    ],
+    "data/raw/symewoolner/postings.json": [
+      "80faa2b4d795",
+      "4eb3b4981c84"
     ],
     "data/raw/synopsys/postings.json": [
       "a78331f3e7bb",
-      "eb3356fabbd9"
+      "eb3356fabbd9",
+      "d4cf289ec117"
     ],
     "data/raw/sysco/postings.json": [
       "45370ebdd7ed",
-      "bc212bcb2300"
+      "bc212bcb2300",
+      "365faf5b3b57"
     ],
     "data/raw/talithakoum/postings.json": [
       "926d4b524c7c",
-      "78627e781a89"
+      "78627e781a89",
+      "3bad3efc7373"
     ],
     "data/raw/tapestry/postings.json": [
       "31526f0ed028",
-      "59fd3f6ca52b"
+      "59fd3f6ca52b",
+      "03bb58b9194b"
     ],
     "data/raw/td/postings.json": [
       "597a158f2ae9",
-      "cd67ecadccc4"
+      "cd67ecadccc4",
+      "b9dcf3bebd56"
+    ],
+    "data/raw/teck/postings.json": [
+      "75f826dbf989",
+      "51d2b5efc873"
     ],
     "data/raw/telus/postings.json": [
       "6b82ec13304f",
-      "ce164f32414f"
+      "ce164f32414f",
+      "120a0c53082f"
     ],
     "data/raw/telushealth/postings.json": [
       "62b296267364",
-      "1096ec50728a"
+      "1096ec50728a",
+      "e705a54bb012"
+    ],
+    "data/raw/telusspark/postings.json": [
+      "9c9ef379efa2",
+      "a8c5d02ec7f5"
+    ],
+    "data/raw/terrebonne/postings.json": [
+      "3b9741f145f2",
+      "83df49ac5f87"
     ],
     "data/raw/thales/postings.json": [
       "449c574076a5",
-      "a20f1daafe2f"
+      "a20f1daafe2f",
+      "9e12dca78513"
     ],
     "data/raw/thealex/postings.json": [
       "7441c08726a2",
-      "6c3d4b91eaf3"
+      "6c3d4b91eaf3",
+      "f96cfa48fd90"
     ],
     "data/raw/thebrick/postings.json": [
       "a73af643f160",
-      "01e3de0a8bf5"
+      "01e3de0a8bf5",
+      "400707026914"
+    ],
+    "data/raw/thekettle/postings.json": [
+      "d247aad7ec1d",
+      "25e0dbd13965"
     ],
     "data/raw/thermofisher/postings.json": [
       "4a7c9d88ef7a",
-      "d7b1be5c9395"
+      "d7b1be5c9395",
+      "5ab536e0dfd1"
     ],
     "data/raw/theroyal/postings.json": [
       "007b5d30f743",
-      "b9f39626475e"
+      "b9f39626475e",
+      "99fecffada45"
     ],
     "data/raw/thompson/postings.json": [
       "b75e5169c094",
-      "15434de8e56c"
+      "15434de8e56c",
+      "4bbb5f9e5f55"
     ],
     "data/raw/thomsonreuters/postings.json": [
       "9a69465d9ae7",
-      "17fd4bf3b2e4"
+      "17fd4bf3b2e4",
+      "11af86360c63"
     ],
     "data/raw/thp/postings.json": [
       "bc7cafb95ff4",
-      "95133e26d4ba"
+      "95133e26d4ba",
+      "0f0f0938413b"
     ],
     "data/raw/thundercreek/postings.json": [
       "b6ffb04dcb16",
-      "ed580c96c644"
+      "ed580c96c644",
+      "bf36c6da367e"
     ],
     "data/raw/tjx/postings.json": [
       "fbef1af6a4ae",
-      "87e055d67e88"
-    ],
-    "data/raw/tmx/postings.json": [
-      "657756221432",
-      "c5beebe4fa79"
+      "87e055d67e88",
+      "1b3f27170337"
     ],
     "data/raw/torontohydro/postings.json": [
       "03cd9d6b3d6b",
-      "e66880b5ab79"
+      "e66880b5ab79",
+      "859bee2766a3"
+    ],
+    "data/raw/torontomu/postings.json": [
+      "9b1994033f7c",
+      "efdcdd71aaf3"
+    ],
+    "data/raw/torontozoo/postings.json": [
+      "e19f816f2110",
+      "296320465aea"
+    ],
+    "data/raw/toyota/postings.json": [
+      "af645c0a01b0",
+      "467d4a179362"
     ],
     "data/raw/translink/postings.json": [
       "9b25536d656a",
-      "5233dc00768b"
+      "5233dc00768b",
+      "6b92356953c2"
+    ],
+    "data/raw/transunion/postings.json": [
+      "17b9b70514e0",
+      "0266fc0a91f0"
     ],
     "data/raw/tssa/postings.json": [
       "7a049d1f9ef7",
-      "92548154f512"
+      "92548154f512",
+      "8351fdf71999"
     ],
-    "data/raw/twilio/postings.json": [
-      "100f44860cfc",
-      "dc8adb4f5e98"
+    "data/raw/turnertownsend/postings.json": [
+      "2a3bfdd71927",
+      "cb6a6337ccee"
+    ],
+    "data/raw/tvcc/postings.json": [
+      "2edca9d2855f",
+      "6c9d478a0afe"
+    ],
+    "data/raw/ubc/postings.json": [
+      "9acf018f8462",
+      "23c68e21ab53"
+    ],
+    "data/raw/ubisoft/postings.json": [
+      "84fae678aa10",
+      "0a309be29e79"
     ],
     "data/raw/ucalgary/postings.json": [
       "060b5e1774ac",
-      "26a6a7bc5a27"
+      "26a6a7bc5a27",
+      "0f2c690d1918"
     ],
     "data/raw/uhaul/postings.json": [
       "a5345eadd0a8",
-      "547e70bd4505"
+      "547e70bd4505",
+      "4967fb3da203"
     ],
     "data/raw/uhn/postings.json": [
       "dc6dd9aca862",
-      "eb271462d2b6"
+      "eb271462d2b6",
+      "07733bed279b"
     ],
     "data/raw/umanitoba/postings.json": [
       "317b77194df1",
-      "3e2b648873d8"
+      "3e2b648873d8",
+      "105a304faf10"
     ],
     "data/raw/underarmour/postings.json": [
       "80b03c200cca",
-      "45d203f4ba8f"
+      "45d203f4ba8f",
+      "26a6ae583242"
     ],
     "data/raw/unifirst/postings.json": [
       "fa19de884f31",
-      "424390d541b0"
+      "424390d541b0",
+      "5063b179848e"
     ],
     "data/raw/uniselect/postings.json": [
       "8d4bc49f17dd",
-      "de7c73f32457"
+      "de7c73f32457",
+      "0bd35283e5e2"
+    ],
+    "data/raw/unitedforliteracy/postings.json": [
+      "7627e168bc5e",
+      "99ca23228327"
+    ],
+    "data/raw/unityhealth/postings.json": [
+      "78a5d1ee1826",
+      "a27bd8cb7a00"
     ],
     "data/raw/uottawa/postings.json": [
       "482461a0a936",
-      "8862e9236e7a"
+      "8862e9236e7a",
+      "b1da0eaa7e59"
+    ],
+    "data/raw/usask/postings.json": [
+      "17a2fcdc2ba8",
+      "b6380d3df771"
+    ],
+    "data/raw/utoronto/postings.json": [
+      "ea500c9dca8c",
+      "b79116d9d3ab"
     ],
     "data/raw/uwaterloo/postings.json": [
       "2e09a648059c",
-      "23a04c296b90"
+      "23a04c296b90",
+      "455cb20b1f50"
     ],
     "data/raw/vaderstad/postings.json": [
       "e2ada3d3c572",
-      "dae6c64c3e82"
+      "dae6c64c3e82",
+      "dd1bce4bd6dc"
     ],
     "data/raw/vailresorts/postings.json": [
       "1cc9940f1add",
-      "94205675e475"
+      "94205675e475",
+      "c1f711bb1ab7"
     ],
     "data/raw/valero/elsewhere.json": [
       "5dca62388285",
       "b1453526e74f"
     ],
+    "data/raw/vaniermentalwellness/postings.json": [
+      "7bc9382a89ba",
+      "df3b666dc3d3"
+    ],
+    "data/raw/vernon/postings.json": [
+      "2219f7df960e",
+      "c587342da984"
+    ],
     "data/raw/vetstrategy/postings.json": [
       "d3c8c3dbd071",
-      "b21d5429b7d4"
+      "b21d5429b7d4",
+      "736374980dfe"
     ],
     "data/raw/vha/postings.json": [
       "9b493739cb20",
-      "ec1900740c45"
+      "ec1900740c45",
+      "f657ab04d3a9"
     ],
     "data/raw/viarail/postings.json": [
       "0078ce8f7d84",
-      "dccafbd48813"
+      "dccafbd48813",
+      "5f0b2de35939"
+    ],
+    "data/raw/videotron/postings.json": [
+      "b3ea54169efd",
+      "c730b4e35adb"
+    ],
+    "data/raw/visionloss/postings.json": [
+      "39623fa9af4c",
+      "180a4300d7ca"
     ],
     "data/raw/vitalus/postings.json": [
       "008249b37fb6",
-      "07904c4885d2"
+      "07904c4885d2",
+      "3e376a7bd3c5"
     ],
     "data/raw/vivaretirement/postings.json": [
       "d412d655815f",
-      "4b2956e31e13"
+      "4b2956e31e13",
+      "2e597549cf4e"
     ],
     "data/raw/von/postings.json": [
       "14bdb147040a",
-      "67d5f3cb9d39"
+      "67d5f3cb9d39",
+      "590c1f3f872c"
     ],
     "data/raw/voyago/postings.json": [
       "223ab5107eb0",
-      "185c1c94175f"
+      "185c1c94175f",
+      "f461b9e28c70"
+    ],
+    "data/raw/wabano/postings.json": [
+      "5f8f9beda58a",
+      "1db90410bac7"
+    ],
+    "data/raw/wabtec/postings.json": [
+      "d6688832adf3",
+      "dab8cf91ee9b"
+    ],
+    "data/raw/wainwright/postings.json": [
+      "a5edfdf5d57a",
+      "28983cc8635d"
     ],
     "data/raw/walinga/postings.json": [
       "858d02a575de",
-      "d200202ac709"
+      "d200202ac709",
+      "70a90cfee2b2"
     ],
     "data/raw/walmartcanada/postings.json": [
       "36000925489e",
-      "13c4fe5b38d2"
+      "13c4fe5b38d2",
+      "78a9a6dbec6e"
     ],
     "data/raw/wasteconnections/postings.json": [
       "41472598a598",
-      "d143ca2cd909"
+      "d143ca2cd909",
+      "573afd5fb880"
+    ],
+    "data/raw/waterfirst/postings.json": [
+      "ac43eda1d1a4",
+      "e5de5301cf71"
     ],
     "data/raw/wawanesa/postings.json": [
       "a6090afad1dc",
-      "fd701c49254f"
+      "fd701c49254f",
+      "869664133f6a"
     ],
     "data/raw/weins/postings.json": [
       "881674e4dfd0",
-      "537eebe297c0"
+      "537eebe297c0",
+      "3c9d51aebf89"
+    ],
+    "data/raw/wellhealth/postings.json": [
+      "0f80617c6b0a",
+      "3c86fa391893"
     ],
     "data/raw/western/postings.json": [
       "dcba37e4169f",
-      "45e615d366fb"
+      "45e615d366fb",
+      "713cd4fab9b0"
+    ],
+    "data/raw/westfraser/postings.json": [
+      "ac9a8ea19b38",
+      "d6054a72bcb9"
     ],
     "data/raw/westfraser/elsewhere.json": [
       "26275564f260",
       "24b8e7f9b32c"
     ],
+    "data/raw/westjet/postings.json": [
+      "fb3156453f07",
+      "35e4a06c3a3a"
+    ],
+    "data/raw/westkelowna/postings.json": [
+      "625d3a0158b7",
+      "2e1d20ec7bb0"
+    ],
     "data/raw/westland/postings.json": [
       "643a2c6478c4",
-      "caee2f4cfab3"
+      "caee2f4cfab3",
+      "026837b5d9e8"
+    ],
+    "data/raw/whitewaterwest/postings.json": [
+      "96d889e89db8",
+      "87739aa509aa"
     ],
     "data/raw/winnipeghumane/postings.json": [
       "c7c51ba8d163",
-      "cd4bab121f5b"
+      "cd4bab121f5b",
+      "1482bca352ad"
+    ],
+    "data/raw/wipro/postings.json": [
+      "b302d5d94720",
+      "3bca5147c501"
     ],
     "data/raw/wm/postings.json": [
       "b45454098580",
-      "90c14f8880b7"
+      "90c14f8880b7",
+      "7bc68d9e0ffe"
+    ],
+    "data/raw/workdayinc/postings.json": [
+      "53035916ab47",
+      "5bb5ae13f15d"
     ],
     "data/raw/worley/postings.json": [
       "40a3fe4d6d44",
-      "b22d49ce0e79"
+      "b22d49ce0e79",
+      "1bccb235c489"
+    ],
+    "data/raw/wpshc/postings.json": [
+      "185096781e1c",
+      "e89133cde708"
     ],
     "data/raw/wrha/postings.json": [
       "b07b1b104e2f",
-      "d28c516218c9"
+      "d28c516218c9",
+      "b0c38fde9142"
     ],
     "data/raw/wusc/postings.json": [
       "db35b09baeca",
-      "a3fef737634b"
+      "a3fef737634b",
+      "e303899037d5"
+    ],
+    "data/raw/wyndhamhouse/postings.json": [
+      "2f79bd2e80c4",
+      "5c0833420986"
+    ],
+    "data/raw/xtl/postings.json": [
+      "1bfc624c2a19",
+      "0592f1ff86b2"
     ],
     "data/raw/yeehong/postings.json": [
       "e092ce338ece",
-      "5aa4fa5f0fc3"
+      "5aa4fa5f0fc3",
+      "97312431dbde"
     ],
     "data/raw/yellowknife/postings.json": [
       "19dbc3d2d34f",
-      "bc2e09b74756"
+      "bc2e09b74756",
+      "314ff4cf25a0"
     ],
     "data/raw/ymcaceo/postings.json": [
       "c75094de53cf",
-      "304f2a04006b"
+      "304f2a04006b",
+      "8eb0ce8f1530"
+    ],
+    "data/raw/ymcamoncton/postings.json": [
+      "e87654e6f0bb",
+      "f3bca30958c6"
     ],
     "data/raw/ymcasaskatoon/postings.json": [
       "978388c8a2ff",
-      "1786961cd35e"
+      "1786961cd35e",
+      "84fed1182bbf"
     ],
     "data/raw/ymcasimcoemuskoka/postings.json": [
       "68cbb95f9ef5",
-      "331b099896bb"
+      "331b099896bb",
+      "d438eb95e0f5"
     ],
     "data/raw/ymcaswo/postings.json": [
       "f18df42204c6",
-      "41b08c06c8fc"
+      "41b08c06c8fc",
+      "91830a877f7a"
     ],
     "data/raw/ymcathreerivers/postings.json": [
       "b075172add50",
-      "23371b9017d0"
+      "23371b9017d0",
+      "9dcff373eb2a"
     ],
     "data/raw/yorku/postings.json": [
       "c2bbe59bf28d",
-      "5986d0d22990"
+      "5986d0d22990",
+      "e08961c51137"
+    ],
+    "data/raw/ysbottawa/postings.json": [
+      "1b92a8f79c4a",
+      "2abd4e9dc7d9"
     ],
     "data/raw/yukonhospitals/postings.json": [
       "b552e4ff9503",
-      "c96cbac5eaec"
+      "c96cbac5eaec",
+      "8a32d38c160e"
+    ],
+    "data/raw/ywcalgary/postings.json": [
+      "24b710d8ffa2",
+      "22286ba2f4f7"
+    ],
+    "data/raw/ywcatoronto/postings.json": [
+      "486df724c993",
+      "05ba1999b073"
     ],
     "data/raw/zanchin/postings.json": [
       "49d5f6c9792d",
-      "211206e3e587"
+      "211206e3e587",
+      "59792e8cc042"
     ],
     "data/raw/zimmerbiomet/postings.json": [
       "b2337d813cb8",
-      "6a6e49833e78"
+      "6a6e49833e78",
+      "dc3ffd4e0217"
+    ],
+    "data/raw/zurich/postings.json": [
+      "0a582294e53b",
+      "4256e8470398"
     ],
     "data/empty_lists.json": [
       "a4b75785f939",
-      "e70c82c46773"
+      "e70c82c46773",
+      "3db836b5ee38"
     ]
   }
 }
