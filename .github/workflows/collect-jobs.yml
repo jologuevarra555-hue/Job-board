@@ -71,16 +71,13 @@ jobs:
         id: fetch
         continue-on-error: true
         env:
-          # City of Grande Prairie postings are read through Firecrawl (pipeline/firecrawl.py). Without this secret
-          # those jobs keep the City's table details only. Given to this step alone, not to the tests.
-          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           # Seconds it may start reading employers. Most runs need about 40 minutes; this is room for more employers.
           JF_FETCH_BUDGET: "5400"
         # Leave room in the 120 minute job for backup, normalization and saving, even on a hung read.
         run: timeout --kill-after=30s 94m python -m pipeline.cli fetch-enabled --summary "$RUNNER_TEMP/fetch-summary.md"
 
-      # The free backup reader for City of Grande Prairie postings (pipeline/scrapling_fetch.py): when Firecrawl could not
-      # read one (no key, no credits left, or it failed), install Scrapling and its browser and read that employer again.
+      # The free backup reader for City of Grande Prairie postings (pipeline/scrapling_fetch.py): when a posting
+      # could not be read, install Scrapling and its browser and read that employer again.
       # Installed only when needed, to keep each run short. If any of this fails, the saved data stays as it was.
       - name: Check whether the Scrapling backup is needed
         id: backup
@@ -120,8 +117,6 @@ jobs:
       - name: Read City of Grande Prairie again with the backup
         if: steps.backup.outputs.unread != '0' && steps.scrapling.outcome == 'success'
         continue-on-error: true
-        env:
-          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: python -m pipeline.cli fetch grandeprairie
 
       - name: Normalize
