@@ -122,9 +122,13 @@ Whoever takes over is **chat 5, "Public"**. The first chat 5 stopped at Build 22
     (its page shows nothing without script), Catfish Creek and Mattagami conservation (no openings on 2026-12-29). No openings seen: Squamish-
     Lillooet, Lac Ste. Anne, Wheatland County, Osoyoos, Quesnel (on), Central Saanich (its own staff only), Lunenburg district (summer jobs as PDFs
     from March). Coaldale lists its jobs on Upsourced HR. The Royal Ontario Museum was not looked at again.
-  - **Still refusing on 2026-12-29:** Fraser Health's job site (`careers.fraserhealth.ca`; its website opens, a lookup is prepared in `dump_urls_chat5zzw.txt`), CISSS de la Montérégie,
+  - **Looked up last (2026-12-29), nothing added:** the Government of Prince Edward Island opens now: its jobs page (`www.princeedwardisland.ca/en/topic/jobs`)
+    links to `jobspei.ca`, `jobspei.ca/pei-health-jobs` and `healthjobspei.ca`, which nobody has read yet. West Hants opens too, but only a job
+    description as a PDF was found, no list of openings. Fraser Health's website opens, but its public job site (`careers.fraserhealth.ca`)
+    answers "forbidden" (403) in every way tried. Nunavut's refused chat 5; it is on since then (`nunavutgov`).
+  - **Still refusing on 2026-12-29:** Fraser Health's job site, CISSS de la Montérégie,
     Public Health Sudbury, the ports of Nanaimo, Halifax and Montreal, Credit Valley Conservation, the Auditor General of Alberta, the AMF
-    (lautorite.qc.ca), the governments of Prince Edward Island and Nunavut, West Hants. BAnQ's hiring site (`banq-emploi.vipcloud.ca`) answers HTTP
+    (lautorite.qc.ca). BAnQ's hiring site (`banq-emploi.vipcloud.ca`) answers HTTP
     500. Asked for one at a time, several opened that had failed in a group (the reader's time runs out): Canada Lands, Hamilton Police, INSPQ,
     Kingston, the Port of Vancouver, Elexicon, Fraser Valley Regional Library, the Standards Council of Canada. The refusing ones wait for the owner's own scraper
     (`docs/SCRAPER_PLAN.md`), which runs on a home computer.
