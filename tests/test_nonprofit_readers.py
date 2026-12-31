@@ -136,6 +136,9 @@ class OwnPages(unittest.TestCase):
         self.assertEqual([(r["url"].rstrip("/"), r["title"]) for r in rows],
                          [("https://care.example.org/careers/health-care-aide", "Health care aide"),
                           ("https://care.example.org/careers/cook", "Cook")])
+        for button in ("Full Job Description", "Description du poste", "Job Posting"):        # a button's words are no title
+            row = own_pages.parse_listing(f'<a href="/careers/cnc-operator/">{button}</a>', self.HOME, self.SRC)[0]
+            self.assertEqual(row["title"], "Cnc operator", button)
 
     def test_job_page(self):
         row = own_pages.parse_listing('<div class="job"><a href="/careers/commis/">En savoir plus</a><p class="day">Date limite : 4 janvier 2027 à 16 h 30</p></div>',

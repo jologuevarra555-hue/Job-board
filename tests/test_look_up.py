@@ -85,7 +85,8 @@ class OwnPages(unittest.TestCase):
 
     def test_titles(self):
         for t in ("Mécanicien(ne) d'entretien", "Director of Policy", "Conducteur.trice de camion", "Registered Nurse - Casual", "Snow Groomer", "President and CEO", "Head Chef",
-                  "Team Manager (Coteau-du-Lac) | C.A.T. Inc", "Estimateur", "Junior Analyst (Corporate Finance)"):
+                  "Team Manager (Coteau-du-Lac) | C.A.T. Inc", "Estimateur", "Junior Analyst (Corporate Finance)", "PLOMBIER COMPAGNON",
+                  "Senior Geologist", "1st Mate", "Hydraulicien"):
             self.assertTrue(new_sites.like_a_job(t), t)
         for t in ("Our Team", "Why work with a leader?", "Volunteer Driver", "Board Member", "How to apply", "Privacy Policy", "", "Head's Message", "Head office",
                   "Debra C. Vice President of Operations", "—Macey S., Community Manager", "We are innovators, leaders", "Pay Transparency", "Faculty",
@@ -163,10 +164,34 @@ class LookUp(unittest.TestCase):
         lead = {"key": "new:hall.example", "name": "Hall", "domain": "hall.example", "start": [], "location": "ON", "kind": "nonprofit"}
         with mock.patch.object(find_sites, "fetch", pages(site=site)), mock.patch.object(find_sites, "robots_allows", lambda u: True):
             got = look_up.look(lead)
-        self.assertEqual((got["status"], got["url"]), ("watch", "https://hall.example/careers"))
+        self.assertEqual((got["status"], got["url"], got["outline"]["headings"]), ("watch", "https://hall.example/careers", ["Careers"]))
         state = {"new:hall.example": {**got, "day": "2026-12-30"}}
+        self.assertEqual(look_up.due([lead], state, date(2026, 12, 30)), [lead])            # an older kind of look: once more
+        state["new:hall.example"]["look"] = look_up.LOOK
         self.assertEqual(look_up.due([lead], state, date(2027, 1, 2)), [])
         self.assertEqual(look_up.due([lead], state, date(2027, 1, 6)), [lead])
+
+    def test_the_outline_of_a_page_we_cannot_read(self):
+        html = ('<nav><a href="/">Home</a></nav><h2>Current openings</h2><a href="/jobs/cook">Cook</a><a href="mailto:jane@hall.example">Jane</a><strong>Call 905 555-1234</strong>'
+                '<iframe src="https://jobs.widget.example/x"></iframe><script src="https://hall.example/a.js"></script><a href="http://[x">odd</a>')
+        self.assertEqual(look_up.outline({"https://hall.example/c": html}, "https://hall.example/c"),
+                         {"headings": ["Current openings"], "links": ["Cook -> /jobs/cook", "odd -> http://[x"], "sites": ["jobs.widget.example"], "letters": 48})
+        self.assertEqual(look_up.outline({}, "https://hall.example/c"), {})
+
+    def test_the_first_problem_is_told_and_a_broken_link_stops_nothing(self):
+        lead = {"key": "new:hall.example", "name": "Hall", "domain": "hall.example", "start": [], "location": "ON", "kind": "nonprofit"}
+        def fetch(url, **k):
+            raise find_sites.FetchError(f"{url}: HTTP {404 if 'careers' in url or 'jobs' in url else 403}")
+        with mock.patch.object(find_sites, "fetch", fetch), mock.patch.object(find_sites, "robots_allows", lambda u: True):
+            self.assertIn("HTTP 403", look_up.look(lead)["why"])
+        site = {"https://www.hall.example": '<a href="http://[field]">Jobs</a><a href="https://hall.example/careers">Careers</a>', "https://hall.example/careers": "<h1>Careers</h1>"}
+        with mock.patch.object(find_sites, "fetch", pages(site=site)), mock.patch.object(find_sites, "robots_allows", lambda u: True):
+            self.assertEqual(look_up.look(lead)["status"], "watch")
+
+    def test_old_settings_that_no_longer_fit(self):
+        def reader(source, out):
+            raise KeyError("feed")
+        self.assertEqual(look_up.trial({"id": "x", "adapter": "own_pages", "url": "https://x.example", "official_domain": "x.example"}, reader)["verdict"], "failed")
 
     def test_a_switched_off_employer_gets_its_trial(self):
         entry = {"id": "x", "company": "X", "adapter": "ukg_jobs", "url": "https://recruiting.ultipro.ca/X/JobBoard/1", "official_domain": "x.example", "enabled": False, "note": "off"}

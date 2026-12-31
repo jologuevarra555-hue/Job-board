@@ -127,6 +127,7 @@ LINK = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", 
 FRAME = re.compile(r"""<iframe\b[^>]*?src\s*=\s*["']([^"']+)["']""", re.I)
 SOCIAL = re.compile(r"(^|\.)(linkedin|facebook|instagram|twitter|x|youtube|tiktok|google|googletagmanager)\.com$", re.I)
 MAX_LINKS = 10
+BROKEN = re.compile(r"""((?:href|src|action)\s*=\s*["'])(?:https?:)?//\[[^"']*""", re.I)      # "http://[field name]": a site's own slip, no address
 
 
 def official(host: str, domain: str) -> bool:
@@ -305,7 +306,7 @@ def find(c: dict, keep=None) -> dict:
             raise FetchError(f"{url}: robots.txt does not allow it")
         page = fetch(url, timeout=15, retries=0, max_bytes=4_000_000)
         result["pages"].append(page.final_url)
-        html = page.body.decode("utf-8", errors="replace")
+        html = BROKEN.sub(r"\1", page.body.decode("utf-8", errors="replace"))
         if keep is not None:
             keep[page.final_url] = html
         return html, page.final_url

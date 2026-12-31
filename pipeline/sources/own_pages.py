@@ -75,7 +75,7 @@ NOT_THE_JOBS = re.compile(r"(?:open|closed|active|this posting|accepting applica
 # a line with only the pay (Collage)
 PAY_LINE = re.compile(r"^\$[\d,.]+ ?[-–] ?\$[\d,.]+(?: CAD)? per (?:year|hour)$", re.I | re.M)
 VAGUE = re.compile(r"(?:learn|read|find out) more|apply(?: now\b.*)?|(?:view|see)(?: (?:the|full|job))* ?(?:details|posting|job|description)?|"
-                   r"more (?:info|information|details)|details|en savoir plus", re.I)
+                   r"more (?:info|information|details)|details|en savoir plus|(?:full |complete )?(?:job|position|role) (?:description|details|posting)s?|description (?:du poste|compl[eè]te)", re.I)
 # the same for a PDF, which is often linked as "Posting" or "Detailed Job Description" under a heading with the job's title
 VAGUE_PDF = re.compile(r"(?:(?:view|see|read|download|full|detailed|complete|external|printable|the|this|for|please|click|to|job) )*"
                        r"(?:posting|description|advertisement|ad|details|(?:more )?information|here|pdf|download)[.:]?|"

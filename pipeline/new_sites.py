@@ -239,7 +239,7 @@ JOB_WORDS = re.compile(
     r"registrar|bursar|steward|captain|pilot|relief|practitioner|staff|crew|team member|faculty|professional|handler|postdoctoral|fellow|"
     r"m[eé]canicien(?:ne)?|contrema[iî]tre|journali(?:er|[eè]re)|gardien(?:ne)?|accompagnat(?:eur|rice)|surveillante?|conduct(?:eur|rice)|ouvri(?:er|[eè]re)|planificat(?:eur|rice)|"
     r"contr[oô]leur|signaleu(?:r|se)|r[eé]dact(?:eur|rice)|[eé]lectricien(?:ne)?|soudeu(?:r|se)|gestion|stage|ergoth[eé]rapeute|orthophoniste|nutritionniste|caseworker|case management|guide|groomer|assembler|assembleu(?:r|se)|winder|responder|advocate|scheduler|pourer|millwright|maker|estimat(?:eur|rice)|constable|(?:pipe|steam) ?fitter|"
-    r"frigoriste|monteu(?:r|se)|peintre|di[eé]t[eé]tiste|technologue|calorifugeu(?:r|se)|commissionnaire|graduate|positions?|partner)s?\b", re.I)
+    r"frigoriste|monteu(?:r|se)|peintre|di[eé]t[eé]tiste|technologue|plombi(?:er|[eè]re)|hydraulicien(?:ne)?|machiniste|sauveteu(?:r|se)|geologist|chemist|hydrogeologist|geographer|statistician|economist|epidemiologist|actuary|bosun|deckhand|(?:1st|first|2nd|second|chief) mate|esthetician|hairstylist|chiropodist|audiologist|sonographer|echosonographer|medic|m[eé]diat(?:eur|rice)|charpenti(?:er|[eè]re)|caissi(?:er|[eè]re)|vendeu(?:r|se)|serveu(?:r|se)|bouch(?:er|[eè]re)|cost estimator|roofer|glazier|drywaller|butcher|calorifugeu(?:r|se)|commissionnaire|graduate|positions?|partner)s?\b", re.I)
 NOT_JOBS = re.compile(
     r"\bvolunteers?\b|\bb[eé]n[eé]vol|\bboard (?:of|member|director|governor)|\bconseil d.administration|\bapplication (?:form|process)|\bdonat(?:e|ion)s?\b|\bnewsletter|"
     r"\bprivacy policy|\btestimonials?|\bspontan[eé]e|\bjob (?:search|seekers?)|\bemployment (?:services|supports?|programs?)$|"

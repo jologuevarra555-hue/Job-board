@@ -9,7 +9,8 @@ with those settings, exactly as a collection would read it, into a folder that i
 Nothing is switched on here. found.json holds what was found; scripts/add_found.py checks it and adds it to sources.json in a chat.
 
 Everybody stays on the list until sources.json has them: who had nothing open is looked at again after some days (AGAIN), so an
-employer is found as soon as it posts its first job."""
+employer is found as soon as it posts its first job. For a careers page without readable jobs the delivery holds its outline (outline()),
+from which a chat teaches the readers a new kind of page."""
 import json
 import re
 import shutil
@@ -21,12 +22,14 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
+
+from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline import abroad, new_sites, normalize, site_check, trust, validate  # noqa: E402
-from pipeline.run import run_source  # noqa: E402
+from pipeline.run import RunResult, run_source  # noqa: E402
 from pipeline.storage import read_json, write_json_atomic  # noqa: E402
 from scripts import find_sites  # noqa: E402
 
@@ -36,6 +39,8 @@ TRIALS = 5                   # settings tried for one employer
 # days until an employer is looked at again, by what the last look showed. "found" ones wait for a chat to add them.
 AGAIN = {"ready": 30, "empty": 30, "read": 30, "watch": 7, "old": 14, "abroad": 30, "failed": 4, "crashed": 7, "no careers page": 30, "no website": 60}
 FOUND = ("ready", "empty", "read")
+LOOK = 2                     # raised when a look learns something new: who had no result with an older number is looked at again, after the others
+RESULTLESS = ("watch", "failed", "crashed")
 # switched off for a reason that a trial cannot see
 KEEP_OFF = re.compile(r"\b(?:describes? the one person|volunteer|job bank|permission|the owner (?:does not|said no)|board of other|not real|twice|same jobs as|replaced by)\b", re.I)
 SCHOOLS_AND_PUBLIC = ("private", "company", "health", "education", "university", "municipal", "city", "province", "federal", "public", "agency", "police")
@@ -98,6 +103,8 @@ def _order(lead) -> tuple:
 def due(everybody, state, today) -> list:
     def waits(lead):
         row = state.get(lead["key"])
+        if row and row["status"] in RESULTLESS and row.get("look", 1) < LOOK:
+            return False
         return bool(row) and (today - date.fromisoformat(row["day"])).days < AGAIN.get(row["status"], 7)
     return sorted((x for x in everybody if not waits(x)), key=lambda x: (x["key"] in state, *_order(x)))
 
@@ -108,7 +115,10 @@ def trial(entry, run=run_source) -> dict:
     box = Path(tempfile.mkdtemp())
     try:
         source = {**entry, "enabled": True, "max_pages_per_run": min(PAGES, entry.get("max_pages_per_run") or PAGES)}
-        result = run(source, box)
+        try:
+            result = run(source, box)
+        except (KeyError, TypeError, ValueError) as e:                      # old settings that no longer fit their reader
+            result = RunResult("fetch_failed", f"{type(e).__name__}: {e}")
         raw = read_json(box / "raw" / entry["id"] / "postings.json", default=None) or {}
         jobs = []
         for p in raw.get("postings", []):
@@ -187,6 +197,33 @@ def moved(lead, run) -> "dict | None":
     return {**got, "id": old["id"]} if got["status"] in ("ready", "read", "empty") and got["entry"]["url"] != old["url"] else None
 
 
+def outline(pages, url) -> dict:
+    """What a careers page without readable jobs is made of, for a chat that teaches the readers: its headings, its links and the other
+    sites it loads things from. Short, and without anybody's address or telephone number."""
+    html = pages.get(url)
+    if not html:
+        return {}
+    soup, here = BeautifulSoup(html, "html.parser"), urlsplit(url).hostname
+    others = []
+    for tag in soup.select("iframe[src], script[src], a[href]"):
+        try:
+            host = urlsplit(urljoin(url, (tag.get("src") or tag["href"]).strip())).hostname
+        except ValueError:
+            continue
+        if host and host != here and not find_sites.SOCIAL.search(host) and host not in others:
+            others.append(host)
+    for tag in soup.select("script, style, nav, header, footer, noscript"):
+        tag.decompose()
+
+    def words(tag):
+        text = " ".join(tag.get_text(" ").split())
+        return "" if re.search(r"@|\d{3}\W{0,2}\d{4}", text) else text[:70]
+
+    links = [f"{said} -> {a['href'].strip()[:90]}" for a in soup.select("a[href]") if (said := words(a)) and not re.match(r"\s*(?:mailto|tel|javascript):|#", a["href"], re.I)]
+    return {"headings": list(dict.fromkeys(filter(None, map(words, soup.select("h1, h2, h3, h4, h5, h6, summary, strong")))))[:14],
+            "links": list(dict.fromkeys(links))[:14], "sites": others[:10], "letters": len(" ".join(soup.get_text(" ").split()))}
+
+
 def look(lead, run=run_source) -> dict:
     """What is known about one employer after this look: {"status", "url", "entry", ...}."""
     if "entry" in lead:
@@ -208,7 +245,8 @@ def look(lead, run=run_source) -> dict:
         pages = {}
         result = find_sites.find({"name": lead["name"], "domain": lead["domain"], "start": lead["start"]}, keep=pages)
     if not pages:
-        why = " ".join((result["problems"] or [""])[-1].split())[:200]
+        first = [p for p in result["problems"] if "could not be found" not in p]     # the home page's own; the later ones are guessed addresses
+        why = " ".join((first or result["problems"] or [""])[0].split())[:200]
         gone = result["problems"] and all("could not be found" in p for p in result["problems"])
         return {"status": "no website" if gone else "failed", "why": why, "domain": lead["domain"]}
     if not result["careers_url"]:
@@ -219,13 +257,13 @@ def look(lead, run=run_source) -> dict:
             "systems": sorted({p["platform"] for p in result["platforms"]})}
     best = best_of(entries, run)
     if not best:
-        return {"status": "watch", **seen}
+        return {"status": "watch", **seen, "outline": outline(pages, result["careers_url"])}
     said, entry = best
     if said["verdict"] in FOUND and not new_sites.belongs(entry, lead["name"], lead["domain"]):
         said["flags"] = [*said["flags"], "another name on the board"]
         said["verdict"] = "read"
     kind = said["verdict"] if said["verdict"] != "nothing" else "watch"
-    return {"status": kind, **seen, **({"entry": entry} if kind != "watch" else {}), "trial": said}
+    return {"status": kind, **seen, **({"entry": entry} if kind != "watch" else {"outline": outline(pages, result["careers_url"])}), "trial": said}
 
 
 # ------------------------------------------------------------------ the whole list
@@ -239,7 +277,7 @@ def save(folder: Path, everybody, state, clock=lambda: datetime.now(timezone.utc
     names = {x["key"]: x["name"] for x in everybody}
     write_json_atomic(folder / "state.json", state)
     found = {k: {"name": names[k], **row} for k, row in state.items() if k in here and row["status"] in FOUND}
-    others = {k: {"name": names[k], **{f: row[f] for f in ("status", "url", "why", "systems", "maybe", "settings", "entry", "trial") if row.get(f)}}
+    others = {k: {"name": names[k], **{f: row[f] for f in ("status", "url", "why", "systems", "maybe", "settings", "entry", "trial", "outline") if row.get(f)}}
               for k, row in state.items() if k in here and row["status"] not in (*FOUND, "no website", "no careers page")}
     write_json_atomic(folder / "found.json", {"made": clock().isoformat(timespec="seconds"), "counts": report(everybody, state), "found": found, "others": others})
 
@@ -262,7 +300,7 @@ def run(root: Path, folder: Path, hours: float, *, say=print, look_at=look, toda
         except Exception as e:                     # noqa: BLE001 - one odd site never stops the others
             row = {"status": "crashed", "why": f"{type(e).__name__}: {e}"[:200]}
         with lock:
-            row["day"] = today.isoformat()
+            row |= {"day": today.isoformat(), "look": LOOK}
             state[lead["key"]] = row
             done[0] += 1
             jobs = (row.get("trial") or {}).get("jobs")

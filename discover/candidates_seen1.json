@@ -1,0 +1,86 @@
+{
+ "note": "Employers met while the scraper's finds were read (2026-12-31): their job boards stood under another organization's name.",
+ "candidates": [
+  {
+   "name": "Brock University",
+   "kind": "university",
+   "province": "ON",
+   "domain": "brocku.ca",
+   "start": [
+    "https://brocku.ca/careers/"
+   ]
+  },
+  {
+   "name": "West Edmonton Mall",
+   "kind": "company",
+   "province": "AB",
+   "domain": "wem.ca",
+   "start": [
+    "https://www.wem.ca/"
+   ]
+  },
+  {
+   "name": "Regina Public Library",
+   "kind": "library",
+   "province": "SK",
+   "domain": "reginalibrary.ca",
+   "start": [
+    "https://www.reginalibrary.ca/"
+   ]
+  },
+  {
+   "name": "Concordia University of Edmonton",
+   "kind": "university",
+   "province": "AB",
+   "domain": "concordia.ab.ca",
+   "start": [
+    "https://concordia.ab.ca/"
+   ]
+  },
+  {
+   "name": "HomeEquity Bank",
+   "kind": "company",
+   "province": "ON",
+   "domain": "homeequitybank.ca",
+   "start": [
+    "https://www.homeequitybank.ca/"
+   ]
+  },
+  {
+   "name": "Westbank First Nation",
+   "kind": "indigenous",
+   "province": "BC",
+   "domain": "wfn.ca",
+   "start": [
+    "https://www.wfn.ca/"
+   ]
+  },
+  {
+   "name": "Paqtnkek Mi'kmaw Nation",
+   "kind": "indigenous",
+   "province": "NS",
+   "domain": "paqtnkek.ca",
+   "start": [
+    "https://paqtnkek.ca/"
+   ]
+  },
+  {
+   "name": "Apex Industries",
+   "kind": "company",
+   "province": "NB",
+   "domain": "apexindustries.com",
+   "start": [
+    "https://www.apexindustries.com/"
+   ]
+  },
+  {
+   "name": "VerticalScope",
+   "kind": "company",
+   "province": "ON",
+   "domain": "verticalscope.com",
+   "start": [
+    "https://www.verticalscope.com/"
+   ]
+  }
+ ]
+}
