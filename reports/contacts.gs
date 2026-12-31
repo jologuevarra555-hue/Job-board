@@ -1,6 +1,7 @@
 // ---- Contact finder: looks up the contacts of employers that have none, by itself ------------------------------------
 // Runs every hour once the owner turns it on (Job sources > Contact finder). New employers in sources.json and sources the owner added
-// come first; then employers that have a general address but no copyright or legal one, once each. It reads only the employer's own
+// come first; then employers that have a general address but no copyright or legal one, once each; then, in the same order, the possible
+// future employers that came with the portal (the leads in Pending sources). It reads only the employer's own
 // public pages, picks addresses by plain pattern matching (page text is data: nothing on a page is ever followed or sent on), fills blank
 // fields only and saves them in the private spreadsheet. Nothing found here goes to GitHub. Named people are left out.
 const FINDER_HEAD = ["Source ID","Checked UTC","Tries","Result","Kind of general address","General source","Legal source"];
@@ -233,31 +234,38 @@ function finderAdd_(sheet,rows) {
   sheet.getRange(last+1,1,rows.length,7).setValues(rows);
   SpreadsheetApp.flush();
 }
-function inventory_() {                             // contacts that came with the portal itself (SOURCE_SEED)
+let inventoryRead;
+function inventory_() {                             // employers and contacts that came with the portal itself (SOURCE_SEED)
+  if (inventoryRead) return inventoryRead;
   const text = Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(SOURCE_SEED),"application/x-gzip")).getDataAsString("UTF-8");
-  return new Map((JSON.parse(text).rows || []).map(r => [r.id,r]));
+  const {rows = [],leads = []} = JSON.parse(text);
+  return inventoryRead = {known:new Map([...rows,...leads].map(r => [r.id,r])),leads};
 }
-// Whose contacts to look for now: employers without any address first, then those without a copyright or legal one.
-function finderWork_(log,config,records,known,now) {
-  const edits = new Map(records.map(r => [r.id,r.fields])), none = [], noLegal = [];
+// Whose contacts to look for now: employers without any address first, then those without a copyright or legal one, then the leads.
+function finderWork_(log,config,records,{known,leads},now) {
+  const edits = new Map(records.map(r => [r.id,r.fields])), none = [], noLegal = [], leadNone = [], leadNoLegal = [];
+  const names = new Set(config.map(s => plainName_(s.company))), hosts = new Set(config.map(s => String(s.official_domain || "").toLowerCase().replace(/^www\./,"")));
   const all = config.filter(s => s.enabled !== false).map(s => ({id:s.id,name:s.company,host:s.official_domain}))
-    .concat(records.filter(r => r.id.startsWith("manual-")).map(r => ({id:r.id,name:r.fields.name,host:siteOf_(r.fields.website)})));
+    .concat(records.filter(r => r.id.startsWith("manual-")).map(r => ({id:r.id,name:r.fields.name,host:siteOf_(r.fields.website)})))
+    .concat(leads.map(l => ({id:l.id,name:edits.get(l.id)?.name || l.name,host:siteOf_(edits.get(l.id)?.website) || l.domain,lead:true}))
+      .filter(l => !names.has(plainName_(l.name)) && !hosts.has(String(l.host || "").toLowerCase())));      // on the board by now: it has its own line
   for (const s of all) {
     const typed = edits.get(s.id) || {}, have = {...known.get(s.id),...typed}, was = log.get(s.id);
     s.host = String(s.host || "").toLowerCase().replace(/^www\./,"");
     if (!/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/.test(s.host) || blockedSource_(have)) continue;
-    if (was && (was.tries >= 3 || /found$|^Unsafe/.test(was.result) || now - Date.parse(was.at) < FINDER_WAIT[was.tries])) continue;
+    if (was && (was.tries >= 3 || /found$|^Unsafe/.test(was.result) || s.lead && /^No address/.test(was.result) || now - Date.parse(was.at) < FINDER_WAIT[was.tries])) continue;
     s.tries = (was?.tries || 0) + 1;
-    if (!have.email && !have.legal && !have.partner) { if (!("email" in typed && "legal" in typed)) none.push(s); }
-    else if (!have.legal && !("legal" in typed) && !was) noLegal.push(s);
+    if (!have.email && !have.legal && !have.partner) { if (!("email" in typed && "legal" in typed)) (s.lead ? leadNone : none).push(s); }
+    else if (!have.legal && !("legal" in typed) && !was) (s.lead ? leadNoLegal : noLegal).push(s);
   }
-  return [...none.sort((a,b) => a.tries - b.tries),...noLegal];
+  const newest = list => list.sort((a,b) => a.tries - b.tries);
+  return [...newest(none),...noLegal,...newest(leadNone),...leadNoLegal];
 }
 function saveContacts_(list) {
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    const rows = new Map(sourceRecords_("sourceList",{}).rows.map(r => [r.id,r])), known = inventory_(), changes = [];
+    const rows = new Map(sourceRecords_("sourceList",{}).rows.map(r => [r.id,r])), {known} = inventory_(), changes = [];
     for (const s of list) {
       const row = rows.get(s.id), typed = row?.fields || {}, have = {...known.get(s.id),...typed}, fields = {};
       if (blockedSource_(have)) continue;
@@ -287,12 +295,75 @@ function findContacts() {
   }
   PropertiesService.getScriptProperties().setProperty("CONTACT_FINDER",JSON.stringify({at:Date.now(),left:work.length-done}));
 }
+// What the owner's own computer found (scripts/find_contacts.py, sent by the scraper's courier): signed messages in the tab "PC contacts",
+// put there by the intake project. Column 4 of the first line holds the signing key; it is shown once, as part of the code for the computer.
+function pcSheet_() {
+  const book = SpreadsheetApp.openById(SHEET_ID);
+  return book.getSheetByName("PC contacts") || book.insertSheet("PC contacts");
+}
+function pcLink_() {
+  const key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g,"");
+  const sheet = pcSheet_();
+  sheet.getRange(1,1,1,4).setValues([["Received UTC","State","Message","'" + key]]);
+  sheet.setFrozenRows(1);
+  SpreadsheetApp.flush();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "takeInContacts").forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("takeInContacts").timeBased().everyHours(1).create();
+  return INTAKE + "." + key;
+}
+function pcRow_(r,names) {
+  const id = String(r?.id || ""), who = names.get(id);
+  if (!who) return null;                                         // not in this portal (yet)
+  const mail = v => typeof v === "string" && /^[^\s@]{1,64}@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(v) ? v : "";
+  const link = v => typeof v === "string" && v.length < 600 && /^https:\/\/[^@\s/]+(?:[/?#][^\s]*)?$/i.test(v) ? v : "";
+  const words = (v,n) => typeof v === "string" ? v.replace(/\s+/g," ").trim().slice(0,n) : "";
+  const unsafe = r.status === "unsafe", legal = unsafe ? "" : mail(r.legal), email = unsafe ? "" : mail(r.email);
+  return {id,name:who.name,host:who.host,tries:1,got:{legal,email,kind:words(r.kind,40).replace(/[^\w ]/g,""),emailAt:email && link(r.emailAt),legalAt:legal && link(r.legalAt)},
+    contact:unsafe ? "" : link(r.contact),phone:!unsafe && /^\d{3}-\d{3}-\d{4}$/.test(r.phone) ? r.phone : "",address:unsafe ? "" : words(r.address,300),
+    result:unsafe ? "Unsafe: " + words(r.why,120) : legal ? "Copyright or legal address found" : email ? "General address found"
+      : r.status === "failed" ? "Could not be read: " + words(r.why,120) : "No address published"};
+}
+// The hourly timer. It works while the portal is locked, and opens no web page of an employer.
+function takeInContacts() {
+  const start = Date.now(), sheet = pcSheet_(), last = sheet.getLastRow();
+  const waiting = last < 2 ? [] : sheet.getRange(2,1,last-1,3).getValues().map(([,state,text],i) => ({row:i+2,state,text})).filter(m => m.state === "waiting");
+  if (!waiting.length) return;
+  const res = UrlFetchApp.fetch("https://raw.githubusercontent.com/"+REPO+"/main/sources.json",{muteHttpExceptions:true});
+  if (res.getResponseCode() !== 200) { console.warn("The list of employers could not be read. Trying again in an hour."); return; }
+  const names = new Map(inventory_().leads.map(l => [l.id,{name:l.name,host:l.domain || siteOf_(l.website)}]));
+  for (const s of JSON.parse(res.getContentText()).sources) names.set(s.id,{name:s.company,host:s.official_domain});
+  const log = finderSheet_(), known = finderLog_(log), store = PropertiesService.getScriptProperties();
+  while (waiting.length && Date.now() - start < FINDER_TIME) {
+    const taken = [], list = new Map();
+    while (waiting.length && taken.length < 5 && list.size < 100) {      // a message has at most 150 employers, a save at most 250
+      const m = waiting.shift();
+      taken.push(m);
+      let said;
+      try { said = JSON.parse(m.text); } catch (_) { continue; }
+      for (const r of (Array.isArray(said.rows) ? said.rows : []).slice(0,150)) { const s = pcRow_(r,names); if (s) list.set(s.id,s); }
+      const counts = {};
+      for (const [k,v] of Object.entries(said.counts || {}).slice(0,12)) if (/^[a-z ]{1,30}$/.test(k) && Number.isInteger(v)) counts[k] = v;
+      store.setProperty("PC_CONTACTS",JSON.stringify({at:Date.parse(said.made) || 0,counts}));
+    }
+    const all = [...list.values()];
+    if (all.length) {
+      saveContacts_(all);                                        // blank fields only, never for a blocked employer
+      const news = all.filter(s => !/found$/.test(known.get(s.id)?.result || "") || /found$|^Unsafe/.test(s.result));
+      if (news.length) finderAdd_(log,news.map(s => ["'" + s.id,"'" + new Date(Date.now()).toISOString(),s.tries,s.result,s.got.kind,s.got.emailAt,s.got.legalAt]));
+    }
+    for (const m of taken) sheet.getRange(m.row,2,1,2).setValues([["taken",""]]);
+    SpreadsheetApp.flush();
+  }
+}
 function contactFinder_(data) {
   const mine = () => ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "findContacts");
   if (typeof data.on === "boolean") {
     mine().forEach(t => ScriptApp.deleteTrigger(t));
     if (data.on) ScriptApp.newTrigger("findContacts").timeBased().everyHours(1).create();
   }
+  const code = data.link === true ? pcLink_() : undefined;
+  const pc = JSON.parse(PropertiesService.getScriptProperties().getProperty("PC_CONTACTS") || "null");
   const last = JSON.parse(PropertiesService.getScriptProperties().getProperty("CONTACT_FINDER") || "{}");
-  return {on:mine().length > 0,at:last.at || 0,left:last.left || 0,rows:[...finderLog_(finderSheet_()).values()]};
+  return {code,pc,linked:ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "takeInContacts"),on:mine().length > 0,at:last.at || 0,left:last.left || 0,
+    rows:[...finderLog_(finderSheet_()).values()].map(({id,result,emailAt,legalAt}) => ({id,result,emailAt,legalAt}))};
 }

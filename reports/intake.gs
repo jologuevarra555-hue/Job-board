@@ -6,6 +6,7 @@ function doPost(e) {
   const text = (s, n) => typeof s === "string" && s.length <= n;
   const lock = LockService.getScriptLock();
   try {
+    if (e.postData?.contents.startsWith('{"contacts":')) return reply({received:contacts_(e.postData.contents)});
     if (!e.postData || e.postData.contents.length > 12000) return reject();
     const {kind, reason, details, job="", title="", employer="", requestId} = JSON.parse(e.postData.contents);
     if (!["job","site"].includes(kind) || !reasons[kind].includes(reason) ||
@@ -55,4 +56,20 @@ function doPost(e) {
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
+}
+
+// Contacts from the owner's own computer (the scraper's courier), signed with the code the owner's dashboard made (contacts.gs).
+// Nothing can be read here: a signed message is put in the private tab "PC contacts", and the dashboard checks and takes it in.
+function contacts_(body) {
+  if (body.length > 60000) return false;
+  const {contacts, sign} = JSON.parse(body), sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName("PC contacts");
+  const key = sheet ? String(sheet.getRange(1,4,1,1).getValues()[0][0]) : "";
+  if (key.length < 40 || typeof contacts !== "string" || typeof sign !== "string" || contacts.length > 45000 || !contacts.startsWith("{")) return false;
+  const right = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(contacts,key));
+  let wrong = right.length ^ sign.length;
+  for (let i = 0; i < right.length; i++) wrong |= right.charCodeAt(i) ^ sign.charCodeAt(i);
+  if (wrong || sheet.getLastRow() > 50000) return false;
+  sheet.appendRow([new Date(Date.now()).toISOString(),"waiting",contacts]);
+  SpreadsheetApp.flush();
+  return true;
 }

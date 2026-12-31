@@ -73,16 +73,29 @@ To update a deployed copy without rebuilding the private inventory, replace only
 
 `reports/contacts.gs` looks up contacts by itself. The owner turns it on once: Job sources > Contact finder > Turn on. Every hour it takes the
 employers in `sources.json`, and the sources added by hand with a website, that have no address yet; then, once each, those without a copyright or
-legal address. It reads the home page, the contact page and the copyright, legal or terms page (and a privacy or about page when nothing was found).
+legal address; last, the possible future employers in Pending sources that have a website, in the same order. It runs on Google's side, so it also
+works while the dashboard is locked or closed. It reads the home page, the contact page and the copyright, legal or terms page (and a privacy or about page when nothing was found).
 A copyright or legal address comes first, then the closest general one. Phone, contact page and postal address are filled in too.
 
 - Only blank fields are filled, never one the owner typed or cleared, and never for a paused or blocked employer.
 - Addresses must be on the employer's own site and name. Addresses that look like a person's are left out.
 - Safety is as in `docs/HANDOFF.md`: public pages only, pauses between pages, no redirect to another site, no broken certificate, a look-up in Cloudflare's
   list of reported sites, and a page with text written to steer an AI is skipped. Page text is only searched for patterns.
-- The tab "Contact finder" of the private spreadsheet has one line for each check: result and source pages. Three tries, after 1 and 14 days.
+- The tab "Contact finder" of the private spreadsheet has one line for each check: result and source pages. Three tries, after 1 and 14 days
+  (a future employer that publishes nothing: one).
 - Sites that refuse a plain download or need a browser stay "Could not be read". A chat can read those (see Collected emails).
 - Nothing it finds goes to GitHub. It works about 2.5 minutes an hour, inside Google's daily limit for timers.
+
+### Contacts from the owner's computer
+
+The owner's job scraper (`docs/SCRAPER_PLAN.md`, "Contacts") looks up contacts with `scripts/find_contacts.py` and sends them here. It reaches more sites than the
+finder above, because it has a browser. Once it works, the owner can turn the finder above off.
+
+- Setup: paste and deploy both the intake and the owner script, then Job sources > Contact finder > Connect my computer. That makes a signing key, turns on
+  the hourly timer `takeInContacts`, and shows one line for the scraper's window. The key is shown once. Make a new code ends the old one.
+- The intake project puts a signed message in the tab "PC contacts" of the private spreadsheet; anything unsigned is refused. The key allows putting in, never reading.
+- The timer checks every value again, fills blank fields only, leaves paused and blocked employers alone, and writes the results to the tab "Contact finder". It also
+  works while the dashboard is locked. A message that was taken in is emptied.
 
 ### Collected emails
 

@@ -209,7 +209,7 @@ window.jobSources=(()=>{
   function robotCard(){
     const card=box("js-panel",el("h2","Contact finder")),count=rx=>finder.rows.filter(r=>rx.test(r.result)).length;
     if(finder.problem){card.append(el("p","The contact finder could not be reached: "+finder.problem));return card}
-    card.append(el("p",finder.on?"On. Every hour it looks up new job sites: a copyright or legal email first, a general one if there is none, and phone and address."
+    card.append(el("p",finder.on?"On. Every hour, also while this portal is locked or closed, it looks up new job sites first and possible future employers last: a copyright or legal email, a general one, phone and address."
       :"Off. Turn it on to look up the contacts of new job sites by itself, every hour."));
     if(finder.at)card.append(el("p","Last check "+new Date(finder.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
       (finder.left?fmt(finder.left)+" still in line. ":"nobody left in line. ")+"Copyright or legal email: "+fmt(count(/^Copyright/))+". General email only: "+
@@ -219,8 +219,25 @@ window.jobSources=(()=>{
       try{finder=await api("contactFinder",{on:!finder.on});merge();notice=finder.on?"The contact finder is on. The first check starts within an hour.":"The contact finder is off."}
       catch(e){notice="Nothing was changed. "+e.message}
       render();
-    },finder.on?"":"primary");
-    card.append(b);return card;
+    });
+    const pc=finder.pc,c=pc?.counts||{};
+    card.append(b,el("h3","Your computer's job scraper"),el("p",pc?"Last report "+new Date(pc.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
+      fmt((c.employers||0)-(c["not looked at yet"]||0))+" of "+fmt(c.employers||0)+" employers looked up. With a copyright or legal email: "+fmt(c.legal||0)+
+      ". With a general email only: "+fmt(c.general||0)+". Unsafe, skipped: "+fmt(c.unsafe||0)+"."
+      :finder.linked?"Connected. Nothing has arrived yet. The first contacts come within about two hours after you start the scraper."
+      :"Not connected. It can look up contacts while it collects jobs, and send them here in private."));
+    if(finder.code){
+      const line=el("input");line.readOnly=true;line.value="scraper contacts "+finder.code;line.setAttribute("aria-label","Command for your computer");line.onclick=()=>line.select();
+      card.append(el("p","Copy this line, paste it in the black window on your computer and press Enter. It is shown only once. Keep it private."),line);
+    }
+    const connect=button(finder.linked?"Make a new code":"Connect my computer",async()=>{
+      if(finder.linked&&!confirm("The code your computer uses now will stop working. Make a new one?"))return;
+      connect.disabled=true;
+      try{finder=await api("contactFinder",{link:true});merge();notice="The code is ready."}
+      catch(e){notice="Nothing was changed. "+e.message}
+      render();
+    },finder.linked?"":"primary");
+    card.append(connect);return card;
   }
   function overview(){
     const existing=rows.filter(r=>r.existing),pending=rows.filter(r=>!r.existing);

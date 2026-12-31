@@ -157,6 +157,13 @@ In step 6, begin with employers that only robots.txt kept out (UKG lists, for ex
 - *Measured* on 1,180 saved careers pages of employers whose settings were made by hand: the same or some of the same jobs on about 70%, no settings on about 25%.
   Those go on the weekly list ("watch"); better patterns in `new_sites.py` reach the scraper at its next turn, without a new set-up.
 
+**Contacts (built 2026-12-31; the owner wants the contacts of new job sites collected together with the sites):**
+- *Who:* the employers that are switched on, then those the searcher just found job sites for, then the rest of the lists with a website.
+- *How:* at the start of each turn, for at most an hour, the searcher runs `scripts/find_contacts.py` from the newest `main`: a copyright or legal address first,
+  else a general one, telephone, postal address, contact page. Never an address that looks like a person's. Found: again after 3 to 6 months; nothing published: after 2.
+- *Private:* contacts never go to GitHub, not even to `job-inbox`. The courier sends them, signed, to the owner's private dashboard. See "Contacts from the
+  owner's computer" in `reports/README.md`. Never print them in a log, and never commit them.
+
 **For step 5:**
 - Only one place may collect at a time. The hourly Workday catch-up moves too.
 - The site is now published after the GitHub workflow "Collect jobs". Saves from the owner's computer need their own trigger. This is a workflow file, so

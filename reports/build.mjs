@@ -36,7 +36,8 @@ export function bundles(sheet, email, inventory = {}) {
     .replace('<script src="/inbox.js"></script>',()=>"<script>"+read("public/inbox.js")+"</script>");
   return {
     intake:common+read("../ui/reasons.js").replace("export const","const")+"\n"+read("intake.gs"),
-    owner:common+"const OWNER = "+JSON.stringify(email.toLowerCase())+";\nconst INBOX = "+
+    owner:common+"const OWNER = "+JSON.stringify(email.toLowerCase())+";\nconst INTAKE = "+
+      JSON.stringify(read("../scripts/build_site.py").match(/^REPORTS = "([\w-]+)"/m)[1])+";\nconst INBOX = "+
       JSON.stringify(html)+";\n"+read("owner.gs")+"\n"+read("sources.gs")+"\n"+read("contacts.gs")+"\nconst SOURCE_SEED = "+JSON.stringify(seed)+";\n"
   };
 }

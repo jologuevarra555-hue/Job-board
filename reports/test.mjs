@@ -35,7 +35,7 @@ function fixture(beforePair) {
     Utilities:{
       DigestAlgorithm:{SHA_256:"sha256"},MacAlgorithm:{HMAC_SHA_1:"sha1"},
       computeDigest:(alg,s)=>createHash(alg).update(s).digest(),
-      base64Encode:b=>b.toString("base64"),base64EncodeWebSafe:b=>b.toString("base64url"),
+      base64Encode:b=>b.toString("base64"),base64EncodeWebSafe:b=>Buffer.from(b).toString("base64").replace(/\+/g,"-").replace(/\//g,"_"),
       computeHmacSignature:(alg,c,k)=>new Int8Array(createHmac(alg,Buffer.from(k)).update(Buffer.from(c)).digest()),
       Charset:{UTF_8:"utf8"},
       computeHmacSha256Signature:(value,key)=>Array.from(new Int8Array(createHmac("sha256",key).update(value).digest()))
@@ -463,11 +463,11 @@ test("collection health explains a missing file or GitHub trouble and stays lock
   assert.throws(()=>locked.review("health",{}),/Locked/);
 });
 
-function finderFixture(sites,config,records=[],now=Date.parse("2026-12-31T12:00:00Z")) {
+function finderFixture(sites,config,records=[],now=Date.parse("2026-12-31T12:00:00Z"),leads=[]) {
   const {owner} = fixture(), tabs = {}, asked = [], triggers = [], store = owner.PropertiesService.getScriptProperties();
   const tab = name => tabs[name] ||= {rows:[],getLastRow(){return this.rows.length},getMaxRows:()=>1e6,appendRow(r){this.rows.push(r)},setFrozenRows(){},
-    getRange(start,col,n){return {getValues:()=>this.rows.slice(start-1,start-1+n),
-      setValues:list=>list.forEach((r,i)=>{this.rows[start-1+i]=r.map(v=>typeof v==="string"?v.replace(/^'/,""):v)})}}};
+    getRange(start,col,n,width){return {getValues:()=>this.rows.slice(start-1,start-1+n).map(r=>r.slice(col-1,col-1+width)),
+      setValues:list=>list.forEach((r,i)=>{const row=this.rows[start-1+i]||=[];r.forEach((v,j)=>{row[col-1+j]=typeof v==="string"?v.replace(/^'/,""):v})})}}};
   owner.Date = class extends Date { constructor(...a){super(...(a.length?a:[now]))} static now(){return now} };
   owner.SpreadsheetApp = {openById:()=>({getSheetByName:tab}),flush(){}};
   owner.Utilities = {...owner.Utilities,sleep(){},newBlob:b=>b,base64Decode:t=>Buffer.from(t,"base64"),ungzip:b=>({getDataAsString:()=>gunzipSync(b).toString()})};
@@ -483,8 +483,10 @@ function finderFixture(sites,config,records=[],now=Date.parse("2026-12-31T12:00:
     return page === undefined ? answer(404,"") : page.to ? answer(301,"",{location:page.to}) : answer(200,page);
   };
   owner.UrlFetchApp = {fetch:get,fetchAll:list=>list.map(r=>{assert.equal(r.followRedirects??false,false);return get(r.url)})};
+  const real = owner.inventory_;
+  owner.inventory_ = () => ({known:new Map(leads.map(l=>[l.id,l])),leads});
   if (records.length) owner.sourceRecords_("sourceSave",{changes:records});
-  return {owner,tabs,asked,triggers,store,later:ms=>{now+=ms},saved:()=>Object.fromEntries(owner.sourceRecords_("sourceList",{}).rows.map(r=>[r.id,JSON.parse(JSON.stringify(r.fields))])),
+  return {owner,real,tabs,asked,triggers,store,later:ms=>{now+=ms},saved:()=>Object.fromEntries(owner.sourceRecords_("sourceList",{}).rows.map(r=>[r.id,JSON.parse(JSON.stringify(r.fields))])),
     results:()=>Object.fromEntries([...owner.finderLog_(tab("Contact finder")).values()].map(r=>[r.id,r.result]))};
 }
 const employer = (id,extra={}) => ({id,company:"Firm "+id,official_domain:id+".ca",...extra});
@@ -535,6 +537,23 @@ test("the contact finder skips unsafe sites and never touches what the owner typ
   assert.deepEqual([s.typed.email,s.typed.legal],["me@typed.ca","legal@typed.ca"]);
   assert.equal(s["manual-1"].email,"office@mine.ca");
 });
+test("the contact finder takes possible future employers last, and works while the portal is locked",()=>{
+  const leads = [["lead-a","Later One","later.ca"],["lead-b","Now On Board","onboard.ca"],["lead-c","No Site",""],["lead-d","Nothing There","nothing.ca"],["lead-e","Has General","general.ca"]]
+    .map(([id,name,domain])=>({id,name,domain,website:domain?"https://"+domain+"/":""}));
+  const f = finderFixture({"https://board.ca/":"info@board.ca","https://later.ca/":"info@later.ca","https://nothing.ca/":"none","https://general.ca/":"legal@general.ca",
+    "https://onboard.ca/":"info@onboard.ca"},[employer("board"),employer("onboard",{company:"Now on board"})],
+    [{id:"lead-e",version:0,fields:{name:"Has General",website:"https://general.ca/",email:"info@general.ca"}}],undefined,leads);
+  assert.ok(f.real().leads.length > 1000);                                   // the list that comes with the portal can be read
+  assert.throws(()=>f.owner.review("contactFinder",{}),/Locked/);
+  f.owner.findContacts();
+  const s = f.saved(), order = f.tabs["Contact finder"].rows.slice(1).map(r=>r[0]);
+  assert.deepEqual([...new Set(order)],["board","onboard","lead-a","lead-d","lead-e"]);
+  assert.equal(s["lead-a"].email,"info@later.ca");
+  assert.deepEqual([s["lead-e"].email,s["lead-e"].legal],["info@general.ca","legal@general.ca"]);
+  assert.equal(s.onboard.email,"info@onboard.ca");
+  f.later(30*86400000); f.owner.findContacts();
+  assert.equal(f.asked.filter(u=>u==="https://nothing.ca/").length,1);
+});
 test("only the unlocked owner can turn the contact finder on or off",()=>{
   const f = finderFixture({},[],[],60000);
   assert.equal(f.owner.review("contactFinder",{}).on,false);
@@ -544,6 +563,49 @@ test("only the unlocked owner can turn the contact finder on or off",()=>{
   assert.equal(f.owner.review("contactFinder",{on:false}).on,false);
   f.owner.review("lock",{});
   assert.throws(()=>f.owner.review("contactFinder",{on:true}),/Locked/);
+});
+test("contacts from the owner's computer: signed messages only, blank fields only, checked before they are saved",()=>{
+  const f = finderFixture({},["new","typed","blocked","none","bad"].map(id=>employer(id)),[{id:"typed",version:0,fields:{name:"Typed",email:"me@typed.ca"}}],60000,
+    [{id:"lead-a",name:"Later",domain:"later.ca",website:"https://later.ca/"}]);
+  f.tabs["Job sources"].rows.push(["blocked",1,"x",JSON.stringify({name:"Blocked",permission:"Do Not Collect"}),"x"]);
+  let n = 0;
+  f.owner.Utilities.getUuid = () => `${++n}2345678-1234-1234-1234-123456789012`;
+  assert.equal(f.owner.review("contactFinder",{}).linked,false);
+  const {code,linked} = f.owner.review("contactFinder",{link:true});
+  assert.equal(linked,true);
+  assert.equal(f.owner.review("contactFinder",{}).code,undefined);                              // shown once
+  const [address,key] = code.split("."), box = f.tabs["PC contacts"];
+  assert.match(readFileSync(new URL("../scripts/build_site.py",import.meta.url),"utf8"),new RegExp(`^REPORTS = "${address}"`,"m"));
+  const {intake} = fixture();
+  intake.SpreadsheetApp = f.owner.SpreadsheetApp;
+  intake.Date = f.owner.Date;
+  const send = (said,k=key) => { const contacts = typeof said === "string" ? said : JSON.stringify(said);
+    return intake.doPost({postData:{contents:JSON.stringify({contacts,sign:createHmac("sha256",k).update(contacts).digest("base64url") + "="})}}).received; };
+  const rows = [
+    {id:"new",status:"legal",legal:"legal@new.ca",legalAt:"https://new.ca/legal",email:"info@new.ca",phone:"416-555-0100",contact:"https://new.ca/contact",address:"1 Main St"},
+    {id:"typed",status:"general",email:"info@typed.ca",phone:"=1+1",contact:"javascript:x"},{id:"blocked",status:"general",email:"info@blocked.ca"},
+    {id:"lead-a",status:"general",email:"info@later.ca"},{id:"none",status:"none"},{id:"bad",status:"unsafe",why:"reported",email:"info@bad.ca"},{id:"stranger",status:"general",email:"a@b.ca"}];
+  const said = {made:"2026-12-31T10:00:00+00:00",counts:{employers:9,legal:1,"<b>":3},rows};
+  assert.equal(send(said,"x".repeat(64)),false);
+  assert.equal(send("no json"),false);
+  assert.equal(send("{" + "x".repeat(46000)),false);
+  assert.equal(box.rows.length,1);
+  assert.equal(send("{broken"),true);
+  assert.equal(send(said),true);
+  f.owner.review("lock",{});
+  f.owner.takeInContacts();                                                                    // works while it is locked
+  const s = f.saved(), r = f.results();
+  assert.deepEqual(s.new,{name:"Firm new",website:"https://new.ca/",legal:"legal@new.ca",email:"info@new.ca",contact:"https://new.ca/contact",phone:"416-555-0100",address:"1 Main St"});
+  assert.deepEqual([s.typed.email,s.typed.phone,s.typed.contact],["me@typed.ca",undefined,undefined]);
+  assert.equal(s["lead-a"].email,"info@later.ca");
+  assert.deepEqual([s.blocked.email,s.bad,s.none,s.stranger],[undefined,undefined,undefined,undefined]);
+  assert.deepEqual([r.new,r.none,r.bad],["Copyright or legal address found","No address published","Unsafe: reported"]);
+  assert.deepEqual(box.rows.slice(1).map(x=>[x[1],x[2]]),[["taken",""],["taken",""]]);
+  assert.deepEqual(JSON.parse(f.store.getProperty("PC_CONTACTS")).counts,{employers:9,legal:1});
+  const lines = f.tabs["Contact finder"].rows.length;
+  f.owner.takeInContacts();
+  assert.equal(f.tabs["Contact finder"].rows.length,lines);
+  assert.equal(f.asked.length,0);
 });
 test("collected emails come once, only from the owner's own sheets on the list",()=>{
   const {owner}=fixture(),mine="M".repeat(44),other="O".repeat(44);
