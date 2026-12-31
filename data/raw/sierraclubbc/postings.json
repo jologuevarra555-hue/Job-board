@@ -1,0 +1,34 @@
+{
+  "source_id": "sierraclubbc",
+  "company": "Sierra Club BC",
+  "listing_url": "https://sierraclub.bc.ca/about/join-our-team/",
+  "retrieved_at": "2026-12-31T08:19:01+00:00",
+  "listing_sha256": "d527265a284301aae97f9a5de9c2d18fd3164725511704530e4110890b5236bd",
+  "listing_count": 1,
+  "postings": [
+    {
+      "canonical_url": "https://scbc-qa-space-hetzner.sfo3.digitaloceanspaces.com/content/uploads/2026/12/18222358/Communications-and-Design-Specialist.pdf",
+      "source_job_id": null,
+      "title": "Communications and Design Specialist",
+      "section": null,
+      "company": "Sierra Club BC",
+      "posting_url": "https://sierraclub.bc.ca/about/join-our-team/",
+      "listing_url": "https://sierraclub.bc.ca/about/join-our-team/",
+      "application_url": null,
+      "first_seen": "2026-12-31T08:19:01+00:00",
+      "last_seen": "2026-12-31T08:19:01+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://scbc-qa-space-hetzner.sfo3.digitaloceanspaces.com/robots.txt: HTTP 403; Scrapling backup could not read it either (download: HTTP 403; browser: HTTP 403)",
+      "structured": {
+        "title": "Communications and Design Specialist"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    }
+  ]
+}
