@@ -2,9 +2,9 @@
   "source_id": "aspenpharma",
   "company": "Aspen Pharmacare Canada",
   "listing_url": "https://aspenpharma.ca/careers/",
-  "retrieved_at": "2026-12-31T08:21:36+00:00",
-  "listing_sha256": "5e66600e03b44348f4ae34b427000f686b6768e1796fbdc262bd3084a8970a72",
-  "listing_count": 1,
+  "retrieved_at": "2026-12-31T18:19:13+00:00",
+  "listing_sha256": "7f08c1e2a76a1964b9e46962da98d410f87443ca10de5f7cee9e8cae2c36814b",
+  "listing_count": 2,
   "postings": [
     {
       "canonical_url": "https://aspenpharma.ca/careers/#supply-chain-intern",
@@ -16,7 +16,7 @@
       "listing_url": "https://aspenpharma.ca/careers/",
       "application_url": null,
       "first_seen": "2026-12-31T08:21:36+00:00",
-      "last_seen": "2026-12-31T08:21:36+00:00",
+      "last_seen": "2026-12-31T18:19:13+00:00",
       "listed_now": true,
       "document_text": "If you are interested in submitting an application, click below for a job description.\nDownload Job Description\nTo submit your application, please use the button below. Please include your CV in PDF as an attachment and we will retain your inquiry for future consideration.\nSubmit Application",
       "document_sha256": "4f7aabd07b2c051a2111aa0b5405d86d83db03f7396b7ecaeb2ff2d22e73ebcb",
@@ -26,6 +26,31 @@
       "structured": {
         "title": "Supply Chain Intern",
         "source_job_id": "supply-chain-intern"
+      },
+      "listing_row": {
+        "closing_text": null
+      }
+    },
+    {
+      "canonical_url": "https://aspenpharma.ca/careers/#general-applications-business-leader-primary-care",
+      "source_job_id": "general-applications-business-leader-primary-care",
+      "title": "General Applications - Business Leader, Primary Care",
+      "section": null,
+      "company": "Aspen Pharmacare Canada",
+      "posting_url": "https://aspenpharma.ca/careers/",
+      "listing_url": "https://aspenpharma.ca/careers/",
+      "application_url": null,
+      "first_seen": "2026-12-31T18:19:13+00:00",
+      "last_seen": "2026-12-31T18:19:13+00:00",
+      "listed_now": true,
+      "document_text": "We are always interested in candidates for our sales department. If you are interested in submitting an application, click below for a job description.\nDownload Job Description\nTo submit your application, please use the button below. Please include your CV in PDF as an attachment and we will retain your inquiry for future consideration.\nSubmit Application",
+      "document_sha256": "c76d09211ddc60159a6fade62b17bf43992dd3b100d4f9b2ade612b3ef8a8868",
+      "document_pages": null,
+      "document_fetched_at": "2026-12-31T18:19:13+00:00",
+      "retrieval_error": null,
+      "structured": {
+        "title": "General Applications - Business Leader, Primary Care",
+        "source_job_id": "general-applications-business-leader-primary-care"
       },
       "listing_row": {
         "closing_text": null
