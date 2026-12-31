@@ -224,13 +224,28 @@ class Workday(unittest.TestCase):
         def get(url, **kw):
             gets.append(url)
             return fetched(DETAIL, url)
-        for own, lists, jobs in ((None, 6, 15), ("1", 16, 30)):
+        for own, lists, jobs in ((None, 6, 15), ("1", 50, 30)):
             asked.clear()
             gets.clear()
             with tempfile.TemporaryDirectory() as tmp, mock.patch("pipeline.own_scraper.on", return_value=bool(own)):
                 workday.fetch_source(dict(SRC, slow=True, max_pages_per_run=15), tmp, fetch_fn=get, robots_fn=lambda u: True,
                                      sleep=lambda s: None, post_fn=post, now=lambda: 0)
             self.assertEqual((len(asked), len(gets)), (lists, jobs))
+
+    def test_the_owners_computer_closes_what_left_a_long_list(self):       # TD, 2026-12-31: 1,645 jobs, not one ever closed
+        jobs = list(range(1000))
+
+        def post(url, payload, **kw):
+            o = payload["offset"]
+            return fetched({"total": len(jobs) if o == 0 else 0, "jobPostings": [
+                {"title": f"J{i}", "externalPath": f"/job/x_R{i}", "bulletFields": [f"R{i}"]} for i in jobs[o:o + 20]]})
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("pipeline.own_scraper.on", return_value=True):
+            for _ in range(2):
+                r = workday.fetch_source(dict(SRC, slow=True), tmp, fetch_fn=lambda u, **k: fetched(DETAIL, u), robots_fn=lambda u: True,
+                                         sleep=lambda s: None, post_fn=post, now=lambda: 0)
+                closed = [p["title"] for p in r.postings if not p["listed_now"]]
+                jobs.remove(500) if 500 in jobs else None
+        self.assertEqual((r.status, closed), ("ok", ["J500"]))
 
     def test_slow_mode_stops_at_the_first_refusal(self):
         from pipeline.fetch import FetchError

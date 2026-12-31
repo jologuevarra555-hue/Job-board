@@ -221,8 +221,9 @@ def named(facets: dict, names: dict) -> dict:
 
 SLOW_LIST_PAGES = 5      # list pages a "slow" employer reads per run besides the first (newest jobs)
 # The owner's computer reads each employer some 8 times a day instead of every hour, from an address that Workday trusts more: it takes
-# more each time (2026-12-30). It still stops at the first refusal.
-OWN_SCRAPER = {"list_pages_per_run": 15, "max_pages_per_run": 30}
+# more each time (2026-12-30), and the whole list since 2026-12-31. Jobs are only closed after a reading of the whole list, so with a slice of
+# 320 not one job of TD, CIBC, BMO and six others had ever been closed. It still pauses between pages and stops at the first refusal.
+OWN_SCRAPER = {"list_pages_per_run": 250, "max_pages_per_run": 30}
 
 
 def list_offsets(source, now, total):
