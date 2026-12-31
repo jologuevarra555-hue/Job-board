@@ -271,9 +271,7 @@ class EverySiteTest(unittest.TestCase):
         self.assertIn("patchright", calls[1])
 
 
-class ScraplingBeforeFirecrawlTest(unittest.TestCase):
-    """Firecrawl's free pages are limited, so Scrapling (free, no limit) always goes first and Firecrawl is the last
-    resort (owner's request, 2026-12-21)."""
+class PagesThatNeedABrowserTest(unittest.TestCase):
     def setUp(self):
         sf.reset_backup(on=True)
         self.addCleanup(sf.reset_backup)
@@ -287,8 +285,7 @@ class ScraplingBeforeFirecrawlTest(unittest.TestCase):
         def render(url, **k):
             calls.append("scrapling")
             return fetch_mod.Fetched(url, url, 200, "text/markdown", text, "h", "t")
-        with mock.patch.object(sf, "render_backup", render), mock.patch.dict("os.environ", {"FIRECRAWL_API_KEY": "k"}), \
-                mock.patch("pipeline.firecrawl.scrape", lambda u: calls.append("firecrawl")):
+        with mock.patch.object(sf, "render_backup", render):
             got = gc_jobs.read_outside_page("https://dept.example.ca/job", lambda u, **k: thin)
         self.assertEqual(calls, ["scrapling"])
         self.assertIn("Job posting", got)
@@ -304,9 +301,7 @@ class ScraplingBeforeFirecrawlTest(unittest.TestCase):
         def render(url, **k):
             calls.append("scrapling")
             return answer(b"<html><body><pre>" + htmlmod.escape(fx("cfseu_posts.json").decode()).encode() + b"</pre></body></html>", url)
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(sf, "render_backup", render), \
-                mock.patch.dict("os.environ", {"FIRECRAWL_API_KEY": "k"}), \
-                mock.patch("pipeline.firecrawl.scrape", lambda *a, **k: calls.append("firecrawl")):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(sf, "render_backup", render):
             r = cfseu_wordpress.fetch_source(SOURCES["cfseu"], d, fetch_fn=lambda u, **k: answer(check, u),
                                              robots_fn=lambda u: True, sleep=lambda s: None)
         self.assertEqual(r.status, "ok", r.message)

@@ -652,9 +652,6 @@ function efficiencyView() {
     }
     panel.append(pair);
   }
-  const fc = health.report && health.report.firecrawl;
-  if (fc) panel.append(node("p", "Firecrawl pages used in " + fc.month + ": " + fmt(fc.pages) +
-    " (the paid reader used for the City of Grande Prairie)."));
 }
 function advice() {
   const todo = [];

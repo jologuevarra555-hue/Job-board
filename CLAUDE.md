@@ -26,8 +26,8 @@ The board must feel legitimate: real, well-known employers only.
 The goal is to get every job from employers' official job sites, as long as it is **safe for the owner**.
 - **Allowed:** reading a public job page although robots.txt says no, it answers "forbidden" (403) or 429, it carries a "noindex" tag, or it shows
   a robot check. Reading like a normal browser, solving a robot check and using a proxy are allowed too.
-- **Order: plain download first, then Scrapling, then Firecrawl** only as the last resort. The owner plans to make their own version of Scrapling the
-  only reader: see `docs/SCRAPER_PLAN.md`.
+- **Order: plain download first, then Scrapling.** Firecrawl is no longer used (owner's decision, 2026-12-31). The owner's own version of Scrapling
+  collects the jobs: see `docs/SCRAPER_PLAN.md`.
 - **Not allowed: anything dangerous.** Do not read a site, and tell the owner, when it is fake or a scam, is reported for viruses or phishing, has a broken
   security certificate, sends visitors to a strange address, or wants a program downloaded. Never run or open a file that a job site hands out, other than
   reading a posting (web page, data or PDF).

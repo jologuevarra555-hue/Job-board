@@ -7,9 +7,8 @@ The City publishes its open jobs on its own website as a table: Title (a link), 
 https://cityofgp.startdate.ca/#/career/info/public/<id>, a JavaScript application: a plain download of a posting gets an
 empty page. The portal has no robots.txt.
 
-The table is read every run. The posting text is read with Scrapling first (pipeline/scrapling_fetch.py, a free browser on
-the GitHub runner), which returns the portal page as Markdown. Firecrawl (pipeline/firecrawl.py) is the last resort, when
-Scrapling cannot read a page and the FIRECRAWL_API_KEY secret is set. With neither, the jobs keep the table's details only and show no posting text.
+The table is read every run. The posting text is read with Scrapling (pipeline/scrapling_fetch.py, a free browser), which
+returns the portal page as Markdown. Without it, the jobs keep the table's details only and show no posting text.
 No HTTP happens in this module's parsing (see html_pages.py)."""
 import os
 import re
@@ -18,13 +17,13 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
-from .. import firecrawl, scrapling_fetch
-from ..fetch import SHOWED_CHECK, FetchError
+from .. import scrapling_fetch
+from ..fetch import FetchError
 from ..urls import absolute
 from .goa_successfactors import parse_long_date
 from . import html_pages
 
-JOB_PAGES = False          # True for a run with FIRECRAWL_API_KEY set (set in fetch_source)
+JOB_PAGES = False          # True for a run that can use Scrapling (set in fetch_source)
 PORTAL = "cityofgp.startdate.ca"
 PUBLIC = re.compile(r"^/career/info/public/(\d+)$")
 
@@ -134,7 +133,7 @@ def _fields(md: str) -> dict:
 
 
 def parse_job_page(md, url):
-    """A posting as Firecrawl returns it (Markdown) -> the fields html_pages.py expects."""
+    """A posting as Scrapling returns it (Markdown) -> the fields html_pages.py expects."""
     titles = [l[2:].strip() for l in md.splitlines() if l.startswith("# ") and "sorry" not in l.lower()]
     if not titles:
         raise ParseError("the posting's title was not found: the page may not have finished loading")
@@ -155,63 +154,37 @@ def parse_job_page(md, url):
             "text": "\n".join(extra + [text])}
 
 
-PAGE_GONE = {404, 410}      # the posting itself is gone: no point asking the backup
-
-
 def read_posting(url):
-    """A portal posting as Markdown: Scrapling first (free, no limit); Firecrawl only when Scrapling is not available or
-    cannot read it, so Firecrawl's monthly pages are kept for the rare page Scrapling fails on. A posting that is gone
-    (404) is not asked again of the other reader."""
-    first = None
-    if scrapling_fetch.ready():
-        try:
-            return scrapling_fetch.scrape(url)
-        except FetchError as e:
-            if e.status in PAGE_GONE or not firecrawl.api_key():
-                raise
-            first = e
-    try:
-        return firecrawl.scrape(url)
-    except FetchError as e:
-        raise FetchError(f"Scrapling: {first}; Firecrawl: {e}" if first else str(e), status=e.status)
+    """A portal posting as Markdown, read by Scrapling."""
+    if not scrapling_fetch.ready():
+        raise FetchError(f"{url}: this page needs a browser, and Scrapling is not installed")
+    return scrapling_fetch.scrape(url)
 
 
 VERIFYING = re.compile(r"request is being verified|One moment, please", re.I)
 
 
 def fetch_source(source, out_root, **kw):
-    """Reads the City's table; and each posting through Scrapling or, as the last resort, Firecrawl (portal addresses only).
-    With neither available the jobs keep the table's details only."""
+    """Reads the City's table; and each posting through Scrapling (portal addresses only). Without Scrapling the jobs keep the
+    table's details only."""
     global JOB_PAGES
-    JOB_PAGES = bool(firecrawl.api_key()) or scrapling_fetch.available() or scrapling_fetch.backup_on()
-    scrape = kw.pop("scrape_fn", None) or (firecrawl.scrape if firecrawl.api_key() else None)
-    if scrape or scrapling_fetch.backup_on():
+    JOB_PAGES = scrapling_fetch.available() or scrapling_fetch.backup_on()
+    if scrapling_fetch.backup_on():
         first = kw.get("fetch_fn") or html_pages.default_fetch
 
         def checked(url, **fkw):
             # The City's site sometimes shows GitHub's computers a "please wait, verifying" page instead of the job
-            # table (seen 2026-12-15/16). Scrapling's browser then reads the same public page; Firecrawl only if that
-            # fails too (owner approved, inside the monthly ceiling in firecrawl.py).
+            # table (seen 2026-12-15/16). Scrapling's browser then reads the same public page.
+            got = first(url, **fkw)
+            if urlsplit(url).netloc == PORTAL or not VERIFYING.search(got.body[:5000].decode("utf-8", errors="replace")):
+                return got
             try:
-                got = first(url, **fkw)
-            except FetchError as e:                       # Scrapling's browser met the same page (fetch.py)
-                if urlsplit(url).netloc == PORTAL or SHOWED_CHECK not in str(e) or not scrape:
-                    raise
-                return scrape(url, raw=True)
-            if urlsplit(url).netloc != PORTAL and VERIFYING.search(got.body[:5000].decode("utf-8", errors="replace")):
-                problem = None
-                if scrapling_fetch.backup_on():
-                    try:
-                        page = scrapling_fetch.render_backup(url, raw=True)
-                        if not VERIFYING.search(page.body[:5000].decode("utf-8", errors="replace")):
-                            return page
-                        problem = "Scrapling also got the verifying page"
-                    except FetchError as e:
-                        problem = f"Scrapling: {e}"
-                if not scrape:
-                    raise FetchError(f"{url}: the site showed a robot check ({problem})")
-                return scrape(url, raw=True)
-            return got
+                page = scrapling_fetch.render_backup(url, raw=True)
+            except FetchError as e:
+                raise FetchError(f"{url}: the site showed a robot check (Scrapling: {e})")
+            if VERIFYING.search(page.body[:5000].decode("utf-8", errors="replace")):
+                raise FetchError(f"{url}: the site showed a robot check (Scrapling also got the verifying page)")
+            return page
         kw["fetch_fn"] = checked
     if JOB_PAGES:
         plain = kw.get("fetch_fn") or html_pages.default_fetch

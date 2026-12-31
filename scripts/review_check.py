@@ -47,7 +47,7 @@ RULES = {
         level="danger", title="Reaches for passwords or keys",
         why="This change reads a GitHub key, a password or a stored secret, or looks inside git's own settings where "
             "the robot's key is kept. Job board code never needs these. It is how a tricked chat would try to steal a key.",
-        check="Look at the lines below. Do they only name a key the project already uses (such as the Firecrawl key), "
+        check="Look at the lines below. Do they only name a key the project already uses, "
               "for a reason the chat explained?",
         advice="Reject unless you asked for this exact change and recognise the key it uses."),
     "run_code": dict(
@@ -146,7 +146,7 @@ RUN = re.compile(
     r"document\.write\s*\(|set(?:Timeout|Interval)\s*\(\s*[\"'`]|import\s*\(\s*[\"'`]https?:|"
     r"(?:curl|wget)\b[^|\n]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|base64\s+(?:-d|--decode)[^|\n]*\|\s*(?:ba)?sh\b")
 URL = re.compile(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
-# Tests may set a pretend Firecrawl key, but have no business with the keys that can change the project.
+# Tests may set a pretend key, but have no business with the keys that can change the project.
 PROJECT_KEYS = re.compile(r"GITHUB_TOKEN|GH_TOKEN|ACTIONS_(?:RUNTIME|ID_TOKEN|CACHE)|extraheader|includeIf|\.git/config|"
                           r"git-credentials|\.netrc|credential\.helper|REVIEW_KEY", re.I)
 FACING = ("ui/", "reports/", "scripts/build_site.py")              # loaded by visitors' browsers or the dashboard
@@ -156,7 +156,7 @@ SECURITY_FILES = (
     "tests/test_security.py", "tests/test_public_web.py", ".gitignore",
     "ui/account.js", "ui/drive.js",                                      # visitors' sign-in and their saved data
     "pipeline/site_check.py", "tests/test_site_check.py", "pipeline/fetch.py", "pipeline/browser.py",
-    "pipeline/scrapling_fetch.py", "pipeline/firecrawl.py", "pipeline/own_scraper.py", "pipeline/anyway.py",   # how pages are read
+    "pipeline/scrapling_fetch.py", "pipeline/own_scraper.py", "pipeline/anyway.py",   # how pages are read
 )
 OWN_HOSTS = ("jologuevarra555-hue.github.io", "github.com", "www.w3.org")
 LINK_ONLY = re.compile(r"<a\s[^>]*href=", re.I)                     # a link the visitor clicks, not something loaded

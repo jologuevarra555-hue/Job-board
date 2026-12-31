@@ -47,8 +47,8 @@ Set up once, in this order. Never paste a key into a chat.
 1. Merge the pull request with these workflows.
 2. Settings > Environments > New environment, name `robot`. Under "Deployment branches and tags" choose "Selected branches and tags" and add `main`.
 3. In the dashboard's Apps Script editor run `makeReviewKey` and copy the new key from the log. In the environment `robot`, add it as the environment
-   secret `REVIEW_KEY`. Do the same with `FIRECRAWL_API_KEY` (its value is on the Firecrawl website).
-4. Settings > Secrets and variables > Actions: delete the two **repository** secrets with those names. Until then a chat's branch can still reach them.
+   secret `REVIEW_KEY`.
+4. Settings > Secrets and variables > Actions: delete the **repository** secret with that name (and `FIRECRAWL_API_KEY`, which nothing uses any more). Until then a chat's branch can still reach them.
 5. Make the robot's own key: open shell.cloud.google.com and run `ssh-keygen -t ed25519 -N "" -C robot -f robot`. `cat robot.pub` shows the public half:
    Settings > Deploy keys > Add deploy key, title `robot`, tick "Allow write access". `cat robot` shows the secret half: add all of it as the environment
    secret `ROBOT_KEY`. Then run `rm robot robot.pub`.

@@ -176,18 +176,6 @@ class SaveData(unittest.TestCase):
         self.assertIn("README.md", self.remote_files())
         self.assertEqual([p["title"] for p in json.loads((self.a / RAW).read_text())["postings"]], ["A", "B"])  # not erased
 
-    def test_paid_page_reads_of_two_runs_are_added_up(self):
-        usage = "data/firecrawl_usage.json"
-        self.their_push((usage, {"2026-12": 60}))
-        run(self.a, "pull", "-q", "origin", "main")
-        b = Path(self.tmp.name) / "other"
-        write(b, usage, {"2026-12": 64})
-        run(b, "commit", "-qam", "theirs")
-        run(b, "push", "-q", "origin", "HEAD:main")
-        write(self.a, usage, {"2026-12": 65, "2027-01": 1})
-        self.assertEqual(sd.save(self.a, sleep=lambda s: None), 0)
-        self.assertEqual(self.on_main(usage), {"2026-12": 69, "2027-01": 1})
-
     def test_when_employers_were_last_tried_is_saved(self):
         write(self.a, "data/last_tried.json", {"vpd": "2026-12-29T01:00:00+00:00"})
         write(self.a, RAW, raw_doc(ts="2026-12-29T01:00:00+00:00"))                     # the same jobs: this file is not saved
@@ -196,7 +184,7 @@ class SaveData(unittest.TestCase):
         self.assertNotIn("2026-12-29", json.dumps(self.on_main(RAW)))
 
     def test_a_save_that_arrived_although_git_reported_a_problem_is_not_counted_twice(self):
-        usage = "data/firecrawl_usage.json"
+        usage = "data/labour.json"
         write(self.a, usage, {"2026-12": 5})
         blob = run(self.a, "hash-object", "-w", usage).strip()
         self.their_push((usage, {"2026-12": 5}))                                 # what GitHub has is exactly this run's file

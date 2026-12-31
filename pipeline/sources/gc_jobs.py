@@ -9,8 +9,8 @@ How the site works, and what this does (read-only, as a visitor who is not signe
  * A job's poster (page1800?poster=<number>) has the whole posting: duties, conditions, essential and asset
    qualifications, who can apply, how to apply and the contact.
  * Some departments advertise on their own site instead: their poster only says "You will leave the GC Jobs Web site"
-   with a link. That outside page is then opened (a plain download; Scrapling's browser when the page needs one; Firecrawl
-   as the last resort, when the FIRECRAWL_API_KEY secret is set) and its text is used; the job's Apply link points there.
+   with a link. That outside page is then opened (a plain download; Scrapling's browser when the page needs one)
+   and its text is used; the job's Apply link points there.
  * The site serves no robots.txt (the server closes the connection on that address), which is read as "no rules", the
    same as a missing file.
 No HTTP happens in the parse functions."""
@@ -135,7 +135,7 @@ def parse_poster(html: str) -> dict:
 
 def read_outside_page(url, fetch_fn) -> str:
     """The posting text on a department's own site: a plain download first; when that gives too little text (a page built
-    in the browser), the free Scrapling browser, then Firecrawl as the last resort (when its key is set)."""
+    in the browser), the free Scrapling browser."""
     from .schema_jobs import parse_job_page as schema_page
     problem = None
     try:
@@ -153,8 +153,8 @@ def read_outside_page(url, fetch_fn) -> str:
         problem = "the department's page has almost no text without a browser"
     except FetchError as e:
         problem = str(e)
-    from .. import firecrawl, scrapling_fetch
-    if scrapling_fetch.backup_on():       # free first: the same page in a browser on GitHub's runner
+    from .. import scrapling_fetch
+    if scrapling_fetch.backup_on():       # the same page in a browser on GitHub's runner
         try:
             text = scrapling_fetch.render_backup(url).body.decode("utf-8")
             if len(text) >= MIN_TEXT:
@@ -162,11 +162,6 @@ def read_outside_page(url, fetch_fn) -> str:
             problem = f"{problem}; Scrapling: the page has almost no text even in a browser"
         except FetchError as e:
             problem = f"{problem}; Scrapling: {e}"
-    if firecrawl.api_key():               # last resort: uses one of Firecrawl's monthly pages
-        try:
-            return firecrawl.scrape(url).body.decode("utf-8")
-        except FetchError as e:
-            problem = f"{problem}; Firecrawl: {e}"
     raise FetchError(f"posting on the department's site could not be read ({problem})")
 
 

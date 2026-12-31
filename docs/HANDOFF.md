@@ -85,8 +85,8 @@ The owner wants the board to feel legitimate: real, well-known employers, and no
 The goal is to get every job from employers' official job sites, as long as it is **safe for the owner**.
 - **Allowed:** reading a public job page although robots.txt says no, it answers "forbidden" (403) or 429, it carries a "noindex" tag, or it shows
   a robot check. Reading like a normal browser, solving a robot check and using a proxy are allowed too.
-- **Order: plain download first, then Scrapling, then Firecrawl** only as the last resort. The owner plans to make their own version of Scrapling the
-  only reader: see `docs/SCRAPER_PLAN.md`.
+- **Order: plain download first, then Scrapling.** Firecrawl is no longer used (owner's decision, 2026-12-31). The owner's own version of Scrapling
+  collects the jobs: see `docs/SCRAPER_PLAN.md`.
 - **Not allowed: anything dangerous.** Do not read a site, and tell the owner, when it is fake or a scam, is reported for viruses or phishing, has a broken
   security certificate, sends visitors to a strange address, or wants a program downloaded. Never run or open a file that a job site hands out, other than
   reading a posting (web page, data or PDF).
@@ -223,8 +223,7 @@ The goal is to get every job from employers' official job sites, as long as it i
   - Chat sessions reach a job site only after its host is added to the environment's allowed hosts (the owner approves
     each). Some robots.txt files redirect to a host blocked here (ADP's goes to online.adp.com); GitHub's runner can
     reach it, so a trial here may need `robots_fn=lambda u: True` to mirror what GitHub sees.
-  - Firecrawl through the proxy: `https://api.firecrawl.dev/v2/scrape` (v1 is gone), about 10 requests a minute. **Its credit is shared and was
-    used up on 2026-12-29 (0 left until 2027-01-14):** chats leave it alone until then and use "Find job sites" instead.
+  - Do not use Firecrawl (owner's decision, 2026-12-31). To look an employer up, use the "Find job sites" workflow.
   - Test runs: the server runs `python3 -m unittest discover -s tests`; `trial/` holds another chat's experiment and
     is not part of it.
 
@@ -499,8 +498,8 @@ An employer leaves the pending list when it is in `sources.json`. Do not look th
 | Site | Reader | State |
 |---|---|---|
 | Government of Alberta, City of Edmonton, City of Calgary, Vancouver Police (civilian), Bissell Centre, Strathcona County, City of Beaumont | various | working |
-| City of Grande Prairie | `grandeprairie_listing` | job pages in a browser: Scrapling first, Firecrawl (`FIRECRAWL_API_KEY` secret) only as the last resort |
-| GC Jobs (Government of Canada) | `gc_jobs` | working: 461 jobs listed; 100 postings read per run, so full text for all needs ~4 more daily runs. Postings advertised on department sites are followed there (when a page needs a browser: Scrapling first, then Firecrawl). |
+| City of Grande Prairie | `grandeprairie_listing` | job pages in a browser: Scrapling |
+| GC Jobs (Government of Canada) | `gc_jobs` | working: 461 jobs listed; 100 postings read per run, so full text for all needs ~4 more daily runs. Postings advertised on department sites are followed there (when a page needs a browser: Scrapling). |
 | CAMH | `camh_oracle` | working: 48 jobs, full text (Oracle's public job data) |
 | Legislative Assembly of Alberta | `assembly_ab` | working; no openings on 2026-12-14, so a real job link has never been seen |
 | CFSEU-BC | `cfseu_wordpress` | working: the ordinary-pages fallback read 2 jobs on the first run in `job-board` (2026-12-15). |
@@ -553,7 +552,7 @@ An employer leaves the pending list when it is in `sources.json`. Do not look th
 | Sunnybrook | `talcura` (sunnybrook.talcura.com). Opened by itself in a browser its list goes to the hospital's own page and shows there in a frame: the browser opens `page_url` and presses "Next Page" inside the frame (`browser.pages`, `frame` = pattern of the frame's address) | added 2026-12-22: 455 jobs, 200 job pages a run |
 | Stantec | `dejobs` (stantec.jobs, made by DirectEmployers): the sitemap gives the addresses, one open data file per address gives the job (microsites.dejobs.org/stantec-jobs/data/ID.json). One job has an address per town: joined by its job number and shown once with all towns (`listed_jobs.save_in_countries`, `one_per_requisition`) | added 2026-12-22: 2,048 addresses in Canada, 300 read a run, one of each title first |
 | Maple Leaf Foods | `maple_leaf`: the jobs are data inside the pages of mapleleaffoods.com (`data-jobs`, `data-job`). SmartRecruiters is behind it, but its data address does not allow robots, so it is not used | added 2026-12-22: 108 jobs in Canada |
-| civicjobs.ca | none yet | behind a Cloudflare robot check; readable only through Firecrawl (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
+| civicjobs.ca | none yet | behind a Cloudflare robot check; was readable only through Firecrawl, which is no longer used (one test on 2026-12-15: 421 jobs, 50 per page, job pages `/jobs?id=<n>`). Owner decision pending. |
 
 The shared saving rules for the newer readers are in `pipeline/sources/listed_jobs.py`: a job missing from a fully read
 list is marked no longer listed (kept, not deleted); at most `max_pages_per_run` job pages per run, new jobs first.
@@ -569,7 +568,7 @@ list is marked no longer listed (kept, not deleted); at most `max_pages_per_run`
    full text), public JSON, RSS: they are faster and break less often than going around a block. Nothing behind a sign-in.
 - Workday "wd3" employers are marked `"slow"`: a moving slice of the list and up to 15 postings a run, stopping at the
   first refusal. The hourly **Workday catch-up** workflow (PR #6, owner merges) reads them; normal sources don't wait.
-- Scrapling goes first. Firecrawl is only the last resort, for CFSEU, Grande Prairie and GC Jobs postings on department sites, with a ceiling of 400 pages a month (`data/firecrawl_usage.json`, `FIRECRAWL_MONTHLY_CAP`).
+- CFSEU, Grande Prairie and GC Jobs postings on department sites are read with Scrapling when a plain download is not enough. Firecrawl, their last resort until 2026-12-31, was removed (owner's decision); older notes that name it tell what happened then.
 - Spruce Grove is paused: its Njoyn board errors (find its new board from sprucegrove.org).
 
 ## Scam/spam check (`pipeline/trust.py`)
@@ -652,7 +651,7 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
 - Enbridge and TC Energy list US jobs too; `applied_facets` (Workday's Country filter) can now limit them to Canada.
 
 ## Waiting on the owner (do not decide for them)
-1. **civicjobs.ca:** needs Firecrawl credits (~500–700 a month at once a day; more than the free credits). If approved,
+1. **civicjobs.ca:** was readable only through Firecrawl, which is no longer used (2026-12-31); try the owner's scraper. If that works and the owner approves,
    build a reader that reads the list daily and drops a civicjobs job when the same employer + title already comes from
    that employer's own site (the owner wants the original employer's copy kept).
 2. **AHS:** decided 2026-12-15: read as a browser (done).
@@ -667,6 +666,5 @@ existing reader fits) were added on 2026-12-21, see the table above. What is lef
 - Three old branches are duplicates of work already in Version 13 and could not be deleted from the chat:
   `chat/1214-041609-24946`, `chat/1214-051124-24230`, `chat/1214-060747-14008`. They may show as red Auto merge runs.
   The owner can delete them on GitHub (Branches), or a chat can once the owner says so.
-- Cloud chat sessions: the Default environment allows these job sites' hosts and api.firecrawl.dev (Firecrawl key is
-  injected by the proxy: send `Authorization: Bearer proxy-injected`). Department sites linked from GC Jobs are not
+- Cloud chat sessions: the Default environment allows these job sites' hosts. Department sites linked from GC Jobs are not
   reachable from a chat session, only from GitHub's runner.

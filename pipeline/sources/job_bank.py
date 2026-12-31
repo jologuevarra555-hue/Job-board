@@ -15,10 +15,9 @@ Its robots.txt allows every page and asks for 5 seconds between requests (checke
    this job" link to the employer's own posting.
 Jobs Job Bank copied from private boards (indeed.com, ...) are left out unless "partners" in sources.json names them.
 
-How it is read: Job Bank's firewall does not answer GitHub's computers (connection dropped, 2026-12-21 and -22), so the
-pages are read through Firecrawl, within firecrawl.py's monthly ceiling, and an employer's list at most once every
-"min_hours" (default 22; owner's decision 2026-12-22). Without a Firecrawl key nothing is read, so the New employers
-workflow, which has none, leaves these employers to Collect jobs (NEEDS_FIRECRAWL). No HTTP happens in the parse functions."""
+It has no way to download anything any more: Job Bank's firewall does not answer GitHub's computers, the paid reader that was
+used instead is gone (owner's decision, 2026-12-31), and the owner does not want these jobs. No HTTP happens in the parse
+functions."""
 import re
 import time
 from datetime import datetime, timedelta
@@ -27,7 +26,7 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
-from .. import firecrawl, trust
+from .. import trust
 from ..fetch import FetchError, fetch as default_fetch, robots_allows as default_robots, utcnow
 from ..storage import read_json
 from ..htmltext import html_to_text
@@ -39,7 +38,6 @@ HOST = "www.jobbank.gc.ca"
 PER_PAGE = 25
 MAX_LIST_PAGES = 4
 PARTNERS = ("Job Bank", "CivicJobs.ca")
-NEEDS_FIRECRAWL = True
 CUT_AT = 3900                       # Job Bank stops a republished text at about 4,000 characters, mid-sentence
 
 
@@ -111,16 +109,6 @@ def parse_job_page(html: str) -> dict:
             "application_url": link or None, "text": text}
 
 
-def _through_firecrawl(url, **kw):
-    if not firecrawl.api_key():
-        raise FetchError(f"{url}: Job Bank is read through Firecrawl, and FIRECRAWL_API_KEY is not set")
-    return firecrawl.scrape(url, raw=True, wait_ms=0)
-
-
-def _robots_through_firecrawl(url):
-    return default_robots(url, fetch_fn=_through_firecrawl)
-
-
 def _recent(source, out_root, now):
     """The saved jobs, when this employer's list was read less than min_hours ago."""
     saved = read_json(Path(out_root) / "raw" / source["id"] / "postings.json", default=None) or {}
@@ -138,7 +126,7 @@ def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_
     if saved is not None:
         return RunResult("ok", "Job Bank was read less than a day ago; saved postings kept.", saved)
     if fetch_fn is default_fetch:
-        fetch_fn, robots_fn = _through_firecrawl, _robots_through_firecrawl
+        return RunResult("fetch_failed", "Job Bank is not read (owner's rule, 2026-12-22). Saved postings were kept unchanged.")
     get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 5))))
     if urlsplit(source["url"]).hostname != HOST:
         return RunResult("fetch_failed", f"{source['url']} is not a Job Bank address")

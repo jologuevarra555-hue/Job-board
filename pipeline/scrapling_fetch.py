@@ -8,12 +8,10 @@
    so tests never reach the internet; SCRAPLING_BACKUP=0 switches it off.
 2. For job pages that exist only inside a JavaScript application (scrape: the City of Grande Prairie's applicant portal,
    Government of Canada postings on department sites): the page, rendered in a browser, as Markdown. Scrapling is the
-   FIRST choice there and Firecrawl only the last resort, so Firecrawl's free monthly pages are rarely used (owner's
-   request, 2026-12-21: run as much as needed without paying).
+   only reader there (the paid reader Firecrawl was removed on 2026-12-31, owner's decision).
 
 It opens the page in a browser on the machine running the collection (GitHub's runner; the Collect jobs workflow installs
-Scrapling and its browser) and turns the finished page into Markdown, the same shape Firecrawl returns, so one parser reads
-both. If Scrapling is not installed, available()
+Scrapling and its browser) and turns the finished page into Markdown. If Scrapling is not installed, available()
 is False and nothing here runs.
 
 On GitHub's runner, when the backup is first needed and Scrapling is not installed yet, it installs Scrapling and its browser

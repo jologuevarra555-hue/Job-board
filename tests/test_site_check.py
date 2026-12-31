@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pipeline import fetch, firecrawl, own_scraper, run, scrapling_fetch, site_check
+from pipeline import fetch, own_scraper, run, scrapling_fetch, site_check
 from pipeline.fetch import FetchError, Fetched
 
 CITY = {"id": "city", "url": "https://careers.city.ca/jobs", "also_official": ["cityjobs.example"], "board": "https://jobs.partner.org/city"}
@@ -67,7 +67,6 @@ class StrangeAddresses(Base):
             with self.assertRaisesRegex(FetchError, "unsafe site"):
                 scrapling_fetch.scrape(CITY["url"], fetcher=tool, raw=True)
         self.assertEqual(tool.fetch.call_args.kwargs["additional_args"], {"ignore_https_errors": False})       # certificates count
-        self.assertIn("site_check.arrived(url, final)", Path(firecrawl.__file__).read_text())
         self.assertEqual(Path(fetch.__file__).with_name("browser.py").read_text().count("site_check.arrived(url, page.url)"), 2)
 
     def test_the_employer_is_known_while_it_is_read(self):

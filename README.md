@@ -96,21 +96,18 @@ switched on in the Google Cloud project `easy-job-find-841d9`; until it is, choo
 nothing. `ui/privacy.html` tells visitors what is kept where: update it whenever that changes.
 
 City of Grande Prairie postings live only in its applicant portal (a JavaScript app), so they are read in a browser.
-**Scrapling goes first** ([Scrapling](https://github.com/D4Vinci/Scrapling), `pipeline/scrapling_fetch.py`): free, no
-monthly limit, running in a browser on GitHub's runner (it installs itself there when needed). **Firecrawl is only the last
-resort** ([Firecrawl](https://firecrawl.dev), `pipeline/firecrawl.py`), for a page Scrapling cannot read; that keeps
-Firecrawl's free monthly pages for the rare failure, so collection can run as often as needed without paying. Firecrawl
-needs a repository secret named `FIRECRAWL_API_KEY` (Settings > Secrets and variables > Actions); without it, Scrapling
-alone is used. The same order applies to Government of Canada postings on department sites that need a browser, and to
-CFSEU when its host shows a robot check. To check Scrapling works: **Actions > Collect jobs > Run workflow**, tick
-"Test the Scrapling backup". If neither can read a posting, the job still appears with the City's table details only.
+**Scrapling reads them** ([Scrapling](https://github.com/D4Vinci/Scrapling), `pipeline/scrapling_fetch.py`): free, no
+monthly limit, running in a browser (on GitHub's runner it installs itself when needed). The same goes for Government of
+Canada postings on department sites that need a browser, and for CFSEU when its host shows a robot check. To check
+Scrapling works: **Actions > Collect jobs > Run workflow**, tick "Test the Scrapling backup". If it cannot read a posting,
+the job still appears with the City's table details only.
 
 **Scrapling is also the free backup for every other job site, including ones added later.** Every reader downloads
 through `pipeline/fetch.py`; when a site refuses, says "too many requests", has a server error or drops the connection
 (after the usual retries), Scrapling tries the same address again: first as a browser-like download, then for web pages
 in a headless browser (Workday's job search is sent again the same way). A page that is gone (404) is not
 retried. The code still checks robots.txt first; the owner decided on 2026-12-24 that it no longer has to (`docs/SCRAPER_PLAN.md`). Government of Canada postings on department sites that need a browser also get the
-Scrapling browser before Firecrawl. On GitHub's runner Scrapling installs itself the first time a site needs it in a run.
+Scrapling browser. On GitHub's runner Scrapling installs itself the first time a site needs it in a run.
 Limits per run: 15 minutes of backup reading in total, and a site that fails 3 backup reads waits for the next run.
 `SCRAPLING_BACKUP=0` turns the backup off.
 
@@ -118,7 +115,7 @@ Large sites fill in over a few runs. GC Jobs (Government of Canada, about 460 jo
 1,000) set `max_pages_per_run` in `sources.json`: each run opens at most that many job pages, new jobs first, and a job
 still waiting shows what the job list says (title, department, place, closing date, salary) until its page is read.
 Some GC Jobs postings are advertised on the department's own site; those are read from there (Scrapling's browser when
-that page needs one, Firecrawl only if Scrapling fails), and their **Apply** link goes to that site.
+that page needs one), and their **Apply** link goes to that site.
 
 Alberta Health Services is paused (`"enabled": false`): its site answers Job Finder's collector with "403 Forbidden"
 because the collector says honestly that it is a program, not a browser. Its reader is ready if that changes.
@@ -132,9 +129,8 @@ page itself adjusts to each visitor's device (`ui/smooth.js`) and recovers from 
 
 One-time setup, in the repository's **Settings**:
 
-1. **Secrets and variables > Actions**: `FIRECRAWL_API_KEY` (used by some job site readers; optional).
-2. **Pages > Build and deployment > Source**: "GitHub Actions".
-3. **Actions > Publish site > Run workflow** once (after that it runs by itself).
+1. **Pages > Build and deployment > Source**: "GitHub Actions".
+2. **Actions > Publish site > Run workflow** once (after that it runs by itself).
 
     python scripts/build_site.py _site                     build the site by hand
 

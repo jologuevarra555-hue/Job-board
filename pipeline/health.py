@@ -251,8 +251,5 @@ def report(root=board.ROOT, now=None, data=None):
     if known:
         metrics.update(duplicates=len(duplicates), errors=sum(r["errors"] for r in known),
                        raw=sum(r["saved"] for r in known), rawMissing=sum(r["missing"] for r in known))
-    month = now.strftime("%Y-%m")
-    usage = read(root / "data" / "firecrawl_usage.json") or {}
     return dict(kind="health", version=1, metrics=metrics, employers=employers,
-                recommendations=recommendations(employers, metrics), browser=browser(root, now),
-                firecrawl=dict(month=month, pages=number(usage.get(month))))
+                recommendations=recommendations(employers, metrics), browser=browser(root, now))

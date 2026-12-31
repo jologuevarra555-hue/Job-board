@@ -49,7 +49,7 @@ class Checks(unittest.TestCase):
         self.write("pipeline/jobs.py", "def read():\n    return 2  # new employer\n")
         self.write("data/raw/x.json", '{"t": "eval( exec( GITHUB_TOKEN \u202e"}\n')      # job text is not code
         self.write("ui/board.html", '<a href="https://somewhere.ca/" rel="noopener">credit</a>\n', "a")
-        self.write("tests/test_jobs.py", "import os\nos.environ['FIRECRAWL_API_KEY'] = ''\n", "a")
+        self.write("tests/test_jobs.py", "import os\nos.environ['SOME_API_KEY'] = ''\n", "a")
         self.assertEqual(self.flags(), {})
 
     def test_secrets_and_code_running_are_flagged_with_their_lines(self):
@@ -102,7 +102,7 @@ class Checks(unittest.TestCase):
 
     def test_sign_in_and_page_readers_wait_for_the_owner(self):
         for path in ("ui/account.js", "ui/drive.js", "pipeline/fetch.py", "pipeline/browser.py", "pipeline/scrapling_fetch.py",
-                     "pipeline/firecrawl.py", "pipeline/own_scraper.py", "pipeline/anyway.py", "pipeline/site_check.py"):
+                     "pipeline/own_scraper.py", "pipeline/anyway.py", "pipeline/site_check.py"):
             self.assertTrue((Path(rc.__file__).parents[1] / path).is_file(), path)      # renamed? then protect the new name
             self.assertIn(path, rc.SECURITY_FILES)
         self.write("ui/account.js", "x = 1\n")

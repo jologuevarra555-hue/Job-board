@@ -33,11 +33,10 @@ from pathlib import Path
 
 PATTERNS = ["data/raw/*/postings.json", "data/raw/*/elsewhere.json", "data/raw/*/list.json",
             "data/normalized/jobs.json", "data/normalized/jobs-*.json", "data/normalized/rejected.json", "data/matches.json",
-            "data/matches-*.json", "data/firecrawl_usage.json", "data/labour.json", "data/unsafe_sites.json",
+            "data/matches-*.json", "data/labour.json", "data/unsafe_sites.json",
             "data/last_tried.json", "data/delivery.json", "data/empty_lists.json"]
 DERIVED = re.compile(r"data/(normalized/(jobs(-\d+)?|rejected)|matches(-\d+)?)\.json").fullmatch    # (parts: pipeline/storage.py)
 INPUTS = ("data/raw/", "data/normalized/", "data/matches", "sources.json", "filters.toml")   # of DERIVED
-USAGE = "data/firecrawl_usage.json"
 # Fields that change on every run without meaning anything changed. (listing_sha256 is a hash of the whole
 # web page, which can differ from visit to visit even when the job list is identical.)
 VOLATILE = {"retrieved_at", "last_seen", "document_fetched_at", "generated_at", "evaluated_on", "listing_sha256"}
@@ -207,8 +206,6 @@ def collected(repo, mine, before, told):
             theirs = there.get(path)
             if theirs in (before.get(path), blob):    # blob: this run's own push did arrive, although git reported a problem
                 files[path] = blob
-            elif path == USAGE:                       # a count of paid page reads: both sides' reads happened
-                files[path] = add_usage(repo, blob, before.get(path), theirs)
             elif theirs is None or not same_data(repo, theirs, blob):
                 clash.add(employer(path) or path)
         for name in sorted(clash - told):
@@ -217,12 +214,6 @@ def collected(repo, mine, before, told):
         told.update(clash)
         return {p: b for p, b in files.items() if employer(p) not in clash and there.get(p) != b}
     return choose
-
-
-def add_usage(repo, mine, before, theirs):
-    now, was, other = (json.loads(content(repo, b)) if b else {} for b in (mine, before, theirs))
-    total = {m: other.get(m, 0) + now.get(m, 0) - was.get(m, 0) for m in {**other, **now}}
-    return ask(repo, "hash-object", "-w", "--stdin", input=json.dumps(total, indent=1) + "\n")
 
 
 class Lists:

@@ -13,7 +13,7 @@ rest fail on GitHub too, most because their list is empty. The second half (the 
 GitHub's schedule goes off) comes after that report. 
 
 **The goal:** one free scraper that belongs to the owner, reads every official job site it safely can, runs on the owner's Windows computer first and
-moves to a server later. Scrapling becomes the only reader and Firecrawl is dropped at the end.
+moves to a server later. Scrapling is the only reader; Firecrawl was dropped on 2026-12-31 (owner's decision, one day after the switch).
 
 **Step 5, second half (built 2026-12-30, waits for the switch):**
 - `scraper start` on the owner's computer collects every 3 hours (`jobs/collect.py` in the fork). A box of its own (`jobs/courier.py`) leaves the jobs in the public
@@ -140,7 +140,7 @@ Each step can be used by itself. Collection on GitHub goes on unchanged until st
 | 2. Safety | `safety.py`, the list of known bad sites, and a wall between pages in the browser and the home network (the other settings above are in step 1) | tests prove that home-network addresses, bad certificates, downloads and known bad sites are refused |
 | 3. Reader | the steps above, pace, memory, report; `fetch.py` uses it; robots.txt and "noindex" no longer stop a reader | all Job Finder tests pass, and 50 employers give at least as many jobs as today |
 | 4. Discovery (built 2026-12-30, see below) | `discover.py`; Job Finder's `scripts/look_up.py` and `add_found.py` | it finds the job list of 20 known employers without help |
-| 5. Move the collection | the owner's computer collects on a schedule; GitHub's schedule is switched off | a week without gaps; then Firecrawl and its key are removed |
+| 5. Move the collection | the owner's computer collects on a schedule; GitHub's schedule is switched off | a week without gaps (Firecrawl was already removed on 2026-12-31) |
 | 6. Try the refused employers again | the lists in `docs/PUBLIC.md`, `PRIVATE.md`, `NONPROFITS.md` | each one is on, or has a new reason |
 | 7. Server | the same Docker box on a rented server | a week without gaps |
 

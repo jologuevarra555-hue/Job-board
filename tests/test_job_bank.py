@@ -137,22 +137,11 @@ class Fetch(unittest.TestCase):
             res, saved, _, _ = run(SOURCES["durham"], tmp, listing="<html></html>")
         self.assertEqual((res.status, saved), ("parse_failed", None))
 
-    def test_without_a_firecrawl_key_nothing_is_read(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(jb.firecrawl, "api_key", return_value=""), \
-                mock.patch.object(jb.firecrawl, "scrape", side_effect=AssertionError("must not be called")):
-            from pipeline import fetch
-            fetch._robots_cache.clear()
+    def test_job_bank_itself_is_never_asked(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("pipeline.fetch.urlopen", side_effect=AssertionError("must not be called"), create=True):
             res = jb.fetch_source(SOURCES["durham"], tmp, sleep=lambda s: None)
         self.assertEqual(res.status, "fetch_failed")
-        self.assertIn("FIRECRAWL_API_KEY", res.message)
-
-    def test_new_employers_run_without_a_key_leaves_them_to_collect_jobs(self):
-        from pipeline import cli
-        with tempfile.TemporaryDirectory() as tmp:
-            for key, want in (("", ["regina"]), ("k", ["durham", "regina"])):
-                with mock.patch.object(jb.firecrawl, "api_key", return_value=key):
-                    got = cli.new_sources(tmp, [dict(SOURCES["durham"], enabled=True), SOURCES["regina"]])
-                self.assertEqual([s["id"] for s in got], want)
+        self.assertIn("Job Bank is not read", res.message)
 
     def test_robots_txt_is_followed(self):
         def fetch(url, **_):

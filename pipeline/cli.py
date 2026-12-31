@@ -95,12 +95,8 @@ def never_read(root, source) -> bool:
 
 
 def new_sources(root, sources) -> list:
-    """The employers that are switched on and have no saved jobs file yet. Those read only through Firecrawl (Job Bank) are
-    left to Collect jobs when this run has no Firecrawl key."""
-    from . import firecrawl
-    from .sources import ADAPTERS
+    """The employers that are switched on and have no saved jobs file yet."""
     return [s for s in sources if s.get("enabled", True) is not False
-            and (firecrawl.api_key() or not getattr(ADAPTERS.get(s.get("adapter")), "NEEDS_FIRECRAWL", False))
             and never_read(root, s)]
 
 

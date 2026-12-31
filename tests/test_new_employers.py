@@ -8,7 +8,6 @@ Grande Prairie (the City's own job table).
  MATCH - the matcher's own self-checks over the jobs these sources produce, so a new source cannot reintroduce the kind of
          contradiction that stopped collection in November 2026."""
 import json
-import os
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta
@@ -53,8 +52,8 @@ class Site:
 
 
 def run(source, site, out, now=None, sleep=None, robots=None, **kw):
-    # without FIRECRAWL_API_KEY, as the tests step of Collect jobs runs (Grande Prairie postings: tests/test_firecrawl.py)
-    with mock.patch.object(hp, "utcnow", lambda: now or at()), mock.patch.dict(os.environ, {"FIRECRAWL_API_KEY": ""}), \
+    # without Scrapling (Grande Prairie postings: tests/test_grandeprairie_postings.py)
+    with mock.patch.object(hp, "utcnow", lambda: now or at()), \
             mock.patch.object(scrapling_fetch, "available", lambda: False):
         return run_source(source, out, fetch_fn=site.fetch, robots_fn=robots or (lambda u: True),
                           sleep=sleep or (lambda s: None), **kw)
