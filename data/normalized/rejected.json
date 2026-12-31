@@ -86,5 +86,29 @@
       "title must be non-empty text"
     ],
     "not_read": true
+  },
+  {
+    "job_key": "https://shalomresidences.com/wp-content/uploads/2025/07/Job-Description-House-Manager.pdf",
+    "source_id": "shalomresidences",
+    "errors": [
+      "title must be non-empty text"
+    ],
+    "not_read": true
+  },
+  {
+    "job_key": "https://59d609a9-fd0e-4959-b213-cf55c62fbfc5.filesusr.com/ugd/a4e815_93cd78692ecd4a298dd7b3aa5090b505.pdf",
+    "source_id": "auroraschool",
+    "errors": [
+      "title must be non-empty text"
+    ],
+    "not_read": true
+  },
+  {
+    "job_key": "https://www.auroraschool.ca/_files/ugd/a4e815_9a0e95231dae4683b5c203400428cd2b.pdf",
+    "source_id": "auroraschool",
+    "errors": [
+      "title must be non-empty text"
+    ],
+    "not_read": true
   }
 ]
