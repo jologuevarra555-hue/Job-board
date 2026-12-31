@@ -332,6 +332,11 @@ Keep it that way:
   The employers' list stands in blocks of 30; only blocks within a screen of the visible part have rows (`listEmployers`,
   `fillEmployers` in `ui/board.js`), so a tab takes as long for 3,000 employers as for 30. Do not go back to appending the rest in slices:
   that kept the page busy after every tab. A check must not count the rows; `tabs` in `e2e/growth.py` scrolls through all of them.
+- **The Tracker makes only the cards near the screen, and makes a card again only when it says something else** (2026-12-30: `deck`,
+  `cardOf`, `layCards` in `ui/board.js`; the calendar likewise). With 300 applications each tap made them all again, twice: 1.3 s with
+  the browser slowed down 4 times, 0.15 s now. What a card shows must be in `says` there, or it stays as it was. No `content-visibility`
+  on these cards: jumping from the calendar to one far down then ends beside it. Copies of starred postings are made once the page is at
+  rest (`keepCopies`). `many` in `e2e/growth.py` checks it.
 - **Nothing a visitor taps waits for a helper** (the owner's choice, 2026-12-30). Jobs, stars and Tracker steps used to change under the
   fox's or the beaver's paw, 0.3 s after the tap; now they change at the tap (0.04 s) and the helpers come after it. `_use` (jobs) and
   `instant` (stars, Tracker, with a stand-in for the sign-in) in `e2e/growth.py` check it.

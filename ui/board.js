@@ -194,8 +194,15 @@
   const copied = new Set();
   let starsSettled = false, copyNote = "";
   const bytes = value => new TextEncoder().encode(JSON.stringify(value)).length;
+  // Once the page is at rest, and one time for all that came meanwhile: with many stars it goes through a good deal of text.
   function keepCopies() {
+    if (keepCopies.asked) return;
+    keepCopies.asked = true;
+    whenIdle(() => { keepCopies.asked = false; copyStarred(); });
+  }
+  function copyStarred() {
     if (!account || !stages || stars === guest || !starsSettled || stageStatus !== "ready") return;
+    const roomy = account.inDrive?.();
     let used = null, coming = 0;
     const entries = {};
     for (const key of stars) {
@@ -214,9 +221,8 @@
       copied.add(key);
       const entry = {title: j.title.slice(0, 200), employer: nameOf(j.source).slice(0, 120), source: j.source.slice(0, 80),
         url: webLink(j.url) || webLink(j.apply_url) || "", closing: j.closing_date || "", posting};
-      used ??= bytes(stages);
-      const before = old ? bytes(old) : 0;
-      const roomy = account.inDrive?.();
+      used ??= roomy ? 0 : bytes(stages);
+      const before = old && !roomy ? bytes(old) : 0;
       if (!roomy && used - before + bytes(entry) > TEXT_ROOM) {
         copyNote = "Your saved postings are full, so new ones can’t keep their full text. Unstar jobs you no longer need to make room.";
         posting.text = old?.text || "";
@@ -224,7 +230,7 @@
       const same = old && Object.keys(posting).every(k => posting[k] === old[k]) &&
         ["title", "employer", "url", "closing"].every(k => entry[k] === stages[key][k]);
       if (same || !roomy && used - before + bytes(entry) > COPY_ROOM) continue;
-      used += bytes(entry) - before;
+      if (!roomy) used += bytes(entry) - before;
       entries[key] = entry;
     }
     if (!Object.keys(entries).length) return;
@@ -1232,8 +1238,8 @@
   const ROUNDS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"];
   const roundName = i => (ROUNDS[i] || `Round ${i + 1}`) + " interview";
   const STEP = {preparing: 0, applied: 1, interview: 2, accepted: 3, rejected: 3};
-  const longDay = s => new Date(dayNum(s) * 864e5).toLocaleDateString(undefined,
-    {weekday: "long", month: "long", day: "numeric", timeZone: "UTC"});
+  const wholeDay = new Intl.DateTimeFormat(undefined, {weekday: "long", month: "long", day: "numeric", timeZone: "UTC"});
+  const longDay = s => wholeDay.format(dayNum(s) * 864e5);
 
   function trackedJobs() {
     const keys = new Set([...stars, ...Object.keys(stages || {})]);
@@ -1405,6 +1411,8 @@
 
   function showCard(item) {
     if (trackerTab !== "all" && trackerTab !== item.stage) { trackerTab = "all"; draw(); }
+    const at = deck.shown.findIndex(i => i.key === item.key);
+    if (at >= deck.count) { deck.count = at + CARDS; layCards(); }
     const card = $(cardIds.get(item.key));
     if (!card) return;
     card.scrollIntoView({behavior: calm.matches ? "auto" : "smooth", block: "center"});
@@ -1416,9 +1424,12 @@
   function drawCalendar(items) {
     const today = todayIso();
     const evs = events(items);
-    const byDay = new Map();
-    for (const e of evs) byDay.set(e.date, [...(byDay.get(e.date) || []), e]);
     if (!calMonth) calMonth = today.slice(0, 7);
+    const says = JSON.stringify([today, calMonth, calDay, calShow, desktop.matches, evs.map(e => [e.type, e.date, e.label, e.item.key, e.item.title, e.item.stage])]);
+    if (says === drawCalendar.says && $("trackerCal").firstChild) return;        // it says the same as before
+    drawCalendar.says = says;
+    const byDay = new Map();
+    for (const e of evs) byDay.has(e.date) ? byDay.get(e.date).push(e) : byDay.set(e.date, [e]);
     const first = new Date(calMonth + "-01T00:00:00Z");
     const label = first.toLocaleDateString(undefined, {month: "long", year: "numeric", timeZone: "UTC"});
     const step = n => el("button", {class: "nav", "aria-label": n < 0 ? "Previous month" : "Next month", onclick: () => {
@@ -1472,6 +1483,37 @@
   }
   let calOpen = false;
 
+  // The cards of the Tracker. Only those down to a little below the screen are made, and one that says the same as before stays as it
+  // is: with hundreds of applications a tap would otherwise make them all again.
+  const CARDS = 24;
+  const deck = {made: new Map(), shown: [], count: CARDS, editable: false, list: el("ol", {class: "tk-grid"}), end: el("div", {"aria-hidden": "true"}),
+    near: window.IntersectionObserver && new IntersectionObserver(seen => {
+      if (!seen.at(-1).isIntersecting || deck.count >= deck.shown.length) return;
+      deck.count += CARDS;
+      layCards();
+    }, {rootMargin: "1000px"})};
+  function cardOf(item) {
+    const {job, saved, ...rest} = item;
+    const says = JSON.stringify([rest, !!saved?.posting, deck.editable, editing.has(item.key), deciding === item.key, stars.has(item.key),
+      !!state.data.paused, todayIso()]);
+    const was = deck.made.get(item.key);
+    if (was && was.job === job && was.says === says) return was.card;
+    const card = trackerCard(item, deck.editable);
+    deck.made.set(item.key, {job, says, card});
+    return card;
+  }
+  function layCards() {
+    const {shown, list, end, near} = deck;
+    const wanted = (near ? shown.slice(0, deck.count) : shown).map(cardOf);
+    if (!wanted.length) wanted.push(el("li", {class: "tk-empty"}, (STAGES.find(s => s.id === trackerTab) || STAGES[0]).empty));
+    const stay = new Set(wanted);
+    for (const card of [...list.children]) if (!stay.has(card)) card.remove();
+    wanted.forEach((card, i) => { if (list.children[i] !== card) list.insertBefore(card, list.children[i] || null); });
+    if (list.parentNode !== $("trackerBoard")) $("trackerBoard").replaceChildren(list, end);
+    near?.unobserve(end);
+    if (deck.count < shown.length) near?.observe(end);        // tells at once whether the end is still near
+  }
+
   function drawTracker() {
     const signedIn = stars !== guest && stages !== null;
     const editable = signedIn && stageStatus === "ready";
@@ -1490,6 +1532,7 @@
     $("trackerCal").hidden = !signedIn;
     if (!signedIn) {
       $("trackerTabs").replaceChildren();
+      deck.made.clear();
       $("trackerBoard").replaceChildren(el("div", {class: "tk-welcome"},
         el("div", {class: "tk-preview", "aria-hidden": "true"}, ...STAGES.map(s =>
           el("span", {class: "stage-" + s.id}, el("i"), s.label))),
@@ -1500,13 +1543,14 @@
     }
     const focused = document.activeElement?.dataset?.f;
     $("trackerTabs").replaceChildren(...[{id: "all", label: "All"}, ...STAGES].map(s => el("button", {
-      class: "stage-" + s.id, "aria-pressed": String(trackerTab === s.id), onclick: () => { trackerTab = s.id; draw(); }},
+      class: "stage-" + s.id, "aria-pressed": String(trackerTab === s.id), onclick: () => { trackerTab = s.id; deck.count = CARDS; draw(); }},
       s.id === "all" ? null : el("span", {class: "dot", "aria-hidden": "true"}), s.label,
       el("b", null, String(s.id === "all" ? items.length : n(s.id))))));
-    const shown = trackerTab === "all" ? items : items.filter(i => i.stage === trackerTab);
-    const empty = STAGES.find(s => s.id === trackerTab)?.empty || STAGES[0].empty;
-    $("trackerBoard").replaceChildren(el("ol", {class: "tk-grid"}, ...shown.map(item => trackerCard(item, editable)),
-      shown.length ? null : el("li", {class: "tk-empty"}, empty)));
+    const tracked = new Set(items.map(i => i.key));
+    for (const key of deck.made.keys()) if (!tracked.has(key)) deck.made.delete(key);
+    deck.shown = trackerTab === "all" ? items : items.filter(i => i.stage === trackerTab);
+    deck.editable = editable;
+    layCards();
     drawCalendar(items);
     if (focused) document.querySelector(`[data-f="${CSS.escape(focused)}"]`)?.focus({preventScroll: true});
   }
@@ -1862,6 +1906,7 @@
     const entered = view !== lastView;
     lastView = view;
     if (tracking()) {
+      if (entered) deck.count = CARDS;
       draw(true);
       if (entered) { window.scrollTo(0, 0); $("trackerTitle").focus({preventScroll: true}); }
       return;

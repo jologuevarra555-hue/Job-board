@@ -239,6 +239,51 @@ def instant(browser, base: str, check):
     context.close()
 
 
+def many(browser, base: str, check):
+    """A Tracker with 300 applications: as quick as a small one, and none of them missing."""
+    page, errors = browser.new_page(viewport={"width": 1280, "height": 900}), []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    filled = SIGNED_IN.replace("  setTimeout(tell, 0);", """  for (let n = 0; n < 300; n++) stages["gone/" + n] = {stage: ["preparing", "applied", "interview", "accepted", "rejected"][n % 5],
+    title: "Job " + n, employer: "Employer " + n % 9, updated: "2026-01-" + (10 + n % 19), applied: n % 5 ? "2026-02-" + (10 + n % 19) : "",
+    interviews: n === 297 ? ["2099-01-05"] : []};
+  setTimeout(tell, 0);""")
+    assert filled != SIGNED_IN
+    page.route("**/account.js*", lambda route: route.fulfill(content_type="text/javascript", body=filled))
+    page.add_init_script(WATCH + """new MutationObserver((_, seen) => { if (document.documentElement) { seen.disconnect();
+        document.documentElement.dataset.project = "stand-in"; } }).observe(document, {childList: true});""")
+    page.goto(base + "#/tracker")
+    until(page, "document.querySelectorAll('.tk-card').length > 5", 30)
+    page.wait_for_timeout(2500)
+    slow = page.context.new_cdp_session(page)
+    slow.send("Emulation.setCPUThrottlingRate", {"rate": SLOW})
+    page.wait_for_timeout(500)
+    count = "document.querySelector('.tk-tabs .stage-%s b').textContent"
+    page.evaluate("freezes.length = 0")
+    page.locator(".tk-card .go").first.click()
+    check("a step in a Tracker of 300 counts", until(page, count % "applied" + " === '61'", 3))
+    page.wait_for_timeout(700)
+    page.locator(".tk-tabs .stage-interview").click()
+    page.wait_for_timeout(500)
+    page.locator(".tk-tabs .stage-all").click()
+    page.wait_for_timeout(700)
+    froze = round(page.evaluate("Math.max(0, ...freezes)"))
+    check("steps and tabs in it do not freeze the page", froze < 300, f"{froze} ms")       # 600 to 1,300 when each tap made every card again
+    slow.send("Emulation.setCPUThrottlingRate", {"rate": 1})
+    page.locator(".tk-agenda button", has_text="Job 297").click()       # its card is far below what is made at first
+    check("the calendar still finds a card far down", until(page, """[...document.querySelectorAll('.tk-card.flash')].some(card => {
+        const r = card.getBoundingClientRect(); return /Job 297$/.test(card.querySelector('.t').textContent) && r.top > 0 && r.bottom < innerHeight; })""", 5))
+    page.evaluate("scrollTo(0, 0)")
+    for _ in range(60):
+        page.evaluate("scrollTo(0, document.body.scrollHeight)")
+        page.wait_for_timeout(50)
+    order = page.evaluate("""[...document.querySelectorAll(".tk-card")].map(card => ["preparing", "applied", "interview", "accepted", "rejected"]
+        .findIndex(stage => card.classList.contains("stage-" + stage)))""")
+    names = page.evaluate("new Set([...document.querySelectorAll('.tk-card .t')].map(t => t.textContent)).size")
+    check("scrolling down shows every application, in order", len(order) == names == 300 and order == sorted(order), f"{len(order)} cards, {names} jobs")
+    check("without script errors", not errors, errors[:3])
+    page.close()
+
+
 def moves(browser, base: str, check):
     ready = "!document.getElementById('map').disabled && document.querySelector('.row')"
     page, errors = browser.new_page(viewport={"width": 1280, "height": 900}), []
