@@ -1,0 +1,35 @@
+{
+  "source_id": "tcs",
+  "company": "Trinity College School",
+  "listing_url": "https://www.tcs.on.ca/about-tcs/employment-opportunities",
+  "retrieved_at": "2026-12-31T20:58:47+00:00",
+  "listing_sha256": "e6d4f00bb6bc195a41d630c2bc8e9fd1ea973a529df574c9048e4ce242d15e54",
+  "listing_count": 1,
+  "postings": [
+    {
+      "canonical_url": "https://www.tcs.on.ca/about-tcs/employment-opportunities/faculty-associates-8-positions",
+      "source_job_id": null,
+      "title": "Faculty Associates (8 positions)",
+      "section": null,
+      "company": "Trinity College School",
+      "posting_url": "https://www.tcs.on.ca/about-tcs/employment-opportunities/faculty-associates-8-positions",
+      "listing_url": "https://www.tcs.on.ca/about-tcs/employment-opportunities",
+      "application_url": null,
+      "first_seen": "2026-12-31T20:58:47+00:00",
+      "last_seen": "2026-12-31T20:58:47+00:00",
+      "listed_now": true,
+      "document_text": null,
+      "document_sha256": null,
+      "document_pages": null,
+      "document_fetched_at": null,
+      "retrieval_error": "https://www.tcs.on.ca/about-tcs/employment-opportunities/faculty-associates-8-positions: HTTP 403; Scrapling backup has used its time for this run",
+      "structured": null,
+      "listing_row": {
+        "category": null,
+        "closing_date": null,
+        "closing_text": null,
+        "employment_status": null
+      }
+    }
+  ]
+}
