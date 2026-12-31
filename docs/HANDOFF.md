@@ -443,6 +443,7 @@ Keep it that way:
 ## Pending employers: found by the owner's scraper (2026-12-30)
 The searcher on the owner's computer works through every pending employer and leaves what it found in `job-inbox` (branch `found`). To add them:
 `python3 scripts/add_found.py`, then `--show read`, then `--add`, then `scripts/safe-push.sh`. Details: "Step 4" in `docs/SCRAPER_PLAN.md`.
+What a chat looked at and left out goes in `discover/looked_at.json` with the reason. First batch: 2026-12-31, 540 employers.
 An employer leaves the pending list when it is in `sources.json`. Do not look them up on GitHub any more ("Find job sites" is still good for one odd page).
 
 ## Lists that turned empty (2026-12-30)

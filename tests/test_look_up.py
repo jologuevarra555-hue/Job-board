@@ -84,9 +84,12 @@ class OwnPages(unittest.TestCase):
         self.assertEqual(new_sites.own_page_settings(CAREERS, "http://hall.example/careers", "hall.example"), [])
 
     def test_titles(self):
-        for t in ("Mécanicien(ne) d'entretien", "Director of Policy", "Conducteur.trice de camion", "Registered Nurse - Casual"):
+        for t in ("Mécanicien(ne) d'entretien", "Director of Policy", "Conducteur.trice de camion", "Registered Nurse - Casual", "Snow Groomer", "President and CEO", "Head Chef",
+                  "Team Manager (Coteau-du-Lac) | C.A.T. Inc", "Estimateur", "Junior Analyst (Corporate Finance)"):
             self.assertTrue(new_sites.like_a_job(t), t)
-        for t in ("Our Team", "Why work with a leader?", "Volunteer Driver", "Board Member", "How to apply", "Privacy Policy", ""):
+        for t in ("Our Team", "Why work with a leader?", "Volunteer Driver", "Board Member", "How to apply", "Privacy Policy", "", "Head's Message", "Head office",
+                  "Debra C. Vice President of Operations", "—Macey S., Community Manager", "We are innovators, leaders", "Pay Transparency", "Faculty",
+                  "Let's engineer the future. Together.", "Amazon Warehouse Hiring Process", "Student Life at Elmwood"):
             self.assertFalse(new_sites.like_a_job(t), t)
 
     def test_the_town_on_the_page(self):
@@ -99,8 +102,8 @@ class Verdicts(unittest.TestCase):
     def job(self, **k):
         return {"title": "Cook", "location": "Hamilton, ON", "text": "x" * 300, "closes": None, "abroad": False, "trusted": True, "listed": True, **k}
 
-    def say(self, jobs, own=True, status="ok", **k):
-        return new_sites.verdict(status, jobs, own, today=date(2026, 12, 30), **k)["verdict"]
+    def say(self, jobs, own=True, status="ok", url="https://hall.example/careers", **k):
+        return new_sites.verdict(status, jobs, own, today=date(2026, 12, 30), url=url, **k)["verdict"]
 
     def test_what_a_trial_shows(self):
         self.assertEqual(self.say([self.job()]), "ready")
@@ -111,6 +114,9 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(self.say([self.job(closes="2026-11-01")]), "old")
         self.assertEqual(self.say([self.job()], person=lambda t: ["the client enjoys"]), "read")
         self.assertEqual(self.say([self.job(title="Second Oboe")]), "read")
+        self.assertEqual(self.say([self.job()], url="https://hall.example/magazine/2026"), "read")
+        self.assertEqual(self.say([self.job(), self.job(title="Modern Slavery Act Report", text="")]), "read")
+        self.assertEqual(self.say([self.job(location="Rayong"), self.job(location="Saxony"), self.job()], own=False), "read")
         self.assertEqual(self.say([self.job(title="Volunteer driver")]), "nothing")
         self.assertEqual(self.say([self.job(trusted=False)]), "nothing")
         self.assertEqual(self.say([], status="fetch_failed"), "failed")
@@ -172,6 +178,31 @@ class LookUp(unittest.TestCase):
         now = json.loads((root / "sources.json").read_text())["sources"][0]
         self.assertTrue(now["enabled"])
         self.assertNotIn("note", now)
+
+    def test_a_job_site_that_moved_is_found_again(self):
+        entry = {"id": "hallold", "company": "Hall", "adapter": "job_board_api", "platform": "lever", "board": "hall", "url": "https://jobs.lever.co/hall",
+                 "official_domain": "hall.example", "enabled": False, "note": "404"}
+        root = project({}, [entry])
+        site = {"https://www.hall.example": '<a href="https://hall.example/careers">Careers</a>', "https://hall.example/careers": CAREERS}
+        def reader(source, out):
+            if source["adapter"] == "job_board_api":
+                return RunResult("fetch_failed", "HTTP 404")
+            from pipeline.sources import one_page
+            return one_page.fetch_source(source, out, fetch_fn=pages(site=site), robots_fn=lambda u: True, sleep=lambda s: None)
+        lead = look_up.switched_off(root)[0]
+        with mock.patch.object(find_sites, "fetch", pages(site=site)), mock.patch.object(find_sites, "robots_allows", lambda u: True):
+            row = look_up.look(lead, reader)
+        self.assertEqual(add_found.add(root, {"found": {lead["key"]: row}}, say=self.fail), ["hallold"])
+        now = json.loads((root / "sources.json").read_text())["sources"]
+        self.assertEqual([(s["id"], s["adapter"], s["enabled"], s.get("board")) for s in now], [("hallold", "one_page", True, None)])
+
+    def test_what_a_chat_left_out_stays_out(self):
+        root = project({"candidates_x.json": [{"name": "Hall", "domain": "hall.example"}, {"name": "Twin", "domain": "twin.example"}]})
+        (root / "discover" / "looked_at.json").write_text(json.dumps({"new:hall.example": "a staffing agency", "new:twin.example": "same as hall"}))
+        row = {"status": "ready", "domain": "hall.example", "entry": {"adapter": "bamboohr", "url": "https://hall.bamboohr.com/careers"}}
+        self.assertEqual([x["name"] for x in look_up.leads(root)], ["Hall"])
+        self.assertEqual(add_found.add(root, {"found": {"new:hall.example": row}}), [])
+        self.assertEqual(add_found.add(root, {"found": {"new:hall.example": row}}, {"new:hall.example"}), ["hall"])
 
     def test_one_odd_site_stops_nobody(self):
         root = project({"candidates_x.json": [{"name": "A", "domain": "a.example"}, {"name": "B", "domain": "b.example"}]})

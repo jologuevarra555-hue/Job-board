@@ -49,13 +49,19 @@ def _domain(text) -> str:
     return (text or "").lower().strip().removeprefix("www.")
 
 
+def settled(root: Path) -> set:
+    """Those a chat found to be another employer under a second name: nothing to look for."""
+    seen = read_json(root / "discover" / "looked_at.json", default=None) or {}
+    return {key for key, why in seen.items() if why.startswith("same as ")}
+
+
 def leads(root: Path) -> list:
     """The employers of the lists that sources.json does not have, by name or website (as reports/candidates.mjs does for the portal)."""
     configured = json.loads((root / "sources.json").read_text(encoding="utf-8"))["sources"]
     names = {plain(s["company"]) for s in configured}
     domains = {_domain(s.get("official_domain")) for s in configured} - {""}
     known = read_json(root / "discover" / "known_careers_pages.json", default=None) or {}
-    out = []
+    out, done = [], settled(root)
     files = sorted(f for p in ("candidates*.json", "names*.json") for f in (root / "discover").glob(p))
     for file in files:
         for c in json.loads(file.read_text(encoding="utf-8")).get("candidates", []):
@@ -66,6 +72,8 @@ def leads(root: Path) -> list:
             names.add(key)
             if domain:
                 domains.add(domain)
+            if f"new:{domain or key}" in done:
+                continue
             start = [u for u in [known.get(domain), *(c.get("start") or [])] if u]
             out.append({"key": f"new:{domain or key}", "name": name, "domain": domain, "start": start[:3], "kind": c.get("kind") or "",
                         "location": ", ".join(x for x in (c.get("city"), c.get("province")) if x), "nonprofit": file.name.startswith("names"),
@@ -74,10 +82,10 @@ def leads(root: Path) -> list:
 
 
 def switched_off(root: Path) -> list:
-    out = []
+    out, done = [], settled(root)
     for s in json.loads((root / "sources.json").read_text(encoding="utf-8"))["sources"]:
         note = " ".join(str(s.get(k) or "") for k in ("note", "off_note"))
-        if s.get("enabled") is False and s["adapter"] != "job_bank" and not KEEP_OFF.search(note):
+        if s.get("enabled") is False and s["adapter"] != "job_bank" and not KEEP_OFF.search(note) and f"off:{s['id']}" not in done:
             out.append({"key": f"off:{s['id']}", "name": s["company"], "domain": _domain(s.get("official_domain")), "entry": s})
     return out
 
@@ -113,8 +121,8 @@ def trial(entry, run=run_source) -> dict:
             except (KeyError, TypeError, ValueError, AttributeError):
                 continue
         own = entry["adapter"] in ("own_pages", "one_page", "pdf_list", "schema_jobs", "wp_job_feed") and new_sites.on_site(entry["url"], entry["official_domain"])
-        said = new_sites.verdict(result.status, jobs, own, find_sites.about_one_person)
-        shown = sorted(jobs, key=lambda j: not j["text"])[:10]
+        said = new_sites.verdict(result.status, jobs, own, find_sites.about_one_person, url=entry["url"])
+        shown = sorted((j for j in jobs if j["listed"]), key=lambda j: not j["text"])[:10]
         said["sample"] = [[" ".join(j["title"].split())[:110], " ".join(str(j["location"] or "").split())[:60], len(j["text"]), j["closes"]] for j in shown]
         if said["verdict"] in ("failed", "nothing"):
             said["why"] = " ".join(str(result.message).split())[:200]
@@ -142,7 +150,7 @@ def best_of(entries, run=run_source) -> "tuple | None":
     best = None
     for entry in entries[:TRIALS]:
         said = trial(entry, run)
-        if said["abroad"] and (more := _in_canada(entry)):
+        if (said["abroad"] or any(f.startswith("places") for f in said["flags"])) and (more := _in_canada(entry)):
             again = trial({**entry, **more}, run)
             if RANK[again["verdict"]] <= RANK[said["verdict"]]:
                 said, entry = again, {**entry, **more}
@@ -169,11 +177,23 @@ def settings_from(result, pages, domain) -> list:
     return [x for x in out if not (json.dumps(x[0], sort_keys=True) in seen or seen.add(json.dumps(x[0], sort_keys=True)))]
 
 
+def moved(lead, run) -> "dict | None":
+    """The new job site of a switched-off employer whose old one no longer answers or lists nothing readable. None when none works."""
+    old = lead["entry"]
+    if not old.get("official_domain"):
+        return None
+    got = look({"key": lead["key"], "name": lead["name"], "domain": old["official_domain"], "start": [], "location": old.get("default_location") or "",
+                "kind": old.get("category") or ""}, run)
+    return {**got, "id": old["id"]} if got["status"] in ("ready", "read", "empty") and got["entry"]["url"] != old["url"] else None
+
+
 def look(lead, run=run_source) -> dict:
     """What is known about one employer after this look: {"status", "url", "entry", ...}."""
     if "entry" in lead:
         said, entry = best_of([lead["entry"]], run)
         kind = said["verdict"] if said["verdict"] != "nothing" else "watch"
+        if kind in ("failed", "watch") and (new := moved(lead, run)):
+            return new
         return {"status": kind, "url": entry["url"], "id": entry["id"], "settings": {k: v for k, v in entry.items() if lead["entry"].get(k) != v}, "trial": said}
     proof = ""
     with site_check.reading({"id": new_sites.make_id(lead), "company": lead["name"], "official_domain": lead["domain"]}):

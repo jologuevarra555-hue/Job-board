@@ -7,6 +7,8 @@
     --file FILE                                        a found.json on this computer instead of the newest delivery
     --leave KEY ...                                    not these
 
+discover/looked_at.json: {key: why} of those a chat looked at and left out. --add passes them by unless they are named. "same as ID" also ends the search.
+
 The delivery comes from the public job-inbox (its branch "found"), so nothing in it is believed: an employer must be on the chats' own lists
 or in sources.json, its job site must be on its official website or a hiring system this project reads, and each entry is made anew here from
 only the settings that are allowed (SETTINGS). Everything else in the file is left out."""
@@ -35,6 +37,8 @@ WORDS = ("url", "host", "tenant", "site", "cid", "ccId", "board", "platform", "o
          "job_selector", "heading_selector", "title_selector", "text_selector", "list_url", "row_selector", "place_selector", *PATTERNS)
 OTHERS = {"canada_only": bool, "canadian_places_only": bool, "first_list_page": int, "crawl_delay": int, "applied_facets": dict}
 OWN = ("own_pages", "one_page", "pdf_list", "schema_jobs", "wp_job_feed", "sf_rmk", "teamtailor")      # may stand on the employer's own site
+# a reason to stay off that finding jobs does not answer
+OPEN_QUESTION = re.compile(r"honorarium|volunteer|Internal|person who|people who would|already in|Test entry|asked the owner|United States|worldwide|its postings? (?:is|are|was|were) |undated", re.I)
 SAFE = re.compile(r"[^\x00-\x1f<`]{1,400}")
 
 
@@ -93,7 +97,18 @@ def job_site(entry, domain) -> None:
         raise Refused("its job site is neither on its own website nor a hiring system we read")
 
 
-def new_entry(lead, row, taken) -> dict:
+def again(row, lead) -> str:
+    """Why a "ready" one needs a person after all, by today's rules: the scraper may have looked with older ones."""
+    entry = row.get("entry") or lead.get("entry") or {}
+    rows = [(str(s[0]), str(s[1])) for s in (row.get("trial") or {}).get("sample") or [] if s[2]]
+    own = entry["adapter"] in OWN[:5] and new_sites.on_site(entry["url"], entry.get("official_domain") or "")
+    note = str((lead.get("entry") or {}).get("note") or "")
+    if row.get("status") == "ready" and OPEN_QUESTION.search(note):
+        return f"its note says: {note[:120]}"
+    return "; ".join(sorted(new_sites.doubts(entry["url"], own, rows)))[:200]
+
+
+def new_entry(lead, row, taken, sid="") -> dict:
     entry = settings(row.get("entry"))
     domain = lead["domain"] or str(row.get("domain") or "").lower()
     if not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,24}", domain) or (not lead["domain"] and row.get("proof") not in ("postal", "town")):
@@ -104,7 +119,7 @@ def new_entry(lead, row, taken) -> dict:
         found_on = f"https://{domain}/"
     town = str(row["entry"].get("default_location") or "")
     lead = {**lead, "domain": domain}
-    made = new_sites.entry_for(lead, entry, found_on, town if re.fullmatch(r"[^\W\d_][\w .'’-]{1,40}, [A-Z]{2}", town) else None)
+    made = new_sites.entry_for(lead, entry, found_on, town if re.fullmatch(r"[^\W\d_][\w .'’-]{1,40}, [A-Z]{2}", town) else None, sid)
     base, n = made["id"], 2
     while made["id"] in taken:
         made["id"], n = f"{base}-{n}", n + 1
@@ -122,14 +137,27 @@ def add(root, doc, keys=None, leave=(), say=print) -> list:
     entries = {s["id"]: s for s in file["sources"]}
     who = {x["key"]: x for x in switched_off(Path(root)) + leads(Path(root))}
     sites = {s["url"].rstrip("/").lower() for s in file["sources"]}
-    on = []
+    on, seen = [], json.loads(p.read_text(encoding="utf-8")) if (p := Path(root) / "discover" / "looked_at.json").exists() else {}
     for key, row in doc["found"].items():
-        if key in leave or (key not in keys if keys else row.get("status") not in READY):
+        if key in leave or (key not in keys if keys else row.get("status") not in READY or key in seen):
             continue
         lead = who.get(key)
         if not lead:
             continue                               # added meanwhile, or never on our lists
         try:
+            if not keys and (why := again(row, lead)):
+                raise Refused(f"look at it first: {why}")
+            if "entry" in lead and row.get("entry"):               # its job site moved
+                old = entries[lead["entry"]["id"]]
+                made = new_entry({**lead, "domain": old["official_domain"]}, row, {}, old["id"])
+                if made["url"].rstrip("/").lower() in sites:
+                    raise Refused("another employer already has this job site")
+                made |= {k: old[k] for k in ("category",) if k in old}
+                old.clear()
+                old.update(made)
+                sites.add(made["url"].rstrip("/").lower())
+                on.append(made["id"])
+                continue
             if "entry" in lead:
                 entry = entries[lead["entry"]["id"]]
                 more = settings({"adapter": entry["adapter"], **(row.get("settings") or {})})

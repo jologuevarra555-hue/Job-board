@@ -18,6 +18,7 @@ from urllib.parse import parse_qsl, unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
+from .abroad import names_canada
 from .locations import PROVINCES, resolve
 from .trust import HIRING_SYSTEMS
 
@@ -237,12 +238,19 @@ JOB_WORDS = re.compile(
     r"travaill(?:eur|euse)|[eé]ducat(?:eur|rice)|pastor|minister|chaplain|priest|ece|dece|tradesperson|apprentice|trainer|tutor|interpreter|translator|"
     r"registrar|bursar|steward|captain|pilot|relief|practitioner|staff|crew|team member|faculty|professional|handler|postdoctoral|fellow|"
     r"m[eé]canicien(?:ne)?|contrema[iî]tre|journali(?:er|[eè]re)|gardien(?:ne)?|accompagnat(?:eur|rice)|surveillante?|conduct(?:eur|rice)|ouvri(?:er|[eè]re)|planificat(?:eur|rice)|"
-    r"contr[oô]leur|signaleu(?:r|se)|r[eé]dact(?:eur|rice)|[eé]lectricien(?:ne)?|soudeu(?:r|se)|gestion|stage|ergoth[eé]rapeute|orthophoniste|nutritionniste|caseworker|case management)s?\b", re.I)
+    r"contr[oô]leur|signaleu(?:r|se)|r[eé]dact(?:eur|rice)|[eé]lectricien(?:ne)?|soudeu(?:r|se)|gestion|stage|ergoth[eé]rapeute|orthophoniste|nutritionniste|caseworker|case management|guide|groomer|assembler|assembleu(?:r|se)|winder|responder|advocate|scheduler|pourer|millwright|maker|estimat(?:eur|rice)|constable|(?:pipe|steam) ?fitter|"
+    r"frigoriste|monteu(?:r|se)|peintre|di[eé]t[eé]tiste|technologue|calorifugeu(?:r|se)|commissionnaire|graduate|positions?|partner)s?\b", re.I)
 NOT_JOBS = re.compile(
     r"\bvolunteers?\b|\bb[eé]n[eé]vol|\bboard (?:of|member|director|governor)|\bconseil d.administration|\bapplication (?:form|process)|\bdonat(?:e|ion)s?\b|\bnewsletter|"
     r"\bprivacy policy|\btestimonials?|\bspontan[eé]e|\bjob (?:search|seekers?)|\bemployment (?:services|supports?|programs?)$|"
     r"^\W*(?:our|your|hear|discover|explore|current|open|available|apply|about|meet|why|how|what|who|when|where|key|join|welcome|contact|become|message from|benefits|news|read|learn|see|view|click|qualifications|"
     r"responsibilities|requirements|duties|skills|notre|nos|pourquoi|comment|avantages|exigences)\b", re.I)
+# headings that hold a job's word but are no job: "Head's Message", "Debra C., Vice President", "Pay Transparency", "Let's engineer the future."
+SLOGAN = re.compile(r"^\W*(?:as an? |no |let.s|we |work (?:for|at|with|in)\b|faculty$|staff$|students?$|professionals?$|leaders?(?:hip)?$|head.s\b|student life|empower)|"
+                    r"\b(?:head|local|corporate) office\b|\btransparency\b|\bslavery\b|\bhuman rights\b|\bhiring process|\bjobs? available|\b(?:driver|job) requirements|"
+                    r"\bresponsibilities (?:include|may)|\bjob description may|\bfaq\b|\bpartners?hips? with\b|\bjobs in canada\b|\bopportunit(?:y|ies)!|\b(?:culture|benefits)$|"
+                    r"[!?]$|[^.\s]{4,}\.$", re.I)
+SURNAME = re.compile(r"^\W*[A-ZÉ][a-zé'’-]+ [A-Z]\.")
 INCLUSIVE = re.compile(r"[(.·•-]{1,2}(?:ne|e|re|[eè]re|trice|rice|se|euse|ve|ive|le|te|s|es|ère|eure|iere|ière)\b[).·]*(?:s\b)?", re.I)      # "Mécanicien(ne)", "conducteur.trice"
 UNPAID = re.compile(r"\bvolunteer|\bb[ée]n[ée]vol|\bboard (?:of directors|member|director)|\bpracticum|\bunpaid\b|\bfoster (?:parent|famil|care ?giver)|\bhost famil", re.I)
 GONE = re.compile(r"\b(?:position|poste|job)s? (?:has been |is |now )*(?:filled|closed|combl[ée])|\b(?:applications?|posting|competition) (?:is |now |are )*closed|[-–—(*] ?(?:filled|closed|combl[ée])\b", re.I)
@@ -265,7 +273,19 @@ HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6", "p > strong:only-child", ".eleme
 
 def like_a_job(title) -> bool:
     title = INCLUSIVE.sub("", " ".join((title or "").split()))
-    return 3 <= len(title) <= 120 and bool(JOB_WORDS.search(title)) and not NOT_JOBS.search(title)
+    return 3 <= len(title) <= 120 and bool(JOB_WORDS.search(title)) and not NOT_JOBS.search(title) and not SLOGAN.search(title) and not SURNAME.search(title)
+
+
+def doubts(url, own_page, rows) -> set:
+    """Why a person should look first. rows: [(title, place)] of what the settings take for jobs in Canada."""
+    flags = {"title: " + " ".join(t.split())[:80] for t, _ in rows if own_page and not like_a_job(t)}
+    at = urlsplit(url)
+    if own_page and not JOB_ADDRESS.search(f"{at.hostname} {at.path}"):
+        flags.add("address: not a page about work")
+    placed = [p for _, p in rows if (p or "").strip()]
+    if placed and 2 * sum(names_canada(p) for p in placed) < len(placed):
+        flags.add("places: most are not known in Canada")
+    return flags
 
 
 def _score(titles, share) -> int:
@@ -404,7 +424,7 @@ def make_id(lead) -> str:
 
 
 # --------------------------------------------------------------- after a trial
-def verdict(status, jobs, own_page, person=lambda text: [], today=None) -> dict:
+def verdict(status, jobs, own_page, person=lambda text: [], today=None, url="") -> dict:
     """status: the reader's (RunResult.status). jobs: [{"title", "location", "text", "closes", "abroad", "trusted", "listed"}]."""
     today = today or date.today()
     jobs = [j for j in jobs if j.get("listed", True)]
@@ -418,10 +438,10 @@ def verdict(status, jobs, own_page, person=lambda text: [], today=None) -> dict:
         if (j.get("closes") and j["closes"] < today.isoformat()) or (own_page and years and max(years) < today.year - (today.month < 4)):
             old += 1
             continue
-        if own_page and not like_a_job(j["title"]):
-            flags.add("title: " + " ".join((j["title"] or "").split())[:80])
         flags |= {f"person: {w}"[:60] for w in person(text)[:4]}
         good.append(j)
+    if good:                                       # with the postings that have no text: the board would show those too
+        flags |= doubts(url, own_page, [(j["title"] or "", j.get("location")) for j in (here if own_page else good)])
     counts = {"jobs": len(good), "listed": len(jobs), "abroad": len(jobs) - len(here), "old": old}
     if status not in ("ok", "no_postings_found"):
         kind = "failed"
