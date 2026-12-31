@@ -14,7 +14,7 @@ working on that name).
 **Where it stands** (2026-12-23)
 - **579 organizations are on**: 566 counted by matching the name lists with `sources.json` (464 by the same count at the start of the day), and 13 more in the evening: twelve that show a robot check now and then (see below), and CMHA Toronto. What was added is under "Second session" below.
 - The first 103 added that day were read by the collection of 18:08 UTC: 79 have 505 jobs open, every one with its text; 24 have nothing open.
-- Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries stay off the board, as the owner decided for the private employers on 2026-12-23
+- Every new entry has `"skip_talent_pools": true`: "talent pool" and "general application" entries that name no job stay off the board (the owner's rule of 2026-12-31)
   (`docs/PRIVATE.md`). It was also added to seven non-profits that were already on: `ymcaquebec`, `rickhansen`, `secondharvest`, `issbc`, `salvationarmy`, `archway`, `interiorcommunity`.
 
 - **Newest state: "Third session, 2026-12-24" just below this part.** Read it first: about 1,100 are on, and the list of names is far from used up.

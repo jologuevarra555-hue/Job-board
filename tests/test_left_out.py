@@ -125,21 +125,23 @@ class SkippedPlaces(unittest.TestCase):
 
 
 class TalentPools(unittest.TestCase):
-    """"skip_talent_pools": ads that collect resumes for later are not openings."""
+    """"skip_talent_pools": ads that collect resumes for later are shown only when they name a job (the owner, 2026-12-31)."""
     ON = {"id": "example", "skip_talent_pools": True}
 
-    def test_ads_that_collect_resumes(self):
-        for title in ("Program Manager, Procurement (Contract) Talent Pool", "Millwright | Talent Pool", "Sales Associate (Rimouski) - Talent Pipeline",
-                      "Lease Analyst - Future Opportunities", "Jr. Assessor (Future New Grad Opportunity!)", "Technician (For Future Consideration)",
-                      "Technicien CQ - Opportunités futures", "Technicienne (Banque de candidatures – Saison 2027)", "Moniteur - Bassin de candidatures HIVER",
-                      "Candidatures spontanées Demande nº 3", "Tax Internship - Unsolicited applcation", "Spontaneous Application", "General Application",
-                      "General Interest Application", "General Applicants", "Expression of Interest: E&I Engineers", "Sales Broker - (Pipeline Collection)",
-                      "Delivery Drivers | Join Our Talent Community | Dartmouth", "Advisor Trainee- Advisor Development Program -Future Opportunties",
-                      "Conseiller principal de Workday (multiples modules)- Occasions futures", "Communauté des talents étudiants : occasions futures",
-                      "Professional Sr, Engineering - Avionics Systems (Pool Posting)", "Spécialiste des réclamations - Affichage en réserve",
-                      "Technicien/Inspecteur - Géotechnique (Expression d'intérêt)", "Candidat à la profession d’ingénieur (CPI) (expression d´intérêt)"):
+    def test_a_resume_ad_that_names_no_job(self):
+        for title in ("General Application", "General Applicants", "General Interest Application", "Talent Pool", "Open Talent Pool", "Join our Talent Community", "Future Opportunities",
+                      "Spontaneous Application", "Candidatures spontanées Demande nº 3", "Banque de candidatures", "Expression of Interest", "General Application - Vancouver",
+                      "Communauté des talents étudiants : occasions futures"):
             self.assertTrue(left_out(self.ON, title), title)
             self.assertFalse(left_out({"id": "example"}, title), title)
+            self.assertFalse(left_out({"id": "walmart", "skip_talent_pools": False}, title), title)      # a major employer
+
+    def test_a_resume_ad_that_names_its_job_is_shown(self):
+        for title in ("Program Manager, Procurement (Contract) Talent Pool", "Millwright | Talent Pool", "Sales Associate (Rimouski) - Talent Pipeline", "Baker (candidate pool)",
+                      "Lease Analyst - Future Opportunities", "Technician (For Future Consideration)", "Moniteur - Bassin de candidatures HIVER", "General Application - Warehouse",
+                      "Technicienne (Banque de candidatures – Saison 2027)", "Expression of Interest: E&I Engineers", "Delivery Drivers | Join Our Talent Community | Dartmouth",
+                      "Technicien/Inspecteur - Géotechnique (Expression d'intérêt)"):
+            self.assertFalse(left_out(self.ON, title), title)
 
     def test_openings_with_similar_words_stay(self):
         for title in ("Pipeline Technician", "Experienced Pipeline TD", "OWENS Landing is looking for a HOST to join our team!", "Coordinator, Talent Pool",
@@ -150,7 +152,8 @@ class TalentPools(unittest.TestCase):
 
     def test_works_together_with_skip_titles(self):
         both = {**self.ON, "skip_titles": "dream big"}
-        self.assertTrue(left_out(both, "Do you dream big?") and left_out(both, "Cook - Talent Pool"))
+        self.assertTrue(left_out(both, "Do you dream big?") and left_out(both, "General Application"))
+        self.assertFalse(left_out(both, "Cook - Talent Pool"))
         self.assertFalse(left_out(both, "Cook"))
 
 

@@ -190,7 +190,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    - **Look-up list 28a** (`discover/candidates_private28a.json`): 28 names from the third search that no list had. The searcher on the owner's computer reads it by itself.
      Everything "to try" above is in `sources.json`, switched off: that searcher tries those first (2026-12-31).
    - `decathlon`: if it stays without jobs, read it with `"adapter": "digital_recruiters"`, `"url": "https://joinus.decathlon.ca/en/annonces"`, `"locale": "en_GB"` (prepared, not tried).
-   - **Talent pool ads** still to decide by the owner: Costco's "candidate pool" posts (about 50), those of public employers (about 57), BGIS jobs whose text says "future vacancy" (about 105). **Metro**: see above.
+   - **Talent pool ads:** decided by the owner on 2026-12-31, see "Newest rule for resume ads" below. **Metro**: see above; the owner's scraper reads from inside Canada, try it there first.
    - BBA and GreenShield (Cornerstone) were read before the reader was repaired: if their jobs still say "N Locations Available", their pages need to be read once more (`needs` in `pipeline/sources/listed_jobs.py`).
    - **Firecrawl is no longer used** (owner's decision, 2026-12-31; its credit had run out on 2026-12-29). Look employers up with the "Find job sites" workflow (plain download from GitHub) or the owner's searcher.
      Still to look at: Garmin (`careers.garmin.com`), Kinaxis (iCIMS), Bunzl and R.J. Burnside (UKG), Technip Energies (Oracle `hcxg.fa.em2`), Landmark Cinemas, Memory Express, Continental, Bio-Rad (Clinch), Coveo, Cirque du Soleil, Énergir, Kent, Atlassian, Pinterest, Epiroc, Digital Domain, Eyeline (Netflix's Eightfold site), Gardewine, SCI, Penguin Random House,
@@ -207,7 +207,7 @@ The owner wants **more private employers** and continues in a fresh session. Thi
    - **Own job sites still to look at:** Schneider Electric, SLB, Mercedes-Benz, ZF, Akamai, Transdev Canada, Capgemini, TELUS Digital, La Vie en Rose, Moment Factory, Porsche, DraftKings, Reckitt, Rheem, dsm-firmenich, Teradata, Ricoh, Swissport, Coty, Englobe, Solotech, Calfrac, Volvo Group (Mack), Grifols, Sanmina, Konica Minolta.
    - **Jobs on their own pages** (`own_pages`, sample pages needed): Canam Group, CIMA+, Rexel, OK Tire, Pharmasave, Starlight, PTI Transformers, Cox & Palmer, Leith Wheeler, Nations Fresh Foods, Cora, Orkin, Teine Energy, K-Line, PLASP, Zeidler, Neptune Terminals, Ocean Choice.
    - **No reader yet:** older SuccessFactors lists, whose robots.txt says no (Hudbay, Gerdau, UFA, B2Gold, IG Wealth, Swiss Re, Metso, TK Elevator, Charles River; for the own scraper), iCIMS (39 names; its addresses still did not exist on 2026-12-25), Kyndryl (Avature: it needs the number of "Canada" in its country filter, field 12093), mynjobs (5), CareerPlug (4), BrassRing without a filter for Canada (Infosys, ADM, TC Transcontinental).
-   - **Gem** is a new platform of `job_board_api`: `indexexchange` (13 jobs in Canada), `axonify`, `bluej`, `groq`. Their entries wait: they need `gem.com` in `pipeline/trust.py` (the owner decides), and api.gem.com refuses GitHub its robots.txt (403), so they are for the own scraper.
+   - **Gem** is a new platform of `job_board_api`: `indexexchange` (13 jobs in Canada), `axonify`, `bluej`, `groq`. The owner left the choice to the chat on 2026-12-31; `jobs.gem.com` (only the public job pages) is in `pipeline/trust.py` and the owner's searcher knows the system (`pipeline/new_sites.py`), so it finds the four from their own websites. api.gem.com refuses GitHub its robots.txt (403): they are for the own scraper.
    **Switched-off names looked at again on 2026-12-25.** Many big names were off for a reason that no longer holds:
    - **On, seen in their own Workday list:** `johnsoncontrols` (about 185 jobs in Canada), `magna` (177), `riotinto` (50), `jnj` (12), `diligent` (7), `trapeze` (4), `bms`, `ribbon`. Magna, Rio Tinto and Trapeze were off because
      wd3.myworkdaysite.com does not answer for its robots.txt; the same lists stand at the employer's regular address (magna.wd3.myworkdayjobs.com/Magna). A site without a filter for Canada gets a `facet_pattern`.
@@ -246,13 +246,17 @@ The owner wants **more private employers** and continues in a fresh session. Thi
 - The full tests (`python3 scripts/run_tests.py`) take about three minutes; do not edit `sources.json` while they run.
 - **Red runs that are normal:** "Auto merge chat branches" (older held branches) and, until item 1 is done, "Collect jobs". In the run of 09:01 UTC 76 employers were not read; 70 of them use Workday, which
   answered 429. Their saved jobs stay on the board and the "Workday catch-up" run (every hour) goes on with them.
+- **Newest rule for resume ads (the owner, 2026-12-31; it replaces what the next lines say):** "Talent Pool", "Candidate Pool", "General Application" and the like are shown when the title names a job
+  ("Sales Associate - Talent Pool", "General Application - Warehouse"), and left out when it does not ("General Application", "Join our Talent Community"). `names_a_job` in `pipeline/left_out.py`.
+  This strictness is only for small, local employers. **Bigger ones** (20 open jobs or more, jobs in several provinces, or a household name such as Walmart: 961 on 2026-12-31) have
+  `"skip_talent_pools": false`: all their ads are shown, also those that name no job. New entries begin with `true`; set `false` for a bigger employer you add. Public employers' ads all stay. The private ones come back as each site is read again.
 - **Talent pool ads ("Talent Pool", "Future Opportunities", "Banque de candidatures", "General Application", "Expression of Interest") are not openings.** The owner had them removed on
   2026-12-23. `"skip_talent_pools": true` does it, by the title (`TALENT_POOL` in `pipeline/left_out.py`, tests in `tests/test_left_out.py`); all entries of this list have it: 121 ads left the board.
   The same day the owner also said yes for the private employers that chats 1 and 2 had added (TD, Sun Life, Deloitte, Scotiabank, Rogers, Bombardier, CAE, Loblaw ...: 49 entries), and the pattern
   learned more wordings ("Pool Posting", "Occasions futures", "Expression d'intérêt", "Affichage en réserve"): about 160 more ads left. CAE's "(Evergreen)" ads (its text says "not an active job
   requisition") and TD's "Evergreen" recruitment event go by `skip_titles`.
   Real jobs with similar words stay ("Pipeline Technician", "join our team!", "Coordinator, Talent Pool").
-- **Not decided by the owner:** (a) the same ads of public employers, about 57 (UHN 20, Seneca 7, Alberta 3, SaskTel 3 ...): the same option works there, but ask the owner and tell
+- **Decided by the owner on 2026-12-31: "candidate pool" ads stay on the board** (Costco's 46 and the public employers' pools). Do not remove them. Before that it was open: (a) the same ads of public employers, about 57 (UHN 20, Seneca 7, Alberta 3, SaskTel 3 ...): the same option works there, but ask the owner and tell
   the Public chat. Public employers do hire from such pools. (b) Jobs with an ordinary title whose text says "This posting is for a future vacancy": at least 105 on this list, 71 of them at BGIS. They stay.
 
 ## Who does what (so nothing is done twice)

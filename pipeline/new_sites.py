@@ -126,6 +126,7 @@ SYSTEMS = [
     _named(r"https?://jobs\.lever\.co/([\w.-]+)", _board("lever", "https://jobs.lever.co/{}")),
     _named(r"api\.lever\.co/v0/postings/([\w.-]+)", _board("lever", "https://jobs.lever.co/{}")),
     _named(r"https?://apply\.workable\.com/(?!api/)([\w-]+)", _board("workable", "https://apply.workable.com/{}/")),
+    _named(r"https?://jobs\.gem\.com/([\w-]+)", _board("gem", "https://jobs.gem.com/{}")),
     _sub(rf"https?://{_S}\.hirehive\.com\b", _board("hirehive", "https://{}.hirehive.com/")),
     _sub(rf"<hirehive-job-listing\b[^>]*subdomain=[\"']{_S}", _board("hirehive", "https://{}.hirehive.com/")),
     _sub(rf"https?://{_S}\.breezy\.hr\b", lambda b: {"adapter": "schema_jobs", "url": f"https://{b}.breezy.hr/", "job_path": "/p/"}),

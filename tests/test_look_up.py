@@ -93,6 +93,12 @@ class OwnPages(unittest.TestCase):
                   "Let's engineer the future. Together.", "Amazon Warehouse Hiring Process", "Student Life at Elmwood"):
             self.assertFalse(new_sites.like_a_job(t), t)
 
+    def test_gem_only_its_public_job_pages(self):
+        got = new_sites.systems(['<a href="https://jobs.gem.com/index-exchange">Jobs</a>'])
+        self.assertEqual([(s["platform"], s["board"], s["url"]) for s in got], [("gem", "index-exchange", "https://jobs.gem.com/index-exchange")])
+        self.assertIn("jobs.gem.com", new_sites.HIRING_SYSTEMS)
+        self.assertNotIn("gem.com", new_sites.HIRING_SYSTEMS)
+
     def test_the_town_on_the_page(self):
         self.assertEqual(new_sites.town_of([CAREERS]), "Hamilton, ON")
         self.assertEqual(new_sites.town_of([], "Cambridge, ON"), "Cambridge, ON")
