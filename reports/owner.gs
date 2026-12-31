@@ -98,6 +98,11 @@ function review(action, data) {
       return sourceLog_(data.id);
     }
     if (action === "sourceList" || action === "sourceSave") return sourceRecords_(action,data);
+    if (action === "contactFinder") return contactFinder_(data);
+    if (action === "sourceMail") {
+      lock.releaseLock();
+      return sourceMail_(data);
+    }
     if (action === "sourceLive") {
       lock.releaseLock();
       return sourceLive_();

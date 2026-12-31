@@ -69,6 +69,32 @@ The No email tab lists the employers on the board (switched on in sources.json, 
 
 To update a deployed copy without rebuilding the private inventory, replace only what stands between the OWNER line and the SOURCE_SEED line. Those lines hold private settings and the bundled inventory.
 
+### Contact finder
+
+`reports/contacts.gs` looks up contacts by itself. The owner turns it on once: Job sources > Contact finder > Turn on. Every hour it takes the
+employers in `sources.json`, and the sources added by hand with a website, that have no address yet; then, once each, those without a copyright or
+legal address. It reads the home page, the contact page and the copyright, legal or terms page (and a privacy or about page when nothing was found).
+A copyright or legal address comes first, then the closest general one. Phone, contact page and postal address are filled in too.
+
+- Only blank fields are filled, never one the owner typed or cleared, and never for a paused or blocked employer.
+- Addresses must be on the employer's own site and name. Addresses that look like a person's are left out.
+- Safety is as in `docs/HANDOFF.md`: public pages only, pauses between pages, no redirect to another site, no broken certificate, a look-up in Cloudflare's
+  list of reported sites, and a page with text written to steer an AI is skipped. Page text is only searched for patterns.
+- The tab "Contact finder" of the private spreadsheet has one line for each check: result and source pages. Three tries, after 1 and 14 days.
+- Sites that refuse a plain download or need a browser stay "Could not be read". A chat can read those (see Collected emails).
+- Nothing it finds goes to GitHub. It works about 2.5 minutes an hour, inside Google's daily limit for timers.
+
+### Collected emails
+
+A chat that collects contact emails adds them to Job sources without an import by the owner:
+1. Write one CSV with the headers Employer or job site, Source ID, General email, Copyright or legal, Contact page, Phone, Address.
+2. Save it with the Google Drive connector as a restricted Google Sheet in the owner's own Drive. Never share it and never put its rows in Git.
+3. Add only the sheet's ID to `reports/email-sheets.json` and save with `scripts/safe-push.sh`.
+
+The next time the owner opens Job sources (or presses Refresh), the portal takes in each new sheet once. It fills blank fields only: a value the
+owner typed or cleared stays, and paused or blocked employers are left alone. It opens only sheets the owner's own account owns, so it needs no
+access to the rest of the Drive. The sheets already taken in are kept in the script property SOURCE_MAIL_DONE.
+
 ### Show or hide jobs
 
 The Show or hide jobs tab takes every posting off the site, or puts them back. It sets the repository variable JF_BOARD_HIDDEN to yes or no with SOURCE_VARIABLE_TOKEN (below), then starts Publish site with GITHUB_REVIEW_TOKEN. Every publish reads the variable, so the jobs stay hidden through later collections until the owner shows them again. While hidden, the site is built without any job, employer name, posting text or health.json; visitors read that postings are hidden for now. Collection continues. The switch refuses to change anything until the publish-site.yml that reads the variable is on main. showing.txt on the site says yes or no, and the tab compares it with the setting. Without the dashboard, change JF_BOARD_HIDDEN under Settings > Secrets and variables > Actions > Variables and run Publish site.

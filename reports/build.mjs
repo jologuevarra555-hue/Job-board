@@ -37,7 +37,7 @@ export function bundles(sheet, email, inventory = {}) {
   return {
     intake:common+read("../ui/reasons.js").replace("export const","const")+"\n"+read("intake.gs"),
     owner:common+"const OWNER = "+JSON.stringify(email.toLowerCase())+";\nconst INBOX = "+
-      JSON.stringify(html)+";\n"+read("owner.gs")+"\n"+read("sources.gs")+"\nconst SOURCE_SEED = "+JSON.stringify(seed)+";\n"
+      JSON.stringify(html)+";\n"+read("owner.gs")+"\n"+read("sources.gs")+"\n"+read("contacts.gs")+"\nconst SOURCE_SEED = "+JSON.stringify(seed)+";\n"
   };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

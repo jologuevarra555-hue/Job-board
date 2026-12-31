@@ -117,6 +117,35 @@ function sourceRecords_(action,data) {
   return versions;
 }
 
+// Emails a chat collected: private Google Sheets in the owner's own Drive, named by ID in reports/email-sheets.json.
+// The portal takes in each sheet once (sources.js fills only blank fields, through sourceSave and its checks).
+const MAIL_COLUMNS = {"Source ID":"id","General email":"email","Copyright or legal":"legal","Contact page":"contact",Phone:"phone",Address:"address"};
+function sourceMail_(data) {
+  const store=PropertiesService.getScriptProperties(), done=JSON.parse(store.getProperty("SOURCE_MAIL_DONE")||"[]");
+  const res=UrlFetchApp.fetch("https://raw.githubusercontent.com/"+REPO+"/main/reports/email-sheets.json",{muteHttpExceptions:true});
+  if(res.getResponseCode()!==200)throw Error("Could not load the list of collected emails.");
+  const sheets=JSON.parse(res.getContentText());
+  if(!Array.isArray(sheets)||sheets.some(id=>typeof id!=="string"||!/^[A-Za-z0-9_-]{20,120}$/.test(id)))throw Error("The list of collected emails is damaged.");
+  if(data.done!==undefined){
+    if(!sheets.includes(data.done))throw Error("Unknown email sheet.");
+    if(!done.includes(data.done))store.setProperty("SOURCE_MAIL_DONE",JSON.stringify([...done.filter(id=>sheets.includes(id)),data.done]));
+    return {saved:true};
+  }
+  const skip=Array.isArray(data.skip)?data.skip:[], id=sheets.find(x=>!done.includes(x)&&!skip.includes(x));
+  if(!id)return {id:""};
+  try{
+    const book=SpreadsheetApp.openById(id);
+    if(book.getOwner()?.getEmail().toLowerCase()!==OWNER)throw Error("It is not your own file.");
+    const [head,...lines]=book.getSheets()[0].getDataRange().getDisplayValues();
+    if(!head.includes("Source ID"))throw Error("It has no Source ID column.");
+    return {id,rows:lines.map(line=>{
+      const row={};
+      head.forEach((h,i)=>{if(Object.hasOwn(MAIL_COLUMNS,h)&&line[i].trim())row[MAIL_COLUMNS[h]]=line[i].trim()});
+      return row;
+    })};
+  }catch(error){return {id,problem:error.message};}
+}
+
 function sourceLog_(id) {
   if(typeof id!=="string"||!/^[a-z0-9-]{1,40}$/.test(id))throw Error("Invalid source ID.");
   const path="data/raw/"+id+"/postings.json";

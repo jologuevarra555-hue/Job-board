@@ -23,9 +23,9 @@ window.jobSources=(()=>{
     saved:"Saved jobs",issue:"Health detail",added:"Date added",id:"Source ID",notes:"Notes",target:"Target date",progress:"Progress (%)",blockers:"Blockers",
     estimate:"Estimated jobs",difficulty:"Difficulty",reason:"Reason to add",person:"Contact person",first:"First contacted",last:"Last contacted",
     follow:"Next follow-up",response:"Response",expires:"Expiry",restrictions:"Restrictions",evidence:"Correspondence URL",tags:"Tags",
-    removal:"Removal request",mode:"Collection setting",origin:"Inventory record",updated:"Last edited",emailProof:"General source",legalProof:"Legal source",legalScope:"Contact purpose",
+    removal:"Removal request",mode:"Collection setting",origin:"Inventory record",updated:"Last edited",found:"Contact finder",emailProof:"General source",legalProof:"Legal source",legalScope:"Contact purpose",
     recruitProof:"Recruiting source",partnerProof:"Partner source",next:"Cooldown ends"};
-  let seed,live,store,rows=[],view=0,query="",status="",filter="",offset=0,sort="open",direction=-1,boardMode=false,loading=false,notice="";
+  let finder,seed,live,store,rows=[],view=0,query="",status="",filter="",offset=0,sort="open",direction=-1,boardMode=false,loading=false,notice="";
   const selected=new Set(),savedViews=new Map(),pageSize=50;
   let columns=[];
   function box(cls,...children){const b=el("div",null,cls);b.append(...children);return b}
@@ -54,11 +54,17 @@ window.jobSources=(()=>{
     const base=new Map((seed.rows||[]).map(r=>[r.id,r])),edits=new Map(store.rows.map(r=>[r.id,r]));
     const feeds=new Map((health?.report?.employers||[]).flatMap(e=>e.feeds).map(f=>[f.id,f]));
     const counts=new Map(live.counts.map(s=>[s.id,s]));
-    const names=new Map(),domains=new Map(),result=[],ids=new Set();
+    const names=new Map(),domains=new Map(),result=[],ids=new Set(),looked=new Map(finder.rows.map(x=>[x.id,x]));
     function add(r){
       const patch=edits.get(r.id);
       if(patch?.fields?.legal!=null&&patch.fields.legal!==r.legal){
         delete r.legalProof;delete r.legalScope;delete r.noticeOnly;
+      }
+      const look=looked.get(r.id);
+      if(look){
+        r.found=look.result;
+        if(look.legalAt&&patch?.fields?.legal)r.legalProof=look.legalAt;
+        if(look.emailAt&&patch?.fields?.email)r.emailProof=look.emailAt;
       }
       Object.assign(r,patch?.fields||{},{version:patch?.version||0,updated:patch?.at});
       r.permission||="Not Reviewed";
@@ -108,7 +114,8 @@ window.jobSources=(()=>{
   let fetching;
   function load(){return fetching??=fetchRows().finally(()=>{fetching=null})}
   async function fetchRows(){
-    const [encoded,directory,records,h]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live)]);
+    const [encoded,directory,records,h,robot]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live),
+      api("contactFinder").catch(e=>({problem:e.message,rows:[]}))]);
     if(encoded){
       const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
       const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -117,27 +124,68 @@ window.jobSources=(()=>{
       seed=decoded;
     }
     if(hidden||expired()){clear();return false}
-    live=directory;store=records;
+    live=directory;store=records;finder=robot;
     merge();notice=h.problem||"";return true;
   }
   async function refresh(){
     if(loading)return;
     loading=true;root.replaceChildren(el("p","Loading sources and collection records…"));
-    try{if(await load()){selected.clear();render()}}
+    try{if(await load()){selected.clear();render();await takeIn()}}
     catch(e){if(!hidden)root.replaceChildren(el("p",e.message),button("Retry",refresh))}
     finally{loading=false}
+  }
+  // Emails a chat collected (reports/README.md, "Collected emails"). Only blank fields are filled: never one the owner typed or cleared,
+  // and never a paused or blocked employer. Each sheet is taken in once; one that fails is tried again next time.
+  const mailRules={email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,legal:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,contact:/^https?:\/\/[^@\s/]+(?:[/?#][^\s]*)?$/i,
+    phone:/^[\d(][\d ().x-]{6,39}$/,address:/^[^]{1,300}$/};
+  function blanks(lines){
+    const byId=new Map(rows.map(r=>[r.id,r])),edits=new Map(store.rows.map(r=>[r.id,r.fields])),found=new Map();
+    for(const line of lines){
+      const r=byId.get(line.id),typed=edits.get(line.id)||{};
+      if(!r||found.has(r.id)||restricted(r)||["Paused","Completed","Discontinued"].includes(r.mode))continue;
+      const fields={};
+      for(const [k,rule] of Object.entries(mailRules))if(line[k]&&!r[k]&&!(k in typed)&&rule.test(line[k]))fields[k]=line[k];
+      if(Object.keys(fields).length)found.set(r.id,change(r,fields));
+    }
+    return [...found.values()];
+  }
+  async function takeIn(){
+    const skip=[];let added=0,unknown=0,problem="";
+    try{
+      for(;;){
+        const sheet=await api("sourceMail",{skip});
+        if(!sheet.id||hidden||expired())break;
+        skip.push(sheet.id);
+        if(sheet.problem){problem="A sheet of collected emails could not be read: "+sheet.problem;continue}
+        const known=new Set(rows.map(r=>r.id)),changes=blanks(sheet.rows);
+        unknown+=sheet.rows.filter(line=>!known.has(line.id)).length;
+        for(let i=0;i<changes.length;i+=250){
+          root.replaceChildren(el("p","Adding collected emails… "+fmt(i)+" of "+fmt(changes.length)+". Keep this page open."));
+          const updates=await api("sourceSave",{changes:changes.slice(i,i+250)});
+          if(hidden||expired())return;
+          const ids=new Set(updates.map(x=>x.id));
+          store.rows=[...store.rows.filter(r=>!ids.has(r.id)),...updates];
+          for(const item of updates)(store.history[item.id]??=[]).push({at:item.at,keys:"Collected emails"});
+          added+=updates.length;
+        }
+        await api("sourceMail",{done:sheet.id});
+      }
+    }catch(e){problem="Collected emails were not all added: "+e.message+" Press Refresh to go on."}
+    if(hidden||expired()||!added&&!unknown&&!problem)return;
+    merge();notice=[added&&"Collected contacts added to "+fmt(added)+" employers.",
+      unknown&&fmt(unknown)+" rows were left out: those employers are not in this portal's lists.",problem].filter(Boolean).join(" ");render();
   }
   // For the list of employers on the Show or hide jobs page: those in sources.json (they have a company) and the planned ones.
   async function list(fresh){
     if((fresh||!live)&&!await load())return [];
     return rows.filter(r=>r.company||r.enabled===undefined);
   }
-  function clear(){seed=live=store=null;rows=[];selected.clear();savedViews.clear();root.replaceChildren()}
+  function clear(){finder=seed=live=store=null;rows=[];selected.clear();savedViews.clear();root.replaceChildren()}
   function go(i,f="",s=""){
     view=i;query="";filter=f;status=s;offset=0;selected.clear();boardMode=false;notice="";
     sort=i===1?"open":i===3?"follow":"name";direction=i===1?-1:1;
     columns=i===1?["status","health","open","at","legal","legalScope","email"]:i===2?["stage","priority","owner","target","email","url"]:
-      i===4?["website","url","phone","contact","address","notes"]:["permission","legal","legalScope","email","contact","follow"];
+      i===4?["website","found","url","phone","contact","address","notes"]:["permission","legal","legalScope","email","contact","follow"];
     render();
   }
   const filters={"Needs attention":needs,"Missing outreach email":r=>!email(r),"With outreach email":r=>!!email(r),
@@ -154,7 +202,25 @@ window.jobSources=(()=>{
     const actions=box("js-actions",button("Refresh",refresh),button("Add source",()=>profile(),"primary"));
     root.replaceChildren(box("row",el("h1","Job sources"),actions),nav);
     if(notice){const note=el("p",notice,"js-note");note.setAttribute("role","status");root.append(note)}
+    if(!view||view===4)root.append(robotCard());
     if(!view)overview();else directory();
+  }
+  // The robot that looks up contacts every hour (reports/contacts.gs).
+  function robotCard(){
+    const card=box("js-panel",el("h2","Contact finder")),count=rx=>finder.rows.filter(r=>rx.test(r.result)).length;
+    if(finder.problem){card.append(el("p","The contact finder could not be reached: "+finder.problem));return card}
+    card.append(el("p",finder.on?"On. Every hour it looks up new job sites: a copyright or legal email first, a general one if there is none, and phone and address."
+      :"Off. Turn it on to look up the contacts of new job sites by itself, every hour."));
+    if(finder.at)card.append(el("p","Last check "+new Date(finder.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
+      (finder.left?fmt(finder.left)+" still in line. ":"nobody left in line. ")+"Copyright or legal email: "+fmt(count(/^Copyright/))+". General email only: "+
+      fmt(count(/^General/))+". None published: "+fmt(count(/^No address/))+". Could not be read: "+fmt(count(/^Could not/))+". Unsafe, skipped: "+fmt(count(/^Unsafe/))+"."));
+    const b=button(finder.on?"Turn off":"Turn on",async()=>{
+      b.disabled=true;
+      try{finder=await api("contactFinder",{on:!finder.on});merge();notice=finder.on?"The contact finder is on. The first check starts within an hour.":"The contact finder is off."}
+      catch(e){notice="Nothing was changed. "+e.message}
+      render();
+    },finder.on?"":"primary");
+    card.append(b);return card;
   }
   function overview(){
     const existing=rows.filter(r=>r.existing),pending=rows.filter(r=>!r.existing);
@@ -357,7 +423,7 @@ window.jobSources=(()=>{
       if(r.duplicate)form.append(el("p","Another source has this employer name or domain. Check both records before making changes."));
       const facts=el("dl");
       for(const k of ["id","type","sector","method","health","issue","frequency","open","total","saved","at","next","added","updated","origin","provider","providerEmail",
-        "providerContact","legal","legalScope","legalProof","email","emailProof","partner","partnerProof","recruit","recruitProof"]){
+        "providerContact","legal","legalScope","legalProof","email","emailProof","partner","partnerProof","recruit","recruitProof","found"]){
         if(!r[k]&&r[k]!==0)continue;
         const dd=el("dd");dd.append(/^https?:\/\//.test(r[k])?link(r[k],"Open page"):String(r[k]).includes("@")?copy(r[k]):fmt(r[k]));
         facts.append(el("dt",labels[k]),dd)
