@@ -1316,7 +1316,7 @@
     // The interview chain: one pill per round, and the next round waiting beside the last one.
     let rounds = null;
     if (item.stage === "interview" || item.interviews.some(Boolean)) {
-      const pills = item.interviews.map((d, i) => datePill("round", roundName(i), d, value =>
+      const pills = item.interviews.map((d, i) => datePill("meeting", roundName(i), d, value =>
         record(item, {interviews: item.interviews.map((x, k) => k === i ? value : x)}), f("round" + i), editable));
       if (item.stage === "interview" && item.interviews.length < 8 && editable) {
         const n = item.interviews.length;

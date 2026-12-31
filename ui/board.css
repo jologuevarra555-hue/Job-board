@@ -510,7 +510,7 @@ h1{font-size:clamp(32px,9.4vw,46px)}
 .tk-rounds .pill + .pill { margin-left: 22px; }
 .tk-rounds .pill + .pill::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; height: 2px;
   background: color-mix(in srgb, var(--st-dot) 40%, transparent); pointer-events: none; }
-.stage-interview .tk-rounds .pill.round:not(.unset) { background: color-mix(in srgb, var(--st-dot) 16%, var(--card)); }
+.stage-interview .tk-rounds .pill.meeting:not(.unset) { background: color-mix(in srgb, var(--st-dot) 16%, var(--card)); }
 
 .tk-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   border-top: 1px solid var(--line); padding-top: 14px; margin-top: 2px; }

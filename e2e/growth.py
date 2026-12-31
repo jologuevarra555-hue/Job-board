@@ -272,6 +272,8 @@ def many(browser, base: str, check):
     page.locator(".tk-agenda button", has_text="Job 297").click()       # its card is far below what is made at first
     check("the calendar still finds a card far down", until(page, """[...document.querySelectorAll('.tk-card.flash')].some(card => {
         const r = card.getBoundingClientRect(); return /Job 297$/.test(card.querySelector('.t').textContent) && r.top > 0 && r.bottom < innerHeight; })""", 5))
+    check("an interview's label is as wide as its words", page.evaluate("""(() => { const pill = document.querySelector(".tk-card.flash .tk-rounds .pill"), r = pill.getBoundingClientRect();
+        return [...pill.querySelectorAll("span, b")].every(part => { const p = part.getBoundingClientRect(); return p.left >= r.left && p.right <= r.right; }); })()"""))
     page.evaluate("scrollTo(0, 0)")
     for _ in range(60):
         page.evaluate("scrollTo(0, document.body.scrollHeight)")
