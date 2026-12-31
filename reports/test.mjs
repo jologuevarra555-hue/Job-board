@@ -554,6 +554,19 @@ test("the contact finder takes possible future employers last, and works while t
   f.later(30*86400000); f.owner.findContacts();
   assert.equal(f.asked.filter(u=>u==="https://nothing.ca/").length,1);
 });
+test("long lists are read without keeping the other requests waiting, and changes are still made one at a time",()=>{
+  const f = finderFixture({},[],[],60000), seen = [];
+  let held = false;
+  f.owner.LockService = {getScriptLock:()=>({waitLock(ms){assert.ok(ms >= 30000);held=true},releaseLock(){held=false}})};
+  for (const name of ["sourceRecords_","contactFinder_"]) { const real = f.owner[name]; f.owner[name] = (...a) => { seen.push(held); return real(...a); }; }
+  f.owner.review("sourceList",{});
+  f.owner.review("contactFinder",{});
+  f.owner.review("sourceSave",{changes:[{id:"a",version:0,fields:{name:"A"}}]});
+  f.owner.review("contactFinder",{on:true});
+  assert.deepEqual(seen,[false,false,true,true]);
+  f.owner.review("lock",{});
+  for (const action of ["sourceList","sourceSeed","contactFinder"]) assert.throws(()=>f.owner.review(action,{}),/Locked/);
+});
 test("only the unlocked owner can turn the contact finder on or off",()=>{
   const f = finderFixture({},[],[],60000);
   assert.equal(f.owner.review("contactFinder",{}).on,false);

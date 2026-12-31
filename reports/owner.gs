@@ -88,16 +88,20 @@ function authorize_(action,data) {
 function review(action, data) {
   owner_();
   const lock = LockService.getScriptLock();
-  lock.waitLock(5000);
+  lock.waitLock(30000);               // saving a few hundred employers can take a while
   try {
     const auth = authorize_(action,data);
     if (auth) return auth;
-    if (action === "sourceSeed") return SOURCE_SEED;
+    // Reading a long list takes seconds. It changes nothing, so the other requests of the page need not wait for it.
+    if (action === "sourceSeed" || action === "sourceList" || action === "contactFinder" && data.on === undefined && data.link === undefined) {
+      lock.releaseLock();
+      return action === "sourceSeed" ? SOURCE_SEED : action === "sourceList" ? sourceRecords_(action,data) : contactFinder_(data);
+    }
     if (action === "sourceLog") {
       lock.releaseLock();
       return sourceLog_(data.id);
     }
-    if (action === "sourceList" || action === "sourceSave") return sourceRecords_(action,data);
+    if (action === "sourceSave") return sourceRecords_(action,data);
     if (action === "contactFinder") return contactFinder_(data);
     if (action === "sourceMail") {
       lock.releaseLock();
