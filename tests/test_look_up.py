@@ -99,6 +99,21 @@ class OwnPages(unittest.TestCase):
         self.assertIn("jobs.gem.com", new_sites.HIRING_SYSTEMS)
         self.assertNotIn("gem.com", new_sites.HIRING_SYSTEMS)
 
+    def test_icims_older_successfactors_and_digital_recruiters(self):
+        got = new_sites.systems(['<a href="https://careers-peelregion.icims.com/jobs/intro?hashed=1">Jobs</a><script src="https://cdn02.icims.com/x.js"></script>'])
+        self.assertEqual([(s["adapter"], s["list_url"]) for s in got], [("paged_jobs", "https://careers-peelregion.icims.com/jobs/search?pr={page}&in_iframe=1")])
+        got = new_sites.systems(["https://career17.sapsf.com/careers?site=x&amp;company=unitedfarm https://career17preview.sapsf.com/careers?company=foxT1"])
+        self.assertEqual(got, [{"adapter": "sf_xml", "url": "https://career17.sapsf.com/career?company=unitedfarm"}])
+        got = new_sites.systems(["https://carrieres.avril.ca/fr_CA/annonces https://jobs.x.example/en/annonces?page=2"])
+        self.assertEqual([(s["url"], s["locale"]) for s in got], [("https://carrieres.avril.ca/fr_CA/annonces", "fr_CA"), ("https://jobs.x.example/en/annonces", "en_GB")])
+        for s in got:
+            add_found.job_site(add_found.settings(s), "avril.ca" if "avril" in s["url"] else "x.example")
+
+    def test_easyapply_jobs_stand_on_its_main_address(self):
+        lead = {"name": "Hope House", "domain": "hope.example"}
+        entry = new_sites.entry_for(lead, new_sites.systems(["https://hopehouse.easyapply.co/"])[0], "https://hope.example/work")
+        self.assertEqual(entry["also_official"], ["easyapply.co"])
+
     def test_the_town_on_the_page(self):
         self.assertEqual(new_sites.town_of([CAREERS]), "Hamilton, ON")
         self.assertEqual(new_sites.town_of([], "Cambridge, ON"), "Cambridge, ON")
@@ -226,6 +241,13 @@ class LookUp(unittest.TestCase):
         self.assertEqual(add_found.add(root, {"found": {lead["key"]: row}}, say=self.fail), ["hallold"])
         now = json.loads((root / "sources.json").read_text())["sources"]
         self.assertEqual([(s["id"], s["adapter"], s["enabled"], s.get("board")) for s in now], [("hallold", "one_page", True, None)])
+
+    def test_an_employer_known_under_a_shorter_name(self):
+        root = project({"names1.json": [{"name": "Hope House Society of Guelph Inc.", "try": ["hope.example"]}]},
+                       [{"id": "hope", "company": "Hope House", "adapter": "one_page", "url": "https://hope.example/work", "official_domain": "hope.example"}])
+        [lead] = look_up.leads(root)
+        with mock.patch.object(find_sites, "own_site", lambda asked: ("www.hope.example", "postal")):
+            self.assertEqual(look_up.look(lead), {"status": "already on", "domain": "www.hope.example", "id": "hope"})
 
     def test_what_a_chat_left_out_stays_out(self):
         root = project({"candidates_x.json": [{"name": "Hall", "domain": "hall.example"}, {"name": "Twin", "domain": "twin.example"}]})

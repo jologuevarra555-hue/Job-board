@@ -37,9 +37,9 @@ PARALLEL = 8
 PAGES = 8                    # job pages opened in a trial
 TRIALS = 5                   # settings tried for one employer
 # days until an employer is looked at again, by what the last look showed. "found" ones wait for a chat to add them.
-AGAIN = {"ready": 30, "empty": 30, "read": 30, "watch": 7, "old": 14, "abroad": 30, "failed": 4, "crashed": 7, "no careers page": 30, "no website": 60}
+AGAIN = {"ready": 30, "empty": 30, "read": 30, "watch": 7, "old": 14, "abroad": 30, "failed": 4, "crashed": 7, "no careers page": 30, "no website": 60, "already on": 90}
 FOUND = ("ready", "empty", "read")
-LOOK = 2                     # raised when a look learns something new: who had no result with an older number is looked at again, after the others
+LOOK = 3                     # raised when a look learns something new: who had no result with an older number is looked at again, after the others
 RESULTLESS = ("watch", "failed", "crashed")
 # switched off for a reason that a trial cannot see
 KEEP_OFF = re.compile(r"\b(?:describes? the one person|volunteer|job bank|permission|the owner (?:does not|said no)|board of other|not real|twice|same jobs as|replaced by)\b", re.I)
@@ -64,6 +64,8 @@ def leads(root: Path) -> list:
     """The employers of the lists that sources.json does not have, by name or website (as reports/candidates.mjs does for the portal)."""
     configured = json.loads((root / "sources.json").read_text(encoding="utf-8"))["sources"]
     names = {plain(s["company"]) for s in configured}
+    owners = Counter(_domain(s.get("official_domain")) for s in configured)
+    homes = {d: s["id"] for s in configured if (d := _domain(s.get("official_domain"))) and owners[d] == 1}
     domains = {_domain(s.get("official_domain")) for s in configured} - {""}
     known = read_json(root / "discover" / "known_careers_pages.json", default=None) or {}
     out, done = [], settled(root)
@@ -82,7 +84,7 @@ def leads(root: Path) -> list:
             start = [u for u in [known.get(domain), *(c.get("start") or [])] if u]
             out.append({"key": f"new:{domain or key}", "name": name, "domain": domain, "start": start[:3], "kind": c.get("kind") or "",
                         "location": ", ".join(x for x in (c.get("city"), c.get("province")) if x), "nonprofit": file.name.startswith("names"),
-                        **({"ask": c} if not domain else {})})
+                        **({"ask": c, "homes": homes} if not domain else {})})
     return out
 
 
@@ -106,7 +108,8 @@ def due(everybody, state, today) -> list:
         if row and row["status"] in RESULTLESS and row.get("look", 1) < LOOK:
             return False
         return bool(row) and (today - date.fromisoformat(row["day"])).days < AGAIN.get(row["status"], 7)
-    return sorted((x for x in everybody if not waits(x)), key=lambda x: (x["key"] in state, *_order(x)))
+    # new ones first; of those looked at before, the ones whose hiring system was seen
+    return sorted((x for x in everybody if not waits(x)), key=lambda x: (x["key"] in state and (1 if state[x["key"]].get("systems") else 2), *_order(x)))
 
 
 # ------------------------------------------------------------------ one employer
@@ -241,6 +244,8 @@ def look(lead, run=run_source) -> dict:
             if not got:
                 return {"status": "no website", "maybe": asked["maybe"][:3]}
             lead, proof = {**lead, "domain": got[0]}, got[1]
+            if same := lead.get("homes", {}).get(_domain(got[0])):      # known under a shorter name
+                return {"status": "already on", "domain": got[0], "id": same}
     with site_check.reading({"id": new_sites.make_id(lead), "company": lead["name"], "official_domain": lead["domain"]}):
         pages = {}
         result = find_sites.find({"name": lead["name"], "domain": lead["domain"], "start": lead["start"]}, keep=pages)

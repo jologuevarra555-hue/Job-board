@@ -34,9 +34,9 @@ LARGEST = 60_000_000
 READY = ("ready", "empty")
 PATTERNS = ("job_path", "job_pattern", "skip_titles", "title_prefix", "title_suffix", "job_id_pattern")
 WORDS = ("url", "host", "tenant", "site", "cid", "ccId", "board", "platform", "org", "cws", "section", "site_number", "site_name", "lane", "feed", "list", "country",
-         "job_selector", "heading_selector", "title_selector", "text_selector", "list_url", "row_selector", "place_selector", *PATTERNS)
+         "locale", "job_selector", "heading_selector", "title_selector", "text_selector", "list_url", "row_selector", "place_selector", *PATTERNS)
 OTHERS = {"canada_only": bool, "canadian_places_only": bool, "first_list_page": int, "crawl_delay": int, "applied_facets": dict}
-OWN = ("own_pages", "one_page", "pdf_list", "schema_jobs", "wp_job_feed", "sf_rmk", "teamtailor")      # may stand on the employer's own site
+OWN = ("own_pages", "one_page", "pdf_list", "schema_jobs", "wp_job_feed", "sf_rmk", "teamtailor", "digital_recruiters")      # may stand on the employer's own site
 # a reason to stay off that finding jobs does not answer
 OPEN_QUESTION = re.compile(r"honorarium|volunteer|Internal|person who|people who would|already in|Test entry|asked the owner|United States|worldwide|its postings? (?:is|are|was|were) |undated", re.I)
 SAFE = re.compile(r"[^\x00-\x1f<`]{1,400}")

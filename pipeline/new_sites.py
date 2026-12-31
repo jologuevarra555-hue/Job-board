@@ -170,6 +170,15 @@ SYSTEMS = [
     _named(r"https?://atlas\.workland\.com/careers/([\w-]+)", lambda b: {"adapter": "workland", "url": f"https://atlas.workland.com/careers/{b}"}),
     (re.compile(r"https?://([a-z0-9-]+\.catsone\.com)/careers/(\d+)[\w-]*", re.I), lambda m: {
         "adapter": "own_pages", "url": f"https://{m[1].lower()}/careers/{m[2]}", "job_path": rf"^/careers/{m[2]}[^/]*/jobs/\d+"}),
+    # iCIMS: from its usual pages, never seen here (its addresses answer no cloud computer); the trial on the owner's computer proves them
+    _sub(rf"https?://{_S}\.icims\.com\b", lambda b: None if b.startswith(("cdn", "login", "media")) else {
+        "adapter": "paged_jobs", "url": f"https://{b}.icims.com/jobs/search?ss=1", "first_list_page": 0,
+        "list_url": f"https://{b}.icims.com/jobs/search?pr={{page}}&in_iframe=1", "row_selector": ".iCIMS_JobsTable .row, .iCIMS_JobCardItem",
+        "place_selector": ".header.left span:not(.sr-only):not(.field-label)", "job_id_pattern": r"/jobs/(\d+)/"}),
+    (re.compile(r"https?://(career\d*\.(?:successfactors|sapsf)\.(?:com|eu))/[^\s\"'<>]*?[?&]company=([\w-]{2,40})", re.I), lambda m: {
+        "adapter": "sf_xml", "url": f"https://{m[1].lower()}/career?company={m[2]}"}),
+    (re.compile(r"https://([a-z0-9-]+(?:\.[a-z0-9-]+)+)/(en|fr|[a-z]{2}_[A-Z]{2})/annonces\b"), lambda m: {
+        "adapter": "digital_recruiters", "url": f"https://{m[1]}/{m[2]}/annonces", "locale": {"en": "en_GB", "fr": "fr_FR"}.get(m[2], m[2])}),
     _sub(rf"https?://{_S}\.talentpoolbuilder\.com\b", lambda b: {"adapter": "talentpool", "url": f"https://{b}.talentpoolbuilder.com/"}),
 ]
 # systems that several countries share: what asks for the jobs in Canada, tried when the first look shows jobs abroad
@@ -413,6 +422,8 @@ def entry_for(lead, settings, found_on, town=None, sid="") -> dict:
     if lead.get("nonprofit"):
         entry["category"] = "nonprofit"
     host = _host(settings["url"])
+    if host.endswith(".easyapply.co"):             # the list is at <name>.easyapply.co, each job at easyapply.co
+        host = "easyapply.co"
     if not on_site(settings["url"], lead["domain"]) and not any(host == h or host.endswith("." + h) for h in HIRING_SYSTEMS):
         entry["also_official"] = [host]
         entry["also_official_note"] = f"{urlsplit(found_on).hostname}{urlsplit(found_on).path.rstrip('/')} links there, checked {date.today().isoformat()}."
