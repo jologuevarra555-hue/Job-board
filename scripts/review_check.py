@@ -41,98 +41,81 @@ RULE_FILES = ("scripts/review_check.py", "tests/test_review_check.py", "pipeline
               "tests/test_security.py", "tests/test_safefetch.py")   # they contain the risky words on purpose
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
 
-# --- what each warning means, in plain words ------------------------------------------------------------------
+# --- what each warning means, in very easy words ----------------------------------------------------------------
+# The owner is not a programmer and asked for words a young child could follow (2026-12-31). So: short sentences, no
+# computer words, one idea each. "check" is one question, and "yes" is always the safe answer to it.
 RULES = {
     "secrets": dict(
-        level="danger", title="Reaches for passwords or keys",
-        why="This change reads a GitHub key, a password or a stored secret, or looks inside git's own settings where "
-            "the robot's key is kept. Job board code never needs these. It is how a tricked chat would try to steal a key.",
-        check="Look at the lines below. Do they only name a key the project already uses, "
-              "for a reason the chat explained?",
-        advice="Reject unless you asked for this exact change and recognise the key it uses."),
+        level="danger", title="It touches a secret password",
+        why="Passwords are like house keys. This change goes near one. A bad change could steal it.",
+        check="Did you ask a chat to build something that needs a password or a key?",
+        advice="Ask a chat to look at it before you say yes."),
     "run_code": dict(
-        level="danger", title="Can run text as code",
-        why="This change adds something that runs text as code (eval, exec, a shell command built from text, "
-            "innerHTML and similar). If that text ever comes from a job posting or a website, an attacker could run "
-            "their own code on your site or on GitHub's computers.",
-        check="Is the text that gets run written in the project itself, never taken from a job posting, a website "
-              "or a visitor?",
-        advice="Reject. A safe version of almost any feature can be written without these."),
+        level="danger", title="It could let a stranger give orders",
+        why="This change can turn plain words into orders for the computer. A stranger could write bad orders.",
+        check="Did a chat look at this and tell you it is safe?",
+        advice="Say no. A chat can almost always build it in a safer way."),
     "new_site": dict(
-        level="danger", title="Makes your site or dashboard talk to a new website",
-        why="Your job board and dashboard only load things from a few known places. This change adds a new web "
-            "address there. A script from a stranger's website could read what visitors do or show a fake sign-in.",
-        check="Do you know the website named below, and did you ask for a feature that needs it?",
-        advice="Accept only if you recognise the website and asked for the feature."),
+        level="danger", title="It talks to a new website",
+        why="Your site only talks to a few friends it knows. This change adds a new one. It could be a stranger.",
+        check="Do you know this new website, and did you ask for it?",
+        advice="Say yes only if you know the website."),
     "tests_removed": dict(
-        level="danger", title="Removes automatic checks",
-        why="This change deletes tests, the automatic checks that stop broken or unsafe work from being published. "
-            "Removing them is a classic way to sneak something past the checks.",
-        check="Did the chat say why these tests are no longer needed, and were they replaced by new ones?",
-        advice="Reject unless the old tests were replaced by better ones."),
+        level="danger", title="It takes away some safety checks",
+        why="Safety checks look for mistakes before anything goes on your site. This change takes some away.",
+        check="Did a chat tell you why these checks can go?",
+        advice="Ask a chat to look at it before you say yes."),
     "security_files": dict(
-        level="check", title="Changes a safety part of the project",
-        why="This change edits a file that protects the project: visitors' sign-in, how job pages are read safely, the "
-            "security scanner, the scam filter, the page's security rules, the Firebase rules, the dashboard code or the "
-            "list of files git must never save. Mistakes here can quietly switch a protection off.",
-        check="Did you ask for a change to this protection? Does the chat's description match what changed?",
-        advice="Accept if you asked for it. If you did not, reject and ask a chat to explain the change first."),
+        level="check", title="It changes a lock",
+        why="Some parts keep your site safe, like locks on a door. This change touches one. That can be fine, "
+            "but a mistake could leave the door open.",
+        check="Did you ask a chat for this change?",
+        advice="Say yes if you asked for it."),
     "instructions": dict(
-        level="check", title="Changes the rules chats and robots follow",
-        why="This change edits the instructions every chat reads (CLAUDE.md, AGENTS.md), the save script, the chats' "
-            "settings or GitHub's settings files. A tricked chat could use this to make every future chat do "
-            "something harmful.",
-        check="Read the changed lines. Do they only describe how to work on the job board, with nothing about "
-              "keys, skipping checks, hiding work, or sending data elsewhere?",
-        advice="Accept only if every changed line makes sense to you."),
+        level="check", title="It changes the rules for the chats",
+        why="All your chats follow the same rules. This change writes a new rule or changes an old one.",
+        check="Did you ask a chat to change the rules?",
+        advice="Say yes if you asked for it."),
     "packages": dict(
-        level="check", title="Adds or changes add-on packages",
-        why="This change adds or updates packages: code written by other people that gets downloaded and run. A fake "
-            "or hijacked package is a common way to break into projects.",
-        check="Is the package name spelled exactly like the well-known one (fake packages use look-alike names)? "
-              "Did the chat say why it is needed?",
-        advice="Accept well-known packages you asked for. Reject unknown or misspelled names."),
+        level="check", title="It brings in something made by other people",
+        why="This change adds a piece that strangers made. Most are fine. Some are fake.",
+        check="Did a chat tell you what the new piece is and why it is needed?",
+        advice="Say yes if you know why it is needed."),
     "hidden": dict(
-        level="danger", title="Contains hidden or scrambled text",
-        why="This change contains invisible characters or extremely long, unreadable lines. Both are used to hide "
-            "what code really does from a person reading it.",
-        check="There should be no reason for invisible characters or scrambled code in this project.",
-        advice="Reject and ask a chat to redo the change in plain, readable code."),
+        level="danger", title="It has hidden writing",
+        why="Some of the writing cannot be seen or read. People hide writing when they do not want you to know "
+            "what it does.",
+        check="Did a chat look at this and tell you it is safe?",
+        advice="Say no. A chat can do it again without hidden writing."),
     "disguised": dict(
-        level="danger", title="Adds a shortcut or a file with a disguised name",
-        why="This change adds a link that points to another file, a link to another project, or a file whose name has unusual "
-            "characters. These can make a check look at one thing while something else gets published.",
-        check="There should be no reason for any of these in this project.",
-        advice="Reject and ask a chat to redo the change with ordinary files and names."),
+        level="danger", title="Something in it wears a mask",
+        why="One of the files has a strange name, or secretly points to another place. That can be a trick.",
+        check="Did a chat look at this and tell you it is safe?",
+        advice="Say no. A chat can do it again with normal names."),
     "binary": dict(
-        level="check", title="Adds or changes a file that cannot be read as text",
-        why="This change adds or replaces a file that is not text (a program, an archive, a font, a picture). "
-            "Such files cannot be checked by reading them.",
-        check="Is it a file you expect, such as a picture or a font you asked for?",
-        advice="Accept pictures or fonts you asked for. Reject programs or archives."),
+        level="check", title="It adds a file the robot cannot read",
+        why="It may be just a picture or a style of letters. The robot cannot look inside to be sure.",
+        check="Did you ask for a new picture or new letters?",
+        advice="Say yes if you asked for it."),
 }
 
 KINDS = {
-    "flagged": ("Held for your review",
-                "The safety checks found something that could be risky. Read each warning below, then accept or "
-                "reject. Accepting still runs every test before anything is published."),
-    "rules": ("Changes the merge robot's own rules",
-              "This change edits the rules that decide what gets published. A chat cannot change them on its own. "
-              "Accepting still runs every test first."),
-    "workflow": ("Changes a GitHub robot (workflow)",
-                 "GitHub only lets you, not the robot, change its own robots. Open it on GitHub, read the change, and "
-                 "merge it there if you want it, or reject it here."),
-    "tests": ("A test failed",
-              "This change breaks something the automatic tests check, so it was not published. Nothing is wrong with "
-              "your live site. Ask a chat to fix it (give it the test names below), or reject it to throw it away."),
-    "conflict": ("Clashes with newer work",
-                 "Another chat changed the same lines first, so this change cannot be added as it is. Ask a chat to "
-                 "update it, or reject it to throw it away."),
-    "overlap": ("Overlaps with another waiting change",
-                "Two chats are changing the same files at the same time. Ask a chat to combine them, or reject one."),
-    "other": ("Could not be checked",
-              "Something went wrong while checking this change, so it was kept back to be safe. Ask a chat to look "
-              "at the latest Auto merge run, or reject it."),
+    "flagged": ("A chat wants to change something",
+                "The robot stopped it to ask you first. Nothing on your site has changed."),
+    "rules": ("A chat wants to change the robot's rules",
+              "The robot checks all new work. This would change how it checks, so only you can say yes. "
+              "Nothing on your site has changed."),
+    "workflow": ("A chat wants to change a robot",
+                 "Only you can do this one, on GitHub. Ask a chat to help you. Nothing on your site has changed."),
+    "tests": ("This change has a mistake in it",
+              "The robot ran a test and the test failed. So it did not go on your site. Your site is fine. "
+              "A chat can fix it."),
+    "conflict": ("Two changes bumped into each other",
+                 "Another chat changed the same spot first. Your site is fine. A chat can fix it."),
+    "overlap": ("Two chats are working on the same thing",
+                "Their work has to be put together first. Your site is fine. A chat can fix it."),
+    "other": ("The robot could not check this one",
+              "Something went wrong while it was looking. Your site is fine. A chat can find out why."),
 }
 CAN_ACCEPT = {"flagged", "rules"}
 

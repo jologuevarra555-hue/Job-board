@@ -99,10 +99,9 @@
   <div id="securityPage" hidden></div>
   <div id="codePage" hidden>
     <div class="row"><h1>Code review</h1><button id="codeRefresh">Refresh</button></div>
-    <p>Changes from chats that the merge robot held back. None of this is on your site yet. Read the warnings, then
-      accept or reject. Accepting still runs every test before anything is published.</p>
+    <p id="codeIntro" role="status"></p>
+    <article id="codeItem" hidden></article>
     <p id="codeMade"></p>
-    <div class="columns"><div id="codeQueue"></div><article id="codeItem" hidden></article></div>
   </div>
   <div id="reportsPage">
   <div class="row"><h1>Report inbox</h1><button id="refresh">Refresh</button></div>

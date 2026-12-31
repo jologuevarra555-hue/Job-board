@@ -261,55 +261,119 @@ async function loadCode(quiet) {
     canDecide = queue.canDecide;
     codeLoaded = true;
     $("codeCount").textContent = held.length ? String(held.length) : "";
-    $("codeMade").textContent = queue.made ? "List updated " + new Date(queue.made).toLocaleString() : "";
+    $("codeMade").textContent = queue.made ? "Last looked: " + new Date(queue.made).toLocaleString() : "";
     renderCode();
     if (!quiet) say("");
   } catch (e) { if (!quiet) say(e.message); else $("codeCount").textContent = "!"; }
   finally { if (!hidden) $("codeRefresh").disabled = false; }
 }
 $("codeRefresh").onclick = () => loadCode();
+// The owner asked for this page to be calm and to read as if explained to a young child (2026-12-31): one change at a time, short
+// questions where "yes" is the safe answer, and everything technical folded away. The words come from scripts/review_check.py.
 function renderCode() {
   if (!heldSelected || !held.some(i => i.branch === heldSelected.branch && i.sha === heldSelected.sha))
     heldSelected = held[0] || null;
-  $("codeQueue").replaceChildren(...held.map(i => {
-    const button = document.createElement("button");
-    const on = heldSelected && i.branch === heldSelected.branch && i.sha === heldSelected.sha;
-    button.setAttribute("aria-pressed", String(!!on));
-    const danger = (i.flags || []).some(f => f.level === "danger");
-    button.append(node("small", (danger ? "⚠ " : "") + i.title), i.subject || i.branch,
-      node("span", (i.flags || []).map(f => f.title).join(" · ") || i.branch));
-    button.onclick = () => { heldSelected = i; renderCode(); };
-    return button;
-  }));
-  if (!held.length) $("codeQueue").textContent = "Nothing is waiting. Every chat's work was published.";
+  $("codeIntro").textContent = !held.length ? "All done. Nothing needs you right now." :
+    held.length === 1 ? "One thing needs you. Take your time." : held.length + " things need you. We go one by one. Take your time.";
   showHeld(heldSelected);
+}
+const YES = "Yes, add it", NO = "No, throw it away", ASK = "Copy a message for a chat";
+// What the owner pastes into a chat. Only the branch name (checked) goes in: a change's own words could carry orders for that chat.
+function askText(i) {
+  if (!/^chat\/[A-Za-z0-9._\/-]{1,120}$/.test(i.branch)) return "Please look at the changes waiting in Code review and explain them in very easy words.";
+  return "In Job-board, the branch " + i.branch + " is waiting in Code review. " + (i.can_accept || i.kind === "workflow"
+    ? "Please read what it changes. Do not change or merge anything. Tell me in very easy words: what does it do, is it safe, and should I say yes or no?"
+    : "The robot could not add it. Please find out why, tell me in very easy words, then fix it and save it again.");
 }
 function showHeld(i) {
   const box = $("codeItem");
   box.hidden = !i;
-  if (!i) return;
-  const parts = [node("small", i.branch + " · " + i.sha.slice(0, 7)), node("h2", i.title), node("p", i.summary)];
-  if (i.subject) parts.push(node("p", "The chat described it as: “" + i.subject + "”"));
-  for (const f of i.flags || []) {
-    const card = node("section", null, "flag " + (f.level === "danger" ? "danger" : "check"));
-    card.append(node("span", f.level === "danger" ? "Danger" : "Please check", "badge"), node("h3", f.title),
-      node("p", "Why it was flagged: " + f.why), node("p", "What to check: " + f.check),
-      node("p", "My advice: " + f.advice));
+  if (!i) return box.replaceChildren();
+  const flags = i.flags || [], careful = flags.some(f => f.level === "danger"), parts = [];
+  if (held.length > 1) {
+    const at = held.findIndex(h => h.branch === i.branch && h.sha === i.sha), turn = node("div", null, "turn");
+    const step = (label, to) => {
+      const b = node("button", label);
+      b.disabled = !held[to];
+      b.onclick = () => { heldSelected = held[to]; renderCode(); };
+      return b;
+    };
+    turn.append(step("Back", at - 1), node("span", (at + 1) + " of " + held.length), step("Next", at + 1));
+    parts.push(turn);
+  }
+  parts.push(node("h2", i.title), node("p", i.summary));
+  if (i.subject) parts.push(node("h3", "What the chat says it did"), node("p", "“" + i.subject + "”"));
+  if (flags.length) {
+    parts.push(node("h3", "Why the robot stopped it"));
+    for (const f of flags) {
+      const p = node("p");
+      p.append(node("strong", f.title + ". "), f.why);
+      parts.push(p);
+    }
+  }
+  const questions = [...new Set(flags.map(f => f.check))];
+  if (i.can_accept && questions.length) {
     const list = node("ul");
-    for (const e of f.evidence || []) {
-      const li = node("li", e.file + (e.line ? " line " + e.line : ""));
-      if (e.text) { li.append(" "); li.append(node("code", e.text)); }
+    for (const q of questions) list.append(node("li", q));
+    parts.push(node("h3", "Ask yourself"), list);
+  }
+  parts.push(node("h3", "What to do"));
+  if (i.can_accept) {
+    if (careful) parts.push(node("p", "Be careful with this one. Ask a chat to look at it first."));
+    const list = node("ul");
+    for (const [when, then] of [[questions.length > 1 ? "Yes to every question?" : "Yes?", "Press “" + YES + "”."],
+        ["No?", "Press “" + NO + "”."], ["Not sure?", "Press “" + ASK + "” and paste it in a chat. It is OK to wait."]]) {
+      const li = node("li");
+      li.append(node("strong", when + " "), then);
       list.append(li);
     }
-    if (list.children.length) card.append(list);
-    parts.push(card);
+    parts.push(list);
+  } else parts.push(node("p", "Press “" + ASK + "” and paste it in a chat. It is OK to wait."));
+
+  const status = node("p", i.sent || "");
+  status.setAttribute("role", "status");
+  const row = node("div", null, "decide");
+  const ask = node("button", ASK);
+  ask.onclick = async () => {
+    try { await navigator.clipboard.writeText(askText(i)); status.textContent = "Copied. Now paste it in a chat."; }
+    catch { status.textContent = "Copy this and paste it in a chat: " + askText(i); }
+  };
+  const no = node("button", NO, "reject");
+  no.onclick = () => decide(i, "reject", status, row);
+  if (canDecide && i.can_accept) {
+    const ok = node("button", YES);
+    ok.onclick = () => decide(i, "accept", status, row);
+    (careful ? ask : ok).className = "primary";          // the green button is the safest next step
+    row.append(...careful ? [ask, ok, no] : [ok, no, ask]);
+  } else {
+    ask.className = "primary";
+    row.append(ask, ...canDecide ? [no] : []);
   }
-  if ((i.details || []).length) parts.push(node("strong", "Details"), node("div", i.details.join("\n"), "details"));
+  if (i.sent) for (const b of row.querySelectorAll("button")) b.disabled = true;
+  parts.push(row, status);
+  if (!canDecide) parts.push(node("p", "The Yes and No buttons are not set up yet. Ask a chat to help you add GITHUB_REVIEW_TOKEN."));
+  parts.push(technical(i, flags));
+  box.replaceChildren(...parts);
+}
+// Everything a chat or a programmer needs, closed until it is asked for
+function technical(i, flags) {
+  const more = node("details");
+  more.append(node("summary", "Computer details (you can skip this)"), node("p", i.branch + " · " + i.sha.slice(0, 7)));
+  for (const f of flags) {
+    const list = node("ul", null, "files evidence-list");
+    for (const e of f.evidence || []) {
+      const li = node("li", e.file + (e.line ? " line " + e.line : ""));
+      if (e.text) li.append(" ", node("code", e.text));
+      list.append(li);
+    }
+    more.append(node("h4", f.title + (f.level === "danger" ? " (be careful)" : "")), node("p", f.advice), list);
+  }
+  if ((i.details || []).length) more.append(node("h4", "What the robot wrote down"), node("div", i.details.join("\n"), "details"));
   if ((i.files || []).length) {
     const files = node("ul", null, "files");
     for (const f of i.files) files.append(node("li", f));
     if (i.more_files) files.append(node("li", "and " + i.more_files + " more"));
-    parts.push(node("strong", "Files changed"), files);
+    more.append(node("h4", "Files changed"), files);
   }
   const links = node("p");
   for (const [url, label] of [[i.changes_url, "See the exact changes on GitHub ↗"],
@@ -319,32 +383,16 @@ function showHeld(i) {
     a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
     links.append(a, " ");
   }
-  parts.push(links);
-  const status = node("p", i.sent || "", null);
-  status.setAttribute("role", "status");
-  const row = node("div", null, "decide");
-  if (!canDecide) row.append(node("p", "To accept or reject from here, add GITHUB_REVIEW_TOKEN in the dashboard's " +
-    "Script properties (see the setup guide)."));
-  else {
-    if (i.can_accept) {
-      const ok = node("button", "Accept and publish", "primary");
-      ok.onclick = () => decide(i, "accept", status, row);
-      row.append(ok);
-    }
-    const no = node("button", "Reject and delete", "reject");
-    no.onclick = () => decide(i, "reject", status, row);
-    row.append(no);
-  }
-  parts.push(row, status);
-  box.replaceChildren(...parts);
+  more.append(links);
+  return more;
 }
 async function decide(i, decision, status, row) {
   const question = decision === "accept"
-    ? "Accept this change? The robot runs every test, then publishes it to your site if they pass."
-    : "Reject this change? The chat's work on this branch is deleted for good.";
+    ? "Add this change to your site? The robot tests it one more time first."
+    : "Throw this change away? You cannot get it back. Your site stays the same.";
   if (!confirm(question)) return;
   for (const b of row.querySelectorAll("button")) b.disabled = true;
-  status.textContent = "Sending to GitHub…";
+  status.textContent = "Telling the robot…";
   try {
     await api("decide", {decision, branch: i.branch, sha: i.sha});
     if (decision === "reject") {
@@ -352,10 +400,10 @@ async function decide(i, decision, status, row) {
       held = held.filter(h => !rejected.has(h.branch + " " + h.sha));
       $("codeCount").textContent = held.length ? String(held.length) : "";
       renderCode();
-      say("Rejected. GitHub is deleting " + i.branch + " now.");
+      say("Done. It is thrown away. Your site stays the same.");
       return;
     }
-    i.sent = "Accepted. GitHub is carrying it out now. It takes about 2 to 5 minutes; press Refresh after that.";
+    i.sent = "You said yes. The robot is testing it now. Press Refresh in about 5 minutes.";
     status.textContent = i.sent;
   } catch (e) {
     status.textContent = e.message;

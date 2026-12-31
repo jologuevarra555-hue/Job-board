@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -160,6 +161,19 @@ class Signatures(unittest.TestCase):
         self.assertIn("test", item["summary"].lower())
         self.assertTrue(rc.item("chat/x", "d" * 40, "flagged", "s", [], [])["can_accept"])
         self.assertEqual(rc.item("chat/x", "d" * 40, "made-up", "s", [], [])["kind"], "other")
+
+    def test_the_words_stay_very_easy(self):
+        """The owner is not a programmer and asked for words a young child could follow (2026-12-31)."""
+        texts = [t for kind in rc.KINDS.values() for t in kind]
+        for rule in rc.RULES.values():
+            texts += [rule[field] for field in ("title", "why", "check", "advice")]
+            self.assertEqual(rule["check"].count("?"), 1)                    # one question; "yes" is the safe answer
+            self.assertTrue(rule["check"].startswith(("Did ", "Do ")), rule["check"])
+        for text in texts:
+            self.assertLessEqual(len(text), 190, text)
+            for sentence in re.split(r"[.?!]\s", text):
+                self.assertLessEqual(len(sentence.split()), 18, sentence)
+            self.assertNotRegex(text, r"(?i)\b(branch|merge|commit|workflow|script|repository|eval|package|token|firebase|binary)")
 
 
 if __name__ == "__main__":

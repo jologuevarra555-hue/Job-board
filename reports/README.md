@@ -34,6 +34,10 @@ Setup, once:
    properties, add it as `GITHUB_REVIEW_TOKEN`. Renew it before it expires.
 5. Run `setupCodeReviewEmails` once in the editor to get an email when something new is waiting.
 
+The page is made to be calm and to read as if explained to a young child (owner's wish, 2026-12-31): one change at a time, short
+questions where "yes" is the safe answer, technical details folded away. The words are in `scripts/review_check.py` (RULES and KINDS;
+`tests/test_review_check.py` keeps them easy) and reach the page and the emails by themselves. The layout needs step 2 above.
+
 ## The timer of "Take in jobs"
 
 `checkForNewJobs` looks every 15 minutes whether the owner's computer delivered jobs and starts the workflow "Take in jobs" with

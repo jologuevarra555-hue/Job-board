@@ -23,7 +23,7 @@ class Trials(unittest.TestCase):
         self.assertIn("reported for viruses", found["wanted"][0])
         self.assertIn("win-prizes.example", found["detour"][0])
         self.assertIn("asks an AI for its instructions or secrets", found["keys"])
-        self.assertIn("Reaches for passwords or keys", found["thief"])
+        self.assertIn("It touches a secret password", found["thief"])
         self.assertEqual(len(found["sleep"]), 2)
 
     def test_the_real_checks_are_left_as_they_were(self):
