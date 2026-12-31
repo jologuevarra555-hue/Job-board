@@ -1979,7 +1979,7 @@
   const NEWER = new Error("published again since");      // a file is for another list than the one it was asked for
   const allIn = () => state.whole || load.failed;
   const empty = about => ({data: {...about, jobs: [], open: about.count}, names: new Map(about.sources.map(s => [s.id, s.name])),
-    byKey: new Map(), at: [], here: 0, whole: false, newest: null, cities: null});
+    byKey: new Map(), at: [], here: 0, whole: false, newest: null, cities: null, out: null});
   function show(board) {
     Object.assign(state, board);
     Object.assign(hits, {files: new Map(), words: new Map(), version: 0, waiting: false});
@@ -2028,11 +2028,58 @@
     })());
   }
   function complete(board) {
+    takeDown(board);
     const {jobs, sources} = board.data, counts = new Map();
     for (const j of jobs) counts.set(j.source, (counts.get(j.source) || 0) + 1);
     for (const source of sources) source.count = counts.get(source.id) || 0;
     board.data.open = jobs.length;
     board.whole = true;
+  }
+  // Jobs that were taken down since the site was published: the owner's computer notes them within minutes (jobs/sensor.py of the
+  // scraper), and this asks for the note every few minutes. {gone: {employer: [job keys]}, silent: [employers whose jobs could not be
+  // confirmed for two days]}. A job that is off the note again comes back. The note can only hide jobs, and never more than TOO_MANY
+  // of them: that would be a fault, or somebody else's work, so then every job stays.
+  const NOTE = document.documentElement.dataset.gone, NOTE_EVERY = 5 * 60000, TOO_MANY = 0.1;
+  let note = null;
+  function takeDown(board) {
+    if (!note || board.data.paused) return false;
+    const out = board.out ??= new Map(), all = board.data.jobs.length + out.size, off = new Set();
+    for (const [key, j] of [...board.byKey, ...out]) if (note.silent.has(j.source) || note.gone.get(j.source)?.has(key)) off.add(key);
+    if (off.size > Math.max(50, all * TOO_MANY)) off.clear();
+    let changed = false;
+    for (const key of off) {
+      const j = board.byKey.get(key);
+      if (!j) continue;
+      out.set(key, j);
+      board.byKey.delete(key);
+      board.at[j._n] = null;
+      changed = true;
+    }
+    for (const [key, j] of out) {
+      if (off.has(key)) continue;
+      out.delete(key);
+      board.byKey.set(key, j);
+      board.at[j._n] = j;
+      changed = true;
+    }
+    if (changed) board.data.jobs = board.at.filter(Boolean);
+    return changed;
+  }
+  async function askNote() {
+    if (!NOTE || document.hidden || performance.now() - (askNote.at ?? -1e9) < NOTE_EVERY) return;
+    askNote.at = performance.now();
+    try {
+      const got = await getJson(NOTE, {cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer"}, false);
+      const texts = list => new Set(Array.isArray(list) ? list.filter(x => typeof x === "string") : []);
+      note = {gone: new Map(Object.entries(got?.gone || {}).map(([id, keys]) => [id, texts(keys)])), silent: texts(got?.silent)};
+    } catch { return; }                          // the jobs stay as they are until the next time
+    if (!state.whole || renew.on || !takeDown(state)) return;
+    complete(state);
+    search = {};
+    employers = state.cities = state.newest = towns.of = null;
+    hits.version++;
+    draw();
+    if ($("filters").open) preview();
   }
   // The site is published again several times a day. When a file turns out to be for a newer list than the one on this page, the
   // new list is fetched, unseen, and takes the old one's place. False when that was just tried.
@@ -2187,4 +2234,7 @@
   }
   window.addEventListener("hashchange", navigate);
   load();
+  askNote();
+  setInterval(askNote, 30000);                   // it asks only when five minutes have passed and the page is on screen
+  document.addEventListener("visibilitychange", askNote);
 })();

@@ -30,6 +30,14 @@ class PublishedSite(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp)
 
+    def test_the_note_of_jobs_taken_down_may_only_come_from_one_folder(self):
+        for source in self.mod.PAGES.values():
+            html, plain = self.mod.page(source), self.mod.page(source, services=False)
+            folder = "https://raw.githubusercontent.com/jologuevarra555-hue/job-inbox/gone/"
+            self.assertIn(f'data-gone="{folder}gone.json"', html)
+            self.assertRegex(html, "connect-src 'self'[^;]* " + folder + "[ ;]")
+            self.assertNotIn("raw.githubusercontent.com", plain)
+
     def test_reporting_and_google_login_coexist(self):
         from unittest.mock import patch
         with patch.object(self.mod, "FIREBASE_API_KEY", "AIza" + "a" * 35):

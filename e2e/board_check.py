@@ -10,6 +10,7 @@ Exits 1 if any check fails."""
 import functools
 import http.server
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -158,11 +159,52 @@ def hiring_map(pg, shown):
     pg.click("#closeMap")
 
 
+def taken_down(browser, base, site, shown, errors):
+    """Jobs on the note of the owner's computer leave the list, also on a page that is open, and come back when they are off it."""
+    first, second = shown[0], next(j for j in shown if j["source"] != shown[0]["source"])
+    others = sum(j["source"] == second["source"] for j in shown)
+    note = site / "gone.json"
+
+    def write(gone, silent=()):
+        note.write_text(json.dumps({"made": "x", "gone": gone, "silent": list(silent)}), encoding="utf-8")
+    write({first["source"]: [first["key"]], "nobody": ["x"], "odd": 5})
+    pg = browser.new_page(viewport={"width": 1280, "height": 900})
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.clock.install()
+    pg.goto(base + "#/job/" + quote(first["key"], safe=""))
+    pg.clock.run_for(3000)
+    wait_for_jobs(pg)
+
+    def comes_to(count):
+        for _ in range(60):
+            pg.clock.run_for(1000)
+            if pg.inner_text("#count").split(" ")[0] == str(count):
+                return True
+            pg.wait_for_timeout(100)
+        return False
+    check("a job that was taken down is not in the list", comes_to(len(shown) - 1), pg.inner_text("#count"))
+    check("and its page says so", "no longer listed" in pg.inner_text("#pane"), pg.inner_text("#pane")[:80])
+    many = shown[:len(shown) // 5 + 60]
+    write({}, [second["source"]] if others <= len(shown) // 10 else [])
+    pg.clock.run_for(6 * 60000)
+    check("it is back when it is off the note, and an employer without a signal is hidden",
+          comes_to(len(shown) - (others if others <= len(shown) // 10 else 0)), pg.inner_text("#count"))
+    write({s: [j["key"] for j in many if j["source"] == s] for s in {j["source"] for j in many}})
+    pg.clock.run_for(6 * 60000)
+    check("a note that hides far too many jobs hides none", comes_to(len(shown)), pg.inner_text("#count"))
+    note.unlink()
+    pg.close()
+
+
 def main():
     from playwright.sync_api import sync_playwright
     OUT.mkdir(exist_ok=True)
     site = Path(tempfile.mkdtemp()) / "site"
     data = build_site(site)
+    for name in ("index.html", "list.html"):       # the note of jobs that were taken down comes from this machine, not from the real one
+        file = site / name
+        file.write_text(file.read_text(encoding="utf-8").replace("https://raw.githubusercontent.com/jologuevarra555-hue/job-inbox/gone/", ""),
+                        encoding="utf-8")
     httpd, base = serve(site)
     # the page hides a job once its closing date has passed on the device's own clock, so pick jobs still open here
     today = date.today().isoformat()
@@ -311,6 +353,7 @@ def main():
             check("and shown in French again", pg.inner_text(".post .text") == original)
             check("an English one is not", all(not j.get("lang") for j in shown if j["key"] == with_text["key"])
                   or with_text.get("lang") == "fr")
+        taken_down(browser, base, site, shown, errors)
         check("no script errors", not errors, "; ".join(errors[:3]))
 
         # phone, and an old list.html link

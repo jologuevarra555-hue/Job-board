@@ -57,6 +57,8 @@ UI_FILES = ("board.js", "map.js", "mapart.js", "clusters.js", "canada.json", "ma
             "dm-sans.woff2", "fraunces.woff2", "italic.woff2", "fraunces.txt", "dm-sans.txt",
             "translate.js", "translate-engine.js", "translate-engine.gz", "translate-model.gz", "translate-words.gz",
             "translate-vocab.gz", "translate.txt")
+# The owner's computer leaves the note of jobs that were taken down here, minutes after it saw that (branch "gone" of job-inbox)
+GONE = "https://raw.githubusercontent.com/jologuevarra555-hue/job-inbox/gone/"
 # The public Firebase web key is supplied by Pages at build time. Local builds default to guest mode.
 FIREBASE_PROJECT = "easy-job-find-841d9"
 FIREBASE_API_KEY = os.environ.get("FIREBASE_WEB_API_KEY", "")
@@ -104,6 +106,9 @@ def page(src: Path, services=True) -> str:
     s = replace_once(s, 'src="ui/board.js"', f'src="ui/board.js?v={script_version}"', src.name)
     s = replace_once(s, 'src="ui/look.js"', f'src="ui/look.js?v={design_version()}"', src.name)
     policy = CSP
+    if services:                                 # the jobs that were taken down since this was published (ui/board.js, takeDown)
+        s = s.replace('data-board="board.json"', f'data-board="board.json" data-gone="{GONE}gone.json"')
+        policy = policy.replace("connect-src 'self'", "connect-src 'self' " + GONE)
     if FIREBASE_API_KEY and services:
         if not (re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", FIREBASE_PROJECT)
                 and re.fullmatch(r"AIza[\w-]{35}", FIREBASE_API_KEY)):

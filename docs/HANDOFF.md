@@ -459,6 +459,20 @@ An employer leaves the pending list when it is in `sources.json`. Do not look th
 - The merge robot runs each test file by itself, but Collect jobs runs all tests in one process. A test that changes something shared can
   pass the first and stop every collection (Build 344 to 2026-12-30: `tests/real_board.py`).
 
+## Jobs that are taken down leave within minutes (2026-12-31; the owner's wish: no expired posting on the site for hours)
+- Measured before: some 450 jobs left their lists per round, 85% of the jobs have no closing date, and a removed job stayed three hours or more: until its employer's turn,
+  then until the round had ended, then until the site was published.
+- **The signal:** whenever an employer was read, the owner's computer compares its list (`jobs/sensor.py` in the Scrapling fork, branch `job-scraper`). Jobs that left go on a small note, `gone.json` on the
+  branch `gone` of `job-inbox`. The page asks for it every five minutes and hides those jobs (`takeDown` in `ui/board.js`), without a publish: saving everything more often would make the
+  project (950 MB) grow too fast. A job that comes back is off the note. The delivery after the round closes it for good, as before.
+- **The quick look:** the 300 employers from whose lists the most jobs left in two weeks (84% of all) are read again every 30 minutes. Who they are follows from the saved jobs.
+- **No signal for 48 hours of collecting:** an employer that could not be read, or a job that a partly read list never showed, is hidden until it is seen again. The clock stands still
+  while the computer is off or has no internet.
+- **Safe:** a failed reading hides nothing; the note can only hide jobs; when it would hide more than a tenth of them the page ignores it.
+- **Long Workday lists:** the jobs of a "slow" employer with more than 320 were never closed (TD 1,645, CIBC 858, BMO 750, none ever), because only a slice of the list was read each time. The owner's computer
+  now reads the whole list (`OWN_SCRAPER` in `pipeline/sources/workday.py`). If wd3 refuses more often after this (HTTP 429 in `last-round.txt`), make it smaller again.
+- The owner has to update the scraper once (new ZIP, `scraper setup`, `scraper start`). Until then there is no note and the page works as before.
+
 ## Workflows (GitHub Actions)
 - **Collect jobs:** every 3 hours at :37 (2:37, 5:37, ... 23:37 Edmonton time; owner's choice 2026-12-21: the repository
   is public, so Actions minutes are free). A red run usually means only the last step, "Report problems", flagged a site
