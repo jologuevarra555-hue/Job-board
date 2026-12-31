@@ -223,7 +223,8 @@ The goal is to get every job from employers' official job sites, as long as it i
   - Chat sessions reach a job site only after its host is added to the environment's allowed hosts (the owner approves
     each). Some robots.txt files redirect to a host blocked here (ADP's goes to online.adp.com); GitHub's runner can
     reach it, so a trial here may need `robots_fn=lambda u: True` to mirror what GitHub sees.
-  - Firecrawl through the proxy: `https://api.firecrawl.dev/v2/scrape` (v1 is gone), about 10 requests a minute.
+  - Firecrawl through the proxy: `https://api.firecrawl.dev/v2/scrape` (v1 is gone), about 10 requests a minute. **Its credit is shared and was
+    used up on 2026-12-29 (0 left until 2027-01-14):** chats leave it alone until then and use "Find job sites" instead.
   - Test runs: the server runs `python3 -m unittest discover -s tests`; `trial/` holds another chat's experiment and
     is not part of it.
 

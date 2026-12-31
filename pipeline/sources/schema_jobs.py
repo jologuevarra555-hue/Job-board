@@ -24,6 +24,8 @@ the site makes a new one at every visit (Enterprise Mobility: two months from no
 "job_pattern" (regular expression): only job pages whose address matches it, for example those in Canadian towns;
 "list_selector" (CSS; without a sitemap): only links in these parts of the list page, such as the rows that name Canada for an
 employer that also hires abroad (Uline: 'li:has(.jobLocation:-soup-contains(", Canada"))');
+"links_in_data" (regular expression; without a sitemap): the list page keeps its jobs as data and shows only the first few as links
+(RONA: 10 of 269); the pattern's first group is the address of a job page;
 "employment_type_unreliable" (ATB): the site's data calls every job FULL_TIME, part-time ones too, so it is left out.
 "linked_posting" (MD of Greenview): the text is a summary with "Click here to see the full posting": the first PDF it links to on
 the employer's own site is read too and added below it.
@@ -289,6 +291,8 @@ def list_jobs(source, fetch_fn, robots_fn):
     html = page.body.decode("utf-8", errors="replace")
     if source.get("list_selector"):
         html = "".join(x.decode(formatter=None) for x in BeautifulSoup(html, "html.parser").select(source["list_selector"]))
+    if source.get("links_in_data"):
+        html = "".join(f'<a href="{m[1]}">' for m in re.finditer(source["links_in_data"], html))
     links = job_links(html, page.final_url or base, job_path, source.get("job_host"))
     if source.get("job_pattern"):
         links = [u for u in links if re.search(source["job_pattern"], u, re.I)]

@@ -20,7 +20,7 @@ from ..htmltext import html_to_text
 from . import listed_jobs
 from .listed_jobs import ParseError
 
-MAX_PAGES = 100
+MAX_PAGES = 250          # ten jobs a page: Starbucks lists 1,832 in Canada (2026-12-29)
 
 
 def _s(v):

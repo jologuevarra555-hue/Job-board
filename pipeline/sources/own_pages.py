@@ -11,6 +11,10 @@ hiring system or standard job data behind it. One reader for all of them; what d
    without it: the page's <title>, up to the " | " before the organization's name.
  * "location_selector" (CSS): where the page shows the job's town, for an organization with work in several (PHS: Vancouver
    and Victoria). Without it: a "Location" or "Province" line in the text, when that names a town or province.
+ * "place_in_title": a pattern whose group is the town in the title, for a page that names it nowhere else (OK Tire: "Tire Technician
+   (Rosetown, SK)"). It counts only when it is a town or province we know.
+ * "links_in_data": a pattern whose group is a job page's address, for a list page that keeps its jobs as data and shows only the
+   first few as links (Transdev: 25 of 33); "links_prefix" goes before it ("/careers").
  * "location_attribute": the attribute of that part which names the town, when its words do not (Baker Tilly: title="Sudbury,
    North Bay, Timmins, Ontario").
  * "row_selector" and "row_location" (CSS): the careers page's row around a job's link, and the part of that row with the
@@ -205,6 +209,9 @@ def _cut(title: str, source) -> str:
 
 def parse_listing(html: str, base_url: str, source) -> list:
     soup = BeautifulSoup(html, "html.parser")
+    if source.get("links_in_data"):
+        named = re.finditer(source["links_in_data"], html)
+        soup = BeautifulSoup("".join(f'<a href="{source.get("links_prefix", "")}{m[1]}"></a>' for m in named), "html.parser")
     path, skip = re.compile(source["job_path"]), re.compile(source.get("skip_titles") or r"(?!)", re.I)
     where_listed = soup.select(source["list_selector"]) if source.get("list_selector") else [soup]
     if not where_listed:
@@ -291,6 +298,8 @@ def parse_job_page(html: str, url: str, source) -> dict:
         raise html_pages.LeftOut(title)
     named = source.get("place_pattern") and re.search(source["place_pattern"], text, re.M)
     named = named[0].strip() if named else None
+    in_title = source.get("place_in_title") and re.search(source["place_in_title"], title)
+    in_title = next(filter(None, in_title.groups()), None) if in_title else None
     centres = (source.get("places") or {}).items()
     centre = next((town for part in (title, text[:400]) for name, town in centres if re.search(name, part or "", re.I)), None)
     found, _ = extract_fields(text)
@@ -310,7 +319,7 @@ def parse_job_page(html: str, url: str, source) -> dict:
         status = ""
     return {"source_job_id": found.get("source_job_id"), "title": title or None, "category": None,
             "employment_status": status or (None if NOT_THE_JOBS.fullmatch(said or "") else said),
-            "department": _said(text, "Department"), "classification": None, "location": centre or _place(text, place or named),
+            "department": _said(text, "Department"), "classification": None, "location": centre or _place(text, place or named) or _place("", in_title),
             "salary_text": found.get("salary_text") or (m[0].strip() if (m := PAY_LINE.search(text)) else None),
             "posted_date": _posted(html), "closing_date": found.get("closing_date"),
             "closing_date_text": found.get("closing_date_text"), "text": text}

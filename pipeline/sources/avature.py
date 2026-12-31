@@ -72,7 +72,8 @@ def _blocks(soup) -> list:
         m = re.search(r"/(?:Job|Folder)Detail/(?:[^/?#]+/)?(\d+)", a["href"]) if a is not None else None
         if not m:
             continue
-        where = art.select_one(".list-item-location") or art.select_one(".article__header__text__subtitle span")
+        where = art.select_one(".list-item-location") or next((x for x in art.select(".article__header__text__subtitle span")
+                                                               if not re.match(r"(?:Job ID|Posted)\b", _clean(x.get_text(" ")))), None)      # CBRE
         rows.append({"url": a["href"].split("?")[0], "job_id": m.group(1), "title": _clean(a.get_text(" ")),
                      "location": place(where.get_text(" ").replace(" ,", ",")) if where is not None else None})
     return [r for r in rows if r["title"]]

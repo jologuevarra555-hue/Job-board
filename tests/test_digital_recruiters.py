@@ -38,8 +38,10 @@ PAGES = {LIST.format(1): {"count": 3, "items": [item(BUYER, "Buyer", "Montréal"
 def run(pages):
     asked = []
 
-    def fetch(url, expect=None):
+    def fetch(url, expect=None, payload=None):
         asked.append(url)
+        if (payload is None) == ("/job-ads?" in url):            # the list only answers a POST, a job page only a GET
+            raise FetchError(f"{url}: HTTP 405", status=405)
         got = pages.get(url, 404)
         if isinstance(got, int):
             raise FetchError(f"{url}: HTTP {got}", status=got)
@@ -47,7 +49,7 @@ def run(pages):
         return Fetched(url, url, 200, "text/html", body.encode(), "sha", "2026-12-25T00:00:00Z")
 
     with tempfile.TemporaryDirectory() as out:
-        r = dr.fetch_source(SRC, out, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+        r = dr.fetch_source(SRC, out, fetch_fn=fetch, post_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
         file = Path(out) / "raw" / "momentfactory" / "postings.json"
         return r, json.loads(file.read_text(encoding="utf-8"))["postings"] if file.exists() else [], asked
 

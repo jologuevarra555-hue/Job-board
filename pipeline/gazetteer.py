@@ -64,6 +64,13 @@ FORMER = {("QC", key(old)): new for old, new in (             # towns that joine
     ("Mount Royal", "Mont-Royal"), ("Ville Mont-Royal", "Mont-Royal"), ("Saint-Augustin", ""))}       # "St-Augustin" can be two towns
 FORMER.update({("ON", "greatersudbury"): "Sudbury", ("ON", "vaughn"): "Vaughan", ("BC", "hudsonhope"): "Hudson's Hope", ("NB", "grandmananisland"): "Grand Manan", ("SK", "pinehouselake"): "Pinehouse", ("NL", "goosebay"): "Happy Valley-Goose Bay", ("YT", "dawsoncity"): "Dawson",
                ("ON", "notl"): "Niagara-on-the-Lake", ("AB", "vermillion"): "Vermilion", ("BC", "qualicum"): "Qualicum Beach"})
+# spellings and parts of towns seen in private employers' lists (Walmart "VILLE SAINT LAURENT", Uhaul "Campbell Riber"; 2026-12-29)
+FORMER.update({(code, key(old)): new for code, towns in {
+    "QC": {"Québec": ("Lebourgneuf", "Neufchatel"), "Saint-Laurent": ("Ville Saint-Laurent", "Ville St-Laurent"), "LaSalle": ("Ville LaSalle",),
+           "L'Île-Perrot": ("Île Perrot", "Lle Perrot"), "Saint-Georges": ("Saint-Georges-de-Beauce",), "Rouyn-Noranda": ("Rouyn",), "La Baie": ("Bagotville",)},
+    "ON": {"St. Thomas": ("Saint Thomas",), "London": ("East London",), "Mississauga": ("Missisauga",)},
+    "BC": {"Fort St. John": ("Fort Saint John",), "Tsawwassen": ("Tsawwassen First Nation",), "Campbell River": ("Campbell Riber",)},
+    "AB": {"Calgary": ("North Calgary",)}, "NB": {"Tracadie-Sheila": ("Tracadie",)}}.items() for new, olds in towns.items() for old in olds})
 # Names that are also ordinary words ("on Fridays", "Mental Health & Hope", "a retail trail"). They count as a town only when a
 # province stands right beside them, or when they are the whole place an employer gives.
 ORDINARY = set("""abercrombie academy advance alert alliance alpine amazon archive assumption attention banks banner bath bend billings blanche booth

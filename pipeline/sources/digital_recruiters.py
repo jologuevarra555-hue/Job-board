@@ -2,7 +2,7 @@
 Innovair Solutions, Soucy, Mecachrome. Written from Moment Factory's real pages of 2026-12-25 (shortened copies are in
 tests/test_digital_recruiters.py).
 
- * the list: the page fills itself from public data, asked for in the same way here:
+ * the list: the page fills itself from public data, asked for in the same way here (POST; a GET is answered with 405):
    https://api.digitalrecruiters.com/public/v1/careers-site/job-ads?domainName=<the site>&limit=20&page=<n>&locale=<language>:
    {"count": 25, "items": [{"job_ad_id", "title", "contract", "location": "Montréal", "url": "4746771-buyer-h2v-4h8-montreal"}]}.
    A job with several places stands there once for each of them, each with a page of its own;
@@ -21,6 +21,7 @@ from ..fetch import FetchError, fetch as default_fetch, robots_allows as default
 from ..locations import resolve
 from . import listed_jobs, schema_jobs
 from .listed_jobs import Elsewhere, ParseError
+from .workday import post_json
 
 API = "https://api.digitalrecruiters.com/public/v1/careers-site/job-ads"
 PAGE = 20
@@ -59,15 +60,17 @@ def parse_job(html: str) -> dict:
     return job
 
 
-def fetch_source(source, out_root, *, fetch_fn=default_fetch, robots_fn=default_robots, sleep=time.sleep, limit=None, delay=1.0):
+def fetch_source(source, out_root, *, fetch_fn=default_fetch, post_fn=post_json, robots_fn=default_robots, sleep=time.sleep,
+                 limit=None, delay=1.0):
     from ..run import RunResult      # imported here to avoid a circular import
-    get = listed_jobs.polite(fetch_fn, robots_fn, sleep, max(delay, float(source.get("crawl_delay", 1))))
+    delay = max(delay, float(source.get("crawl_delay", 1)))
+    get, ask = listed_jobs.polite(fetch_fn, robots_fn, sleep, delay), listed_jobs.polite(post_fn, robots_fn, sleep, delay)
     site, base = urlsplit(source["url"]).netloc, source["url"].rstrip("/").rsplit("/", 1)[0]
     rows, held, sha = {}, 0, None
     try:
         for n in range(1, MAX_PAGES + 1):
             asked = {"domainName": site, "limit": PAGE, "page": n, "locale": source.get("locale", "en_GB")}
-            page = get(f"{API}?{urlencode(asked)}")
+            page = ask(f"{API}?{urlencode(asked)}", payload={})
             sha = sha or page.sha256
             got, size, count = parse_listing(page.body.decode("utf-8", errors="replace"), base)
             rows.update((r["url"], r) for r in got)
