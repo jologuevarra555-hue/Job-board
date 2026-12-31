@@ -167,13 +167,17 @@ def main():
     # the page hides a job once its closing date has passed on the device's own clock, so pick jobs still open here
     today = date.today().isoformat()
     shown = [j for j in data["jobs"] if not j["closing_date"] or j["closing_date"] >= today]
-    with_text = next(j for j in shown if len(j["description"]) > 400 and (j["closing_date"] or "9") > today)
     without = next((j for j in shown if not j["description"]), None)
-    # the word of its title that the fewest postings have, in their text too: with a common one ("account", "step") the job stands below the
-    # rows that are drawn at first
-    words = sorted(set(re.findall(r"[^\W\d_]{4,}", with_text["title"].lower())) or {with_text["title"].split()[0].lower()})
-    common = Counter(w for j in shown for w in words if w in f"{j['title']} {j['company']} {j['description']}".lower())
-    word = min(words, key=common.__getitem__)
+    # a job, and the word of its title that the fewest postings above it in the list have, in their text too: with a common one ("account",
+    # "commercial") the job can stand below the rows that are drawn at first, so then the next job is taken
+    for n, with_text in enumerate(shown):
+        if len(with_text["description"]) <= 400 or (with_text["closing_date"] or "9") <= today:
+            continue
+        words = sorted(set(re.findall(r"[^\W\d_]{4,}", with_text["title"].lower())) or {with_text["title"].split()[0].lower()})
+        above = Counter(w for j in shown[:n] for w in words if w in f"{j['title']} {j['company']} {j['description']}".lower())
+        word = min(words, key=above.__getitem__)
+        if above[word] < 15:
+            break
     with sync_playwright() as p:
         chrome = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
         browser = p.chromium.launch(**chrome)

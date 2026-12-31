@@ -342,8 +342,11 @@ def mends(browser, base: str, check):
         away[0] = False
         page.evaluate("dispatchEvent(new Event('online'))")
         check("and they join by themselves", until(page, f"/^\\d+ open jobs/.test({said})", 20), page.inner_text("#made"))
-        check("every one of them", until(page, f"document.getElementById('count').textContent.split(' ')[0] === {said}.split(' ')[0]", 20),
-              page.inner_text("#count") + " / " + page.inner_text("#made"))
+        page.wait_for_timeout(1000)                        # the count follows a moment after the jobs
+        counted = page.inner_text("#count")
+        page.reload()                                      # with nothing missing (the total in the header would be wrong here after midnight)
+        check("every one of them", until(page, f"/^\\d+ open jobs/.test({said}) && document.getElementById('count').textContent === {json.dumps(counted)}", 20),
+              counted + " / " + page.inner_text("#count"))
     page.close()
 
     # 2. a decoration that keeps failing goes, and the board stays
