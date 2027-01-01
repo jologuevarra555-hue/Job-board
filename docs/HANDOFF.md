@@ -447,8 +447,19 @@ What a chat looked at and left out goes in `discover/looked_at.json` with the re
 The searcher ends at "already on" when a list's longer name leads to the website of an employer we have. iCIMS (`paged_jobs`), older SuccessFactors (`sf_xml`) and Digital Recruiters are tried
 since the third batch; the iCIMS settings were written without seeing a page (no cloud computer reaches it), so look at the first finds closely: titles, places, whole list.
 Many finds are another organization's board, linked as a partner's or member's: read the titles and places against the name (`another name on the board`).
-"watch" rows carry an `outline` of the careers page (headings, links, other sites) and "failed" ones the first problem: use them to teach
+"watch" rows carry an `outline` of the careers page (headings, links, other sites) and "failed" ones every problem (`tried`): use them to teach
 `pipeline/new_sites.py` a new kind of page. Raising `LOOK` in `scripts/look_up.py` makes the searcher look again at all of them.
+**Failures, step 1 of the owner's three departments (2027-01-01):**
+- The "home page could not be found, a later page answered" pattern of 2026-12-31 (some 1,516 employers) was no lookup failure. Until Build 393 `look_up.py` saved the LAST problem, always the guessed
+  address `www.../jobs`; those rows were read as if it were the first. Of the 86 rows with the home page's own reason none was a lookup failure: 43 websites had moved, 15 had a certificate problem,
+  12 gave no connection, 8 showed a robot check.
+- Now every reason is kept (`tried`) with its cause (`pipeline/failures.py`); `found.json` counts them (`causes`) and says what became of those looked at again (`recheck`).
+- "No website" holds only after two looks on different days. No answer from the name service says nothing about a website: again the next day, and nothing that was known is written over.
+- A website that now leads to another one is followed only when that one shows the employer's name on its front page and its address (`scripts/moved_site.py`). Most lists hold only the province, so a postal
+  code of that province counts; that is why a moved one never goes live by `--add` alone: look at it (`--show read`), then name its key. Not proven: status "unsure" (`--show unsure`), for the owner.
+  Strangers do buy old addresses: on 2026-12-31 a museum's led to a law firm.
+- The scraper's side (`jobs/safety.py`, `gateway.py`, `door.py`) needs one `scraper setup` on the owner's computer; `look_up.sight()` notices it and looks again at the faults it can now tell apart.
+
 An employer leaves the pending list when it is in `sources.json`. Do not look them up on GitHub any more ("Find job sites" is still good for one odd page).
 
 ## Lists that turned empty (2026-12-30)

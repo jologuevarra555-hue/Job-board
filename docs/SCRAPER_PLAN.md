@@ -154,6 +154,8 @@ In step 6, begin with employers that only robots.txt kept out (UKG lists, for ex
 - `discover/known_careers_pages.json` holds the 4,960 careers pages that the chats' earlier look-ups found (from the run logs of Find job sites), so it starts from those.
 - *Result:* `found.json` on the branch `found` of `job-inbox`, sent every hour. **A chat then runs `python3 scripts/add_found.py`** (numbers), `--show read` (those a person must look
   at: another name on the board, words about one person, odd titles) and `--add`, and saves with `safe-push.sh`. Nothing from that file is believed: see the script's own notes.
+- *Failures (2027-01-01):* every reason is kept with its cause, a name service that does not answer is no longer taken for a missing website, and a website that moved is
+  followed only with proof. What the first recheck changed is under `recheck` in `found.json`. Details: "Failures, step 1" in `docs/HANDOFF.md`.
 - *Measured* on 1,180 saved careers pages of employers whose settings were made by hand: the same or some of the same jobs on about 70%, no settings on about 25%.
   Those go on the weekly list ("watch"); better patterns in `new_sites.py` reach the scraper at its next turn, without a new set-up.
 

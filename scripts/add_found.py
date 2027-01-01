@@ -108,9 +108,16 @@ def again(row, lead) -> str:
     return "; ".join(sorted(new_sites.doubts(entry["url"], own, rows)))[:200]
 
 
-def new_entry(lead, row, taken, sid="") -> dict:
+def new_entry(lead, row, taken, sid="", named=False) -> dict:
+    """named: a person looked at this one and named it. Without that no employer gets another website than the one on our lists."""
     entry = settings(row.get("entry"))
     domain = lead["domain"] or str(row.get("domain") or "").lower()
+    if new := row.get("moved"):                    # scripts/moved_site.py
+        if not named:
+            raise Refused("its website moved to another address: look at it first")
+        if new.get("proof") not in ("postal", "province") or new.get("to") != row.get("domain"):
+            raise Refused("its new website is not proven")
+        domain = str(new["to"]).lower()
     if not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,24}", domain) or (not lead["domain"] and row.get("proof") not in ("postal", "town")):
         raise Refused("its website is not proven")
     job_site(entry, domain)
@@ -149,7 +156,7 @@ def add(root, doc, keys=None, leave=(), say=print) -> list:
                 raise Refused(f"look at it first: {why}")
             if "entry" in lead and row.get("entry"):               # its job site moved
                 old = entries[lead["entry"]["id"]]
-                made = new_entry({**lead, "domain": old["official_domain"]}, row, {}, old["id"])
+                made = new_entry({**lead, "domain": old["official_domain"]}, row, {}, old["id"], bool(keys))
                 if made["url"].rstrip("/").lower() in sites:
                     raise Refused("another employer already has this job site")
                 made |= {k: old[k] for k in ("category",) if k in old}
@@ -168,7 +175,7 @@ def add(root, doc, keys=None, leave=(), say=print) -> list:
                     entry.pop(note, None)
                 on.append(entry["id"])
                 continue
-            made = new_entry(lead, row, entries)
+            made = new_entry(lead, row, entries, named=bool(keys))
             if made["url"].rstrip("/").lower() in sites:
                 raise Refused("another employer already has this job site")
         except (Refused, re.error, KeyError, TypeError, AttributeError) as e:
@@ -192,7 +199,7 @@ def show(doc, status) -> None:
         said, entry = row.get("trial") or {}, row.get("entry") or row.get("settings") or {}
         print(json.dumps({"key": key, "name": row.get("name"), "url": row.get("url"), "reader": entry.get("adapter"),
                           "settings": {k: v for k, v in entry.items() if k in WORDS and k != "url" and k not in ("skip_titles", "title_prefix", "title_suffix")},
-                          "jobs": said.get("jobs"), "old": said.get("old"), "flags": said.get("flags"), "why": row.get("why") or said.get("why"),
+                          "jobs": said.get("jobs"), "old": said.get("old"), "flags": said.get("flags"), "why": row.get("why") or said.get("why"), "moved": row.get("moved"),
                           "sample": [s[:4] for s in said.get("sample") or []][:5]}, ensure_ascii=True))
 
 

@@ -272,6 +272,9 @@ def own_site(c: dict, most: int = 10):
         except FetchError as e:
             if "could not be found" in str(e):    # no such address
                 continue
+            if "could not be looked up" in str(e):    # nobody can say yet whether there is one
+                c["again"] = True
+                continue
             maybe.append(f"{domain} ({str(e).removeprefix(f'https://{domain}/: ')[:60]})")
     return None
 
@@ -311,13 +314,17 @@ def find(c: dict, keep=None) -> dict:
             keep[page.final_url] = html
         return html, page.final_url
 
-    home = None
+    home, host = None, f"www.{domain}"             # host: where the usual addresses (/careers) are tried
     for start in (f"https://www.{domain}/", f"https://{domain}/"):
         try:
             home = get(start)
+            answered = urlsplit(home[1]).hostname or ""
+            host = answered if official(answered, domain) else host
             break
         except FetchError as e:
             result["problems"].append(str(e)[:200])
+            if start.startswith(f"https://{host}/") and "could not be found" in str(e):       # there is no "www." for this site
+                host = domain
     queue = list(starts)
     if home:
         first = career_links(home[0], home[1], domain)[:3]
@@ -345,7 +352,7 @@ def find(c: dict, keep=None) -> dict:
                     lists += more
                 first = own + first[:1]
         queue += first
-    queue += [f"https://www.{domain}{p}" for p in COMMON_PATHS[:2]]
+    queue += [f"https://{host}{p}" for p in COMMON_PATHS[:2]]
     tried = set()
     for url in queue:
         if url in tried or budget[0] <= 0:
