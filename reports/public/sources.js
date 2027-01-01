@@ -23,9 +23,9 @@ window.jobSources=(()=>{
     saved:"Saved jobs",issue:"Health detail",added:"Date added",id:"Source ID",notes:"Notes",target:"Target date",progress:"Progress (%)",blockers:"Blockers",
     estimate:"Estimated jobs",difficulty:"Difficulty",reason:"Reason to add",person:"Contact person",first:"First contacted",last:"Last contacted",
     follow:"Next follow-up",response:"Response",expires:"Expiry",restrictions:"Restrictions",evidence:"Correspondence URL",tags:"Tags",
-    removal:"Removal request",mode:"Collection setting",origin:"Inventory record",updated:"Last edited",found:"Contact finder",emailProof:"General source",legalProof:"Legal source",legalScope:"Contact purpose",
+    removal:"Removal request",mode:"Collection setting",origin:"Inventory record",updated:"Last edited",found:"Contact look-up",emailProof:"General source",legalProof:"Legal source",legalScope:"Contact purpose",
     recruitProof:"Recruiting source",partnerProof:"Partner source",next:"Cooldown ends"};
-  let finder,seed,live,store,rows=[],view=0,query="",status="",filter="",offset=0,sort="open",direction=-1,boardMode=false,loading=false,notice="";
+  let contacts,seed,live,store,rows=[],view=0,query="",status="",filter="",offset=0,sort="open",direction=-1,boardMode=false,loading=false,notice="";
   const selected=new Set(),savedViews=new Map(),pageSize=50;
   let columns=[];
   function box(cls,...children){const b=el("div",null,cls);b.append(...children);return b}
@@ -54,7 +54,7 @@ window.jobSources=(()=>{
     const base=new Map((seed.rows||[]).map(r=>[r.id,r])),edits=new Map(store.rows.map(r=>[r.id,r]));
     const feeds=new Map((health?.report?.employers||[]).flatMap(e=>e.feeds).map(f=>[f.id,f]));
     const counts=new Map(live.counts.map(s=>[s.id,s]));
-    const names=new Map(),domains=new Map(),result=[],ids=new Set(),looked=new Map(finder.rows.map(x=>[x.id,x]));
+    const names=new Map(),domains=new Map(),result=[],ids=new Set(),looked=new Map(contacts.rows.map(x=>[x.id,x]));
     function add(r){
       const patch=edits.get(r.id);
       if(patch?.fields?.legal!=null&&patch.fields.legal!==r.legal){
@@ -114,8 +114,8 @@ window.jobSources=(()=>{
   let fetching;
   function load(){return fetching??=fetchRows().finally(()=>{fetching=null})}
   async function fetchRows(){
-    const [encoded,directory,records,h,robot]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live),
-      api("contactFinder").catch(e=>({problem:e.message,rows:[]}))]);
+    const [encoded,directory,records,h,found]=await Promise.all([seed?null:api("sourceSeed"),api("sourceLive"),api("sourceList"),readHealth(!!live),
+      api("contacts").catch(e=>({problem:e.message,rows:[]}))]);
     if(encoded){
       const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
       const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -124,7 +124,7 @@ window.jobSources=(()=>{
       seed=decoded;
     }
     if(hidden||expired()){clear();return false}
-    live=directory;store=records;finder=robot;
+    live=directory;store=records;contacts=found;
     merge();notice=h.problem||"";return true;
   }
   async function refresh(){
@@ -183,7 +183,7 @@ window.jobSources=(()=>{
     if((fresh||!live)&&!await load())return [];
     return rows.filter(r=>r.company||r.enabled===undefined);
   }
-  function clear(){finder=seed=live=store=null;rows=[];selected.clear();savedViews.clear();root.replaceChildren()}
+  function clear(){contacts=seed=live=store=null;rows=[];selected.clear();savedViews.clear();root.replaceChildren()}
   function go(i,f="",s=""){
     view=i;query="";filter=f;status=s;offset=0;selected.clear();boardMode=false;notice="";
     sort=i===1?"open":i===3?"follow":"name";direction=i===1?-1:1;
@@ -205,44 +205,36 @@ window.jobSources=(()=>{
     const actions=box("js-actions",button("Refresh",refresh),button("Add source",()=>profile(),"primary"));
     root.replaceChildren(box("row",el("h1","Job sources"),actions),nav);
     if(notice){const note=el("p",notice,"js-note");note.setAttribute("role","status");root.append(note)}
-    if(!view||view===4)root.append(robotCard());
+    if(!view||view===4)root.append(contactsCard());
     if(!view)overview();else directory();
   }
-  // The robot that looks up contacts every hour (reports/contacts.gs).
-  function robotCard(){
-    const card=box("js-panel",el("h2","Contact finder")),count=rx=>finder.rows.filter(r=>rx.test(r.result)).length;
-    if(finder.problem){card.append(el("p","The contact finder could not be reached: "+finder.problem));return card}
-    card.append(el("p",finder.on?"On. Every hour, also while this portal is locked or closed, it looks up new job sites first and possible future employers last: a copyright or legal email, a general one, phone and address."
-      :"Off. Turn it on to look up the contacts of new job sites by itself, every hour."));
-    if(finder.at)card.append(el("p","Last check "+new Date(finder.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
-      (finder.left?fmt(finder.left)+" still in line. ":"nobody left in line. ")+"Copyright or legal email: "+fmt(count(/^Copyright/))+". General email only: "+
-      fmt(count(/^General/))+". None published: "+fmt(count(/^No address/))+". Could not be read: "+fmt(count(/^Could not/))+". Unsafe, skipped: "+fmt(count(/^Unsafe/))+"."+
+  // What the owner's computer found out about whom to write to (reports/contacts.gs).
+  function contactsCard(){
+    const card=box("js-panel",el("h2","Contacts of employers"));
+    if(contacts.problem){card.append(el("p","The contacts could not be loaded: "+contacts.problem));return card}
+    const pc=contacts.pc,c=pc?.counts||{},count=rx=>contacts.rows.filter(r=>rx.test(r.result)).length;
+    card.append(el("p",contacts.linked?"Your computer's job scraper looks them up while it collects jobs: a copyright or legal email, a general one, phone and address. Only while your computer is on."
+      :"Not connected. Your computer's job scraper can look up emails, phones and addresses while it collects jobs, and send them here in private."));
+    if(pc)card.append(el("p","On your computer, "+new Date(pc.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
+      fmt((c.employers||0)-(c["not looked at yet"]||0))+" of "+fmt(c.employers||0)+" employers looked up. Copyright or legal email: "+fmt(c.legal||0)+
+      ". General email only: "+fmt(c.general||0)+". Unsafe, skipped: "+fmt(c.unsafe||0)+"."));
+    else if(contacts.linked)card.append(el("p","Nothing has arrived yet. The first contacts come within about two hours after you start the scraper."));
+    if(contacts.rows.length)card.append(el("p","Saved in this portal: Copyright or legal email: "+fmt(count(/^Copyright/))+". General email only: "+fmt(count(/^General/))+
+      ". None published: "+fmt(count(/^No address/))+". Could not be read: "+fmt(count(/^Could not/))+". Unsafe, skipped: "+fmt(count(/^Unsafe/))+"."+
       (count(/^Not saved/)?" Not saved, because something in the record is wrong: "+fmt(count(/^Not saved/))+".":"")));
-    const b=button(finder.on?"Turn off":"Turn on",async()=>{
-      b.disabled=true;
-      try{finder=await api("contactFinder",{on:!finder.on});merge();notice=finder.on?"The contact finder is on. The first check starts within an hour.":"The contact finder is off."}
-      catch(e){notice="Nothing was changed. "+e.message}
-      render();
-    });
-    const pc=finder.pc,c=pc?.counts||{};
-    card.append(b,el("h3","Your computer's job scraper"),el("p",pc?"Last report "+new Date(pc.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
-      fmt((c.employers||0)-(c["not looked at yet"]||0))+" of "+fmt(c.employers||0)+" employers looked up. With a copyright or legal email: "+fmt(c.legal||0)+
-      ". With a general email only: "+fmt(c.general||0)+". Unsafe, skipped: "+fmt(c.unsafe||0)+"."
-      :finder.linked?"Connected. Nothing has arrived yet. The first contacts come within about two hours after you start the scraper."
-      :"Not connected. It can look up contacts while it collects jobs, and send them here in private."));
-    if(finder.waiting)card.append(el("p",fmt(finder.waiting)+(finder.waiting===1?" delivery":" deliveries")+" from your computer, of up to 100 employers each, "+
-      (finder.waiting===1?"waits":"wait")+" to be saved here. That happens once an hour."+(finder.stuck?" The last time it did not all work: "+finder.stuck.replace(/[.]?$/,".")+" It is tried again every hour.":"")));
-    if(finder.code){
-      const line=el("input");line.readOnly=true;line.value="scraper contacts "+finder.code;line.setAttribute("aria-label","Command for your computer");line.onclick=()=>line.select();
+    if(contacts.waiting)card.append(el("p",fmt(contacts.waiting)+(contacts.waiting===1?" delivery":" deliveries")+" from your computer, of up to 100 employers each, "+
+      (contacts.waiting===1?"waits":"wait")+" to be saved here. That happens once an hour."+(contacts.stuck?" The last time it did not all work: "+contacts.stuck.replace(/[.]?$/,".")+" It is tried again every hour.":"")));
+    if(contacts.code){
+      const line=el("input");line.readOnly=true;line.value="scraper contacts "+contacts.code;line.setAttribute("aria-label","Command for your computer");line.onclick=()=>line.select();
       card.append(el("p","Copy this line, paste it in the black window on your computer and press Enter. It is shown only once. Keep it private."),line);
     }
-    const connect=button(finder.linked?"Make a new code":"Connect my computer",async()=>{
-      if(finder.linked&&!confirm("The code your computer uses now will stop working. Make a new one?"))return;
+    const connect=button(contacts.linked?"Make a new code":"Connect my computer",async()=>{
+      if(contacts.linked&&!confirm("The code your computer uses now will stop working. Make a new one?"))return;
       connect.disabled=true;
-      try{finder=await api("contactFinder",{link:true});merge();notice="The code is ready."}
+      try{contacts=await api("contacts",{link:true});merge();notice="The code is ready."}
       catch(e){notice="Nothing was changed. "+e.message}
       render();
-    },finder.linked?"":"primary");
+    },contacts.linked?"":"primary");
     card.append(connect);return card;
   }
   function overview(){

@@ -93,16 +93,16 @@ function review(action, data) {
     const auth = authorize_(action,data);
     if (auth) return auth;
     // Reading a long list takes seconds. It changes nothing, so the other requests of the page need not wait for it.
-    if (action === "sourceSeed" || action === "sourceList" || action === "contactFinder" && data.on === undefined && data.link === undefined) {
+    if (action === "sourceSeed" || action === "sourceList" || action === "contacts" && data.link === undefined) {
       lock.releaseLock();
-      return action === "sourceSeed" ? SOURCE_SEED : action === "sourceList" ? sourceRecords_(action,data) : contactFinder_(data);
+      return action === "sourceSeed" ? SOURCE_SEED : action === "sourceList" ? sourceRecords_(action,data) : contactsPage_(data);
     }
     if (action === "sourceLog") {
       lock.releaseLock();
       return sourceLog_(data.id);
     }
     if (action === "sourceSave") return sourceRecords_(action,data);
-    if (action === "contactFinder") return contactFinder_(data);
+    if (action === "contacts") return contactsPage_(data);
     if (action === "sourceMail") {
       lock.releaseLock();
       return sourceMail_(data);
