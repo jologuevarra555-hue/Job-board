@@ -201,6 +201,8 @@ class LookUp(unittest.TestCase):
         self.assertEqual(look_up.outline({"https://hall.example/c": html}, "https://hall.example/c"),
                          {"headings": ["Current openings"], "links": ["Cook -> /jobs/cook", "odd -> http://[x"], "sites": ["jobs.widget.example"], "letters": 48})
         self.assertEqual(look_up.outline({}, "https://hall.example/c"), {})
+        empty = '<h2>Jobs</h2><iframe src=""></iframe><iframe src></iframe><script src=""></script><a href="">x</a>'          # 26 employers "crashed" on this, 2027-01-01
+        self.assertEqual(look_up.outline({"https://hall.example/c": empty}, "https://hall.example/c")["sites"], [])
 
     def test_the_first_problem_is_told_and_a_broken_link_stops_nothing(self):
         lead = {"key": "new:hall.example", "name": "Hall", "domain": "hall.example", "start": [], "location": "ON", "kind": "nonprofit"}

@@ -337,7 +337,7 @@ def outline(pages, url) -> dict:
     others = []
     for tag in soup.select("iframe[src], script[src], a[href]"):
         try:
-            host = urlsplit(urljoin(url, (tag.get("src") or tag["href"]).strip())).hostname
+            host = urlsplit(urljoin(url, (tag.get("src") or tag.get("href") or "").strip())).hostname
         except ValueError:
             continue
         if host and host != here and not find_sites.SOCIAL.search(host) and host not in others:
