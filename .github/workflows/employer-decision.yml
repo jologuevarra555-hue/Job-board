@@ -1,0 +1,71 @@
+name: Employer decision
+
+# Carries out the owner's Approve and Reject of new employers (private dashboard, Job sources > Ready for review). The dashboard starts
+# this run with a message signed with REVIEW_KEY, a secret only the dashboard and this repository's environment "robot" know. Without a
+# valid signature, or with a message that is old or was carried out before, nothing happens: so nobody else (a chat included) can put an
+# employer on the board, even if they can start this workflow. What each choice does: scripts/decide_employers.py.
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "the choices (sent by the dashboard)"
+        required: true
+        type: string
+      signature:
+        description: "dashboard signature"
+        required: true
+        type: string
+
+permissions:
+  contents: write   # save the employer list
+  actions: write    # start "New employers"
+
+# One group per message, so that several sent at once are all carried out (GitHub keeps only the newest waiting run of a group). Runs at
+# the same time do not get in each other's way: each saves on top of the newest main, and tries again when somebody else was first.
+concurrency:
+  group: employer-decision-${{ inputs.signature }}
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: robot      # its secrets are for main only (SECURITY.md, "The merge robot's keys")
+    steps:
+      # Always main's own scripts. Without the job data, which nothing here needs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          ssh-key: ${{ secrets.ROBOT_KEY }}      # may save to main
+          sparse-checkout: |
+            pipeline
+            scripts
+            discover
+            tests
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check the dashboard's signature
+        env:                       # inputs are passed as data, never pasted into the script
+          REVIEW_KEY: ${{ secrets.REVIEW_KEY }}
+          PAYLOAD: ${{ inputs.payload }}
+          SIGNATURE: ${{ inputs.signature }}
+        run: python scripts/decide_employers.py check
+
+      - run: pip install -r requirements.txt
+
+      # It checks every employer again, runs the tests that guard the employer list, and saves to main.
+      - name: Carry out the choices
+        id: save
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: python scripts/decide_employers.py save
+
+      - name: Read the jobs of the new employers
+        if: steps.save.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run new-employers.yml --ref main
