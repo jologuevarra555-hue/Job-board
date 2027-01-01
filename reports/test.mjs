@@ -620,6 +620,52 @@ test("contacts from the owner's computer: signed messages only, blank fields onl
   assert.equal(f.tabs["Contact finder"].rows.length,lines);
   assert.equal(f.asked.length,0);
 });
+test("one wrong record or one failed group never holds up the other contacts from the owner's computer",()=>{
+  const ids = Array.from({length:250},(_,i)=>"e"+i), leads = [{id:"e3",name:"Odd",website:"www.no-scheme.ca"},{id:"e4",name:"  ",website:"https://e4.ca/"}];
+  const f = finderFixture({},ids.map(id=>employer(id)),[],60000,leads), box = () => f.tabs["PC contacts"].rows.slice(1).map(r=>r[1]);
+  f.owner.Utilities.getUuid = () => "12345678-1234-1234-1234-123456789012";
+  f.owner.review("contactFinder",{link:true});
+  const put = (list,made,looked) => f.tabs["PC contacts"].rows.push(["x","waiting",JSON.stringify({made,counts:{employers:250,general:looked},rows:list.map(id=>({id,status:"general",email:`info@${id}.ca`}))})]);
+  put(ids.slice(0,100),"2026-12-31T10:00:00Z",100); put(ids.slice(100,200),"2026-12-31T11:00:00Z",200); put(ids.slice(200),"2026-12-31T12:00:00Z",250);
+  const shown = () => { const {waiting,stuck,pc} = f.owner.review("contactFinder",{}); return [waiting,stuck,pc?.counts.general]; };
+  assert.deepEqual(shown(),[3,"",undefined]);
+  const real = f.owner.sourceRecords_;
+  let saves = 0;
+  f.owner.sourceRecords_ = (action,...more) => { if (action === "sourceSave" && ++saves === 2) throw Error("Service error"); return real(action,...more); };
+  f.owner.takeInContacts();                                                                    // the second group fails, the third still goes in
+  assert.deepEqual(box(),["taken","waiting","taken"]);
+  assert.deepEqual(shown(),[1,"Service error",250]);
+  const s = f.saved(), r = f.results();
+  assert.deepEqual([s.e3.email,s.e3.website,s.e0.website],["info@e3.ca","https://e3.ca/","https://e0.ca/"]);         // an odd address in the list is put right
+  assert.deepEqual([s.e4,r.e4],[undefined,"Not saved: An employer or site name is required."]);      // the one wrong record is left out and says why
+  assert.deepEqual([Object.keys(s).length,s.e99.email,s.e249.email,s.e100],[149,"info@e99.ca","info@e249.ca",undefined]);
+  f.owner.takeInContacts();                                                                    // an hour later
+  assert.deepEqual([box(),shown()],[["taken","taken","taken"],[0,"",250]]);                    // the older message does not bring back its older numbers
+  assert.equal(Object.keys(f.saved()).length,249);
+  put(["e5"],"2026-12-31T13:00:00Z",251);
+  const fetch = f.owner.UrlFetchApp.fetch;
+  f.owner.UrlFetchApp.fetch = () => { throw Error("Address unavailable"); };
+  f.owner.takeInContacts();
+  assert.deepEqual(shown(),[1,"Address unavailable",250]);
+  f.owner.UrlFetchApp.fetch = fetch;
+  const sheet = f.tabs["PC contacts"], range = sheet.getRange;
+  sheet.getRange = function(start,col,...more) { if (col === 3) throw Error("Cannot read"); return range.call(this,start,col,...more); };
+  f.owner.takeInContacts();                                                                    // never thrown away because Google had a bad moment
+  assert.deepEqual(shown(),[1,"Cannot read",250]);
+  sheet.getRange = range;
+  f.tabs["PC contacts"].rows.at(-1)[2] = "null";                                               // a damaged message is put aside
+  f.owner.takeInContacts();
+  assert.deepEqual(shown(),[0,"",250]);
+});
+test("the page still refuses a whole save when one record is wrong, so the owner can correct it",()=>{
+  const f = finderFixture({},[],[],60000), good = {id:"a",version:0,fields:{name:"A"}}, wrong = {id:"b",version:0,fields:{name:"B",email:"no"}};
+  assert.throws(()=>f.owner.review("sourceSave",{changes:[good,wrong]}),/email address/);
+  assert.deepEqual(f.saved(),{});
+  const refused = [];
+  f.owner.sourceRecords_("sourceSave",{changes:[wrong]},refused);
+  f.owner.sourceRecords_("sourceSave",{changes:[wrong,good]},refused);
+  assert.deepEqual([Object.keys(f.saved()),refused.map(r=>r.id)],[["a"],["b","b"]]);
+});
 test("collected emails come once, only from the owner's own sheets on the list",()=>{
   const {owner}=fixture(),mine="M".repeat(44),other="O".repeat(44);
   let list=[other,mine];

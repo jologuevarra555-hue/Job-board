@@ -145,7 +145,10 @@ window.jobSources=(()=>{
       if(!r||found.has(r.id)||restricted(r)||["Paused","Completed","Discontinued"].includes(r.mode))continue;
       const fields={};
       for(const [k,rule] of Object.entries(mailRules))if(line[k]&&!r[k]&&!(k in typed)&&rule.test(line[k]))fields[k]=line[k];
-      if(Object.keys(fields).length)found.set(r.id,change(r,fields));
+      if(!Object.keys(fields).length)continue;
+      const item=change(r,fields);
+      if(!mailRules.contact.test(item.fields.website))item.fields.website=r.domain?"https://"+r.domain+"/":"";     // one odd address must not stop the others
+      found.set(r.id,item);
     }
     return [...found.values()];
   }
@@ -213,7 +216,8 @@ window.jobSources=(()=>{
       :"Off. Turn it on to look up the contacts of new job sites by itself, every hour."));
     if(finder.at)card.append(el("p","Last check "+new Date(finder.at).toLocaleString("en-CA",{dateStyle:"medium",timeStyle:"short"})+": "+
       (finder.left?fmt(finder.left)+" still in line. ":"nobody left in line. ")+"Copyright or legal email: "+fmt(count(/^Copyright/))+". General email only: "+
-      fmt(count(/^General/))+". None published: "+fmt(count(/^No address/))+". Could not be read: "+fmt(count(/^Could not/))+". Unsafe, skipped: "+fmt(count(/^Unsafe/))+"."));
+      fmt(count(/^General/))+". None published: "+fmt(count(/^No address/))+". Could not be read: "+fmt(count(/^Could not/))+". Unsafe, skipped: "+fmt(count(/^Unsafe/))+"."+
+      (count(/^Not saved/)?" Not saved, because something in the record is wrong: "+fmt(count(/^Not saved/))+".":"")));
     const b=button(finder.on?"Turn off":"Turn on",async()=>{
       b.disabled=true;
       try{finder=await api("contactFinder",{on:!finder.on});merge();notice=finder.on?"The contact finder is on. The first check starts within an hour.":"The contact finder is off."}
@@ -226,6 +230,8 @@ window.jobSources=(()=>{
       ". With a general email only: "+fmt(c.general||0)+". Unsafe, skipped: "+fmt(c.unsafe||0)+"."
       :finder.linked?"Connected. Nothing has arrived yet. The first contacts come within about two hours after you start the scraper."
       :"Not connected. It can look up contacts while it collects jobs, and send them here in private."));
+    if(finder.waiting)card.append(el("p",fmt(finder.waiting)+(finder.waiting===1?" delivery":" deliveries")+" from your computer, of up to 100 employers each, "+
+      (finder.waiting===1?"waits":"wait")+" to be saved here. That happens once an hour."+(finder.stuck?" The last time it did not all work: "+finder.stuck.replace(/[.]?$/,".")+" It is tried again every hour.":"")));
     if(finder.code){
       const line=el("input");line.readOnly=true;line.value="scraper contacts "+finder.code;line.setAttribute("aria-label","Command for your computer");line.onclick=()=>line.select();
       card.append(el("p","Copy this line, paste it in the black window on your computer and press Enter. It is shown only once. Keep it private."),line);

@@ -261,6 +261,7 @@ function finderWork_(log,config,records,{known,leads},now) {
   const newest = list => list.sort((a,b) => a.tries - b.tries);
   return [...newest(none),...noLegal,...newest(leadNone),...leadNoLegal];
 }
+// One wrong record never holds up the others: it is left out, and its result says why.
 function saveContacts_(list) {
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
@@ -271,10 +272,13 @@ function saveContacts_(list) {
       if (blockedSource_(have)) continue;
       const got = {legal:s.got.legal,email:s.got.email,contact:s.contact,phone:s.phone,address:s.address};
       for (const [k,v] of Object.entries(got)) if (v && !have[k] && !(k in typed)) fields[k] = v;
-      if (Object.keys(fields).length) changes.push({id:s.id,version:row?.version || 0,
-        fields:{name:have.name || s.name,website:have.website || "https://" + s.host + "/",...fields}});
+      if (!Object.keys(fields).length) continue;
+      const website = SOURCE_LINK.test(have.website || "") ? have.website : s.host ? "https://" + s.host + "/" : "";   // the bundled list may have "www.x.ca"
+      changes.push({id:s.id,version:row?.version || 0,fields:{name:have.name || s.name,...(website && {website}),...fields}});
     }
-    if (changes.length) sourceRecords_("sourceSave",{changes});
+    const refused = [];
+    if (changes.length) sourceRecords_("sourceSave",{changes},refused);
+    for (const r of refused) { const s = list.find(x => x.id === r.id); if (s) s.result = "Not saved: " + r.why; }
   } finally { lock.releaseLock(); }
 }
 // The hourly timer.
@@ -323,37 +327,53 @@ function pcRow_(r,names) {
     result:unsafe ? "Unsafe: " + words(r.why,120) : legal ? "Copyright or legal address found" : email ? "General address found"
       : r.status === "failed" ? "Could not be read: " + words(r.why,120) : "No address published"};
 }
-// The hourly timer. It works while the portal is locked, and opens no web page of an employer.
+// The hourly timer. It works while the portal is locked, and opens no web page of an employer. What went wrong is kept for the page:
+// a group that could not be saved waits for the next hour, and the groups behind it go on.
+const pcWaiting_ = sheet => {
+  const last = sheet ? sheet.getLastRow() : 0;
+  return last < 2 ? [] : sheet.getRange(2,2,last-1,1).getValues().flatMap(([state],i) => state === "waiting" ? [i+2] : []);
+};
 function takeInContacts() {
-  const start = Date.now(), sheet = pcSheet_(), last = sheet.getLastRow();
-  const waiting = last < 2 ? [] : sheet.getRange(2,1,last-1,3).getValues().map(([,state,text],i) => ({row:i+2,state,text})).filter(m => m.state === "waiting");
+  const sheet = pcSheet_(), waiting = pcWaiting_(sheet);
   if (!waiting.length) return;
+  let problem;
+  try { problem = takeIn_(sheet,waiting,Date.now()); } catch (e) { problem = e.message; }
+  if (problem) console.warn("Contacts from the computer could not all be saved. Trying again in an hour: " + problem);
+  PropertiesService.getScriptProperties().setProperty("PC_PROBLEM",JSON.stringify(problem));
+}
+function takeIn_(sheet,waiting,start) {
   const res = UrlFetchApp.fetch("https://raw.githubusercontent.com/"+REPO+"/main/sources.json",{muteHttpExceptions:true});
-  if (res.getResponseCode() !== 200) { console.warn("The list of employers could not be read. Trying again in an hour."); return; }
+  if (res.getResponseCode() !== 200) return "The list of employers could not be read.";
   const names = new Map(inventory_().leads.map(l => [l.id,{name:l.name,host:l.domain || siteOf_(l.website)}]));
   for (const s of JSON.parse(res.getContentText()).sources) names.set(s.id,{name:s.company,host:s.official_domain});
   const log = finderSheet_(), known = finderLog_(log), store = PropertiesService.getScriptProperties();
+  let problem = "", newest = JSON.parse(store.getProperty("PC_CONTACTS") || "null")?.at || 0;
   while (waiting.length && Date.now() - start < FINDER_TIME) {
     const taken = [], list = new Map();
     while (waiting.length && taken.length < 5 && list.size < 100) {      // a message has at most 150 employers, a save at most 250
-      const m = waiting.shift();
-      taken.push(m);
+      const row = waiting.shift(), text = sheet.getRange(row,3,1,1).getValues()[0][0];      // when Google cannot read it, it goes on waiting
+      taken.push(row);
       let said;
-      try { said = JSON.parse(m.text); } catch (_) { continue; }
-      for (const r of (Array.isArray(said.rows) ? said.rows : []).slice(0,150)) { const s = pcRow_(r,names); if (s) list.set(s.id,s); }
-      const counts = {};
-      for (const [k,v] of Object.entries(said.counts || {}).slice(0,12)) if (/^[a-z ]{1,30}$/.test(k) && Number.isInteger(v)) counts[k] = v;
-      store.setProperty("PC_CONTACTS",JSON.stringify({at:Date.parse(said.made) || 0,counts}));
+      try { said = JSON.parse(text); } catch (_) { continue; }           // damaged: put aside
+      for (const r of (Array.isArray(said?.rows) ? said.rows : []).slice(0,150)) { const s = pcRow_(r,names); if (s) list.set(s.id,s); }
+      const counts = {}, at = Date.parse(said?.made) || 0;
+      if (at < newest) continue;                                         // an older message that had to wait: the page shows the newest numbers
+      newest = at;
+      for (const [k,v] of Object.entries(said?.counts || {}).slice(0,12)) if (/^[a-z ]{1,30}$/.test(k) && Number.isInteger(v)) counts[k] = v;
+      store.setProperty("PC_CONTACTS",JSON.stringify({at,counts}));
     }
-    const all = [...list.values()];
-    if (all.length) {
-      saveContacts_(all);                                        // blank fields only, never for a blocked employer
-      const news = all.filter(s => !/found$/.test(known.get(s.id)?.result || "") || /found$|^Unsafe/.test(s.result));
-      if (news.length) finderAdd_(log,news.map(s => ["'" + s.id,"'" + new Date(Date.now()).toISOString(),s.tries,s.result,s.got.kind,s.got.emailAt,s.got.legalAt]));
-    }
-    for (const m of taken) sheet.getRange(m.row,2,1,2).setValues([["taken",""]]);
-    SpreadsheetApp.flush();
+    try {
+      const all = [...list.values()];
+      if (all.length) {
+        saveContacts_(all);                                      // blank fields only, never for a blocked employer
+        const news = all.filter(s => !/found$/.test(known.get(s.id)?.result || "") || /found$|^Unsafe/.test(s.result));
+        if (news.length) finderAdd_(log,news.map(s => ["'" + s.id,"'" + new Date(Date.now()).toISOString(),s.tries,s.result,s.got.kind,s.got.emailAt,s.got.legalAt]));
+      }
+      for (const row of taken) sheet.getRange(row,2,1,2).setValues([["taken",""]]);
+      SpreadsheetApp.flush();
+    } catch (e) { problem = e.message; }
   }
+  return problem;
 }
 function contactFinder_(data) {
   const mine = () => ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "findContacts");
@@ -364,6 +384,8 @@ function contactFinder_(data) {
   const code = data.link === true ? pcLink_() : undefined;
   const pc = JSON.parse(PropertiesService.getScriptProperties().getProperty("PC_CONTACTS") || "null");
   const last = JSON.parse(PropertiesService.getScriptProperties().getProperty("CONTACT_FINDER") || "{}");
-  return {code,pc,linked:ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "takeInContacts"),on:mine().length > 0,at:last.at || 0,left:last.left || 0,
+  const waiting = pcWaiting_(SpreadsheetApp.openById(SHEET_ID).getSheetByName("PC contacts")).length;
+  const problem = JSON.parse(PropertiesService.getScriptProperties().getProperty("PC_PROBLEM") || '""');
+  return {code,pc,waiting,stuck:waiting ? problem : "",linked:ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "takeInContacts"),on:mine().length > 0,at:last.at || 0,left:last.left || 0,
     rows:[...finderLog_(finderSheet_()).values()].map(({id,result,emailAt,legalAt}) => ({id,result,emailAt,legalAt}))};
 }

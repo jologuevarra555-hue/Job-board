@@ -100,6 +100,8 @@ finder above, because it has a browser. Once it works, the owner can turn the fi
 - The intake project puts a signed message in the tab "PC contacts" of the private spreadsheet; anything unsigned is refused. The key allows putting in, never reading.
 - The timer checks every value again, fills blank fields only, leaves paused and blocked employers alone, and writes the results to the tab "Contact finder". It also
   works while the dashboard is locked. A message that was taken in is emptied.
+- One wrong record never holds up the others: it is left out, and its line says "Not saved: ..." with the reason. A group that could not be saved waits for
+  the next hour while the groups behind it go on. The page says how many deliveries still wait and what went wrong the last time.
 
 ### Collected emails
 

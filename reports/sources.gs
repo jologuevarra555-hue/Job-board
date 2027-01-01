@@ -15,6 +15,7 @@ function sourceLive_() {
 const SOURCE_FIELDS = ("name website url email legal partner phone address contact terms location type sector person priority owner "+
   "estimate difficulty target progress blockers reason stage permission first last follow response expires restrictions evidence "+
   "notes tags mode method industry removal").split(" ");
+const SOURCE_LINK = /^https?:\/\/[^@\s/]+(?:[/?#][^\s]*)?$/i;
 const STOP_SOURCE = ["Do Not Collect","Permission Denied","Permission Revoked"];
 function holdKey_(id,fields) {
   if (!/^(lead|manual)-/.test(id)) return id;
@@ -54,7 +55,9 @@ function syncHolds_(all) {
   }
   saveVariable_("JF_SOURCE_HOLDS",value);
 }
-function sourceRecords_(action,data) {
+// refused: a list. A record that fails a check is then put there as {id,why} and the others are saved (the hourly timers).
+// Without it one wrong record stops the whole save, so that the owner can correct it (the page).
+function sourceRecords_(action,data,refused) {
   const book=SpreadsheetApp.openById(SHEET_ID);
   const sheet=book.getSheetByName("Job sources")||book.insertSheet("Job sources");
   if (!sheet.getLastRow()) {
@@ -73,7 +76,7 @@ function sourceRecords_(action,data) {
   if(!Array.isArray(changes)||!changes.length||changes.length>250)throw Error("Select 1 to 250 records.");
   const writes=[],versions=[],ids=new Set(),before=new Map(all);
   let sync=false;
-  for(const change of changes){
+  for(const change of changes)try{
     const {id,version,fields}=change;
     if(typeof id!=="string"||!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)||id==="constructor"||ids.has(id)||
        !fields||typeof fields!=="object"||Array.isArray(fields))throw Error("Invalid or repeated source.");
@@ -84,7 +87,7 @@ function sourceRecords_(action,data) {
     const keys=[];
     for(const [k,v] of Object.entries(fields)){
       if(!SOURCE_FIELDS.includes(k)||typeof v!=="string"||v.length>3000)throw Error("Invalid field or text over 3,000 characters.");
-      if(v && ["website","url","contact","terms","evidence"].includes(k)&&!/^https?:\/\/[^@\s/]+(?:[/?#][^\s]*)?$/i.test(v))
+      if(v && ["website","url","contact","terms","evidence"].includes(k)&&!SOURCE_LINK.test(v))
         throw Error("Use full http or https links.");
       if(v && ["email","legal","partner"].includes(k)&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))throw Error("Check the email address.");
       if(v && k==="phone"&&!/^[\d(][\d ().x-]{6,39}$/.test(v))throw Error("Write the phone number like 416-555-0100.");
@@ -97,13 +100,17 @@ function sourceRecords_(action,data) {
     }
     if(!next.name?.trim())throw Error("An employer or site name is required.");
     if(blockedSource_(prev.fields)&&!blockedSource_(next)&&!data.release)throw Error("Confirm resuming collection in the individual profile.");
-    if(blockedSource_(prev.fields)||blockedSource_(next))sync=true;
     const at=new Date(Date.now()).toISOString(),json=JSON.stringify(next);
     if(json.length>42000)throw Error("Record too long. Shorten the notes.");
+    if(blockedSource_(prev.fields)||blockedSource_(next))sync=true;
     const row={id,version:version+1,at,fields:next};
     all.set(id,row);versions.push(row);
     writes.push(["'"+id,version+1,"'"+at,json,keys.join(", ")]);
+  }catch(error){
+    if(!refused)throw error;
+    refused.push({id:change?.id,why:error.message});
   }
+  if(!writes.length)return versions;
   const extra=last+writes.length-sheet.getMaxRows();
   if(extra>0)sheet.insertRowsAfter(sheet.getMaxRows(),extra);
   if(sync)syncHolds_(all);
