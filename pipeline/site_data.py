@@ -228,6 +228,9 @@ def stamp(jobs: list) -> str:
 
 def write_list(board: dict, out: Path, more: dict, packed=False) -> int:
     """Writes the list; `more` goes into board.json with it. Returns how many files it took."""
+    # Employers without an open job are left out of the published list: no page shows them, and every visitor downloads it first.
+    owners = {job["source"] for job in board["jobs"]}
+    board = {**board, "sources": [s for s in board["sources"] if s["id"] in owners]}
     jobs, rest = board["jobs"][:FIRST_JOBS], board["jobs"][FIRST_JOBS:]
     mark = stamp(board["jobs"])
     parts = [_write(out / "board" / f"{n:03x}.json", _body({"stamp": mark, "columns": pack(board, rest[at:at + LIST_JOBS])}, packed))

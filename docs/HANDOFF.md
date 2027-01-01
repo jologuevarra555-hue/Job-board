@@ -443,9 +443,14 @@ Keep it that way:
 ## Pending employers: found by the owner's scraper (2026-12-30)
 The searcher on the owner's computer works through every pending employer and leaves what it found in `job-inbox` (branch `found`). To add them:
 `python3 scripts/add_found.py`, then `--show read`, then `--add`, then `scripts/safe-push.sh`. Details: "Step 4" in `docs/SCRAPER_PLAN.md`.
-What a chat looked at and left out goes in `discover/looked_at.json` with the reason. First batch: 2026-12-31, 540 employers; second: the same day, 397; third: the same evening, 146.
+What a chat looked at and left out goes in `discover/looked_at.json` with the reason. First batch: 2026-12-31, 540 employers; second: the same day, 397; third: the same evening, 146; fourth: 2027-01-01, 84.
 The searcher ends at "already on" when a list's longer name leads to the website of an employer we have. iCIMS (`paged_jobs`), older SuccessFactors (`sf_xml`) and Digital Recruiters are tried
 since the third batch; the iCIMS settings were written without seeing a page (no cloud computer reaches it), so look at the first finds closely: titles, places, whole list.
+First results (2027-01-01): `sf_xml` and Digital Recruiters work. **iCIMS names are not found from the owner's computer either**, so those employers wait. An older SuccessFactors list often names no place:
+a worldwide one then gets the head office's town for every job (Olympus, B2Gold: left out). Take such an employer only when all its work is in Canada.
+The first file of the site (`board.json`, limit 900 KB in `tests/test_site.py`) grows by about 85 bytes per employer with jobs; those without are left out since 2027-01-01. It has room for some
+400 more employers. Before that: store `sources` as columns, first letting `ui/board.js` read both forms, then publishing the new one (pages that are already open read the old form).
+The test suite needs more memory than four parts at once have (2026-12-31): run eight small parts, three at a time.
 Many finds are another organization's board, linked as a partner's or member's: read the titles and places against the name (`another name on the board`).
 "watch" rows carry an `outline` of the careers page (headings, links, other sites) and "failed" ones every problem (`tried`): use them to teach
 `pipeline/new_sites.py` a new kind of page. Raising `LOOK` in `scripts/look_up.py` makes the searcher look again at all of them.

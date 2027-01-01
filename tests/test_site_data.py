@@ -157,6 +157,17 @@ class PublishedFiles(unittest.TestCase):
                 self.assertEqual(text_of(out, j["key"]), j["description"])
             self.assertEqual(found(out, "nurse"), [0, 2])
 
+    def test_employers_without_open_jobs_are_not_published(self):
+        """They take room in the file every visitor downloads first, and no page shows them."""
+        whole = board(job("https://x.ca/1"))
+        whole["sources"].reverse()                                   # the employer without jobs stands first: the jobs keep their own employer
+        with patch.dict(globals(), board=lambda *_: whole):
+            out = self.published(job("https://x.ca/1"))
+        packed, got = the_list(out)
+        self.assertEqual([s["id"] for s in packed["sources"]], ["calgary"])
+        self.assertEqual(got[0]["source"], "calgary")
+        self.assertEqual(len(whole["sources"]), 2)                   # the board itself stays whole
+
     def test_a_long_list_comes_in_parts_in_the_same_order(self):
         jobs = [job(f"https://x.ca/{n}", title=f"Job {n % 7}", first_seen=f"2026-12-{1 + n % 5:02}") for n in range(23)]
         with patch.object(site_data, "FIRST_JOBS", 4), patch.object(site_data, "LIST_JOBS", 5):
