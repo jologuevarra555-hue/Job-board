@@ -24,7 +24,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from . import emptied, injection, scrapling_fetch, site_check
+from . import emptied, injection, own_scraper, scrapling_fetch, site_check
 from .budget import deadline
 from .fetch import utcnow
 from .run import run_source
@@ -47,6 +47,8 @@ def load_sources(root=None):
             raise ValueError(f"sources.json: {sid!r} is not a valid source id (lowercase letters, digits and dashes)")
         if not isinstance(s.get("enabled", True), bool):
             raise ValueError(f'sources.json: "enabled" for {sid} must be true or false, not {s["enabled"]!r}')
+        if s.get("read_with", "browser") != "browser":
+            raise ValueError(f'sources.json: "read_with" for {sid} can only be "browser", not {s["read_with"]!r}')
         if sid in out:
             raise ValueError(f"sources.json: the id {sid} is listed twice")
         out[sid] = s
@@ -76,11 +78,14 @@ def _one_line(text, limit=300) -> str:
 
 
 def lane(source) -> str:
-    """Which sources share a server: "lane" in sources.json, Workday's cluster (wd3, wd10, ...), else the source alone."""
+    """Which sources share a server: "lane" in sources.json, Workday's cluster (wd3, wd10, ...), else the source alone. In the owner's scraper also those
+    that share its one browser."""
     if source.get("lane"):
         return source["lane"]
     m = re.search(r"\.(wd\d+)\.myworkday", source.get("host") or source.get("url") or "")
-    return f"workday-{m.group(1)}" if m else source["id"]
+    if m:
+        return f"workday-{m.group(1)}"
+    return own_scraper.BROWSER_LANE if own_scraper.on() and source.get("read_with") == "browser" else source["id"]
 
 
 def never_read(root, source) -> bool:
@@ -246,6 +251,12 @@ def fetch_enabled(root, *, run=None, delay=1.0, say=print, clock=time.monotonic,
                     "Its saved jobs are kept; it goes first on the next run.", flush=True)
                 read[s["id"]] = (s["id"], s.get("company") or s["id"], "failure",
                                  "[server_busy] not read this run (its shared server refuses more requests); saved jobs kept")
+                continue
+            if s.get("read_with") and s.get("enabled", True) is not False and own_scraper.spent["browser"] >= own_scraper.BROWSER_BUDGET:
+                say(f"[out_of_time] {s['id']}: not read this run (the browser's time was used). Its saved jobs are kept; it goes first on the next "
+                    "run.", flush=True)
+                read[s["id"]] = (s["id"], s.get("company") or s["id"], "failure",
+                                 "[out_of_time] not read this run (the browser's time was used); saved jobs kept")
                 continue
             if rest and s.get("enabled", True) is not False and clock() - started + rest < budget:
                 sleep(rest)

@@ -23,6 +23,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import Counter
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -138,30 +139,46 @@ _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "me
 _CLOSES_ITSELF = {"p", "li", "td", "th", "tr", "option", "dt", "dd"}       # a new one ends the one before when its end tag is left out
 
 
+def _sheets(html: str):
+    """What stands in every "<style ...>...</style>", found end by end. As one pattern it would walk to the end of the page again from each tag
+    that is never closed: for hours on a few megabytes of "<style>"."""
+    at = 0
+    while opened := re.compile(r"<style\b", re.I).search(html, at):
+        begins = html.find(">", opened.end()) + 1
+        ends = re.compile("</style>", re.I).search(html, begins) if begins else None
+        if not ends:                               # nor has any later one an end
+            return
+        yield html[begins:ends.start()]
+        at = ends.end()
+
+
 class _Unseen(HTMLParser):
     """Collects the text inside elements that the page itself hides, and its comments."""
 
     def __init__(self, names):
         super().__init__(convert_charrefs=True)
         self.names, self.open, self.parts, self.comments = names, [], [], []
+        self.now_open = Counter()                  # of each tag: an end tag of none that is open must not make us look through them all
 
     def handle_starttag(self, tag, attrs):
         if tag in _VOID:
             return
         if tag in _CLOSES_ITSELF and self.open and self.open[-1][0] == tag:
-            self.open.pop()
+            self.now_open[self.open.pop()[0]] -= 1
         a = {k: v or "" for k, v in attrs}
         style = re.sub(r"\s+", "", a.get("style", "")).lower()
         marks = {"." + c for c in a.get("class", "").split()} | {"#" + a.get("id", "")}
         hidden = "hidden" in a or bool(_HIDING.search(style)) or bool(marks & self.names)
         self.open.append((tag, hidden or bool(self.open and self.open[-1][1]), tag in ("script", "style")))
+        self.now_open[tag] += 1
         if hidden:
             self.parts.append(" . ")
 
     def handle_endtag(self, tag):
-        for i in range(len(self.open) - 1, -1, -1):
-            if self.open[i][0] == tag:
-                del self.open[i:]
+        while self.now_open[tag]:
+            last = self.open.pop()[0]
+            self.now_open[last] -= 1
+            if last == tag:
                 return
 
     def handle_data(self, data):
@@ -176,7 +193,7 @@ def hidden_orders(html: str) -> str | None:
     """A mark for a page with hidden text that gives an AI orders, else None. The mark has a fingerprint, never the text."""
     if not html or not _MAY_HIDE.search(html):
         return None
-    names = {s.strip() for sheet in re.findall(r"<style\b[^>]*>(.*?)</style>", html, re.S | re.I) for who, what in _RULE.findall(sheet)
+    names = {s.strip() for sheet in _sheets(html) for who, what in _RULE.findall(sheet)
              if re.search(r"display:none|visibility:hidden|font-size:0", re.sub(r"\s+", "", what).lower())
              for s in who.split(",") if re.fullmatch(r"\s*[.#][\w-]+\s*", s)}
     page = _Unseen(names)

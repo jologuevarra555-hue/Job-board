@@ -195,6 +195,10 @@ class Moved(WithInternet):
         self.assertEqual(moved_site.names("Hall Society (Guelph) Inc."), ["hall society"])
         self.assertEqual(moved_site.names("QUEST Cities/Villes de demain"), ["quest cities villes de demain", "quest cities", "villes de demain"])
         self.assertEqual(moved_site.names("3M Canada"), [])
+        self.assertEqual(moved_site.names("The Peel Multicultural Council"), ["the peel multicultural council", "peel multicultural council"])
+        self.assertEqual(moved_site.names("Penticton Christian School Society"), ["penticton christian school society", "penticton christian school"])
+        self.assertEqual(moved_site.names("Blue Sea Society"), ["blue sea society"])                          # "Blue Sea" could be anybody
+        self.assertEqual(moved_site.names("Trillium Health Foundation"), ["trillium health foundation"])      # not the hospital itself
 
     def test_a_proven_one_is_looked_up_there_and_waits_for_a_person(self):
         from pipeline.sources import one_page
@@ -221,6 +225,26 @@ class Moved(WithInternet):
         row = look_up.look(lead())
         self.assertEqual((row["status"], row["moved"]["to"], row["cause"]), ("unsure", "sandoz.com", failures.MOVED))
         self.assertIn("leads to sandoz.com", row["why"])
+
+    def test_the_owners_word_makes_that_website_its_own(self):
+        from pipeline.sources import one_page
+        no_address = {**self.HOME, "https://www.sandoz.com/contact": "HTTP 404", "https://www.sandoz.com/careers": JOBS}
+        for site in (no_address, {k: v for k, v in no_address.items() if "sandoz.ca" not in k}):          # also when the old address is gone by now
+            self.on(site)
+            reader = lambda source, out: one_page.fetch_source(source, out, fetch_fn=internet(site), robots_fn=lambda u: True, sleep=lambda s: None)      # noqa: E731, B023
+            row = look_up.look(lead(same="sandoz.com"), reader)
+            self.assertEqual((row["status"], row["domain"], row["moved"]), ("read", "sandoz.com", {"from": "sandoz.ca", "to": "sandoz.com", "proof": "owner"}))
+            self.assertIn("its website moved from sandoz.ca to sandoz.com", row["trial"]["flags"])        # Approve is still the owner's
+
+    def test_the_owners_word_does_not_get_around_the_checks(self):
+        self.on({**self.HOME, "https://www.sandoz.com": "unsafe site (its security certificate is broken)", "https://sandoz.com": "unsafe site (its security certificate is broken)"})
+        row = look_up.look(lead(same="sandoz.com"))
+        self.assertEqual((row["status"], row["moved"]["proof"]), ("failed", "owner"))
+        asked = []
+        self.on(self.HOME, asked)
+        self.assertEqual(look_up.look(lead(same="sandoz.wixsite.com"))["moved"]["to"], "sandoz.com")      # one that many organizations share is never asked
+        self.assertFalse([u for u in asked if "wixsite" in u])
+        self.assertEqual(look_up.look(lead(same="sandoz.com", homes={"sandoz.com": "sandoz"}))["status"], "already on")
 
     def test_one_that_leads_to_an_employer_we_have_is_done(self):
         self.on(self.HOME)

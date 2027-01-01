@@ -1,0 +1,6 @@
+{
+  "about": "How far the Improvement Manager may go by itself. Only the owner changes this file (a change waits in Code review). pipeline/limits.py reads it.",
+  "workers": {"searcher": {"least": 8, "most": 8}},
+  "experiments": {"on": true, "minutes": 40, "group": 12, "after_failures": 2, "give_up_after": 5},
+  "scouting": {"on": true, "minutes": 20, "most": 50}
+}

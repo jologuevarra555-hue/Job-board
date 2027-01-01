@@ -152,8 +152,9 @@ In step 6, begin with employers that only robots.txt kept out (UKG lists, for ex
 - *How:* the scraper's third box, `searcher`, runs `jobs/discover.py`, which fetches the newest `main` and runs `scripts/look_up.py`: website, careers page, hiring system
   or the page's own list (`pipeline/new_sites.py` makes the settings), then a trial exactly as a collection reads. It remembers where it was; nothing open: again after a week.
 - `discover/known_careers_pages.json` holds the 4,960 careers pages that the chats' earlier look-ups found (from the run logs of Find job sites), so it starts from those.
-- *Result:* `found.json` on the branch `found` of `job-inbox`, sent every hour. **A chat then runs `python3 scripts/add_found.py`** (numbers), `--show read` (those a person must look
-  at: another name on the board, words about one person, odd titles) and `--add`, and saves with `safe-push.sh`. Nothing from that file is believed: see the script's own notes.
+- *Result:* `found.json` on the branch `found` of `job-inbox`, sent every hour. **The owner then approves or rejects** in the private dashboard (Job sources > Ready for review; since 2027-01-01). A chat can look with
+  `python3 scripts/add_found.py` (numbers) and `--show read` (another name on the board, words about one person, odd titles). Nothing from that file is believed: see the script's own notes.
+- *Since 2027-01-01* the searcher is part of three departments: `docs/DEPARTMENTS.md`, and "The three departments" in `docs/HANDOFF.md`.
 - *Failures (2027-01-01):* every reason is kept with its cause, a name service that does not answer is no longer taken for a missing website, and a website that moved is
   followed only with proof. What the first recheck changed is under `recheck` in `found.json`. Details: "Failures, step 1" in `docs/HANDOFF.md`.
 - *Measured* on 1,180 saved careers pages of employers whose settings were made by hand: the same or some of the same jobs on about 70%, no settings on about 25%.

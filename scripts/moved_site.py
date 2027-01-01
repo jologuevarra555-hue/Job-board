@@ -23,13 +23,21 @@ from scripts import find_sites
 LETTERS = {"NL": "A", "NS": "B", "PE": "C", "NB": "E", "QC": "GHJ", "ON": "KLMNP", "MB": "R", "SK": "S", "AB": "T", "BC": "V", "NT": "X", "NU": "X", "YT": "Y"}
 POSTAL = re.compile(r"\b([ABCEGHJ-NPRSTVXY])\d[ABCEGHJ-NPRSTV-Z][ \xa0-]\d[ABCEGHJ-NPRSTV-Z]\d\b")
 ENDINGS = {"inc", "ltd", "ltee", "limited", "limitee", "corp", "corporation", "llp", "lp", "canada"}
+# what government lists write around a name and its own site leaves out: "The Peel Multicultural Council", "Penticton Christian School Society"
+ARTICLES = {"the", "la", "le", "les"}
+LEGAL = {*ENDINGS, "incorporated", "incorporee", "society", "association", "of"}             # not "foundation": a hospital's is not the hospital
 # one page each for many organizations, or a place to sell addresses
 SHARED = re.compile(r"(^|\.)(link\.me|linktr\.ee|beacons\.ai|canadahelps\.org|charityvillage\.com|eventbrite\.\w+|google\.com|sites\.google\.com|wixsite\.com|weebly\.com|"
-                    r"wordpress\.com|blogspot\.com|godaddy\.com|hugedomains\.com|sedo\.com|dan\.com|afternic\.com|indeed\.com|jobbank\.gc\.ca|glassdoor\.\w+)$", re.I)
+                    r"wordpress\.com|blogspot\.com|godaddy\.com|hugedomains\.com|sedo\.com|dan\.com|afternic\.com|indeed\.com|jobbank\.gc\.ca|glassdoor\.\w+|"
+                    r"netlify\.(?:app|com)|git(?:hub|lab)\.io|square\.site|business\.site|vercel\.app|pages\.dev|workers\.dev|web\.app|firebaseapp\.com|herokuapp\.com|onrender\.com|"
+                    r"azurewebsites\.net|azurestaticapps\.net|cloudfront\.net|amazonaws\.com|webflow\.io|framer\.(?:app|website)|carrd\.co|(?:my)?strikingly\.com|jimdo(?:site|free)\.com|"
+                    r"godaddysites\.com|myshopify\.com|wixstudio\.(?:io|com)|yolasite\.com|webs\.com|site123\.me|ueniweb\.com|canva\.site|notion\.site|tumblr\.com|medium\.com|"
+                    r"substack\.com|blogspot\.\w+|glitch\.me|surge\.sh|replit\.app|000webhostapp\.com|bit\.ly|tinyurl\.com)$", re.I)
 
 
 def names(name: str) -> list:
-    """The ways a site may write the name: each half of a name in two languages, without what is in brackets, without "Canada" or "Inc." """
+    """The ways a site may write the name: each half of a name in two languages, without what is in brackets, without "Canada" or "Inc.",
+    and without "The" and "Society" when enough is left to tell it from others. The address must be there too before anything is believed."""
     out = []
     for part in (name, *re.split(r"\s*[/|]\s*", name)):
         words = find_sites.plain_words(re.sub(r"\([^)]*\)", " ", part)).split()
@@ -37,6 +45,13 @@ def names(name: str) -> list:
             words.pop()
         if len("".join(words)) >= 4:
             out.append(" ".join(words))
+        if len(words) > 2 and words[0] in ARTICLES:
+            out.append(" ".join(words := words[1:]))
+        short = list(words)
+        while len(short) > 2 and short[-1] in LEGAL:
+            short.pop()
+        if len(short) > 2 or len("".join(short)) >= 12:         # "Blue Sea" alone could be anybody
+            out.append(" ".join(short))
     return list(dict.fromkeys(out))
 
 
@@ -70,7 +85,7 @@ def prove(lead: dict, problem: str) -> dict:
     row = {"from": lead["domain"], "to": failures.moved_to(problem).removeprefix("www.")}
 
     def read(url):
-        return find_sites.fetch(url, timeout=15, retries=1, max_bytes=4_000_000)
+        return find_sites.read_page(url, timeout=15, retries=1, max_bytes=4_000_000)
 
     if SHARED.search(row["to"]) or find_sites.SOCIAL.search(row["to"]):
         return {**row, "why": "that is a site many organizations share"}

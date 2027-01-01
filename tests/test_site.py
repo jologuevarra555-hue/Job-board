@@ -1,5 +1,6 @@
 """The published site (scripts/build_site.py): the job board, every open job as board.json, its posting text in text/ and the
 word lists in search/. The files themselves (pipeline/site_data.py) are tested in tests/test_site_data.py."""
+import gzip
 import json
 import shutil
 import tempfile
@@ -178,8 +179,10 @@ class PublishedSite(unittest.TestCase):
 
     def test_the_list_stays_small_enough_to_load_at_once(self):
         """Every visitor downloads board.json before the first job shows, however many jobs there are, and the rest of the list
-        after it: keep that far below what the text takes."""
-        self.assertLess((self.out / "board.json").stat().st_size, 300 * site_data.FIRST_JOBS + 300_000)
+        after it: keep that far below what the text takes. It travels packed: 257 KB with 4,695 employers (measured on 2027-01-01), 348 KB with twice as many."""
+        first = (self.out / "board.json").read_bytes()
+        self.assertLess(len(gzip.compress(first)), 400_000)
+        self.assertLess(len(first), 2_000_000)
         for part in (self.out / "board").iterdir():
             self.assertLess(part.stat().st_size, 300 * site_data.LIST_JOBS)
 

@@ -3,6 +3,8 @@ import importlib.util
 import unittest
 from pathlib import Path
 
+from pipeline import own_scraper
+
 spec = importlib.util.spec_from_file_location("find_sites", Path(__file__).resolve().parent.parent / "scripts" / "find_sites.py")
 fs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fs)
@@ -221,6 +223,56 @@ class FindSites(unittest.TestCase):
         finally:
             fs.fetch, fs.robots_allows = old
         self.assertEqual((found["status"], found["careers_url"], found["platforms"][0]["platform"]), ("found", "https://x.ca/about/join-our-team/", "bamboohr"))
+
+    def test_more_addresses_to_guess(self):
+        self.assertEqual(fs.guesses("www.x.ca", "x.ca", "Laval, QC")[:5],
+                         ["https://www.x.ca/carrieres", "https://www.x.ca/emplois", "https://www.x.ca/carriere", "https://carrieres.x.ca/", "https://emplois.x.ca/"])
+        self.assertEqual(fs.guesses("www.x.ca", "x.ca", "ON")[0], "https://www.x.ca/employment")
+        self.assertEqual(sorted(fs.guesses("x.ca", "x.ca", "QC")), sorted(fs.guesses("x.ca", "x.ca")))
+        self.assertTrue(all(fs.official(fs.urlsplit(u).hostname, "x.ca") for u in fs.guesses("www.x.ca", "x.ca")))
+
+    def test_a_site_that_answers_every_address_has_no_careers_page_there(self):
+        for html, work in (("<title>X | Page not found</title><h1>Careers</h1>", False), ("<title>X</title><h1>Welcome</h1>", False), ("<title>X</title><h1>Travailler chez X</h1>", True),
+                           ("<title>X</title><h2>Career opportunities</h2>", True), ("<script src='https://x.bamboohr.com/js/embed.js'></script>", True)):
+            self.assertEqual(fs.about_work(html, "https://x.ca/carrieres"), work, html)
+
+    def test_browser_first_and_slow_hold_for_this_look_only(self):
+        import threading
+
+        class Memory:
+            wrote = []
+
+            def needs_browser(self, url):
+                return "hard" in url
+
+            def browser_worked(self, url):
+                self.wrote.append(url)
+
+            def other(self):
+                return "as before"
+
+        class Pace:
+            slept = []
+
+            def sleep(self, seconds):
+                self.slept.append(seconds)
+
+            def wait(self, url):
+                self.slept.append("its own pause")
+        memory, pace = own_scraper._BrowserFirst(Memory()), own_scraper._Unhurried(Pace())
+        with own_scraper.by("browser"):
+            elsewhere = []
+            t = threading.Thread(target=lambda: elsewhere.append(memory.needs_browser("https://x.ca")))
+            t.start()
+            t.join()
+            self.assertEqual((memory.needs_browser("https://x.ca"), elsewhere), (True, [False]))       # the other workers go on as usual
+            memory.browser_worked("https://x.ca")
+        memory.browser_worked("https://hard.ca")
+        self.assertEqual((memory.needs_browser("https://x.ca"), memory.needs_browser("https://hard.ca"), Memory.wrote, memory.other()), (False, True, ["https://hard.ca"], "as before"))
+        with own_scraper.by("slow"):
+            pace.wait("https://x.ca")
+        pace.wait("https://x.ca")
+        self.assertEqual(Pace.slept, [own_scraper.LONGER, "its own pause", "its own pause"])                    # never less than its own
 
     def test_job_lists_built_into_the_page(self):
         """Hospice Niagara (ADP) and Kitchener-Waterloo Multicultural Centre (Collage): no link leads to the list."""

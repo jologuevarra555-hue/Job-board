@@ -10,6 +10,7 @@ discover/). Three steps, none of which downloads anything here:
 Verdicts: "ready" (jobs in Canada with their text), "empty" (its hiring system works and has nothing open: its next job appears by
 itself), "read" (a person must read the texts first), "old" (only old postings), "abroad", "failed", "nothing".
 Page text is only compared with patterns. It never decides an address that is not on the employer's own site or its hiring system."""
+import functools
 import re
 import unicodedata
 from datetime import date
@@ -28,7 +29,7 @@ CANADA_ON_WORKDAY = "a30a87ed25634629aa6c3958aa2b91ea"
 NOT_A_BOARD = {"www", "app", "api", "help", "support", "resources", "documentation", "cdn", "assets", "images", "static", "blog", "info", "go",
                "developer", "developers", "scripts", "embed", "js", "marketing", "status", "partners", "learn", "careers-page", "track", "example"}
 
-_S = r"([a-z0-9][a-z0-9-]*)"
+_S = r"([a-z0-9][a-z0-9-]{0,62})"        # a part of an address is never longer; without an end, a page of nothing but "a-a-a-" would keep us for hours
 
 
 def _sub(pattern, make):
@@ -220,13 +221,13 @@ def page_systems(html, url) -> list:
     html, top, out = html.replace("\\/", "/"), f"https://{_host(url)}", []
     if re.search(r"rmkcdn\.successfactors\.com", html):
         out += [{"adapter": "sf_rmk", "url": top}, {"adapter": "sf_rmk", "url": top, "list": "sitemap"}]
-    if re.search(r"(?:assets|images)[a-z0-9.-]*\.teamtailor-cdn\.com", html) and re.search(r"/jobs\b", html):
+    if re.search(r"(?:assets|images)[a-z0-9.-]{0,100}\.teamtailor-cdn\.com", html) and re.search(r"/jobs\b", html):
         out.append({"adapter": "teamtailor", "url": f"{top}/jobs"})
     if re.search(r"/plugins/wp-job-manager", html):
         out.append({"adapter": "wp_job_feed", "url": url})
     if re.search(r'"@type"\s*:\s*"JobPosting"', html):
         from .sources.schema_jobs import guess_job_path
-        links = [urljoin(url, unescape(h)) for h in re.findall(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["']""", html, re.I)]
+        links = [urljoin(url, unescape(h)) for h in re.findall(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]{1,20000})["']""", html, re.I)]
         if path := guess_job_path([u for u in links if _host(u) == _host(url)]):
             out.append({"adapter": "schema_jobs", "url": url, "job_path": path})
     return out if url.startswith("https://") else []
@@ -379,6 +380,20 @@ def _words(text) -> list:
     return re.findall(r"[a-z0-9]+", plain)
 
 
+_TOWN = re.compile(r"([A-ZÉÎ][\w.'’-]*+(?: [A-ZÉÎ][\w.'’-]*+){0,2}),? *$")      # *+: a word is taken whole, never tried again in parts
+
+
+@functools.lru_cache(4096)                         # a page may name the same town a hundred thousand times
+def _town_in(words, province) -> "str | None":
+    """"Main Street Hamilton", "ON" -> "Hamilton, ON": the longest end of it that is a town."""
+    words = words.split(" ")
+    for n in range(len(words)):
+        known = resolve("", f"{' '.join(words[n:])}, {province}", "")[0]
+        if towns := [f"{town}, {code}" for code, found in known.items() for town in found][:1]:
+            return towns[0]
+    return None
+
+
 def town_of(texts, location="") -> "str | None":
     """The employer's town: the one the list names, else the town before the postal code on its own pages, when they agree on one."""
     if ", " in (location or "") and any(resolve("", location, "")[0].values()):
@@ -387,13 +402,13 @@ def town_of(texts, location="") -> "str | None":
     seen = {}
     for html in texts:
         text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style)\b.*?</\1\s*>", " ", html or ""))))
-        for m in re.finditer(rf"([A-ZÉÎ][\w.'’-]*(?:[ -][A-ZÉÎ][\w.'’-]*){{0,2}}),? *\(?({names})\)?,? *(?:Canada,? *)?[ABCEGHJ-NPRSTVXY]\d[A-Z][ -]?\d[A-Z]\d", text):
-            words = m[1].split(" ")
-            for n in range(len(words)):            # "Main Street Hamilton, ON": the longest end of it that is a town
-                known = resolve("", f"{' '.join(words[n:])}, {m[2]}", "")[0]
-                if towns := [f"{town}, {code}" for code, found in known.items() for town in found][:1]:
-                    seen[towns[0]] = seen.get(towns[0], 0) + 1
-                    break
+        done = 0
+        for m in re.finditer(rf"\(?({names})\)?,? *(?:Canada,? *)?[ABCEGHJ-NPRSTVXY]\d[A-Z][ -]?\d[A-Z]\d", text):      # the rare part first, then the words before it
+            if not (town := _TOWN.search(text[max(done, m.start() - 120):m.start()])):
+                continue
+            done = m.end()
+            if at := _town_in(town[1], m[1]):
+                seen[at] = seen.get(at, 0) + 1
     best = max(seen, key=seen.get) if seen else None
     return best if best and seen[best] * 2 > sum(seen.values()) else None
 

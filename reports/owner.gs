@@ -119,6 +119,10 @@ function review(action, data) {
       lock.releaseLock();
       return action === "employers" ? employers_() : setEmployers_(data);
     }
+    if (action === "finds" || action === "findsSend") {
+      lock.releaseLock();
+      return action === "finds" ? finds_() : findsSend_(data);
+    }
     if (action === "code" || action === "decide" || action === "health" || action === "security") {  // these pages wait on GitHub: free the lock
       lock.releaseLock();
       return action === "code" ? codeQueue_() : action === "decide" ? decide_(data) :

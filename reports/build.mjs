@@ -25,8 +25,8 @@ export function bundles(sheet, email, inventory = {}) {
   const leads = inventory.leads || candidates(fileURLToPath(new URL("../discover",import.meta.url)),configs);
   const seed = gzipSync(JSON.stringify({...inventory,leads})).toString("base64");
   const html = read("public/index.html")
-    .replace('<link rel="stylesheet" href="/sources.css">',()=>"<style>"+read("public/sources.css")+"</style>")
-    .replace('<script src="/sources.js"></script>',()=>"<script>"+read("public/exchange.js")+"\n"+read("public/sources.js")+"</script>")
+    .replace('<link rel="stylesheet" href="/sources.css">',()=>"<style>"+read("public/sources.css")+"\n"+read("public/finds.css")+"</style>")
+    .replace('<script src="/sources.js"></script>',()=>"<script>"+read("public/exchange.js")+"\n"+read("public/sources.js")+"\n"+read("public/finds.js")+"</script>")
     .replace('<script src="/employers.js"></script>',()=>"<script>"+read("public/employers.js")+"</script>")
     .replace('<div id="securityPage" hidden></div>',()=>read("public/security.html").trim())
     .replace('<link rel="stylesheet" href="/security.css">',()=>"<style>"+read("public/security.css")+"</style>")
@@ -38,7 +38,7 @@ export function bundles(sheet, email, inventory = {}) {
     intake:common+read("../ui/reasons.js").replace("export const","const")+"\n"+read("intake.gs"),
     owner:common+"const OWNER = "+JSON.stringify(email.toLowerCase())+";\nconst INTAKE = "+
       JSON.stringify(read("../scripts/build_site.py").match(/^REPORTS = "([\w-]+)"/m)[1])+";\nconst INBOX = "+
-      JSON.stringify(html)+";\n"+read("owner.gs")+"\n"+read("sources.gs")+"\n"+read("contacts.gs")+"\nconst SOURCE_SEED = "+JSON.stringify(seed)+";\n"
+      JSON.stringify(html)+";\n"+read("owner.gs")+"\n"+read("sources.gs")+"\n"+read("finds.gs")+"\n"+read("contacts.gs")+"\nconst SOURCE_SEED = "+JSON.stringify(seed)+";\n"
   };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

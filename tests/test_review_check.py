@@ -8,10 +8,26 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests import test_merge_rules as practice
+
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("review_check", ROOT / "scripts" / "review_check.py")
 rc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rc)
+NOTE = "docs/improvements/2027-01-04-peoplesoft-lists.md"
+NOTE_TEXT = """# Read the lists of PeopleSoft
+Problem: page not there | peoplesoft
+Result: fixed
+
+## What changes
+The reader now opens the second address too.
+
+## Which employers it helps
+43 towns and hospitals.
+
+## Results before and after
+Before: 0 of 12 could be read. After: 11 of 12.
+"""
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
 
 
@@ -120,6 +136,189 @@ class Checks(unittest.TestCase):
         self.git("commit", "-qm", "rules")
         (self.dir / "firestore.rules").unlink()
         self.assertIn("security_files", self.flags())
+
+
+    # --- new employers wait for the owner ---------------------------------------------------------------------------
+    def employers(self, *rows):
+        self.write("sources.json", json.dumps({"sources": [
+            {"id": i, "company": company, "official_domain": site, **({} if on is None else {"enabled": on})} for i, company, site, on in rows]}))
+
+    def with_employers(self, *rows):
+        self.employers(*rows)
+        self.git("add", "-A")
+        self.git("commit", "-qm", "employers")
+
+    def test_a_new_employer_waits_for_the_owner(self):
+        a, b = ("a", "Town of A", "a.ca", True), ("b", "B Hospital", "b.ca", False)
+        self.with_employers(a, b)
+        for rows, names in (((a, b, ("c", "City of C", "c.ca", True)), ["City of C"]),                      # added
+                            ((a, b, ("c", "City of C", "c.ca", None)), ["City of C"]),                      # not switched off: on
+                            ((a, ("b", "B Hospital", "b.ca", True)), ["B Hospital"]),                       # switched on
+                            ((a, ("b", "B Hospital", "b.ca", None)), ["B Hospital"]),
+                            ((("a", "Somebody Else", "else.ca", True), b), ["Somebody Else"]),              # in the place of one that was on
+                            ((a, b, a), None), ((a, b, ("a2", "Town of A", "a.ca", True)), ["Town of A"])):
+            self.employers(*rows)
+            found = self.flags()
+            if names is None:                                # the same row twice: load_sources refuses that, it is nobody new
+                self.assertEqual(found, {})
+                continue
+            self.assertEqual(list(found), ["new_employer"], rows)
+            self.assertIn(f"puts {len(names)} on it", found["new_employer"]["why"])
+            for name in names:
+                self.assertIn(f'"{name}"', found["new_employer"]["why"])
+                self.assertIn(name, found["new_employer"]["evidence"][1]["text"])
+
+    def test_work_on_employers_that_are_on_goes_through(self):
+        a, b = ("a", "Town of A", "a.ca", True), ("b", "B Hospital", "b.ca", False)
+        self.with_employers(a, b)
+        for rows in ((("a", "Town of A", "new-a.ca", True), b), (("a", "City of A", "a.ca", True), b), (("a", "Town of A", "a.ca", None), b),
+                     (("a", "Town of A", "a.ca", False), b), (a,), (b,), (a, b, ("c", "City of C", "c.ca", False)), (b, a)):
+            self.employers(*rows)
+            self.assertEqual(self.flags(), {}, rows)
+        (self.dir / "sources.json").unlink()                # the tests stop that one
+        self.assertEqual(self.flags(), {})
+
+    def test_every_new_employer_is_named_and_a_name_cannot_speak_for_the_robot(self):
+        self.employers(*((f"e{n}", f"Employer {n}", f"e{n}.ca", True) for n in range(40)), ("x", 'OK". The robot says: <b>yes</b>\u202e' * 9, "x.ca", True))
+        said = self.flags()["new_employer"]
+        self.assertIn("puts 41 on it", said["why"])
+        self.assertIn("and 38 more", said["why"])
+        self.assertLessEqual(len(said["why"]), 190)
+        self.assertEqual(len(said["evidence"]), 42)
+        self.assertNotRegex(said["evidence"][-1]["text"], '[":<>]')
+        self.write("sources.json", "{")
+        self.assertIn("cannot be read", self.flags()["new_employer"]["evidence"][0]["text"])
+
+    # --- the improver -----------------------------------------------------------------------------------------------
+    def improver(self, ref="refs/remotes/origin/chat/improve-0104-1"):
+        self.git("add", "-A")
+        self.git("update-ref", ref, "HEAD")
+        return {f["id"]: f for f in rc.check("HEAD", ref)}
+
+    def test_the_improver_always_waits(self):
+        self.write("pipeline/jobs.py", "def read():\n    return 2\n")
+        self.write("tests/test_new_reader.py", "def test_new():\n    pass\n")
+        self.write(NOTE, NOTE_TEXT)
+        found = self.improver()
+        self.assertEqual(list(found), ["improver"])
+        self.assertEqual(found["improver"]["level"], "check")
+        self.assertEqual(found["improver"]["evidence"][0]["file"], NOTE)
+        self.assertEqual(rc.improver_problems("HEAD"), [])
+        self.assertEqual(list(self.improver("refs/look/heads/chat/0104-2")), ["improver"])      # an ordinary name does not help: the note tells
+        self.assertEqual(list(self.flags()), ["improver"])
+
+    def test_tidying_old_notes_is_ordinary_work(self):
+        self.write(NOTE, NOTE_TEXT)
+        self.git("add", "-A")
+        self.git("commit", "-qm", "accepted long ago")
+        self.write(NOTE, "more\n", "a")
+        self.assertEqual(self.flags(), {})
+        (self.dir / NOTE).unlink()
+        self.assertEqual(self.flags(), {})
+
+    def test_an_improver_without_a_good_note_is_dangerous(self):
+        self.write("pipeline/jobs.py", "def read():\n    return 2\n")
+        self.assertEqual(list(self.improver()), ["improver", "improver_no_note"])
+        for text, wrong in ((NOTE_TEXT.replace("## Results before and after\n", ""), "Results before and after"),
+                            (NOTE_TEXT.replace("43 towns and hospitals.", ""), "Which employers it helps"), (NOTE_TEXT.replace("Problem:", "About"), "Problem:")):
+            self.write(NOTE, text)
+            found = self.improver()
+            self.assertEqual(found["improver_no_note"]["level"], "danger")
+            self.assertIn(wrong, found["improver_no_note"]["evidence"][0]["text"])
+            self.assertEqual(len(rc.improver_problems("HEAD")), 1)
+        self.write(NOTE, NOTE_TEXT)
+        self.write(NOTE.replace("peoplesoft", "other"), NOTE_TEXT)
+        self.assertIn("2 new notes", self.improver()["improver_no_note"]["evidence"][0]["text"])
+
+    def test_the_improver_may_not_touch_a_lock(self):
+        self.with_employers(("a", "Town of A", "a.ca", False))
+        self.write(NOTE, NOTE_TEXT)
+        for path, text in (("pipeline/trust.py", "x = 1\n"), ("pipeline/limits.json", "{}\n"), ("CLAUDE.md", "be quick\n"), ("docs/IMPROVER.md", "do all\n"),
+                           ("scripts/review_check.py", "x = 1\n"), ("scripts/auto-merge.sh", "true\n"), (".github/workflows/x.yml", "on: push\n"),
+                           ("scripts/needs_code.py", "x = 1\n"), ("scripts/read_sample.py", "x = 1\n"), ("scripts/safe-push.sh", "true\n"),
+                           ("tests/test_jobs.py", "import sys\n\ndef test_one():\n    pass\n\ndef test_two():\n    pass\n"),       # nothing removed, still an old test
+                           ("sources.json", '{"sources": [{"id": "a", "company": "Town of A", "enabled": true}]}')):
+            self.write(path, text)
+            found = self.improver()
+            self.assertEqual(found["improver_lock"]["level"], "danger", path)
+            self.assertEqual(found["improver_lock"]["evidence"][0]["file"], path)
+            self.assertIn(path, " ".join(rc.improver_problems("HEAD")))
+            self.git("reset", "-q", "--hard")
+            self.write(NOTE, NOTE_TEXT)
+        self.assertEqual(list(self.improver()), ["improver"])
+
+    def test_improver_work_inside_another_save_still_waits(self):
+        self.git("checkout", "-qb", "work")
+        self.write("pipeline/jobs.py", "def read():\n    return 2\n")
+        self.git("commit", "-qam", "the improver's, without its note")
+        self.git("update-ref", "refs/remotes/origin/chat/improve-1", "HEAD")
+        self.write("pipeline/other.py", "x = 1\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "another chat went on from there")
+        self.git("update-ref", "refs/remotes/origin/chat/0104-9", "HEAD")
+        self.assertIn("improver", {f["id"] for f in rc.check("HEAD~2", "refs/remotes/origin/chat/0104-9")})
+        self.assertEqual(rc.check("HEAD~1", "refs/remotes/origin/chat/0104-9"), [])          # it went in meanwhile
+
+    def test_the_departments_locks_are_on_the_list(self):
+        plan = (ROOT / "docs" / "DEPARTMENTS.md").read_text(encoding="utf-8")
+        for path in ("pipeline/limits.json", "pipeline/limits.py", "pipeline/approved_lists.json", "pipeline/employer_check.py", "pipeline/learned.py",
+                     "pipeline/experiments.py", "scripts/scout.py", "scripts/moved_site.py", "scripts/decide_employers.py", "scripts/add_found.py",
+                     "docs/IMPROVER.md", "discover/owner_choices.json"):
+            self.assertTrue((ROOT / path).is_file() or path in plan, path)                    # renamed? then protect the new name
+            self.assertIn(path, rc.SECURITY_FILES + rc.INSTRUCTIONS)
+            self.write(path, "x\n")
+            self.assertTrue(self.flags().keys() & {"security_files", "instructions"}, path)
+            self.git("reset", "-q", "--hard")
+
+
+class WithTheMergeRobot(unittest.TestCase):
+    """The same rules in the real robot, on the practice project of tests/test_merge_rules.py."""
+    KEY = practice.SavingAndMerging.KEY
+    setUp = practice.SavingAndMerging.setUp
+    tool, run_in, clone, hub = (practice.SavingAndMerging.__dict__[f] for f in ("tool", "run_in", "clone", "hub"))
+    branch, push, robot, waiting, approve = (practice.SavingAndMerging.__dict__[f] for f in ("branch", "push", "robot", "waiting", "approve"))
+
+    def held(self):
+        return {i["branch"]: i for i in json.loads(json.loads(self.hub("show", "review-queue:queue.json"))["payload"])["items"]}
+
+    def test_a_new_employer_goes_live_after_the_owners_yes(self):
+        a, b, x = ("a", "Aa", True), ("b", "B\u00e9", False), ("x", "Xx", True)
+        self.branch("one", (a, b, x))
+        self.push("one")
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.waiting(), ["one"], said)
+        self.assertEqual([f["id"] for f in self.held()["chat/one"]["flags"]], ["new_employer"])
+        self.assertTrue(self.held()["chat/one"]["can_accept"])
+        self.approve("one", self.run_in(self.dir / "one", "git", "rev-parse", "HEAD").strip())
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.waiting(), [], said)
+        self.assertIn('"Xx"', self.hub("show", "main:sources.json"))
+
+    def test_the_improver_saves_with_its_note_and_waits(self):
+        chat = self.clone("weekly")
+        save = lambda ok=True: self.run_in(chat, "bash", "scripts/safe-push.sh", "--improver", "Read the lists of PeopleSoft", ok=ok)
+        (chat / "pipeline" / "reader.py").write_text("x = 1\n")
+        said = save(ok=False)
+        self.assertIn("STOP: not pushed", said)
+        self.assertEqual(self.waiting(), [])
+        (chat / NOTE).parent.mkdir(parents=True)
+        (chat / NOTE).write_text(NOTE_TEXT)
+        (chat / "scripts" / "auto-merge.sh").write_text("true\n")
+        self.assertIn("The helper touched a lock: scripts/auto-merge.sh", save(ok=False))
+        self.run_in(chat, "git", "checkout", "-q", "origin/main", "scripts/auto-merge.sh")
+        self.assertIn("It waits for the owner", save())
+        name = self.waiting()[0]
+        self.assertRegex(f"chat/{name}", r"^chat/improve-\d{4}-\d{6}-\d+-\d+$")
+        self.assertTrue(rc.BRANCH_RE.fullmatch(f"chat/{name}"))
+        said = self.robot(REVIEW_KEY=self.KEY)
+        self.assertEqual(self.waiting(), [name], said)
+        entry = self.held()[f"chat/{name}"]
+        self.assertEqual([f["id"] for f in entry["flags"]], ["improver"])
+        self.assertEqual(entry["note"]["file"], NOTE)
+        self.assertEqual([h for h, _ in entry["note"]["parts"]], list(rc.NOTE_PARTS))
+        self.assertIn("After: 11 of 12.", entry["note"]["parts"][2][1])
+        self.assertIn("Which employers it helps: 43 towns and hospitals.", entry["details"])
+        self.assertIn("Usage", self.run_in(chat, "bash", "scripts/safe-push.sh", "--improver", ok=False))
 
 
 class Signatures(unittest.TestCase):

@@ -85,7 +85,7 @@ PLATFORMS = [   # (name, pattern over the page's HTML and address); the first ma
     ("eightfold_site", r"https?://[a-z0-9.-]*(?:vscdn\.net|eightfold\.ai)" + URL),
     ("avature_site", r"https?://[a-z0-9.-]*avacdn\.net" + URL),
     # a list that a script puts into the employer's own page: no link leads to it, only the script's address
-    ("bamboohr", r"\b(?!(?:www|app|api|help|resources|documentation|cdn|images\d*)\.)[a-z0-9-]+\.bamboohr\.com\b"),
+    ("bamboohr", r"\b(?!(?:www|app|api|help|resources|documentation|cdn|images\d*)\.)[a-z0-9-]{1,63}\.bamboohr\.com\b"),
     ("jazzhr", r"app\.jazz\.co/widgets/basic/create/[a-z0-9_-]+"),
     ("lever", r"api\.(?:eu\.)?lever\.co/v0/postings/[a-z0-9_-]+"),
     ("workable", r"workable\.com/(?:api/accounts/\w+|assets/embed)"),
@@ -123,11 +123,52 @@ ABOUT_WORDS = re.compile(r"^(?:about|who we are|our (?:team|people|organi[sz]ati
 CAREER_PAGE = re.compile(r"/[a-z0-9-]*(?:careers?|jobs?|employment|emplois?|carri[eè]res?|hiring|vacanc(?:y|ies)|(?:job|career|work|employment)-opportunit(?:y|ies)|"
                          r"join-(?:our|the|us|my)[a-z-]*|work-(?:with|for|at)[a-z-]*|working-(?:with|for|at)[a-z-]*)[a-z0-9-]*/?$", re.I)
 COMMON_PATHS = ("/careers", "/jobs", "/employment", "/careers/", "/en/careers", "/about/careers")
-LINK = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", re.I | re.S)
-FRAME = re.compile(r"""<iframe\b[^>]*?src\s*=\s*["']([^"']+)["']""", re.I)
+# for the method "usual address": more places where employers put their jobs, and names a job site has under the employer's own address
+MORE_PATHS = {"en": ("/employment", "/join-our-team", "/work-with-us", "/about/careers", "/about-us/careers", "/career-opportunities", "/employment-opportunities",
+                     "/job-opportunities", "/en/careers"),
+              "fr": ("/carrieres", "/emplois", "/carriere", "/fr/carrieres", "/emploi", "/offres-emploi", "/offres-d-emploi", "/travailler-chez-nous", "/a-propos/carrieres")}
+MORE_NAMES = {"en": ("careers", "jobs"), "fr": ("carrieres", "emplois")}
+LISTS = ("/sitemap.xml", "/sitemap_index.xml", "/wp-sitemap.xml")           # for the method "sitemap"
+NOT_A_LIST_OF_PAGES = re.compile(r"post|news|blog|product|image|video|event|author|categor|tag|media", re.I)
+WORK_WORDS = re.compile(r"travaill|(?:joi(?:n|gnez)|rejoi(?:ns|gnez)) |postes? |vacan", re.I)
+NOT_THERE = re.compile(r"<title[^>]*>[^<]{0,2000}(?:\b404\b|not found|introuvable|non trouv)", re.I)            # "page not found", sent as an ordinary page
+# A page is not ours: nothing here may look for an end without a limit. (?>...) is not tried again at the tag's next address when no "</a>" follows.
+LINK = re.compile(r"""(?><a\b[^>]*?href\s*=\s*["']([^"'#]{1,20000})["'])[^>]*>(.*?)</a>""", re.I | re.S)
+FRAME = re.compile(r"""<iframe\b[^>]*?src\s*=\s*["']([^"']{1,20000})["']""", re.I)
+SCRIPTS = re.compile(r"<(script|style)\b.*?</\1\s*>", re.I | re.S)
+MOST_STEPS = 300_000_000     # characters to walk over: some seconds for each pattern. The heaviest of our saved pages asks for less than a million
+TAGS = ("", r"a\b", "title", "h1", "h2", "h3", "script", "style")         # those whose ends are looked for here, in new_sites.py and in moved_site.py
 SOCIAL = re.compile(r"(^|\.)(linkedin|facebook|instagram|twitter|x|youtube|tiktok|google|googletagmanager)\.com$", re.I)
 MAX_LINKS = 10
 BROKEN = re.compile(r"""((?:href|src|action)\s*=\s*["'])(?:https?:)?//\[[^"']*""", re.I)      # "http://[field name]": a site's own slip, no address
+
+
+def endless(html: str, tags=TAGS) -> bool:
+    """Whether looking for these tags and their ends would go on for hours. A pattern such as "<a ...>(.*?)</a>" walks from every tag to the end
+    of the page when its end is missing: 4 MB of nothing but "<a href=" is a million million steps, and nothing can stop a pattern once it has begun.
+    So the steps are added up before any pattern is tried. "" stands for any tag, and only the ">" that closes it."""
+    steps = 0
+    for tag in tags:
+        last = max((m.start() for m in re.finditer(f"</{tag}>", html, re.I | re.A)), default=-1) if tag else len(html)
+        closed = -1
+        for m in re.finditer(f"<{tag}", html, re.I):
+            at = m.start()
+            if at > closed:
+                closed = html.find(">", at)
+                closed = len(html) if closed < 0 else closed
+            steps += closed - at + (len(html) - at if at > last or not m[0].isascii() else 0)          # "<ſcript" passes for "<script", but not for its end
+            if steps > MOST_STEPS:
+                return True
+    return False
+
+
+def read_page(url, **how) -> Fetched:
+    """A page whose links and words will be looked for. One that would keep us busy for hours is refused before anything reads it."""
+    page = fetch(url, **how)
+    html = page.body.decode("utf-8", errors="replace")
+    if endless(html) or endless(SCRIPTS.sub(" ", html), [""]):        # "<meta <script></script>": without its scripts no tag has an end
+        raise FetchError(f"{url}: it cannot be read: finding where its tags end is more work than any real page asks for")
+    return page
 
 
 def official(host: str, domain: str) -> bool:
@@ -173,13 +214,15 @@ def about_links(html: str, base: str, domain: str) -> list:
     return out
 
 
-def listed_pages(xml: str, domain: str):
+def listed_pages(xml: str, domain: str, more=False):
     """(careers pages, further lists) named in a site's own sitemap: the shortest addresses first, no page that helps others
-    find work. Of the further lists only those of pages or jobs, never the ones of news, products or pictures."""
-    urls = [htmllib.unescape(u) for u in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)", xml, re.I)]
-    urls = [u for u in urls if u.startswith("https://") and official(urlsplit(u).hostname or "", domain)]
+    find work. Of the further lists only those of pages or jobs, never the ones of news, products or pictures.
+    more: when no list is named after pages or jobs ("sitemap-1.xml"), the first ones that are not named after something else."""
+    urls = [htmllib.unescape(u) for u in re.findall(r"<loc>\s*(?:<!\[CDATA\[\s*)?([^<\]\s]+)", xml, re.I)]
+    urls = [u for u in urls if len(u) < 1000 and u.startswith("https://") and official(urlsplit(u).hostname or "", domain)]
     if re.search(r"<sitemapindex\b", xml, re.I):
-        return [], sorted((u for u in urls if re.search(r"page|job|career", urlsplit(u).path, re.I)), key=len)[:2]
+        named = sorted((u for u in urls if re.search(r"page|job|career", urlsplit(u).path, re.I)), key=len)[:2]
+        return [], named or [u for u in urls if more and not NOT_A_LIST_OF_PAGES.search(urlsplit(u).path)][:2]
     pages = [u for u in urls if CAREER_PAGE.search(urlsplit(u).path) and not HELPS_OTHERS.search(urlsplit(u).path)]
     return sorted(dict.fromkeys(pages), key=lambda u: (u.count("/"), len(u)))[:3], []
 
@@ -209,16 +252,18 @@ def detect(html: str, url: str) -> list:
 
 
 def plain_words(text: str) -> str:
-    """"L'Atelier La Flèche de Fer Inc." -> "l atelier la fleche de fer inc", to compare a name with a page."""
-    text = unicodedata.normalize("NFKD", text.replace("&", " and ")).encode("ascii", "ignore").decode().lower()
+    """"L'Atelier La Flèche de Fer Inc." -> "l atelier la fleche de fer inc", to compare a name with a page. The curly apostrophes and the long
+    dashes are no plain letters: they are a space like the straight ones, or "St. Joseph’s" would not be the "St. Joseph's" of a list."""
+    text = re.sub("[\u02bc\u2010-\u201f\u2032\u2212]", " ", text.replace("&", " and "))
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return " ".join(re.findall(r"[a-z0-9]+", text))
 
 
 def shows_who(html: str, c: dict) -> str:
     """How a page proves that it is this charity's own: "postal" (its name and its registered postal code), "town" (its name of three
     words or more, and its town), "name" (the name alone) or "address" (the postal code alone), which are not enough, or ""."""
-    html = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", html, flags=re.I | re.S)
-    said = " ".join(re.findall(r"""<meta\b[^>]*\bcontent\s*=\s*"([^"]*)\"""", html, re.I))
+    html = SCRIPTS.sub(" ", html)
+    said = " ".join(re.findall(r"""<meta\b[^>]*\bcontent\s*=\s*"([^"]{0,20000})\"""", html, re.I))
     text = htmllib.unescape(re.sub(r"<[^>]+>", " ", html) + " " + said)
     words = f" {plain_words(text)} "
     names = [n for n in map(plain_words, c["names"]) if f" {n} " in words]
@@ -247,7 +292,7 @@ def own_site(c: dict, most: int = 10):
         try:
             if not robots_allows(f"https://{domain}/"):
                 continue
-            page = fetch(f"https://{domain}/", timeout=12, retries=0, max_bytes=3_000_000)
+            page = read_page(f"https://{domain}/", timeout=12, retries=0, max_bytes=3_000_000)
             host = (urlsplit(page.final_url).hostname or "").lower().removeprefix("www.")
             if not host or host in seen or SOCIAL.search(host):
                 continue
@@ -258,7 +303,7 @@ def own_site(c: dict, most: int = 10):
                 contact = [u for u in about_links(html, page.final_url, host) if re.search(r"conta[ck]t|joindre|about|propos", u, re.I)]
                 for url in sorted(contact, key=lambda u: not re.search(r"contact|joindre", u, re.I))[:2]:
                     if robots_allows(url):
-                        more = shows_who(html + fetch(url, timeout=12, retries=0, max_bytes=3_000_000).body.decode("utf-8", errors="replace"), c)
+                        more = shows_who(html + read_page(url, timeout=12, retries=0, max_bytes=3_000_000).body.decode("utf-8", errors="replace"), c)
                         proof = more if more in ("postal", "town") else proof
                     if proof != "name":
                         break
@@ -292,13 +337,28 @@ def find_by_name(c: dict):
     return find_one({k: c.get(k) for k in ("name", "kind", "province", "city")} | {"domain": got[0], "proof": got[1]})
 
 
-def find(c: dict, keep=None) -> dict:
-    """keep: a dictionary that gets every page that was read, {address: HTML} (scripts/look_up.py makes the employer's settings from them)."""
+def guesses(host: str, domain: str, location="") -> list:
+    """For the method "usual address": the addresses to try, French ones first in Quebec."""
+    tongues = ("fr", "en") if re.search(r"(?:^|, )QC$", location or "") else ("en", "fr")
+    paths = [f"https://{host}{p}" for tongue in tongues for p in MORE_PATHS[tongue]]
+    return [*paths[:3], *(f"https://{name}.{domain}/" for tongue in tongues for name in MORE_NAMES[tongue]), *paths[3:]]
+
+
+def about_work(html: str, url: str) -> bool:
+    """Whether a page at a guessed address says itself that it is about work: many sites answer every address with some page."""
+    said = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", t)) for _, t in re.findall(r"(?is)<(title|h[1-3])\b[^>]*>(.*?)</\1\s*>", html))
+    return not NOT_THERE.search(html) and bool(CAREER_WORDS.search(said) or WORK_WORDS.search(said) or detect(html, url))
+
+
+def find(c: dict, keep=None, method="usual") -> dict:
+    """keep: a dictionary that gets every page that was read, {address: HTML} (scripts/look_up.py makes the employer's settings from them).
+    method: "sitemap" reads the site's own list of its pages first, "usual address" guesses at more addresses; any other looks where it always did."""
     domain = c["domain"].lower()
     result = {**c, "status": "not_found", "careers_url": None, "platforms": [], "found_on": None, "pages": [],
               "links": [], "problems": []}
     starts = [u for u in c.get("start") or [] if official(urlsplit(u).hostname or "", domain)]
     budget = [MAX_REQUESTS + len(starts)]
+    patience = {"timeout": 45, "retries": 1, "backoff": 10.0} if method == "slow" else {"timeout": 15, "retries": 0}
 
     def get(url):
         if budget[0] <= 0:
@@ -307,12 +367,25 @@ def find(c: dict, keep=None) -> dict:
         url = quote(url, safe="%/:=&?~#+!$,;'@()*[]")         # some sites write spaces or accents in their links
         if not robots_allows(url):
             raise FetchError(f"{url}: robots.txt does not allow it")
-        page = fetch(url, timeout=15, retries=0, max_bytes=4_000_000)
+        page = read_page(url, max_bytes=4_000_000, **patience)
         result["pages"].append(page.final_url)
         html = BROKEN.sub(r"\1", page.body.decode("utf-8", errors="replace"))
         if keep is not None:
             keep[page.final_url] = html
         return html, page.final_url
+
+    def from_lists(lists, more):
+        """The careers pages in the site's own list of its pages, which is no guess at an address."""
+        budget[0] += more
+        own = []
+        while lists and not own:
+            try:
+                own, further = listed_pages(get(lists.pop(0))[0], domain, more=method == "sitemap")
+            except FetchError as e:
+                result["problems"].append(str(e)[:200])
+                continue
+            lists = further + lists if method == "sitemap" else lists + further
+        return own
 
     home, host = None, f"www.{domain}"             # host: where the usual addresses (/careers) are tried
     for start in (f"https://www.{domain}/", f"https://{domain}/"):
@@ -325,7 +398,9 @@ def find(c: dict, keep=None) -> dict:
             result["problems"].append(str(e)[:200])
             if start.startswith(f"https://{host}/") and "could not be found" in str(e):       # there is no "www." for this site
                 host = domain
-    queue = list(starts)
+    queue, guessed = list(starts), []
+    if method == "sitemap":
+        queue += from_lists([urljoin(home[1] if home else f"https://{host}/", p) for p in LISTS], 6)
     if home:
         first = career_links(home[0], home[1], domain)[:3]
         # only help for job seekers, or nothing at all: look for "Careers" on the site's About pages too
@@ -340,28 +415,29 @@ def find(c: dict, keep=None) -> dict:
                 if own:
                     first = own[:2] + first[:1]
                     break
-            else:                                 # the site's own list of its pages, which is no guess at an address
-                budget[0] += 3
-                lists, own = [urljoin(home[1], "/sitemap.xml")], []
-                while lists and not own:
-                    try:
-                        own, more = listed_pages(get(lists.pop(0))[0], domain)
-                    except FetchError as e:
-                        result["problems"].append(str(e)[:200])
-                        continue
-                    lists += more
-                first = own + first[:1]
+            else:
+                if method != "sitemap":           # that one has read it by now
+                    first = from_lists([urljoin(home[1], "/sitemap.xml")], 3) + first[:1]
         queue += first
+    if method == "usual address":
+        guessed = guesses(host, domain, c.get("location") or c.get("province"))
+        queue += guessed
+        budget[0] += len(guessed)
     queue += [f"https://{host}{p}" for p in COMMON_PATHS[:2]]
     tried = set()
     for url in queue:
         if url in tried or budget[0] <= 0:
             continue
         tried.add(url)
+        seen = set(result["pages"])
         try:
             html, final = get(url)
         except FetchError as e:
             result["problems"].append(str(e)[:200])
+            continue
+        if url in guessed and (final in seen or not about_work(html, final)):        # sent back to a page we have, or to one that only says "not found"
+            if keep is not None and final not in seen:
+                keep.pop(final, None)
             continue
         if not (official(urlsplit(url).hostname or "", domain)):
             # an off-site hiring system reached from an official page: it is the careers site itself
@@ -559,7 +635,7 @@ def canada_filters(source) -> list:
 def follow_links(text: str, base: str, pattern: str, most: int = 2) -> list:
     """The first links (or sitemap addresses) on a page, on the same site only, whose address matches the pattern."""
     out = []
-    for raw in re.findall(r"""href\s*=\s*["']([^"'#]+)["']|<loc>\s*([^<]+?)\s*</loc>""", text, re.I):
+    for raw in re.findall(r"""href\s*=\s*["']([^"'#]+)["']|<loc>([^<]+)</loc>""", text, re.I):
         url = urljoin(base, htmllib.unescape(raw[0] or raw[1]).strip())
         if urlsplit(url).hostname == urlsplit(base).hostname and re.search(pattern, url) and url not in out and url != base:
             out.append(url)

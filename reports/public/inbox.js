@@ -303,6 +303,7 @@ function showHeld(i) {
   }
   parts.push(node("h2", i.title), node("p", i.summary));
   if (i.subject) parts.push(node("h3", "What the chat says it did"), node("p", "“" + i.subject + "”"));
+  for (const [head,text] of Array.isArray(i.note?.parts) ? i.note.parts : []) parts.push(node("h3", String(head)), node("p", String(text)));     // the weekly helper's note
   if (flags.length) {
     parts.push(node("h3", "Why the robot stopped it"));
     for (const f of flags) {

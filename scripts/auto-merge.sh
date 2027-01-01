@@ -135,11 +135,12 @@ judge() {
   if git diff --cached --name-only | grep -qxE "$rules" && ! approved "$1"; then
     echo "$1 changes the merge rules - waiting for the owner's review on the dashboard. Branch kept."
     git diff --cached --name-only | grep -xE "$rules" >"$WORK/details"
-    python3 "$REVIEW" flags "$at" >"$WORK/flags" 2>/dev/null || echo "[]" >"$WORK/flags"
+    python3 "$REVIEW" flags "$at" "$REFS/$1" >"$WORK/flags" 2>/dev/null || echo "[]" >"$WORK/flags"
     git reset -q --hard "$at"; WHY=rules; return 1
   fi
-  # The safety checks. A risky change waits for the owner, unless the owner accepted this exact commit.
-  if ! python3 "$REVIEW" flags "$at" >"$WORK/flags" 2>"$WORK/details"; then
+  # The safety checks. A risky change waits for the owner, unless the owner accepted this exact commit. They get the branch too,
+  # because the name tells what the weekly improver made (chat/improve-...), and that always waits.
+  if ! python3 "$REVIEW" flags "$at" "$REFS/$1" >"$WORK/flags" 2>"$WORK/details"; then
     cat "$WORK/details"; git reset -q --hard "$at"; WHY=other; return 1
   fi
   rm -f "$WORK/details"

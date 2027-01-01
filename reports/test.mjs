@@ -735,3 +735,215 @@ test("the Security page is in the owner's dashboard only, and its status needs a
   assert.ok(!html.includes('src="/') && !html.includes('href="/'));
   assert.ok(html.includes("const HOUSE = ") && !html.includes("<script>steal("));
 });
+const seen = n => createHash("sha256").update(String(n)).digest("hex").slice(0,16);
+function findsFixture(files = {},{key = "r".repeat(64),token = "github_pat_x",answers = []} = {}) {
+  const sent = [], asked = [], made = fixture((owner,secret,props) => { props.set("REVIEW_KEY",key); props.set("GITHUB_REVIEW_TOKEN",token); });
+  const all = {"sources.json":{sources:[{id:"kept",company:"Kept Town",official_domain:"www.kept.example",enabled:true}]},...files};
+  let once = 0;
+  made.owner.Utilities.getUuid = () => "0".repeat(24) + String(++once).padStart(8,"0");
+  made.owner.UrlFetchApp = {
+    fetchAll:requests => requests.map(({url}) => {
+      asked.push(url.split("?")[0]);
+      const got = all[url.split("?")[0].split("/").at(-1)];
+      return {getResponseCode:()=>got === undefined ? 404 : got === 500 ? 500 : 200,getContentText:()=>typeof got === "string" ? got : JSON.stringify(got)};
+    }),
+    fetch:(url,o) => { sent.push({url,...JSON.parse(o.payload)}); const code = answers[sent.length - 1] ?? 204; return {getResponseCode:()=>code,getContentText:()=>""}; }
+  };
+  return {...made,sent,asked,all,look:()=>JSON.parse(JSON.stringify(made.owner.review("finds",{}))),send:choices=>JSON.parse(JSON.stringify(made.owner.review("findsSend",{choices})))};
+}
+// Settings that are awkward to write twice in the same way, and the "print" of each. scripts/add_found.py must give the same ones: tests/test_decide_employers.py
+// reads this very list.
+const PRINTS = JSON.parse(String.raw`[
+  [{"entry": {"adapter": "bamboohr", "url": "https://hall.bamboohr.com/careers"}}, "54acd628c61bbd70"],
+  [{"entry": {"url": "https://a.example/\u00e9", "adapter": "x", "title_prefix": "Emploi : Qu\u00e9bec \u201c\u00e0\u201d \ud83d\ude00 \u007f\u0080\u2028 \"q\" \\ / < tab\t line\n \u0001"}}, "f6132afb9dc1fdd3"],
+  [{"entry": {"b": [[1, 2, [3, {"z": null, "a": true}]], [], {}], "a": false, "B": -5, "_": 0, "10": "ten", "9": "nine"}}, "20cee0dad40504b9"],
+  [{"entry": {"\ud83d\ude00": "emoji", "\uff5e": "wide", "\u00e9": "accent", "z": "z", "zz": "zz", "": "nothing"}}, "13131f3710d60e9d"],
+  [{"entry": {"many": 9007199254740991, "half": 1.5, "less": -0.25}}, "f816ca34fcbcf117"],
+  [{"entry": {"lone": "\ud83d"}}, "2f86cbfae9035d5c"],
+  [{"settings": {"applied_facets": {"locationCountry": ["a30a87ed25634629aa6c3958aa2b91ea"]}}}, "ad026e40f45df42b"],
+  [{"entry": {}, "settings": {"adapter": "workday"}}, "0ce75d5c5ded91fa"],
+  [{"entry": null, "settings": null}, "44136fa355b3678a"],
+  [{}, "44136fa355b3678a"]
+]`);
+const ENTRY = PRINTS[0][0].entry;
+const find = (name,more = {}) => ({name,status:"ready",domain:name.toLowerCase().replace(/ /g,"") + ".example",print:PRINTS[0][1],entry:ENTRY,trial:{jobs:3,abroad:1,flags:[],sample:[["Cook","Guelph, ON",900,null]]},...more});
+test("Ready for review shows only employers that are new, the best first, and keeps those with a warning apart",()=>{
+  const {look,asked} = findsFixture({
+    "found.json":{made:"2027-01-01T00:00:00Z",found:{
+      "new:low.example":find("Low",{rank:1}),"new:high.example":find("High",{rank:5,secret:"not for the page"}),"new:empty.example":find("Empty",{status:"empty",trial:{jobs:0,flags:[]}}),
+      "new:flag.example":find("Flag",{status:"read",trial:{jobs:2,flags:["title: Our Team"]}}),"new:warned.example":find("Warned",{warnings:["You usually reject these."]}),
+      "new:moved.example":find("Moved",{moved:{from:"old.example",to:"moved.example",proof:"postal"}}),"new:noprint.example":find("No Print",{print:"x"}),
+      "new:kept.example":find("Kept"),"new:other.example":find("Kept TOWN"),"new:looked.example":find("Looked"),"new:no.example":find("No"),"new:same.example":find("Same"),
+      "off:kept":find("Kept again"),"off:gone":find("Gone"),"off:resting":find("Resting"),"off:noted":find("Noted"),"bad key":find("Bad"),"new:broken.example":null},
+      others:{"new:a.example":{name:"A",status:"unsure",moved:{from:"a.example",to:"b.example",why:"no address"}},"new:b.example":{name:"B",status:"unsure"},
+        "new:c.example":{name:"C",status:"none",moved:{from:"c.example",to:"d.example"}},"new:same.example":{name:"Same",status:"unsure",moved:{from:"same.example",to:"new.example"}}},
+      scouted:{unsure:[{key:"new:scout.example",name:"Scout",domain:"scout.example",why:["No address.","Look."]},"damaged"]},
+      report:{week:"2027-W01",text:"Did better."},experiments:{paused:"too many faults"},needs_code:[{cause:"no list",employers:12},null]},
+    "sources.json":{sources:[{id:"kept",company:"Kept Town",official_domain:"www.kept.example",enabled:true},{id:"resting",company:"Resting",official_domain:"resting.example",enabled:false},
+      {id:"noted",company:"Noted",official_domain:"noted.example",enabled:false,off_note:"its page broke"}]},
+    "looked_at.json":{"new:looked.example":"no jobs page"},"owner_choices.json":{"new:no.example":{choice:"reject"},"new:same.example":{choice:"same",to:"new.example"}}});
+  const got = look(), rows = Object.fromEntries(got.rows.map(r => [r.key,r]));
+  assert.deepEqual(got.rows.filter(r => r.clean).map(r => r.key),["new:high.example","new:low.example","new:noprint.example","off:resting","new:same.example","new:empty.example"]);
+  assert.deepEqual(got.rows.filter(r => !r.clean).map(r => r.key).sort(),["new:flag.example","new:moved.example","new:warned.example","off:noted"]);
+  assert.deepEqual(rows["new:warned.example"].warnings,["You usually reject these."]);
+  assert.deepEqual(rows["new:flag.example"].flags,["title: Our Team"]);
+  assert.equal(rows["off:noted"].note,"its page broke");
+  assert.equal(rows["new:noprint.example"].print,"");
+  assert.equal(rows["new:high.example"].print,PRINTS[0][1]);
+  assert.ok(!JSON.stringify(got).includes("not for the page"));
+  assert.deepEqual(got.unsure.map(r => r.key),["new:a.example","new:scout.example"]);
+  assert.equal(got.unsure[1].why,"No address. Look.");
+  assert.deepEqual(got.going,{week:"2027-W01",text:"Did better.",tries:true,paused:"too many faults",asked:false,problems:2,employers:12});
+  assert.equal(asked[0],"https://raw.githubusercontent.com/jologuevarra555-hue/job-inbox/found/found.json");
+  assert.ok(got.canDecide);
+});
+test("what the page shows is what it signs: the job site, the website and the name",()=>{
+  const row = more => ({name:"Hall",status:"ready",domain:"hall.example",trial:{jobs:1,flags:[]},...more}), url = "https://hall.example/jobs";
+  const shown = (key,more,sources = []) => findsFixture({"found.json":{found:{[key]:row(more)}},"sources.json":{sources}}).look().rows[0];
+  for (const [said,print] of PRINTS) {                                                 // as Python writes them
+    const off = [{id:"hall",company:"Hall",official_domain:"hall.example",url,enabled:false}];
+    assert.equal(shown("off:hall",{...said,print},off).print,print,JSON.stringify(said));
+    assert.equal(shown("off:hall",{...said,print:seen("another")},off).print,"");
+  }
+  const print = PRINTS[0][1];
+  assert.equal(shown("new:hall.example",{entry:{...ENTRY,url:"https://stranger.bamboohr.com/careers"},print}).print,"");    // one is shown, another one was printed
+  assert.equal(shown("new:hall.example",{url,print:PRINTS.at(-1)[1]}).print,"");                                              // an address that no print holds
+  const deep = JSON.stringify({found:{"new:hall.example":row({entry:{...ENTRY,deep:0},print})}}).replace('"deep":0','"deep":' + "[".repeat(50000) + "]".repeat(50000));
+  assert.equal(findsFixture({"found.json":deep}).look().rows[0].print,"");                 // one odd row does not stop the page
+  const off = [{id:"hall",company:"Hall",official_domain:"www.hall.example",url,enabled:false}], moved = {from:"hall.example",to:"club.example",proof:"postal"};
+  const was = shown("off:hall",{entry:ENTRY,print,domain:"other.example"},off), now = shown("off:hall",{entry:ENTRY,print,domain:"club.example",moved},off);
+  assert.deepEqual([was.site,was.to,now.site,now.to,now.moved.to],["hall.example","","club.example","club.example","club.example"]);
+});
+test("one that an earlier check left out comes back once the computer has looked again on a later day, last and with a warning",()=>{
+  const no = "no full, current postings of its own seen on 2026-12-31", day = "2027-01-01", left = {
+    "new:later.example":no,"new:top.example":no,"new:sameday.example":no,"new:noday.example":no,"new:oddday.example":no,"new:final.example":"a brochure, seen on 2026-12-31",
+    "new:more.example":no + ", and it is a shop","new:owner.example":"the owner said no, 2026-12-31","new:chosen.example":no,"new:moving.example":no,"new:resting.example":no};
+  const row = (name,more) => find(name,{day,...more});
+  const {look} = findsFixture({"looked_at.json":left,"owner_choices.json":{"new:chosen.example":{choice:"reject"}},"found.json":{
+    found:{"new:later.example":row("Later",{rank:3}),"new:top.example":row("Top",{rank:9,warnings:["You usually reject these."]}),"new:sameday.example":row("Same Day",{day:"2026-12-31"}),
+      "new:noday.example":row("No Day",{day:undefined}),"new:oddday.example":row("Odd Day",{day:"soon"}),"new:final.example":row("Final"),"new:more.example":row("More"),"new:owner.example":row("Owner"),
+      "new:chosen.example":row("Chosen"),"new:clean.example":row("Clean",{rank:1}),"new:flag.example":row("Flag",{status:"read",rank:0,trial:{flags:["title: Our Team"]}})},
+    others:{"new:moving.example":{name:"Moving",status:"unsure",day,moved:{from:"moving.example",to:"moved.example"}},
+      "new:resting.example":{name:"Resting",status:"unsure",day:"2026-12-31",moved:{from:"resting.example",to:"rested.example"}}}}});
+  const got = look(), warning = "An earlier check found no full, current posting here. Look at the titles first.";
+  assert.deepEqual(got.rows.filter(r => r.clean).map(r => r.key),["new:clean.example"]);
+  assert.deepEqual(got.rows.filter(r => !r.clean).map(r => r.key),["new:flag.example","new:top.example","new:later.example"]);      // after all others, then by rank
+  assert.deepEqual(got.rows.filter(r => r.again).map(r => r.warnings),[[warning,"You usually reject these."],[warning]]);
+  assert.deepEqual(got.unsure.map(r => r.key),["new:moving.example"]);
+});
+test("a website that only got another ending is asked first, and only when the employer's name is in its address",()=>{
+  const moved = (name,from,to) => ["new:" + from,{name,status:"unsure",moved:{from,to,why:"no address"}}];
+  const {look} = findsFixture({"found.json":{found:{},others:Object.fromEntries([moved("Aardvark Centre","aardvark.ca","zebra.ca"),moved("Peel Multicultural Council","peelmc.com","peelmc.ca"),
+    moved("Odawa Native Friendship Centre","odawa.on.ca","odawa.ca"),moved("UCB Canada","ucb-canada.ca","ucbcanada.com"),moved("Arc-en-ciel","videotron.ca","videotron.com"),
+    moved("Short","abc.ca","abc.com"),moved("Hall","jobs.hall.ca","work.hall.com")])}});
+  const got = look().unsure;
+  assert.deepEqual(got.filter(r => r.ending).map(r => r.name),["Odawa Native Friendship Centre","Peel Multicultural Council","UCB Canada"]);
+  assert.deepEqual(got.slice(3).map(r => r.name),["Aardvark Centre","Arc-en-ciel","Hall","Short"]);
+});
+test("one that Scouting was not sure of can be tried when the owner vouches for it, but not when Scouting says it can only be left out",()=>{
+  const row = (n,vouch,more) => ({key:"new:" + n + ".example",name:n,domain:n + ".example",why:["No careers page was found on its website."],vouch,...more});
+  const unsure = [row("plain","plain.example"),row("gone","elsewhere.example"),row("safety",""),row("older",undefined),row("odd",{x:1}),row("address","https://odd.example/x")];
+  const files = {"found.json":{scouted:{unsure}}}, to = f => Object.fromEntries(f.look().unsure.map(r => [r.name,r.to]));
+  assert.deepEqual(to(findsFixture(files)),{plain:"plain.example",gone:"elsewhere.example",safety:"",older:"",odd:"",address:""});
+  const chosen = {"new:plain.example":{choice:"same",to:"plain.example"},"new:gone.example":{choice:"same",to:"before.example"},"new:safety.example":{choice:"same",to:"safety.example"}};
+  const left = to(findsFixture({...files,"owner_choices.json":chosen}));
+  assert.ok(!("plain" in left) && left.gone === "elsewhere.example" && left.safety === "");         // it leads somewhere else by now: asked again
+  const {send,sent} = findsFixture(files);
+  send([["new:gone.example","same","","elsewhere.example","gone"]]);
+  assert.deepEqual(JSON.parse(sent[0].inputs.payload).choices,[["new:gone.example","same","","elsewhere.example","gone"]]);
+});
+test("a pause of the experiments ends with one signed word, which is never shown as an employer",()=>{
+  const go = ["experiments","go on","",""], doc = {made:"2027-01-09T05:00:00+00:00",found:{experiments:find("Experiments")},others:{},scouted:{unsure:[{key:"experiments",name:"Experiments"}]},
+    experiments:{paused:"Results suddenly got worse."}};
+  const f = findsFixture({"found.json":doc});
+  assert.equal(f.look().going.asked,false);
+  assert.deepEqual(f.send([go]),{sent:1,problem:""});
+  assert.deepEqual(JSON.parse(f.sent[0].inputs.payload).choices,[go]);
+  let got = f.look();
+  assert.ok(got.going.asked && got.sent[0].go);
+  f.all["owner_messages.json"] = {[JSON.parse(f.sent[0].inputs.payload).once]:{at:"2027-01-09T06:00:00+00:00",go_on:true}};
+  f.all["owner_choices.json"] = {experiments:{choice:"go on",day:"2027-01-09"}};
+  got = f.look();
+  assert.deepEqual([got.rows,got.unsure,got.going.asked,got.done[0].go,got.done[0].left],[[],[],true,true,[]]);
+  f.all["found.json"] = {...doc,made:"2027-01-20T05:00:00+00:00"};                // still told long after: a new pause, and the button is back
+  assert.equal(f.look().going.asked,false);
+  for (const bad of [["experiments","go on","","x.example"],["experiments","approve",seen(1),""],["experiments","go on",""],["new:a.example","go on","",""]]) assert.throws(()=>f.send([bad]),/Invalid choice/);
+});
+test("Ready for review survives missing and damaged blocks, and says when a list cannot be read",()=>{
+  for (const doc of [undefined,{},{found:[],others:"x",scouted:{unsure:{}},report:[],experiments:null,needs_code:{}}]) {
+    const got = findsFixture(doc === undefined ? {} : {"found.json":doc}).look();
+    assert.deepEqual([got.rows,got.unsure,got.done,got.sent],[[],[],[],[]]);
+  }
+  assert.throws(()=>findsFixture({"found.json":500}).look(),/from your computer/);
+  assert.throws(()=>findsFixture({"found.json":"{half"}).look(),/from your computer/);
+  assert.throws(()=>findsFixture({"sources.json":undefined}).look(),/employer list/);
+  assert.equal(findsFixture({},{key:""}).look().canDecide,false);
+});
+test("the owner's choices are signed, go in parts GitHub accepts, and each part has its own number",()=>{
+  const {send,sent} = findsFixture(), long = "a".repeat(100), choices = Array.from({length:1200},(_,i) => ["new:" + long + i + ".example","approve",seen(i),"employer" + i + ".example","Employé " + i]);
+  assert.deepEqual(send(choices),{sent:1200,problem:""});
+  const all = [], numbers = new Set();
+  for (const m of sent) {
+    assert.match(m.url,/\/Job-board\/actions\/workflows\/employer-decision\.yml\/dispatches$/);
+    assert.equal(m.ref,"main");
+    assert.ok(JSON.stringify(m.inputs).length < 60000);
+    assert.equal(m.inputs.signature,createHmac("sha256","r".repeat(64)).update("employers|" + m.inputs.payload).digest("hex"));
+    const said = JSON.parse(m.inputs.payload);
+    assert.match(said.once,/^[0-9a-f]{32}$/);
+    assert.ok(Number.isSafeInteger(said.at) && said.choices.length <= 500);
+    numbers.add(said.once);
+    all.push(...said.choices);
+  }
+  assert.ok(sent.length > 2 && numbers.size === sent.length);
+  assert.deepEqual(all,choices);
+});
+test("a choice that is not one of the page's own is never sent",()=>{
+  const {send,sent,owner} = findsFixture(), good = ["new:a.example","approve",seen(1),"a.example","A"];
+  const but = more => [Object.assign([...good],more)];
+  for (const bad of [but({0:"id:a"}),but({1:"delete"}),but({1:"reject",5:"x"}),but({1:"same",3:""}),but({2:"zz"}),but({3:"https://a.example/"}),but({4:""}),but({4:7}),but({4:"A\u202eB"}),but({4:"a".repeat(121)}),
+    [good.slice(0,4)],[["new:a.example","same","","a.example"]]]) assert.throws(()=>send(bad),/Invalid choice/,JSON.stringify(bad));
+  for (const bad of [[],[["id:a","approve",seen(1),""]],[["new:a.example","delete",seen(1),""]],[["new:a.example","approve","zz","a.example"]],[["new:a.example","same","",""]],
+    [["new:a.example","approve",seen(1),"https://a.example/"]],[["new:a.example","approve",seen(1)]],[good,good],["x"],[[...good.slice(0,3),{}]]]) assert.throws(()=>send(bad),/Invalid choice/);
+  assert.throws(()=>send([["new:a.example","approve","","a.example","A"]]),/has not sent the newer list yet/);
+  assert.throws(()=>findsFixture({},{key:"short"}).send([good]),/REVIEW_KEY/);
+  assert.throws(()=>findsFixture({},{token:""}).send([good]),/GITHUB_REVIEW_TOKEN/);
+  owner.review("lock");
+  assert.throws(()=>send([good]),/Locked/);
+  assert.throws(()=>owner.review("finds",{}),/Locked/);
+  assert.equal(sent.length,0);
+});
+test("when GitHub refuses, the page says what was sent and what was not",()=>{
+  const one = [["new:a.example","reject","",""]], many = Array.from({length:501},(_,i) => ["new:a" + i + ".example","reject","",""]);
+  assert.throws(()=>findsFixture({},{answers:[401]}).send(one),/Nothing was sent.*refused the key/);
+  assert.throws(()=>findsFixture({},{answers:[404]}).send(one),/Was its pull request merged/);
+  const got = findsFixture({},{answers:[204,500]}).send(many);
+  assert.equal(got.sent,500);
+  assert.match(got.problem,/error 500/);
+});
+test("sent choices stay away while the robot works, then the page tells what was done, or that they were lost",()=>{
+  const files = {"found.json":{found:{"new:a.example":find("A"),"new:b.example":find("B")}}}, f = findsFixture(files), keys = () => f.look().rows.map(r => r.key);
+  f.send([["new:a.example","approve",seen("A"),"a.example","A"]]);
+  assert.deepEqual(keys(),["new:b.example"]);
+  assert.deepEqual(f.look().sent.map(m => [m.approve,m.reject,m.same,m.lost]),[[1,0,0,false]]);
+  const once = JSON.parse(f.sent[0].inputs.payload).once;
+  f.all["owner_messages.json"] = {[once]:{at:"2027-01-01T00:00:00+00:00",approved:0,rejected:0,same:0,refused:{"new:a.example":"another employer already has this job site"},later:{}}};
+  const done = f.look();
+  assert.deepEqual(done.sent,[]);
+  assert.deepEqual(done.done[0].left,[{name:"A",why:"another employer already has this job site"}]);
+  const row = done.rows.find(r => r.key === "new:a.example");
+  assert.ok(!row.clean && row.told.includes("another employer"));                // never in the group of clean ones again
+  const lost = findsFixture(files);
+  lost.owner.review("extend",{minutes:480});
+  lost.send([["new:a.example","reject","",""]]);
+  lost.advance(66 * 60000);
+  const got = lost.look();
+  assert.ok(got.sent[0].lost && got.rows.some(r => r.key === "new:a.example"));
+});
+test("Ready for review is in the owner's dashboard only, and shows other people's words as plain text",async()=>{
+  const {owner,intake} = fixture(), html = vm.runInContext("INBOX",owner);
+  for (const name of ["finds_","findsSend_"]) assert.equal(intake[name],undefined);
+  assert.ok(html.includes("window.newEmployers=") && html.includes(".fr-item{"));
+  const page = await (await import("node:fs/promises")).readFile(new URL("public/finds.js",import.meta.url),"utf8");
+  assert.doesNotMatch(page,/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/);
+  assert.match(page,/a\.target="_blank";a\.rel="noopener noreferrer"/);
+});

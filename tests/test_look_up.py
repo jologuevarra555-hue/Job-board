@@ -1,14 +1,17 @@
 """Finding the employers that are not collected yet: pipeline/new_sites.py, scripts/look_up.py and scripts/add_found.py."""
 import json
+import os
+import sys
 import tempfile
+import types
 import unittest
 from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from pipeline import new_sites
+from pipeline import failures, new_sites, own_scraper
 from pipeline.fetch import Fetched, FetchError
-from pipeline.run import RunResult
+from pipeline.run import RunResult, run_source
 from scripts import add_found, find_sites, look_up
 
 TEXT = "<p>You support people in our community with care and respect. " + "The work is varied and the team is small. " * 12 + "Pay: $25 an hour.</p>"
@@ -257,6 +260,44 @@ class LookUp(unittest.TestCase):
         self.assertEqual(add_found.add(root, {"found": {"new:hall.example": row}}), [])
         self.assertEqual(add_found.add(root, {"found": {"new:hall.example": row}}, {"new:hall.example"}), ["hall"])
 
+    def test_what_the_owner_said(self):
+        entry = {"id": "old", "company": "Old", "adapter": "pdf_list", "url": "https://old.example/jobs", "official_domain": "old.example", "enabled": False}
+        root = project({"candidates_x.json": [{"name": n, "domain": f"{n.lower()}.example"} for n in ("Hall", "No", "Never", "Moved", "Odd")]},
+                       [entry, {**entry, "id": "off", "company": "Off"}])
+        (root / "discover" / "looked_at.json").write_text(json.dumps({"new:no.example": "the owner said no, 2027-01-03", "off:off": "the owner said no, 2027-01-03",
+                                                                          "new:hall.example": "a staffing agency"}))
+        (root / "discover" / "owner_choices.json").write_text(json.dumps({
+            "new:never.example": {"choice": "reject"}, "new:moved.example": {"choice": "same", "to": "new.example"}, "off:old": {"choice": "same", "to": "www.newer.example"},
+            "new:odd.example": {"choice": "same", "to": "https://x.example/ --add"}, "new:hall.example": {"choice": "approve", "to": "stranger.example"}, "experiments": "?"}))
+        self.assertEqual([(x["name"], x.get("same")) for x in look_up.leads(root)], [("Hall", None), ("Moved", "new.example"), ("Odd", None)])
+        self.assertEqual([(x["key"], x["same"]) for x in look_up.switched_off(root)], [("off:old", "newer.example")])
+        for damaged in ("{", "[]", ""):
+            (root / "discover" / "owner_choices.json").write_text(damaged)
+            self.assertEqual([x["name"] for x in look_up.leads(root)], ["Hall", "Never", "Moved", "Odd"])
+
+    def test_the_owners_word_is_tried_at_once_and_once(self):
+        root = project({"candidates_x.json": [{"name": "Moved", "domain": "moved.example"}]})
+        folder, asked = root / "s", []
+
+        def turn(day, **row):
+            look_up.run(root, folder, 1, say=lambda *_: None, look_at=lambda lead: asked.append(lead.get("same")) or dict(row), today=day, parallel=1)
+        turn(date(2027, 1, 1), status="unsure", why="its website now leads to new.example")
+        turn(date(2027, 1, 2), status="unsure")
+        self.assertEqual(asked, [None])
+        (root / "discover" / "owner_choices.json").write_text(json.dumps({"new:moved.example": {"choice": "same", "to": "new.example"}}))
+        turn(date(2027, 1, 2), status="failed", cause=failures.LOOKUP)                # no answer that day: the next day once more
+        turn(date(2027, 1, 3), status="read", trial={"jobs": 1, "flags": []}, entry={"adapter": "one_page"})
+        turn(date(2027, 1, 4), status="read", trial={"jobs": 1, "flags": []}, entry={"adapter": "one_page"})
+        self.assertEqual(asked, [None, "new.example", "new.example"])
+
+    def test_what_the_owner_approves_is_told_by_the_program_that_checks_it(self):
+        root = project({"candidates_x.json": [{"name": "Hall", "domain": "hall.example"}]})
+        row = {"status": "ready", "trial": {"jobs": 1, "flags": []}, "entry": {"adapter": "one_page", "url": "https://hall.example/jobs"}}
+        for tell, said in ((lambda row: f"of {row['entry']['url']}", "of https://hall.example/jobs"), (lambda row: 1 / 0, "")):
+            with mock.patch.object(add_found, "fingerprint", tell, create=True):
+                doc = look_up.save(Path(tempfile.mkdtemp()), look_up.leads(root), {"new:hall.example": {**row, "day": "2027-01-01"}})
+            self.assertEqual((doc["found"]["new:hall.example"]["print"], doc["found"]["new:hall.example"]["day"]), (said, "2027-01-01"))
+
     def test_one_odd_site_stops_nobody(self):
         root = project({"candidates_x.json": [{"name": "A", "domain": "a.example"}, {"name": "B", "domain": "b.example"}]})
         def look(lead):
@@ -265,6 +306,114 @@ class LookUp(unittest.TestCase):
             return {"status": "watch"}
         self.assertEqual(look_up.run(root, root / "s", 1, say=lambda *_: None, look_at=look), 2)
         self.assertEqual(json.loads((root / "s" / "found.json").read_text())["counts"], {"employers": 2, "crashed": 1, "watch": 1})
+
+
+class Methods(unittest.TestCase):
+    """The same employer, looked at in another way."""
+    def look(self, site, method, source=None, asked=None, ways=None, **more):
+        from pipeline.sources import one_page
+        fake = pages(site=site)
+
+        def fetch(url, **k):
+            (asked if asked is not None else []).append((url, k.get("timeout")))
+            if ways and ways.get(url.rstrip("/")) == "browser" and own_scraper._way.get() != "browser":
+                raise FetchError(f"{url}: HTTP 403", status=403)
+            return fake(url, **k)
+
+        def reader(entry, out):
+            return one_page.fetch_source(entry, out, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None) if entry["adapter"] == "one_page" \
+                else RunResult("fetch_failed", "HTTP 404")
+        lead = {"key": "new:hall.example", "name": "Hall", "domain": "hall.example", "start": [], "location": "ON", "kind": "", **more}
+        with mock.patch.object(find_sites, "fetch", fetch), mock.patch.object(find_sites, "robots_allows", lambda u: True):
+            return look_up.look(lead, reader, method)
+
+    def test_each_method_finds_what_the_usual_way_does_not(self):
+        home = {"https://www.hall.example": "<h1>Hall</h1>"}
+        for method, site in (("usual address", {**home, "https://www.hall.example/work-with-us": CAREERS}),
+                             ("sitemap", {**home, "https://www.hall.example/wp-sitemap.xml": "<urlset><loc>https://www.hall.example/people/careers</loc></urlset>",
+                                          "https://www.hall.example/people/careers": CAREERS})):
+            self.assertEqual((self.look(site, "usual")["status"], self.look(site, method)["status"]), ("no careers page", "ready"), method)
+
+    def test_what_only_the_browser_shows_is_for_a_person(self):
+        """A collection downloads first, so it would not see these jobs."""
+        site = {"https://www.hall.example": "<h1>Hall</h1>", "https://www.hall.example/careers": CAREERS}
+        row = self.look(site, "browser", ways=dict.fromkeys(site, "browser"))
+        self.assertEqual((row["status"], row["trial"]["flags"][-1]), ("read", look_up.ONLY_BROWSER))
+        self.assertEqual(self.look(site, "usual", ways=dict.fromkeys(site, "browser"))["status"], "failed")
+        self.assertEqual(self.look(site, "browser", ways={"https://www.hall.example": "browser"})["status"], "ready")       # its job list can be downloaded
+        self.assertEqual(own_scraper._way.get(), "usual")
+
+    def in_the_scraper(self, site, jobs=None):
+        """A look by the browser in the owner's scraper, where a collection can read by the browser too. jobs: what the page shows the second time there."""
+        door, seen = types.SimpleNamespace(memory=mock.Mock(), pace=mock.Mock()), []
+
+        def fetch(url, **k):
+            if own_scraper._way.get() != "browser":
+                raise FetchError(f"{url}: HTTP 403", status=403)
+            seen.append(url)
+            again = jobs is not None and seen.count("https://www.hall.example/careers") > seen_first[0]
+            return pages(site={**site, "https://www.hall.example/careers": jobs} if again else site)(url, **k)
+
+        def reader(entry, out):
+            got = run_source(entry, out, fetch_fn=fetch, robots_fn=lambda u: True, sleep=lambda s: None)
+            if entry.get("read_with") is None and own_scraper._way.get() == "browser":
+                seen_first[0] = seen.count("https://www.hall.example/careers")
+            return got
+        seen_first = [10 ** 6]
+        lead = {"key": "new:hall.example", "name": "Hall", "domain": "hall.example", "start": [], "location": "ON", "kind": ""}
+        with mock.patch.dict(os.environ, {"JOB_FINDER_SCRAPER": "1"}), mock.patch.dict(sys.modules, {"jobs": types.SimpleNamespace(door=door), "jobs.door": door}), \
+                mock.patch.object(find_sites, "fetch", fetch), mock.patch.object(find_sites, "robots_allows", lambda u: True):
+            return look_up.look(lead, reader, "browser")
+
+    def test_what_only_the_browser_shows_is_collected_by_the_browser(self):
+        site = {"https://www.hall.example": "<h1>Hall</h1>", "https://www.hall.example/careers": CAREERS}
+        row = self.in_the_scraper(site)
+        self.assertEqual((row["status"], row["entry"]["read_with"], row["trial"]["flags"]), ("ready", "browser", []))
+        self.assertNotEqual(add_found.fingerprint(row), add_found.fingerprint({"entry": {k: v for k, v in row["entry"].items() if k != "read_with"}}))       # an approval is for this too
+        root = project({"candidates_x.json": [{"name": "Hall", "domain": "hall.example"}]})
+        doc = look_up.save(Path(tempfile.mkdtemp()), look_up.leads(root), {"new:hall.example": {**row, "day": "2027-01-01"}})
+        on = add_found.add(root, doc, {"new:hall.example"}, say=lambda *_: None)
+        self.assertEqual([s["read_with"] for s in json.loads((root / "sources.json").read_text())["sources"] if s["id"] in on], ["browser"])
+
+    def test_a_doubt_of_scouting_goes_with_the_find(self):
+        doubt = "its website was found by its name, it is not on the list"
+        lead = {"key": "new:hall.example", "name": "Hall", "domain": "hall.example", "start": [], "location": "ON", "kind": "", "doubt": doubt}
+        with mock.patch.object(look_up, "_look", lambda *a: {"status": "ready", "entry": {"adapter": "one_page"}, "trial": {"jobs": 1, "flags": []}}):
+            row = look_up.look(lead)
+        doc = look_up.save(Path(tempfile.mkdtemp()), [lead], {"new:hall.example": {**row, "day": "2027-01-01"}})
+        self.assertEqual(doc["found"]["new:hall.example"]["warnings"], [doubt])
+
+    def test_a_list_that_changes_from_look_to_look_stays_with_a_person(self):
+        site = {"https://www.hall.example": "<h1>Hall</h1>", "https://www.hall.example/careers": CAREERS}
+        titles = [t[0] for t in self.in_the_scraper(site)["trial"]["sample"]]
+        for second in ("<h1>Careers</h1><p>Nothing now.</p>", CAREERS.replace(titles[0], "Snow Plow Operator")):
+            self.assertNotEqual(second, CAREERS)
+            row = self.in_the_scraper(site, jobs=second)
+            self.assertEqual((row["status"], row["trial"]["flags"][-1:]), ("read", [look_up.ONLY_BROWSER]), second)
+
+    def test_only_the_word_browser_may_say_how_a_site_is_read(self):
+        self.assertEqual(add_found.settings({"adapter": "one_page", "read_with": "browser"}), {"adapter": "one_page", "read_with": "browser"})
+        for other in ("Browser", "slow", "", True, None, ["browser"], {"browser": 1}):
+            with self.assertRaises(add_found.Refused):
+                add_found.settings({"adapter": "one_page", "read_with": other})
+
+    def test_a_slow_look_waits_longer_for_an_answer(self):
+        asked = []
+        self.look({"https://www.hall.example": "<h1>Hall</h1>"}, "slow", asked=asked)
+        self.assertEqual({seconds for _, seconds in asked}, {45})
+
+    def test_another_reader_only_reads_by_that_reader(self):
+        site = {"https://www.hall.example": "<h1>Hall</h1>", "https://www.hall.example/careers": CAREERS}
+        self.assertEqual(self.look(site, "reader:one_page")["entry"]["adapter"], "one_page")
+        self.assertEqual(self.look(site, "reader:pdf_list")["status"], "watch")
+
+    def test_a_switched_off_employer_by_another_method(self):
+        entry = {"id": "hall", "company": "Hall", "adapter": "bamboohr", "url": "https://hall.bamboohr.com/careers", "official_domain": "hall.example", "enabled": False}
+        site = {"https://www.hall.example": "<h1>Hall</h1>", "https://www.hall.example/work-with-us": CAREERS}
+        self.assertEqual(self.look(site, "usual", entry=entry)["status"], "failed")
+        row = self.look(site, "usual address", entry=entry)
+        self.assertEqual((row["status"], row["id"], row["entry"]["adapter"]), ("ready", "hall", "one_page"))
+        self.assertEqual(self.look(site, "sitemap", entry=entry)["why"], "this method found no other job site")
 
 
 class NothingStrangeGetsIn(unittest.TestCase):

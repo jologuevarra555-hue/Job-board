@@ -441,15 +441,15 @@ Keep it that way:
   turns through `data/last_tried.json`. Look for "showed a robot check" in the log. Data feeds (RSS, JSON) behind a check are not opened this way yet.
 
 ## Pending employers: found by the owner's scraper (2026-12-30)
-The searcher on the owner's computer works through every pending employer and leaves what it found in `job-inbox` (branch `found`). To add them:
-`python3 scripts/add_found.py`, then `--show read`, then `--add`, then `scripts/safe-push.sh`. Details: "Step 4" in `docs/SCRAPER_PLAN.md`.
+The searcher on the owner's computer works through every pending employer and leaves what it found in `job-inbox` (branch `found`). Since 2027-01-01 **only the owner puts them on the site**
+("New employers: the owner approves" below); `python3 scripts/add_found.py` shows a chat what waits. Details: "Step 4" in `docs/SCRAPER_PLAN.md`.
 What a chat looked at and left out goes in `discover/looked_at.json` with the reason. First batch: 2026-12-31, 540 employers; second: the same day, 397; third: the same evening, 146; fourth: 2027-01-01, 84.
 The searcher ends at "already on" when a list's longer name leads to the website of an employer we have. iCIMS (`paged_jobs`), older SuccessFactors (`sf_xml`) and Digital Recruiters are tried
 since the third batch; the iCIMS settings were written without seeing a page (no cloud computer reaches it), so look at the first finds closely: titles, places, whole list.
 First results (2027-01-01): `sf_xml` and Digital Recruiters work. **iCIMS names are not found from the owner's computer either**, so those employers wait. An older SuccessFactors list often names no place:
 a worldwide one then gets the head office's town for every job (Olympus, B2Gold: left out). Take such an employer only when all its work is in Canada.
-The first file of the site (`board.json`, limit 900 KB in `tests/test_site.py`) grows by about 85 bytes per employer with jobs; those without are left out since 2027-01-01. It has room for some
-400 more employers. Before that: store `sources` as columns, first letting `ui/board.js` read both forms, then publishing the new one (pages that are already open read the old form).
+The first file of the site (`board.json`) grows by about 85 bytes per employer with jobs; those without are left out since 2027-01-01. It travels packed, so the limit in `tests/test_site.py` is for the
+packed file (400 KB): 257 KB with 4,695 employers, 348 KB with twice as many. Storing `sources` as columns would save only 9 KB of that, so it is not needed.
 The test suite needs more memory than four parts at once have (2026-12-31): run eight small parts, three at a time.
 Many finds are another organization's board, linked as a partner's or member's: read the titles and places against the name (`another name on the board`).
 "watch" rows carry an `outline` of the careers page (headings, links, other sites) and "failed" ones every problem (`tried`): use them to teach
@@ -461,11 +461,67 @@ Many finds are another organization's board, linked as a partner's or member's: 
 - Now every reason is kept (`tried`) with its cause (`pipeline/failures.py`); `found.json` counts them (`causes`) and says what became of those looked at again (`recheck`).
 - "No website" holds only after two looks on different days. No answer from the name service says nothing about a website: again the next day, and nothing that was known is written over.
 - A website that now leads to another one is followed only when that one shows the employer's name on its front page and its address (`scripts/moved_site.py`). Most lists hold only the province, so a postal
-  code of that province counts; that is why a moved one never goes live by `--add` alone: look at it (`--show read`), then name its key. Not proven: status "unsure" (`--show unsure`), for the owner.
+  code of that province counts; that is why a moved one is never in the group without a warning. Not proven: status "unsure" (`--show unsure`), for the owner.
   Strangers do buy old addresses: on 2026-12-31 a museum's led to a law firm.
 - The scraper's side (`jobs/safety.py`, `gateway.py`, `door.py`) needs one `scraper setup` on the owner's computer; `look_up.sight()` notices it and looks again at the faults it can now tell apart.
 
 An employer leaves the pending list when it is in `sources.json`. Do not look them up on GitHub any more ("Find job sites" is still good for one odd page).
+
+## The three departments (2027-01-01)
+Scouting finds employers, Job Collection finds and reads their jobs, the Improvement Manager remembers, experiments and reports. **What each part hands to the others: `docs/DEPARTMENTS.md`.**
+Everything runs on the owner's computer inside the scraper's box, costs nothing extra, and reaches us only through `found.json`. The owner's limits: `pipeline/limits.json`.
+The system may never change by itself: the trust check, the safety rules, the approved lists, the limits, `CLAUDE.md`, tests that exist, permissions, keys, or the owner's approval.
+
+### New employers: the owner approves
+No new employer goes live without the owner. Chats do not add employers: `python3 scripts/add_found.py --add` only shows what would be added.
+- The dashboard shows the finds under Job sources > Ready for review: Ready (no warning, can be approved as a group), Look closer (a warning, one by one), Unsure (a moved website, or Scouting was
+  not sure) and How it is going.
+- A press is signed with `REVIEW_KEY` and starts `employer-decision.yml`. It counts once, for one hour, and only for exactly the settings the owner saw (`print`).
+- `scripts/decide_employers.py` checks everything again, runs the tests that guard `sources.json`, saves to `main` and starts "New employers". One refused employer never stops the others.
+- Approve: into `sources.json`. Reject: into `discover/looked_at.json` ("the owner said no"). Same employer: the computer tries the new website, then it waits for Approve.
+- A scouted employer is checked against its approved list again, then written to `discover/candidates_scouted.json`.
+- `discover/owner_choices.json` holds the choices (the computer learns from them), `discover/owner_messages.json` what each message did, for 30 days. Do not edit these by hand, except to bring back
+  a rejected employer: take its line out of `looked_at.json` and `owner_choices.json`.
+- The 776 lines "no full, current postings of its own seen on <day>" in `looked_at.json` are not a final no: when the computer has looked again on a later day, they come back with a warning.
+- Any chat's save that puts an employer on the site also waits in Code review, with how many and which (`scripts/review_check.py`). Switching off, and changing settings of one that is on, go in as before.
+- `--owner-approved` is only for when the owner named those employers in the chat.
+
+### Employer Scouting
+- `scripts/scout.py` runs in the searcher's turn. It reads one approved list about once a month, leaves out everybody we have, know or left out (by name and website), and checks the rest one by one:
+  website on the list first, then the largest.
+- The trust check is `pipeline/employer_check.py`, one function per rule. Pass: Job Collection tries its job site. Unsure: shown to the owner with the reason, checked again after 30 days.
+  Fail: not checked again for 6 months. Not readable: tried again the next day. At most `scouting.most` (50) wait at once.
+- Lists stand in `pipeline/approved_lists.json`. One is used only with the day of the owner's yes in "approved" and "on": true. Only the owner changes this file, the limits or the trust check.
+- See how a list is read, without opening any employer's website: `python3 scripts/scout.py --list ID --dry` (`--file COPY` for a saved file; without `--list` it shows all lists).
+- On Approve, GitHub downloads the list again (`accept_rows`). Name and website must stand on it, and the lead is made from the list, not from the delivery.
+
+### What the Improvement Manager remembers (`pipeline/learned.py`, no AI; owner's computer only, in `/work/learned`)
+- Every try to read an employer is one line in `attempts-<who>-YYYY-MM.jsonl`; six months are kept. The collector's tries are noted by `run_source` when `JF_WHO=collector` (set by the scraper's
+  `jobs/collect.py`); the searcher notes its own.
+- `study()` counts: the method with the best share of good results per site, hiring system and cause ("usual" stays first unless another is more than 10% better), new jobs a week per employer, and
+  what the owner approves and rejects. The exact rule is in its docstring.
+- Each change is a new numbered file; none is ever written over. `scraper learned` shows it, `scraper undo` goes back one, `scraper undo 3` to version 3, `scraper undo 0` forgets everything.
+  What was undone is only learned again from new tries.
+- Damaged files or a full disk: the version before is used, or the usual way. The collection never stops for it. `JF_LEARNED=<folder>` uses another folder.
+
+### The searcher's turn and its experiments (`pipeline/experiments.py`, `scripts/look_up.py`)
+One turn: study the attempts (once a day), Scouting, the looks, the guard, the experiments, the weekly report. A fault in one step never stops the others.
+- After 2 failures an employer is read by another method, never one that failed for it already. After 5 methods (or all there are for its trouble) it waits 60 days and stands on "needs new code".
+  A careers page with nothing open is no failure.
+- An experiment reads up to 12 employers with the same trouble both ways. The new way is kept only when it is better at 3 more employers than it is worse, finds more correct jobs and makes no more
+  errors; otherwise it rests 90 days. One website has at most one experiment a day. Experiments begin when the second look (`recheck4.json`) is done. Limits: `pipeline/limits.json`.
+- `"read_with": "browser"` in `sources.json`: its jobs only show in a browser. Only the searcher sets it, and only the owner's scraper acts on it (`pipeline/own_scraper.py`): one after another, at most
+  5 minutes each and 30 minutes a round; who is left goes first in the next round.
+- Guard: when 20 in 100 fewer employers than normal can be read, what was learned goes back to the last good version and experiments pause. No internet does not count. The pause ends after 7 normal
+  days, or with the owner's "go on". The 20 in 100 is a first choice, not measured.
+- Notes: `/work/learned/experiments.json`. If it is damaged, a pause begins (the safe side). `state.before.json` is the copy of `state.json` from the start of the turn.
+
+### Weekly report and the improver
+- `scripts/weekly_report.py` makes the report on the owner's computer at the first save of a new week (Monday). Print one with `python3 scripts/weekly_report.py --file found.json`.
+- Better or worse: more newly readable employers than the week before, fewer failing. Under 5% does not count.
+- `python3 scripts/needs_code.py` lists the problems that no method solves; `--pick` gives the one to work on.
+- **The weekly improver chat is OFF.** Its rules are in `docs/IMPROVER.md`. Only the owner turns it on, after one measured trial run. Its work always waits in Code review, with a note in easy words.
+- To stop the improver from taking a problem, add a line under "Left alone" in `docs/IMPROVER.md`.
 
 ## Lists that turned empty (2026-12-30)
 - An empty list used to keep its old jobs open for ever: 14 employers, 35 jobs (AIG 15). `pipeline/emptied.py` now closes them after three

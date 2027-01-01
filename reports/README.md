@@ -73,6 +73,37 @@ The No email tab lists the employers on the board (switched on in sources.json, 
 
 To update a deployed copy without rebuilding the private inventory, replace only what stands between the OWNER line and the SOURCE_SEED line. Those lines hold private settings and the bundled inventory.
 
+### Ready for review
+
+New employers wait here until the owner presses Approve or Reject. None goes on the board without that. The list is `found.json`, which the owner's
+computer leaves in the public `job-inbox` repository (`docs/DEPARTMENTS.md`). `reports/finds.gs` reads it and cuts it down; `reports/public/finds.js` shows it.
+
+- **Ready:** passed every check. Approve or reject one, the 25 on the page, or all of them (or all that a search finds) after one question that says how many.
+- **Look closer:** there is a warning, in plain words. One employer at a time, or as a list with a search. The list can reject those on the page together, after a
+  question that says how many; an approval is always for one employer. Last come those that `discover/looked_at.json` leaves out with "no full, current postings of
+  its own seen on DAY", once the computer has looked again on a later day. Every other reason in that file is final.
+- **Unsure:** its website now leads somewhere else ("Is that still them?"), or the scout could not be sure. One at a time, or as a list. First come those
+  whose address only got another ending (peelmc.com, now peelmc.ca) and holds their name: the list can say yes to those on the page together. "Yes, try it" means: this is
+  the right employer. The computer then looks for its jobs, nothing goes live, and it waits for Approve like the others. For a reason about safety (text written
+  for an AI, an imitation, a staffing agency, a job board, a small local shop) there is only "Leave it out".
+- **How it is going:** the weekly report, whether the trying of new ways is paused and why (with the button "Let the experiments go on"), and how
+  many problems need new code.
+
+What happens after a press:
+1. The dashboard signs the choices with `REVIEW_KEY` and starts the workflow `employer-decision.yml`. An approval carries what was shown: the name, the
+   website, and a fingerprint (`print`) of the job site's settings, which the page works out itself. When any of them is different by now, nothing is done. A list that is too long for GitHub goes in parts. A message counts once, and for one hour.
+2. `scripts/decide_employers.py` checks each choice again with the checks of `scripts/add_found.py`, runs the tests that guard `sources.json` and saves to `main`.
+   One refused employer never stops the others. What only failed for the moment (a list that did not load) can simply be pressed again. When others save at the
+   same moment, it keeps trying for about 20 minutes.
+3. The choices that were carried out are in `discover/owner_choices.json`, and what each message did is in `discover/owner_messages.json` (kept 30 days).
+   The page reads both and says what was done, what was not, and why.
+
+Setup, once:
+1. Merge the pull request that adds `.github/workflows/employer-decision.yml` (GitHub lets only the owner change workflows).
+2. Paste and deploy the newest owner script, as in "Code review page" step 2. `REVIEW_KEY` and `GITHUB_REVIEW_TOKEN` are the same ones. Nothing else is new.
+
+To bring back a rejected employer, take its line out of `discover/looked_at.json` and `discover/owner_choices.json`. To take an approved one off the site, use Show or hide jobs.
+
 ### Contacts from the owner's computer
 
 The owner's job scraper (`docs/SCRAPER_PLAN.md`, "Contacts") looks up contacts with `scripts/find_contacts.py` while it collects jobs, and sends them here.

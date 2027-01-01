@@ -21,23 +21,24 @@ def text(*rows, **more):
                       indent=2, ensure_ascii=False) + "\n"
 
 
-A, B, X, Y = ("a", "Aa", True), ("b", "Bé", False), ("x", "Xx", True), ("y", "Yy", True)
-B_ON = ("b", "Bé", True)
+# New ones are added switched off: one that goes live waits for the owner (tests/test_review_check.py, 2027-01-01)
+A, B, X, Y = ("a", "Aa", True), ("b", "Bé", True), ("x", "Xx", False), ("y", "Yy", False)
+B_OFF = ("b", "Bé", False)
 
 
 class EmployerList(unittest.TestCase):
     def test_different_employers_are_put_together(self):
         self.assertEqual(co.combine(text(A, B), text(A, B, X), text(A, B, Y)), text(A, B, Y, X))
-        self.assertEqual(co.combine(text(A, B), text(A, B_ON), text(A, Y, B)), text(A, Y, B_ON))
+        self.assertEqual(co.combine(text(A, B), text(A, B_OFF), text(A, Y, B)), text(A, Y, B_OFF))
         self.assertEqual(co.combine(text(A, B), text(B), text(A, B, X)), text(B, X))              # one took A off
         self.assertEqual(co.combine(text(A), text(A, X), text(A, X, Y)), text(A, X, Y))           # the same X on both sides
         self.assertEqual(co.combine(text(A), text(A), text(X, A)), text(A, X))
 
     def test_the_same_employer_is_left_for_a_chat(self):
-        for ours, theirs in ((text(A, B_ON), text(A, ("b", "Bee", False))),                       # both changed B
-                             (text(A), text(A, B_ON)),                                            # taken off / switched on
-                             (text(A, B, X), text(A, B, ("x", "Other", True))),                   # both added id x
-                             (text(A, B, X), text(A, B, ("x2", " XX", True))),                    # the same company twice
+        for ours, theirs in ((text(A, B_OFF), text(A, ("b", "Bee", False))),                       # both changed B
+                             (text(A), text(A, B_OFF)),                                            # taken off / switched off
+                             (text(A, B, X), text(A, B, ("x", "Other", False))),                   # both added id x
+                             (text(A, B, X), text(A, B, ("x2", " XX", False))),                    # the same company twice
                              (text(A, B, X), text(A, B, Y, Y)), (text(A, B, X), "{"), (text(A, B, X), "[]"),
                              (text(A, B, note="1"), text(A, B, note="2"))):
             with self.assertRaises(co.Clash):
@@ -131,10 +132,10 @@ class SavingAndMerging(unittest.TestCase):
         self.assertEqual(calls, ["2: one", "3: two"], log)
 
     def test_waiting_saves_with_different_employers_all_go_in(self):
-        self.branch("one", (A, B_ON, X))
+        self.branch("one", (A, B_OFF, X))
         self.branch("two", (A, B, Y))
         self.branch("three", (A, ("b", "Bee", False)))                                             # the same employer as "one"
-        self.branch("two-files", (A, B, ("z", "Zz", True)), notes_md="mine\n")
+        self.branch("two-files", (A, B, ("z", "Zz", False)), notes_md="mine\n")
         self.push("one", "three", "two", "two-files")
         # main moves while the first save is tested: that save alone is tested again, nothing else is lost
         hook = self.dir / "hub/hooks/update"
@@ -146,7 +147,7 @@ class SavingAndMerging(unittest.TestCase):
         self.assertEqual(self.waiting(), ["three"], said)
         self.assertIn("(both changed b)", said)
         rows = json.loads(self.hub("show", "main:sources.json"))["sources"]
-        self.assertEqual({r["id"]: r["enabled"] for r in rows}, {"a": True, "b": True, "x": True, "y": True, "z": True})
+        self.assertEqual({r["id"]: r["enabled"] for r in rows}, {"a": True, "b": False, "x": False, "y": False, "z": False})
         self.assertEqual(self.hub("show", "main:notes.md"), "mine")
         self.assertEqual(self.hub("log", "--format=%s", "main").splitlines(),
                          ["Build 4: two-files", "Build 3: two", "Build 2: one", "Build 1: start"])
@@ -208,7 +209,7 @@ class SavingAndMerging(unittest.TestCase):
         self.branch("one", (A, B, X), notes_md="first\n")
         self.push("one")
         self.save_again("one", (A, B, X, Y), "one-b", notes_md="second\n")
-        self.save_again("one", (A, B_ON, X, Y), "one-c", notes_md="third\n")
+        self.save_again("one", (A, B_OFF, X, Y), "one-c", notes_md="third\n")
         said = self.robot()
         self.assertEqual(self.waiting(), [], said)
         self.assertIn("chat/one: everything in it is also in chat/one-c", said)

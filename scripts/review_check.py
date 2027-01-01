@@ -9,7 +9,12 @@ The list the dashboard reads (queue.json on the review-queue branch) is signed w
 GitHub Actions secrets and the dashboard know. Accept and Reject from the dashboard are signed with the same secret,
 so nobody else, a chat included, can approve anything or slip a fake explanation in.
 
-    python3 scripts/review_check.py flags BASE            changes staged in git, compared with BASE: JSON list of flags
+Two kinds of change always wait, however harmless they look (owner's plan, 2026-12-31; docs/DEPARTMENTS.md): a new employer that would go live,
+and everything the improver made (the weekly chat of docs/IMPROVER.md). The improver explains its change in a note, which the owner sees.
+
+    python3 scripts/review_check.py flags BASE [REF]      changes staged in git, compared with BASE: JSON list of flags. REF: the waiting branch
+                                                          they come from, in full (refs/remotes/origin/chat/...): its name tells who made it
+    python3 scripts/review_check.py improver BASE         the same for the improver's own save, before it is sent: exit 1 and why, when it may not go
     python3 scripts/review_check.py item BRANCH SHA KIND SUBJECT FLAGS_FILE DETAILS_FILE   one queue entry (JSON line)
     python3 scripts/review_check.py queue LINES_FILE [BRANCHES_FILE]   signed queue.json from the entries (only of branches still there)
     python3 scripts/review_check.py refresh               takes branches that are gone off the published list
@@ -26,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+import textwrap
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -97,6 +103,27 @@ RULES = {
         why="It may be just a picture or a style of letters. The robot cannot look inside to be sure.",
         check="Did you ask for a new picture or new letters?",
         advice="Say yes if you asked for it."),
+    "new_employer": dict(                                   # how many and which: new_employers_words()
+        level="check", title="It puts new employers on your site",
+        why="No new employer goes on your site without your yes.",
+        check="Do you know these employers, and do you want them on your site?",
+        advice="Say yes if you want them. You can also ask a chat who they are."),
+    "improver": dict(
+        level="check", title="The weekly helper made this",
+        why="Once a week a helper tries to repair one thing. It can never say yes to its own work. Only you can.",
+        check="Did you read the helper's note, and does it make sense to you?",
+        advice="Say yes if the note shows that it works better than before."),
+    "improver_no_note": dict(
+        level="danger", title="The helper did not explain itself",
+        why="Every change by the helper needs a note for you. Here the note is missing or not complete.",
+        check="Did a chat look at this and tell you what it does?",
+        advice="Say no. The helper can do it again with a good note."),
+    "improver_lock": dict(
+        level="danger", title="The helper touched a lock",
+        why="The helper may not change the locks, the rules or the old checks. It may not add an employer to your site. "
+            "This time it did one of these.",
+        check="Did a chat look at this and tell you it is safe?",
+        advice="Say no. The helper may only ask you for such a change, in its note."),
 }
 
 KINDS = {
@@ -140,15 +167,27 @@ SECURITY_FILES = (
     "ui/account.js", "ui/drive.js",                                      # visitors' sign-in and their saved data
     "pipeline/site_check.py", "tests/test_site_check.py", "pipeline/fetch.py", "pipeline/browser.py",
     "pipeline/scrapling_fetch.py", "pipeline/own_scraper.py", "pipeline/anyway.py",   # how pages are read
+    # the three departments (docs/DEPARTMENTS.md): the owner's limits and lists, the trust check, what the manager remembers and tries, what goes on
+    "pipeline/limits.json", "pipeline/limits.py", "pipeline/approved_lists.json", "pipeline/employer_check.py",
+    "pipeline/learned.py", "pipeline/experiments.py", "scripts/scout.py", "scripts/moved_site.py",
+    "scripts/decide_employers.py", "scripts/add_found.py", "discover/owner_choices.json",
+    "scripts/save_data.py", "scripts/take_in.py",                         # they run where the key is that saves to main
 )
 OWN_HOSTS = ("jologuevarra555-hue.github.io", "github.com", "www.w3.org")
 LINK_ONLY = re.compile(r"<a\s[^>]*href=", re.I)                     # a link the visitor clicks, not something loaded
-INSTRUCTIONS = ("CLAUDE.md", "AGENTS.md", ".mcp.json", "scripts/safe-push.sh", "scripts/session-start.sh")
+INSTRUCTIONS = ("CLAUDE.md", "AGENTS.md", ".mcp.json", "scripts/safe-push.sh", "scripts/session-start.sh", "docs/IMPROVER.md")
 INSTRUCTION_DIRS = (".claude/", ".agents/", ".devcontainer/", ".github/", ".vscode/")
 PACKAGES = re.compile(r"(^|/)(requirements[^/]*\.txt|package(-lock)?\.json|pyproject\.toml|Pipfile(\.lock)?|"
                       r"poetry\.lock|yarn\.lock|pnpm-lock\.yaml|setup\.py|setup\.cfg)$")
 INSTALL = re.compile(r"\b(pip3?|npm|npx|yarn|pnpm|apt(-get)?|brew|gem|cargo)\s+(install|add|i)\b")
 NAME = re.compile(r"[^\W_][\w .,&()+@'’-]*(?:/[\w.][\w .,&()+@'’-]*)*|\.[\w][\w./-]*")          # letters of any language, no control characters or quotes
+MERGE_RULES = ("scripts/auto-merge.sh", "scripts/check_overlap.py", "scripts/review_check.py", "scripts/run_tests.py")     # as in auto-merge.sh
+# The improver (docs/IMPROVER.md) saves as chat/improve-..., with a note for the owner. These files decide what it gets to see.
+IMPROVER, NOTES = "chat/improve-", "docs/improvements/"
+IMPROVER_EYES = ("scripts/needs_code.py", "scripts/read_sample.py")
+NOTE = re.compile(r"docs/improvements/\d{4}-\d\d-\d\d-[a-z0-9-]{1,60}\.md")
+NOTE_PARTS = ("What changes", "Which employers it helps", "Results before and after")
+PROBLEM = re.compile(r"^Problem:[ \t]*([^|\n]{1,60}?)[ \t]*\|[ \t]*([^|\n]{1,40}?)[ \t]*$", re.M)       # as scripts/needs_code.py --pick prints it
 TEST_DEF = re.compile(r"^\s*(async\s+)?def\s+test_\w+|^\s*test\s*\(\s*[\"'`]")
 
 
@@ -162,10 +201,11 @@ def changes(base: str) -> dict:
     files: dict = {}
     for line in filter(None, git("diff", "--cached", "--numstat", "-z", "--no-renames", base).split("\0")):
         added, removed, path = line.split("\t", 2)
-        files[path] = {"added": [], "removed": [], "binary": added == "-" and removed == "-", "link": False}
+        files[path] = {"added": [], "removed": [], "binary": added == "-" and removed == "-", "link": False, "new": False}
     rows = git("diff", "--cached", "--raw", "-z", "--no-renames", base).split("\0")
     for about, path in zip(rows[::2], rows[1::2]):
         files[path]["link"] = about.split()[1] in ("120000", "160000")        # a symbolic link, or another project (submodule)
+        files[path]["new"] = about.split()[4] == "A"
     path, number, header = None, 0, False
     for line in git("diff", "--cached", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "-U0", base).split("\n"):
         if line.startswith("diff --git"):
@@ -203,21 +243,94 @@ def show(text: str) -> str:
     return text if len(text) <= 160 else text[:157] + "..."
 
 
-def check(base: str) -> list:
+def employers(version: str) -> list | None:
+    """The employers in one version of sources.json ("HEAD:", or ":" for what is staged). [] without that file, None when it cannot be read."""
+    try:
+        text = git("show", f"{version}sources.json")
+    except subprocess.CalledProcessError:
+        return []
+    try:
+        return [r for r in json.loads(text)["sources"] if isinstance(r, dict)]
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def new_employers(base: str) -> list | None:
+    """The employers that this change puts live: added and not switched off, switched on, or put in the place of another one that was on
+    (another name and another website under the same id). None when the list cannot be read."""
+    rows, before = employers(":"), {str(r.get("id")): r for r in employers(f"{base}:") or []}
+    if rows is None:
+        return None
+
+    def was_on(row):
+        old = before.get(str(row.get("id")))
+        return old is not None and old.get("enabled", True) is True and (
+            old.get("company") == row.get("company") or bool(row.get("official_domain")) and old.get("official_domain") == row["official_domain"])
+    return [r for r in rows if r.get("enabled", True) is not False and not was_on(r)]
+
+
+def employer_name(row: dict, most: int) -> str:
+    """A name from the list as the owner gets to see it: one short line without quotes, so it cannot pass for the robot's own words."""
+    name = " ".join(re.sub(r"[^\w .,&()+'’/-]", " ", show(str(row.get("company") or row.get("id") or "no name"))).split())
+    return name if len(name) <= most else name[:most - 3].rstrip() + "..."
+
+
+def new_employers_words(new: list) -> str:
+    """How many and which. All the names are in the evidence."""
+    names = ", ".join(f'"{employer_name(r, 28)}"' for r in new[:3])
+    return (f"{RULES['new_employer']['why']} This change puts {len(new)} on it: {names}"
+            + (f" and {len(new) - 3} more." if len(new) > 3 else "."))
+
+
+def by_improver(files: dict, base: str, ref: str) -> bool:
+    """Whether the improver made this, or a part of it. Its branch says so, and so does a new note, also when the work was saved under an
+    ordinary name. Work of a waiting improver branch may also be inside another chat's save: then it would go in together with that one."""
+    start, _, name = ref.partition("chat/")
+    if f"chat/{name}".startswith(IMPROVER) or any(p.startswith(NOTES) and f["new"] for p, f in files.items()):
+        return True
+    inside = git("for-each-ref", "--format=%(refname)", "--merged", ref, "--no-merged", base, f"{start}chat/").split() if name else []
+    return any(r.startswith(start + IMPROVER) for r in inside)
+
+
+def read_note(text: str) -> tuple:
+    """({heading: text}, what is wrong with it or "") of an improver's note: a "Problem:" line and the three headings, each with words under it."""
+    parts = {m[1].strip().lower(): m[2] for m in re.finditer(r"^##[ \t]+([^\n]+?)[ \t]*$\n?(.*?)(?=^##[ \t]|\Z)", text.replace("\r\n", "\n"), re.M | re.S)}
+    said = {h: " ".join(HIDDEN.sub("", re.sub(r"[\x00-\x1f\x7f]", " ", parts.get(h.lower(), ""))).split())[:900] for h in NOTE_PARTS}
+    missing = [h for h in NOTE_PARTS if not re.search(r"\w", said[h])]
+    return said, (f"nothing under: {', '.join(missing)}" if missing else "" if PROBLEM.search(text) else "no line \"Problem: cause | system\"")
+
+
+def note_problem(files: dict) -> tuple:
+    """(the note's file, what is wrong with it or "")"""
+    notes = sorted(p for p, f in files.items() if f["new"] and NOTE.fullmatch(p))
+    if len(notes) != 1:
+        return NOTES, f"{len(notes) or 'no'} new notes (docs/improvements/2027-01-04-short-name.md), and there must be one"
+    return notes[0], read_note(git("show", f":{notes[0]}"))[1]
+
+
+def check(base: str, ref: str = "", improver: bool | None = None) -> list:
+    """The flags of what is staged. ref: the branch it comes from, when there is one. improver: whether the improver made it, when that is known."""
     files = changes(base)
     hosts = known_hosts(base)
     found: dict = {}
+    words: dict = {}
+    improver = by_improver(files, base, ref) if improver is None else improver
 
     def flag(rule: str, path: str, number: int = 0, text: str = "") -> None:
         evidence = found.setdefault(rule, [])
         if len(evidence) < 6 and not any(e["file"] == path and e["line"] == number for e in evidence):
             evidence.append({"file": path, "line": number, "text": show(text)})
+        if improver and rule in ("security_files", "instructions"):
+            flag("improver_lock", path)
 
     removed_tests = added_tests = 0
     for path, f in files.items():
         if path.startswith("tests/"):
             removed_tests += sum(bool(TEST_DEF.search(t)) for _, t in f["removed"])
             added_tests += sum(bool(TEST_DEF.search(t)) for _, t in f["added"])
+        # the improver's own tests go in new files: one more line can switch an old test off
+        if improver and (path in MERGE_RULES + IMPROVER_EYES or path.startswith(("tests/", "e2e/")) and not f["new"]):
+            flag("improver_lock", path)
         if f["link"] or not NAME.fullmatch(path):
             flag("disguised", path)
         if path.rpartition("/")[2] == ".gitattributes":        # can leave files out of the tests, or hide what changed in them
@@ -259,9 +372,40 @@ def check(base: str) -> list:
     if removed_tests > added_tests:
         found["tests_removed"] = [{"file": "tests/", "line": 0,
                                    "text": f"{removed_tests} tests removed, {added_tests} added"}]
+    new = new_employers(base) if "sources.json" in files else []
+    if new is None:
+        flag("new_employer", "sources.json", 0, "The employer list cannot be read.")
+    elif new:
+        words["new_employer"] = new_employers_words(new)
+        found["new_employer"] = [{"file": "sources.json", "line": 0, "text": f"{len(new)} new on the site:"}] + [
+            {"file": "sources.json", "line": 0, "text": show(f"{employer_name(r, 70)} ({r.get('official_domain') or 'no website'})")} for r in new[:200]]
+    if improver:
+        note, wrong = note_problem(files)
+        flag("improver", note)
+        if wrong:
+            flag("improver_no_note", note, 0, wrong)
+        if new != []:
+            flag("improver_lock", "sources.json", 0, "puts employers on the site")
     order = list(RULES)
-    return [{"id": rule, **{k: RULES[rule][k] for k in ("level", "title", "why", "check", "advice")},
+    return [{"id": rule, **{k: RULES[rule][k] for k in ("level", "title", "why", "check", "advice")}, **({"why": words[rule]} if rule in words else {}),
              "evidence": evidence} for rule, evidence in sorted(found.items(), key=lambda kv: order.index(kv[0]))]
+
+
+def improver_problems(base: str) -> list:
+    """Why the improver may not send what is staged: no good note, or something only the owner changes. The merge robot looks again."""
+    return [f"{f['title']}: {e['file']} {e['text']}".rstrip() for f in check(base, improver=True) if f["id"] in ("improver_no_note", "improver_lock")
+            for e in f["evidence"]]
+
+
+def note_of(sha: str, changed: list) -> dict:
+    """{"note": ...} for the dashboard, when the change holds an improver's note: {"file", "parts": [[heading, text], ...]}. The improver wrote it."""
+    file = next((p for p in changed if NOTE.fullmatch(p)), None)
+    try:
+        said = read_note(git("show", f"{sha}:{file}"))[0] if file else {}
+    except subprocess.CalledProcessError:                # the note was taken away
+        said = {}
+    parts = [[heading, text] for heading, text in said.items() if text]
+    return {"note": {"file": file, "parts": parts}} if parts else {}
 
 
 def item(branch: str, sha: str, kind: str, subject: str, flags: list, details: list) -> dict:
@@ -270,10 +414,13 @@ def item(branch: str, sha: str, kind: str, subject: str, flags: list, details: l
         changed = git("diff", "--name-only", "--no-renames", f"origin/main...{sha}").split()
     except subprocess.CalledProcessError:
         changed = []
+    note = note_of(sha, changed)
+    if note:                                             # also among the details, for a chat that looks at the list
+        details = [*details, *(line for heading, text in note["note"]["parts"] for line in textwrap.wrap(f"{heading}: {text}", 150))]
     return {"branch": branch, "sha": sha, "kind": kind if kind in KINDS else "other", "title": title,
             "summary": summary, "subject": show(subject)[:200], "flags": flags,
             "details": [show(d) for d in details[:30]], "files": changed[:40], "more_files": max(0, len(changed) - 40),
-            "can_accept": kind in CAN_ACCEPT, "can_reject": True,
+            "can_accept": kind in CAN_ACCEPT, "can_reject": True, **note,
             "changes_url": f"https://github.com/{REPO}/compare/main...{sha}",
             "pr_url": f"https://github.com/{REPO}/compare/main...{branch}?expand=1"}
 
@@ -370,8 +517,12 @@ def _read_json(path: str, default):
 
 
 def main(argv: list) -> int:
-    if argv[:1] == ["flags"] and len(argv) == 2:
-        print(json.dumps(check(argv[1])))
+    if argv[:1] == ["flags"] and len(argv) in (2, 3):
+        print(json.dumps(check(*argv[1:])))
+    elif argv[:1] == ["improver"] and len(argv) == 2:
+        problems = improver_problems(argv[1])
+        print("\n".join(problems) or "The note is complete and nothing the owner guards was touched.")
+        return 1 if problems else 0
     elif argv[:1] == ["item"] and len(argv) == 7:
         _, branch, sha, kind, subject, flags, details = argv
         details_value = _read_json(details, [])

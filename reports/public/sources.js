@@ -1,7 +1,7 @@
 "use strict";
 window.jobSources=(()=>{
   const root=$("sourcesPage"),el=node,fmt=n=>n==null?"—":n.toLocaleString("en-CA");
-  const tabs=["Overview","Existing sources","Pending sources","Permissions & outreach","No email"];
+  const tabs=["Overview","Existing sources","Pending sources","Permissions & outreach","No email","Ready for review"],turns=[0,5,1,2,3,4];       // the order on the page
   const stages=["Backlog","Pending","Researching","In Progress","Testing","Blocked","Awaiting Permission","Ready to Launch","Rejected","Archived"];
   const permissions=["Not Reviewed","Not Contacted","Ready to Contact","Contacted","Awaiting Response","Follow-Up Required","Permission Granted",
     "Permission Granted with Conditions","Permission Denied","Permission Revoked","Do Not Collect","Requires Legal Review"];
@@ -183,7 +183,7 @@ window.jobSources=(()=>{
     if((fresh||!live)&&!await load())return [];
     return rows.filter(r=>r.company||r.enabled===undefined);
   }
-  function clear(){contacts=seed=live=store=null;rows=[];selected.clear();savedViews.clear();root.replaceChildren()}
+  function clear(){contacts=seed=live=store=null;rows=[];selected.clear();savedViews.clear();window.newEmployers.clear();root.replaceChildren()}
   function go(i,f="",s=""){
     view=i;query="";filter=f;status=s;offset=0;selected.clear();boardMode=false;notice="";
     sort=i===1?"open":i===3?"follow":"name";direction=i===1?-1:1;
@@ -201,10 +201,12 @@ window.jobSources=(()=>{
   function render(){
     if(hidden||expired())return;
     const nav=box("js-nav");
-    tabs.forEach((t,i)=>{const b=button(i===4?t+" ("+fmt(rows.filter(noEmail).length)+")":t,()=>go(i));b.setAttribute("aria-pressed",String(view===i));nav.append(b)});
-    const actions=box("js-actions",button("Refresh",refresh),button("Add source",()=>profile(),"primary"));
+    for(const i of turns){const b=button(i===4?tabs[i]+" ("+fmt(rows.filter(noEmail).length)+")":tabs[i],()=>go(i));b.setAttribute("aria-pressed",String(view===i));nav.append(b)}
+    const actions=view===5?box("js-actions",button("Refresh",()=>window.newEmployers.refresh())):
+      box("js-actions",button("Refresh",refresh),button("Add source",()=>profile(),"primary"));
     root.replaceChildren(box("row",el("h1","Job sources"),actions),nav);
     if(notice){const note=el("p",notice,"js-note");note.setAttribute("role","status");root.append(note)}
+    if(view===5){const place=box("fr");root.append(place);window.newEmployers.show(place);return}
     if(!view||view===4)root.append(contactsCard());
     if(!view)overview();else directory();
   }

@@ -1,0 +1,73 @@
+{
+  "about": "The lists from which Scouting (scripts/scout.py) may take the names of employers. Only the owner approves one: \"approved\" is the day of the owner's yes, and \"on\" switches it on. Without both it is not used. No program changes this file, and a chat's change waits in Code review. \"url\": the file itself, or \"api\" and \"package\" when the publisher's catalogue (CKAN) says which file is the newest. \"hosts\": the only websites the file may come from. \"kind\": what its employers are (pipeline/employer_check.py, KINDS). \"columns\": {} means that the columns are found by the words in the header; to name one: {\"name\": \"Board Name\"}. \"large\": true for a list of businesses that names no small local shops. Look at how a list is read with: python3 scripts/scout.py --list ID --dry",
+  "lists": [
+    {
+      "id": "on-school-boards",
+      "name": "Ontario school boards and school authorities",
+      "publisher": "Ontario Ministry of Education",
+      "page": "https://data.ontario.ca/dataset/school-board-and-school-authority-contact-information",
+      "url": "",
+      "api": "https://data.ontario.ca/api/3/action/package_show?id=",
+      "package": "school-board-and-school-authority-contact-information",
+      "hosts": ["ontario.ca"],
+      "format": "csv",
+      "prefer": "English",
+      "columns": {},
+      "kind": "education",
+      "province": "ON",
+      "approved": "",
+      "on": true,
+      "note": "Waits for the day of the owner's yes in \"approved\". The address and the columns (Board Name, City, Province, Postal Code, Website and others) come from a web search on 2027-01-01; the file itself was not opened yet. Updated every month, one row for each board."
+    },
+    {
+      "id": "bc-school-districts",
+      "name": "British Columbia school districts",
+      "publisher": "Government of British Columbia",
+      "page": "https://catalogue.data.gov.bc.ca/dataset/bc-schools-school-district-information",
+      "url": "",
+      "api": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=",
+      "package": "bc-schools-school-district-information",
+      "hosts": ["gov.bc.ca"],
+      "format": "csv",
+      "prefer": "current",
+      "columns": {},
+      "kind": "education",
+      "province": "BC",
+      "approved": "",
+      "on": false,
+      "note": "A proposal, not confirmed: found by a web search on 2027-01-01, its file and columns were not seen. Whether it gives websites is not known."
+    },
+    {
+      "id": "ab-school-authorities",
+      "name": "Alberta school authorities",
+      "publisher": "Alberta Education",
+      "page": "https://open.alberta.ca/opendata/3542f7c1-fe9b-4203-aa01-8c859a871bd3",
+      "url": "",
+      "api": "https://open.alberta.ca/api/3/action/package_show?id=",
+      "package": "3542f7c1-fe9b-4203-aa01-8c859a871bd3",
+      "hosts": ["alberta.ca"],
+      "format": "csv",
+      "columns": {},
+      "kind": "education",
+      "province": "AB",
+      "approved": "",
+      "on": false,
+      "note": "A proposal, not confirmed: a web search on 2027-01-01 shows it only as an Excel file (XLSX), which this reader cannot open. It also names private schools, which the chats count as nonprofit."
+    },
+    {
+      "id": "cra-charities",
+      "name": "Registered charities (Canada Revenue Agency)",
+      "publisher": "Canada Revenue Agency",
+      "page": "https://open.canada.ca/data/en/dataset/21118663-1847-48ce-81ce-1ac7cff674c0",
+      "url": "",
+      "hosts": ["open.canada.ca"],
+      "format": "csv",
+      "columns": {},
+      "kind": "nonprofit",
+      "province": "",
+      "approved": "",
+      "on": false,
+      "note": "A proposal, not confirmed: this is the year 2019, a newer year has its own page. Names and addresses, websites, and the number of employees stand in three files that must be joined by the charity's number first. The chats already took thousands of names from it (docs/NONPROFITS.md)."
+    }
+  ]
+}
