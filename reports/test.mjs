@@ -615,6 +615,8 @@ test("collected emails come once, only from the owner's own sheets on the list",
   assert.throws(()=>mail({done:"Z".repeat(44)}),/Unknown/);
   mail({done:mine});
   assert.deepEqual(mail({skip:[other]}),{id:""});
+  list=[];
+  assert.deepEqual(mail({}),{id:""});                                       // nothing on the list: nothing is opened, no warning
   list=["bad id"];
   assert.throws(()=>mail({}),/damaged/);
 });

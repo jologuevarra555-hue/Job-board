@@ -91,6 +91,10 @@ browser (owner's decision). Opening the page switches its old timer off. While t
 
 ### Collected emails
 
+Normally not needed any more: the owner's computer looks up the contacts (above). The list was emptied on 2027-01-01. Its three sheets could not be opened by
+the dashboard, most likely because they lie in the Drive of another Google account than the one the dashboard runs under; the owner then saw a warning at every
+visit. Add a sheet only if it belongs to the dashboard's own account.
+
 A chat that collects contact emails adds them to Job sources without an import by the owner:
 1. Write one CSV with the headers Employer or job site, Source ID, General email, Copyright or legal, Contact page, Phone, Address.
 2. Save it with the Google Drive connector as a restricted Google Sheet in the owner's own Drive. Never share it and never put its rows in Git.
