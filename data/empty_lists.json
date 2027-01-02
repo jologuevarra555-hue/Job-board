@@ -154,10 +154,6 @@
     "jobs": 1,
     "sure": true
   },
-  "stryker": {
-    "since": "2027-01-01T21:39:39+00:00",
-    "readings": 2
-  },
   "unilever": {
     "since": "2027-01-01T09:41:12+00:00",
     "readings": 3
@@ -179,7 +175,10 @@
   },
   "ups": {
     "since": "2027-01-01T01:03:52+00:00",
-    "readings": 3
+    "readings": 3,
+    "closed": "2027-01-02",
+    "jobs": 2,
+    "sure": true
   },
   "walterfedy": {
     "since": "2027-01-01T07:29:08+00:00",
